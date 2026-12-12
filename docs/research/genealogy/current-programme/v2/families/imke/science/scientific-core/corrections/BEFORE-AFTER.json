@@ -1,0 +1,1780 @@
+{
+  "schema": "IMKE-S-v2-before-after",
+  "baseline_subject": "IMKE-S-AUTHOR-20261206-v1",
+  "successor_subject": "IMKE-S-AUTHOR-20261207-v2",
+  "before_counts": {
+    "pairs": 5452,
+    "directions": 10904,
+    "statuses": {
+      "examined_unresolved": 6810,
+      "material": 3933,
+      "bounded_no_material": 161
+    }
+  },
+  "after_counts": {
+    "pairs": 5452,
+    "directions": 10904,
+    "statuses": {
+      "material": 3996,
+      "examined_unresolved": 6747,
+      "bounded_no_material": 161
+    }
+  },
+  "changed_directional_cells": [
+    {
+      "pair_id": "A1:AR-01|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B001",
+        "contract_ids": [
+          "QF01_K001"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-06|A2:CMP-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B012",
+        "contract_ids": [
+          "QF01_K012"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-06|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B002",
+        "contract_ids": [
+          "QF01_K002"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-06|A2:FCA-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B037",
+        "contract_ids": [
+          "QF01_K037"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-06|A2:FCA-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B043",
+        "contract_ids": [
+          "QF01_K043"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-06|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B056",
+        "contract_ids": [
+          "QF01_K056"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:CMP-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B013",
+        "contract_ids": [
+          "QF01_K013"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B003",
+        "contract_ids": [
+          "QF01_K003"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:FCA-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B038",
+        "contract_ids": [
+          "QF01_K038"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:FCA-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B044",
+        "contract_ids": [
+          "QF01_K044"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B057",
+        "contract_ids": [
+          "QF01_K057"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-07|A2:MDE-07",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B067",
+        "contract_ids": [
+          "QF01_K067"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-08|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B029",
+        "contract_ids": [
+          "QF01_K029"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-08|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B058",
+        "contract_ids": [
+          "QF01_K058"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:CMP-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B007",
+        "contract_ids": [
+          "QF01_K007"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:CMP-03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B008",
+        "contract_ids": [
+          "QF01_K008"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:CMP-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B009",
+        "contract_ids": [
+          "QF01_K009"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:CMP-05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B010",
+        "contract_ids": [
+          "QF01_K010"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:CMP-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B014",
+        "contract_ids": [
+          "QF01_K014"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P01",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B016",
+        "contract_ids": [
+          "QF01_K016"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B017",
+        "contract_ids": [
+          "QF01_K017"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B018",
+        "contract_ids": [
+          "QF01_K018"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B019",
+        "contract_ids": [
+          "QF01_K019"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B020",
+        "contract_ids": [
+          "QF01_K020"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B021",
+        "contract_ids": [
+          "QF01_K021"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P07",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B022",
+        "contract_ids": [
+          "QF01_K022"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B023",
+        "contract_ids": [
+          "QF01_K023"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P09",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B024",
+        "contract_ids": [
+          "QF01_K024"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P10",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B025",
+        "contract_ids": [
+          "QF01_K025"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P11",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B026",
+        "contract_ids": [
+          "QF01_K026"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P12",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B028",
+        "contract_ids": [
+          "QF01_K028"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B030",
+        "contract_ids": [
+          "QF01_K030"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B004",
+        "contract_ids": [
+          "QF01_K004"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:FCA-01",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B036",
+        "contract_ids": [
+          "QF01_K036"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:FCA-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B039",
+        "contract_ids": [
+          "QF01_K039"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:FCA-03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B041",
+        "contract_ids": [
+          "QF01_K041"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:FCA-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B045",
+        "contract_ids": [
+          "QF01_K045"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-01",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B047",
+        "contract_ids": [
+          "QF01_K047"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B048",
+        "contract_ids": [
+          "QF01_K048"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B049",
+        "contract_ids": [
+          "QF01_K049"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B050",
+        "contract_ids": [
+          "QF01_K050"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B051",
+        "contract_ids": [
+          "QF01_K051"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B052",
+        "contract_ids": [
+          "QF01_K052"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:GTS-07",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-GTS-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B053",
+        "contract_ids": [
+          "QF01_K053"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:MDE-03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B055",
+        "contract_ids": [
+          "QF01_K055"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B059",
+        "contract_ids": [
+          "QF01_K059"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:MDE-05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B065",
+        "contract_ids": [
+          "QF01_K065"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:MDE-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B066",
+        "contract_ids": [
+          "QF01_K066"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:MDE-07",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B068",
+        "contract_ids": [
+          "QF01_K068"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:ONT-01",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-ONT-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B070",
+        "contract_ids": [
+          "QF01_K070"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:ONT-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-ONT-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B071",
+        "contract_ids": [
+          "QF01_K071"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:ONT-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-ONT-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B073",
+        "contract_ids": [
+          "QF01_K073"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-09|A2:ONT-05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-ONT-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B074",
+        "contract_ids": [
+          "QF01_K074"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-12|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-12-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B031",
+        "contract_ids": [
+          "QF01_K031"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:AR-12|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-12-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B060",
+        "contract_ids": [
+          "QF01_K060"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:CMP-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B015",
+        "contract_ids": [
+          "QF01_K015"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B032",
+        "contract_ids": [
+          "QF01_K032"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B005",
+        "contract_ids": [
+          "QF01_K005"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:FCA-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B040",
+        "contract_ids": [
+          "QF01_K040"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:FCA-06",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B046",
+        "contract_ids": [
+          "QF01_K046"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B061",
+        "contract_ids": [
+          "QF01_K061"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-02|A2:MDE-07",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B069",
+        "contract_ids": [
+          "QF01_K069"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-03|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B033",
+        "contract_ids": [
+          "QF01_K033"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:CI-03|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B062",
+        "contract_ids": [
+          "QF01_K062"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-01|A2:FCA-01",
+      "orientation": "forward",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-F",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B006",
+        "contract_ids": [
+          "QF01_K006"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-05|A2:FCA-03",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-FCA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B042",
+        "contract_ids": [
+          "QF01_K042"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-05|A2:ONT-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-ONT-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B072",
+        "contract_ids": [
+          "QF01_K072"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-07|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B034",
+        "contract_ids": [
+          "QF01_K034"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-08|A2:MDE-02",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-08-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B054",
+        "contract_ids": [
+          "QF01_K054"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-08|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-08-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B063",
+        "contract_ids": [
+          "QF01_K063"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-09|A2:CMP-05",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-09-CMP-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B011",
+        "contract_ids": [
+          "QF01_K011"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-12|A2:DIA-P13",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B035",
+        "contract_ids": [
+          "QF01_K035"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-12|A2:MDE-04",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-MDE-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B064",
+        "contract_ids": [
+          "QF01_K064"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-15|A2:DIA-P11",
+      "orientation": "reverse",
+      "before": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-15-DIA-R",
+        "contract_ids": []
+      },
+      "after": {
+        "status": "material",
+        "block_id": "QF01_B027",
+        "contract_ids": [
+          "QF01_K027"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-15|A3:DSR-P05",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "IK-A3-DB-15-material",
+        "contract_ids": [
+          "IK:A3:DSR-P05>A1:DB-15"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "IK-A3-DB-15-examined_unresolved",
+        "contract_ids": [
+          "IK:A3:DSR-P05>A1:DB-15"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-15|A3:KM-P10",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "IK-A3-DB-15-material",
+        "contract_ids": [
+          "IK:A3:KM-P10>A1:DB-15"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "IK-A3-DB-15-examined_unresolved",
+        "contract_ids": [
+          "IK:A3:KM-P10>A1:DB-15"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A1:DB-15|A3:KM-P14",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "IK-A3-DB-15-material",
+        "contract_ids": [
+          "IK:A3:KM-P14>A1:DB-15"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "IK-A3-DB-15-examined_unresolved",
+        "contract_ids": [
+          "IK:A3:KM-P14>A1:DB-15"
+        ]
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:CMP-01|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C02"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-CMP-01"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:CMP-02|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C01"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-CMP-02"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:CMP-03|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C11"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-CMP-03"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:CMP-04|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-CMP-04"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:CMP-06|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C06"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-CMP-06"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:DIA-P03|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C05"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:DIA-P07|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C09"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-DIA-P07"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:DIA-P10|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:FCA-01|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C01"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-FCA-01"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:FCA-02|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C03"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-FCA-02"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:FCA-04|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C02"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-FCA-04"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:FCA-05|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C02"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-FCA-05"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:GTS-01|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:GTS-02|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:GTS-05|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:GTS-06|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C01"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:MDE-03|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C06"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    },
+    {
+      "pair_id": "A2:MDE-05|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C07"
+        ]
+      },
+      "after": {
+        "status": "material",
+        "block_id": "MK-QF03-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-QF03-R-MDE-05"
+        ]
+      },
+      "classification_changed": false
+    },
+    {
+      "pair_id": "A2:ONT-05|A3:DSR-P08",
+      "orientation": "reverse",
+      "before": {
+        "status": "material",
+        "block_id": "MK-B-DSR-P08-R-M",
+        "contract_ids": [
+          "MK-C05"
+        ]
+      },
+      "after": {
+        "status": "examined_unresolved",
+        "block_id": "MK-QF03-DSR-P08-R-U",
+        "contract_ids": []
+      },
+      "classification_changed": true
+    }
+  ],
+  "classification_change_count": 85,
+  "scope": "Changed receiving products can retain a material relation; exact product withdrawals/replacements live in their finding dossiers. This count does not measure independent evidence or novelty.",
+  "author_preparation_results": {
+    "QF02": {
+      "receiving_contracts_replaced": 16,
+      "pair_statuses_changed": 3,
+      "independently_assessed_opposites_preserved": 16,
+      "inherited_intake_traces": 128,
+      "S_opportunities": 16,
+      "independent_acceptance": false
+    },
+    "QF03": {
+      "pairs": 1840,
+      "direction_status_counts": {
+        "material": 919,
+        "examined_unresolved": 2607,
+        "bounded_no_material": 154,
+        "not_examined": 0
+      },
+      "changed_reverse_records": 19,
+      "all_forward_records_unchanged": true,
+      "all_other_pair_records_unchanged": true,
+      "C_P02_FCA01_control_unchanged": true,
+      "source_product_claims_withdrawn": 19,
+      "verified_unchanged_native_source_files": [
+        {
+          "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json",
+          "sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+        },
+        {
+          "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+          "sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c"
+        },
+        {
+          "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+          "sha256": "16461719310df02fa7ed05d222051e8bed946c3b4975403da1f1f07846d65f6a"
+        },
+        {
+          "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+          "sha256": "89d91487e646e9babb4503067eb96121e9edd4bd065661525380aaaa7a98b2d6"
+        },
+        {
+          "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+          "sha256": "3de667e5642c20b25ba2e86e6c4c4cea2e4f8b588da42e776223756eae57cf0a"
+        },
+        {
+          "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+          "sha256": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+        }
+      ],
+      "causal_generator_correction": {
+        "installed": true,
+        "changed_this_call": true,
+        "path": "studies/models_knowledge/build_accounting.py",
+        "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3"
+      },
+      "material_selection_correction": {
+        "path": "studies/models_knowledge/material_members.json",
+        "old_reverse_count_this_call": 19,
+        "current_reverse_count": 11,
+        "all_other_selections_unchanged": true,
+        "original_nineteen_preserved_in": "corrections/qf03/baseline-receipt.json"
+      }
+    },
+    "QF01": {
+      "causal_blocks": 504,
+      "causal_initial_U_directions": 3533,
+      "new_material_directions": 74,
+      "new_material_beyond_demonstrated_15": 59,
+      "remaining_U_directions": 3459,
+      "blocks_with_at_least_one_recovered_direction": 36,
+      "preexisting_M_supplemented_without_recounting": 9,
+      "A2_producer_records": 45,
+      "inventory_records": 80,
+      "finite_factorization_receivings_checked": 95,
+      "distinct_H_pi_q_tables_checked": 49,
+      "opposite_status_counts": {
+        "examined_unresolved": 67,
+        "material": 7
+      },
+      "preserved_existing_information_model_M_directions": 331,
+      "corrected_information_model_M_directions": 405,
+      "corrected_information_model_U_directions": 3459,
+      "not_a_population_target": true
+    },
+    "propagation": {
+      "candidates_reconsidered": 16,
+      "configurations_reconsidered": 11,
+      "inquiry_families": 8,
+      "documentation_dispositions": 8,
+      "inherited_traces_preserved": 128,
+      "S_opportunities_updated": 16
+    }
+  },
+  "independent_acceptance": false
+}

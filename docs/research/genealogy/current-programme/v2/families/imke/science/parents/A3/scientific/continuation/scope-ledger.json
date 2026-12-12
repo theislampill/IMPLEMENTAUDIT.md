@@ -1,0 +1,2499 @@
+{
+  "inclusion_rule": "Follow the candidate/result coercion and whole-recipient burden by actual source output and receiving claim; do not presume all neighbors defective or impose a status quota.",
+  "VIS_P03_all_outward_ids": [
+    "VIS-P03__TO__C-P01",
+    "VIS-P03__TO__C-P02",
+    "VIS-P03__TO__C-P03",
+    "VIS-P03__TO__DSR-P01",
+    "VIS-P03__TO__DSR-P02",
+    "VIS-P03__TO__DSR-P03",
+    "VIS-P03__TO__DSR-P04",
+    "VIS-P03__TO__DSR-P05",
+    "VIS-P03__TO__DSR-P06",
+    "VIS-P03__TO__DSR-P07",
+    "VIS-P03__TO__DSR-P08",
+    "VIS-P03__TO__DSR-P09",
+    "VIS-P03__TO__DSR-P10",
+    "VIS-P03__TO__DSR-P11",
+    "VIS-P03__TO__KM-P01",
+    "VIS-P03__TO__KM-P02",
+    "VIS-P03__TO__KM-P03",
+    "VIS-P03__TO__KM-P04",
+    "VIS-P03__TO__KM-P05",
+    "VIS-P03__TO__KM-P06",
+    "VIS-P03__TO__KM-P07",
+    "VIS-P03__TO__KM-P08",
+    "VIS-P03__TO__KM-P09",
+    "VIS-P03__TO__KM-P10",
+    "VIS-P03__TO__KM-P11",
+    "VIS-P03__TO__KM-P12",
+    "VIS-P03__TO__KM-P13",
+    "VIS-P03__TO__KM-P14"
+  ],
+  "VIS_P09_KM_all_directions": [
+    {
+      "raw_index": 224,
+      "normalized_index": 1038,
+      "id": "VIS-P09__TO__KM-P01",
+      "before_code": "U-RECOVERY",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "D accepts a partial operation independent of the whole recipient. VIS-P09-E01 supplies a concrete operation, so the old durability/current-use objection cannot defeat its conditional materiality."
+    },
+    {
+      "raw_index": 225,
+      "normalized_index": 458,
+      "id": "KM-P01__TO__VIS-P09",
+      "before_code": "U-RECOVERY",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Independent reverse rationale: actual recovered semantics can constrain a design even though they do not establish its modality-specific success."
+    },
+    {
+      "raw_index": 226,
+      "normalized_index": 1039,
+      "id": "VIS-P09__TO__KM-P02",
+      "before_code": "U-SKILL",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "This primary example supplies a concrete native KM-P02 input. Requiring acquired skill would repeat the v1 whole-target error; the stronger skill/learning claim remains unknown."
+    },
+    {
+      "raw_index": 227,
+      "normalized_index": 484,
+      "id": "KM-P02__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 228,
+      "normalized_index": 1040,
+      "id": "VIS-P09__TO__KM-P03",
+      "before_code": "U-SOCIAL",
+      "proposed_code": "U-SOCIAL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 229,
+      "normalized_index": 510,
+      "id": "KM-P03__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 230,
+      "normalized_index": 1041,
+      "id": "VIS-P09__TO__KM-P04",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M, but make the produced accessible operation (rather than only the source input reader profile) the transported operand."
+    },
+    {
+      "raw_index": 231,
+      "normalized_index": 536,
+      "id": "KM-P04__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 232,
+      "normalized_index": 1042,
+      "id": "VIS-P09__TO__KM-P05",
+      "before_code": "U-ROUTE",
+      "proposed_code": "U-ROUTE",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 233,
+      "normalized_index": 562,
+      "id": "KM-P05__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 234,
+      "normalized_index": 1043,
+      "id": "VIS-P09__TO__KM-P06",
+      "before_code": "U-TRANSFER",
+      "proposed_code": "U-TRANSFER",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 235,
+      "normalized_index": 588,
+      "id": "KM-P06__TO__VIS-P09",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 236,
+      "normalized_index": 1044,
+      "id": "VIS-P09__TO__KM-P07",
+      "before_code": "U-SOCIAL",
+      "proposed_code": "U-SOCIAL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 237,
+      "normalized_index": 614,
+      "id": "KM-P07__TO__VIS-P09",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 238,
+      "normalized_index": 1045,
+      "id": "VIS-P09__TO__KM-P08",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve the alternative input while removing a candidate-to-realized-capability implication in the positive wording."
+    },
+    {
+      "raw_index": 239,
+      "normalized_index": 640,
+      "id": "KM-P08__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 240,
+      "normalized_index": 1046,
+      "id": "VIS-P09__TO__KM-P09",
+      "before_code": "U-ANALOGY",
+      "proposed_code": "U-ANALOGY",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 241,
+      "normalized_index": 666,
+      "id": "KM-P09__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 242,
+      "normalized_index": 1047,
+      "id": "VIS-P09__TO__KM-P10",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M while splitting the old candidate-or-demonstrated disjunction into different evidential consequences."
+    },
+    {
+      "raw_index": 243,
+      "normalized_index": 692,
+      "id": "KM-P10__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 244,
+      "normalized_index": 1048,
+      "id": "VIS-P09__TO__KM-P11",
+      "before_code": "N",
+      "proposed_code": "N",
+      "action": "RETAIN",
+      "reason": "No human-accessible-operation to machine-memory-experience transformation is specified; this is a missing direct input, not a whole-target sufficiency demand."
+    },
+    {
+      "raw_index": 245,
+      "normalized_index": 718,
+      "id": "KM-P11__TO__VIS-P09",
+      "before_code": "N",
+      "proposed_code": "N",
+      "action": "RETAIN",
+      "reason": "No human-accessible-operation to machine-memory-experience transformation is specified; this is a missing direct input, not a whole-target sufficiency demand."
+    },
+    {
+      "raw_index": 246,
+      "normalized_index": 1049,
+      "id": "VIS-P09__TO__KM-P12",
+      "before_code": "U-SKILL",
+      "proposed_code": "U-SKILL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 247,
+      "normalized_index": 744,
+      "id": "KM-P12__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 248,
+      "normalized_index": 1050,
+      "id": "VIS-P09__TO__KM-P13",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve the valid conditional requirement, make its claim level explicit, and avoid an actual-use tautology."
+    },
+    {
+      "raw_index": 249,
+      "normalized_index": 770,
+      "id": "KM-P13__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 250,
+      "normalized_index": 1051,
+      "id": "VIS-P09__TO__KM-P14",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M using an actual named inherited limitation, replacing the unqualified phrase accessibility result."
+    },
+    {
+      "raw_index": 251,
+      "normalized_index": 796,
+      "id": "KM-P14__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    }
+  ],
+  "VIS_P09_other_outward_and_implicated_reverses": {
+    "outward_ids": [
+      "VIS-P09__TO__C-P01",
+      "VIS-P09__TO__C-P02",
+      "VIS-P09__TO__C-P03",
+      "VIS-P09__TO__DSR-P01",
+      "VIS-P09__TO__DSR-P02",
+      "VIS-P09__TO__DSR-P03",
+      "VIS-P09__TO__DSR-P04",
+      "VIS-P09__TO__DSR-P05",
+      "VIS-P09__TO__DSR-P06",
+      "VIS-P09__TO__DSR-P07",
+      "VIS-P09__TO__DSR-P08",
+      "VIS-P09__TO__DSR-P09",
+      "VIS-P09__TO__DSR-P10",
+      "VIS-P09__TO__DSR-P11"
+    ],
+    "reverse_ids": [
+      "DSR-P01__TO__VIS-P09",
+      "DSR-P02__TO__VIS-P09",
+      "DSR-P03__TO__VIS-P09",
+      "DSR-P06__TO__VIS-P09",
+      "DSR-P07__TO__VIS-P09",
+      "DSR-P08__TO__VIS-P09",
+      "DSR-P09__TO__VIS-P09",
+      "DSR-P10__TO__VIS-P09"
+    ]
+  },
+  "VIS_KM_predecessor_negative_unknown_screen": {
+    "selection": "Every VIS-KM U or N record, not a keyword sample",
+    "count": 41,
+    "records": [
+      {
+        "raw_index": 2,
+        "id": "VIS-P01__TO__KM-P02",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-01-02",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P01",
+          "target": "KM-P02",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "interpretable relation display",
+            "identified semantic loss"
+          ],
+          "receiving_inputs": [
+            "Articulated account",
+            "Relevant examples/practice environment",
+            "Receiver prior capability"
+          ],
+          "receiving_operation_and_consequence": "An intelligible mapping may aid a situated discrimination, but it does not establish enacted skill.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S01",
+              "VIS-S05"
+            ],
+            "target_records": [
+              "KM-S03",
+              "KM-S04",
+              "KM-S05",
+              "KM-S02"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 10,
+        "id": "VIS-P01__TO__KM-P06",
+        "code": "U-TRANSFER",
+        "before": {
+          "id": "VK-01-06",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P01",
+          "target": "KM-P06",
+          "code": "U-TRANSFER",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "interpretable relation display",
+            "identified semantic loss"
+          ],
+          "receiving_inputs": [
+            "Source practice/rationale",
+            "Recipient resources",
+            "Local goals/conditions"
+          ],
+          "receiving_operation_and_consequence": "Preserved meaning may remove one transfer barrier, but capability, relationships and local complements can still dominate.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S01",
+              "VIS-S05"
+            ],
+            "target_records": [
+              "KM-S12",
+              "KM-S13"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost."
+        }
+      },
+      {
+        "raw_index": 22,
+        "id": "VIS-P01__TO__KM-P12",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-01-12",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P01",
+          "target": "KM-P12",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "interpretable relation display",
+            "identified semantic loss"
+          ],
+          "receiving_inputs": [
+            "Workplace traces and AI suggestions",
+            "Worker action/discretion",
+            "Outcome and availability data"
+          ],
+          "receiving_operation_and_consequence": "Accurate assisted explanations may improve immediate comprehension; they do not establish durable unsupported learning.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S01",
+              "VIS-S05"
+            ],
+            "target_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 37,
+        "id": "KM-P05__TO__VIS-P02",
+        "code": "U-ROUTE",
+        "before": {
+          "id": "KV-02-05",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P05",
+          "target": "VIS-P02",
+          "code": "U-ROUTE",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Selected contribution/contact",
+            "Route performance evidence"
+          ],
+          "receiving_inputs": [
+            "domain need",
+            "intended reader",
+            "candidate abstraction"
+          ],
+          "receiving_operation_and_consequence": "An appropriate expert may help characterize the domain, but successful routing alone does not establish the resulting task abstraction.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "target_records": [
+              "VIS-S08",
+              "VIS-S09"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption."
+        }
+      },
+      {
+        "raw_index": 58,
+        "id": "VIS-P03__TO__KM-P02",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-03-02",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P02",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Articulated account",
+            "Relevant examples/practice environment",
+            "Receiver prior capability"
+          ],
+          "receiving_operation_and_consequence": "If a required skill depends on the tested quantitative comparison, a lower-error encoding may help; enactment under variation remains untested.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S03",
+              "KM-S04",
+              "KM-S05",
+              "KM-S02"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 62,
+        "id": "VIS-P03__TO__KM-P04",
+        "code": "U-REUSE",
+        "before": {
+          "id": "VK-03-04",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P04",
+          "code": "U-REUSE",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Source contribution",
+            "Receiver task/profile",
+            "Reuse/cost estimate"
+          ],
+          "receiving_operation_and_consequence": "Perceptual efficiency may improve a particular reuse task, but only if extraction is a consequential bottleneck for that receiver.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S14",
+              "KM-S09"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare matched-information formats for the named reuser operation, including training and total preparation/maintenance cost; reading precision alone is not the criterion."
+        }
+      },
+      {
+        "raw_index": 64,
+        "id": "VIS-P03__TO__KM-P05",
+        "code": "U-ROUTE",
+        "before": {
+          "id": "VK-03-05",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P05",
+          "code": "U-ROUTE",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Problem/topic",
+            "Expertise/source directory",
+            "Availability and communication/retrieval route"
+          ],
+          "receiving_operation_and_consequence": "An expertise display might make a comparison easier; routing quality still depends on availability, competence and coordination.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption."
+        }
+      },
+      {
+        "raw_index": 66,
+        "id": "VIS-P03__TO__KM-P06",
+        "code": "U-TRANSFER",
+        "before": {
+          "id": "VK-03-06",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P06",
+          "code": "U-TRANSFER",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Source practice/rationale",
+            "Recipient resources",
+            "Local goals/conditions"
+          ],
+          "receiving_operation_and_consequence": "Improved number reading may help local application but cannot establish acquired concepts or missing complements.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S12",
+              "KM-S13"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost."
+        }
+      },
+      {
+        "raw_index": 68,
+        "id": "VIS-P03__TO__KM-P07",
+        "code": "U-DIAGNOSIS",
+        "before": {
+          "id": "VK-03-07",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P07",
+          "code": "U-DIAGNOSIS",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Anomalous observations",
+            "Different experiential accounts",
+            "Shared test opportunities"
+          ],
+          "receiving_operation_and_consequence": "Lower error reading evidence may help diagnosis; the evidence-to-explanation step and joint test remain separate.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S08",
+              "KM-S05"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Test whether the changed evidence-reading operation alters a correct discriminating diagnosis under matched observations; distinguish perceptual, inferential and social effects."
+        }
+      },
+      {
+        "raw_index": 72,
+        "id": "VIS-P03__TO__KM-P09",
+        "code": "U-ANALOGY",
+        "before": {
+          "id": "VK-03-09",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P09",
+          "code": "U-ANALOGY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Prior solutions from distinct contexts",
+            "Current problem/constraints",
+            "Mechanism mappings"
+          ],
+          "receiving_operation_and_consequence": "More accurate comparisons may aid a mechanism mapping; similarity of visible quantities does not establish transferable causal roles.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S17",
+              "KM-S05",
+              "KM-S12"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify source-target roles and mismatches, then compare a constructed candidate against a simpler alternative; measure feasibility/usefulness rather than visual similarity."
+        }
+      },
+      {
+        "raw_index": 73,
+        "id": "KM-P09__TO__VIS-P03",
+        "code": "U-ANALOGY",
+        "before": {
+          "id": "KV-03-09",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P09",
+          "target": "VIS-P03",
+          "code": "U-ANALOGY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Candidate configurations",
+            "Mismatch and evaluation requirements"
+          ],
+          "receiving_inputs": [
+            "quantities and scale",
+            "required comparison",
+            "reader/display characteristics"
+          ],
+          "receiving_operation_and_consequence": "Transferring an encoding by analogy to a new domain needs a matched perception test when tasks or semantics differ.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S17",
+              "KM-S05",
+              "KM-S12"
+            ],
+            "target_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify source-target roles and mismatches, then compare a constructed candidate against a simpler alternative; measure feasibility/usefulness rather than visual similarity."
+        }
+      },
+      {
+        "raw_index": 76,
+        "id": "VIS-P03__TO__KM-P11",
+        "code": "U-MODEL",
+        "before": {
+          "id": "VK-03-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P11",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "Human graphical-perception findings cannot establish that an agent will use a retrieved visual experience correctly.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      },
+      {
+        "raw_index": 77,
+        "id": "KM-P11__TO__VIS-P03",
+        "code": "N",
+        "before": {
+          "id": "KV-03-11",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P11",
+          "target": "VIS-P03",
+          "code": "N",
+          "state": "EXAMINED_NO_DIRECT_MATERIAL_RELATION_AT_SCOPE",
+          "source_output_interface": [
+            "Selected guidance",
+            "Bounded utility/interference estimate",
+            "Policy revision candidate"
+          ],
+          "receiving_inputs": [
+            "quantities and scale",
+            "required comparison",
+            "reader/display characteristics"
+          ],
+          "receiving_operation_and_consequence": "VIS-P03 needs a specified quantitative comparison, scale and reader/display characteristics to use its encoding evidence. No such visual comparison or localized perceptual observation is supplied by the generic memory-selection output; utility may change through retrieval or reasoning without visual extraction.",
+          "guard": "This N is limited to the current generic technical-memory output without an identified visual extraction task.",
+          "independent_premises": [
+            "A separate matched visual-input study would be needed; the reason is missing operative content, not failure to prove the whole perception predicate.",
+            "No end-to-end gain is inferred from admission as a partial input.",
+            "Both original canonical scope, costs and authority boundaries remain binding."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "target_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "reentry": "Reopen if the actual selected experience specifies a quantitative chart and the receiving task/reader/display, or if errors are localized to the relevant visual operation.",
+          "shared_question_and_context": "Can a generic agent-memory selection result supply a quantitative perceptual operand for VIS-P03?",
+          "qualified_source_operand": "The current KM-P11 output is selected guidance or aggregate/subset downstream utility under a technical memory configuration.",
+          "nontrigger": "Reopen if the actual selected experience specifies a quantitative chart and the receiving task/reader/display, or if errors are localized to the relevant visual operation.",
+          "premises_supplied": "The current KM-P11 output is selected guidance or aggregate/subset downstream utility under a technical memory configuration.",
+          "screening_revision": {
+            "version": "v2",
+            "previous_code": "N",
+            "previous_rationale": "Technical experience selection is not evidence for a human graphical-perception effect.",
+            "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+          },
+          "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+          "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+          "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent."
+        }
+      },
+      {
+        "raw_index": 78,
+        "id": "VIS-P03__TO__KM-P12",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-03-12",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P12",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Workplace traces and AI suggestions",
+            "Worker action/discretion",
+            "Outcome and availability data"
+          ],
+          "receiving_operation_and_consequence": "Accurate reading during assistance does not demonstrate that a worker learns a durable unsupported capability.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 80,
+        "id": "VIS-P03__TO__KM-P13",
+        "code": "U-BOUNDARY",
+        "before": {
+          "id": "VK-03-13",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P03",
+          "target": "KM-P13",
+          "code": "U-BOUNDARY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate lower-error encoding"
+          ],
+          "receiving_inputs": [
+            "Local knowledge/ends",
+            "Shared manipulable representation",
+            "Differences/dependencies"
+          ],
+          "receiving_operation_and_consequence": "Precision can help compare a numeric dependency, but shared feasibility and competing interests require additional criteria and action.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S03",
+              "VIS-S10"
+            ],
+            "target_records": [
+              "KM-S24",
+              "KM-S12",
+              "KM-S13"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Elicit both local criteria, then test whether accurate accessible representation changes joint feasible action relative to a simpler shared object; authority and incompatible goals remain separate."
+        }
+      },
+      {
+        "raw_index": 84,
+        "id": "VIS-P04__TO__KM-P01",
+        "code": "U-RECOVERY",
+        "before": {
+          "id": "VK-04-01",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P04",
+          "target": "KM-P01",
+          "code": "U-RECOVERY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reduced search/recomputation opportunities",
+            "candidate discoveries"
+          ],
+          "receiving_inputs": [
+            "Past decision/action record",
+            "Bearer/access information",
+            "Current question and context"
+          ],
+          "receiving_operation_and_consequence": "Organizing relations can aid reconstruction after retrieval, but does not establish that a historical contribution remains available or usable.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S04"
+            ],
+            "target_records": [
+              "KM-S01",
+              "KM-S10",
+              "KM-S18"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Conduct a bounded receiving attempt that checks availability, accessible reconstruction, interpretation and justified current use separately; compare a compact note/source route."
+        }
+      },
+      {
+        "raw_index": 104,
+        "id": "VIS-P04__TO__KM-P11",
+        "code": "U-MODEL",
+        "before": {
+          "id": "VK-04-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P04",
+          "target": "KM-P11",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reduced search/recomputation opportunities",
+            "candidate discoveries"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "A human external-inference mechanism may not be available to the receiving model; actual versioned memory use must be tested.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S04"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      },
+      {
+        "raw_index": 105,
+        "id": "KM-P11__TO__VIS-P04",
+        "code": "U-MODEL",
+        "before": {
+          "id": "KV-04-11",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P11",
+          "target": "VIS-P04",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Selected guidance",
+            "Bounded utility/interference estimate",
+            "Policy revision candidate"
+          ],
+          "receiving_inputs": [
+            "same facts",
+            "inference rules",
+            "indexing/layout"
+          ],
+          "receiving_operation_and_consequence": "Selected agent guidance might support external inference, but the relevant operation must be established for the actual model/input mode.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "target_records": [
+              "VIS-S04"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      },
+      {
+        "raw_index": 106,
+        "id": "VIS-P04__TO__KM-P12",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-04-12",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P04",
+          "target": "KM-P12",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reduced search/recomputation opportunities",
+            "candidate discoveries"
+          ],
+          "receiving_inputs": [
+            "Workplace traces and AI suggestions",
+            "Worker action/discretion",
+            "Outcome and availability data"
+          ],
+          "receiving_operation_and_consequence": "External support can improve on-tool inference without changing the worker's unaided capability.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S04"
+            ],
+            "target_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 107,
+        "id": "KM-P12__TO__VIS-P04",
+        "code": "U-SKILL",
+        "before": {
+          "id": "KV-04-12",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P12",
+          "target": "VIS-P04",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Scoped assistance effect",
+            "Separate learning hypothesis/evidence"
+          ],
+          "receiving_inputs": [
+            "same facts",
+            "inference rules",
+            "indexing/layout"
+          ],
+          "receiving_operation_and_consequence": "An assistance effect does not establish that the external representation changed the worker's unaided inference operations.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "target_records": [
+              "VIS-S04"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 114,
+        "id": "VIS-P05__TO__KM-P02",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-05-02",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P05",
+          "target": "KM-P02",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reachable alternative views",
+            "new or revised questions"
+          ],
+          "receiving_inputs": [
+            "Articulated account",
+            "Relevant examples/practice environment",
+            "Receiver prior capability"
+          ],
+          "receiving_operation_and_consequence": "Interactive practice may teach useful distinctions, but exploration success with assistance does not prove learned skill.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S06",
+              "VIS-S11",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S03",
+              "KM-S04",
+              "KM-S05",
+              "KM-S02"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 120,
+        "id": "VIS-P05__TO__KM-P05",
+        "code": "U-ROUTE",
+        "before": {
+          "id": "VK-05-05",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P05",
+          "target": "KM-P05",
+          "code": "U-ROUTE",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reachable alternative views",
+            "new or revised questions"
+          ],
+          "receiving_inputs": [
+            "Problem/topic",
+            "Expertise/source directory",
+            "Availability and communication/retrieval route"
+          ],
+          "receiving_operation_and_consequence": "Interactive search may reduce directory navigation work but may add goal-formation cost or disrupt an established expertise arrangement.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S06",
+              "VIS-S11",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption."
+        }
+      },
+      {
+        "raw_index": 122,
+        "id": "VIS-P05__TO__KM-P06",
+        "code": "U-TRANSFER",
+        "before": {
+          "id": "VK-05-06",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P05",
+          "target": "KM-P06",
+          "code": "U-TRANSFER",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reachable alternative views",
+            "new or revised questions"
+          ],
+          "receiving_inputs": [
+            "Source practice/rationale",
+            "Recipient resources",
+            "Local goals/conditions"
+          ],
+          "receiving_operation_and_consequence": "Exploration can reveal context but cannot supply every missing recipient skill or source relationship; test local application.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S06",
+              "VIS-S11",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S12",
+              "KM-S13"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost."
+        }
+      },
+      {
+        "raw_index": 132,
+        "id": "VIS-P05__TO__KM-P11",
+        "code": "U-MODEL",
+        "before": {
+          "id": "VK-05-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P05",
+          "target": "KM-P11",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reachable alternative views",
+            "new or revised questions"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "Whether added exploration controls improve agent experience selection depends on the actual model, tool loop and context cost.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S06",
+              "VIS-S11",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      },
+      {
+        "raw_index": 134,
+        "id": "VIS-P05__TO__KM-P12",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-05-12",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P05",
+          "target": "KM-P12",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "reachable alternative views",
+            "new or revised questions"
+          ],
+          "receiving_inputs": [
+            "Workplace traces and AI suggestions",
+            "Worker action/discretion",
+            "Outcome and availability data"
+          ],
+          "receiving_operation_and_consequence": "Assisted interactive performance is distinct from durable learning after the tool is withdrawn.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S06",
+              "VIS-S11",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 148,
+        "id": "VIS-P06__TO__KM-P05",
+        "code": "U-UNCERTAINTY",
+        "before": {
+          "id": "VK-06-05",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P06",
+          "target": "KM-P05",
+          "code": "U-UNCERTAINTY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "conditional probability/range/unknown interpretation"
+          ],
+          "receiving_inputs": [
+            "Problem/topic",
+            "Expertise/source directory",
+            "Availability and communication/retrieval route"
+          ],
+          "receiving_operation_and_consequence": "A probability display may help expertise selection only if reliable route/competence uncertainty is available and relevant to the routing decision.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S15",
+              "VIS-S16",
+              "VIS-S19"
+            ],
+            "target_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Validate the proposed uncertainty estimate or confidence calibration, show it can change a defined decision, then test resulting selections/curation against a baseline and count errors/cost."
+        }
+      },
+      {
+        "raw_index": 149,
+        "id": "KM-P05__TO__VIS-P06",
+        "code": "U-UNCERTAINTY",
+        "before": {
+          "id": "KV-06-05",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P05",
+          "target": "VIS-P06",
+          "code": "U-UNCERTAINTY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Selected contribution/contact",
+            "Route performance evidence"
+          ],
+          "receiving_inputs": [
+            "uncertainty model",
+            "dependence",
+            "task threshold"
+          ],
+          "receiving_operation_and_consequence": "Observed route reliability may support uncertainty estimates only with adequate data and a matching future routing context.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "target_records": [
+              "VIS-S15",
+              "VIS-S16",
+              "VIS-S19"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Validate the proposed uncertainty estimate or confidence calibration, show it can change a defined decision, then test resulting selections/curation against a baseline and count errors/cost."
+        }
+      },
+      {
+        "raw_index": 160,
+        "id": "VIS-P06__TO__KM-P11",
+        "code": "U-UNCERTAINTY",
+        "before": {
+          "id": "VK-06-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P06",
+          "target": "KM-P11",
+          "code": "U-UNCERTAINTY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "conditional probability/range/unknown interpretation"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "Displaying a judge's confidence will help memory curation only if that confidence is calibrated and causally informative for downstream outcomes.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S15",
+              "VIS-S16",
+              "VIS-S19"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Validate the proposed uncertainty estimate or confidence calibration, show it can change a defined decision, then test resulting selections/curation against a baseline and count errors/cost."
+        }
+      },
+      {
+        "raw_index": 224,
+        "id": "VIS-P09__TO__KM-P01",
+        "code": "U-RECOVERY",
+        "before": {
+          "id": "VK-09-01",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P01",
+          "code": "U-RECOVERY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Past decision/action record",
+            "Bearer/access information",
+            "Current question and context"
+          ],
+          "receiving_operation_and_consequence": "Accessible presentation may remove one recovery barrier but does not create a durable access path or prove appropriate use.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S01",
+              "KM-S10",
+              "KM-S18"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Conduct a bounded receiving attempt that checks availability, accessible reconstruction, interpretation and justified current use separately; compare a compact note/source route."
+        }
+      },
+      {
+        "raw_index": 225,
+        "id": "KM-P01__TO__VIS-P09",
+        "code": "U-RECOVERY",
+        "before": {
+          "id": "KV-09-01",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P01",
+          "target": "VIS-P09",
+          "code": "U-RECOVERY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "Recoverable historical contribution",
+            "Explicit gap between availability and current usability"
+          ],
+          "receiving_inputs": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "receiving_operation_and_consequence": "A recoverable content route may still be inaccessible to the intended reader; modality-specific use must be tested.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S01",
+              "KM-S10",
+              "KM-S18"
+            ],
+            "target_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Conduct a bounded receiving attempt that checks availability, accessible reconstruction, interpretation and justified current use separately; compare a compact note/source route."
+        }
+      },
+      {
+        "raw_index": 226,
+        "id": "VIS-P09__TO__KM-P02",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-09-02",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P02",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Articulated account",
+            "Relevant examples/practice environment",
+            "Receiver prior capability"
+          ],
+          "receiving_operation_and_consequence": "Independent access to an explanation is distinct from acquired ability to enact it under variation.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S03",
+              "KM-S04",
+              "KM-S05",
+              "KM-S02"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 228,
+        "id": "VIS-P09__TO__KM-P03",
+        "code": "U-SOCIAL",
+        "before": {
+          "id": "VK-09-03",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P03",
+          "code": "U-SOCIAL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Experience and observations",
+            "Existing concepts/materials",
+            "Unresolved problem or opportunity"
+          ],
+          "receiving_operation_and_consequence": "Broader participation may supply new experience to inquiry, but accessible operations alone do not establish knowledge creation.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S02",
+              "KM-S04",
+              "KM-S05",
+              "KM-S06",
+              "KM-S07"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify which previously excluded observations or operations become available, then compare candidate/test quality under matched inquiry opportunities; access alone is not knowledge creation."
+        }
+      },
+      {
+        "raw_index": 232,
+        "id": "VIS-P09__TO__KM-P05",
+        "code": "U-ROUTE",
+        "before": {
+          "id": "VK-09-05",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P05",
+          "code": "U-ROUTE",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Problem/topic",
+            "Expertise/source directory",
+            "Availability and communication/retrieval route"
+          ],
+          "receiving_operation_and_consequence": "An accessible expertise map may help locate a source but does not establish source reliability or coordinated task performance.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S10",
+              "KM-S11",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the existing routing arrangement with the proposed representational aid under matched source availability and task opportunities; assess reached expertise and downstream result, including disruption."
+        }
+      },
+      {
+        "raw_index": 234,
+        "id": "VIS-P09__TO__KM-P06",
+        "code": "U-TRANSFER",
+        "before": {
+          "id": "VK-09-06",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P06",
+          "code": "U-TRANSFER",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Source practice/rationale",
+            "Recipient resources",
+            "Local goals/conditions"
+          ],
+          "receiving_operation_and_consequence": "Accessible inquiry can be a missing complement; successful local application still depends on other capacities and conditions.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S12",
+              "KM-S13"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Identify a specific visual/interpretive bottleneck, hold source information and opportunity constant, then test recipient-side application and missing complements; report local failures and total adaptation cost."
+        }
+      },
+      {
+        "raw_index": 236,
+        "id": "VIS-P09__TO__KM-P07",
+        "code": "U-SOCIAL",
+        "before": {
+          "id": "VK-09-07",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P07",
+          "code": "U-SOCIAL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Anomalous observations",
+            "Different experiential accounts",
+            "Shared test opportunities"
+          ],
+          "receiving_operation_and_consequence": "Accessible exploration may permit excluded participants to contribute observations, but collective diagnostic improvement requires a joint test.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S08",
+              "KM-S05"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify which previously excluded observations or operations become available, then compare candidate/test quality under matched inquiry opportunities; access alone is not knowledge creation."
+        }
+      },
+      {
+        "raw_index": 240,
+        "id": "VIS-P09__TO__KM-P09",
+        "code": "U-ANALOGY",
+        "before": {
+          "id": "VK-09-09",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P09",
+          "code": "U-ANALOGY",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Prior solutions from distinct contexts",
+            "Current problem/constraints",
+            "Mechanism mappings"
+          ],
+          "receiving_operation_and_consequence": "Accessible relations may enable a recipient to inspect a mechanism mapping; improved recombination needs a separate construction test.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S17",
+              "KM-S05",
+              "KM-S12"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify source-target roles and mismatches, then compare a constructed candidate against a simpler alternative; measure feasibility/usefulness rather than visual similarity."
+        }
+      },
+      {
+        "raw_index": 244,
+        "id": "VIS-P09__TO__KM-P11",
+        "code": "N",
+        "before": {
+          "id": "VK-09-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P11",
+          "code": "N",
+          "state": "EXAMINED_NO_DIRECT_MATERIAL_RELATION_AT_SCOPE",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "KM-P11 consumes machine experience units, a retriever/evaluator configuration and agent task outcomes/costs. The declared output is not a machine experience unit, selection rule or agent outcome; a human-curation/translation step would be an additional mechanism not supplied by this pair.",
+          "guard": "The current scope is direct human accessible use versus agent memory selection, with no specified translation pipeline.",
+          "independent_premises": [
+            "Different bearer and missing output-to-input transformation justify this N; lack of an end-to-end gain alone would not.",
+            "No end-to-end gain is inferred from admission as a partial input.",
+            "Both original canonical scope, costs and authority boundaries remain binding."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "reentry": "Reopen if a concrete human-to-memory production operation is specified, including what content is produced and how the agent receives it.",
+          "shared_question_and_context": "Does human accessible exploration directly supply the agent-memory operands in KM-P11?",
+          "qualified_source_operand": "Human-facing accessible exploration and qualified understanding.",
+          "nontrigger": "Reopen if a concrete human-to-memory production operation is specified, including what content is produced and how the agent receives it.",
+          "premises_supplied": "Human-facing accessible exploration and qualified understanding.",
+          "screening_revision": {
+            "version": "v2",
+            "previous_code": "N",
+            "previous_rationale": "Human screen-reader usability is a different bearer from an agent's memory retrieval and context processing.",
+            "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+          },
+          "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+          "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+          "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent."
+        }
+      },
+      {
+        "raw_index": 245,
+        "id": "KM-P11__TO__VIS-P09",
+        "code": "N",
+        "before": {
+          "id": "KV-09-11",
+          "direction": "KM_TO_VIS",
+          "source": "KM-P11",
+          "target": "VIS-P09",
+          "code": "N",
+          "state": "EXAMINED_NO_DIRECT_MATERIAL_RELATION_AT_SCOPE",
+          "source_output_interface": [
+            "Selected guidance",
+            "Bounded utility/interference estimate",
+            "Policy revision candidate"
+          ],
+          "receiving_inputs": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "receiving_operation_and_consequence": "VIS-P09 consumes human reader modality/expertise and required accessible operations. No human modality requirement or nonvisual operation is identified by the generic memory-selection output; generating one would require an additional specified receiving transformation.",
+          "guard": "The current KM-P11 scope is technical memory selection, without a human accessibility-producing task.",
+          "independent_premises": [
+            "Human access and independent use remain separate; the missing native operand, not absence of proven usability, is the negative basis.",
+            "No end-to-end gain is inferred from admission as a partial input.",
+            "Both original canonical scope, costs and authority boundaries remain binding."
+          ],
+          "evidence": {
+            "source_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "target_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "reentry": "Reopen for an actual accessibility assistant whose selected experience contains relevant human operation requirements or a tested accessible artifact.",
+          "shared_question_and_context": "Does an agent-memory selection output directly supply accessible human analytical agency?",
+          "qualified_source_operand": "Selected machine guidance or bounded agent utility/interference estimates.",
+          "nontrigger": "Reopen for an actual accessibility assistant whose selected experience contains relevant human operation requirements or a tested accessible artifact.",
+          "premises_supplied": "Selected machine guidance or bounded agent utility/interference estimates.",
+          "screening_revision": {
+            "version": "v2",
+            "previous_code": "N",
+            "previous_rationale": "Agent memory compatibility does not establish human screen-reader usability.",
+            "basis": "All 45 negatives re-screened under partial-input admission, Scientific Standards §§4.1 and 5."
+          },
+          "costs": "Contribution acquisition, interpretation, representation or practice burden remains part of the source and receiving canonical cost profiles; no measured saving is asserted.",
+          "currentness_and_authority": "Author re-screen as of 2026-12-06; no independent qualification or authority to act. Exact canonical input snapshots unchanged.",
+          "attribute_predicate_correspondence": "The qualified source operand is used by the named receiving operation above; its other required inputs and assessment outcome remain independent."
+        }
+      },
+      {
+        "raw_index": 246,
+        "id": "VIS-P09__TO__KM-P12",
+        "code": "U-SKILL",
+        "before": {
+          "id": "VK-09-12",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P09",
+          "target": "KM-P12",
+          "code": "U-SKILL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "accessible exploration and qualified understanding"
+          ],
+          "receiving_inputs": [
+            "Workplace traces and AI suggestions",
+            "Worker action/discretion",
+            "Outcome and availability data"
+          ],
+          "receiving_operation_and_consequence": "Accessible live assistance can support performance without establishing durable learning after assistance withdrawal.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S20",
+              "VIS-S21",
+              "VIS-S26"
+            ],
+            "target_records": [
+              "KM-S20",
+              "KM-S25"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Compare the same receiver/task with an information-equivalent simpler aid; assess immediate enactment and a changed or unsupported task separately, including quality and training cost."
+        }
+      },
+      {
+        "raw_index": 266,
+        "id": "VIS-P10__TO__KM-P08",
+        "code": "U-MODEL",
+        "before": {
+          "id": "VK-10-08",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P10",
+          "target": "KM-P08",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "justified transfer bound or new evidence need"
+          ],
+          "receiving_inputs": [
+            "Current solution/code",
+            "Alternative candidates",
+            "Feedback and resource horizon"
+          ],
+          "receiving_operation_and_consequence": "Applying human search/convergence arguments to an agent loop needs its own versioned horizon, feedback and task-shift test.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S04",
+              "VIS-S10",
+              "VIS-S22",
+              "VIS-S23",
+              "VIS-S24",
+              "VIS-S27",
+              "VIS-S28",
+              "VIS-S29"
+            ],
+            "target_records": [
+              "KM-S15",
+              "KM-S12"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      },
+      {
+        "raw_index": 300,
+        "id": "VIS-P11__TO__KM-P11",
+        "code": "U-MODEL",
+        "before": {
+          "id": "VK-11-11",
+          "direction": "VIS_TO_KM",
+          "source": "VIS-P11",
+          "target": "KM-P11",
+          "code": "U-MODEL",
+          "state": "UNRESOLVED_CONDITIONAL_GAIN",
+          "source_output_interface": [
+            "candidate anomaly or improved abstraction"
+          ],
+          "receiving_inputs": [
+            "Query–trajectory or abstract experience",
+            "Retrieval/evaluation configuration",
+            "Task outcomes and costs"
+          ],
+          "receiving_operation_and_consequence": "Whether alternative visual views improve an agent's selected experience under shift needs a matched versioned task experiment.",
+          "guard": "The specific source object named in the rationale must actually bear on the target operation in a common task/context; both canonical applicability profiles remain binding. A hypothetical chart added to unrelated work does not create a relation.",
+          "independent_premises": [
+            "Truth and adequacy of source evidence remain separate from representation.",
+            "Receiver capability, opportunity and authority are not supplied by a readable artifact.",
+            "No combined causal gain is established by this pair classification."
+          ],
+          "evidence": {
+            "source_records": [
+              "VIS-S02",
+              "VIS-S07"
+            ],
+            "target_records": [
+              "KM-S21",
+              "KM-S22",
+              "KM-S23"
+            ],
+            "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+          },
+          "limits": "Preserve both records’ adverse cases, costs and evidence ceilings. Reversed direction has its own separately authored slot.",
+          "discriminator": "Specify model/version, input modality, tools, tasks and budget; run paired or held-out receiving comparisons including task shift, baseline errors and total cost. Human evidence is not the missing trial."
+        }
+      }
+    ]
+  },
+  "additional_same_cause_root_dispositions": [
+    {
+      "id": "VIS-P01__TO__KM-P02",
+      "raw_index": 2,
+      "before_code": "U-SKILL",
+      "after_code": "M-E",
+      "root_reason": "Receive the explicit rule and contrasting interpretation as an articulated worked example for KM-P02. It makes the distinction to practice concrete; no human enactment under variation or articulation benefit is asserted.",
+      "evidence_reused": "VIS-X04"
+    },
+    {
+      "id": "VIS-P04__TO__KM-P01",
+      "raw_index": 84,
+      "before_code": "U-RECOVERY",
+      "after_code": "M-E",
+      "root_reason": "KM-P01 can reconstruct why the retained schedule example was classified inconsistent by joining the stored prerequisite and dependent times under the stored predicate. This supplies a specific interpretation step, without guaranteeing continued source availability, truth or current applicability.",
+      "evidence_reused": "VIS-X04"
+    },
+    {
+      "id": "VIS-P05__TO__KM-P02",
+      "raw_index": 114,
+      "before_code": "U-SKILL",
+      "after_code": "M-E",
+      "root_reason": "The explicit filter/compare operation supplies a worked example for practicing the distinction between selected-view and all-observation claims. KM-P02 receives the example and rule, not evidence of acquired or durable skill.",
+      "evidence_reused": "VIS-X05"
+    },
+    {
+      "id": "VIS-P01__TO__KM-P06",
+      "raw_index": 10,
+      "before_code": "U-TRANSFER",
+      "after_code": "U-TRANSFER",
+      "root_reason": "A meaning-preserving display is a possible transfer aid, but this record has no selected source practice/rationale and recipient-side missing distinction to bind to that display. The unresolved question is this specific interpretation interface, not whether the display supplies all capabilities, relationships or local complements.",
+      "evidence_reused": null
+    },
+    {
+      "id": "KM-P05__TO__VIS-P02",
+      "raw_index": 37,
+      "before_code": "U-ROUTE",
+      "after_code": "U-ROUTE",
+      "root_reason": "A routed expert identity or coordination plan does not itself contain the domain observation or task description consumed by VIS-P02. No reached substantive expert contribution is identified here. This missing content, rather than lack of a successful whole abstraction, keeps the bridge unresolved.",
+      "evidence_reused": null
+    },
+    {
+      "id": "VIS-P05__TO__KM-P05",
+      "raw_index": 120,
+      "before_code": "U-ROUTE",
+      "after_code": "U-ROUTE",
+      "root_reason": "This cell has no selected expertise directory, query and interactive operation that exposes the required topic-to-source association. Its prior cost/coordination concerns do not exclude a useful partial selection operation; the present missing common directory operation is the unresolved bridge.",
+      "evidence_reused": null
+    },
+    {
+      "id": "VIS-P05__TO__KM-P06",
+      "raw_index": 122,
+      "before_code": "U-TRANSFER",
+      "after_code": "U-TRANSFER",
+      "root_reason": "No particular source practice/rationale, receiving context gap and permitted exploration operation are jointly specified. Exploration may generate an inquiry candidate, but the concrete context operand for this transfer has not been identified. Missing whole-recipient skills or relationships are independent questions, not the rejection reason.",
+      "evidence_reused": null
+    }
+  ],
+  "outside_VIS_KM_negative_unknown_screen": [
+    {
+      "id": "C-P01__TO__KM-P12",
+      "index_v2": 24,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A transferable conditional lesson could improve assisted workplace action, but the private reuse construction does not establish an assistance or durable-learning effect in workers.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retained explicitly selected assistance/learning/memory or interactive receiving effect; original finite construction supplies no observation or missing specified receiving mechanism for that claim."
+    },
+    {
+      "id": "C-P01__TO__VIS-P05",
+      "index_v2": 31,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Selecting among many contextualized lessons could benefit from interactive exploration, but the finite reuse construction needs only a short fixed comparison and establishes no additional interactive contribution.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retained explicitly selected assistance/learning/memory or interactive receiving effect; original finite construction supplies no observation or missing specified receiving mechanism for that claim."
+    },
+    {
+      "id": "C-P02__TO__KM-P11",
+      "index_v2": 62,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A representation-generated lesson may become useful trajectory guidance, but its effect on action under task shift needs a specified memory-selection trial.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retained explicitly selected assistance/learning/memory or interactive receiving effect; original finite construction supplies no observation or missing specified receiving mechanism for that claim."
+    },
+    {
+      "id": "C-P02__TO__KM-P12",
+      "index_v2": 63,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Making a useful distinction available could support assisted action, but neither durable human learning nor its causal representation mechanism was tested here.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retained explicitly selected assistance/learning/memory or interactive receiving effect; original finite construction supplies no observation or missing specified receiving mechanism for that claim."
+    },
+    {
+      "id": "C-P02__TO__VIS-P03",
+      "index_v2": 68,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "MATERIAL_RELATION",
+      "examined_rationale": "A new decision distinction can create a quantitative extraction task, but the reframing claim supplies no empirical ranking of encodings for that reader.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Corrected: existing C-W01 quantitative task input is material without an empirical channel ranking."
+    },
+    {
+      "id": "C-P03__TO__KM-P12",
+      "index_v2": 102,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Retention of AI-generated work lessons could affect human learning or dependency, but the economic finite model supplies no workplace persistence measurement.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retained explicitly selected assistance/learning/memory or interactive receiving effect; original finite construction supplies no observation or missing specified receiving mechanism for that claim."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P01",
+      "index_v2": 424,
+      "before_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "after_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "examined_rationale": "No actual self-design output specifies a visual relation mapping; hypothetical plotting is outside the declared mechanism.",
+      "examined_discriminator": "A real visual candidate or exploratory state is produced and the relevant semantic mapping, task abstraction, uncertainty model or record state becomes available.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P02",
+      "index_v2": 425,
+      "before_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "after_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "examined_rationale": "No implemented AI design process supplies an observed domain/task abstraction here.",
+      "examined_discriminator": "A real visual candidate or exploratory state is produced and the relevant semantic mapping, task abstraction, uncertainty model or record state becomes available.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P03",
+      "index_v2": 426,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether AI-generated changes improve a population-specific encoding is unresolved; no generator/reader comparison was performed.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P04",
+      "index_v2": 427,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether a bounded AI generator can produce an information-equivalent external representation whose indexing or layout reduces a specified reader’s search or recomputation is unresolved; neither the generated candidate nor the reader effect was observed here.",
+      "examined_discriminator": "Fix the generator version, source facts, allowed inference rules and reader operations; compare the generated indexing/layout with a sufficient information-equivalent baseline. Observe search/recomputation, errors and total construction/receiving costs without supplying extra facts or attempts.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P05",
+      "index_v2": 428,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether a bounded AI generator can construct a visual interaction policy whose permitted operations improve a specified reader’s exploration enough to repay their added cost is unresolved; this is distinct from using views to help the generator itself.",
+      "examined_discriminator": "Fix data, reader goals, available facts and permissions; compare an actually generated interactive interface with a sufficient static or direct alternative. Measure correct useful exploration, training, interaction, construction and maintenance burden with matched opportunities.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P06",
+      "index_v2": 429,
+      "before_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "after_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "examined_rationale": "No self-design scaffold supplies a valid uncertainty distribution or visual calibration result.",
+      "examined_discriminator": "A real visual candidate or exploratory state is produced and the relevant semantic mapping, task abstraction, uncertainty model or record state becomes available.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P09",
+      "index_v2": 432,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether AI-assisted construction improves accessible reader operations requires actual artifacts and intended-reader study.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P11",
+      "index_v2": 434,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether a bounded AI generator can supply an alternative summary or representation that lets a specified receiver diagnose a task-relevant inadequacy in an existing model is unresolved; no candidate representation or confirmed diagnostic result was observed here.",
+      "examined_discriminator": "Fix the observations, model, task and allowed evidence; receive an actual generated alternative representation and compare it with a sufficient existing one. Check whether the receiver identifies a real model inadequacy against an independent criterion, preserving false discoveries, unchanged adequate cases and total costs.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "DSR-P11__TO__VIS-P12",
+      "index_v2": 435,
+      "before_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "after_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "examined_rationale": "No realized exploratory view state exists to recover; a proposed log is not a reconstruction result.",
+      "examined_discriminator": "A real visual candidate or exploratory state is produced and the relevant semantic mapping, task abstraction, uncertainty model or record state becomes available.",
+      "author_disposition": "Retained specified missing generator artifact/operation or comparative reader effect; no concrete omitted partial source output identified by this cause screen."
+    },
+    {
+      "id": "KM-P01__TO__DSR-P11",
+      "index_v2": 449,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether recovered historical material economically improves an AI design generator is unestablished without a specific trial and compatible generator context.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P02__TO__DSR-P11",
+      "index_v2": 475,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether human subsidiary knowing has the relevant analogue in a design generator is unresolved; linguistic performance does not settle it.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P03__TO__DSR-P11",
+      "index_v2": 501,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Human organizational creation mechanisms suggest generator variants but do not establish economical or faithful AI self-design.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P04__TO__DSR-P11",
+      "index_v2": 527,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Packaging that helps human reusers may help an AI generator, but the compatible representation and net effect require a bounded technical trial.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P05__TO__DSR-P11",
+      "index_v2": 553,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "An agent-source directory may support design, but human coordination mechanisms and the actual AI-design gain cannot be inferred from the analogy.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P06__TO__DSR-P11",
+      "index_v2": 579,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Human absorption and relationship constructs do not establish a design agent's ability to assimilate or apply a prescription.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P07__TO__DSR-P11",
+      "index_v2": 605,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Multiple generated narratives are not a human community of practice; whether they improve AI design depends on grounding and error dependence.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P08__TO__DSR-P11",
+      "index_v2": 631,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "March's human organizational-code mechanism does not establish the exploration dynamics or capability of an AI design generator.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P10__TO__DSR-P11",
+      "index_v2": 683,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Organizational unlearning does not establish how a self-designing agent should modify memory or parameters; the concrete carrier matters.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "KM-P13__TO__DSR-P11",
+      "index_v2": 761,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A technical generator can process represented constraints, but unresolved human interests and negotiation cannot be assumed faithfully transferred to autonomous design.",
+      "examined_discriminator": "Specify the versioned generator/receiver and actual operation; compare the named source input against a sufficient alternative with matched task, facts, tools and effort. Observe the claimed outcome, changed-premise failures and total burden. Proposed test, not performed.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "VIS-P03__TO__C-P01",
+      "index_v2": 856,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A candidate lower-error encoding could reduce receiving mistakes in a numerical reuse task, but no actual encoding/reader comparison in this packet establishes that effect.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retain U for the explicitly selected comparative reduction in reuse error. No occurrence or improvement is inferred. A candidate may remain an inquiry alternative; this U must not be read as denying all possible partial inputs."
+    },
+    {
+      "id": "VIS-P03__TO__C-P03",
+      "index_v2": 858,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A lower-error encoding might reduce repeated receiving burden, but candidate encoding alone does not establish total benefit or a worthwhile retention horizon.",
+      "examined_discriminator": "A specified receiving task, equal-information sufficient alternative and actual outcome/cost comparison for the named effect; fixed tasks do not require an unnecessary interface",
+      "author_disposition": "Retain U for repeated burden/retention-horizon improvement; the rationale explicitly states candidate insufficiency for that stronger effect. Do not erase candidate inquiry role."
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P02",
+      "index_v2": 860,
+      "before_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "after_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "examined_rationale": "A merely candidate lower-error encoding does not itself revise a problem or supply constructive feedback about the objective.",
+      "examined_discriminator": "A changed encoding yields a concrete surprising consequence or new problem distinction, rather than merely an untested alternative.",
+      "author_disposition": "Retain N within the specifically untested-candidate/no-surprise problem-revision scope. Newly received counterevidence or a changed problem distinction reopens it; no inference that candidates cannot inform design generally."
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P09",
+      "index_v2": 867,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A lower-error quantitative encoding may reduce errors when a receiver inspects numerical evidence in a rationale, but transfer to reconstructing the full qualified argument is untested.",
+      "examined_discriminator": "Compare the same numerical rationale under encoding alternatives with actual receivers, measuring reconstruction of qualifications and total burden.",
+      "author_disposition": "Retain U for improved reconstruction of the complete qualified argument. Source-task perception findings do not establish this outcome; candidate inspection aid remains a distinct possible input."
+    },
+    {
+      "id": "VIS-P03__TO__DSR-P11",
+      "index_v2": 869,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether a human encoding advantage becomes a usable AI-design component is unresolved for the unspecified generator/reader.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retain U: no specified generator/reader comparison establishes human-to-AI transfer."
+    },
+    {
+      "id": "VIS-P04__TO__DSR-P11",
+      "index_v2": 897,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether visual external structure lowers this AI designer's search cost is untested; operator correspondence is missing.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "VIS-P05__TO__DSR-P11",
+      "index_v2": 925,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Whether interactive exploration improves AI candidate design requires actual permitted actions, input and a matched trial.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P11",
+      "index_v2": 1037,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "Accessible human operations do not demonstrate that AI-generated changes preserve those operations; an actual artifact/readership test is missing.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    },
+    {
+      "id": "VIS-P11__TO__DSR-P11",
+      "index_v2": 1093,
+      "before_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "after_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "examined_rationale": "A visual diagnostic could supply an AI design hypothesis, but actual uptake and useful correction are unobserved.",
+      "examined_discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+      "author_disposition": "Retained missing actual generator/operator correspondence or selected AI receiving effect; human mechanism/candidate analogy does not instantiate the missing technical bridge."
+    }
+  ],
+  "outside_screen_count": 34,
+  "screen_limit": "All listed negative/unknown rationales and discriminators screened for this cause. This is not a new full primary-source or individual positive-edge qualification.",
+  "current_direction_counts": {
+    "MATERIAL_RELATION": 1068,
+    "UNRESOLVED_AFTER_EXAMINATION": 60,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 8
+  },
+  "unchanged_negative_ids": [
+    "DSR-P11__TO__VIS-P01",
+    "DSR-P11__TO__VIS-P02",
+    "DSR-P11__TO__VIS-P06",
+    "DSR-P11__TO__VIS-P12",
+    "KM-P11__TO__VIS-P03",
+    "KM-P11__TO__VIS-P09",
+    "VIS-P03__TO__DSR-P02",
+    "VIS-P09__TO__KM-P11"
+  ]
+}

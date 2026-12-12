@@ -1,0 +1,2113 @@
+[
+  {
+    "id": "IK:A3:C-P01>A1:DB-15",
+    "source": "A3:C-P01",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/composite/properties.json#/0",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/composite/properties.json#/0",
+    "source_operand": "The source explicitly distinguishes p=P(C) from q=P(E|C), and assumes no incorrect cached answer on the unchanged relevant version in the numerical-error sensitivity.",
+    "source_output": "At supplied p=1/5,q=1/5, error probability is 1/25 and cache cost 3 versus checked 4 and fresh 6; q=1 instead gives cache cost 11. The different loss event can change the policy.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "C-W02 finite reuse model with event C=relevant change and E=numerically incorrect cached answer. Interpretation: Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+    "receiving_operation": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+    "argument": "Positive conditional-error control retained; lifecycle cost coefficients are not themselves event dependence. Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+    "consequence": "At supplied p=1/5,q=1/5, error probability is 1/25 and cache cost 3 versus checked 4 and fresh 6; q=1 instead gives cache cost 11. The different loss event can change the policy.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed.",
+    "independent_premises": "The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed.",
+    "adverse_or_nontrigger": "Changed loss event, check errors, q, p, unchanged error probability or cost horizon requires reconsideration. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Directly use the source three-policy cost table or fresh calculation. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Changed loss event, check errors, q, p, unchanged error probability or cost horizon requires reconsideration.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:C-P01",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:C-P01",
+      "receiver": "A1:DB-15",
+      "operation_kind": "conditional_error",
+      "actual_source_operand": "The source explicitly distinguishes p=P(C) from q=P(E|C), and assumes no incorrect cached answer on the unchanged relevant version in the numerical-error sensitivity.",
+      "carrier": "C-W02 finite reuse model with event C=relevant change and E=numerically incorrect cached answer.",
+      "source_provenance": [
+        "A3:scientific/composite/properties.json#/0",
+        "A3:scientific/composite/study-inputs.json",
+        "A3:scientific/composite/study-results.json#/reuse"
+      ],
+      "interpretation_mapping": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "source_scenario": "moderate_change_low_error",
+        "P_change": "1/5",
+        "P_error_given_change": "1/5",
+        "P_error_and_change": "1/25",
+        "P_error_given_no_change": "0 (independent model premise)",
+        "P_error": "1/25",
+        "conditional_product_requires_independence": false,
+        "costs": {
+          "cache_numerical_error": "3",
+          "checked": "4",
+          "fresh": "6"
+        },
+        "cache_if_q_equals_one": "11",
+        "generalization_if_unchanged_can_err": "P(E)=P(C)P(E|C)+(1-P(C))P(E|not C)",
+        "restriction": "Version change and numerical error are different events; q cannot be silently set to one or treated as an unconditional independent error probability."
+      },
+      "independent_premises": "The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed."
+    },
+    "source_case_model": {
+      "carrier": "C-W02 finite reuse model with event C=relevant change and E=numerically incorrect cached answer.",
+      "actual_source_operand": "The source explicitly distinguishes p=P(C) from q=P(E|C), and assumes no incorrect cached answer on the unchanged relevant version in the numerical-error sensitivity.",
+      "receiving_operation": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+      "result": "At supplied p=1/5,q=1/5, error probability is 1/25 and cache cost 3 versus checked 4 and fresh 6; q=1 instead gives cache cost 11. The different loss event can change the policy.",
+      "independent_premises": "The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed.",
+      "reentry": "Changed loss event, check errors, q, p, unchanged error probability or cost horizon requires reconsideration."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "Positive conditional-error control retained; lifecycle cost coefficients are not themselves event dependence.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:C-P01>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-C-P01",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:C-P01",
+      "receiver": "A1:DB-15",
+      "operation_kind": "conditional_error",
+      "actual_source_operand": "The source explicitly distinguishes p=P(C) from q=P(E|C), and assumes no incorrect cached answer on the unchanged relevant version in the numerical-error sensitivity.",
+      "carrier": "C-W02 finite reuse model with event C=relevant change and E=numerically incorrect cached answer.",
+      "source_provenance": [
+        "A3:scientific/composite/properties.json#/0",
+        "A3:scientific/composite/study-inputs.json",
+        "A3:scientific/composite/study-results.json#/reuse"
+      ],
+      "interpretation_mapping": "Use the conditional product P(E∩C)=P(C)P(E|C), not an independence assumption or substitution q=1. Under the stated unchanged-correct premise, P(E)=pq and numerical-error cache loss is 1+50pq.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "source_scenario": "moderate_change_low_error",
+        "P_change": "1/5",
+        "P_error_given_change": "1/5",
+        "P_error_and_change": "1/25",
+        "P_error_given_no_change": "0 (independent model premise)",
+        "P_error": "1/25",
+        "conditional_product_requires_independence": false,
+        "costs": {
+          "cache_numerical_error": "3",
+          "checked": "4",
+          "fresh": "6"
+        },
+        "cache_if_q_equals_one": "11",
+        "generalization_if_unchanged_can_err": "P(E)=P(C)P(E|C)+(1-P(C))P(E|not C)",
+        "restriction": "Version change and numerical error are different events; q cannot be silently set to one or treated as an unconditional independent error probability."
+      },
+      "independent_premises": "The unchanged-correct assumption, supplied p/q, loss 50, exact check and stable snapshot are independent premises. If unchanged answers can be wrong, add P(E|¬C)(1−p). No conditional independence is presumed."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies a conditional source result and a receiver requirement to preserve or reassess common-event identity. That selects a concrete reuse condition; it does not prove a cost advantage or reuse reliability."
+  },
+  {
+    "id": "IK:A3:C-P03>A1:DB-15",
+    "source": "A3:C-P03",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/composite/properties.json#/2",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/composite/properties.json#/2/bounded_receiving_evidence",
+    "source_operand": "C-P03 explicitly cites the bounded C-W06 receiving evidence: three fresh contexts, eight fixed correlated tasks, one occurrence per format, shared model family and common content/oracle.",
+    "source_output": "There are three response occurrences and 24 criterion judgments, not 24 independent receiver trials. Each form passed 8/8 at the predeclared scope; shared model family and one occurrence per form leave population dependence and general format superiority/equivalence unestablished.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The actual retained C-W06 responses R17, R29 and R43, each scored on fixed criteria A–H by the author. Interpretation: Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+    "receiving_operation": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+    "argument": "Explicit replacement by a distinct native branch. The old break-even/lifecycle output is false as DB-15 evidence and remains preserved in QF02-BEFORE-CONTRACTS.json; its valid cost science is retained at DB-13 and IR-10. Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+    "consequence": "There are three response occurrences and 24 criterion judgments, not 24 independent receiver trials. Each form passed 8/8 at the predeclared scope; shared model family and one occurrence per form leave population dependence and general format superiority/equivalence unestablished.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed.",
+    "independent_premises": "The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed.",
+    "adverse_or_nontrigger": "Actual replication with a defensible design/error model, new receiver type or changed criterion can alter inference; more descriptions of these same responses cannot. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "A three-row table of response IDs, criteria and limitations suffices; ordinary prose remains the observed sufficient cheaper encoded-input comparator. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Actual replication with a defensible design/error model, new receiver type or changed criterion can alter inference; more descriptions of these same responses cannot.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:C-P03",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:C-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "matched_context_roots",
+      "actual_source_operand": "C-P03 explicitly cites the bounded C-W06 receiving evidence: three fresh contexts, eight fixed correlated tasks, one occurrence per format, shared model family and common content/oracle.",
+      "carrier": "The actual retained C-W06 responses R17, R29 and R43, each scored on fixed criteria A–H by the author.",
+      "source_provenance": [
+        "A3:scientific/composite/properties.json#/2/bounded_receiving_evidence",
+        "A3:scientific/composite/matched-receivers/AUTHOR-ASSESSMENT.json",
+        "A3:scientific/composite/matched-receivers/PROTOCOL.json"
+      ],
+      "interpretation_mapping": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "response_vectors": [
+          {
+            "response_root": "R17",
+            "response_sha256": "af78721dc24a2c70e0bfe615a118cc38144b7882cf6e16e6bd284a71a1b59866",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4802
+          },
+          {
+            "response_root": "R29",
+            "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4921
+          },
+          {
+            "response_root": "R43",
+            "response_sha256": "b3cbd48092eb520621a1b0833f9e0e777a954653136f6c019ccedb31876363cd",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 5908
+          }
+        ],
+        "distinct_response_occurrences": 3,
+        "criterion_judgments": 24,
+        "shared_roots": [
+          "common predeclared oracle",
+          "same 17 content atoms",
+          "shared platform/model family"
+        ],
+        "one_occurrence_per_format": true,
+        "conditionally_independent_errors": "NOT_ESTABLISHED",
+        "perfectly_correlated_errors": "NOT_ESTABLISHED",
+        "general_format_effect": "UNIDENTIFIED_BY_THIS_DESIGN",
+        "restriction": "Do not convert twenty-four criterion judgments into twenty-four independent receiver trials; retain three response occurrences and all existing design ceilings.",
+        "independent_reassessment_of_original_scoring": "NOT_PERFORMED"
+      },
+      "independent_premises": "The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed."
+    },
+    "source_case_model": {
+      "carrier": "The actual retained C-W06 responses R17, R29 and R43, each scored on fixed criteria A–H by the author.",
+      "actual_source_operand": "C-P03 explicitly cites the bounded C-W06 receiving evidence: three fresh contexts, eight fixed correlated tasks, one occurrence per format, shared model family and common content/oracle.",
+      "receiving_operation": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+      "result": "There are three response occurrences and 24 criterion judgments, not 24 independent receiver trials. Each form passed 8/8 at the predeclared scope; shared model family and one occurrence per form leave population dependence and general format superiority/equivalence unestablished.",
+      "independent_premises": "The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed.",
+      "reentry": "Actual replication with a defensible design/error model, new receiver type or changed criterion can alter inference; more descriptions of these same responses cannot."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "Explicit replacement by a distinct native branch. The old break-even/lifecycle output is false as DB-15 evidence and remains preserved in QF02-BEFORE-CONTRACTS.json; its valid cost science is retained at DB-13 and IR-10.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:C-P03>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-C-P03",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:C-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "matched_context_roots",
+      "actual_source_operand": "C-P03 explicitly cites the bounded C-W06 receiving evidence: three fresh contexts, eight fixed correlated tasks, one occurrence per format, shared model family and common content/oracle.",
+      "carrier": "The actual retained C-W06 responses R17, R29 and R43, each scored on fixed criteria A–H by the author.",
+      "source_provenance": [
+        "A3:scientific/composite/properties.json#/2/bounded_receiving_evidence",
+        "A3:scientific/composite/matched-receivers/AUTHOR-ASSESSMENT.json",
+        "A3:scientific/composite/matched-receivers/PROTOCOL.json"
+      ],
+      "interpretation_mapping": "Group each A–H score vector by its actual response occurrence; bind the shared oracle/content and model-family qualification before any independent-trial or format-effect inference.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "response_vectors": [
+          {
+            "response_root": "R17",
+            "response_sha256": "af78721dc24a2c70e0bfe615a118cc38144b7882cf6e16e6bd284a71a1b59866",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4802
+          },
+          {
+            "response_root": "R29",
+            "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4921
+          },
+          {
+            "response_root": "R43",
+            "response_sha256": "b3cbd48092eb520621a1b0833f9e0e777a954653136f6c019ccedb31876363cd",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 5908
+          }
+        ],
+        "distinct_response_occurrences": 3,
+        "criterion_judgments": 24,
+        "shared_roots": [
+          "common predeclared oracle",
+          "same 17 content atoms",
+          "shared platform/model family"
+        ],
+        "one_occurrence_per_format": true,
+        "conditionally_independent_errors": "NOT_ESTABLISHED",
+        "perfectly_correlated_errors": "NOT_ESTABLISHED",
+        "general_format_effect": "UNIDENTIFIED_BY_THIS_DESIGN",
+        "restriction": "Do not convert twenty-four criterion judgments into twenty-four independent receiver trials; retain three response occurrences and all existing design ceilings.",
+        "independent_reassessment_of_original_scoring": "NOT_PERFORMED"
+      },
+      "independent_premises": "The preserved author assessment and occurrence receipts are accurately received. Fresh contexts are distinct occurrences, but do not establish independent errors. No new participant run or raw scoring requalification is performed."
+    },
+    "QF02_independent_opposite_reason": "The invalid .96 rule can be excluded from active guidance while the historical calculation and common-root premise are retained. That is a specific renewal input; its real lifecycle value remains unmeasured."
+  },
+  {
+    "id": "IK:A3:DSR-P03>A1:DB-15",
+    "source": "A3:DSR-P03",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/dsr/properties.json#/properties/2",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/dsr/cases.json#DSR-W03",
+    "source_operand": "W03 supplies Y=10−4S and Y=10−4T, both fitted to the identical before/after observations; the software-only discriminator predicts 6 versus 10 and is explicitly unobserved.",
+    "source_output": "Two compatible explanations of one before/after contrast provide no second independent intervention observation; neither causal effect becomes identified by counting model fits.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The two stipulated W03 observations (S,T,Y)=(0,0,10),(1,1,6), and the software/training model fits to those same rows. Interpretation: Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+    "receiving_operation": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+    "argument": "The old intervention-distinction phrase was insufficient. This repaired branch uses the actual shared observations behind the two fitted claims; it does not equate confounding with a calibrated dependence coefficient. Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+    "consequence": "Two compatible explanations of one before/after contrast provide no second independent intervention observation; neither causal effect becomes identified by counting model fits.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent.",
+    "independent_premises": "The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent.",
+    "adverse_or_nontrigger": "A genuinely additional observation, a changed row-to-event map, or an explicitly justified error model would reopen the evidence-combination claim. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Read the two observation rows and the two formulas directly; no provenance platform or new experiment is required for this restriction. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A genuinely additional observation, a changed row-to-event map, or an explicitly justified error model would reopen the evidence-combination claim.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:DSR-P03",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "shared_fit_roots",
+      "actual_source_operand": "W03 supplies Y=10−4S and Y=10−4T, both fitted to the identical before/after observations; the software-only discriminator predicts 6 versus 10 and is explicitly unobserved.",
+      "carrier": "The two stipulated W03 observations (S,T,Y)=(0,0,10),(1,1,6), and the software/training model fits to those same rows.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination"
+      ],
+      "interpretation_mapping": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "fit_claims": [
+          {
+            "model": "model_software",
+            "observation_root": "DSR-W03/observations/0",
+            "prediction": 10,
+            "observed": 10
+          },
+          {
+            "model": "model_training",
+            "observation_root": "DSR-W03/observations/0",
+            "prediction": 10,
+            "observed": 10
+          },
+          {
+            "model": "model_software",
+            "observation_root": "DSR-W03/observations/1",
+            "prediction": 6,
+            "observed": 6
+          },
+          {
+            "model": "model_training",
+            "observation_root": "DSR-W03/observations/1",
+            "prediction": 6,
+            "observed": 6
+          }
+        ],
+        "distinct_observation_roots": 2,
+        "fit_cells": 4,
+        "intervention_contrasts": 1,
+        "unobserved_discriminator": {
+          "model_software": 6,
+          "model_training": 10,
+          "software": 1,
+          "training": 0
+        },
+        "restriction": "Different fitted models of these same rows are not independent intervention observations.",
+        "statistical_independence_of_two_rows": "NOT_ESTABLISHED_BY_ROW_COUNT"
+      },
+      "independent_premises": "The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent."
+    },
+    "source_case_model": {
+      "carrier": "The two stipulated W03 observations (S,T,Y)=(0,0,10),(1,1,6), and the software/training model fits to those same rows.",
+      "actual_source_operand": "W03 supplies Y=10−4S and Y=10−4T, both fitted to the identical before/after observations; the software-only discriminator predicts 6 versus 10 and is explicitly unobserved.",
+      "receiving_operation": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+      "result": "Two compatible explanations of one before/after contrast provide no second independent intervention observation; neither causal effect becomes identified by counting model fits.",
+      "independent_premises": "The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent.",
+      "reentry": "A genuinely additional observation, a changed row-to-event map, or an explicitly justified error model would reopen the evidence-combination claim."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "The old intervention-distinction phrase was insufficient. This repaired branch uses the actual shared observations behind the two fitted claims; it does not equate confounding with a calibrated dependence coefficient.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:DSR-P03>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-DSR-P03",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "shared_fit_roots",
+      "actual_source_operand": "W03 supplies Y=10−4S and Y=10−4T, both fitted to the identical before/after observations; the software-only discriminator predicts 6 versus 10 and is explicitly unobserved.",
+      "carrier": "The two stipulated W03 observations (S,T,Y)=(0,0,10),(1,1,6), and the software/training model fits to those same rows.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination"
+      ],
+      "interpretation_mapping": "Bind each fitted-model statement to the W03 observation array. Group the four model/row fit cells by the two observation rows before treating fits as corroboration; retain the unobserved off-diagonal row as a proposed discriminator.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "fit_claims": [
+          {
+            "model": "model_software",
+            "observation_root": "DSR-W03/observations/0",
+            "prediction": 10,
+            "observed": 10
+          },
+          {
+            "model": "model_training",
+            "observation_root": "DSR-W03/observations/0",
+            "prediction": 10,
+            "observed": 10
+          },
+          {
+            "model": "model_software",
+            "observation_root": "DSR-W03/observations/1",
+            "prediction": 6,
+            "observed": 6
+          },
+          {
+            "model": "model_training",
+            "observation_root": "DSR-W03/observations/1",
+            "prediction": 6,
+            "observed": 6
+          }
+        ],
+        "distinct_observation_roots": 2,
+        "fit_cells": 4,
+        "intervention_contrasts": 1,
+        "unobserved_discriminator": {
+          "model_software": 6,
+          "model_training": 10,
+          "software": 1,
+          "training": 0
+        },
+        "restriction": "Different fitted models of these same rows are not independent intervention observations.",
+        "statistical_independence_of_two_rows": "NOT_ESTABLISHED_BY_ROW_COUNT"
+      },
+      "independent_premises": "The W03 carrier and formula interpretations are supplied and exact. A scientifically justified off-diagonal intervention, observation error model, and any probabilities remain independent."
+    },
+    "QF02_independent_opposite_reason": "The supplied same-event .8 versus invalid .96 counterexample is an actual rival/claim-support discriminator; it changes which confidence conclusion the DSR claim map can support. It is not the return of DSR W03."
+  },
+  {
+    "id": "IK:A3:DSR-P05>A1:DB-15",
+    "source": "A3:DSR-P05",
+    "target": "A1:DB-15",
+    "status": "examined_unresolved",
+    "block_id": "IK-A3-DB-15-examined_unresolved",
+    "source_locator": "A3:scientific/dsr/properties.json#/properties/4",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/dsr/properties.json#/properties/4",
+    "source_operand": "Post-construction evaluation can be formative; a formal feasibility question and a field-effect question require different evidence.",
+    "source_output": "Withdraw this DB-15 material credit. Preserve the evaluation question and instrument as real contributions at DB-14 and IR-06 and in S-IK-X01; DB-15→DSR-P05 remains separately material.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The received purpose/setting/timing evaluation episode and its instrument distinction. Interpretation: Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+    "receiving_operation": "Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+    "argument": "W01 mean-versus-any-error analysis may support a distinct S construction. It does not retroactively make this purpose/timing adapter correct. Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+    "consequence": "Withdraw this DB-15 material credit. Preserve the evaluation question and instrument as real contributions at DB-14 and IR-06 and in S-IK-X01; DB-15→DSR-P05 remains separately material.",
+    "guard": "The named literal carrier and event/claim interpretation are used. Any future positive needs an actual selected source event/evaluator/root or dependence restriction bound to the combination. It need not estimate a probability or prove the entire receiver.",
+    "independent_premises": "Any future positive needs an actual selected source event/evaluator/root or dependence restriction bound to the combination. It need not estimate a probability or prove the entire receiver.",
+    "adverse_or_nontrigger": "A source-selected actual event/root or conditional-law operand changes the named combination; a new purpose label or generic author/evaluator caveat does not. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Use the evaluation-purpose note directly for choosing an evaluation; use the existing DB-15 event table for the independence question. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A source-selected actual event/root or conditional-law operand changes the named combination; a new purpose label or generic author/evaluator caveat does not.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:DSR-P05",
+    "actual_received_output": null,
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "W01 mean-versus-any-error analysis may support a distinct S construction. It does not retroactively make this purpose/timing adapter correct.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:DSR-P05>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-DSR-P05",
+    "QF02_receiving_analysis": {
+      "scientific_status": "examined_unresolved",
+      "source": "A3:DSR-P05",
+      "receiver": "A1:DB-15",
+      "operation_kind": "unresolved",
+      "actual_source_operand": "Post-construction evaluation can be formative; a formal feasibility question and a field-effect question require different evidence.",
+      "carrier": "The received purpose/setting/timing evaluation episode and its instrument distinction.",
+      "source_provenance": [
+        "A3:scientific/dsr/properties.json#/properties/4",
+        "A3:scientific/dsr/cases.json#DSR-W08"
+      ],
+      "interpretation_mapping": "Check whether the actual purpose/timing output determines an event identity, common-root relation, or conditional/joint restriction. It does not: the same output holds in both same-event and independent-event completions.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "operation_performed": "Inspect the current source operand for the promised event/root or conditional restriction.",
+        "result": "NO_BOUND_DEPENDENCE_OPERAND",
+        "current_product_material_credit": false,
+        "preserved_source_consequence": "Withdraw this DB-15 material credit. Preserve the evaluation question and instrument as real contributions at DB-14 and IR-06 and in S-IK-X01; DB-15→DSR-P05 remains separately material.",
+        "not_a_negative_theorem": "A genuine qualitative partial operand can reopen this exact interface."
+      },
+      "independent_premises": "Any future positive needs an actual selected source event/evaluator/root or dependence restriction bound to the combination. It need not estimate a probability or prove the entire receiver."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies the concrete same-root versus independent-root evaluation question and numerical discriminator .8 versus .96. DSR-P05 receives an evaluand/comparison/inference limit; participant recruitment and field inference remain independent."
+  },
+  {
+    "id": "IK:A3:DSR-P06>A1:DB-15",
+    "source": "A3:DSR-P06",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/dsr/properties.json#/properties/5",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/dsr/cases.json#DSR-W03",
+    "source_operand": "The native situated-intervention countermodel records the paired interventions and one resulting before/after contrast, rather than two isolated interventions.",
+    "source_output": "Reject counting the software and training labels as two independent successful intervention trials. The isolated software effect remains underdetermined; no organizational intervention is newly observed.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "W03 before/after ensemble: software and training both change on the same after-row with outcome 6. Interpretation: Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+    "receiving_operation": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+    "argument": "An explicit row binding replaces the old artifact/practice distinction; no causal identification or statistical-independence theorem is inferred. Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+    "consequence": "Reject counting the software and training labels as two independent successful intervention trials. The isolated software effect remains underdetermined; no organizational intervention is newly observed.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it.",
+    "independent_premises": "The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it.",
+    "adverse_or_nontrigger": "A separately obtained intervention/outcome record or changed association may change the common-root restriction. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Retain the original two-row joint-intervention table. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A separately obtained intervention/outcome record or changed association may change the common-root restriction.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:DSR-P06",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P06",
+      "receiver": "A1:DB-15",
+      "operation_kind": "joint_intervention_root",
+      "actual_source_operand": "The native situated-intervention countermodel records the paired interventions and one resulting before/after contrast, rather than two isolated interventions.",
+      "carrier": "W03 before/after ensemble: software and training both change on the same after-row with outcome 6.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/properties.json#/properties/5"
+      ],
+      "interpretation_mapping": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "joint_after_observation": {
+          "model_software": 6,
+          "model_training": 6,
+          "observed": 6,
+          "software": 1,
+          "training": 1
+        },
+        "descriptors": [
+          {
+            "component": "software",
+            "value": 1,
+            "outcome_root": "DSR-W03/observations/1"
+          },
+          {
+            "component": "training",
+            "value": 1,
+            "outcome_root": "DSR-W03/observations/1"
+          }
+        ],
+        "component_change_labels": 2,
+        "distinct_after_outcomes": 1,
+        "restriction": "One joint before/after contrast does not become two independent intervention trials.",
+        "isolated_software_effect": "UNIDENTIFIED_BY_SUPPLIED_DIAGONAL"
+      },
+      "independent_premises": "The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it."
+    },
+    "source_case_model": {
+      "carrier": "W03 before/after ensemble: software and training both change on the same after-row with outcome 6.",
+      "actual_source_operand": "The native situated-intervention countermodel records the paired interventions and one resulting before/after contrast, rather than two isolated interventions.",
+      "receiving_operation": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+      "result": "Reject counting the software and training labels as two independent successful intervention trials. The isolated software effect remains underdetermined; no organizational intervention is newly observed.",
+      "independent_premises": "The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it.",
+      "reentry": "A separately obtained intervention/outcome record or changed association may change the common-root restriction."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "An explicit row binding replaces the old artifact/practice distinction; no causal identification or statistical-independence theorem is inferred.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:DSR-P06>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-DSR-P06",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P06",
+      "receiver": "A1:DB-15",
+      "operation_kind": "joint_intervention_root",
+      "actual_source_operand": "The native situated-intervention countermodel records the paired interventions and one resulting before/after contrast, rather than two isolated interventions.",
+      "carrier": "W03 before/after ensemble: software and training both change on the same after-row with outcome 6.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03",
+        "A3:scientific/dsr/properties.json#/properties/5"
+      ],
+      "interpretation_mapping": "Bind software-change and training-change descriptors to the same after-observation row before combining them as confirmations. Keep two intervention components and one joint contrast as distinct units.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "joint_after_observation": {
+          "model_software": 6,
+          "model_training": 6,
+          "observed": 6,
+          "software": 1,
+          "training": 1
+        },
+        "descriptors": [
+          {
+            "component": "software",
+            "value": 1,
+            "outcome_root": "DSR-W03/observations/1"
+          },
+          {
+            "component": "training",
+            "value": 1,
+            "outcome_root": "DSR-W03/observations/1"
+          }
+        ],
+        "component_change_labels": 2,
+        "distinct_after_outcomes": 1,
+        "restriction": "One joint before/after contrast does not become two independent intervention trials.",
+        "isolated_software_effect": "UNIDENTIFIED_BY_SUPPLIED_DIAGONAL"
+      },
+      "independent_premises": "The literal W03 row association is fixed. A sampling model or a justified separate intervention is additional; merely distinct intervention labels do not supply it."
+    },
+    "QF02_independent_opposite_reason": "The .8/.96 counterexample supplies no actual participant/practice/intervention sequence for a situated ensemble. A future trace might receive it, but the currently declared direct operation remains unresolved."
+  },
+  {
+    "id": "IK:A3:DSR-P09>A1:DB-15",
+    "source": "A3:DSR-P09",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/dsr/properties.json#/properties/8",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/dsr/cases.json#DSR-W03/artifact",
+    "source_operand": "cases.json labels DSR-W03 and points to analytical-observations.json#/W03_underdetermination; both carry the same stipulated before/after values and unobserved discriminator.",
+    "source_output": "A separately retrievable, reconstructible report does not supply a second corroborating observation. The off-diagonal prediction remains unobserved across both representations.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The W03 case report, its explicit artifact pointer, and the W03 analytical-observation record. Interpretation: Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+    "receiving_operation": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+    "argument": "This uses an actual native link, not the generic origin/timing phrase. It shares W03 with DSR-P03 and DSR-P06 and adds no independent empirical support. Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+    "consequence": "A separately retrievable, reconstructible report does not supply a second corroborating observation. The off-diagonal prediction remains unobserved across both representations.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error.",
+    "independent_premises": "The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error.",
+    "adverse_or_nontrigger": "A genuinely different source occurrence, corrected pointer, or discrepancy between the linked records requires re-receiving. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "One short link to the original two-row witness suffices; no exhaustive rationale capture is required. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A genuinely different source occurrence, corrected pointer, or discrepancy between the linked records requires re-receiving.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:DSR-P09",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P09",
+      "receiver": "A1:DB-15",
+      "operation_kind": "trace_root",
+      "actual_source_operand": "cases.json labels DSR-W03 and points to analytical-observations.json#/W03_underdetermination; both carry the same stipulated before/after values and unobserved discriminator.",
+      "carrier": "The W03 case report, its explicit artifact pointer, and the W03 analytical-observation record.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03/artifact",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination",
+        "A3:scientific/dsr/properties.json#/properties/8"
+      ],
+      "interpretation_mapping": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "case_id": "DSR-W03",
+        "actual_artifact_pointer": "analytical-observations.json#/W03_underdetermination",
+        "representations": [
+          "scientific/dsr/cases.json#DSR-W03",
+          "scientific/dsr/analytical-observations.json#/W03_underdetermination"
+        ],
+        "shared_constructed_witness": "DSR-W03",
+        "independent_replication_added_by_second_representation": false,
+        "unobserved_discriminator_status": "UNOBSERVED in both representations"
+      },
+      "independent_premises": "The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error."
+    },
+    "source_case_model": {
+      "carrier": "The W03 case report, its explicit artifact pointer, and the W03 analytical-observation record.",
+      "actual_source_operand": "cases.json labels DSR-W03 and points to analytical-observations.json#/W03_underdetermination; both carry the same stipulated before/after values and unobserved discriminator.",
+      "receiving_operation": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+      "result": "A separately retrievable, reconstructible report does not supply a second corroborating observation. The off-diagonal prediction remains unobserved across both representations.",
+      "independent_premises": "The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error.",
+      "reentry": "A genuinely different source occurrence, corrected pointer, or discrepancy between the linked records requires re-receiving."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "This uses an actual native link, not the generic origin/timing phrase. It shares W03 with DSR-P03 and DSR-P06 and adds no independent empirical support.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:DSR-P09>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-DSR-P09",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:DSR-P09",
+      "receiver": "A1:DB-15",
+      "operation_kind": "trace_root",
+      "actual_source_operand": "cases.json labels DSR-W03 and points to analytical-observations.json#/W03_underdetermination; both carry the same stipulated before/after values and unobserved discriminator.",
+      "carrier": "The W03 case report, its explicit artifact pointer, and the W03 analytical-observation record.",
+      "source_provenance": [
+        "A3:scientific/dsr/cases.json#DSR-W03/artifact",
+        "A3:scientific/dsr/analytical-observations.json#/W03_underdetermination",
+        "A3:scientific/dsr/properties.json#/properties/8"
+      ],
+      "interpretation_mapping": "Follow the native claim-to-evidence pointer and treat the prose case and JSON calculation as two representations of one constructed W03 witness, not two independently collected data sources.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "case_id": "DSR-W03",
+        "actual_artifact_pointer": "analytical-observations.json#/W03_underdetermination",
+        "representations": [
+          "scientific/dsr/cases.json#DSR-W03",
+          "scientific/dsr/analytical-observations.json#/W03_underdetermination"
+        ],
+        "shared_constructed_witness": "DSR-W03",
+        "independent_replication_added_by_second_representation": false,
+        "unobserved_discriminator_status": "UNOBSERVED in both representations"
+      },
+      "independent_premises": "The native artifact pointer is accurate and the two records agree. It does not establish the accuracy of a hypothetical worldly intervention or eliminate all evaluator error."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies the actual common-root assumption, calculation and rejected alternative for a reconstructible rationale. The rationale can now identify why .96 fails and what source change would reopen it; no general transparency efficacy is inferred."
+  },
+  {
+    "id": "IK:A3:KM-P07>A1:DB-15",
+    "source": "A3:KM-P07",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/km/properties.json#/properties/6",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/km/properties.json#/properties/6",
+    "source_operand": "The source explicitly supplies common sources as an alternative explanation of agreement and a shared diagnostic test as an inquiry option; it supplies no numeric confidence or established independent sample.",
+    "source_output": "Repeated agreement alone is not credited as independent confirmation. Known shared roots can be grouped; merely different tellers are not proof of conditionally independent errors.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The native qualitative contrast between agreeing practice accounts copied from common sources and accounts with distinct diagnostic observations. Interpretation: Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+    "receiving_operation": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+    "argument": "Positive qualitative control retained. Account symbols would be logical roles, not invented empirical witnesses. Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+    "consequence": "Repeated agreement alone is not credited as independent confirmation. Known shared roots can be grouped; merely different tellers are not proof of conditionally independent errors.",
+    "guard": "The named literal carrier and event/claim interpretation are used. Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors.",
+    "independent_premises": "Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors.",
+    "adverse_or_nontrigger": "New observations or a justified origin/error model may alter corroboration. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "A qualitative common-source warning and one targeted independent diagnostic question suffice; no calibration is needed. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "New observations or a justified origin/error model may alter corroboration.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:KM-P07",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:KM-P07",
+      "receiver": "A1:DB-15",
+      "operation_kind": "common_source_rival",
+      "actual_source_operand": "The source explicitly supplies common sources as an alternative explanation of agreement and a shared diagnostic test as an inquiry option; it supplies no numeric confidence or established independent sample.",
+      "carrier": "The native qualitative contrast between agreeing practice accounts copied from common sources and accounts with distinct diagnostic observations.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/6"
+      ],
+      "interpretation_mapping": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "input_observation_type": "Agreement of practice accounts",
+        "admissible_rival": "Common source may explain agreement",
+        "independent_confirmation_from_agreement_alone": "UNSUPPORTED",
+        "conditional_operation": {
+          "known_shared_root": "Group derivative accounts under that root before corroboration.",
+          "origin_unknown": "Preserve common-source completion; do not assume independent errors.",
+          "different_known_roots": "Still require an appropriate error/dependence model if numerical combination is claimed."
+        },
+        "numeric_calibration_required_for_this_restriction": false,
+        "actual_new_practice_observation": "NONE"
+      },
+      "independent_premises": "Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors."
+    },
+    "source_case_model": {
+      "carrier": "The native qualitative contrast between agreeing practice accounts copied from common sources and accounts with distinct diagnostic observations.",
+      "actual_source_operand": "The source explicitly supplies common sources as an alternative explanation of agreement and a shared diagnostic test as an inquiry option; it supplies no numeric confidence or established independent sample.",
+      "receiving_operation": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+      "result": "Repeated agreement alone is not credited as independent confirmation. Known shared roots can be grouped; merely different tellers are not proof of conditionally independent errors.",
+      "independent_premises": "Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors.",
+      "reentry": "New observations or a justified origin/error model may alter corroboration."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "Positive qualitative control retained. Account symbols would be logical roles, not invented empirical witnesses.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:KM-P07>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-KM-P07",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:KM-P07",
+      "receiver": "A1:DB-15",
+      "operation_kind": "common_source_rival",
+      "actual_source_operand": "The source explicitly supplies common sources as an alternative explanation of agreement and a shared diagnostic test as an inquiry option; it supplies no numeric confidence or established independent sample.",
+      "carrier": "The native qualitative contrast between agreeing practice accounts copied from common sources and accounts with distinct diagnostic observations.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/6"
+      ],
+      "interpretation_mapping": "Keep a common-source completion in the receiving explanation set when only agreement is supplied. An independence-based corroboration claim is unsupported until additional origin/test evidence excludes that completion.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "input_observation_type": "Agreement of practice accounts",
+        "admissible_rival": "Common source may explain agreement",
+        "independent_confirmation_from_agreement_alone": "UNSUPPORTED",
+        "conditional_operation": {
+          "known_shared_root": "Group derivative accounts under that root before corroboration.",
+          "origin_unknown": "Preserve common-source completion; do not assume independent errors.",
+          "different_known_roots": "Still require an appropriate error/dependence model if numerical combination is claimed."
+        },
+        "numeric_calibration_required_for_this_restriction": false,
+        "actual_new_practice_observation": "NONE"
+      },
+      "independent_premises": "Actual origin relationships and test opportunities require source-sensitive inquiry. Different roots, if later known, still do not by themselves entail independent errors."
+    },
+    "QF02_independent_opposite_reason": "The A1 counterexample supplies an actual rival to treating agreement as independent support and an explicit diagnostic common-root question. It does not establish a practice community or its observed success."
+  },
+  {
+    "id": "IK:A3:KM-P10>A1:DB-15",
+    "source": "A3:KM-P10",
+    "target": "A1:DB-15",
+    "status": "examined_unresolved",
+    "block_id": "IK-A3-DB-15-examined_unresolved",
+    "source_locator": "A3:scientific/km/properties.json#/properties/9",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/km/properties.json#/properties/9",
+    "source_operand": "Retiring active guidance does not require erasing its history; a weak evaluator can delete useful experience.",
+    "source_output": "Withdraw separate DB-15 material credit at this direct interface, while retaining the real renewal/historical-preservation contribution and the adverse evaluator finding at its source scope.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The current guidance/history distinction and the received weak-evaluator caution. Interpretation: Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+    "receiving_operation": "Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+    "argument": "The native weak-evaluator adverse evidence is not rejected. Unknown correlation and missing record-level binding remain different from low evaluator quality. Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+    "consequence": "Withdraw separate DB-15 material credit at this direct interface, while retaining the real renewal/historical-preservation contribution and the adverse evaluator finding at its source scope.",
+    "guard": "The named literal carrier and event/claim interpretation are used. A future positive may be only a qualitative dependence restriction, but it must be bound to an actual selection/evaluation product; a citation or the word evaluator alone is insufficient.",
+    "independent_premises": "A future positive may be only a qualitative dependence restriction, but it must be bound to an actual selection/evaluation product; a citation or the word evaluator alone is insufficient.",
+    "adverse_or_nontrigger": "Receive an actual selected/deleted assessment trace or explicitly bound same-evaluator relation; do not infer all evaluator errors are correlated from low quality alone. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "A conditional/dormant guidance note with retained history suffices for renewal; use an actual event/root note for DB-15. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Receive an actual selected/deleted assessment trace or explicitly bound same-evaluator relation; do not infer all evaluator errors are correlated from low quality alone.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:KM-P10",
+    "actual_received_output": null,
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "The native weak-evaluator adverse evidence is not rejected. Unknown correlation and missing record-level binding remain different from low evaluator quality.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:KM-P10>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-KM-P10",
+    "QF02_receiving_analysis": {
+      "scientific_status": "examined_unresolved",
+      "source": "A3:KM-P10",
+      "receiver": "A1:DB-15",
+      "operation_kind": "unresolved",
+      "actual_source_operand": "Retiring active guidance does not require erasing its history; a weak evaluator can delete useful experience.",
+      "carrier": "The current guidance/history distinction and the received weak-evaluator caution.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/9",
+        "A3:scientific/km/sources.json#KM-S21"
+      ],
+      "interpretation_mapping": "Inspect whether the current product supplies a specific retained/deleted record, evaluator occurrence, shared evidence relation or conditional error law. Its current distinction supplies none of those bound operands.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "operation_performed": "Inspect the current source operand for the promised event/root or conditional restriction.",
+        "result": "NO_BOUND_DEPENDENCE_OPERAND",
+        "current_product_material_credit": false,
+        "preserved_source_consequence": "Withdraw separate DB-15 material credit at this direct interface, while retaining the real renewal/historical-preservation contribution and the adverse evaluator finding at its source scope.",
+        "not_a_negative_theorem": "A genuine qualitative partial operand can reopen this exact interface."
+      },
+      "independent_premises": "A future positive may be only a qualitative dependence restriction, but it must be bound to an actual selection/evaluation product; a citation or the word evaluator alone is insufficient."
+    },
+    "QF02_independent_opposite_reason": "The actual invalid .96 extension can be withdrawn from current guidance while the source-valid .8 result and reason remain. This is a specific renewal candidate; it does not establish utility or authorize deletion."
+  },
+  {
+    "id": "IK:A3:KM-P11>A1:DB-15",
+    "source": "A3:KM-P11",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/km/properties.json#/properties/10",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/km/properties.json#/properties/10",
+    "source_operand": "The native technical-memory property distinguishes success-only, mixed-outcome and raw-trace selection; S-IK-X01 already supplies A-success selection e01–e09 from e01–e12.",
+    "source_output": "P(A)=P(S)=3/4; P(A∩S)=3/4 differs from 9/16; P(A|S)=1 while the full-domain rate is 3/4. A success-selected report is conditional evidence, not a new independent test.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "A3 success-selection/evaluator constraint instantiated on the already supplied S-IK-X01 twelve stipulated A/B episode rows. Interpretation: Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+    "receiving_operation": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+    "argument": "New S receiving calculation on preserved S operands, not a new A3 empirical result. The A3 property supplies the selection distinction; S supplies this explicit interpretation and finite carrier. Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+    "consequence": "P(A)=P(S)=3/4; P(A∩S)=3/4 differs from 9/16; P(A|S)=1 while the full-domain rate is 3/4. A success-selected report is conditional evidence, not a new independent test.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate.",
+    "independent_premises": "The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate.",
+    "adverse_or_nontrigger": "Changed selection, held-out observations, altered task domain or a supplied conditional-independence model reopens the relevant restriction. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Directly read the twelve-row table and the filter; a new memory system or experiment is unnecessary. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Changed selection, held-out observations, altered task domain or a supplied conditional-independence model reopens the relevant restriction.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:KM-P11",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:KM-P11",
+      "receiver": "A1:DB-15",
+      "operation_kind": "selection_condition",
+      "actual_source_operand": "The native technical-memory property distinguishes success-only, mixed-outcome and raw-trace selection; S-IK-X01 already supplies A-success selection e01–e09 from e01–e12.",
+      "carrier": "A3 success-selection/evaluator constraint instantiated on the already supplied S-IK-X01 twelve stipulated A/B episode rows.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/10",
+        "S:studies/information_knowledge/finite-results.json#S-IK-X01"
+      ],
+      "interpretation_mapping": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "episode_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09",
+          "e10",
+          "e11",
+          "e12"
+        ],
+        "selection": "S(i) iff A(i)=1",
+        "selected_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09"
+        ],
+        "P_A": "3/4",
+        "P_S": "3/4",
+        "P_A_and_S": "3/4",
+        "independence_product": "9/16",
+        "P_A_given_S": "1",
+        "A_and_selection_independent": false,
+        "measure_scope": "Uniform descriptive measure over existing twelve stipulated S rows, not sampled deployment confidence.",
+        "receiving_restriction": "Do not treat success-selection as an independent test of the same selected success."
+      },
+      "independent_premises": "The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate."
+    },
+    "source_case_model": {
+      "carrier": "A3 success-selection/evaluator constraint instantiated on the already supplied S-IK-X01 twelve stipulated A/B episode rows.",
+      "actual_source_operand": "The native technical-memory property distinguishes success-only, mixed-outcome and raw-trace selection; S-IK-X01 already supplies A-success selection e01–e09 from e01–e12.",
+      "receiving_operation": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+      "result": "P(A)=P(S)=3/4; P(A∩S)=3/4 differs from 9/16; P(A|S)=1 while the full-domain rate is 3/4. A success-selected report is conditional evidence, not a new independent test.",
+      "independent_premises": "The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate.",
+      "reentry": "Changed selection, held-out observations, altered task domain or a supplied conditional-independence model reopens the relevant restriction."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "New S receiving calculation on preserved S operands, not a new A3 empirical result. The A3 property supplies the selection distinction; S supplies this explicit interpretation and finite carrier.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:KM-P11>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-KM-P11",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:KM-P11",
+      "receiver": "A1:DB-15",
+      "operation_kind": "selection_condition",
+      "actual_source_operand": "The native technical-memory property distinguishes success-only, mixed-outcome and raw-trace selection; S-IK-X01 already supplies A-success selection e01–e09 from e01–e12.",
+      "carrier": "A3 success-selection/evaluator constraint instantiated on the already supplied S-IK-X01 twelve stipulated A/B episode rows.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/10",
+        "S:studies/information_knowledge/finite-results.json#S-IK-X01"
+      ],
+      "interpretation_mapping": "Set the existing selection event S={A=1}, retain episode identity, and compare P(A∩S) with P(A)P(S) under the explicit uniform finite descriptive measure. Reuse of the selected success is not an independent corroboration of that same success.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "episode_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09",
+          "e10",
+          "e11",
+          "e12"
+        ],
+        "selection": "S(i) iff A(i)=1",
+        "selected_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09"
+        ],
+        "P_A": "3/4",
+        "P_S": "3/4",
+        "P_A_and_S": "3/4",
+        "independence_product": "9/16",
+        "P_A_given_S": "1",
+        "A_and_selection_independent": false,
+        "measure_scope": "Uniform descriptive measure over existing twelve stipulated S rows, not sampled deployment confidence.",
+        "receiving_restriction": "Do not treat success-selection as an independent test of the same selected success."
+      },
+      "independent_premises": "The finite rows, complete domain and stipulated uniform descriptive measure are given; real evaluator error, task shift, deployment calibration and independent held-out outcomes are separate."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies a concrete conditional experience record, common-root context and .8/.96 discriminator. A selector can retain it as a candidate memory item; no observed technical-memory gain is asserted."
+  },
+  {
+    "id": "IK:A3:KM-P12>A1:DB-15",
+    "source": "A3:KM-P12",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/km/properties.json#/properties/11",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/km/sources.json#KM-S20",
+    "source_operand": "The source identifies one workplace study and distinguishes worker, chat, assistance-availability and outage outcome units.",
+    "source_output": "Multiple summaries are still one inherited study; repeated chats do not automatically become new workers or independent studies. Assistance and unsupported learning remain distinct endpoints.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "KM-S20/QJE workplace study as admitted: 5,172 customer-support workers, repeated chats and selected/noisy outage evidence. Interpretation: Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+    "receiving_operation": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+    "argument": "This re-receives the already meaningful worker/chat/study distinction; it does not repeat the workplace investigation or estimate an effect. Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+    "consequence": "Multiple summaries are still one inherited study; repeated chats do not automatically become new workers or independent studies. Assistance and unsupported learning remain distinct endpoints.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown.",
+    "independent_premises": "The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown.",
+    "adverse_or_nontrigger": "An independently obtained study, actual cluster IDs, changed study version or new unsupported-use evidence can change the combination. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "One study-root note with worker/chat distinctions and the outage qualification suffices. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "An independently obtained study, actual cluster IDs, changed study version or new unsupported-use evidence can change the combination.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:KM-P12",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:KM-P12",
+      "receiver": "A1:DB-15",
+      "operation_kind": "workplace_units",
+      "actual_source_operand": "The source identifies one workplace study and distinguishes worker, chat, assistance-availability and outage outcome units.",
+      "carrier": "KM-S20/QJE workplace study as admitted: 5,172 customer-support workers, repeated chats and selected/noisy outage evidence.",
+      "source_provenance": [
+        "A3:scientific/km/sources.json#KM-S20",
+        "A3:scientific/km/properties.json#/properties/11"
+      ],
+      "interpretation_mapping": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "study_root": "KM-S20",
+        "doi": "10.1093/qje/qjae044",
+        "title": "Generative AI at Work",
+        "received_workers": 5172,
+        "units": [
+          "inherited study",
+          "worker",
+          "chat",
+          "assistance/outage condition"
+        ],
+        "raw_worker_chat_map": "NOT_RECEIVED",
+        "new_studies_added_by_A3_and_S_restatements": 0,
+        "restriction": "Keep summaries at one study root and repeated chats within their actual worker/study scope; neither distinct summaries nor repeated chats automatically establish independent replication.",
+        "numeric_intracluster_error_model": "UNKNOWN",
+        "outage_selection_caution": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference."
+      },
+      "independent_premises": "The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown."
+    },
+    "source_case_model": {
+      "carrier": "KM-S20/QJE workplace study as admitted: 5,172 customer-support workers, repeated chats and selected/noisy outage evidence.",
+      "actual_source_operand": "The source identifies one workplace study and distinguishes worker, chat, assistance-availability and outage outcome units.",
+      "receiving_operation": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+      "result": "Multiple summaries are still one inherited study; repeated chats do not automatically become new workers or independent studies. Assistance and unsupported learning remain distinct endpoints.",
+      "independent_premises": "The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown.",
+      "reentry": "An independently obtained study, actual cluster IDs, changed study version or new unsupported-use evidence can change the combination."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "This re-receives the already meaningful worker/chat/study distinction; it does not repeat the workplace investigation or estimate an effect.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:KM-P12>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-KM-P12",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:KM-P12",
+      "receiver": "A1:DB-15",
+      "operation_kind": "workplace_units",
+      "actual_source_operand": "The source identifies one workplace study and distinguishes worker, chat, assistance-availability and outage outcome units.",
+      "carrier": "KM-S20/QJE workplace study as admitted: 5,172 customer-support workers, repeated chats and selected/noisy outage evidence.",
+      "source_provenance": [
+        "A3:scientific/km/sources.json#KM-S20",
+        "A3:scientific/km/properties.json#/properties/11"
+      ],
+      "interpretation_mapping": "Bind the received A3 workplace finding and its S restatement to KM-S20. Keep chat records nested within the named worker/study units when evaluating an independent corroboration claim; no raw worker/chat identifiers are invented.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "study_root": "KM-S20",
+        "doi": "10.1093/qje/qjae044",
+        "title": "Generative AI at Work",
+        "received_workers": 5172,
+        "units": [
+          "inherited study",
+          "worker",
+          "chat",
+          "assistance/outage condition"
+        ],
+        "raw_worker_chat_map": "NOT_RECEIVED",
+        "new_studies_added_by_A3_and_S_restatements": 0,
+        "restriction": "Keep summaries at one study root and repeated chats within their actual worker/study scope; neither distinct summaries nor repeated chats automatically establish independent replication.",
+        "numeric_intracluster_error_model": "UNKNOWN",
+        "outage_selection_caution": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference."
+      },
+      "independent_premises": "The admitted study-level receipt is accurate. Actual overlap counts, cluster/error dependence and unavailable worker-level outcomes remain unknown."
+    },
+    "QF02_independent_opposite_reason": "The existing forward contract explicitly binds DB-15 to KM-S20 study summaries and repeated worker chats. The root principle prevents summary/worker pseudoreplication while the .8 number remains a separate illustrative A1 model, not a workplace estimate."
+  },
+  {
+    "id": "IK:A3:KM-P14>A1:DB-15",
+    "source": "A3:KM-P14",
+    "target": "A1:DB-15",
+    "status": "examined_unresolved",
+    "block_id": "IK-A3-DB-15-examined_unresolved",
+    "source_locator": "A3:scientific/km/properties.json#/properties/13",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/km/properties.json#/properties/13",
+    "source_operand": "A factual discrepancy may motivate an alternative account but does not itself authorize replacing an objective.",
+    "source_output": "Withdraw material credit in the DB-15 direction. Preserve the premise-revision, authority and historical-account science at its supported receiving destinations; retain the independent DB-15→KM-P14 counterexample contribution.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The empirical-premise challenge versus authorized normative-goal change distinction. Interpretation: Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+    "receiving_operation": "Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+    "argument": "No authority is acquired or normative objective changed by this scientific correction. Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+    "consequence": "Withdraw material credit in the DB-15 direction. Preserve the premise-revision, authority and historical-account science at its supported receiving destinations; retain the independent DB-15→KM-P14 counterexample contribution.",
+    "guard": "The named literal carrier and event/claim interpretation are used. Authority and validity are separate from stochastic independence. A future dependence claim needs a concrete source-supported event/root/error relation.",
+    "independent_premises": "Authority and validity are separate from stochastic independence. A future dependence claim needs a concrete source-supported event/root/error relation.",
+    "adverse_or_nontrigger": "An actual premise test with a bound evidence-root or conditional-event product may contribute; objective authority alone will not. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Use the source note directly to distinguish empirical revisions and normative choices. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "An actual premise test with a bound evidence-root or conditional-event product may contribute; objective authority alone will not.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:KM-P14",
+    "actual_received_output": null,
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "No authority is acquired or normative objective changed by this scientific correction.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:KM-P14>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-KM-P14",
+    "QF02_receiving_analysis": {
+      "scientific_status": "examined_unresolved",
+      "source": "A3:KM-P14",
+      "receiver": "A1:DB-15",
+      "operation_kind": "unresolved",
+      "actual_source_operand": "A factual discrepancy may motivate an alternative account but does not itself authorize replacing an objective.",
+      "carrier": "The empirical-premise challenge versus authorized normative-goal change distinction.",
+      "source_provenance": [
+        "A3:scientific/km/properties.json#/properties/13"
+      ],
+      "interpretation_mapping": "Check whether that distinction restricts the current DB-15 event/root model. Same-event and independent-event completions preserve the source distinction, so no such restriction is supplied.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "operation_performed": "Inspect the current source operand for the promised event/root or conditional restriction.",
+        "result": "NO_BOUND_DEPENDENCE_OPERAND",
+        "current_product_material_credit": false,
+        "preserved_source_consequence": "Withdraw material credit in the DB-15 direction. Preserve the premise-revision, authority and historical-account science at its supported receiving destinations; retain the independent DB-15→KM-P14 counterexample contribution.",
+        "not_a_negative_theorem": "A genuine qualitative partial operand can reopen this exact interface."
+      },
+      "independent_premises": "Authority and validity are separate from stochastic independence. A future dependence claim needs a concrete source-supported event/root/error relation."
+    },
+    "QF02_independent_opposite_reason": "The .8/.96 calculation is a real counterexample to the empirical independence premise and a changed-premise test. It supplies no authority to change goals; this direction is independent of the failed normative-distinction→DB-15 transfer."
+  },
+  {
+    "id": "IK:A3:VIS-P03>A1:DB-15",
+    "source": "A3:VIS-P03",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/vis/properties.json#/2",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/vis/transport-evidence.json#/records/0",
+    "source_operand": "E01 identifies VIS-S10, Experiment 1A, 82 MTurk participants, seven encoding types with ten charts each, requested 50 responses per chart, and overlapping participation.",
+    "source_output": "The A3 inherited record and S restatement are not replications. Requested responses per chart do not become that many independent people; the record supplies no participant-level covariance or new comparison.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "VIS-P03-E01, the inherited Heer–Bostock Experiment 1A observation, and its recorded participation scope. Interpretation: Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+    "receiving_operation": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+    "argument": "No fresh primary-paper review or raw-data reanalysis is claimed. This is received source identity/overlap, not a new human effect. Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+    "consequence": "The A3 inherited record and S restatement are not replications. Requested responses per chart do not become that many independent people; the record supplies no participant-level covariance or new comparison.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here.",
+    "independent_premises": "The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here.",
+    "adverse_or_nontrigger": "A new empirical comparison or actual participant-overlap data can refine the restriction; a candidate encoding alone cannot. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "One source-linked experiment note with participant and response units is sufficient. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A new empirical comparison or actual participant-overlap data can refine the restriction; a candidate encoding alone cannot.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:VIS-P03",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "inherited_experiment_root",
+      "actual_source_operand": "E01 identifies VIS-S10, Experiment 1A, 82 MTurk participants, seven encoding types with ten charts each, requested 50 responses per chart, and overlapping participation.",
+      "carrier": "VIS-P03-E01, the inherited Heer–Bostock Experiment 1A observation, and its recorded participation scope.",
+      "source_provenance": [
+        "A3:scientific/vis/transport-evidence.json#/records/0"
+      ],
+      "interpretation_mapping": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "record": "VIS-P03-E01",
+        "source_id": "VIS-S10",
+        "source_url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+        "experiment_root": "Heer–Bostock 2010 / Experiment 1A",
+        "received_participant_count": 82,
+        "requested_responses_per_chart": 50,
+        "participation_overlap": "EXPLICITLY_REPORTED_IN_ADMITTED_RECEIPT",
+        "independent_replication_added_by_restating_E01": false,
+        "not_inferred": [
+          "Actual total response count",
+          "Unique participant count from chart responses",
+          "Participant covariance",
+          "Current encoding benefit"
+        ],
+        "restriction": "Use original participant/study units and preserve overlap; do not turn response requests or restatements into independent participants/studies."
+      },
+      "independent_premises": "The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here."
+    },
+    "source_case_model": {
+      "carrier": "VIS-P03-E01, the inherited Heer–Bostock Experiment 1A observation, and its recorded participation scope.",
+      "actual_source_operand": "E01 identifies VIS-S10, Experiment 1A, 82 MTurk participants, seven encoding types with ten charts each, requested 50 responses per chart, and overlapping participation.",
+      "receiving_operation": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+      "result": "The A3 inherited record and S restatement are not replications. Requested responses per chart do not become that many independent people; the record supplies no participant-level covariance or new comparison.",
+      "independent_premises": "The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here.",
+      "reentry": "A new empirical comparison or actual participant-overlap data can refine the restriction; a candidate encoding alone cannot."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "No fresh primary-paper review or raw-data reanalysis is claimed. This is received source identity/overlap, not a new human effect.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:VIS-P03>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-VIS-P03",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P03",
+      "receiver": "A1:DB-15",
+      "operation_kind": "inherited_experiment_root",
+      "actual_source_operand": "E01 identifies VIS-S10, Experiment 1A, 82 MTurk participants, seven encoding types with ten charts each, requested 50 responses per chart, and overlapping participation.",
+      "carrier": "VIS-P03-E01, the inherited Heer–Bostock Experiment 1A observation, and its recorded participation scope.",
+      "source_provenance": [
+        "A3:scientific/vis/transport-evidence.json#/records/0"
+      ],
+      "interpretation_mapping": "Bind this inherited comparison and its restatement to the same Experiment 1A root. Preserve participant versus chart-response units and the explicit participation-overlap warning before any independent-corroboration claim.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "record": "VIS-P03-E01",
+        "source_id": "VIS-S10",
+        "source_url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+        "experiment_root": "Heer–Bostock 2010 / Experiment 1A",
+        "received_participant_count": 82,
+        "requested_responses_per_chart": 50,
+        "participation_overlap": "EXPLICITLY_REPORTED_IN_ADMITTED_RECEIPT",
+        "independent_replication_added_by_restating_E01": false,
+        "not_inferred": [
+          "Actual total response count",
+          "Unique participant count from chart responses",
+          "Participant covariance",
+          "Current encoding benefit"
+        ],
+        "restriction": "Use original participant/study units and preserve overlap; do not turn response requests or restatements into independent participants/studies."
+      },
+      "independent_premises": "The admitted E01 source receipt is accurately scoped. Actual participant/response mapping and any joint error calibration would require raw study evidence not newly received here."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies the numerical quantity and required common-root caption for an encoding candidate: .8 rather than .96. That is a concrete display task without an observed perceptual advantage."
+  },
+  {
+    "id": "IK:A3:VIS-P06>A1:DB-15",
+    "source": "A3:VIS-P06",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/vis/properties.json#/5",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/vis/analytical-results.json#VIS-X02",
+    "source_operand": "The exact pairings preserve both marginals while P(A>B) is 1 in aligned and 1/2 in opposed.",
+    "source_output": "The aligned model selects A; the opposed model does not. Marginals alone do not select one result. This is an existing exact positive control.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "VIS-X02 aligned pairs (1,0),(3,2) and opposed pairs (1,2),(3,0), equally weighted within each model. Interpretation: Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+    "receiving_operation": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+    "argument": "Positive control retained, now with the actual arrays received rather than merely the words dependence structure. Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+    "consequence": "The aligned model selects A; the opposed model does not. Marginals alone do not select one result. This is an existing exact positive control.",
+    "guard": "The named literal carrier and event/claim interpretation are used. Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows.",
+    "independent_premises": "Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows.",
+    "adverse_or_nontrigger": "A changed pairing, weights, task event or threshold requires recomputation. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "The two-row joint table or explicit probabilities suffice. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A changed pairing, weights, task event or threshold requires recomputation.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:VIS-P06",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P06",
+      "receiver": "A1:DB-15",
+      "operation_kind": "joint_worlds",
+      "actual_source_operand": "The exact pairings preserve both marginals while P(A>B) is 1 in aligned and 1/2 in opposed.",
+      "carrier": "VIS-X02 aligned pairs (1,0),(3,2) and opposed pairs (1,2),(3,0), equally weighted within each model.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X02"
+      ],
+      "interpretation_mapping": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "joint_worlds": {
+          "aligned": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "opposed": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "probabilities": {
+          "aligned": "1",
+          "opposed": "1/2"
+        },
+        "threshold": "3/4",
+        "choose_A": {
+          "aligned": true,
+          "opposed": false
+        },
+        "marginals_equal": true,
+        "probability_scope": "Declared equal finite weights; no empirical calibration."
+      },
+      "independent_premises": "Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows."
+    },
+    "source_case_model": {
+      "carrier": "VIS-X02 aligned pairs (1,0),(3,2) and opposed pairs (1,2),(3,0), equally weighted within each model.",
+      "actual_source_operand": "The exact pairings preserve both marginals while P(A>B) is 1 in aligned and 1/2 in opposed.",
+      "receiving_operation": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+      "result": "The aligned model selects A; the opposed model does not. Marginals alone do not select one result. This is an existing exact positive control.",
+      "independent_premises": "Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows.",
+      "reentry": "A changed pairing, weights, task event or threshold requires recomputation."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "Positive control retained, now with the actual arrays received rather than merely the words dependence structure.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:VIS-P06>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-VIS-P06",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P06",
+      "receiver": "A1:DB-15",
+      "operation_kind": "joint_worlds",
+      "actual_source_operand": "The exact pairings preserve both marginals while P(A>B) is 1 in aligned and 1/2 in opposed.",
+      "carrier": "VIS-X02 aligned pairs (1,0),(3,2) and opposed pairs (1,2),(3,0), equally weighted within each model.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X02"
+      ],
+      "interpretation_mapping": "Receive each joint pair list and evaluate the event A>B under its declared uniform finite measure; compare the result with the 3/4 decision threshold.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "joint_worlds": {
+          "aligned": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "opposed": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "probabilities": {
+          "aligned": "1",
+          "opposed": "1/2"
+        },
+        "threshold": "3/4",
+        "choose_A": {
+          "aligned": true,
+          "opposed": false
+        },
+        "marginals_equal": true,
+        "probability_scope": "Declared equal finite weights; no empirical calibration."
+      },
+      "independent_premises": "Within-model worlds have their supplied equal weights and the comparison/threshold are the stated task. No empirical calibration or actual reader advantage follows."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies a different finite dependence case, duplicate derivations of one event. The uncertainty receiver excludes .96 and retains .8 for this model; this is not inferred by reversing VIS-X02."
+  },
+  {
+    "id": "IK:A3:VIS-P07>A1:DB-15",
+    "source": "A3:VIS-P07",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/vis/properties.json#/6",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/vis/analytical-results.json#VIS-X03",
+    "source_operand": "The actual truth table separates a changed wrong→right answer from a changed right→wrong answer; both trigger any-change.",
+    "source_output": "An any-change probability cannot be substituted for new-error or harm probability. The receiver retains P(D)=P(H)+P(C) and P(E_new)=P(E_old)+P(H)−P(C) without assigning missing probabilities.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "VIS-X03 exhaustive paired binary-response rows with truth=1, faithful response, distorted response, introduced error and corrected error. Interpretation: Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+    "receiving_operation": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+    "argument": "The old extraction/decision endpoint phrase is withdrawn as dependence evidence. This is an explicit alternate native analytical instrument branch. Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+    "consequence": "An any-change probability cannot be substituted for new-error or harm probability. The receiver retains P(D)=P(H)+P(C) and P(E_new)=P(E_old)+P(H)−P(C) without assigning missing probabilities.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows.",
+    "independent_premises": "The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows.",
+    "adverse_or_nontrigger": "Different truth labels, multiclass/error semantics or empirical sampling require a new event mapping. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Use the four-row truth table and a truth-sensitive paired score; no larger visualization is required. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Different truth labels, multiclass/error semantics or empirical sampling require a new event mapping.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:VIS-P07",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P07",
+      "receiver": "A1:DB-15",
+      "operation_kind": "truth_event_partition",
+      "actual_source_operand": "The actual truth table separates a changed wrong→right answer from a changed right→wrong answer; both trigger any-change.",
+      "carrier": "VIS-X03 exhaustive paired binary-response rows with truth=1, faithful response, distorted response, introduced error and corrected error.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/6"
+      ],
+      "interpretation_mapping": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "paired_truth_rows": [
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 0,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 1,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 0,
+            "H": 1,
+            "C": 0,
+            "D": 1,
+            "E_old": 0,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 1,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 0,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          }
+        ],
+        "measure_assigned_to_logical_rows": false,
+        "event_relations": [
+          "D = H disjoint-union C",
+          "E_new = E_old + H - C (indicator identity)"
+        ],
+        "any_measure_consequence": [
+          "P(D) = P(H) + P(C)",
+          "P(E_new) = P(E_old) + P(H) - P(C)"
+        ],
+        "wrong_to_right_counterexample": {
+          "truth": 1,
+          "old_response": 0,
+          "new_response": 1,
+          "H": 0,
+          "C": 1,
+          "D": 1,
+          "E_old": 1,
+          "E_new": 0,
+          "change_partition": true,
+          "disjoint": true,
+          "error_balance": true
+        },
+        "empirical_harm_probability": "UNKNOWN",
+        "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments"
+      },
+      "independent_premises": "The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows."
+    },
+    "source_case_model": {
+      "carrier": "VIS-X03 exhaustive paired binary-response rows with truth=1, faithful response, distorted response, introduced error and corrected error.",
+      "actual_source_operand": "The actual truth table separates a changed wrong→right answer from a changed right→wrong answer; both trigger any-change.",
+      "receiving_operation": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+      "result": "An any-change probability cannot be substituted for new-error or harm probability. The receiver retains P(D)=P(H)+P(C) and P(E_new)=P(E_old)+P(H)−P(C) without assigning missing probabilities.",
+      "independent_premises": "The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows.",
+      "reentry": "Different truth labels, multiclass/error semantics or empirical sampling require a new event mapping."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "The old extraction/decision endpoint phrase is withdrawn as dependence evidence. This is an explicit alternate native analytical instrument branch.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:VIS-P07>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-VIS-P07",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P07",
+      "receiver": "A1:DB-15",
+      "operation_kind": "truth_event_partition",
+      "actual_source_operand": "The actual truth table separates a changed wrong→right answer from a changed right→wrong answer; both trigger any-change.",
+      "carrier": "VIS-X03 exhaustive paired binary-response rows with truth=1, faithful response, distorted response, introduced error and corrected error.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/6"
+      ],
+      "interpretation_mapping": "Import the event predicates H=introduced error, C=corrected error and D=response change. Verify rowwise D=H∨C and H∧C=false, and E_new=E_old+H−C. This constrains any probability model subsequently placed on these same paired rows.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "paired_truth_rows": [
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 0,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 1,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 0,
+            "H": 1,
+            "C": 0,
+            "D": 1,
+            "E_old": 0,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 1,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 0,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          }
+        ],
+        "measure_assigned_to_logical_rows": false,
+        "event_relations": [
+          "D = H disjoint-union C",
+          "E_new = E_old + H - C (indicator identity)"
+        ],
+        "any_measure_consequence": [
+          "P(D) = P(H) + P(C)",
+          "P(E_new) = P(E_old) + P(H) - P(C)"
+        ],
+        "wrong_to_right_counterexample": {
+          "truth": 1,
+          "old_response": 0,
+          "new_response": 1,
+          "H": 0,
+          "C": 1,
+          "D": 1,
+          "E_old": 1,
+          "E_new": 0,
+          "change_partition": true,
+          "disjoint": true,
+          "error_balance": true
+        },
+        "empirical_harm_probability": "UNKNOWN",
+        "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments"
+      },
+      "independent_premises": "The binary truth and the paired cases have the supplied meanings; no empirical frequency measure is assigned to the four logically possible rows."
+    },
+    "QF02_independent_opposite_reason": "A1 supplies a concrete correct answer and erroneous comparison for an evaluation endpoint concerning evidence confidence. The criterion cannot credit .96 for shared E; no reader-performance result is claimed."
+  },
+  {
+    "id": "IK:A3:VIS-P10>A1:DB-15",
+    "source": "A3:VIS-P10",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/vis/properties.json#/9",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/vis/analytical-results.json#VIS-X03",
+    "source_operand": "VIS-P10 explicitly includes the adverse case where a changed answer becomes more correct; VIS-X03 provides that actual paired row (faithful=0, distorted=1, truth=1).",
+    "source_output": "A transported change metric cannot stand for deception harm; retain the event-partition constraint and require a truth-sensitive target score. No new human/model modality effect or transfer success is asserted.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "The same native VIS-X03 paired cases; the transported metric is any-answer-change and the intended claim is introduced error. Interpretation: Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+    "receiving_operation": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+    "argument": "The mode-name distinction itself is not event dependence. This explicit metric-transfer branch shares one witness with VIS-P07 and is not a second experiment. Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+    "consequence": "A transported change metric cannot stand for deception harm; retain the event-partition constraint and require a truth-sensitive target score. No new human/model modality effect or transfer success is asserted.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved.",
+    "independent_premises": "The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved.",
+    "adverse_or_nontrigger": "A different metric, reference truth, receiver, task or error event must be rebound. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "Add truth-sensitive paired scoring using the existing table; exact text data can suffice. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "A different metric, reference truth, receiver, task or error event must be rebound.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:VIS-P10",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P10",
+      "receiver": "A1:DB-15",
+      "operation_kind": "truth_event_transfer",
+      "actual_source_operand": "VIS-P10 explicitly includes the adverse case where a changed answer becomes more correct; VIS-X03 provides that actual paired row (faithful=0, distorted=1, truth=1).",
+      "carrier": "The same native VIS-X03 paired cases; the transported metric is any-answer-change and the intended claim is introduced error.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/9"
+      ],
+      "interpretation_mapping": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "paired_truth_rows": [
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 0,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 1,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 0,
+            "H": 1,
+            "C": 0,
+            "D": 1,
+            "E_old": 0,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 1,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 0,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          }
+        ],
+        "measure_assigned_to_logical_rows": false,
+        "event_relations": [
+          "D = H disjoint-union C",
+          "E_new = E_old + H - C (indicator identity)"
+        ],
+        "any_measure_consequence": [
+          "P(D) = P(H) + P(C)",
+          "P(E_new) = P(E_old) + P(H) - P(C)"
+        ],
+        "wrong_to_right_counterexample": {
+          "truth": 1,
+          "old_response": 0,
+          "new_response": 1,
+          "H": 0,
+          "C": 1,
+          "D": 1,
+          "E_old": 1,
+          "E_new": 0,
+          "change_partition": true,
+          "disjoint": true,
+          "error_balance": true
+        },
+        "empirical_harm_probability": "UNKNOWN",
+        "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments",
+        "transport_operation": {
+          "source_event": "D=any change",
+          "proposed_target_event": "H=introduced error",
+          "identity_valid": false,
+          "target_receiving_effect": "Require truth-sensitive paired score before transporting a confidence/risk summary."
+        }
+      },
+      "independent_premises": "The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved."
+    },
+    "source_case_model": {
+      "carrier": "The same native VIS-X03 paired cases; the transported metric is any-answer-change and the intended claim is introduced error.",
+      "actual_source_operand": "VIS-P10 explicitly includes the adverse case where a changed answer becomes more correct; VIS-X03 provides that actual paired row (faithful=0, distorted=1, truth=1).",
+      "receiving_operation": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+      "result": "A transported change metric cannot stand for deception harm; retain the event-partition constraint and require a truth-sensitive target score. No new human/model modality effect or transfer success is asserted.",
+      "independent_premises": "The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved.",
+      "reentry": "A different metric, reference truth, receiver, task or error event must be rebound."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "The mode-name distinction itself is not event dependence. This explicit metric-transfer branch shares one witness with VIS-P07 and is not a second experiment.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:VIS-P10>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-VIS-P10",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P10",
+      "receiver": "A1:DB-15",
+      "operation_kind": "truth_event_transfer",
+      "actual_source_operand": "VIS-P10 explicitly includes the adverse case where a changed answer becomes more correct; VIS-X03 provides that actual paired row (faithful=0, distorted=1, truth=1).",
+      "carrier": "The same native VIS-X03 paired cases; the transported metric is any-answer-change and the intended claim is introduced error.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X03",
+        "A3:scientific/vis/properties.json#/9"
+      ],
+      "interpretation_mapping": "Map source any-change and target introduced-error events on the actual paired table. The wrong→right row belongs to change but not introduced error, so reject the proposed identity before transporting a probability or confidence summary.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "paired_truth_rows": [
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 0,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 1,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 0,
+            "H": 1,
+            "C": 0,
+            "D": 1,
+            "E_old": 0,
+            "E_new": 1,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          {
+            "truth": 1,
+            "old_response": 1,
+            "new_response": 1,
+            "H": 0,
+            "C": 0,
+            "D": 0,
+            "E_old": 0,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          }
+        ],
+        "measure_assigned_to_logical_rows": false,
+        "event_relations": [
+          "D = H disjoint-union C",
+          "E_new = E_old + H - C (indicator identity)"
+        ],
+        "any_measure_consequence": [
+          "P(D) = P(H) + P(C)",
+          "P(E_new) = P(E_old) + P(H) - P(C)"
+        ],
+        "wrong_to_right_counterexample": {
+          "truth": 1,
+          "old_response": 0,
+          "new_response": 1,
+          "H": 0,
+          "C": 1,
+          "D": 1,
+          "E_old": 1,
+          "E_new": 0,
+          "change_partition": true,
+          "disjoint": true,
+          "error_balance": true
+        },
+        "empirical_harm_probability": "UNKNOWN",
+        "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments",
+        "transport_operation": {
+          "source_event": "D=any change",
+          "proposed_target_event": "H=introduced error",
+          "identity_valid": false,
+          "target_receiving_effect": "Require truth-sensitive paired score before transporting a confidence/risk summary."
+        }
+      },
+      "independent_premises": "The target claim truly concerns introduced error with this paired truth definition. Actual receiver/modalities, outcome frequencies and causal effect remain independently unobserved."
+    },
+    "QF02_independent_opposite_reason": "The A1 event model supplies a condition for transfer of the displayed probability: a receiver preserving common root must preserve .8. A different model/independent event does not inherit that answer. Actual modality performance remains open."
+  },
+  {
+    "id": "IK:A3:VIS-P12>A1:DB-15",
+    "source": "A3:VIS-P12",
+    "target": "A1:DB-15",
+    "status": "material",
+    "block_id": "IK-A3-DB-15-material",
+    "source_locator": "A3:scientific/vis/properties.json#/11",
+    "target_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+    "source_case_locator": "A3:scientific/vis/analytical-results.json#VIS-X05",
+    "source_operand": "The reconstructed selected view contains a,b; the original table contains a,b,c. Selected failure rate is 0, whole-table failure rate is 1/3.",
+    "source_output": "Five description occurrences across view and source represent three source rows. Zero selected failures cannot independently corroborate zero population failures; the full-table descriptive rate remains 1/3.",
+    "supplied_receiver_port": "base-event or evaluator identity/possible dependence",
+    "admitted_receiver_inputs": [
+      "base events",
+      "probabilities",
+      "lineage",
+      "dependence model"
+    ],
+    "carrier_map": "VIS-X05 rows a(success,.4), b(success,.5), c(failure,2.0), with the literal filter runtime<1. Interpretation: Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+    "receiving_operation": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+    "argument": "This actual selected-to-source mapping replaces the old generic selected-view distinction. Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+    "consequence": "Five description occurrences across view and source represent three source rows. Zero selected failures cannot independently corroborate zero population failures; the full-table descriptive rate remains 1/3.",
+    "guard": "The named literal carrier and event/claim interpretation are used. The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities.",
+    "independent_premises": "The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities.",
+    "adverse_or_nontrigger": "Changed source rows, filter, identity map, target population or sample mechanism reopens the inference. Without a probability combination or qualitative independent-corroboration claim, DB-15 is not triggered.",
+    "cost_and_cheaper_alternative": "A three-row source table plus the filter and counts is sufficient. Uses existing records and bounded arithmetic only. Source recovery, checking, mapping, coordination, preparation, later review and maintenance still cost resources; no measured owner saving or runtime budget increase.",
+    "evidence_kind": "AUTHOR_SEMANTIC_DERIVATION_FROM_QUALIFIED_INPUTS",
+    "evidence_ceiling": "Literal admitted native case or explicitly stated S finite construction; no new empirical calibration, participant trial, general efficacy, scientific priority or independent terminal acceptance.",
+    "reentry": "Changed source rows, filter, identity map, target population or sample mechanism reopens the inference.",
+    "reverse_contract_id": "IK:A1:DB-15>A3:VIS-P12",
+    "actual_received_output": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P12",
+      "receiver": "A1:DB-15",
+      "operation_kind": "selected_view_roots",
+      "actual_source_operand": "The reconstructed selected view contains a,b; the original table contains a,b,c. Selected failure rate is 0, whole-table failure rate is 1/3.",
+      "carrier": "VIS-X05 rows a(success,.4), b(success,.5), c(failure,2.0), with the literal filter runtime<1.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X05"
+      ],
+      "interpretation_mapping": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "raw": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          },
+          {
+            "id": "c",
+            "runtime": 2.0,
+            "outcome": "failure"
+          }
+        ],
+        "filter": "runtime < 1",
+        "selected_ids": [
+          "a",
+          "b"
+        ],
+        "view_plus_source_occurrences": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "c"
+        ],
+        "description_occurrences": 5,
+        "source_row_roots": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_failure_rate": "0",
+        "whole_table_failure_rate": "1/3",
+        "restriction": "Selected rows share the source row identities. A selected zero-failure statement is conditional on the filter and is not independent corroboration of a whole-table zero-failure statement.",
+        "probability_scope": "Exact descriptive fractions on the three stipulated rows; independent sampling not asserted."
+      },
+      "independent_premises": "The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities."
+    },
+    "source_case_model": {
+      "carrier": "VIS-X05 rows a(success,.4), b(success,.5), c(failure,2.0), with the literal filter runtime<1.",
+      "actual_source_operand": "The reconstructed selected view contains a,b; the original table contains a,b,c. Selected failure rate is 0, whole-table failure rate is 1/3.",
+      "receiving_operation": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+      "result": "Five description occurrences across view and source represent three source rows. Zero selected failures cannot independently corroborate zero population failures; the full-table descriptive rate remains 1/3.",
+      "independent_premises": "The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities.",
+      "reentry": "Changed source rows, filter, identity map, target population or sample mechanism reopens the inference."
+    },
+    "actual_output_status": "AUTHOR_CONSTRUCTED_BOUND_PARTIAL_RECEIVING; exact supplied finite or qualitative operand; no independent qualification",
+    "IK-F01_disposition": "Superseded for this exact direction by substantive source-specific QF02 receiving; earlier author checking was not terminal qualification.",
+    "QF02_original_product_disposition": "This actual selected-to-source mapping replaces the old generic selected-view distinction.",
+    "QF02_before_contract": "corrections/qf02/QF02-BEFORE-CONTRACTS.json#IK:A3:VIS-P12>A1:DB-15",
+    "QF02_disposition": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json#QF02-VIS-P12",
+    "QF02_receiving_analysis": {
+      "scientific_status": "material",
+      "source": "A3:VIS-P12",
+      "receiver": "A1:DB-15",
+      "operation_kind": "selected_view_roots",
+      "actual_source_operand": "The reconstructed selected view contains a,b; the original table contains a,b,c. Selected failure rate is 0, whole-table failure rate is 1/3.",
+      "carrier": "VIS-X05 rows a(success,.4), b(success,.5), c(failure,2.0), with the literal filter runtime<1.",
+      "source_provenance": [
+        "A3:scientific/vis/analytical-results.json#VIS-X05"
+      ],
+      "interpretation_mapping": "Map selected rows back to their original IDs and condition the summary on the filter. Combine selected view and full table by occurrence identity: a,b do not become new observations.",
+      "calibrated_empirical_joint_probability": "NOT_ESTIMATED",
+      "received_values_and_operation": {
+        "raw": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          },
+          {
+            "id": "c",
+            "runtime": 2.0,
+            "outcome": "failure"
+          }
+        ],
+        "filter": "runtime < 1",
+        "selected_ids": [
+          "a",
+          "b"
+        ],
+        "view_plus_source_occurrences": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "c"
+        ],
+        "description_occurrences": 5,
+        "source_row_roots": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_failure_rate": "0",
+        "whole_table_failure_rate": "1/3",
+        "restriction": "Selected rows share the source row identities. A selected zero-failure statement is conditional on the filter and is not independent corroboration of a whole-table zero-failure statement.",
+        "probability_scope": "Exact descriptive fractions on the three stipulated rows; independent sampling not asserted."
+      },
+      "independent_premises": "The source IDs, complete three-row domain and filter are correct. Distinct IDs alone do not establish independent sampling or calibrated deployment probabilities."
+    },
+    "QF02_independent_opposite_reason": "The A1 source has an event-dependence result but no actual rendered/filter/view-state reconstruction at this declared interface. The current direct direction remains unresolved; this does not negate the opposite VIS-X05 source-view contribution."
+  }
+]

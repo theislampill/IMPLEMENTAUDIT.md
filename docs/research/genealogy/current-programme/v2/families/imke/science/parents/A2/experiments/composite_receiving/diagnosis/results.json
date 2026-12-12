@@ -1,0 +1,945 @@
+{
+  "schema": "IMKE-A2-v3-diagnostic-receiving-results-1",
+  "status": "PASS",
+  "source_core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "identity_map": {
+    "healthy": [],
+    "A_failed": [
+      "A"
+    ],
+    "B_failed": [
+      "B"
+    ],
+    "both_failed": [
+      "A",
+      "B"
+    ]
+  },
+  "fault_alarm": {
+    "healthy": "healthy",
+    "A_failed": "fault",
+    "B_failed": "fault",
+    "both_failed": "fault"
+  },
+  "existing_is_both": {
+    "healthy": false,
+    "A_failed": false,
+    "B_failed": false,
+    "both_failed": true
+  },
+  "domain_receiving": {
+    "weak": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "A_failed": false,
+        "B_failed": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A_failed",
+          "both_failed"
+        ],
+        [
+          "B_failed",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "strong": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "A_failed",
+        "B_failed"
+      ],
+      "projection": {
+        "A_failed": "fault",
+        "B_failed": "fault"
+      },
+      "question": {
+        "A_failed": false,
+        "B_failed": false
+      },
+      "fibers": {
+        "fault": [
+          "A_failed",
+          "B_failed"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "fault": false
+      }
+    }
+  },
+  "reverse_admission": {
+    "weak": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "healthy",
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": "healthy",
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "healthy": false,
+        "A_failed": true,
+        "B_failed": true,
+        "both_failed": true
+      },
+      "fibers": {
+        "healthy": [
+          "healthy"
+        ],
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "healthy": false,
+        "fault": true
+      }
+    },
+    "strong": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "healthy",
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": "healthy",
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "healthy": false,
+        "A_failed": true,
+        "B_failed": true,
+        "both_failed": false
+      },
+      "fibers": {
+        "healthy": [
+          "healthy"
+        ],
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A_failed",
+          "both_failed"
+        ],
+        [
+          "B_failed",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    }
+  },
+  "common_action_receiving": {
+    "strong": {
+      "status": "PASS",
+      "domain": [
+        "A_failed",
+        "B_failed"
+      ],
+      "common": [
+        "pause"
+      ],
+      "missing_menu": [],
+      "forbidden": []
+    },
+    "strong_pause_forbidden": {
+      "status": "FAIL",
+      "domain": [
+        "A_failed",
+        "B_failed"
+      ],
+      "common": [],
+      "missing_menu": [],
+      "forbidden": [
+        "pause"
+      ]
+    },
+    "weak": {
+      "status": "INCOMPLETE",
+      "domain": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "common": null,
+      "missing_menu": [
+        "both_failed"
+      ],
+      "reason": "A returned population is received, but an action menu for every member is required before a complete intersection is defined."
+    }
+  },
+  "exact_identification_question": {
+    "status": "FAIL",
+    "fiber_constant": false,
+    "domain": [
+      "healthy",
+      "A_failed",
+      "B_failed",
+      "both_failed"
+    ],
+    "projection": {
+      "healthy": "healthy",
+      "A_failed": "fault",
+      "B_failed": "fault",
+      "both_failed": "fault"
+    },
+    "question": {
+      "healthy": "healthy",
+      "A_failed": "A_failed",
+      "B_failed": "B_failed",
+      "both_failed": "both_failed"
+    },
+    "fibers": {
+      "healthy": [
+        "healthy"
+      ],
+      "fault": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ]
+    },
+    "lost_pairs": [
+      [
+        "A_failed",
+        "B_failed"
+      ],
+      [
+        "A_failed",
+        "both_failed"
+      ],
+      [
+        "B_failed",
+        "both_failed"
+      ]
+    ],
+    "reduced_answers": null
+  },
+  "minimal_output_receiving": {
+    "answer_class": "all subset-minimal diagnoses of the weak input-0/output-1 problem",
+    "complete_for_that_answer_class": true,
+    "returned_H": [
+      "A_failed",
+      "B_failed"
+    ],
+    "is_both_on_returned_H": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "A_failed",
+        "B_failed"
+      ],
+      "projection": {
+        "A_failed": "fault",
+        "B_failed": "fault"
+      },
+      "question": {
+        "A_failed": false,
+        "B_failed": false
+      },
+      "fibers": {
+        "fault": [
+          "A_failed",
+          "B_failed"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "fault": false
+      }
+    },
+    "is_both_on_all_compatible_H": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "A_failed": false,
+        "B_failed": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A_failed",
+          "both_failed"
+        ],
+        [
+          "B_failed",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "minimal_membership_on_full_carrier": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "healthy",
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": "healthy",
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "healthy": false,
+        "A_failed": true,
+        "B_failed": true,
+        "both_failed": false
+      },
+      "fibers": {
+        "healthy": [
+          "healthy"
+        ],
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A_failed",
+          "both_failed"
+        ],
+        [
+          "B_failed",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "common_actions_on_returned_minimal_H": {
+      "status": "PASS",
+      "domain": [
+        "A_failed",
+        "B_failed"
+      ],
+      "common": [
+        "pause"
+      ],
+      "missing_menu": [],
+      "forbidden": []
+    },
+    "common_actions_on_all_compatible_weak_H": {
+      "status": "INCOMPLETE",
+      "domain": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "common": null,
+      "missing_menu": [
+        "both_failed"
+      ],
+      "reason": "A returned population is received, but an action menu for every member is required before a complete intersection is defined."
+    },
+    "boundary": "A complete minimal-output population is not the entire compatible fault population; a successful check on the former cannot be advertised on the latter."
+  },
+  "cardinality_posterior_receiving": {
+    "status": "FAIL",
+    "fiber_constant": false,
+    "domain": [
+      "AC",
+      "B",
+      "AB",
+      "BC",
+      "ABC"
+    ],
+    "projection": {
+      "AC": 2,
+      "B": 1,
+      "AB": 2,
+      "BC": 2,
+      "ABC": 3
+    },
+    "question": {
+      "AC": "999/1099",
+      "B": "81/1099",
+      "AB": "9/1099",
+      "BC": "9/1099",
+      "ABC": "1/1099"
+    },
+    "fibers": {
+      "2": [
+        "AC",
+        "AB",
+        "BC"
+      ],
+      "1": [
+        "B"
+      ],
+      "3": [
+        "ABC"
+      ]
+    },
+    "lost_pairs": [
+      [
+        "AC",
+        "AB"
+      ],
+      [
+        "AC",
+        "BC"
+      ]
+    ],
+    "reduced_answers": null
+  },
+  "sensor_domain_receiving": {
+    "trusted_H": [
+      "A",
+      "B"
+    ],
+    "revisable_H": [
+      "A",
+      "B",
+      "S"
+    ],
+    "stipulated_actual_fault": "S",
+    "truth_in_trusted_H": false,
+    "truth_in_revisable_H": true,
+    "report_only_exact_explanation": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "A",
+        "B",
+        "S"
+      ],
+      "projection": {
+        "A": 1,
+        "B": 1,
+        "S": 1
+      },
+      "question": {
+        "A": "A",
+        "B": "B",
+        "S": "S"
+      },
+      "fibers": {
+        "1": [
+          "A",
+          "B",
+          "S"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "S"
+        ],
+        [
+          "B",
+          "S"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "boundary": "The added S hypothesis is a supplied modeling alternative, not a diagnosis of an external sensor. The same report still cannot choose among A,B,S."
+  },
+  "query_receiving": {
+    "is_both_as_required_question_on_alarm": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "healthy",
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": "healthy",
+        "A_failed": "fault",
+        "B_failed": "fault",
+        "both_failed": "fault"
+      },
+      "question": {
+        "healthy": false,
+        "A_failed": false,
+        "B_failed": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "healthy": [
+          "healthy"
+        ],
+        "fault": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "A_failed",
+          "both_failed"
+        ],
+        [
+          "B_failed",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "is_both_answer_partition_as_representation": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "healthy",
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": false,
+        "A_failed": false,
+        "B_failed": false,
+        "both_failed": true
+      },
+      "question": {
+        "healthy": false,
+        "A_failed": false,
+        "B_failed": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "False": [
+          "healthy",
+          "A_failed",
+          "B_failed"
+        ],
+        "True": [
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "False": false,
+        "True": true
+      }
+    },
+    "available_separators_for_exact_question": [
+      {
+        "pair": [
+          "A_failed",
+          "B_failed"
+        ],
+        "available_separators": [
+          "balanced_expensive",
+          "is_A",
+          "is_B"
+        ]
+      },
+      {
+        "pair": [
+          "A_failed",
+          "both_failed"
+        ],
+        "available_separators": [
+          "balanced_expensive",
+          "is_A",
+          "is_both"
+        ]
+      },
+      {
+        "pair": [
+          "B_failed",
+          "both_failed"
+        ],
+        "available_separators": [
+          "is_B",
+          "is_both"
+        ]
+      }
+    ]
+  },
+  "masking_and_representation_receiving": {
+    "source_case": "DIA-CASE-STRONG-0",
+    "final_output_view": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "healthy",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": 0,
+        "both_failed": 0
+      },
+      "question": {
+        "healthy": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "0": [
+          "healthy",
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "healthy",
+          "both_failed"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "existing_intermediate_wire_proposal": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "healthy",
+        "both_failed"
+      ],
+      "projection": {
+        "healthy": 1,
+        "both_failed": 0
+      },
+      "question": {
+        "healthy": false,
+        "both_failed": true
+      },
+      "fibers": {
+        "1": [
+          "healthy"
+        ],
+        "0": [
+          "both_failed"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "1": false,
+        "0": true
+      }
+    },
+    "boundary": "One stipulated input/run and the stated buffer model only. No temporal completeness, permanent-health inference, virtual pruning, physical measurement or installation follows."
+  },
+  "component_output_receiving": {
+    "source_case": "DIA-SCASE-01",
+    "support_H": [
+      "a",
+      "b"
+    ],
+    "supplied_marginals": {
+      "a": 0.6,
+      "b": 0.4
+    },
+    "joint_probability_of_top_two": 0,
+    "same_information_summary_exact_identity": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "a",
+        "b"
+      ],
+      "projection": {
+        "a": "{\"a\": 0.6, \"b\": 0.4}",
+        "b": "{\"a\": 0.6, \"b\": 0.4}"
+      },
+      "question": {
+        "a": "a",
+        "b": "b"
+      },
+      "fibers": {
+        "{\"a\": 0.6, \"b\": 0.4}": [
+          "a",
+          "b"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "a",
+          "b"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "same_information_summary_inspection_first": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "a",
+        "b"
+      ],
+      "projection": {
+        "a": "{\"a\": 0.6, \"b\": 0.4}",
+        "b": "{\"a\": 0.6, \"b\": 0.4}"
+      },
+      "question": {
+        "a": "a",
+        "b": "a"
+      },
+      "fibers": {
+        "{\"a\": 0.6, \"b\": 0.4}": [
+          "a",
+          "b"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "{\"a\": 0.6, \"b\": 0.4}": "a"
+      }
+    },
+    "boundary": "Given the same stipulated uncertain-information state, its suspicion ranking does not identify the realized joint fault. No claim about the unread estimator or an arbitrary probability-preserving projection."
+  },
+  "cache_receiving": {
+    "observation_only": {
+      "status": "FAIL",
+      "fiber_constant": false,
+      "domain": [
+        "v1",
+        "v2"
+      ],
+      "projection": {
+        "v1": 1,
+        "v2": 1
+      },
+      "question": {
+        "v1": [
+          "a"
+        ],
+        "v2": [
+          "b"
+        ]
+      },
+      "fibers": {
+        "1": [
+          "v1",
+          "v2"
+        ]
+      },
+      "lost_pairs": [
+        [
+          "v1",
+          "v2"
+        ]
+      ],
+      "reduced_answers": null
+    },
+    "versioned_key": {
+      "status": "PASS",
+      "fiber_constant": true,
+      "domain": [
+        "v1",
+        "v2"
+      ],
+      "projection": {
+        "v1": [
+          "v1",
+          1
+        ],
+        "v2": [
+          "v2",
+          1
+        ]
+      },
+      "question": {
+        "v1": [
+          "a"
+        ],
+        "v2": [
+          "b"
+        ]
+      },
+      "fibers": {
+        "['v1', 1]": [
+          "v1"
+        ],
+        "['v2', 1]": [
+          "v2"
+        ]
+      },
+      "lost_pairs": [],
+      "reduced_answers": {
+        "['v1', 1]": [
+          "a"
+        ],
+        "['v2', 1]": [
+          "b"
+        ]
+      }
+    },
+    "boundary": "Supplied finite deterministic model change, not a source-cache audit or general sufficient-key schema."
+  },
+  "direct_admission_table": {
+    "weak": {
+      "healthy": false,
+      "A_failed": true,
+      "B_failed": true,
+      "both_failed": true
+    },
+    "strong": {
+      "healthy": false,
+      "A_failed": true,
+      "B_failed": true,
+      "both_failed": false
+    }
+  },
+  "joint_requirement_receiving": {
+    "weak": {
+      "admissible_H": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "additional_existing_question_as_requirement": "is_both=True",
+      "joint_witnesses": [
+        "both_failed"
+      ]
+    },
+    "strong": {
+      "admissible_H": [
+        "A_failed",
+        "B_failed"
+      ],
+      "additional_existing_question_as_requirement": "is_both=True",
+      "joint_witnesses": []
+    }
+  },
+  "premise_dependence_receiving": {
+    "premise_graph": {
+      "strong_admitted_H": [
+        "buffer_fault_law",
+        "input_0",
+        "stipulated_output_1"
+      ],
+      "strong_is_both_factorization": [
+        "strong_admitted_H",
+        "fault_alarm_map",
+        "is_both_question"
+      ]
+    },
+    "shared_premises_of_H_and_its_factorization": [
+      "buffer_fault_law",
+      "input_0",
+      "stipulated_output_1"
+    ],
+    "additional_independent_physical_observations": [],
+    "claim": "The factorization receipt reuses the accepted H and cannot independently confirm the fault law that produced H."
+  },
+  "refinement_receiving": {
+    "accepted_domain_partition": {
+      "weak": {
+        "query": "is_both",
+        "yes": [
+          "both_failed"
+        ],
+        "no": [
+          "A_failed",
+          "B_failed"
+        ],
+        "informativeness": "SPLITS_DOMAIN"
+      },
+      "strong": {
+        "query": "is_both",
+        "yes": [],
+        "no": [
+          "A_failed",
+          "B_failed"
+        ],
+        "informativeness": "CONSTANT_FALSE_ON_NONEMPTY_DOMAIN"
+      }
+    },
+    "received_existing_modeled_oracle_answer": {
+      "weak": {
+        "received_query": "is_A",
+        "received_answer": true,
+        "source_modeled_actual": "A_failed",
+        "H_before": [
+          "A_failed",
+          "B_failed",
+          "both_failed"
+        ],
+        "H_after": [
+          "A_failed"
+        ]
+      },
+      "strong": {
+        "received_query": "is_A",
+        "received_answer": true,
+        "source_modeled_actual": "A_failed",
+        "H_before": [
+          "A_failed",
+          "B_failed"
+        ],
+        "H_after": [
+          "A_failed"
+        ]
+      }
+    },
+    "interpretation": "is_A=True means fault_A and not fault_B on these exact named Boolean hypotheses.",
+    "boundary": "The partition input alone is not a completed loop. The separately received existing answer yields a modeled exclusion, not a new physical observation, a revised fault law or new attribute semantics."
+  },
+  "scope": "New finite receiving calculations on exact preserved source outputs. No prior suite, benchmark, physical experiment or published source algorithm was rerun.",
+  "code_sha256": "2270669c32c05d4b8f65814494646aaa6dad1f80f5b2944693da970f1634ee3f",
+  "input_sha256": "ef2574ead07f35711754dea36de9cf9466aeb2e81b27a2c472b9b0d4c93f0fb2"
+}

@@ -1,0 +1,2259 @@
+{
+  "schema_version": "1.0",
+  "scope": "A3 Knowledge Management canonical property register",
+  "freeze_status": "contributing-author draft for parent consolidation, not independently reviewed",
+  "canonical_population_count": 14,
+  "assessment_semantics": "Predicates are task-relative assessment specifications with explicit unknown/inapplicable states, not executable truth or competence booleans. Analytical examples, observations and empirical trials must remain separately typed.",
+  "properties": [
+    {
+      "id": "KM-P01",
+      "title": "Distributed retention with reconstructable access",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B01",
+        "KM-B08"
+      ],
+      "source_ids": [
+        "KM-S01",
+        "KM-S10",
+        "KM-S18"
+      ],
+      "original_source_statement": "Organizational memory concerns retained historical decision information and the structures and processes by which it becomes available to later decisions.",
+      "evolved_A3_statement": "Represent a retained contribution together with its bearer, recovery route and former decision context. Assess recovery and current use separately; retaining an accurate historical result does not establish current competence.",
+      "problem_explained": "An organization may preserve records while losing the ability to find, interpret or enact what once made them useful.",
+      "failure_prevented": "Calling a document store an effective memory merely because a correct sentence remains present.",
+      "constructive_contribution": "Expose which portions of prior reasoning, action, interpretation or expertise can be recovered, which must be reconstructed and where fresh inquiry is required.",
+      "bearer": "Organization or collective memory system; an individual record, person, routine or tool can be a component rather than the whole bearer.",
+      "assumptions_and_profiles": [
+        "Profile names intended receiver, task, time and continuity conditions.",
+        "A recovery route has to exist at the moment of need; past access does not guarantee current availability.",
+        "Historical truth, evidence strength, current applicability and authority to act are distinct attributes."
+      ],
+      "attributes": [
+        {
+          "name": "bearer_kind",
+          "domain": "person | artifact | routine | linked system | unknown",
+          "meaning": "Where the recoverable contribution resides.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "recovery_path",
+          "domain": "named access/interpretation route plus availability interval",
+          "meaning": "How a receiver reaches relevant content or capability.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "context_anchor",
+          "domain": "problem, premises, action and observed consequence",
+          "meaning": "What the retained contribution was actually about.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "enactment_status",
+          "domain": "observed | unobserved | failed | not relevant",
+          "meaning": "Whether useful action, separately from recovery, was assessed.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "Recoverable",
+          "meaning": "A specified receiver obtains the required historical contribution within the stated resource limit.",
+          "evidence_required": "A traced recovery attempt with content/context checks and latency.",
+          "adverse_discriminator": "An existing file is unreadable or the only knowledgeable person is unavailable.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "CurrentlyUsable",
+          "meaning": "Recovered material supports a justified response under the current premises.",
+          "evidence_required": "Current task criteria and a receiving action or bounded analytical demonstration.",
+          "adverse_discriminator": "Exact recovery of a formerly sound answer yields an unsound action after a premise changes.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Recurring decisions, personnel/model changes, delayed reuse or an observed recovery failure make distributed retention consequential.",
+        "nontrigger": "A disposable result can be recomputed cheaply and there is no expected reuse or learning value.",
+        "cheaper_alternative": "Keep a short conditional note and source route, or recompute, rather than a comprehensive archive."
+      },
+      "consumed_inputs": [
+        "Past decision/action record",
+        "Bearer/access information",
+        "Current question and context"
+      ],
+      "produced_outputs": [
+        "Recoverable historical contribution",
+        "Explicit gap between availability and current usability"
+      ],
+      "cost_and_burden": "Capture, indexing, access permission, interpretation and maintenance all consume resources. Distributed retention can add fragility; duplicating everything imposes search noise and update work.",
+      "retirement_or_revision_rule": "Retire an access path when unavailable; preserve history if audit or learning value remains. Stop presenting historical guidance as current when applicability is unestablished.",
+      "support": "Walsh–Ungson's conceptual distinctions support the decomposition; de Holan–Phillips shows knowledge loss can occur through inadequate consolidation/maintenance.",
+      "contrary_evidence_or_rival": "A repository-only account omits receivers and action. Conversely, sometimes a small stable lookup record is entirely adequate; social reconstruction is not always needed.",
+      "evidence_ceiling": "No estimate of improved performance and no proof that every distributed bearer is necessary. Own A3 decomposition is a design hypothesis for assessment.",
+      "developmental_transfer_questions": [
+        "What minimal context makes an old result reconstructable?",
+        "Can a receiver identify changed premises without author contact?",
+        "When is recomputation cheaper than maintaining the route?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C01",
+        "KM-C02"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Retire an access path when unavailable; preserve history if audit or learning value remains. Stop presenting historical guidance as current when applicability is unestablished."
+      }
+    },
+    {
+      "id": "KM-P02",
+      "title": "Articulation depends on situated knowing",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B02"
+      ],
+      "source_ids": [
+        "KM-S03",
+        "KM-S04",
+        "KM-S05",
+        "KM-S02"
+      ],
+      "original_source_statement": "Skilled performance involves integrating particulars in action; an explicit description is not identical to this performance.",
+      "evolved_A3_statement": "Treat articulation as a resource for learning or acting, with an explicit receiver enactment requirement where the task depends on judgment or skill. Do not certify transfer solely from verbal recall.",
+      "problem_explained": "An explanation can be intelligible yet fail to supply the discrimination needed to use it under actual conditions.",
+      "failure_prevented": "Equating a complete-looking procedure with lossless transmission of competence, or inferring that difficulty articulating means knowledge cannot develop.",
+      "constructive_contribution": "Pair selected descriptions, examples or demonstrations with opportunities to make and evaluate the relevant distinctions; reduce dependence on the original expert where this can be shown.",
+      "bearer": "Situated knower/activity and the materials used in it; for agents, an analogous task-performing configuration must be specified rather than assumed embodied human knowing.",
+      "assumptions_and_profiles": [
+        "Human skill claims retain their human epistemic setting.",
+        "Articulation can help even when it is not exhaustive.",
+        "The receiving task must have an outcome criterion independent of the wording of the explanation."
+      ],
+      "attributes": [
+        {
+          "name": "articulation_form",
+          "domain": "rule | example | demonstration | analogy | mixed",
+          "meaning": "What is offered to aid performance.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "receiver_experience",
+          "domain": "task-relevant history or explicitly unknown",
+          "meaning": "Resources already available to the receiver.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "situational_discriminations",
+          "domain": "specified distinctions and observations",
+          "meaning": "What must be noticed to act appropriately.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "assistance_level",
+          "domain": "supported performance | unaided performance | transfer performance",
+          "meaning": "Separates following guidance from acquired capability.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "EnactedDistinction",
+          "meaning": "Receiver uses the relevant distinction under a specified variation.",
+          "evidence_required": "Observed task response or an explicit analytic case, with attribution to evidence type.",
+          "adverse_discriminator": "Receiver repeats the rule but misses the changed condition.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "ArticulationContribution",
+          "meaning": "Adding this articulation improves the stated receiving operation relative to an identified simpler aid.",
+          "evidence_required": "Comparison that holds task/receiver opportunity sufficiently stable.",
+          "adverse_discriminator": "Extra explanation increases load without improving the operation.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Task success depends on contextual judgment, coordinated action or difficult-to-articulate skill.",
+        "nontrigger": "A stable fully specified symbolic operation already has an adequate executable procedure and no missing contextual judgment is being claimed.",
+        "cheaper_alternative": "Supply one worked example, demonstration or direct expert consultation; do not attempt exhaustive capture."
+      },
+      "consumed_inputs": [
+        "Articulated account",
+        "Relevant examples/practice environment",
+        "Receiver prior capability"
+      ],
+      "produced_outputs": [
+        "Improved discriminations or an identified learning gap",
+        "Observed enactment evidence when actually tested"
+      ],
+      "cost_and_burden": "Practice and feedback cost time; long capture can divert skilled workers and burden receivers. Some contributions remain dependent on continued participation.",
+      "retirement_or_revision_rule": "Revise descriptions after failures of enactment. Retire claims of transferred skill when only recall has been demonstrated.",
+      "support": "Polanyi, Tsoukas and Cook–Brown supply conceptual distinctions; Nonaka also requires experience for socialization.",
+      "contrary_evidence_or_rival": "Nonaka–von Krogh defends conversion/continuum language. The disagreement prevents presenting one tacit ontology as universally settled; explicit formalization can still make many operations reliably reproducible.",
+      "evidence_ceiling": "Philosophical and case-based support. No empirical universal noncodifiability theorem, and no conclusion that LLM hidden states are human tacit knowing.",
+      "developmental_transfer_questions": [
+        "Which part of a task can an artifact make explicit and which part still needs situated judgment?",
+        "What variation would expose verbal fluency without usable discrimination?",
+        "Can a smaller demonstration outperform a larger specification?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C03",
+        "KM-C04"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Revise descriptions after failures of enactment. Retire claims of transferred skill when only recall has been demonstrated."
+      }
+    },
+    {
+      "id": "KM-P03",
+      "title": "Knowledge creation through interaction, with conversion contested",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B02",
+        "KM-B05"
+      ],
+      "source_ids": [
+        "KM-S02",
+        "KM-S04",
+        "KM-S05",
+        "KM-S06",
+        "KM-S07"
+      ],
+      "original_source_statement": "Nonaka proposes social interaction between tacit and explicit knowledge as a knowledge-creation process; critics question conversion and the evidential identity of purportedly transferred content.",
+      "evolved_A3_statement": "Use interaction among experience, concepts, dialogue and action to generate candidates and test new ways of doing. Track whether a result was newly constructed, articulated, transferred or merely relabeled; do not require a universal SECI cycle.",
+      "problem_explained": "An account of creation can become circular when every successful new idea is retrospectively called previously tacit knowledge made explicit.",
+      "failure_prevented": "Treating managerial acceptance as sufficient truth, assuming all new understanding existed intact in one mind, or rejecting constructive articulation because lossless conversion is disputed.",
+      "constructive_contribution": "Preserve several generation routes: noticing in practice, analogy, conceptual combination, dialogue and experimental refinement. Make their resulting hypotheses available to evaluation.",
+      "bearer": "An interactional inquiry process producing concepts, artifacts or changed practice; individuals and groups can participate without being interchangeable.",
+      "assumptions_and_profiles": [
+        "An initial/final representation and relevant actions can be compared.",
+        "A successful product does not uniquely identify the process that caused success.",
+        "Theoretical accounts may remain rivals while agreeing on useful operations."
+      ],
+      "attributes": [
+        {
+          "name": "creation_operation",
+          "domain": "articulation | transfer | recombination | new discrimination | unresolved",
+          "meaning": "Classification of the claimed change, allowing uncertainty.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "before_after_content",
+          "domain": "bounded old and new contributions",
+          "meaning": "Basis for deciding whether a claim concerns new construction.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "justification_basis",
+          "domain": "observation | formal derivation | stakeholder acceptance | mixed",
+          "meaning": "Acceptance is distinguished from support.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "rival_explanations",
+          "domain": "explicit alternative causal/conceptual accounts",
+          "meaning": "Prevents retrospective single-story certainty.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "ConstructedChange",
+          "meaning": "The inquiry produces a specified candidate or distinction absent from the stated starting representation.",
+          "evidence_required": "Before/after artifacts and operation trace; novelty scoped to the inquiry, not the world.",
+          "adverse_discriminator": "A renamed old claim is represented as created knowledge.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "MechanismDiscrimination",
+          "meaning": "Available evidence favors a particular process account over relevant alternatives.",
+          "evidence_required": "Predictions or observations that differ across the accounts.",
+          "adverse_discriminator": "The same anecdote fits conversion and generative-practice accounts equally.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "A new problem, inadequate concept or useful analogy calls for generation beyond recalling an established answer.",
+        "nontrigger": "A known routine already meets the goal and the additional creation cycle offers no expected benefit.",
+        "cheaper_alternative": "Run a focused conceptual comparison or small practical experiment rather than labeling every activity a four-stage cycle."
+      },
+      "consumed_inputs": [
+        "Experience and observations",
+        "Existing concepts/materials",
+        "Unresolved problem or opportunity"
+      ],
+      "produced_outputs": [
+        "Candidate concepts/configurations",
+        "Rival account and assessment requirements"
+      ],
+      "cost_and_burden": "Interaction, articulation and experiment can be costly; retrospective narrative may impose artificial sequence and suppress alternatives.",
+      "retirement_or_revision_rule": "Abandon a proposed universal sequence when cases fail its distinctive predictions. Preserve useful operations whose value does not depend on the disputed ontology.",
+      "support": "Nonaka establishes a serious constructive account; Cook–Brown/Tsoukas offer generative alternatives; Gourlay challenges both empirical inference and conception.",
+      "contrary_evidence_or_rival": "The 2009 response argues for continued conversion concepts. Its detailed rebuttal was not received, so this report does not pronounce the controversy settled.",
+      "evidence_ceiling": "A3 reconstructs an inquiry option, not a verified universal production law. The property retains contested content in the canonical population.",
+      "developmental_transfer_questions": [
+        "What evidence distinguishes newly generated concepts from expression of previously held content?",
+        "Which operation produced a useful candidate?",
+        "Can competing accounts imply the same practical design under a narrow task?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C05",
+        "KM-C06"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Abandon a proposed universal sequence when cases fail its distinctive predictions. Preserve useful operations whose value does not depend on the disputed ontology."
+      }
+    },
+    {
+      "id": "KM-P04",
+      "title": "Receiver-specific reuse preparation",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B03",
+        "KM-B04",
+        "KM-B08"
+      ],
+      "source_ids": [
+        "KM-S14",
+        "KM-S09"
+      ],
+      "original_source_statement": "Markus differentiates reuse situations by reuser and purpose; codification and person-mediated expertise imply different organization and cost.",
+      "evolved_A3_statement": "Prepare only the material a named receiver needs for a named operation, including sufficient context to adapt it. Choose content, contact or a combination by expected reuse value and cost.",
+      "problem_explained": "Producers record for their own work; later readers may lack purpose, terminology, rationale or experience assumed by the record.",
+      "failure_prevented": "Assuming one rich repository is equally useful to its author, peer, novice and secondary analyst.",
+      "constructive_contribution": "Recontextualize retained work so another person can diagnose, compare, adapt or create, while locating expertise when codification is inadequate.",
+      "bearer": "Reuse arrangement linking producer, contribution, intermediary if any, and receiver/task.",
+      "assumptions_and_profiles": [
+        "Reuser role is a profile, not a permanent ranking of persons.",
+        "Receiver and source goals may differ.",
+        "The expected benefits include avoided rework and new construction, not only lookup speed."
+      ],
+      "attributes": [
+        {
+          "name": "reuser_situation",
+          "domain": "shared-work producer | practitioner | novice | secondary miner | mixed/unknown",
+          "meaning": "Task-relative reuse situation.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "knowledge_distance",
+          "domain": "specified missing context/skills, not an invented scalar",
+          "meaning": "What the receiver cannot assume.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "packaging_operation",
+          "domain": "selection | annotation | explanation | contact routing | demonstration",
+          "meaning": "Work needed to make contribution usable.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "reuse_horizon",
+          "domain": "frequency and stability estimate with uncertainty",
+          "meaning": "Used to compare preparation burden with likely value.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "ReceiverFit",
+          "meaning": "The artifact/contact supports the intended receiving operation with stated prior resources.",
+          "evidence_required": "Receiver task probe or analytic comparison between needed and supplied information.",
+          "adverse_discriminator": "The originator succeeds but the new receiver cannot reconstruct the intended assumptions.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "PreparationWorthwhile",
+          "meaning": "Expected avoided loss or constructive benefit exceeds preparation and maintenance cost under a stated scenario.",
+          "evidence_required": "Transparent cost/value assumptions and sensitivity analysis.",
+          "adverse_discriminator": "One-off cheap recomputation makes full packaging more expensive without compensating value.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Repeated cross-person reuse, context gaps, high adaptation stakes or novice dependency.",
+        "nontrigger": "The same worker is finishing an immediate simple task, or the answer is cheaper to recreate.",
+        "cheaper_alternative": "Use a short conditional note, source pointer and named contact; increase packaging only for demonstrated receiving need."
+      },
+      "consumed_inputs": [
+        "Source contribution",
+        "Receiver task/profile",
+        "Reuse/cost estimate"
+      ],
+      "produced_outputs": [
+        "Receiver-oriented contribution",
+        "Explicit residual contact or training need"
+      ],
+      "cost_and_burden": "Repurposing creates producer/intermediary work; incentives and availability matter. Overpackaging increases maintenance and search load.",
+      "retirement_or_revision_rule": "Revise when receivers/tasks change; retire expensive formats or intermediaries when demand disappears or a cheaper adequate aid exists.",
+      "support": "Markus gives a source-grounded taxonomy and recognizes repurposing costs; Hansen et al. adds strategic contingency.",
+      "contrary_evidence_or_rival": "Reuser types are a theory-building device, not proof of fixed requirements. Personal contact can be slow or unavailable; codification sometimes scales effectively.",
+      "evidence_ceiling": "Substantive original Markus passages now received: theory synthesis covers reuser types, contextualization, repurposing, costs and incentive limits. These do not establish an intervention effect.",
+      "developmental_transfer_questions": [
+        "What does the next receiver actually need to do?",
+        "What missing context changes action?",
+        "How many reuses justify additional capture?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C07",
+        "KM-C08"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Revise when receivers/tasks change; retire expensive formats or intermediaries when demand disappears or a cheaper adequate aid exists."
+      }
+    },
+    {
+      "id": "KM-P05",
+      "title": "Transactive expertise location and coordination",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B03",
+        "KM-B07"
+      ],
+      "source_ids": [
+        "KM-S10",
+        "KM-S11",
+        "KM-S23"
+      ],
+      "original_source_statement": "Human group memory can depend on knowledge of who holds information and coordinated encoding/retrieval, not only duplicated individual storage.",
+      "evolved_A3_statement": "Treat location/selection knowledge as a separate contribution that routes a problem to an appropriate bearer or artifact. Evaluate reliability and task fit of the route, preserving established coordination when replacing it.",
+      "problem_explained": "Specialization creates useful depth while making access to others' knowledge dependent on a directory, relationship or retrieval process.",
+      "failure_prevented": "Mistaking an expert label for verified competence, or imposing a new allocation that disrupts a functioning arrangement.",
+      "constructive_contribution": "Reduce redundant learning and expose complementary resources, making a group capable of addressing problems beyond any one member's stored content.",
+      "bearer": "Human relationship/group memory system; in technical analogues, the producer–artifact–retriever–consumer configuration is a different explicit bearer.",
+      "assumptions_and_profiles": [
+        "Expertise/topic/source attribution can be stale or mistaken.",
+        "Routing and actual problem-solving outcomes are distinct.",
+        "Agent trajectory sharing is a technical construction inspired by the theory, not evidence for identical human social processes."
+      ],
+      "attributes": [
+        {
+          "name": "expertise_address",
+          "domain": "person/role/artifact identifier plus topical scope",
+          "meaning": "Where to seek contribution.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "route_reliability",
+          "domain": "observed successful/failed accesses under named conditions",
+          "meaning": "Reliability is empirical and context-bound.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "coordination_history",
+          "domain": "known arrangement, replacement/change record or unknown",
+          "meaning": "Existing division of work may matter.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "consumer_compatibility",
+          "domain": "task/tool/representation match",
+          "meaning": "A capable producer's trace may not suit a consumer.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "RoutingContribution",
+          "meaning": "Selection reaches a relevant usable bearer better than a stated baseline route.",
+          "evidence_required": "Access and receiving outcome, not just directory accuracy.",
+          "adverse_discriminator": "Correct expert identification fails because expert unavailable or content incompatible.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "CoordinationPreserved",
+          "meaning": "A changed allocation does not destroy essential complementarity in the tested task.",
+          "evidence_required": "Before/after task or recall comparison with preserved assumptions.",
+          "adverse_discriminator": "Imposed categories interfere with the natural pair's existing scheme.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Knowledge is specialized, costly to duplicate, or distributed across independently capable producers.",
+        "nontrigger": "A tiny stable common fact is already cheaply known by all relevant participants.",
+        "cheaper_alternative": "Use a simple contact index or source list; validate only the consequential routing conditions."
+      },
+      "consumed_inputs": [
+        "Problem/topic",
+        "Expertise/source directory",
+        "Availability and communication/retrieval route"
+      ],
+      "produced_outputs": [
+        "Selected contribution/contact",
+        "Route performance evidence"
+      ],
+      "cost_and_burden": "Directory maintenance, communication latency and calibration cost; centralized routing creates dependencies. Duplication may be cheaper for critical small facts.",
+      "retirement_or_revision_rule": "Update when sources move, competence changes or route failures recur. Do not retire an established arrangement solely because a new explicit map looks tidier.",
+      "support": "Wegner supplies human mechanism; the dating-pair experiment supplies a narrow adverse interaction; Kim et al. supplies an explicit agent-artifact analogue with positive benchmark results.",
+      "contrary_evidence_or_rival": "Natural-pair recall can worsen under imposed structure. Kim's source/consumer capability gap does not significantly explain all retrieval utility, and some pairings do not benefit.",
+      "evidence_ceiling": "Human group claim and agent benchmark claim remain separate. No organization-wide optimum or general strong-to-weak expertise transfer law.",
+      "developmental_transfer_questions": [
+        "What can a route establish besides existence?",
+        "What happens if a source disappears or tools differ?",
+        "Does producer reputation improve selection beyond demonstrated task compatibility?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C09",
+        "KM-C10"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Update when sources move, competence changes or route failures recur. Do not retire an established arrangement solely because a new explicit map looks tidier."
+      }
+    },
+    {
+      "id": "KM-P06",
+      "title": "Absorption and relational transfer",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B04"
+      ],
+      "source_ids": [
+        "KM-S12",
+        "KM-S13"
+      ],
+      "original_source_statement": "Recipient related knowledge, internal communication and source–recipient relations condition assimilation/application; internal transfer can remain sticky despite apparently good incentives.",
+      "evolved_A3_statement": "Evaluate a transfer as recipient-side reconstruction or replication under local conditions. Identify prior capability, causal ambiguity and coordination needs before calling the transfer successful.",
+      "problem_explained": "A practice that worked at its origin may require unrecognized complements, interpretation or relationships to work elsewhere.",
+      "failure_prevented": "Equating access, imitation or nominal adoption with effective local performance; blaming all failure on motivation.",
+      "constructive_contribution": "Use transfer diagnostics to build missing receiver capacity or adapt a practice, making previously unavailable approaches feasible.",
+      "bearer": "Recipient individual/unit linked to a source and local task environment.",
+      "assumptions_and_profiles": [
+        "The source practice has a defined purpose and consequence.",
+        "Local resources and constraints can differ even when task names match.",
+        "Capacity is not a Boolean possession inferred from confidence or vocabulary."
+      ],
+      "attributes": [
+        {
+          "name": "prior_related_resources",
+          "domain": "specified concepts/skills/tools and evidence",
+          "meaning": "Inputs for recognizing and applying a contribution.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "causal_ambiguity",
+          "domain": "known links | disputed links | unobserved links",
+          "meaning": "Uncertainty about what actually produces outcomes.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "relationship_conditions",
+          "domain": "contact, access, willingness, coordination and authority as separate fields",
+          "meaning": "Factors affecting transfer operations.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "local_replication_criteria",
+          "domain": "recipient outcome and acceptable adaptation",
+          "meaning": "What successful use means here.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "RecipientApplication",
+          "meaning": "A recipient achieves the local criterion using/adapting the contribution.",
+          "evidence_required": "A local outcome test and trace of relevant complements.",
+          "adverse_discriminator": "Practice copied exactly while a missing complement makes it fail.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "TransferDiagnosisAdequate",
+          "meaning": "The diagnosis identifies consequential missing conditions rather than a generic blame label.",
+          "evidence_required": "Discriminating observations that separate capability, ambiguity and relationship explanations.",
+          "adverse_discriminator": "Adding incentives does not remedy an absent interpretation skill.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "A cross-unit/person/domain transfer or repeated mismatch between source success and recipient failure.",
+        "nontrigger": "Stable exact copying of a fully specified operation with verified identical preconditions and negligible adaptation need.",
+        "cheaper_alternative": "Test one locally representative case or consult the source on the critical assumption instead of transferring the entire practice."
+      },
+      "consumed_inputs": [
+        "Source practice/rationale",
+        "Recipient resources",
+        "Local goals/conditions"
+      ],
+      "produced_outputs": [
+        "Adapted practice or missing-capacity diagnosis",
+        "Conditional evidence of transfer"
+      ],
+      "cost_and_burden": "Training, relationship time, experimentation and local integration can exceed capture costs. Excess overlap reduces specialization; too little overlap blocks communication.",
+      "retirement_or_revision_rule": "Reassess after new constraints or persistent local failure. Suspend a transferred practice where its causal premises are unresolved.",
+      "support": "Cohen–Levinthal theorizes prior knowledge/communication; Szulanski observes prominent barriers in a multi-firm transfer sample.",
+      "contrary_evidence_or_rival": "Szulanski's association is not causal proof; missing observations and survivor bias matter. Source capability and recipient capacity can coexist with wrong local fit.",
+      "evidence_ceiling": "Human organization evidence plus A3 task-relative reconstruction; no general scalar agent absorptive-capacity metric or guaranteed cure.",
+      "developmental_transfer_questions": [
+        "Which complement is necessary rather than merely correlated with past success?",
+        "Can a local probe discriminate missing skill from changed environment?",
+        "When should a receiver redesign rather than replicate?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C11",
+        "KM-C12"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Reassess after new constraints or persistent local failure. Suspend a transferred practice where its causal premises are unresolved."
+      }
+    },
+    {
+      "id": "KM-P07",
+      "title": "Collective inquiry through practice narratives",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B03",
+        "KM-B05"
+      ],
+      "source_ids": [
+        "KM-S08",
+        "KM-S05"
+      ],
+      "original_source_statement": "Accounts of actual work can expose gaps in canonical procedures; narratives coupled to joint inquiry can create a shared diagnosis.",
+      "evolved_A3_statement": "Keep experience accounts connected to observations, tests and alternative interpretations so a community can improve explanations and practices, including when formal guidance appears adequate.",
+      "problem_explained": "Formal procedures may omit anomalies, exceptions and local causal understanding used in competent work.",
+      "failure_prevented": "Treating official accounts as exhaustive, or treating a compelling informal story as self-validating.",
+      "constructive_contribution": "Combine distinct experiences into a new diagnostic possibility, test it, and revise the community's usable account.",
+      "bearer": "Practice community engaged with a shared problem, not a mere collection of stored anecdotes.",
+      "assumptions_and_profiles": [
+        "Participants have access to relevant observations and feedback.",
+        "Differences between accounts are informative rather than automatically errors to erase.",
+        "Dissent, power and access can affect whose experience is represented."
+      ],
+      "attributes": [
+        {
+          "name": "experience_account",
+          "domain": "bounded event, interpretation, uncertainty and context",
+          "meaning": "Distinguishes what occurred from its explanation.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "anomaly",
+          "domain": "mismatch between prediction/procedure and observation",
+          "meaning": "May initiate inquiry.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "joint_test",
+          "domain": "proposed or executed discrimination among explanations",
+          "meaning": "Narrative coherence alone is insufficient.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "community_revision",
+          "domain": "change in shared account and practice",
+          "meaning": "Result to be assessed rather than assumed.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "InquiryAdvancesDiagnosis",
+          "meaning": "Combining accounts creates a discriminating hypothesis or better-tested explanation.",
+          "evidence_required": "Trace from divergent accounts through test to interpretation.",
+          "adverse_discriminator": "Stories converge socially while the diagnosis fails the actual machine/task.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "PracticeCoverageImproves",
+          "meaning": "The revised account handles a relevant formerly omitted condition.",
+          "evidence_required": "Specified case comparison with the canonical account.",
+          "adverse_discriminator": "Accumulating anecdotes adds no actionable distinction.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Novel failures, discrepancies between written guidance and competent work, or opportunities for joint reinterpretation.",
+        "nontrigger": "A well-specified routine works and no consequential missing condition or learning opportunity is present.",
+        "cheaper_alternative": "Record one anomaly and testable explanation; do not establish a permanent story-sharing process for a trivial issue."
+      },
+      "consumed_inputs": [
+        "Anomalous observations",
+        "Different experiential accounts",
+        "Shared test opportunities"
+      ],
+      "produced_outputs": [
+        "Candidate joint diagnosis",
+        "Revised practice/account or unresolved disagreement"
+      ],
+      "cost_and_burden": "Collective inquiry consumes coordination time; anecdote accumulation and social conformity can suppress contrary evidence.",
+      "retirement_or_revision_rule": "Retire or qualify stories contradicted by later tests, while preserving their historical context when useful.",
+      "support": "Brown–Duguid's synthesis of Orr documents narratives interacting with tests during repair and their later circulation; Cook–Brown gives complementary inquiry account.",
+      "contrary_evidence_or_rival": "Canonical methods can be necessary and effective; informal knowledge can be parochial or wrong. Evidence is ethnographic/synthetic, not a universal choice of informal over formal.",
+      "evidence_ceiling": "No claim that an AI conversation constitutes a human community of practice or that dialogue alone produces true knowledge.",
+      "developmental_transfer_questions": [
+        "Can a story expose a useful distinction absent from the procedure?",
+        "Which observation would reject the jointly favored diagnosis?",
+        "What is the least costly way to preserve the gained discrimination?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C13",
+        "KM-C14",
+        "KM-C15"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Retire or qualify stories contradicted by later tests, while preserving their historical context when useful."
+      }
+    },
+    {
+      "id": "KM-P08",
+      "title": "Exploration under convergence pressure",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B05",
+        "KM-B04"
+      ],
+      "source_ids": [
+        "KM-S15",
+        "KM-S12"
+      ],
+      "original_source_statement": "Exploration and exploitation differ in return timing, uncertainty and distribution; mutual learning can eliminate variation needed for future adaptation.",
+      "evolved_A3_statement": "Retain or generate alternatives when uncertainty/change gives them option value, while charging their present cost. Evaluate the search horizon and receiver/community objective before accelerating convergence.",
+      "problem_explained": "A routine can improve near-term performance while reducing the diversity from which later improvements would be learned.",
+      "failure_prevented": "Conflating consensus with accuracy, or defending unlimited exploration without a cost or stopping criterion.",
+      "constructive_contribution": "Make room for dissimilar hypotheses, experiments and recombinations that can improve an adequate current solution.",
+      "bearer": "Learning/search arrangement across members or candidate solutions over time.",
+      "assumptions_and_profiles": [
+        "A relevant horizon and cost basis are explicit.",
+        "Variation is useful only if it can be evaluated and applied.",
+        "March's stylized code/reality assumptions are not universal laws of organizations."
+      ],
+      "attributes": [
+        {
+          "name": "search_horizon",
+          "domain": "specified future task/change horizon",
+          "meaning": "Determines whether delayed gains matter.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "candidate_diversity",
+          "domain": "substantive alternative premises/actions, not raw count",
+          "meaning": "Different names can encode the same idea.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "convergence_pressure",
+          "domain": "mechanism removing alternatives",
+          "meaning": "For example consensus, reward allocation or memory pruning.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "exploration_cost",
+          "domain": "time, resources, immediate errors, opportunity cost",
+          "meaning": "Must be counted alongside prospective benefit.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "AlternativeOptionValue",
+          "meaning": "A retained/generated alternative could improve outcomes under a named plausible change at a tolerable cost.",
+          "evidence_required": "Explicit scenario and comparison, or an empirical test if available.",
+          "adverse_discriminator": "Alternatives consume resources yet cannot affect any considered decision.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "PrematureConvergence",
+          "meaning": "The learning rule removes variation before relevant discrimination occurs.",
+          "evidence_required": "Trace of eliminated alternatives and a condition where one would matter.",
+          "adverse_discriminator": "Rapid convergence is claimed harmful without any lost useful alternative.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Changing tasks, uncertain causal accounts, costly lock-in or a credible route to improving an adequate baseline.",
+        "nontrigger": "A stable fully characterized operation with expensive error and no plausible benefit from further search.",
+        "cheaper_alternative": "Retain one meaningful rival or run one bounded probe instead of broadly expanding exploration."
+      },
+      "consumed_inputs": [
+        "Current solution/code",
+        "Alternative candidates",
+        "Feedback and resource horizon"
+      ],
+      "produced_outputs": [
+        "Evaluable alternatives",
+        "Reasoned retention/search stopping judgment"
+      ],
+      "cost_and_burden": "Exploration delays exploitation and can fail. Diversity can impair communication; indefinite retention clutters the learning system.",
+      "retirement_or_revision_rule": "Stop or reduce exploration when marginal expected value is below cost under explicit assumptions; reopen when conditions change.",
+      "support": "March's models show a convergence mechanism under stated assumptions; Cohen–Levinthal describes overlap/diversity tension.",
+      "contrary_evidence_or_rival": "Faster learning and more exploitation can be desirable in other regimes. Model results do not imply all turnover, dissent or diversity is beneficial.",
+      "evidence_ceiling": "Analytical mechanism, not an empirically identified optimal allocation or personnel intervention.",
+      "developmental_transfer_questions": [
+        "Which alternative would actually change the current design?",
+        "How much delay is justified by the expected improvement?",
+        "What observation should reopen a settled search?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C16",
+        "KM-C17"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Stop or reduce exploration when marginal expected value is below cost under explicit assumptions; reopen when conditions change."
+      }
+    },
+    {
+      "id": "KM-P09",
+      "title": "Analogical brokering and recombination",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B05"
+      ],
+      "source_ids": [
+        "KM-S17",
+        "KM-S05",
+        "KM-S12"
+      ],
+      "original_source_statement": "Cross-domain access, retention and analogical retrieval can make existing solutions components of new product configurations.",
+      "evolved_A3_statement": "Retrieve a mechanism or relation that can be mapped to a new problem, identify mismatched conditions, and construct/test a new configuration. Novelty of the combination and adequacy for the new task require separate assessment.",
+      "problem_explained": "Useful prior solutions may be isolated in domains whose vocabulary differs from the current problem.",
+      "failure_prevented": "Calling surface similarity a usable analogy, or calling any recombination an improvement.",
+      "constructive_contribution": "Expand the design space by connecting previously separate components, thereby producing alternatives that local repetition may not reveal.",
+      "bearer": "Broker/problem solver and an accessible collection of mechanisms/artifacts/experiences linked to a receiving design problem.",
+      "assumptions_and_profiles": [
+        "A source–target mapping can be stated beyond shared labels.",
+        "Component interactions and new constraints must be assessed.",
+        "The resulting design may require fresh invention and tests, not literal copying."
+      ],
+      "attributes": [
+        {
+          "name": "source_mechanism",
+          "domain": "cause/relation/component proposed for transfer",
+          "meaning": "What the analogy preserves.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "mapping",
+          "domain": "source roles to target roles plus mismatches",
+          "meaning": "Exposes where analogy can fail.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "combination",
+          "domain": "specified arrangement and interactions",
+          "meaning": "An original configuration may emerge.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "novelty_scope",
+          "domain": "new to team/task/domain or unestablished",
+          "meaning": "Prevents unsupported world-first claims.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "MechanismMappingPlausible",
+          "meaning": "The retained relation survives the named target changes sufficiently to merit testing.",
+          "evidence_required": "Explicit mapping, constraints and candidate consequences.",
+          "adverse_discriminator": "Similarity in appearance hides a different operating principle.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "RecombinationImproves",
+          "meaning": "The new configuration meets a chosen criterion better than the baseline at acceptable cost.",
+          "evidence_required": "Feasibility/performance comparison, analytical or empirical explicitly labeled.",
+          "adverse_discriminator": "The combination is novel but infeasible or more expensive without benefit.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "A current design is inadequate or a plausible cross-domain component offers an improvement opportunity.",
+        "nontrigger": "A known inexpensive design already meets all meaningful criteria and no plausible alternative has value.",
+        "cheaper_alternative": "Compare a single mechanism-level analogy against the baseline rather than constructing a large innovation repository."
+      },
+      "consumed_inputs": [
+        "Prior solutions from distinct contexts",
+        "Current problem/constraints",
+        "Mechanism mappings"
+      ],
+      "produced_outputs": [
+        "Candidate configurations",
+        "Mismatch and evaluation requirements"
+      ],
+      "cost_and_burden": "Searching, retaining diverse artifacts and testing combinations costs time; failed analogies can waste effort and encourage fixation.",
+      "retirement_or_revision_rule": "Retire an analogy when its preserved relation is broken by target conditions; keep a negative case if it prevents repeated unproductive search.",
+      "support": "Hargadon–Sutton supplies local ethnographic process theory; Cook–Brown supplies an interactional account of generated knowing.",
+      "contrary_evidence_or_rival": "Observed successful brokering at IDEO does not show all recombination succeeds, that access alone suffices, or that a linear stage model is literal.",
+      "evidence_ceiling": "Constructive mechanism with case support, not an innovation-effect estimate. A3 novel candidates remain proposals until evaluated.",
+      "developmental_transfer_questions": [
+        "Which abstract relation, rather than story wording, is transferable?",
+        "What new interaction appears only when components are combined?",
+        "Can a cheap feasibility check reject the attractive analogy early?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C18",
+        "KM-C19"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Retire an analogy when its preserved relation is broken by target conditions; keep a negative case if it prevents repeated unproductive search."
+      }
+    },
+    {
+      "id": "KM-P10",
+      "title": "Selective forgetting and renewal",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B06",
+        "KM-B08"
+      ],
+      "source_ids": [
+        "KM-S18",
+        "KM-S19",
+        "KM-S21",
+        "KM-S22"
+      ],
+      "original_source_statement": "Forgetting can involve accidental loss or deliberate removal of new or established knowledge; consequences depend on context.",
+      "evolved_A3_statement": "Separate historical preservation from active guidance. Reduce harmful or obsolete influence when current conditions justify it, while protecting useful capability and the ability to recognize why the change occurred.",
+      "problem_explained": "Accumulation can preserve routines that obstruct adaptation, while careless removal can destroy valuable capacity.",
+      "failure_prevented": "Treating all forgetting as either failure or progress, or equating database deletion with organizational unlearning.",
+      "constructive_contribution": "Free attention and action from obsolete guidance and create room for revised understanding without discarding needed discriminations.",
+      "bearer": "Organization's practices and retention arrangements; technical memory influence is a separately specified analogue.",
+      "assumptions_and_profiles": [
+        "A current use/value assessment exists or is explicitly uncertain.",
+        "Dormancy, deactivation, deletion and loss of ability are different operations.",
+        "An old result can remain true for its original context while becoming inappropriate guidance."
+      ],
+      "attributes": [
+        {
+          "name": "knowledge_age_status",
+          "domain": "new/unconsolidated | established | unknown",
+          "meaning": "Distinguishes failure to embed from loss after establishment.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "change_intent",
+          "domain": "accidental | deliberate | mixed | unknown",
+          "meaning": "Intent does not determine value.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "active_influence",
+          "domain": "eligible guidance | dormant history | prohibited use | unassessed",
+          "meaning": "Tracks effect on current decisions.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "retention_obligation",
+          "domain": "historical/learning need and recovery cost",
+          "meaning": "Deletion may remove a needed negative case.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "RenewalJustified",
+          "meaning": "Reducing a contribution's active influence improves the stated task/context under defensible evidence.",
+          "evidence_required": "Changed premise or comparative performance plus retirement costs.",
+          "adverse_discriminator": "Old information is removed solely because it is old.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "CapacityPreserved",
+          "meaning": "The change retains or makes recoverable capability still needed by the stated profile.",
+          "evidence_required": "Post-change availability/enactment check or a defined analytical invariant.",
+          "adverse_discriminator": "Pruning removes the rare case needed for a later exception.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Changed premises, recurrent interference, obsolete practice or costly unmaintained accumulation.",
+        "nontrigger": "Stable useful knowledge with no demonstrated burden or harmful influence.",
+        "cheaper_alternative": "Mark a contribution conditional/dormant and add the new condition; do not delete the historical record by default."
+      },
+      "consumed_inputs": [
+        "Retained contributions/routines",
+        "Current conditions",
+        "Evidence of utility/interference"
+      ],
+      "produced_outputs": [
+        "Revised active guidance",
+        "Preserved history or documented justified loss"
+      ],
+      "cost_and_burden": "Assessment and deactivation cost resources; retaining inactive history still costs storage/search management. False-positive retirement can be costly.",
+      "retirement_or_revision_rule": "Reopen when a supposedly obsolete context returns, an evaluator is discredited or lost capability matters. No universal expiry interval follows from sources.",
+      "support": "de Holan–Phillips offers qualitative typology and changed-context cases; modern agent studies show analogous retrieval interference with distinct mechanisms.",
+      "contrary_evidence_or_rival": "Tsang–Zahra signals theoretical ambiguity; loss can be accidental and harmful. Xiong's weak-evaluator deletion is an explicit adverse technical case.",
+      "evidence_ceiling": "No equivalence between human unlearning and deleting an agent's external memory; no empirically optimal retirement policy.",
+      "developmental_transfer_questions": [
+        "Can active influence be reduced without irreversible erasure?",
+        "What evidence distinguishes obsolete guidance from still-useful rare knowledge?",
+        "What recovery cost would make retirement unjustified?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C20",
+        "KM-C21",
+        "KM-C22"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Reopen when a supposedly obsolete context returns, an evaluator is discredited or lost capability matters. No universal expiry interval follows from sources."
+      }
+    },
+    {
+      "id": "KM-P11",
+      "title": "Agent experience selection under task shift",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B07",
+        "KM-B06"
+      ],
+      "source_ids": [
+        "KM-S21",
+        "KM-S22",
+        "KM-S23"
+      ],
+      "original_source_statement": "Retrieving prior trajectories can aid agent execution, but error, task mismatch and context competition can make accumulation or curation harmful.",
+      "evolved_A3_statement": "Evaluate memory content and selection against downstream tasks, including changed and earlier tasks; condition addition, abstraction and deletion on reliable feedback and resource costs.",
+      "problem_explained": "A stored successful execution may be a poor demonstration for a new input, and more stored experience can compete for limited retrieval/context.",
+      "failure_prevented": "Using past success, input similarity, memory size or evaluator approval as sufficient evidence of present usefulness.",
+      "constructive_contribution": "Turn recorded experience into tested guidance and expose when a smaller, abstracted or differently selected contribution improves a receiver's work.",
+      "bearer": "Specified agent/model, memory representation, retriever, evaluator, task distribution and context budget; external memory is not parameter learning.",
+      "assumptions_and_profiles": [
+        "Model/version, tools and task distribution are specified.",
+        "Evaluation feedback has independently assessed reliability.",
+        "Success-only corpora, mixed-outcome corpora and raw trajectories are different experimental regimes."
+      ],
+      "attributes": [
+        {
+          "name": "memory_unit",
+          "domain": "raw trajectory | procedural abstraction | source-attributed chunk | other",
+          "meaning": "Representation that enters selection.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "selection_profile",
+          "domain": "retriever/reranker, query, budget, allowed corpus",
+          "meaning": "Determines what can influence execution.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "evaluator_profile",
+          "domain": "criterion, reliability evidence, failure modes",
+          "meaning": "A noisy judge can reverse curation effects.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "transfer_direction",
+          "domain": "within task | forward | backward | cross-agent",
+          "meaning": "Outcomes must remain distinct.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "cost_basis",
+          "domain": "tokens, interaction steps, compute/money, maintenance",
+          "meaning": "A larger context can reduce interaction yet increase input cost.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "DownstreamUtility",
+          "meaning": "A memory policy improves the specified receiving outcome relative to a stated baseline.",
+          "evidence_required": "Held-out or otherwise clearly bounded comparison and uncertainty.",
+          "adverse_discriminator": "True past trajectory induces wrong new action.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "CurationSoundness",
+          "meaning": "Selection/removal improves outcomes without systematically preserving worse evidence.",
+          "evidence_required": "Independent retained/deleted quality comparison and task outcomes.",
+          "adverse_discriminator": "Weak judge deletes better demonstrations and reduces performance.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "TransferProfilePreserved",
+          "meaning": "A gain on new tasks does not conceal loss on earlier or hard tasks.",
+          "evidence_required": "Forward/backward and subset results where relevant.",
+          "adverse_discriminator": "Average improvement hides harmful transfer for the target cases.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Repeated agent tasks, memory growth, distribution shift, retrieval mismatch or a credible opportunity to save interaction cost.",
+        "nontrigger": "A single cheap task, no external-memory need or an adequate tiny verified context.",
+        "cheaper_alternative": "Use no memory, a fixed small conditional example or recomputation; compare before adding adaptive curation."
+      },
+      "consumed_inputs": [
+        "Query–trajectory or abstract experience",
+        "Retrieval/evaluation configuration",
+        "Task outcomes and costs"
+      ],
+      "produced_outputs": [
+        "Selected guidance",
+        "Bounded utility/interference estimate",
+        "Policy revision candidate"
+      ],
+      "cost_and_burden": "Feedback is not free in general even when existing task outcomes are reused. Evaluation, distillation and indexing can exceed saved inference; selective failure can contaminate future memory.",
+      "retirement_or_revision_rule": "Revise a policy when evaluator calibration, model/tool version or task distribution changes. Disable selection rules whose downstream value is unestablished.",
+      "support": "Xiong supplies controlled addition/deletion contrasts; Hu studies representation and sequential interference; Kim supplies positive shared-trajectory reuse and cost evidence under a different regime.",
+      "contrary_evidence_or_rival": "Xiong's weak evaluator harms AgentDriver. Hu finds granular/frequent retrieval can damage retention. Kim's benefits depend on task/ranker and do not imply all sources/pairings benefit.",
+      "evidence_ceiling": "Published benchmark evidence plus two current manuscripts; no executed IMKE agent benchmark here, no universal agent-memory optimum, and no autonomous-system safety certification.",
+      "developmental_transfer_questions": [
+        "Which receiver tasks get worse despite a positive mean?",
+        "Is the benefit caused by representation, selection, evaluation or leaked matching instances?",
+        "Does the full saved-cost calculation include memory production and maintenance?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C23",
+        "KM-C24",
+        "KM-C25"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Revise a policy when evaluator calibration, model/tool version or task distribution changes. Disable selection rules whose downstream value is unestablished."
+      }
+    },
+    {
+      "id": "KM-P12",
+      "title": "Human AI assistance and durable learning",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B07"
+      ],
+      "source_ids": [
+        "KM-S20",
+        "KM-S25"
+      ],
+      "original_source_statement": "AI assistance trained on workplace traces can improve some workers' task performance and may facilitate learning; effects differ by worker and outcome.",
+      "evolved_A3_statement": "Distinguish knowledge distributed through live assistance from durable receiver capability. Measure the receiving operation, quality and tool-absence performance separately before claiming that experience became reusable competence.",
+      "problem_explained": "An observed productivity improvement can be misread as permanent learning, universal benefit or autonomous transfer.",
+      "failure_prevented": "Projecting an average assistance effect onto every worker, every task or a persistent agent.",
+      "constructive_contribution": "Expose useful behavioral patterns to recipients and create opportunities to practice them, while investigating who gains, who loses and what survives support withdrawal.",
+      "bearer": "Human worker with an AI assistant in an organizational task system; the assistant, worker and work process are distinct bearers.",
+      "assumptions_and_profiles": [
+        "A particular system/training corpus, decision discretion and deployment context are identified.",
+        "Worker skill/experience and quality outcomes may moderate effects.",
+        "Durable learning requires evidence beyond contemporaneous assisted performance."
+      ],
+      "attributes": [
+        {
+          "name": "assistance_mode",
+          "domain": "suggestion | documentation link | other",
+          "meaning": "What the AI actually supplies.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "receiver_profile",
+          "domain": "experience/skill and task conditions",
+          "meaning": "Moderators rather than a single average recipient.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "outcome_type",
+          "domain": "speed | quality | satisfaction | retention | unaided transfer",
+          "meaning": "Must not be collapsed.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "support_availability",
+          "domain": "present | absent/outage | withdrawn",
+          "meaning": "Distinguishes on-tool and off-tool evidence.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "AssistanceBenefit",
+          "meaning": "The specific worker/task outcome improves with assistance under stated identification assumptions.",
+          "evidence_required": "Appropriate comparative design and quality checks.",
+          "adverse_discriminator": "Faster work is accompanied by unacceptable quality loss.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "DurableLearningEvidence",
+          "meaning": "Improvement persists in a suitably comparable unsupported task.",
+          "evidence_required": "Tool-absence/withdrawal or new-task evidence with uncertainty and selection assessment.",
+          "adverse_discriminator": "Only supported performance improves, or outage cases differ materially.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Workplace assistance or training claims, heterogeneous receivers, or proposed reuse of experienced workers' traces.",
+        "nontrigger": "A simple informational lookup where nobody is claiming acquired skill or durable learning.",
+        "cheaper_alternative": "Evaluate immediate aid on the actual task; postpone learning claims until a suitable unsupported probe is available."
+      },
+      "consumed_inputs": [
+        "Workplace traces and AI suggestions",
+        "Worker action/discretion",
+        "Outcome and availability data"
+      ],
+      "produced_outputs": [
+        "Scoped assistance effect",
+        "Separate learning hypothesis/evidence"
+      ],
+      "cost_and_burden": "Training, integration and monitoring consume resources; top performers may contribute data without matching benefit. Per-worker gains cannot be assumed to cover organizational costs.",
+      "retirement_or_revision_rule": "Revise assistance/training claims when outcome quality, receiver mix or tool dependence changes.",
+      "support": "QJE final study uses 5,172 workers and staggered deployment with robust difference-in-differences analyses; outage evidence is consistent with learning but noisy.",
+      "contrary_evidence_or_rival": "Highest-skill quality can decrease slightly. Single-company observational deployment and rare outages leave identification/generalization limits; current organizational-learning abstract does not resolve them.",
+      "evidence_ceiling": "Human workplace evidence, not a trial of persistent AI memory or IMKE. No estimate of target effectiveness and no claim that weight training reproduces human tacit knowledge.",
+      "developmental_transfer_questions": [
+        "Which behavior is supplied and which is learned?",
+        "Would gains remain on an unsupported changed-premise task?",
+        "What costs fall on experienced contributors and on low-benefit receivers?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C26",
+        "KM-C27"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Revise assistance/training claims when outcome quality, receiver mix or tool dependence changes."
+      }
+    },
+    {
+      "id": "KM-P13",
+      "title": "Consequential boundary transformation",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B09",
+        "KM-B08"
+      ],
+      "source_ids": [
+        "KM-S24",
+        "KM-S12",
+        "KM-S13"
+      ],
+      "original_source_statement": "Specialized knowledge is localized, embedded and invested; shared objects can help participants represent, learn about and transform dependencies across boundaries.",
+      "evolved_A3_statement": "Choose a shared representation that lets participants express the differences and consequences that matter to their work, then assess whether joint transformation resolves the relevant dependency. Shared syntax or a clear picture alone is insufficient.",
+      "problem_explained": "Two functions can understand the same words or drawing yet face incompatible outcomes and costs.",
+      "failure_prevented": "Treating all transfer failure as missing vocabulary, or assuming any diagram/prototype is an effective boundary object everywhere.",
+      "constructive_contribution": "Make consequences visible and manipulable so participants can construct a mutually feasible design, including previously unrecognized combinations.",
+      "bearer": "Cross-practice problem-solving arrangement and its shared object, with separate local ends and dependencies.",
+      "assumptions_and_profiles": [
+        "Participants' relevant ends, constraints and stakes are elicited.",
+        "A proposed transformation can be checked against both local and joint criteria.",
+        "Representation can expose disagreement without deciding whose objective should govern."
+      ],
+      "attributes": [
+        {
+          "name": "local_ends",
+          "domain": "named criteria/constraints for each participating practice",
+          "meaning": "What each participant must accomplish.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "boundary_type",
+          "domain": "syntactic | semantic | pragmatic/mixed | unknown",
+          "meaning": "Analytic distinction, not an automatic classifier.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "object_affordance",
+          "domain": "what each participant can represent, inspect and change",
+          "meaning": "Determines whether actual stakes can be expressed.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "dependency",
+          "domain": "cross-role effect of a proposed change",
+          "meaning": "Basis for joint feasibility.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "BoundaryExpressiveAdequacy",
+          "meaning": "The object can represent both sides' consequential distinctions.",
+          "evidence_required": "Task-specific mapping from each constraint to an inspectable feature.",
+          "adverse_discriminator": "A design drawing hides assembly/test constraints.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "JointTransformation",
+          "meaning": "A change resolves a specified dependency without concealing violated constraints.",
+          "evidence_required": "Before/after design with independent checks of local/joint criteria.",
+          "adverse_discriminator": "Agreement on the picture masks an infeasible assembly or displaced cost.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Specialized groups, models or receivers must coordinate interdependent designs and their local success criteria diverge.",
+        "nontrigger": "A common unambiguous fact needs simple transmission and no consequential difference or dependency exists.",
+        "cheaper_alternative": "Use a small comparison table or one shared sketch that expresses the active dependency, instead of a comprehensive integrated model."
+      },
+      "consumed_inputs": [
+        "Local knowledge/ends",
+        "Shared manipulable representation",
+        "Differences/dependencies"
+      ],
+      "produced_outputs": [
+        "Revised joint candidate",
+        "Explicit unresolved conflict or acceptable tradeoff"
+      ],
+      "cost_and_burden": "Creating and negotiating objects costs time; richer detail can obscure the decisive dependency. Transformation may redistribute cost and require legitimate decision authority.",
+      "retirement_or_revision_rule": "Revise or replace the representation when it cannot express a material stake; do not preserve an object merely because it worked previously.",
+      "support": "Carlile's yearlong ethnography provides direct process observations and a useful-object/roadblock contrast.",
+      "contrary_evidence_or_rival": "One-case evidence does not rank all visual forms. A technically adequate object cannot by itself settle incompatible interests, resource limits or authority.",
+      "evidence_ceiling": "Mechanism-oriented human case evidence and target-neutral design reconstruction; no empirically demonstrated visualization effect for IMKE.",
+      "developmental_transfer_questions": [
+        "Which stakeholder constraint is invisible in the current artifact?",
+        "Can the representation support modifying rather than merely viewing the dependency?",
+        "Does joint feasibility require changing the objective or resources?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C28",
+        "KM-C29"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Revise or replace the representation when it cannot express a material stake; do not preserve an object merely because it worked previously."
+      }
+    },
+    {
+      "id": "KM-P14",
+      "title": "Governing-assumption inquiry and revision",
+      "status": "canonical_scoped_research_proposition",
+      "composition_eligibility": "eligible with stated profile and ceiling; no silent removal of critical content",
+      "branches": [
+        "KM-B05",
+        "KM-B08"
+      ],
+      "source_ids": [
+        "KM-S16",
+        "KM-S15"
+      ],
+      "original_source_statement": "Argyris distinguishes correcting action within governing assumptions from inquiry that can question those assumptions, while comparing espoused accounts with conduct.",
+      "evolved_A3_statement": "When repeated or structurally diagnostic mismatch implicates the governing account, expose and evaluate alternative assumptions or goals. Do not turn every parameter adjustment into a claim of deep learning or treat inquiry as permission to change policy.",
+      "problem_explained": "Improving execution can reproduce an error when the goal, constraint or causal account directing execution is the problem.",
+      "failure_prevented": "Endlessly tuning a method under an invalid premise, or claiming revised written values changed actual practice.",
+      "constructive_contribution": "Construct a new problem framing and actionable alternatives when local correction cannot address the mismatch.",
+      "bearer": "Individual/collective theory of action and the inquiry arrangement; the authorized decision process remains separately specified.",
+      "assumptions_and_profiles": [
+        "Current governing assumptions can be articulated or inferred with uncertainty from observed action.",
+        "Evidence can distinguish an execution error from an invalid governing premise.",
+        "Changing a normative goal requires legitimate choice, not a factual inference alone."
+      ],
+      "attributes": [
+        {
+          "name": "governing_account",
+          "domain": "goals, norms, causal premises and status",
+          "meaning": "What makes particular outcomes/actions relevant.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "espoused_account",
+          "domain": "stated rationale",
+          "meaning": "May differ from behavior.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "observed_strategy",
+          "domain": "actual choices/consequences under conditions",
+          "meaning": "Basis for testing the account.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        },
+        {
+          "name": "revision_scope",
+          "domain": "parameter | action method | causal premise | normative goal",
+          "meaning": "Separates distinct kinds of change.",
+          "missing": "unknown; must not be silently imputed",
+          "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+        }
+      ],
+      "assessment_predicates": [
+        {
+          "name": "PremiseImplicated",
+          "meaning": "Observed mismatch cannot be adequately explained by correction within the current governing account under the specified case.",
+          "evidence_required": "Counterexample, comparative model or empirical inquiry with rival explanations.",
+          "adverse_discriminator": "An ordinary execution fault is mislabeled a need to replace goals.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        },
+        {
+          "name": "RevisionGrounded",
+          "meaning": "A revised account better explains or achieves the stipulated criterion and its new implications are examined.",
+          "evidence_required": "Explicit comparison and, for normative changes, separate decision authority.",
+          "adverse_discriminator": "New rhetoric is accepted without altered conduct or tested consequences.",
+          "result_domain": [
+            "supported_for_bounded_scope",
+            "contradicted_for_bounded_scope",
+            "underdetermined",
+            "not_assessed",
+            "not_applicable"
+          ],
+          "executable_boolean": false
+        }
+      ],
+      "applicability": {
+        "trigger": "Persistent unexplained failure, changed premises or an opportunity blocked by the current framing.",
+        "nontrigger": "A small error has a sufficient correction within sound existing assumptions.",
+        "cheaper_alternative": "Apply the local correction and record the condition that would justify reopening the governing account."
+      },
+      "consumed_inputs": [
+        "Observed outcomes",
+        "Espoused/action-governing account",
+        "Alternative frames"
+      ],
+      "produced_outputs": [
+        "Candidate revised account",
+        "Changed-premise tests and separately authorized choice if needed"
+      ],
+      "cost_and_burden": "Deeper inquiry can destabilize coordination and consume attention; normative disagreement may remain after technical clarification.",
+      "retirement_or_revision_rule": "Retire a governing empirical premise when disconfirmed for its scope; retain historical rationale. Do not silently replace agreed objectives.",
+      "support": "Argyris supplies the distinction and a proposed inquiry model; March shows a separate mechanism by which accepted codes can become inaccurate.",
+      "contrary_evidence_or_rival": "Argyris's proposed benefits are not a generic causal guarantee. Sometimes single-loop correction is adequate and cheaper.",
+      "evidence_ceiling": "Selected primary conceptual passages, not full action-science intervention evidence. A3 analytical task revisions are not human organizational double-loop experiments.",
+      "developmental_transfer_questions": [
+        "What would actually falsify the current governing premise?",
+        "Does the alternative improve the same goal or change the goal?",
+        "How could observed conduct test a claimed revision?"
+      ],
+      "target_neutral": true,
+      "candidate_ids": [
+        "KM-C30",
+        "KM-C31",
+        "KM-C32"
+      ],
+      "quantifier_modal_scope": "Conditional possibility and assessment requirement for the named bearer/task/profile; no universal performance guarantee.",
+      "record_epistemic_status": {
+        "source_statement": "extracted/reconstructed from received primary sources listed",
+        "evolved_statement": "A3 author reconstruction, not measured target effect",
+        "target_evaluation": "not_assessed",
+        "source_access_limits": "See source_ids and sources.json"
+      },
+      "time_currentness": {
+        "record_as_of": "2026-12-06",
+        "application_reassessment_trigger": "Retire a governing empirical premise when disconfirmed for its scope; retain historical rationale. Do not silently replace agreed objectives."
+      }
+    }
+  ],
+  "candidate_history": [
+    {
+      "candidate_id": "KM-C01",
+      "canonical_representative": "KM-P01",
+      "original_statement": "Historical contributions require both retention and a recovery route.",
+      "disposition": "QUALIFIED",
+      "reason": "Source-derived reconstruction; retention does not itself establish current usability.",
+      "source_ids": [
+        "KM-S01",
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C02",
+      "canonical_representative": "KM-P01",
+      "original_statement": "Preserving accurate records is sufficient to preserve useful organizational competence.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe, not a claim attributed to Walsh–Ungson. A record can survive while interpretation or enactment fails.",
+      "source_ids": [
+        "KM-S01",
+        "KM-S04",
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C03",
+      "canonical_representative": "KM-P02",
+      "original_statement": "An exhaustive explicit account can losslessly transmit any tacit skill.",
+      "disposition": "CONTESTED_GENERALIZATION_NOT_ADMITTED",
+      "reason": "Investigator universalization probe. Polanyi/Tsoukas reject the underlying conception; Nonaka's account itself requires experience. Strong ontology dispute remains.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S03",
+        "KM-S04",
+        "KM-S07"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C04",
+      "canonical_representative": "KM-P02",
+      "original_statement": "If skill is not fully articulable, words and representations cannot improve it.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator contrary extreme. Tsoukas and Cook–Brown allow instructive talk and productive interaction without lossless conversion.",
+      "source_ids": [
+        "KM-S04",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C05",
+      "canonical_representative": "KM-P03",
+      "original_statement": "Every creation episode must instantiate a universal four-stage conversion cycle.",
+      "disposition": "REJECTED_SUFFICIENCY_INFERENCE_RETAINED",
+      "reason": "No discriminating evidence received establishes universal necessity; source critique and response remain contested. Not a declaration that every SECI operation is useless.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S06",
+        "KM-S07"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C06",
+      "canonical_representative": "KM-P03",
+      "original_statement": "Experience, dialogue, concepts and action can jointly construct new candidates or distinctions.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved as constructive mechanism while separating transfer, articulation and newly generated content.",
+      "source_ids": [
+        "KM-S02",
+        "KM-S04",
+        "KM-S05",
+        "KM-S06"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C07",
+      "canonical_representative": "KM-P04",
+      "original_statement": "One maximally detailed repository format is adequate for every reuser.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator universalization probe; task and knowledge distance change receiving requirements and cost.",
+      "source_ids": [
+        "KM-S14",
+        "KM-S09"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C08",
+      "canonical_representative": "KM-P04",
+      "original_statement": "Reuser/task differences can justify repurposing or a different content/contact route.",
+      "disposition": "QUALIFIED",
+      "reason": "Received Markus abstract/introduction supports the difference, while detailed intervention effects remain unestablished.",
+      "source_ids": [
+        "KM-S14",
+        "KM-S09"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C09",
+      "canonical_representative": "KM-P05",
+      "original_statement": "Knowing where complementary expertise resides can extend what a group can do.",
+      "disposition": "QUALIFIED",
+      "reason": "Requires reliable routing, availability and communication/compatibility.",
+      "source_ids": [
+        "KM-S10",
+        "KM-S11",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C10",
+      "canonical_representative": "KM-P05",
+      "original_statement": "Replacing implicit coordination with an assigned explicit division always improves group memory.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Dating-pair experiment provides a narrow adverse interaction; not generalized to every explicit map.",
+      "source_ids": [
+        "KM-S11"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C11",
+      "canonical_representative": "KM-P06",
+      "original_statement": "Transfer difficulty is mainly a lack of incentives or recipient motivation.",
+      "disposition": "REVISED_AND_SCOPED",
+      "reason": "Szulanski's sample challenges a motivation-only account; not evidence that incentives never matter.",
+      "source_ids": [
+        "KM-S13"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C12",
+      "canonical_representative": "KM-P06",
+      "original_statement": "Receiving capability, causal understanding and source–recipient relations condition local application.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved with local criteria, missing capability states and correlational/organizational ceilings.",
+      "source_ids": [
+        "KM-S12",
+        "KM-S13"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C13",
+      "canonical_representative": "KM-P07",
+      "original_statement": "Canonical documentation exhaustively represents competent work.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe contradicted by the received ethnographic examples; routine instructions can still suffice in other conditions.",
+      "source_ids": [
+        "KM-S08"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C14",
+      "canonical_representative": "KM-P07",
+      "original_statement": "A coherent community narrative is itself adequate evidence for diagnosis.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator probe. Productive cases interleave stories, observations and tests; coherence alone cannot warrant truth.",
+      "source_ids": [
+        "KM-S08",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C15",
+      "canonical_representative": "KM-P07",
+      "original_statement": "Collective interpretation can produce useful diagnostic possibilities and revised practice.",
+      "disposition": "QUALIFIED",
+      "reason": "Retained as inquiry mechanism, not blanket preference for informal work or empirical agent efficacy.",
+      "source_ids": [
+        "KM-S08",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C16",
+      "canonical_representative": "KM-P08",
+      "original_statement": "More exploration or diversity always improves learning.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Search and communication impose costs; March's benefits depend on horizon and model regime.",
+      "source_ids": [
+        "KM-S15",
+        "KM-S12"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C17",
+      "canonical_representative": "KM-P08",
+      "original_statement": "Premature convergence can eliminate alternatives needed under later change.",
+      "disposition": "QUALIFIED_ANALYTICAL",
+      "reason": "Mechanism supported by stylized models, not an optimal allocation or personnel policy.",
+      "source_ids": [
+        "KM-S15"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C18",
+      "canonical_representative": "KM-P09",
+      "original_statement": "Recombining familiar components necessarily produces a better or globally novel solution.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe. Mapping, interactions, feasibility and novelty scope are independent checks.",
+      "source_ids": [
+        "KM-S17"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C19",
+      "canonical_representative": "KM-P09",
+      "original_statement": "Brokering can retrieve cross-domain mechanisms and construct new configurations.",
+      "disposition": "QUALIFIED",
+      "reason": "Local ethnographic support; A3 proposes explicit target mapping and mismatch evaluation.",
+      "source_ids": [
+        "KM-S17",
+        "KM-S05"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C20",
+      "canonical_representative": "KM-P10",
+      "original_statement": "All forgetting is harmful loss.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "de Holan–Phillips's cases include harmful retained routines and useful relinquishment.",
+      "source_ids": [
+        "KM-S18"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C21",
+      "canonical_representative": "KM-P10",
+      "original_statement": "Deliberate removal of old knowledge always improves adaptation.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Intent/age do not establish value; needed knowledge can be lost, and weak evaluators can delete better agent memories.",
+      "source_ids": [
+        "KM-S18",
+        "KM-S21"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C22",
+      "canonical_representative": "KM-P10",
+      "original_statement": "Active guidance can be revised while historical knowledge and needed capacity remain recoverable.",
+      "disposition": "QUALIFIED_A3_RECONSTRUCTION",
+      "reason": "Operational distinction is our design reconstruction, informed by forgetting categories and interference evidence.",
+      "source_ids": [
+        "KM-S18",
+        "KM-S19",
+        "KM-S21"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C23",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Adding more agent experiences monotonically improves execution.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Xiong/Hu give adverse regimes. Kim gives positive growth under successful-trajectory selection, not a universal monotonicity result.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C24",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Past success or evaluator approval guarantees a useful future demonstration.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Task mismatch and evaluator error remain; strong positive and adverse results are kept in one population.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C25",
+      "canonical_representative": "KM-P11",
+      "original_statement": "Task-relative representation and selection can improve experience reuse if evaluation is reliable and burden justified.",
+      "disposition": "QUALIFIED_BENCHMARK_SCOPE",
+      "reason": "A conditional policy family, not a fixed winner; contemporary regimes differ materially.",
+      "source_ids": [
+        "KM-S21",
+        "KM-S22",
+        "KM-S23"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C26",
+      "canonical_representative": "KM-P12",
+      "original_statement": "Average workplace AI productivity gain proves durable learning for every worker or an autonomous agent.",
+      "disposition": "REJECTED_INFERENCE_RETAINED",
+      "reason": "Wrong bearer/outcome extrapolation; effect heterogeneity and noisy unsupported-performance evidence matter.",
+      "source_ids": [
+        "KM-S20"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C27",
+      "canonical_representative": "KM-P12",
+      "original_statement": "Assistance effects and durable learning require distinct receiving evidence.",
+      "disposition": "QUALIFIED",
+      "reason": "Positive workplace evidence preserved at its actual system, workers and identification scope.",
+      "source_ids": [
+        "KM-S20",
+        "KM-S25"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C28",
+      "canonical_representative": "KM-P13",
+      "original_statement": "A shared diagram or vocabulary is sufficient to resolve all knowledge boundaries.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Carlile's case shows consequences and interests can remain unrepresented; a prior useful object can obstruct another setting.",
+      "source_ids": [
+        "KM-S24"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C29",
+      "canonical_representative": "KM-P13",
+      "original_statement": "A manipulable shared object can support joint transformation of consequential dependencies.",
+      "disposition": "QUALIFIED",
+      "reason": "Requires actual local ends and independent joint-feasibility criteria; no visual-form universal.",
+      "source_ids": [
+        "KM-S24"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C30",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Improving action under current assumptions is always enough to remedy a mismatch.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Investigator sufficiency probe; a false governing premise can reproduce the error.",
+      "source_ids": [
+        "KM-S16",
+        "KM-S15"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C31",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Questioning governing goals is always superior to routine correction.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "reason": "Deeper inquiry has cost and may be unnecessary; normative changes require separate legitimate choice.",
+      "source_ids": [
+        "KM-S16"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    },
+    {
+      "candidate_id": "KM-C32",
+      "canonical_representative": "KM-P14",
+      "original_statement": "Inquiry can distinguish local correction from warranted governing-assumption revision.",
+      "disposition": "QUALIFIED",
+      "reason": "Preserved as diagnostic/constructive opportunity, not universal intervention efficacy.",
+      "source_ids": [
+        "KM-S16"
+      ],
+      "history_type": "Retrospective author reconstruction from recorded source investigations on 2026-12-06; not falsely represented as a timestamped pre-search candidate",
+      "composition_route": "Critical or rejected original remains visible through the canonical property's boundaries and discriminators; not exported as a true premise."
+    }
+  ],
+  "aliases": [],
+  "exclusions": [],
+  "assessment_profile_contract": {
+    "bearer_identity": {
+      "type": "tagged entity/activity/configuration",
+      "required_fields": [
+        "kind",
+        "identity or scope",
+        "version/date where meaningful"
+      ]
+    },
+    "attribute_observation_status": {
+      "values": [
+        "directly_observed_in_this_inquiry",
+        "extracted_from_received_primary_source",
+        "assumed_for_analytical_case",
+        "proposed_measurement",
+        "missing_material_information",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "rule": "Extraction of a source assertion is not direct observation of its phenomenon. Unknown quantitative values are not set to zero."
+    },
+    "time_currentness": {
+      "as_of": "2026-12-06",
+      "rule": "Historical source findings keep their original setting/date; contemporary versions are frozen in sources.json. Reassess application after premise/model/receiver/task change."
+    },
+    "units": {
+      "categorical": "Named category; no numeric score implied",
+      "quantitative": "Explicit task-specific resource or outcome unit plus observation method; comparisons must use compatible units",
+      "cost": "May be vector-valued time, interaction steps, tokens, money or human effort; no automatic commensuration"
+    },
+    "assessment_evaluator": {
+      "required_fields": [
+        "evaluand and context",
+        "criterion independent of the candidate where possible",
+        "method",
+        "comparator",
+        "evidence actually received",
+        "uncertainty",
+        "result status"
+      ],
+      "missing": "criterion/needed data unavailable",
+      "not_assessed": "eligible question exists but no evaluation performed",
+      "not_applicable": "claim does not apply to the named bearer/context"
+    },
+    "modal_quantifier_policy": "Properties state possibilities or conditional obligations for a specified profile; they do not assert all organizations/agents, all tasks, universal sufficiency or average effects outside observed samples."
+  }
+}

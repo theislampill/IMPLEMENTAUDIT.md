@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0",
+  "investigation_id": "A1-W02-FINITE-INQUIRY",
+  "evidence_kind": "EXECUTED_EXACT_ANALYTICAL_CONSTRUCTION_NOT_EMPIRICAL",
+  "question": "Which available inquiry, or stop, has greatest modeled net task benefit over this finite two-action horizon?",
+  "state_meaning": {
+    "good": "A is suitable under the current condition",
+    "bad": "A is unsuitable under the current condition"
+  },
+  "utilities": {
+    "A": {
+      "good": "10",
+      "bad": "-30"
+    },
+    "B": {
+      "good": "6",
+      "bad": "6"
+    }
+  },
+  "base": {
+    "read_cost": "2/5",
+    "target_cost": "6/5",
+    "resolve_good": "3/5",
+    "resolve_bad": "3/5",
+    "setup_cost": "0"
+  },
+  "input_status": "All utilities, priors, resolution probabilities and costs are authored assumptions in common abstract utility units. No measured user, model, deployment or elapsed-time estimates.",
+  "action_D": "Read an already identified current interpretation/condition source once. A faithful resolving outcome identifies the state; null means no explicit resolution. Null is uninformative only when resolution is state independent.",
+  "action_T": "Perform the one available targeted inquiry once; under the declared idealized observation model it faithfully identifies the state. Its formulation, access, interpretation and evaluation costs are included in target_cost.",
+  "terminal_actions": [
+    "A",
+    "B"
+  ],
+  "horizon": "Each of D and T at most once; nonnegative costs; T perfectly resolves; no further benefit from inquiry after state resolution. Stopping is always available.",
+  "cases": [
+    {
+      "id": "INQ-BASE",
+      "change": "Baseline finite model",
+      "overrides": {}
+    },
+    {
+      "id": "INQ-DIRECT",
+      "change": "Targeted inquiry costs 4",
+      "overrides": {
+        "target_cost": "4"
+      }
+    },
+    {
+      "id": "INQ-STOP",
+      "change": "Prior unsuitable probability is 49/50",
+      "overrides": {
+        "prior_bad": "49/50"
+      }
+    },
+    {
+      "id": "INQ-TARGETED",
+      "change": "Read resolves in either state with probability 1/5",
+      "overrides": {
+        "resolve_good": "1/5",
+        "resolve_bad": "1/5"
+      }
+    },
+    {
+      "id": "INQ-OVERHEAD",
+      "change": "Known preparation/activation charge 5/2 is paid only when choosing an information policy; comparison forecasts are already supplied",
+      "overrides": {
+        "setup_cost": "5/2"
+      }
+    },
+    {
+      "id": "INQ-DEPENDENT",
+      "change": "Read resolves good with probability 9/10 and bad with probability 0; null now carries information",
+      "overrides": {
+        "resolve_good": "9/10",
+        "resolve_bad": "0"
+      }
+    }
+  ],
+  "uncertainty_case": {
+    "id": "INQ-UNCERTAIN",
+    "resolve_interval": [
+      "1/5",
+      "4/5"
+    ],
+    "otherwise": "base",
+    "interpretation": "Epistemic range of admissible model inputs, not a confidence interval or observed frequency."
+  },
+  "missing_input_case": {
+    "id": "INQ-MISSING",
+    "missing": [
+      "prior_bad"
+    ],
+    "interpretation": "No probability is inferred from a retrieval score, source pointer or absence of evidence."
+  }
+}

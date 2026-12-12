@@ -1,0 +1,484 @@
+{
+  "role": "Proportionate author preparation check; not independent scientific qualification",
+  "timestamp_utc": "2026-12-07T06:57:22.965674+00:00",
+  "checks": [
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "pointer": "/claims/33",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/41",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/42",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/43",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/44",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/45",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/27",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/28",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/29",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/30",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/31",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/32",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/33",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/34",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/35",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/36",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/37",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/38",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/39",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/0",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/1",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/2",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/3",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/4",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/5",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/20",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/21",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/22",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/23",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/24",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/25",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/26",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/13",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/14",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/15",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/16",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/17",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/18",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/19",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/6",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/7",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/8",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/9",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/10",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/11",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/registry.json",
+      "pointer": "/properties/12",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP01",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP02",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP05",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP08",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP09",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "pointer": "/constructions/OP14",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json",
+      "pointer": "/fork",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json",
+      "pointer": "/repair",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "pointer": "/constructions/14",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "pointer": "/constructions/15",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "pointer": "/constructions/16",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "pointer": "/constructions/17",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "pointer": "/constructions/18",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "pointer": "/C01",
+      "pass": true
+    },
+    {
+      "kind": "native_hash_pointer_value",
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "pointer": "/cases/S12-C01",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:CMP-05>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:CMP-06>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:FCA-01>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:FCA-02>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:FCA-05>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:FCA-06>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:GTS-01>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:GTS-02>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:GTS-03>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:GTS-04>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:GTS-05>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:MDE-01>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:MDE-02>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:MDE-03>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A2:MDE-07>A1:AR-08",
+      "pass": true
+    },
+    {
+      "kind": "exact_prior_direction",
+      "direction": "A1:AR-08>A2:CMP-05",
+      "pass": true
+    },
+    {
+      "kind": "complete_45_source_role_partition",
+      "pass": true
+    },
+    {
+      "kind": "v2_private_manifest_preserved",
+      "pass": true
+    },
+    {
+      "kind": "finite_receiving_all_checks",
+      "pass": true
+    },
+    {
+      "kind": "source_instrument_digests",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "finite_checks": {
+    "closure_changed_exactly_ac_bc_abc": true,
+    "thirteen_closure_values_unchanged": true,
+    "snapshot_old_true_new_false": true,
+    "migration_answer_preserved_but_old_expression_undefined": true,
+    "lineage_is_scope_not_numeric_claim": true,
+    "graph_step_exists_in_received_relation": true,
+    "bad_put_same_first_changed_complement": true,
+    "partial_purpose_input_changes_reuse_verdict": true,
+    "fork_current_HostX_false_HostY_unknown": true,
+    "hard_validity_preserved_despite_score_worsening": true,
+    "reverse_keeps_history_and_unknown": true,
+    "reverse_reduces_positive_current_sources_without_inventing_independence": true
+  },
+  "scope_limit": "Native full source bodies are included for reuse. Scientific reading here was the actual source-operation/product fields, selected native receiver definitions and literal operands needed by the residual causal class; no new full-paper claim."
+}

@@ -1,0 +1,100 @@
+{
+  "W01_routing": {
+    "conclusion": "Typed composition is feasible in this model; both uniform policies and enumerated type-blind expected mixtures are infeasible.",
+    "feasible_type_blind_mixtures": [],
+    "max_ambiguous_false_negative_rate_for_error_constraint": 0.23684210526315788,
+    "policies": [
+      {
+        "expected_misses": 4.9,
+        "feasible": false,
+        "meets_misses_le_2": false,
+        "meets_time_le_300": true,
+        "name": "uniform_fast",
+        "total_time_units": 100.0
+      },
+      {
+        "expected_misses": 0.29000000000000004,
+        "feasible": false,
+        "meets_misses_le_2": true,
+        "meets_time_le_300": false,
+        "name": "uniform_careful",
+        "total_time_units": 800.0
+      },
+      {
+        "expected_misses": 1.1,
+        "feasible": true,
+        "meets_misses_le_2": true,
+        "meets_time_le_300": true,
+        "name": "typed_routing",
+        "total_time_units": 255.0
+      }
+    ],
+    "premises": {
+      "ambiguous": 10,
+      "classification": "perfect type recognition in primary witness; labels available to all policies, but uniform/type-blind policies do not use them",
+      "constraints": {
+        "maximum_expected_misses": 2,
+        "maximum_total_time": 300
+      },
+      "error_rates": "stipulated expected errors, not measured probabilities",
+      "per_item_routing_cost": 0.2,
+      "routine": 90,
+      "setup_cost": 65.0,
+      "task_count": 100,
+      "time_units": "arbitrary comparable processing-resource units"
+    },
+    "type_blind_mixture_count": 101
+  },
+  "W02_surrogate": {
+    "baseline_dispatch": 10.0,
+    "baseline_error_rate": 0.01,
+    "baseline_total": 11.0,
+    "candidate_dispatch": 7.0,
+    "candidate_error_rate": 0.08,
+    "candidate_total": 15.0,
+    "correction_cost": 100.0
+  },
+  "W03_underdetermination": {
+    "conclusion": "Both models fit all stipulated observations; the software-only effect is not identified.",
+    "observations": [
+      {
+        "model_software": 10,
+        "model_training": 10,
+        "observed": 10,
+        "software": 0,
+        "training": 0
+      },
+      {
+        "model_software": 6,
+        "model_training": 6,
+        "observed": 6,
+        "software": 1,
+        "training": 1
+      }
+    ],
+    "unobserved_discriminator": {
+      "model_software": 6,
+      "model_training": 10,
+      "software": 1,
+      "training": 0
+    }
+  },
+  "W05_cost_nontrigger": {
+    "break_even_task_count": 10.655737704918034,
+    "careful_cost": 80.0,
+    "careful_expected_misses": 0.029,
+    "conclusion": "For this small workload and the same 2-percent expected-error ceiling, careful processing is cheaper and more accurate than routing; both are feasible, while uniform fast exceeds the error limit.",
+    "fast_expected_misses": 0.49,
+    "maximum_expected_misses": 0.2,
+    "maximum_total_time": 300,
+    "routed_cost": 84.0,
+    "routed_expected_misses": 0.11,
+    "task_count": 10
+  },
+  "metadata": {
+    "assumptions_are_inputs": true,
+    "evidence_kind": "EXECUTED_DETERMINISTIC_ANALYTICAL_MODEL",
+    "not": "No empirical trial, no human usability study, no autonomous competence test.",
+    "python_version": "3.12.16"
+  }
+}

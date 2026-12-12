@@ -1,0 +1,40 @@
+[
+  {
+    "id": "C-X01",
+    "candidate": "C-H09",
+    "reason": "A claim of wider originality, not a retained operative mechanism; prior-art comparison is retained",
+    "maps_to": [
+      "C-P01",
+      "C-P02",
+      "C-P03"
+    ]
+  },
+  {
+    "id": "C-X02",
+    "candidate": "C-H10",
+    "reason": "Novelty predicate rejected; finite analytical result retained as C-W01",
+    "maps_to": [
+      "C-P02"
+    ]
+  },
+  {
+    "id": "C-X03",
+    "candidate": "C-H11",
+    "reason": "Causal/generalized inference unsupported; any observed receiver behavior remains separately recorded",
+    "maps_to": [
+      "C-P01",
+      "C-P02"
+    ]
+  },
+  {
+    "id": "C-X04",
+    "candidate": "C-H12",
+    "reason": "Broad effect unresolved; no operative new mechanism beyond scoped canonical configurations",
+    "maps_to": [
+      "C-P01",
+      "C-P02",
+      "C-P03"
+    ],
+    "reentry": "Actual bounded comparative study including ordinary and adverse controls"
+  }
+]

@@ -1,0 +1,987 @@
+{
+  "id": "AUTHOR-DB-DIA-02-DISPOSITION",
+  "date": "2026-12-06",
+  "status": "AUTHOR_DISPOSITION_COMPLETE; independent qualification pending",
+  "scope": "Only D2-F01 and D2-F02 were reexamined; no repeat literature inquiry, whole-matrix review or empirical evaluation.",
+  "diagnostic_receipt": {
+    "path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+    "sha256": "92faa3900130493ca0d53755baa10833b5ac8289cd73ede6e702f867dce6b92a",
+    "received_scope": "Complete diagnostic report and complete DB-10, DB-16, AR-01 and AR-05 endpoint records; diagnostic scope and exposure ceilings retained."
+  },
+  "historical_input_receipt": {
+    "path": "research/reviews/diagnostic-input-02/research/integration/DB-CROSS-BLOCKS.json",
+    "sha256": "474e69bb2caa5dad1fdd74d7aa5af1a353914e3bfe138d23ec1ec8130f84c41e"
+  },
+  "preserved_first_reconsideration": {
+    "status": "HISTORICAL_STAGE_BEFORE_DIA_02",
+    "reviewed_cells": 121,
+    "changed_to_material": 101,
+    "retained_no_material": 20,
+    "records_preserved_exactly": true,
+    "location": "DB-CROSS-BLOCKS.json.negative_reconsideration.records"
+  },
+  "pre_correction_state": {
+    "status": "HISTORICAL_STATE_BEFORE_DIA_02",
+    "coverage": {
+      "expected_directed_cells": 704,
+      "observed_directed_cells": 704,
+      "duplicates": 0,
+      "missing": 0,
+      "direction_counts": {
+        "DB->IR": 160,
+        "IR->DB": 160,
+        "DB->AR": 192,
+        "AR->DB": 192
+      },
+      "status_counts": {
+        "MATERIAL_RELATION": 684,
+        "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 20
+      },
+      "not_yet_examined_cells": 0,
+      "exact_once": true,
+      "verification": "Expanded every explicit Cartesian identity block; checked equality with DBxIR, IRxDB, DBxAR and ARxDB directed populations."
+    },
+    "negative_blocks": [
+      {
+        "id": "DBX-046-R01",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-01"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-01: Task and current question; candidate content and context",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-01",
+          "SRC-DB-28",
+          "SRC-IR-01",
+          "SRC-IR-03",
+          "SRC-IR-22",
+          "SRC-IR-23",
+          "SRC-IR-24"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-046-R02",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-03"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-03: Previous query, received evidence, feedback and allowed new information",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-03",
+          "SRC-DB-28",
+          "SRC-IR-01",
+          "SRC-IR-03",
+          "SRC-IR-14",
+          "SRC-IR-15"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-046-R03",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-04"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-04: Candidates, relevance dimensions, overlap/source dependence, budget",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-04",
+          "SRC-DB-28",
+          "SRC-IR-05",
+          "SRC-IR-06"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-046-R04",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-07"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-07: Exact received passages/order, context budget, task, output",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-07",
+          "SRC-DB-28",
+          "SRC-IR-10",
+          "SRC-IR-12",
+          "SRC-IR-13",
+          "SRC-IR-16",
+          "SRC-IR-17",
+          "SRC-IR-27"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-046-R05",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-08"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-08: Task context, item context, source basis and unknown fields",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-08",
+          "SRC-DB-28",
+          "SRC-IR-01",
+          "SRC-IR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-046-R06",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "IR-09"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "target_input_ports": "IR-09: Coverage, unanswered alternatives, costs, consequences",
+        "activation": "No actual optimizer metric/substitution claim is supplied for these receiving uses.",
+        "independent_premises": "A concrete model matching the max/min/saturation issue could reopen the pair.",
+        "failure_or_boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "rationale": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "evidence_refs": [
+          "DB-16",
+          "IR-09",
+          "SRC-DB-28",
+          "SRC-IR-03",
+          "SRC-IR-04",
+          "SRC-IR-26",
+          "SRC-IR-27"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-046"
+      },
+      {
+        "id": "DBX-113-R01",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "AR-01"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-10: ['supported algebraic scope', 'counterexample or qualified extension']",
+        "target_receiving_operation": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "target_input_ports": "AR-01: ['Record content/instantiation', 'Creation or receipt activity', 'Agent/role evidence', 'Aggregation and relation evidence']",
+        "activation": "The receiver asks for activity-grounded identity or actual stewardship responsibility rather than a derived query/summary qualification.",
+        "independent_premises": "An explicit annotation-to-activity or annotation-to-responsibility mapping would reopen the pair.",
+        "failure_or_boundary": "The exclusion does not cover provenance traceability in DB-09 or the other typed operator-law uses.",
+        "rationale": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "evidence_refs": [
+          "DB-10",
+          "AR-01",
+          "SRC-DB-13",
+          "SRC-DB-14",
+          "SRC-DB-15",
+          "SRC-DB-27",
+          "SRC-AR-01",
+          "SRC-AR-04",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-113"
+      },
+      {
+        "id": "DBX-113-R05",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "AR-10"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-10: ['supported algebraic scope', 'counterexample or qualified extension']",
+        "target_receiving_operation": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "target_input_ports": "AR-10: ['Record/dependency locations', 'Custody/maintenance agreements', 'Access needs and horizon', 'Failure contingencies']",
+        "activation": "The receiver asks for activity-grounded identity or actual stewardship responsibility rather than a derived query/summary qualification.",
+        "independent_premises": "An explicit annotation-to-activity or annotation-to-responsibility mapping would reopen the pair.",
+        "failure_or_boundary": "The exclusion does not cover provenance traceability in DB-09 or the other typed operator-law uses.",
+        "rationale": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "evidence_refs": [
+          "DB-10",
+          "AR-10",
+          "SRC-DB-13",
+          "SRC-DB-14",
+          "SRC-DB-15",
+          "SRC-DB-27",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-13",
+          "SRC-AR-19"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-113"
+      },
+      {
+        "id": "DBX-128-R01",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-01"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-01: ['Record content/instantiation', 'Creation or receipt activity', 'Agent/role evidence', 'Aggregation and relation evidence']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-01",
+          "SRC-DB-28",
+          "SRC-AR-01",
+          "SRC-AR-04",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R02",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-02"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-02: ['Identity/integrity evidence', 'Creation procedures and exceptions', 'Independent factual evidence', 'Receiver task and interpretation dependencies']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-02",
+          "SRC-DB-28",
+          "SRC-AR-01",
+          "SRC-AR-03",
+          "SRC-AR-05",
+          "SRC-AR-13"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R03",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-04"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-04: ['Source record', 'Existing description', 'Attributable alternative interpretation', 'Evidence for claims', 'User finding task']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-04",
+          "SRC-DB-28",
+          "SRC-AR-11",
+          "SRC-AR-14",
+          "SRC-AR-15",
+          "SRC-AR-18",
+          "SRC-AR-19",
+          "SRC-AR-24"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R04",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-05"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-05: ['Creating activities', 'Capture decisions', 'Present/future use hypotheses', 'Organizational context']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-05",
+          "SRC-DB-28",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R05",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-06"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-06: ['Data object', 'Question/objective', 'Community knowledge profile', 'Representation information and external dependencies']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-06",
+          "SRC-DB-28",
+          "SRC-AR-05",
+          "SRC-AR-13",
+          "SRC-AR-19"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R06",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-07"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-07: ['Source object', 'Transformation or emulated environment', 'Required properties', 'Receiver knowledge']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-07",
+          "SRC-DB-28",
+          "SRC-AR-05",
+          "SRC-AR-13",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R07",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-08"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-08: ['Original record/status', 'Original conditions', 'Later changes', 'Present task and authority basis']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-08",
+          "SRC-DB-28",
+          "SRC-AR-01",
+          "SRC-AR-03",
+          "SRC-AR-05",
+          "SRC-AR-13"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R08",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-09"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-09: ['Source context domain', 'Projection/summary rule', 'Target question', 'Available source reopening path']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-09",
+          "SRC-DB-28",
+          "SRC-AR-02",
+          "SRC-AR-05",
+          "SRC-AR-10",
+          "SRC-AR-13"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R09",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-11"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-11: ['Declared scope', 'Creator/institutional context', 'Known omissions', 'Attributed community/subject contributions and protocols']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-11",
+          "SRC-DB-28",
+          "SRC-AR-08",
+          "SRC-AR-09",
+          "SRC-AR-10",
+          "SRC-AR-11",
+          "SRC-AR-12",
+          "SRC-AR-14",
+          "SRC-AR-17",
+          "SRC-AR-19"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-128-R10",
+        "source_ids": [
+          "DB-16"
+        ],
+        "target_ids": [
+          "AR-12"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-16: ['counterexample to stronger formulation', 'qualified weaker proposition']",
+        "target_receiving_operation": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "target_input_ports": "AR-12: ['Data state/version', 'Rules/software', 'Query or event sequence', 'Observation time', 'Required behavior/context']",
+        "activation": "No concrete composed optimizer model has been identified for the named receiving claim.",
+        "independent_premises": "An actual metric/substitution model could make the result applicable and reopen the pair.",
+        "failure_or_boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "rationale": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "evidence_refs": [
+          "DB-16",
+          "AR-12",
+          "SRC-DB-28",
+          "SRC-AR-13",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-128"
+      },
+      {
+        "id": "DBX-151-R06",
+        "source_ids": [
+          "AR-10"
+        ],
+        "target_ids": [
+          "DB-10"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "AR-10: ['Responsibility map and justified storage/reference arrangement']",
+        "target_receiving_operation": "A responsibility/access arrangement by itself supplies neither the query operators, annotation domain, aggregation law nor a counteridentity needed by DB-10. Merely holding a file containing a proof or schema is generic access, not the formal semantic port.",
+        "target_input_ports": "DB-10: ['query operators', 'annotation domain', 'aggregation algebra', 'expected laws']",
+        "activation": "The source offers stewardship responsibilities without a specified provenance-operator interpretation.",
+        "independent_premises": "An actually supplied operator/domain specification may be received later through that arrangement and reopen the relation.",
+        "failure_or_boundary": "Access can help DB-09 traceability and DB-12 maintenance without establishing this direct algebraic extension relation.",
+        "rationale": "A responsibility/access arrangement by itself supplies neither the query operators, annotation domain, aggregation law nor a counteridentity needed by DB-10. Merely holding a file containing a proof or schema is generic access, not the formal semantic port.",
+        "evidence_refs": [
+          "AR-10",
+          "DB-10",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-13",
+          "SRC-AR-19",
+          "SRC-DB-13",
+          "SRC-DB-14",
+          "SRC-DB-15",
+          "SRC-DB-27"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-151"
+      },
+      {
+        "id": "DBX-163-R04",
+        "source_ids": [
+          "AR-05"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "AR-05: ['Earlier identified context requirements and feedback between functions']",
+        "target_receiving_operation": "Early context capture and continuum feedback alone do not specify a substitutable optimizer subplan, metric domain, aggregate function or dominance observation. Capturing per-operator model evidence would be a new specifically defined task.",
+        "target_input_ports": "DB-16: ['candidate plans', 'subplan metrics', 'aggregation functions', 'dominance definition']",
+        "activation": "No such optimizer-observation capture requirement is present in the source output.",
+        "independent_premises": "A concrete metric-capture obligation tied to an actual composed plan would reopen the pair.",
+        "failure_or_boundary": "This leaves AR-05 input roles for interpretation, provenance, state capture and semantic-protocol evaluation intact.",
+        "rationale": "Early context capture and continuum feedback alone do not specify a substitutable optimizer subplan, metric domain, aggregate function or dominance observation. Capturing per-operator model evidence would be a new specifically defined task.",
+        "evidence_refs": [
+          "AR-05",
+          "DB-16",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-14",
+          "SRC-AR-16",
+          "SRC-DB-28"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-163"
+      }
+    ],
+    "current_residual_negative_cells": [
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-01",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-03",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-04",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-07",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-08",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "IR-09",
+        "reason": "The supplied DB-16 result is an implication about a defined dominance relation and metric aggregator. IR-01/03/04/07/08/09 do not, as written, assert that compositional optimizer implication or provide a receiving aggregator. Generic local/global analogy is insufficient.",
+        "boundary": "This does not deny cost, context, relevance or support inputs from the other DB claims.",
+        "reopen": "A concrete model matching the max/min/saturation issue could reopen the pair."
+      },
+      {
+        "source_id": "DB-10",
+        "target_id": "AR-01",
+        "reason": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "boundary": "The exclusion does not cover provenance traceability in DB-09 or the other typed operator-law uses.",
+        "reopen": "An explicit annotation-to-activity or annotation-to-responsibility mapping would reopen the pair."
+      },
+      {
+        "source_id": "DB-10",
+        "target_id": "AR-10",
+        "reason": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "boundary": "The exclusion does not cover provenance traceability in DB-09 or the other typed operator-law uses.",
+        "reopen": "An explicit annotation-to-activity or annotation-to-responsibility mapping would reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-01",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-02",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-04",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-05",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-06",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-07",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-08",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-09",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-11",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "DB-16",
+        "target_id": "AR-12",
+        "reason": "DB-16 supplies a formal strictness counterexample, not an actual record-identity, quality, descriptive, capture, interpretive, fidelity, authority, compression, participation or dynamic-replay observation. These targets contain no stated receiving dominance/aggregation model.",
+        "boundary": "Reverse directions may provide semantic feasibility inputs without making this forward formal result directly consumable.",
+        "reopen": "An actual metric/substitution model could make the result applicable and reopen the pair."
+      },
+      {
+        "source_id": "AR-10",
+        "target_id": "DB-10",
+        "reason": "A responsibility/access arrangement by itself supplies neither the query operators, annotation domain, aggregation law nor a counteridentity needed by DB-10. Merely holding a file containing a proof or schema is generic access, not the formal semantic port.",
+        "boundary": "Access can help DB-09 traceability and DB-12 maintenance without establishing this direct algebraic extension relation.",
+        "reopen": "An actually supplied operator/domain specification may be received later through that arrangement and reopen the relation."
+      },
+      {
+        "source_id": "AR-05",
+        "target_id": "DB-16",
+        "reason": "Early context capture and continuum feedback alone do not specify a substitutable optimizer subplan, metric domain, aggregate function or dominance observation. Capturing per-operator model evidence would be a new specifically defined task.",
+        "boundary": "This leaves AR-05 input roles for interpretation, provenance, state capture and semantic-protocol evaluation intact.",
+        "reopen": "A concrete metric-capture obligation tied to an actual composed plan would reopen the pair."
+      }
+    ]
+  },
+  "dispositions": [
+    {
+      "finding_id": "D2-F01",
+      "block_id": "DBX-113-R01",
+      "source_ids": [
+        "DB-10"
+      ],
+      "target_ids": [
+        "AR-01"
+      ],
+      "author_disposition": "PROMOTED_CONDITIONAL_MATERIAL_RELATION",
+      "old_record": {
+        "id": "DBX-113-R01",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "AR-01"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "DB-10: ['supported algebraic scope', 'counterexample or qualified extension']",
+        "target_receiving_operation": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "target_input_ports": "AR-01: ['Record content/instantiation', 'Creation or receipt activity', 'Agent/role evidence', 'Aggregation and relation evidence']",
+        "activation": "The receiver asks for activity-grounded identity or actual stewardship responsibility rather than a derived query/summary qualification.",
+        "independent_premises": "An explicit annotation-to-activity or annotation-to-responsibility mapping would reopen the pair.",
+        "failure_or_boundary": "The exclusion does not cover provenance traceability in DB-09 or the other typed operator-law uses.",
+        "rationale": "The formal negative/aggregate-annotation result does not identify a creating/receiving activity or an accountable custody agreement. A tuple derivation would require a separate mapping to those archival relations; no such mapping is supplied by the operator-law claim.",
+        "evidence_refs": [
+          "DB-10",
+          "AR-01",
+          "SRC-DB-13",
+          "SRC-DB-14",
+          "SRC-DB-15",
+          "SRC-DB-27",
+          "SRC-AR-01",
+          "SRC-AR-04",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-113"
+      },
+      "new_record": {
+        "id": "DBX-113-R01",
+        "source_ids": [
+          "DB-10"
+        ],
+        "target_ids": [
+          "AR-01"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "QUERY_CREATED_RECORD_DERIVATION_SCOPE",
+        "source_contribution": "DB-10: ['supported algebraic scope', 'counterexample or qualified extension']",
+        "target_receiving_operation": "Qualify the supporting or derivational relationships asserted for a query-created archival report, or for a query-derived relation-evidence artifact used in record identification, by the actual operators and annotation-domain laws. Where negative or aggregate operators exceed the proven construction, narrow the derivation claim or retain an applicable extension or richer computation as the relation evidence.",
+        "target_input_ports": "AR-01: ['Record content/instantiation', 'Creation or receipt activity', 'Agent/role evidence', 'Aggregation and relation evidence']",
+        "activation": "AR-01 identifies or interprets a particular query-created record or consumes a particular query-derived documentary relation, and the claimed generating or supporting relationships rely on negative, aggregate or semantic-reduction provenance.",
+        "independent_premises": "Evidence that the particular query was executed, its query and operator versions, input scope and annotation interpretation, and an explicit mapping from the computational derivation to the relevant archival activity or relation are independently required. Actor, role, time, record boundary and authenticity remain separately evidenced.",
+        "failure_or_boundary": "An operator law does not establish that an execution occurred, identify a creator or receiving activity by itself, or establish archival authenticity, external truth or permission. A valid activity mapping cannot repair an unsupported provenance extension, and a valid extension cannot supply that activity mapping. No annotated execution or correct archival identity was observed here.",
+        "rationale": "The earlier negative demanded activity identification from the operator-law output and excluded a concrete partial receiving port. AR-01 expressly receives aggregation and relation evidence; DB-10 can delimit what a particular generated artifact warrants about its derivation while the actual archival activity and identity premises remain independent.",
+        "evidence_refs": [
+          "DB-10",
+          "AR-01",
+          "SRC-DB-13",
+          "SRC-DB-14",
+          "SRC-DB-15",
+          "SRC-DB-27",
+          "SRC-AR-01",
+          "SRC-AR-04",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen if the actual generated-evidence use or optimized recordkeeping application is absent, or if its operator/context requirements, source/target claim, or independent premises change.",
+        "reconsidered_from": "DBX-113",
+        "dia02_disposition_id": "D2-F01"
+      },
+      "reason": "The earlier negative demanded activity identification from the operator-law output and excluded a concrete partial receiving port. AR-01 expressly receives aggregation and relation evidence; DB-10 can delimit what a particular generated artifact warrants about its derivation while the actual archival activity and identity premises remain independent.",
+      "constructed_example": "Constructed use, not an observation: an archival report records an aggregate count and claims particular source-record contributions. The applicable aggregate-value provenance construction or retained computation qualifies those contribution assertions; it does not identify who ran the report or establish its record boundary.",
+      "evaluation_ceiling": "Analytical interface correction only. No actual annotated query execution, archival identity outcome, context-capture deployment or optimization performance was observed."
+    },
+    {
+      "finding_id": "D2-F02",
+      "block_id": "DBX-163-R04",
+      "source_ids": [
+        "AR-05"
+      ],
+      "target_ids": [
+        "DB-16"
+      ],
+      "author_disposition": "PROMOTED_CONDITIONAL_MATERIAL_RELATION",
+      "old_record": {
+        "id": "DBX-163-R04",
+        "source_ids": [
+          "AR-05"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_type": "NO_TYPED_DIRECT_RECEIVER_WITHIN_SCOPE",
+        "source_contribution": "AR-05: ['Earlier identified context requirements and feedback between functions']",
+        "target_receiving_operation": "Early context capture and continuum feedback alone do not specify a substitutable optimizer subplan, metric domain, aggregate function or dominance observation. Capturing per-operator model evidence would be a new specifically defined task.",
+        "target_input_ports": "DB-16: ['candidate plans', 'subplan metrics', 'aggregation functions', 'dominance definition']",
+        "activation": "No such optimizer-observation capture requirement is present in the source output.",
+        "independent_premises": "A concrete metric-capture obligation tied to an actual composed plan would reopen the pair.",
+        "failure_or_boundary": "This leaves AR-05 input roles for interpretation, provenance, state capture and semantic-protocol evaluation intact.",
+        "rationale": "Early context capture and continuum feedback alone do not specify a substitutable optimizer subplan, metric domain, aggregate function or dominance observation. Capturing per-operator model evidence would be a new specifically defined task.",
+        "evidence_refs": [
+          "AR-05",
+          "DB-16",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-14",
+          "SRC-AR-16",
+          "SRC-DB-28"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen on a changed source/target claim, newly specified intermediary, actual workflow, or evidence contradicting the declared boundary.",
+        "reconsidered_from": "DBX-163"
+      },
+      "new_record": {
+        "id": "DBX-163-R04",
+        "source_ids": [
+          "AR-05"
+        ],
+        "target_ids": [
+          "DB-16"
+        ],
+        "status": "MATERIAL_RELATION",
+        "relation_type": "EARLY_CAPTURE_FEASIBILITY_CONSTRAINT",
+        "source_contribution": "AR-05: ['Earlier identified context requirements and feedback between functions']",
+        "target_receiving_operation": "Use an identified requirement to capture consequential context while it remains available as a semantic feasibility constraint on candidate recordkeeping plans and proposed subplan substitutions. A replacement that defers or omits required capture until that context is unavailable is not an equivalent feasible substitute for the declared later-use objective, even if a cost or latency estimate favors it.",
+        "target_input_ports": "DB-16: ['candidate plans', 'subplan metrics', 'aggregation functions', 'dominance definition']",
+        "activation": "The actual candidate plans contain recordkeeping or context-capture operations, the declared later-use objective requires particular context, and a proposed substitution changes whether that context is captured before it disappears or becomes unrecoverable.",
+        "independent_premises": "The required context, its availability or loss condition, the later-use objective, and feasible capture or recovery alternatives must be evidenced for the actual plan domain. Candidate identity, subplan metrics, metric aggregation, ordinary dominance, surrounding-metric independence and the remaining substitution conditions require independent specification and proof.",
+        "failure_or_boundary": "AR-05 supplies a context-preservation requirement, not runtime measurements, a metric domain or an aggregation law. It neither proves strict global improvement nor repairs the max-path strictness counterexample. Adequate existing context or an evidenced recovery alternative may satisfy the requirement cheaply; no capture deployment or comparative optimization benefit was observed.",
+        "rationale": "The earlier negative tested whether AR-05 supplied optimizer metrics and missed DB-16's explicit feasibility premise. Early context availability can directly constrain substitution when recordkeeping operations are the optimized plans; the constraint is useful without becoming a newly invented metric-capture task or a complete Pareto proof.",
+        "evidence_refs": [
+          "AR-05",
+          "DB-16",
+          "SRC-AR-05",
+          "SRC-AR-06",
+          "SRC-AR-07",
+          "SRC-AR-10",
+          "SRC-AR-14",
+          "SRC-AR-16",
+          "SRC-DB-28"
+        ],
+        "evidence_kind": "A1 coauthor analytical port composition after the complete canonical statements/inputs/outputs were received; source theorem and empirical ceilings remain those of the constituent registers.",
+        "reentry": "Reopen if the actual generated-evidence use or optimized recordkeeping application is absent, or if its operator/context requirements, source/target claim, or independent premises change.",
+        "reconsidered_from": "DBX-163",
+        "dia02_disposition_id": "D2-F02"
+      },
+      "reason": "The earlier negative tested whether AR-05 supplied optimizer metrics and missed DB-16's explicit feasibility premise. Early context availability can directly constrain substitution when recordkeeping operations are the optimized plans; the constraint is useful without becoming a newly invented metric-capture task or a complete Pareto proof.",
+      "constructed_example": "Constructed use, not an observation: one candidate records an approval role while its workflow context exists; a proposed replacement keeps only the final content after that role context is lost. If later interpretation requires the role and no recovery route is available, the replacement is outside the admissible plan set regardless of its estimated speed.",
+      "evaluation_ceiling": "Analytical interface correction only. No actual annotated query execution, archival identity outcome, context-capture deployment or optimization performance was observed."
+    }
+  ],
+  "current_census": {
+    "directed_cells": 704,
+    "material": 686,
+    "scoped_negative": 18,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "unchanged_scope": "All canonical claim IDs and property mechanisms, all other 702 current directed cell contracts, the complete 121-cell first-stage history, and the earlier 20-negative state are retained.",
+  "evidence_ceiling": "The diagnostic is bounded nonauthor examination, not terminal D qualification. These are author analytical corrections, not independently accepted science or observed operational benefits."
+}

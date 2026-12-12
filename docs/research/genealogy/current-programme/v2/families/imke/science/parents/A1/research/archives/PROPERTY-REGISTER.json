@@ -1,0 +1,1021 @@
+{
+  "schema_version": "1.0",
+  "canonical_population_status": "Frozen for parent A1 integration subject to explicit correction",
+  "membership_rule": "Every record participates substantively in Archival Science; bibliographic imports do not add discipline membership.",
+  "properties": [
+    {
+      "id": "AR-01",
+      "title": "Activity and relation grounded record identity",
+      "original_statement": "Preserve provenance and original order so a record remains evidential.",
+      "evolved_statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds.",
+      "bearer": "Record resource, its instantiations and an evidentially relevant relation set",
+      "problem": "An isolated text loses why it existed, which transaction it participated in, and its position among related records.",
+      "failure_mechanism": "Content matching merges draft/approval or original/copy roles; hierarchical arrangement is mistaken for the whole provenance network.",
+      "constructive_mechanism": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+      "inputs": [
+        "Record content/instantiation",
+        "Creation or receipt activity",
+        "Agent/role evidence",
+        "Aggregation and relation evidence"
+      ],
+      "outputs": [
+        "Attributable record identity and contextual routes"
+      ],
+      "consumer": "Historical researcher, preservation receiver, current evidential user",
+      "assumptions": [
+        "Relationships have evidence, not merely plausible labels",
+        "Required context varies with the interpretation",
+        "Not every document is automatically a formal record in every theory"
+      ],
+      "dependencies": [
+        "Identity scheme and source evidence",
+        "A declared evidential question"
+      ],
+      "cheap_alternative": "Keep an adequate original file plus existing catalog/transaction reference when it already identifies the record; no new graph required.",
+      "benefit": "Distinguishes roles and supports finding related evidence without assuming one physical arrangement exhausts context.",
+      "costs": "Description, relationship verification and maintenance; graph richness can increase errors or impose contested categories.",
+      "authority_boundary": "Identity/provenance support neither factual truth nor present permission.",
+      "criticism": "Jenkinson's exclusive custody boundary is historically situated; RiC expands provenance without abolishing the relevance of existing fonds/original relations.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-01",
+        "ATTR-AR-02",
+        "ATTR-AR-03",
+        "ATTR-AR-10"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-04",
+        "PROFILE-AR-06"
+      ],
+      "cases": [
+        "CASE-AR-01",
+        "CASE-AR-07",
+        "CASE-AR-09"
+      ],
+      "open_questions": [
+        "Which relations materially improve a particular receiver's interpretation at acceptable cost?"
+      ],
+      "change_reentry": "Corrected attribution, record boundaries, relation semantics or receiving question reopens dependent identity/description judgments.",
+      "evidence_strength": "Substantial primary conceptual/normative support; no universal empirical identification algorithm.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A record identity, creating/receiving role, aggregation relationship or evidential-context claim is made or relied upon.",
+        "nontrigger": "No archival record-identity or contextual/evidential claim is made or relied upon in the assessed operation, as in a solely byte-level operation. Original-order/aggregation facets are untriggered only when no such relationship is part of the task; an already identified record can satisfy an active identity criterion cheaply.",
+        "adequate_low_burden_realization": "Keep an adequate original file plus existing catalog/transaction reference when it already identifies the record; no new graph required.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-02",
+      "title": "Separate authenticity, reliability, integrity, usability and factual truth",
+      "original_statement": "An authentic preserved record is trustworthy evidence.",
+      "evolved_statement": "Authenticity, creation reliability, integrity, present usability and correctness of expressed propositions answer different questions. They require separate evidence and can diverge. An authentic record containing an error can be valuable evidence of the error, belief or action.",
+      "bearer": "Record, its creation/preservation history, an expressed proposition and a specified use",
+      "problem": "A signature, checksum or archive label is promoted into proof of content truth or adequate understanding.",
+      "failure_mechanism": "One successful observation silently substitutes for unrelated quality criteria; copied mistakes become certified facts.",
+      "constructive_mechanism": "Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+      "inputs": [
+        "Identity/integrity evidence",
+        "Creation procedures and exceptions",
+        "Independent factual evidence",
+        "Receiver task and interpretation dependencies"
+      ],
+      "outputs": [
+        "Separate defeasible quality assessments and warranted use limits"
+      ],
+      "consumer": "Historian, scientist, archival reviewer",
+      "assumptions": [
+        "Quality terms are operationalized within a profile",
+        "Independent factual evidence may be unavailable"
+      ],
+      "dependencies": [
+        "Creation and preservation provenance",
+        "Receiver objective"
+      ],
+      "cheap_alternative": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+      "benefit": "Supports useful diagnostic history and prevents inappropriate credibility transfer.",
+      "costs": "Additional distinctions and factual verification where required; no mandatory universal battery of checks.",
+      "authority_boundary": "No quality assessment alone authorizes an action or establishes correctness outside its referent/time.",
+      "criticism": "Duranti1995's blanket dismissal of authentic unreliable records is too broad for error/history uses. Jenkinson's own p.12 footnote warns that apparent receipts can be inaccurate/incomplete.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-04",
+        "ATTR-AR-05",
+        "ATTR-AR-06",
+        "ATTR-AR-07",
+        "ATTR-AR-11",
+        "ATTR-AR-12",
+        "ATTR-AR-13"
+      ],
+      "predicate_ids": [
+        "PRED-AR-02",
+        "PRED-AR-03",
+        "PRED-AR-06"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-02",
+        "PROFILE-AR-03"
+      ],
+      "cases": [
+        "CASE-AR-02",
+        "CASE-AR-04"
+      ],
+      "open_questions": [
+        "How should uncertain authenticity/reliability be communicated for a given user without overloading ordinary use?"
+      ],
+      "change_reentry": "New contrary evidence or changed referent, identity, essential properties or use reopens the corresponding assessment only.",
+      "evidence_strength": "Primary theoretical distinctions plus analytical counterexample; not a universal quantitative trust model.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "At least one authenticity, creation-reliability, integrity, semantic-usability or factual-correctness judgment is made or relied upon; select the relevant facets explicitly.",
+        "nontrigger": "Determine applicability facet by facet. External factual verification is untriggered when the sole question is what the record says and no truth claim about its referent is made. That does not deactivate authenticity, integrity or interpretation facets used to answer the historical question. Each other facet is untriggered only when its quality claim is neither made nor relied upon; the whole property is untriggered only when none is assessed.",
+        "adequate_low_burden_realization": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-03",
+      "title": "Contextual appraisal under future-use uncertainty",
+      "original_statement": "Retain everything to maximize future evidential value.",
+      "evolved_statement": "Appraisal selects and shapes a documentary population under uncertain future uses, contextual values, responsibilities and resource costs. Retaining all objects cannot be assumed to maximize usable knowledge; defensible selection preserves unique/evidentially consequential context and exposes omissions and tradeoffs.",
+      "bearer": "Record population and appraisal/documentation decision under a declared mandate",
+      "problem": "Volume, duplicate information, missing perspectives and hidden selection create costly or distorted holdings.",
+      "failure_mechanism": "Keep-all overlooks description/retrieval costs; utility scoring ignores unanticipated uses; creator-only retention excludes subjects and outside relationships.",
+      "constructive_mechanism": "Combine justified function/context analysis with informational uniqueness, specific documentation needs and accountable perspective review; retain adverse or failed evidence when consequential.",
+      "inputs": [
+        "Collecting mandate",
+        "Creating functions and records",
+        "Existing holdings/duplication",
+        "Potential questions and uncertainty",
+        "Costs and relevant perspectives"
+      ],
+      "outputs": [
+        "Selection rationale, retained context, disclosed omissions and reappraisal conditions"
+      ],
+      "consumer": "Appraisal group and later interpreter of collection coverage",
+      "assumptions": [
+        "No complete forecast of all future research",
+        "Mandate and local rights/responsibilities are explicit",
+        "Alternatives include retaining an existing reference or sampling with limits"
+      ],
+      "dependencies": [
+        "Coverage assessment and source provenance",
+        "Available resources"
+      ],
+      "cheap_alternative": "Reuse an adequate existing collection/reference and retain only a unique supplement or short appraisal rationale when a new repository adds no material evidence.",
+      "benefit": "Directs scarce effort toward useful evidence and discoverability; enables deliberate gap-filling rather than volume accumulation.",
+      "costs": "Appraisal labor, irreversible loss if disposition occurs, continuing review and coordination; present research authorizes no destruction.",
+      "authority_boundary": "A defensible scientific rationale is not legal, institutional or community authorization to dispose.",
+      "criticism": "Jenkinson, Schellenberg, Booms, macroappraisal, Samuels and community protocols disagree on legitimate selectors/values. Finnish schedule study cannot validate disposed records or optimality. Future surprise defeats universal optimality claims.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-02",
+        "SRC-AR-08",
+        "SRC-AR-09",
+        "SRC-AR-10",
+        "SRC-AR-17",
+        "SRC-AR-19",
+        "SRC-AR-23"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-08",
+        "ATTR-AR-09",
+        "ATTR-AR-17",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-04",
+        "PRED-AR-11"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-05"
+      ],
+      "cases": [
+        "CASE-AR-03",
+        "CASE-AR-06",
+        "CASE-AR-10"
+      ],
+      "open_questions": [
+        "Which future-use distribution and loss tolerance justify a proposed selection?",
+        "How to value omissions that cannot be observed after destruction?"
+      ],
+      "change_reentry": "New mandate, unique evidence, stakeholder concern, cost or prospective use reopens appraisal; a deletion decision requires its own authority.",
+      "evidence_strength": "Deep rival primary traditions and bounded descriptive empirical study; no general optimum.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A retention, selection, documentation-scope or reappraisal judgment about a record population and its purposes, uncertainty or costs is being made or assessed.",
+        "nontrigger": "No appraisal, retention/selection, documentation-scope or collection-value judgment is made or assessed. Reading a record without making such a judgment does not activate appraisal; choosing an adequate existing holding in an actual appraisal decision remains an applicable lower-burden realization.",
+        "adequate_low_burden_realization": "Reuse an adequate existing collection/reference and retain only a unique supplement or short appraisal rationale when a new repository adds no material evidence.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-04",
+      "title": "Accountable, revisable descriptive assertions",
+      "original_statement": "Standardized metadata faithfully represents archival resources.",
+      "evolved_statement": "Description is an attributed interpretive layer that selects names, relations and perspectives. It can improve discovery through standards and alternate routes, but consequential assertions and revisions should remain distinguishable from source content and assessable against evidence; standardization or fluent automation does not establish neutrality or correctness.",
+      "bearer": "Description statements and their relationship to source records and users",
+      "problem": "Descriptions hide authorship, overwrite earlier categories, or fabricate plausible contexts that later users treat as original evidence.",
+      "failure_mechanism": "Catalog authority launders interpretation; user-friendly redescription erases historical wording; generated richness increases unsupported assertions.",
+      "constructive_mechanism": "Layer source wording, later description, evidence, revision history and optional alternate names; use structured context when it serves a demonstrated task.",
+      "inputs": [
+        "Source record",
+        "Existing description",
+        "Attributable alternative interpretation",
+        "Evidence for claims",
+        "User finding task"
+      ],
+      "outputs": [
+        "Traceable revised descriptions and navigable contexts"
+      ],
+      "consumer": "Searcher, historian and catalog maintainer",
+      "assumptions": [
+        "Description provenance can be represented without assuming every assertion is true",
+        "Reader can distinguish different layers",
+        "Alternate names do not necessarily mean identical entities"
+      ],
+      "dependencies": [
+        "Evidence and revision identity",
+        "Appropriate descriptive vocabulary/profile"
+      ],
+      "cheap_alternative": "An adequate exact title/identifier and a brief corrective note may suffice; a complete RiC graph is not always warranted.",
+      "benefit": "Can expose new access routes and previously obscured context while preserving the basis for criticism.",
+      "costs": "Research/review and terminology maintenance; overload and assertion contamination risks.",
+      "authority_boundary": "New description does not rewrite the original record or give describer blanket representational authority.",
+      "criticism": "Duff/Harris and RiC challenge neutral/complete description; ArchiveGPT studies one curated older model with perceived-quality outcomes, not general reuse success or cost savings.",
+      "source_ids": [
+        "SRC-AR-11",
+        "SRC-AR-14",
+        "SRC-AR-15",
+        "SRC-AR-18",
+        "SRC-AR-19",
+        "SRC-AR-24"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-02",
+        "ATTR-AR-09",
+        "ATTR-AR-10",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-05",
+        "PRED-AR-11"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-04"
+      ],
+      "cases": [
+        "CASE-AR-07",
+        "CASE-AR-11"
+      ],
+      "open_questions": [
+        "Which redescription improves actual finding/understanding enough to justify effort?",
+        "How should contested assertions remain useful without false equivalence?"
+      ],
+      "change_reentry": "New evidence, corrected terminology or model/schema version, changed community interpretation or receiver needs reopen affected statements.",
+      "evidence_strength": "Primary critical/normative support plus narrow empirical warning; prospective discovery gains are conditional.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A descriptive assertion, name, contextual representation or revision is created, assessed or relied upon to find or interpret records.",
+        "nontrigger": "No descriptive assertion or contextual/naming representation is created, revised, assessed or relied upon in the declared operation. If no revision occurs, only the revision-specific facet is untriggered; accountability for an existing description remains active when it is used. An adequate identifier/title does not by itself deactivate the description criterion.",
+        "adequate_low_burden_realization": "An adequate exact title/identifier and a brief corrective note may suffice; a complete RiC graph is not always warranted.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-05",
+      "title": "Early context capture and continuum reasoning",
+      "original_statement": "Move records through a lifecycle from creation to archival storage.",
+      "evolved_statement": "Recordkeeping processes can interact across creation, capture, organization and wider use; decisions made early can determine whether later evidence and context exist. Continuum reasoning exposes these interactions without proving every lifecycle model is false or requiring identical capture effort for every object.",
+      "bearer": "Recordkeeping processes and context across time/space",
+      "problem": "Context becomes unrecoverable before an archive receives records; discrete departmental stages conceal ongoing dependencies.",
+      "failure_mechanism": "Treat preservation as a terminal storage operation or assume later metadata can reconstruct never-recorded context.",
+      "constructive_mechanism": "Identify consequential context while it is available; connect ongoing creation/capture with later description, appraisal and use; revisit assumptions as functions change.",
+      "inputs": [
+        "Creating activities",
+        "Capture decisions",
+        "Present/future use hypotheses",
+        "Organizational context"
+      ],
+      "outputs": [
+        "Earlier identified context requirements and feedback between functions"
+      ],
+      "consumer": "Creators, records managers and archivists",
+      "assumptions": [
+        "Context can sometimes be economically captured early",
+        "Not all tacit knowledge can be fully documented",
+        "Lifecycle remains a possible operational view"
+      ],
+      "dependencies": [
+        "Record identity and objective",
+        "Responsible parties"
+      ],
+      "cheap_alternative": "Use existing contextual records and a minimal creation note when adequate; no universal all-events logging.",
+      "benefit": "Potentially preserves irreplaceable relationships and avoids expensive later reconstruction.",
+      "costs": "Creator burden, intrusive overcapture, maintenance and selection effects; early capture can itself shape records.",
+      "authority_boundary": "Conceptual continuum does not grant archival control over every activity or data source.",
+      "criticism": "Upward presents a theoretical framework with explicit imports and tentative principles, not a controlled demonstration of general superiority.",
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-02",
+        "ATTR-AR-03",
+        "ATTR-AR-08",
+        "ATTR-AR-13",
+        "ATTR-AR-16"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01",
+        "PRED-AR-06",
+        "PRED-AR-10"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-03",
+        "PROFILE-AR-05"
+      ],
+      "cases": [
+        "CASE-AR-04",
+        "CASE-AR-09"
+      ],
+      "open_questions": [
+        "Which early context has highest expected interpretive value per unit burden?"
+      ],
+      "change_reentry": "Changed production process or inability to reconstruct context reopens capture requirements.",
+      "evidence_strength": "Original conceptual tradition and InterPARES model; no universal lifecycle-versus-continuum efficacy finding.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A creating/capturing decision or a claim about timing and cross-stage recordkeeping dependencies could affect the context available for a declared later use.",
+        "nontrigger": "The assessed operation makes no creation/capture-timing or cross-stage dependency decision or claim, and no relevant contextual loss at those stages is at issue. Existing complete context can make further capture unnecessary while still satisfying an active capture/context requirement; it is not by itself absence of the requirement.",
+        "adequate_low_burden_realization": "Use existing contextual records and a minimal creation note when adequate; no universal all-events logging.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-06",
+      "title": "Community/objective-relative interpretation dependencies",
+      "original_statement": "Preserve data and sufficient metadata so anyone can understand it later.",
+      "evolved_statement": "Intelligibility depends on the information objective, representation information and the knowledge available to a specified receiving community. Dependencies may include schemas, units, software and learned practices. Sufficient support for one community/time may fail for another, and no finite metadata checklist guarantees all tacit knowledge or future uses.",
+      "bearer": "Data plus representation dependencies, receiving community and stated objective",
+      "problem": "Byte-perfect artifacts become undecodable or semantically ambiguous after contextual knowledge disappears.",
+      "failure_mechanism": "Fixity substitutes for meaning; an unnamed expert or missing codebook carries an undisclosed dependency; unfamiliar users receive a summary calibrated to its author.",
+      "constructive_mechanism": "Identify required interpretation steps and recoverable dependencies; assess the receiver's relevant knowledge and preserve/refer to missing support as economically as possible.",
+      "inputs": [
+        "Data object",
+        "Question/objective",
+        "Community knowledge profile",
+        "Representation information and external dependencies"
+      ],
+      "outputs": [
+        "Bounded intelligibility basis and unresolved dependencies"
+      ],
+      "consumer": "Future designated community or unfamiliar current reviewer",
+      "assumptions": [
+        "Objective is specific enough to test",
+        "Community assumptions are explicit and revisable",
+        "Some knowledge can be external and accessible"
+      ],
+      "dependencies": [
+        "Versioned schemas/codebooks/rules",
+        "Maintenance responsibility"
+      ],
+      "cheap_alternative": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+      "benefit": "Enables meaningful reuse and targets documentation to actual gaps.",
+      "costs": "Context production, dependency maintenance, user assessment and drift monitoring; tacit transfer may require teaching/practice.",
+      "authority_boundary": "Meaning recovery does not establish correctness, authenticity or permission.",
+      "criticism": "OAIS is a normative model; independent understandability is objective/community-relative, not a guarantee for every future person. More metadata can remain circular or unintelligible.",
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-19"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-11",
+        "ATTR-AR-12",
+        "ATTR-AR-13",
+        "ATTR-AR-16",
+        "ATTR-AR-17"
+      ],
+      "predicate_ids": [
+        "PRED-AR-06",
+        "PRED-AR-10"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-02",
+        "PROFILE-AR-03"
+      ],
+      "cases": [
+        "CASE-AR-04",
+        "CASE-AR-06",
+        "CASE-AR-08"
+      ],
+      "open_questions": [
+        "Which practical tacit capabilities can be taught or represented at acceptable cost?",
+        "What receiver study adequately tests the intended preservation objective?"
+      ],
+      "change_reentry": "New receiver/objective, disappearing dependency or knowledge drift reopens sufficiency.",
+      "evidence_strength": "Current OAIS and authenticity-framework concepts; analytical ambiguity witness, no universal human comprehension result.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+        "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+        "adequate_low_burden_realization": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-07",
+      "title": "Objective-relative transformation fidelity",
+      "original_statement": "An authentic digital record must retain its original bits.",
+      "evolved_statement": "Preservation may require changed encodings or software environments. A transformation can preserve essential meaning for one objective while losing another; byte fixity and objective-relative informational fidelity must therefore be assessed separately and transformation effects documented.",
+      "bearer": "Source/target instantiations, transformation and preservation objective",
+      "problem": "Technological obsolescence makes unchanged bits unusable; conversion erases required layout, functionality or context.",
+      "failure_mechanism": "Treat any byte change as authenticity failure, or any readable output as complete semantic preservation.",
+      "constructive_mechanism": "Declare required properties, preserve relationships between versions, compare appropriate content/form/behavior, and choose migration, emulation or simpler access copies for the objective.",
+      "inputs": [
+        "Source object",
+        "Transformation or emulated environment",
+        "Required properties",
+        "Receiver knowledge"
+      ],
+      "outputs": [
+        "Derived instantiation with scoped fidelity evidence and stated losses"
+      ],
+      "consumer": "Preserver and later evidential user",
+      "assumptions": [
+        "Essential properties are not chosen merely to guarantee a pass",
+        "Transformation documentation itself remains interpretable"
+      ],
+      "dependencies": [
+        "Objective and representation dependencies",
+        "Suitable comparison instrument"
+      ],
+      "cheap_alternative": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+      "benefit": "Maintains useful information through technological change while exposing losses.",
+      "costs": "Conversion/emulation, testing, environment retention, maintenance and residual semantic uncertainty.",
+      "authority_boundary": "Preservation fidelity is not a warrant for original proposition truth or new action.",
+      "criticism": "OAIS informational-property preservation is not alone sufficient to certify all meaning; bit identity is neither necessary nor sufficient for all uses.",
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-16"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-04",
+        "ATTR-AR-11",
+        "ATTR-AR-13",
+        "ATTR-AR-14"
+      ],
+      "predicate_ids": [
+        "PRED-AR-07"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-03",
+        "PROFILE-AR-06"
+      ],
+      "cases": [
+        "CASE-AR-05",
+        "CASE-AR-09"
+      ],
+      "open_questions": [
+        "Which behavior or physical form is essential for this research question?"
+      ],
+      "change_reentry": "Changed objective, source, transformation, software environment or property definition requires affected revalidation.",
+      "evidence_strength": "Normative/primary conceptual support and constructive counterexample; no universal migration guarantee.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+        "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+        "adequate_low_burden_realization": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-08",
+      "title": "Historical validity and present applicability remain distinct",
+      "original_statement": "A preserved approved decision or successful result remains authoritative.",
+      "evolved_statement": "A record can retain authentic historical significance while its factual scope, applicability or authority for a new use changes. Preserve past status and the evidence of subsequent changes separately; evaluate current reuse against the current task and receiving authority.",
+      "bearer": "Historical record and present proposed inference/action at time t",
+      "problem": "Prior approval or success is reused after environmental change or supersession.",
+      "failure_mechanism": "Historical authentication and present applicability are collapsed; updated status overwrites evidence of former decisions.",
+      "constructive_mechanism": "Keep historical status, conditions and dates; add attributed supersession or reinterpretation; examine current scope and authority independently.",
+      "inputs": [
+        "Original record/status",
+        "Original conditions",
+        "Later changes",
+        "Present task and authority basis"
+      ],
+      "outputs": [
+        "Preserved historical account plus distinct current-use assessment"
+      ],
+      "consumer": "Historian, current scientist or authorized decision maker",
+      "assumptions": [
+        "Present task is declared",
+        "Relevant updates can be found; otherwise current applicability remains unknown"
+      ],
+      "dependencies": [
+        "Identity, temporal distinctions and current source"
+      ],
+      "cheap_alternative": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+      "benefit": "Allows learning from earlier decisions and errors without erasing history or silently extending authority.",
+      "costs": "Maintaining change links and currentness review only where needed.",
+      "authority_boundary": "A scientific artifact records evidence and scope; action permission belongs to the current authorized receiver.",
+      "criticism": "Archival sources ground identity/context, while explicit current-use separation is an A1 analytical consequence; it is not a new historical doctrine or a proven decision system.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-03",
+        "ATTR-AR-06",
+        "ATTR-AR-07",
+        "ATTR-AR-10",
+        "ATTR-AR-15"
+      ],
+      "predicate_ids": [
+        "PRED-AR-02",
+        "PRED-AR-08"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-01",
+        "PROFILE-AR-02"
+      ],
+      "cases": [
+        "CASE-AR-02",
+        "CASE-AR-03",
+        "CASE-AR-06"
+      ],
+      "open_questions": [
+        "How should revision links expose important supersession without implying earlier records were falsified?"
+      ],
+      "change_reentry": "Changed domain, superseding decision, new evidence or different receiver authority reopens current use; history remains versioned.",
+      "evidence_strength": "Analytical distinction grounded in primary archival concepts; no asserted broader scientific novelty.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+        "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+        "adequate_low_burden_realization": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-09",
+      "title": "Question-relative compact preservation",
+      "original_statement": "A concise evidence summary can replace the full archive for later users.",
+      "evolved_statement": "A compact representation is adequate only relative to the questions and admitted source contexts it preserves distinctions for. If two contexts share the representation but require different justified answers, that representation alone cannot answer the target question; a concise packet may still be fully adequate for a narrower question.",
+      "bearer": "Projection of source contexts and a receiving question over a declared domain",
+      "problem": "Economical summaries conceal conditions, contrary outcomes or meaning needed for a changed question.",
+      "failure_mechanism": "A many-to-one summary collapses a decision-relevant distinction; added fluent explanation cannot recover which source state applied without new information.",
+      "constructive_mechanism": "Choose retained distinctions for the receiver's actual question; keep a reopenable source route and material adverse conditions; use a short summary when the target is truly narrower.",
+      "inputs": [
+        "Source context domain",
+        "Projection/summary rule",
+        "Target question",
+        "Available source reopening path"
+      ],
+      "outputs": [
+        "Scoped adequacy or a counterexample identifying lost information"
+      ],
+      "consumer": "Evidence reuse receiver and later synthesis",
+      "assumptions": [
+        "The stated domain includes meaningful alternatives",
+        "Information newly introduced by a receiver is distinguished from retained information",
+        "No claim that all future questions are known"
+      ],
+      "dependencies": [
+        "Objective and context identity",
+        "Preservation/access responsibility for reopen path"
+      ],
+      "cheap_alternative": "For 'which method was tried?', 'method A' may be sufficient even when it cannot establish humid-condition success.",
+      "benefit": "Supports economical knowledge transfer without pretending all compression is lossless.",
+      "costs": "Choosing scope, storing/retrieving backing context, future reopening and review; no measured optimal size or throughput benefit.",
+      "authority_boundary": "Summary adequacy for a question does not confer authority for action or certify factual premises.",
+      "criticism": "Finite analytical collision is not a human-reader study, lower bound over all encodings, or claim of novel information theory. Parent A1 owns the composed finite probe.",
+      "source_ids": [
+        "SRC-AR-02",
+        "SRC-AR-05",
+        "SRC-AR-10",
+        "SRC-AR-13"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-09",
+        "ATTR-AR-11",
+        "ATTR-AR-17",
+        "ATTR-AR-18"
+      ],
+      "predicate_ids": [
+        "PRED-AR-09"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-02",
+        "PROFILE-AR-05"
+      ],
+      "cases": [
+        "CASE-AR-06",
+        "CASE-AR-08"
+      ],
+      "open_questions": [
+        "What narrower question set makes a practical compact package sufficient?",
+        "When is a reopenable reference cheaper and robust enough compared with embedding context?"
+      ],
+      "change_reentry": "Changed question, domain, projection or available backing evidence reopens adequacy; never inherit by label alone.",
+      "evidence_strength": "Elementary analytical discriminator plus archival appraisal/representation rationale; no original formal theorem or empirical efficacy claimed.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A summary, projection or substituted representation is proposed or assessed for preserving answers to a declared question over an admitted context domain.",
+        "nontrigger": "No projection/summary/substitution adequacy claim is made or assessed. If an identity projection or complete source is explicitly assessed as the representation, the criterion remains applicable and may be straightforwardly satisfied. A short summary that answers a narrow question is a successful scoped case, not INAPPLICABLE.",
+        "adequate_low_burden_realization": "For 'which method was tried?', 'method A' may be sufficient even when it cannot establish humid-condition success.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-10",
+      "title": "Distributed custody with explicit stewardship responsibility",
+      "original_statement": "Long-term evidence requires one archive to hold every relevant object.",
+      "evolved_statement": "Custody location and preservation/access responsibility are distinct. Distributed or shared arrangements can preserve evidence when responsibilities and dependencies are explicit and sustainable; postcustodial reasoning does not remove custody duties or make references permanently available.",
+      "bearer": "Record/dependency network and its responsible actors over a horizon",
+      "problem": "Central copying duplicates cost yet misses dependencies; distributed links decay without responsibility.",
+      "failure_mechanism": "Physical possession is mistaken for complete stewardship, or postcustodial theory is mistaken for no responsible holder.",
+      "constructive_mechanism": "Specify who maintains which record, representation information and access path; preserve handoff evidence and alternatives appropriate to the objective.",
+      "inputs": [
+        "Record/dependency locations",
+        "Custody/maintenance agreements",
+        "Access needs and horizon",
+        "Failure contingencies"
+      ],
+      "outputs": [
+        "Responsibility map and justified storage/reference arrangement"
+      ],
+      "consumer": "Creator, archive, collaborating repository and receiving user",
+      "assumptions": [
+        "Responsibilities are real and executable",
+        "External access is monitored where required",
+        "Local community arrangements may alter appropriate custody"
+      ],
+      "dependencies": [
+        "Interpretation dependencies",
+        "Authority and resource availability"
+      ],
+      "cheap_alternative": "Use an existing maintained copy and stable reference rather than copying an entire archive; copy only what the objective and risk justify.",
+      "benefit": "Potentially avoids redundant storage and supports coordinated preservation across institutional boundaries.",
+      "costs": "Coordination, link/access monitoring, agreements and failure recovery; central custody can be simpler in some cases.",
+      "authority_boundary": "Archival conceptual benefit does not authorize transfer, disclosure or change of ownership.",
+      "criticism": "Continuum/postcustodial arguments are not anti-custody; PNAAM co-custody is local and purpose-specific. No universal economic superiority asserted.",
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-13",
+        "SRC-AR-19"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-13",
+        "ATTR-AR-16",
+        "ATTR-AR-17",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-10"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-03",
+        "PROFILE-AR-06"
+      ],
+      "cases": [
+        "CASE-AR-08",
+        "CASE-AR-10"
+      ],
+      "open_questions": [
+        "What maintenance arrangement makes an external dependency reliable enough for the stated horizon?"
+      ],
+      "change_reentry": "Holder, agreement, access, dependency or objective changes require responsibility reassessment.",
+      "evidence_strength": "Primary conceptual and normative models; no measured universal cost advantage.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "The declared task and horizon depend on custody, continuing access or maintenance of a record or interpretation resource, or stewardship coverage is asserted for those dependencies.",
+        "nontrigger": "There is demonstrably no ongoing custody/access/maintenance dependency within the declared task horizon and no stewardship-coverage claim is made. An already received artifact used only for an immediate operation can meet that absence condition; using an existing maintained reference for future access still activates stewardship responsibility.",
+        "adequate_low_burden_realization": "Use an existing maintained copy and stable reference rather than copying an entire archive; copy only what the objective and risk justify.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-11",
+      "title": "Representation limits and situated community participation",
+      "original_statement": "An objective archive should preserve a neutral, representative account.",
+      "evolved_statement": "Appraisal and description make partial representations shaped by creators, institutions and describers. Relevant subjects and communities can contribute context and challenge omissions; their contributions, disagreements and authority scope should be attributable. Neither official arrangement, majority views nor participation alone guarantees complete or factually correct representation.",
+      "bearer": "Collection and descriptive/appraisal decisions relative to affected people and a declared scope",
+      "problem": "Evidence created about people obscures their perspectives; a single dominant narrative masquerades as complete coverage.",
+      "failure_mechanism": "Institutional provenance becomes the only recognized context; empathy projects the archivist's perspective; added community labels are tokenistic or treated as universally authorized.",
+      "constructive_mechanism": "Expose selection boundaries and alternative evidence, invite situated contextual correction where relevant, and distinguish a perspective's provenance from its factual warrant and operational authority.",
+      "inputs": [
+        "Declared scope",
+        "Creator/institutional context",
+        "Known omissions",
+        "Attributed community/subject contributions and protocols"
+      ],
+      "outputs": [
+        "More assessable plural contexts and explicit unresolved representation limits"
+      ],
+      "consumer": "Appraiser, describer, represented community and researcher",
+      "assumptions": [
+        "Communities are internally diverse",
+        "Participation is appropriate and authorized in context",
+        "The present research does not conduct consultation"
+      ],
+      "dependencies": [
+        "Description provenance",
+        "Access to relevant evidence and contributors"
+      ],
+      "cheap_alternative": "A focused attributed correction or omission note can be enough; no universal consultation ceremony for routine neutral material.",
+      "benefit": "Can recover missing names, relations and uses, and reveal the limits of inherited categories.",
+      "costs": "Relationship building, negotiation and review; potential burden, paternalism, exposure or conflicting preferences.",
+      "authority_boundary": "A contributor's contextual knowledge does not automatically authorize all uses, speak for all others or make every statement factually true.",
+      "criticism": "Booms's public-opinion premise can omit marginalized evidence; Caswell/Cifor warn about projection/paternalism; PNAAM emphasizes locality and may oppose perpetual/open preservation of some materials. Normative arguments are not efficacy measurements.",
+      "source_ids": [
+        "SRC-AR-08",
+        "SRC-AR-09",
+        "SRC-AR-10",
+        "SRC-AR-11",
+        "SRC-AR-12",
+        "SRC-AR-14",
+        "SRC-AR-17",
+        "SRC-AR-19"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-08",
+        "ATTR-AR-09",
+        "ATTR-AR-10",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-04",
+        "PRED-AR-05",
+        "PRED-AR-11"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-04",
+        "PROFILE-AR-05"
+      ],
+      "cases": [
+        "CASE-AR-07",
+        "CASE-AR-10"
+      ],
+      "open_questions": [
+        "What particular additional perspective changes a receiving question and how is its evidence evaluated?",
+        "How to handle legitimate incompatible preservation/access preferences?"
+      ],
+      "change_reentry": "New subject/community evidence, contested authority or omission discovery reopens interpretation; no retrospective erasure of the received source.",
+      "evidence_strength": "Plural primary normative/theoretical sources and an originating community protocol; no universal fairness theorem.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "A claim about collection/description representation, omissions or relevant perspectives is made or relied upon, or a materially affected perspective/stewardship relationship needs consideration.",
+        "nontrigger": "Assess representation and participation facets separately. A participation facet is untriggered only when no affected perspective or stewardship relationship is material to the declared question; the label neutral or routine does not establish that absence. Representation/omission accountability remains active whenever a collection or description is used to support such a claim. The whole property is untriggered only when neither facet is assessed.",
+        "adequate_low_burden_realization": "A focused attributed correction or omission note can be enough; no universal consultation ceremony for routine neutral material.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    },
+    {
+      "id": "AR-12",
+      "title": "Bounded variability and dynamic-record identity",
+      "original_statement": "A dynamic system output is preserved if the same query can be run again.",
+      "evolved_statement": "For interactive or dynamic environments, identify whether the record is a captured manifestation, fixed data plus generating rules, or a bounded variable object. Repeating a query string without preserving its relevant data state, rules and interpretation does not by itself identify or reproduce the earlier evidential subject.",
+      "bearer": "Dynamic record candidate, generating environment and observed manifestation",
+      "problem": "A living database or software service changes while old outputs are treated as reproducible records.",
+      "failure_mechanism": "Query text stands in for data state and rule semantics; screenshots preserve appearance but omit behavior needed for the objective.",
+      "constructive_mechanism": "Declare the record boundary and allowed variability; capture necessary data/rules or an appropriate fixed manifestation with provenance, matched to the question.",
+      "inputs": [
+        "Data state/version",
+        "Rules/software",
+        "Query or event sequence",
+        "Observation time",
+        "Required behavior/context"
+      ],
+      "outputs": [
+        "Identifiable dynamic subject and scoped recreation/preservation basis"
+      ],
+      "consumer": "Research reuse receiver and archive steward",
+      "assumptions": [
+        "Bounded variability and objective are explicit",
+        "External states or nondeterminism are accounted for where consequential"
+      ],
+      "dependencies": [
+        "Representation information",
+        "Record identity and transformations",
+        "Responsibilities for changing dependencies"
+      ],
+      "cheap_alternative": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+      "benefit": "Supports meaningful preservation of computational evidence while avoiding unnecessary service duplication.",
+      "costs": "Capturing data/rules/environments and managing versions; some interactive experience cannot be reproduced fully.",
+      "authority_boundary": "Recreation of an output does not establish original truth, completeness or permission for new use.",
+      "criticism": "InterPARES conceptual results have exploratory case limitations; its studied cases did not validate a universal deployed recordkeeping design. Query reproducibility and archival identity overlap but are not identical.",
+      "source_ids": [
+        "SRC-AR-13",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "attribute_ids": [
+        "ATTR-AR-01",
+        "ATTR-AR-11",
+        "ATTR-AR-13",
+        "ATTR-AR-14",
+        "ATTR-AR-19"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01",
+        "PRED-AR-07",
+        "PRED-AR-12"
+      ],
+      "profile_ids": [
+        "PROFILE-AR-03",
+        "PROFILE-AR-06"
+      ],
+      "cases": [
+        "CASE-AR-05",
+        "CASE-AR-09"
+      ],
+      "open_questions": [
+        "Which source states/rules are necessary for the precise historic claim, and what nondeterminism can only be documented rather than replayed?"
+      ],
+      "change_reentry": "New data/rules, interpretation or behavior objective reopens identity and fidelity assessment.",
+      "evidence_strength": "Primary conceptual/standard support; no universal dynamic system replay guarantee.",
+      "disciplines": [
+        "Archival Science"
+      ],
+      "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+      "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+      "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+      "applicability": {
+        "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+        "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+        "adequate_low_burden_realization": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "qualification": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "deletion_or_deployment_authorized": false
+    }
+  ],
+  "status_interface_revision": "AR-STATUS-CLARIFICATION-01; identities, established mechanisms and cheap alternatives preserved"
+}

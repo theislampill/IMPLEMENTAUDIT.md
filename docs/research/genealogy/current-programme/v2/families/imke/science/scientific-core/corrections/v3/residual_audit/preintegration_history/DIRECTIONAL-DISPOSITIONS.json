@@ -1,0 +1,51 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+  "logical_schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "DIRECTIONAL-DISPOSITIONS.json.gz",
+    "bytes": 684704,
+    "sha256": "b64680ea19d75fc424d71589d2c6f10bbfd60aebfd1ae90ab1061f509645801b",
+    "git_blob_sha1": "34dd6717023de7737c9467c208411ba880cd7b89",
+    "uncompressed": {
+      "bytes": 5580387,
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "git_blob_sha1": "c12241ddc22efcac82d29ca6221183efb3dc48f9"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+    "role": "Author correction and explicit reverse assessment; not terminal scientific qualification",
+    "counts": {
+      "directions": 328,
+      "new_material": 178,
+      "preserved_material": 36,
+      "retained_unresolved": 114
+    },
+    "stopping": "All specifically bound native products in the residual class audit receive explicit operations or explicit source-role boundaries. No unknown pair is silently assigned by the positive specifications.",
+    "receipt_resolution": {
+      "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+      "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+      "predecessor_path_prefixes": [
+        "scientific-core/",
+        "proposed-public-edition/"
+      ],
+      "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+      "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 328
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 328
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+  "restoration_guide": "../../../../../SCIENTIFIC_DATA.md"
+}

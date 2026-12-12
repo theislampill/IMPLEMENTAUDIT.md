@@ -1,0 +1,54 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "first_exposure_at_utc": "2026-12-07T08:13:16.940721+00:00",
+  "files": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-inputs.json",
+      "sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-results.json",
+      "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative_packet.py",
+      "sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/INPUTS.json",
+      "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/RESULTS.json",
+      "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/REPORT.md",
+      "sha256": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "branch": "Volume rendering, medical imaging, photorealistic graphics and immersive VR systems",
+    "disposition": "EXCLUDED_WITH_SCOPE_RATIONALE",
+    "reason": "The commission concerns information representation for engineering knowledge, not image formation or clinical efficacy. Their physical display/model assumptions would not establish current claims.",
+    "evidence": [
+      "VIS-S01",
+      "VIS-S08"
+    ],
+    "relational_consequence": "General task/reader principles may apply by analogy; no hardware-specific inference admitted.",
+    "reentry": "A concrete target task requires spatial/immersive operations not served by present representations."
+  },
+  {
+    "branch": "Exhaustive catalog of all graph layouts, colormaps and chart algorithms",
+    "disposition": "EXCLUDED_WITH_SCOPE_RATIONALE",
+    "reason": "A full catalog does not settle task/data meaning, receiver benefit or knowledge transfer; known algorithm alternatives remain candidates at later task-specific selection.",
+    "evidence": [
+      "VIS-S05",
+      "VIS-S08",
+      "VIS-S11"
+    ],
+    "relational_consequence": "No claim that layouts are equivalent; algorithm-specific performance intentionally not decided.",
+    "reentry": "An actual task introduces a material layout/encoding tradeoff."
+  },
+  {
+    "branch": "Latest overall VLM leaderboard ranking",
+    "disposition": "EXCLUDED_WITH_SCOPE_RATIONALE",
+    "reason": "No current model selection or deployment is commissioned; benchmark/version drift would make a general ranking irrelevant to target-neutral conditional properties.",
+    "evidence": [
+      "VIS-S22",
+      "VIS-S23",
+      "VIS-S24"
+    ],
+    "relational_consequence": "Model-specific benefits remain UNKNOWN; current research methods and failure dimensions were examined.",
+    "reentry": "A downstream study names exact models, tasks, tools and versioned inputs."
+  }
+]

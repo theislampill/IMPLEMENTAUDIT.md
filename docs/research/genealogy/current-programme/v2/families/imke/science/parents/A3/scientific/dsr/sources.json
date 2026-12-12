@@ -1,0 +1,498 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "role": "A3 contributing author",
+    "status": "AUTHOR_RESEARCH_NOT_INDEPENDENTLY_QUALIFIED",
+    "scope": "Design Science Research sources and actual read scope",
+    "date": "2026-12-06",
+    "quotation_policy": "No reproduced full texts or long abstracts; summaries and original analytical reconstruction."
+  },
+  "sources": [
+    {
+      "source_id": "DSR-S01",
+      "authors": "Simon, Herbert A.",
+      "year_version": "1996 (3rd edition; first edition 1969)",
+      "title": "The Sciences of the Artificial",
+      "venue": "MIT Press",
+      "source_kind": "scholarly monograph",
+      "identity_url": "https://mitpress.mit.edu/9780262264495/the-sciences-of-the-artificial/",
+      "inspected_url": "https://arl.human.cornell.edu/linked%20docs/Simon_Sciences_of_the_Artificial.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Third-edition title/preface; chapter 1 printed pp.6–9; chapter 5 printed pp.116–120. Book available as 241-page PDF; not read cover to cover.",
+      "bounded_contribution": "Design is purpose-directed adaptation involving an artifact and its environment; practical search may seek satisfactory performance when optimization is unavailable.",
+      "limitations": "Historical technical examples are not present-day performance claims. Functional success does not alone identify the generating mechanism.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P08",
+        "DSR-P10"
+      ],
+      "dependence_group": "G01",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S02",
+      "authors": "Rittel, Horst W. J.; Webber, Melvin M.",
+      "year_version": "1973",
+      "title": "Dilemmas in a General Theory of Planning",
+      "venue": "Policy Sciences 4:155–169",
+      "source_kind": "conceptual critical article",
+      "identity_url": "https://doi.org/10.1007/BF01405730",
+      "inspected_url": "https://urbanpolicy.net/wp-content/uploads/2015/06/Rittel-Webber_1973_DilemmasInAGeneralTheoryOfPlanning.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+      "actual_read_scope": "Primary text reproduced by retyping: introduction and §§II–III, printed pp.155–162, especially problem formulation and stopping. Not a verified facsimile.",
+      "bounded_contribution": "Public planning couples contested goals, framing and intervention; a fixed optimization formulation can hide the difficult value choices.",
+      "limitations": "The argument concerns open societal planning. It does not imply every bounded technical question lacks a determinate answer.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P08"
+      ],
+      "dependence_group": "G02",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S03",
+      "authors": "Schön, Donald A.",
+      "year_version": "1992",
+      "title": "Designing as Reflective Conversation with the Materials of a Design Situation",
+      "venue": "Research in Engineering Design 3:131–147",
+      "source_kind": "conceptual article with design episodes",
+      "identity_url": "https://creativetech.mat.ucsb.edu/readings/Schon1992_Article_DesigningAsReflectiveConversat.pdf",
+      "inspected_url": "https://creativetech.mat.ucsb.edu/readings/Schon1992_Article_DesigningAsReflectiveConversat.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.131–132 and 138–143: framing, design worlds, prototypes, games and functional/phenomenological equivalence.",
+      "bounded_contribution": "Constructive moves and encountered consequences can alter the designer's framing; tacit design competence is not exhausted by explicit rules.",
+      "limitations": "Interpretive examples do not estimate an instructional effect. Same-titled Knowledge-Based Systems version was not substituted for this version.",
+      "property_links": [
+        "DSR-P02",
+        "DSR-P04",
+        "DSR-P08",
+        "DSR-P11"
+      ],
+      "dependence_group": "G02",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S04",
+      "authors": "Dorst, Kees; Cross, Nigel",
+      "year_version": "2001",
+      "title": "Creativity in the Design Process: Co-evolution of Problem–Solution",
+      "venue": "Design Studies 22(5):425–437",
+      "source_kind": "empirical protocol study",
+      "identity_url": "https://oro.open.ac.uk/3278/1/Creativity_-_coevolution.pdf",
+      "inspected_url": "https://oro.open.ac.uk/3278/1/Creativity_-_coevolution.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Author manuscript pp.1–5,7–15: task/method, ratings, §2 framing, §§3–5 co-evolution and references.",
+      "bounded_contribution": "Nine experienced designers performing one train-litter task displayed intertwined problem and solution development; originality and overall quality diverged in one rated design.",
+      "limitations": "Small domain-specific protocol study with expert judgments; no randomized test that prescribing co-evolution improves design. Explicitly uses Maher et al.'s model and Schön 1983.",
+      "property_links": [
+        "DSR-P02",
+        "DSR-P07",
+        "DSR-P08"
+      ],
+      "dependence_group": "G02",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S05",
+      "authors": "March, Salvatore T.; Smith, Gerald F.",
+      "year_version": "1995",
+      "title": "Design and Natural Science Research on Information Technology",
+      "venue": "Decision Support Systems 15(4):251–266",
+      "source_kind": "conceptual framework",
+      "identity_url": "https://doi.org/10.1016/0167-9236(94)00041-2",
+      "inspected_url": "https://www.academia.edu/502914/Design_and_natural_science_research_on_information_technology",
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+      "actual_read_scope": "Original article reproduced with noisy two-column extraction. Introduction and framework §§2–3.1, printed pp.251–256; artifact/activity distinction.",
+      "bounded_contribution": "Distinguishes construct/model/method/instantiation outputs and build/evaluate/theorize/justify activities, while making performance dependent on task and environment.",
+      "limitations": "A taxonomy organizes claims; it does not itself establish utility, causal explanation or completeness for all design traditions.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P03",
+        "DSR-P04"
+      ],
+      "dependence_group": "G01",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S06",
+      "authors": "Hevner, Alan R.; March, Salvatore T.; Park, Jinsoo; Ram, Sudha",
+      "year_version": "2004",
+      "title": "Design Science in Information Systems Research",
+      "venue": "MIS Quarterly 28(1):75–105",
+      "source_kind": "methodological framework with exemplars",
+      "identity_url": "https://doi.org/10.2307/25148625",
+      "inspected_url": "https://ailab-ua.github.io/courses/MIS611D/hevner-2004-design_science_in_is_research.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.75–78,82–83,85–86,88–90: scope, artifact definition, evaluation table, knowledge contribution and search.",
+      "bounded_contribution": "The guidelines link relevance, artifact creation, evaluation, contribution, rigor, search and communication. People are excluded from its artifact definition while context remains explicitly important.",
+      "limitations": "Three exemplars illustrate the method; they do not independently prove that compliance causes better research. Iteration already occurs here, so a universal waterfall caricature is inaccurate.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P03",
+        "DSR-P05",
+        "DSR-P08",
+        "DSR-P09"
+      ],
+      "dependence_group": "G01",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S07",
+      "authors": "Walls, Joseph G.; Widmeyer, George R.; El Sawy, Omar A.",
+      "year_version": "1992",
+      "title": "Building an Information System Design Theory for Vigilant EIS",
+      "venue": "Information Systems Research 3(1):36–59",
+      "source_kind": "design-theory article",
+      "identity_url": "https://doi.org/10.1287/isre.3.1.36",
+      "inspected_url": "https://pubsonline.informs.org/doi/abs/10.1287/isre.3.1.36",
+      "access_status": "PRIMARY_ABSTRACT_ONLY",
+      "actual_read_scope": "Publisher abstract and metadata. Requested PDF/full text route returned abstract; detailed original components not directly inspected.",
+      "bounded_contribution": "The original abstract links normative and descriptive theory in the design of vigilant executive information systems.",
+      "limitations": "Component-level reconstruction is attributed to Gregor–Jones and Iivari's inspected accounts, not claimed as a full reading of Walls et al.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P04"
+      ],
+      "dependence_group": "G03",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S08",
+      "authors": "Gregor, Shirley; Jones, David",
+      "year_version": "2007",
+      "title": "The Anatomy of a Design Theory",
+      "venue": "Journal of the Association for Information Systems 8(5):312–335",
+      "source_kind": "conceptual design-theory framework",
+      "identity_url": "https://doi.org/10.17705/1jais.00129",
+      "inspected_url": "https://www.academia.edu/4857261/The_Anatomy_of_a_Design_Theory",
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+      "actual_read_scope": "Printed title, pp.312–313,317–322: traditions, critique of Walls structure, theory ontology, eight components/Table 2.",
+      "bounded_contribution": "Extends design-theory anatomy with constructs, mutability and expository instantiation, distinguishing core components from implementation/instantiation additions.",
+      "limitations": "Printed article establishes author order/date. AIS landing variants disagree on year/order/article numbering; printed May 2007 Gregor–Jones identity retained. A proposed anatomy is not empirical validation of every theory.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P09"
+      ],
+      "dependence_group": "G03",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S09",
+      "authors": "Peffers, Ken; Tuunanen, Tuure; Rothenberger, Marcus A.; Chatterjee, Samir",
+      "year_version": "2007/2008",
+      "title": "A Design Science Research Methodology for Information Systems Research",
+      "venue": "Journal of Management Information Systems 24(3):45–77",
+      "source_kind": "method synthesis with four demonstrations",
+      "identity_url": "https://doi.org/10.2753/MIS0742-1222240302",
+      "inspected_url": "https://wise.vub.ac.be/sites/default/files/thesis_info/Design_Science_Research_Methodology_2008.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Author manuscript title/intro and manuscript pp.11–15 (PDF pp.14–18): six activities, iterations and multiple entry points.",
+      "bounded_contribution": "Six nominal activities include distinct demonstration and evaluation, with nonsequential entry and iterative movement explicitly allowed.",
+      "limitations": "Manuscript title gives 45–78; publisher gives 45–77, retained. Retrospective consistency across examples is not causal evidence for method efficacy.",
+      "property_links": [
+        "DSR-P02",
+        "DSR-P05",
+        "DSR-P08",
+        "DSR-P09"
+      ],
+      "dependence_group": "G01",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S10",
+      "authors": "Sein, Maung K.; Henfridsson, Ola; Purao, Sandeep; Rossi, Matti; Lindgren, Rikard",
+      "year_version": "2011",
+      "title": "Action Design Research",
+      "venue": "MIS Quarterly 35(1):37–56",
+      "source_kind": "methodological article and organizational case",
+      "identity_url": "https://doi.org/10.2307/23043488",
+      "inspected_url": "https://phd.moodle.aau.dk/pluginfile.php/9122/mod_folder/content/0/SeinHenfridson-etal2011.pdf?forcedownload=1",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.37–42, selected formalization of learning and conclusion pp.44–45,51: ensemble, reciprocal shaping, BIE, generalized outcomes.",
+      "bounded_contribution": "Combines intervention, construction and concurrent evaluation of organizationally shaped ensemble artifacts, with abstraction toward a problem class.",
+      "limitations": "Case/method evidence does not isolate artifact effects from cointerventions. A published p.41 figure erratum was discovered but inaccessible; no diagram arrows from the original figure are reproduced here.",
+      "property_links": [
+        "DSR-P02",
+        "DSR-P04",
+        "DSR-P05",
+        "DSR-P06"
+      ],
+      "dependence_group": "G04",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S11",
+      "authors": "Venable, John; Pries-Heje, Jan; Baskerville, Richard",
+      "year_version": "2016 (online 2014)",
+      "title": "FEDS: A Framework for Evaluation in Design Science Research",
+      "venue": "European Journal of Information Systems 25:77–89",
+      "source_kind": "evaluation framework and small-number case evaluation",
+      "identity_url": "https://doi.org/10.1057/ejis.2014.36",
+      "inspected_url": "https://link.springer.com/article/10.1057/ejis.2014.36",
+      "access_status": "SELECTED_PRIMARY_FULL_HTML",
+      "actual_read_scope": "Introduction, evaluation literature and framework dimensions, strategies/process; Site-Storming study; discussion/conclusion/limitations.",
+      "bounded_contribution": "Separates evaluation purpose and setting and offers adaptable strategies; reports illustrative prior cases and one naturalistic framework application.",
+      "limitations": "Small evaluation base acknowledged by authors. Ex ante/ex post timing is not synonymous with formative/summative purpose; framework diagrams do not impose mandatory episode counts.",
+      "property_links": [
+        "DSR-P05",
+        "DSR-P10"
+      ],
+      "dependence_group": "G05",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S12",
+      "authors": "Gregor, Shirley; Hevner, Alan R.",
+      "year_version": "2013",
+      "title": "Positioning and Presenting Design Science Research for Maximum Impact",
+      "venue": "MIS Quarterly 37(2):337–355",
+      "source_kind": "contribution framework and article illustrations",
+      "identity_url": "https://doi.org/10.25300/MISQ/2013/37.2.01",
+      "inspected_url": "https://ailab-ua.github.io/courses/MIS611D/gregor-2013-positioning-presenting-design-science-research.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.337–341,343–344,347: competing camps, abstraction, problem/solution maturity and contribution quadrants, exaptation and routine design.",
+      "bounded_contribution": "Contribution positioning depends on problem and solution knowledge maturity; nontrivial adaptation of known solutions may yield exaptation knowledge.",
+      "limitations": "The categories do not establish novelty by label. Illustrated article classifications are interpretive, not an outcome experiment. Broad 'nascent theory' terminology is criticized by Iivari.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P07"
+      ],
+      "dependence_group": "G03",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S13",
+      "authors": "Iivari, Juhani",
+      "year_version": "2007",
+      "title": "A Paradigmatic Analysis of Information Systems As a Design Science",
+      "venue": "Scandinavian Journal of Information Systems 19(2), article 5",
+      "source_kind": "philosophical analysis",
+      "identity_url": "https://aisel.aisnet.org/sjis/vol19/iss2/5/",
+      "inspected_url": "https://aisel.aisnet.org/sjis/vol19/iss2/5/",
+      "access_status": "PRIMARY_ABSTRACT_ONLY",
+      "actual_read_scope": "Official abstract and metadata only; download unsuccessful.",
+      "bounded_contribution": "Abstract addresses ontology, epistemology, methods and ethics, and treats prescriptive knowledge as irreducible to descriptive knowledge.",
+      "limitations": "Detailed twelve-thesis reconstruction was not performed from an unavailable full text.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P06"
+      ],
+      "dependence_group": "G06",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S14",
+      "authors": "Hevner, Alan R.",
+      "year_version": "2007",
+      "title": "A Three Cycle View of Design Science Research",
+      "venue": "Scandinavian Journal of Information Systems 19(2):87–92",
+      "source_kind": "commentary response",
+      "identity_url": "https://info319.wiki.uib.no/images/f/f8/Hevner2007-ThreeCycleView-SJIS.pdf",
+      "inspected_url": "https://info319.wiki.uib.no/images/f/f8/Hevner2007-ThreeCycleView-SJIS.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.87–89: reply to Iivari, relevance/rigor/design cycles and opportunity-driven work; later page request failed.",
+      "bounded_contribution": "Explicitly connects environment and knowledge base with iterative construction/evaluation and allows research opportunities preceding a recognized practical problem.",
+      "limitations": "Commentary organizes a research view; it is not a validated causal process model.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P08",
+        "DSR-P09"
+      ],
+      "dependence_group": "G01",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S15",
+      "authors": "Iivari, Juhani",
+      "year_version": "2020",
+      "title": "Editorial: A Critical Look at Theories in Design Science Research",
+      "venue": "Journal of the Association for Information Systems 21(3):502–519",
+      "source_kind": "critical editorial",
+      "identity_url": "https://doi.org/10.17705/1jais.00610",
+      "inspected_url": "https://oulurepo.oulu.fi/server/api/core/bitstreams/10ad930e-6160-4433-a703-92bdeaad663c/content",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Printed pp.502–506: purpose, theory fetish critique, specific design knowledge, competing theory formulations and interpretation of Walls/Gregor.",
+      "bounded_contribution": "Criticizes indiscriminate theory labels and permits scientific design knowledge without calling every construct, method or model a theory.",
+      "limitations": "Editorial argument is a substantive rival position, not empirical disproof of all design theories. It explicitly retains a role for strong theories.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P07",
+        "DSR-P09"
+      ],
+      "dependence_group": "G06",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S16",
+      "authors": "Nielsen, Peter Axel; Persson, John Stouby",
+      "year_version": "2016",
+      "title": "Engaged Problem Formulation in IS Research",
+      "venue": "Communications of the Association for Information Systems 38, paper 35:720–737",
+      "source_kind": "engaged longitudinal case account",
+      "identity_url": "https://doi.org/10.17705/1CAIS.03835",
+      "inspected_url": "https://people.cs.aau.dk/~john/papers/Nielsen_%26_Persson_2016_-_Engaged%20Problem%20Formulation%20in%20IS%20Research.pdf",
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "actual_read_scope": "Introduction and printed pp.728–731: municipal engagement, evolving scopes and boundary objects; authors' localized conclusion.",
+      "bounded_contribution": "Problem formulation changed through sustained engagement and heterogeneous participant interaction in a Danish municipal research setting.",
+      "limitations": "Case-specific explanatory account, not a general treatment effect for engagement or visualization.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P06"
+      ],
+      "dependence_group": "G04",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S17",
+      "authors": "van Aken, Joan E.",
+      "year_version": "2004",
+      "title": "Management Research Based on the Paradigm of the Design Sciences: The Quest for Field-Tested and Grounded Technological Rules",
+      "venue": "Journal of Management Studies 41(2):219–246",
+      "source_kind": "conceptual management research proposal",
+      "identity_url": "https://doi.org/10.1111/j.1467-6486.2004.00430.x",
+      "inspected_url": "https://www.academia.edu/13079215/Management_Research_Based_on_the_Paradigm_of_the_Design_Sciences_The_Quest_for_Field_Tested_and_Grounded_Technological_Rules",
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+      "actual_read_scope": "Publisher abstract first; original text later recovered, printed pp.219–222,225–230,232–239: prescriptions, heuristic exemplars, context, beta testing, mechanisms and objections.",
+      "bounded_contribution": "Heuristic technological rules require contextual interpretation, retained evidence and investigation of enabling/blocking mechanisms; third-party use can test transfer beyond the originator.",
+      "limitations": "Analogy-driven methodological proposal, not general proof of management benefit. A favorable assumption about managerial and wider stakeholder interests needs scrutiny in contested settings.",
+      "property_links": [
+        "DSR-P01",
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P06"
+      ],
+      "dependence_group": "G07",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S18",
+      "authors": "Hevner, Alan; Parsons, Jeffrey; Brendel, Alfred Benedikt; Lukyanenko, Roman; Tiefenbeck, Verena; Tremblay, Monica Chiarini; vom Brocke, Jan",
+      "year_version": "2024",
+      "title": "Transparency in Design Science Research",
+      "venue": "Decision Support Systems 182:114236",
+      "source_kind": "commentary",
+      "identity_url": "https://doi.org/10.1016/j.dss.2024.114236",
+      "inspected_url": "https://www.researchgate.net/publication/380220169_Transparency_in_design_science_research",
+      "access_status": "SELECTED_PRIMARY_TEXT_AUTHOR_UPLOAD",
+      "actual_read_scope": "Author-uploaded corrected proof: introduction, §3 framework, §4 risks/costs including retrospective overlay and unique instantiations, conclusion/future research. Publisher identity verified.",
+      "bounded_contribution": "Proposes six transparency concerns and discusses burden, post-hoc rationalization and contingent instantiation choices.",
+      "limitations": "Commentary explicitly calls for empirical study and regards detailed universal checklists as premature. Transparency does not entail validity or successful transfer.",
+      "property_links": [
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P09",
+        "DSR-P10"
+      ],
+      "dependence_group": "G08",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S19",
+      "authors": "Baskerville, Richard; Pries-Heje, Jan; Venable, John",
+      "year_version": "2026",
+      "title": "MEDS: Methodology for Evaluation in Design Science",
+      "venue": "European Journal of Information Systems 35(5):830–847; online 12 February 2026",
+      "source_kind": "methodology proposal",
+      "identity_url": "https://doi.org/10.1080/0960085X.2026.2627280",
+      "inspected_url": "https://forskning.ruc.dk/en/publications/meds-methodology-for-evaluation-in-design-science/",
+      "access_status": "PRIMARY_ABSTRACT_AND_INDEXED_PASSAGES",
+      "actual_read_scope": "Institutional primary abstract/metadata; indexed publisher excerpts on criteria prioritization, short-scoping and early planning. Full repository PDF and publisher requests failed.",
+      "bounded_contribution": "Current primary proposal addresses economical evaluation design through scoping and prioritizing evaluative work.",
+      "limitations": "Full methods/results inaccessible. No claim of demonstrated comparative savings. Indexed variants disagree on expansion of MuSCoW's W; no definitive expansion used.",
+      "property_links": [
+        "DSR-P10"
+      ],
+      "dependence_group": "G05",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    },
+    {
+      "source_id": "DSR-S20",
+      "authors": "Verma, Dhruv; Terziyan, Vagan; Tuunanen, Tuure; Shukla, Amit K.",
+      "year_version": "2026",
+      "title": "Toward an Artifact That Designs Itself: Generative Design Science Research Approach",
+      "venue": "AI and Ethics 6, article 104; 12 January 2026",
+      "source_kind": "conceptual framework and illustrative walkthrough",
+      "identity_url": "https://doi.org/10.1007/s43681-025-00965-5",
+      "inspected_url": "https://link.springer.com/article/10.1007/s43681-025-00965-5",
+      "access_status": "SELECTED_PRIMARY_FULL_HTML",
+      "actual_read_scope": "Abstract, §1 method scope, selected echelon walkthrough and §5/data availability. No datasets generated or analyzed per explicit statement.",
+      "bounded_contribution": "Proposes staged self-design and oversight concepts, illustrated by a scenario.",
+      "limitations": "Conceptual walkthrough supplies no actual self-improvement trial. Broad assurances in discussion exceed what that demonstration can establish; no regulatory-compliance claim is imported.",
+      "property_links": [
+        "DSR-P11"
+      ],
+      "dependence_group": "G09",
+      "access_date": "2026-12-06",
+      "full_text_read_claim": false
+    }
+  ],
+  "dependency_groups": [
+    {
+      "id": "G01",
+      "meaning": "Simon/March–Smith/Hevner/DSRM shared constructive IS tradition. Later citations are not independent replications."
+    },
+    {
+      "id": "G02",
+      "meaning": "Reflective framing and design-process studies; Dorst–Cross explicitly relies on Schön 1983 and Maher et al.1996. Rittel connection is conceptual convergence here, not established direct influence."
+    },
+    {
+      "id": "G03",
+      "meaning": "Walls/Gregor–Jones/Gregor–Hevner design-knowledge tradition with shared authors and inherited constructs."
+    },
+    {
+      "id": "G04",
+      "meaning": "Situated intervention and engaged formulation; case evidence not treated as independent evaluation of all related methodologies."
+    },
+    {
+      "id": "G05",
+      "meaning": "FEDS and MEDS share authors and methodological lineage; do not count them as independent support for evaluation economy."
+    },
+    {
+      "id": "G06",
+      "meaning": "Iivari's philosophical and critical writings; one author's evolving position, not two independent empirical findings."
+    },
+    {
+      "id": "G07",
+      "meaning": "Management technological rules draws explicitly on Simon, Schön, Bunge and realist evaluation."
+    },
+    {
+      "id": "G08",
+      "meaning": "Transparency commentary inherits Hevner cycles and existing design-knowledge literature."
+    },
+    {
+      "id": "G09",
+      "meaning": "Current GeDSR conceptual proposal cites prior design methodologies; no empirical self-design dataset."
+    }
+  ],
+  "access_limits": [
+    "Walls1992 and Iivari2007: original abstract only.",
+    "MEDS2026: primary abstract and indexed passages only; detailed comparative efficacy unexamined.",
+    "ADR figure erratum discovered, not inspected; no diagram-arrow inference used.",
+    "Academia/retyped reproductions may contain extraction errors; identified printed sections, no verified byte-equivalence claim.",
+    "No exhaustive bibliometric or systematic-review completeness claim."
+  ]
+}

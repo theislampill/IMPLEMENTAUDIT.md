@@ -1,0 +1,59 @@
+{
+  "schema": "IMKE-S-v2-question-dependent-coupling-inputs",
+  "case": "S-V2-R01",
+  "purpose": "Preserve the source-specific evaluation statistic while correcting unsupported evidence-dependence receiving. Determine exactly which changed statistic needs joint information.",
+  "source_receipt": {
+    "source": "A3:scientific/dsr/cases.json#/cases/0",
+    "source_file_sha256": "16461719310df02fa7ed05d222051e8bed946c3b4975403da1f1f07846d65f6a",
+    "source_case": "DSR-W01",
+    "exact_native_premises": "100 tasks:90 routine,10 ambiguous. Fast costs1 and has error rates .01/.40; careful costs8 and rates .001/.02. Routing setup65 and per-task .2. All alternatives receive the same type labels; uniform policies ignore them. Required total time\u2264300 and expected misses\u22642.",
+    "access": "Actual supplied public scientific case; same admitted A3 v3 ancestry, not a new source experiment"
+  },
+  "marginal_binding": "The routine-fast .01 and ambiguous-careful .02 rates are inherited stipulated model values. The two indicators represent one distinct modeled task of each type, under the additionally explicit binary-error interpretation. Distinct task labels do not establish independence.",
+  "marginal_error_model": {
+    "routine_fast": "1/100",
+    "ambiguous_careful": "1/50"
+  },
+  "authored_joint_completions": [
+    {
+      "id": "nested_error_events",
+      "probabilities": {
+        "00": "98/100",
+        "10": "0",
+        "01": "1/100",
+        "11": "1/100"
+      }
+    },
+    {
+      "id": "independent_error_events",
+      "probabilities": {
+        "00": "4851/5000",
+        "10": "49/5000",
+        "01": "99/5000",
+        "11": "1/5000"
+      }
+    },
+    {
+      "id": "mutually_exclusive_error_events",
+      "probabilities": {
+        "00": "97/100",
+        "10": "1/100",
+        "01": "2/100",
+        "11": "0"
+      }
+    }
+  ],
+  "new_receiver_criteria": {
+    "expected_error_count_maximum": "3/100",
+    "probability_any_error_maximum": "1/40",
+    "status": "Explicit new S analytical comparison criteria; neither is an observed policy threshold in the two-task control."
+  },
+  "independent_premises": [
+    "Binary error indicators with the supplied marginals",
+    "The task criterion and event count are declared",
+    "A joint completion is a possible law, not the actual law",
+    "Source interpretation and any external calibration remain separate"
+  ],
+  "cheap_alternative": "For expected misses, directly add count times marginal rate. For the stronger any-error question, carry the joint uncertainty or inspect a justified small joint table. No dependence-learning system is required.",
+  "resource_limit": "Exact three-table arithmetic. No new participant, model, source-calibration or native campaign; preparation and any actual acquisition of coupling information remain unmeasured."
+}

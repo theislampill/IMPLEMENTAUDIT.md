@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "all_numbers": "Stipulated model inputs; none is measured empirical data.",
+    "executed_instrument": "Python 3.12.16 standard library; python3 analytical_probe.py analytical-observations.json",
+    "author_role": "Contributing author; not independent evaluator."
+  },
+  "cases": [
+    {
+      "case_id": "DSR-W01",
+      "kind": "EXECUTED_ANALYTICAL_CONSTRUCTION",
+      "title": "A useful recombination requiring a meaningful case distinction",
+      "properties": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P04",
+        "DSR-P05",
+        "DSR-P07",
+        "DSR-P08",
+        "DSR-P10"
+      ],
+      "premises": "100 tasks:90 routine,10 ambiguous. Fast costs1 and has error rates .01/.40; careful costs8 and rates .001/.02. Routing setup65 and per-task .2. All alternatives receive the same type labels; uniform policies ignore them. Required total time≤300 and expected misses≤2.",
+      "procedure": "Run analytical_probe.py. Enumerate 101 type-blind mixtures and compute three named policies. These are expected quantities from stipulated inputs, not sampled events.",
+      "observation": "Fast:(100,4.9); careful:(800,.29); typed routing:(255,1.1). Only typed routing meets both constraints among these constructions; no enumerated type-blind mixture is feasible.",
+      "interpretation": "A known pair of procedures becomes useful in a new configuration when a consequential partition determines selection. It establishes a model-relative capability, not empirical novelty.",
+      "adverse": "Ambiguous false-negative rate above about .236842 defeats the error bound when other assumptions stay fixed; classification capability is not observed here.",
+      "nontrigger": "DSR-W05 shows the same setup burden reverses preference at a small workload.",
+      "ceiling": "No real classification, human behavior or engineering cost was measured; expected misses are not a bound on every realized run.",
+      "artifact": "analytical-observations.json#/W01_routing"
+    },
+    {
+      "case_id": "DSR-W02",
+      "kind": "EXECUTED_ANALYTICAL_COUNTEREXAMPLE",
+      "title": "Surrogate improvement with worse total outcome",
+      "properties": [
+        "DSR-P01",
+        "DSR-P05",
+        "DSR-P10"
+      ],
+      "premises": "Dispatch cost drops10→7; error rate rises .01→.08; each correction costs100. These are stipulated expected rates.",
+      "procedure": "Compute dispatch plus expected correction burden.",
+      "observation": "Baseline expected total11; candidate15, despite faster dispatch.",
+      "interpretation": "Faster component performance does not entail useful total outcome. A correct exact proxy measurement can still answer the wrong question.",
+      "ceiling": "No real process effect or probability estimate.",
+      "artifact": "analytical-observations.json#/W02_surrogate"
+    },
+    {
+      "case_id": "DSR-W03",
+      "kind": "EXECUTED_ANALYTICAL_COUNTERMODEL",
+      "title": "Successful intervention with unidentified causal story",
+      "properties": [
+        "DSR-P03",
+        "DSR-P05",
+        "DSR-P06",
+        "DSR-P09"
+      ],
+      "premises": "Observed before:(software0,training0,outcome10); after:(software1,training1,outcome6). Candidate models Y=10−4S and Y=10−4T.",
+      "procedure": "Evaluate both models at observed assignments and at unobserved (S1,T0).",
+      "observation": "Both match observed values; unobserved software-only assignment predicts6 versus10.",
+      "interpretation": "Observed joint improvement cannot distinguish the two causal explanations. Documentation or naturalistic authenticity does not remove that underdetermination.",
+      "missing_discriminator": "An appropriately justified observation/intervention separating software and training, or other evidence discriminating the models. Not conducted.",
+      "ceiling": "Refutes universal sufficiency of the stated observations, not the possibility of causal study.",
+      "artifact": "analytical-observations.json#/W03_underdetermination"
+    },
+    {
+      "case_id": "DSR-W04",
+      "kind": "MANUALLY_DERIVED_MODEL_WITNESS",
+      "title": "Elegant but unhelpful construction",
+      "properties": [
+        "DSR-P01",
+        "DSR-P07",
+        "DSR-P08"
+      ],
+      "premises": "Two artifacts produce exactly the same task decisions under a declared complete outcome criterion. Baseline total construction/use cost10; elaborate artifact30. No additional benefit enters the model. 'Elegant' is a designer's aesthetic description, not a measured human reaction.",
+      "derivation": "Equal task outcome with strictly greater total resource cost makes the elaborate artifact dominated under the stipulated decision rule.",
+      "interpretation": "Aesthetic or conceptual ingenuity cannot supply a missing practical benefit. A changed purpose valuing the aesthetic quality would be a different case, not refutation of this conditional comparison.",
+      "ceiling": "Analytical dominance only; no usability or aesthetic study."
+    },
+    {
+      "case_id": "DSR-W05",
+      "kind": "EXECUTED_ANALYTICAL_NONTRIGGER",
+      "title": "A cheaper sufficient alternative",
+      "properties": [
+        "DSR-P01",
+        "DSR-P05",
+        "DSR-P08",
+        "DSR-P10"
+      ],
+      "premises": "W01 parameters but10 tasks (9 routine,1 ambiguous); maintain expected error rate≤.02 and total time≤300.",
+      "procedure": "Account for the fixed65 setup cost rather than scale it away.",
+      "observation": "Careful costs80 with .029 expected misses; routing84 with .11; fast exceeds the .2 miss ceiling at .49. Careful is sufficient, cheaper and more accurate than routing.",
+      "interpretation": "The richer mechanism need not be selected even when it is feasible. The direct processing cost break-even is approximately10.6557 tasks under these inputs.",
+      "ceiling": "The horizon-dependent arithmetic does not measure real maintenance or organizational burden.",
+      "artifact": "analytical-observations.json#/W05_cost_nontrigger"
+    },
+    {
+      "case_id": "DSR-W06",
+      "kind": "MANUALLY_DERIVED_ADVERSARIAL_CASE",
+      "title": "Reframing versus concealed failed objective",
+      "properties": [
+        "DSR-P02",
+        "DSR-P09"
+      ],
+      "premises": "Original accepted objective accuracy≥.99. Artifact achieves .95 while reducing latency. A later stakeholder changes priority to latency.",
+      "derivation": "The new priority can justify a new decision if genuinely adopted, but .95 remains below the original threshold. The historical original objective was not met.",
+      "positive_variant": "An unexpected delay bottleneck is documented and the new priority is explicitly justified; residual accuracy concern retained.",
+      "adverse_variant": "Original accuracy criterion erased and reported as successful completion.",
+      "ceiling": "No actual stakeholder decision or trial."
+    },
+    {
+      "case_id": "DSR-W07",
+      "kind": "MANUALLY_DERIVED_TRANSFER_COUNTEREXAMPLE",
+      "title": "Right rule, wrong receiving condition",
+      "properties": [
+        "DSR-P04",
+        "DSR-P07",
+        "DSR-P08"
+      ],
+      "premises": "A fast procedure's source domain contains only routine cases with stipulated .01 error; receiver includes ambiguity cases with .40 error. Receiver requires≤.02.",
+      "derivation": "Correctly recalling the fast procedure does not establish receiving fitness. A conditional type distinction can recover useful reuse if recognizable; without it the transfer remains unsupported.",
+      "ceiling": "The case refutes unchanged-recipe sufficiency, not a measured knowledge-transfer effect."
+    },
+    {
+      "case_id": "DSR-W08",
+      "kind": "MANUALLY_CONSTRUCTED_SEMANTIC_COUNTEREXAMPLE",
+      "title": "Timing does not determine evaluation purpose",
+      "properties": [
+        "DSR-P05"
+      ],
+      "premises": "A prototype already exists. Its error is measured specifically to change its next version.",
+      "derivation": "The episode is ex post with respect to construction and formative in purpose. Therefore ex-post⇒summative is false.",
+      "ceiling": "Definition-level counterexample, not method validation."
+    }
+  ]
+}

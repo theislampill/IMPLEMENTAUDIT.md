@@ -1,0 +1,960 @@
+[
+  {
+    "id": "VIS-P01",
+    "title": "Semantic expressiveness before visual effectiveness",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "A graphical language should express the intended relational information and exploit available perceptual channels.",
+    "evolved": "A view supports a stated interpretation only if its marks, scales, aggregation and relation labels preserve the needed data semantics; readable pixels alone do not establish this correspondence.",
+    "problem": "Syntactically valid graphs can make categorical difference look ordered, dependency look causal, or absence look zero.",
+    "failure_mechanism": "Syntactically valid graphs can make categorical difference look ordered, dependency look causal, or absence look zero.",
+    "constructive_mechanism": "Treat data-to-view mapping as a construction that can be compared and checked; generate an alternative encoding when the current mapping lacks a required distinction.",
+    "bearer": "data-to-view specification",
+    "consumed_inputs": [
+      "typed data",
+      "domain relation meaning",
+      "task distinction"
+    ],
+    "produced_outputs": [
+      "interpretable relation display",
+      "identified semantic loss"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Task-relevant semantics can be stated",
+      "source units/denominators/status known or explicitly unknown"
+    ],
+    "trigger": [
+      "Task-relevant semantics can be stated",
+      "source units/denominators/status known or explicitly unknown"
+    ],
+    "nontrigger": "No substantive mapping beyond a single self-explanatory scalar",
+    "cheap_alternative": "Short text or labelled table with the same relation meaning",
+    "costs": [
+      "mapping work",
+      "legend/context overhead",
+      "maintenance after source changes"
+    ],
+    "criticism": "A formal encoding grammar cannot decide whether the domain abstraction is correct; completeness is task-relative.",
+    "support_sources": [
+      "VIS-S01",
+      "VIS-S05"
+    ],
+    "contrary_sources": [
+      "VIS-S08",
+      "VIS-S17"
+    ],
+    "evidence_ceiling": "Conceptual/analytical semantic constraint; not a measured usability effect",
+    "profiles": [
+      "VIS-PROFILE-SEMANTICS"
+    ],
+    "attributes": [
+      "VIS-A01",
+      "VIS-A09"
+    ],
+    "predicate": {
+      "id": "VIS-T01",
+      "signature": "MeaningPreserved(view, data, task, interpretation)",
+      "quantifier": "For each task-required relation/attribute in the declared finite specification",
+      "modality": "conditional adequacy",
+      "assessment": "Check mapping/labels/transforms and inspect domain meaning; executable for explicit finite mappings, interpretive for ambiguous concepts",
+      "PASS": "All required distinctions preserved under stated interpretation",
+      "FAIL": "A material false/missing relation is exhibited",
+      "UNKNOWN": "Meaning or needed distinction unavailable",
+      "INAPPLICABLE": "No claimed representational transformation"
+    },
+    "positive_witness": "A dependency display labels edges as requires-input and shows unresolved relations separately.",
+    "adverse_witness": "The same edge list labelled causes acceptance has identical topology and false semantics.",
+    "retirement_or_reentry": "Reopen when relation meaning, aggregation or status changes.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P02",
+    "title": "Task and abstraction have distinct validity obligations",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Nested visualization design distinguishes domain characterization, task/data abstraction, encoding/interaction and algorithm realization.",
+    "evolved": "Validate a claim at its own layer and bind its upstream assumptions; revise the abstraction if it does not support the actual question, even when rendering and low-level reading pass.",
+    "problem": "Optimizing a display for the wrong question can increase confidence without improving the beneficiary outcome.",
+    "failure_mechanism": "Optimizing a display for the wrong question can increase confidence without improving the beneficiary outcome.",
+    "constructive_mechanism": "Translate domain tasks into explicit operations and inputs/outputs, compare abstractions, and feed observed task mismatch back to framing.",
+    "bearer": "task/abstraction/design claim",
+    "consumed_inputs": [
+      "domain need",
+      "intended reader",
+      "candidate abstraction"
+    ],
+    "produced_outputs": [
+      "traceable task design",
+      "localized validity threat"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Material mapping from domain problem to data/operations",
+      "Claim requires more than algorithm correctness"
+    ],
+    "trigger": [
+      "Material mapping from domain problem to data/operations",
+      "Claim requires more than algorithm correctness"
+    ],
+    "nontrigger": "Known simple question already answered by a direct value",
+    "cheap_alternative": "Direct answer with unit and scope",
+    "costs": [
+      "elicitation effort",
+      "risk of formalizing tasks too early",
+      "revision cost"
+    ],
+    "criticism": "The model is not a mandatory sequential process; task taxonomies can omit open-ended sensemaking.",
+    "support_sources": [
+      "VIS-S08",
+      "VIS-S09"
+    ],
+    "contrary_sources": [
+      "VIS-S13"
+    ],
+    "evidence_ceiling": "Methodological argument; context-specific improvement requires observation",
+    "profiles": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-READER"
+    ],
+    "attributes": [
+      "VIS-A01",
+      "VIS-A02"
+    ],
+    "predicate": {
+      "id": "VIS-T02",
+      "signature": "TaskAligned(claim, abstraction, reader_goal)",
+      "quantifier": "Each material claimed capability",
+      "modality": "conditional justification",
+      "assessment": "Compare task requirements to supported operations and evaluate at corresponding layer",
+      "PASS": "Justified alignment with observed/analytical support at claimed scope",
+      "FAIL": "Relevant task cannot be answered or mismatches stated goal",
+      "UNKNOWN": "Actual goal/use or upstream validity missing",
+      "INAPPLICABLE": "No end-to-end task claim"
+    },
+    "positive_witness": "Failure-risk comparison retains tails rather than only mean latency.",
+    "adverse_witness": "A beautifully rendered mean chart is used to decide a tail-risk threshold.",
+    "retirement_or_reentry": "Reopen on changed task, beneficiary or data meaning.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P03",
+    "title": "Perceptual efficiency is task and population conditioned",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Elementary graphical tasks have different accuracy characteristics; common-scale position often supports precise quantitative comparison.",
+    "evolved": "Choose encodings using evidence relevant to the actual quantitative/perceptual operation, reader and display, while treating downstream insight, accessibility and decision gains as separate claims.",
+    "problem": "A preferred chart type becomes a universal rule, or more accurate point estimates are mistaken for better decisions.",
+    "failure_mechanism": "A preferred chart type becomes a universal rule, or more accurate point estimates are mistaken for better decisions.",
+    "constructive_mechanism": "Match needed comparisons to suitable channels; reduce confounding marks and compare equivalent-information alternatives.",
+    "bearer": "encoding-reader-task interaction",
+    "consumed_inputs": [
+      "quantities and scale",
+      "required comparison",
+      "reader/display characteristics"
+    ],
+    "produced_outputs": [
+      "candidate lower-error encoding"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Quantitative extraction/comparison is material",
+      "The intended reader can use the channel"
+    ],
+    "trigger": [
+      "Quantitative extraction/comparison is material",
+      "The intended reader can use the channel"
+    ],
+    "nontrigger": "Exact small lookup or nonquantitative interpretation",
+    "cheap_alternative": "Labelled table or explicit numeric difference",
+    "costs": [
+      "display space",
+      "learning",
+      "rendering/accessibility",
+      "possible loss of global pattern"
+    ],
+    "criticism": "Laboratory/crowdsourced findings do not fix a universal encoding rank; crowd timing lacks strict environmental control. Relational attention can omit a visible comparison even in tiny charts; elementary extraction is not complete graph understanding (VIS-S30).",
+    "support_sources": [
+      "VIS-S03",
+      "VIS-S10"
+    ],
+    "contrary_sources": [
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S30"
+    ],
+    "evidence_ceiling": "Published task-specific human evidence; no local human or VLM effect estimate",
+    "profiles": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A03",
+      "VIS-A06",
+      "VIS-A07"
+    ],
+    "predicate": {
+      "id": "VIS-T03",
+      "signature": "EncodingBenefit(e1,e0,population,task)",
+      "quantifier": "Expected outcome in declared population/task distribution",
+      "modality": "comparative empirical",
+      "assessment": "Matched-information comparison with actual reader sampling, uncertainty and cost",
+      "PASS": "Benefit exceeds prespecified practical criterion",
+      "FAIL": "Adverse result at stated criterion",
+      "UNKNOWN": "Unrun/underpowered/mismatched comparison",
+      "INAPPLICABLE": "No relevant perceptual comparison"
+    },
+    "positive_witness": "Position-based display helps a tested magnitude-comparison task.",
+    "adverse_witness": "More precise value reading fails to change an action whose threshold lies far away.",
+    "retirement_or_reentry": "Reopen on reader, display, modality or decision task change.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P04",
+    "title": "External representation changes inferential work",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Informationally equivalent diagrams and sentences may differ in computational efficiency through locality and explicitness.",
+    "evolved": "Construct a representation that places jointly needed evidence together and exposes useful relations, provided the receiver has operators to use it; content equivalence does not mean equal search cost.",
+    "problem": "Information is present but dispersed; the receiver repeatedly searches or recomputes an implicit relation.",
+    "failure_mechanism": "Information is present but dispersed; the receiver repeatedly searches or recomputes an implicit relation.",
+    "constructive_mechanism": "Co-locate premises and surface task-relevant relations while preserving the original information and transformation cost.",
+    "bearer": "representation plus receiver operations",
+    "consumed_inputs": [
+      "same facts",
+      "inference rules",
+      "indexing/layout"
+    ],
+    "produced_outputs": [
+      "reduced search/recomputation opportunities",
+      "candidate discoveries"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Relevant inferential operations known",
+      "Layout/representation makes those operations available"
+    ],
+    "trigger": [
+      "Relevant inferential operations known",
+      "Layout/representation makes those operations available"
+    ],
+    "nontrigger": "A direct one-step answer or receiver cannot inspect graphical input",
+    "cheap_alternative": "Sorted table, equation or local textual grouping",
+    "costs": [
+      "construction",
+      "layout",
+      "training",
+      "navigation",
+      "risk of misleading proximity"
+    ],
+    "criticism": "Human perceptual inference is an assumption of the original model; a diagram adds no benefit if its reader lacks useful operations.",
+    "support_sources": [
+      "VIS-S04"
+    ],
+    "contrary_sources": [
+      "VIS-S09",
+      "VIS-S21",
+      "VIS-S22",
+      "VIS-S30"
+    ],
+    "evidence_ceiling": "Analytical computational mechanism; actual performance depends on receiver and interface",
+    "profiles": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-READER"
+    ],
+    "attributes": [
+      "VIS-A01",
+      "VIS-A02",
+      "VIS-A06"
+    ],
+    "predicate": {
+      "id": "VIS-T04",
+      "signature": "InferentialWorkReduced(rep1,rep0,operator_set,task)",
+      "quantifier": "Specified operations/trace or measured task distribution",
+      "modality": "analytical or empirical, separately labelled",
+      "assessment": "Compare information equivalence and actual search/inference steps; measure if human cost asserted",
+      "PASS": "Less warranted work at same answer scope",
+      "FAIL": "No reduction or harmful inference under comparator",
+      "UNKNOWN": "Receiver operators/costs unspecified",
+      "INAPPLICABLE": "No representational alternative"
+    },
+    "positive_witness": "Prerequisite edges composed with scheduled times expose an impossible ordering (Mackinlay section7); a keyed table join can reveal the same inconsistency.",
+    "adverse_witness": "A layout clusters nodes by color but color reflects author identity, not dependency.",
+    "retirement_or_reentry": "Reopen on changed inference operators or information equivalence.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P05",
+    "title": "Interactive exploration must earn its added cost",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Overview/filter/detail and iterative view manipulation support exploration.",
+    "evolved": "Enable the operations that a receiver needs to form and test questions, and compare their value against learning, navigation, state-change and maintenance costs; interaction is neither universally useful nor a required sequence.",
+    "problem": "A static summary suppresses a valuable alternative, or a rich interface consumes attention without helping inquiry.",
+    "failure_mechanism": "A static summary suppresses a valuable alternative, or a rich interface consumes attention without helping inquiry.",
+    "constructive_mechanism": "Expose reversible filter/compare/navigation operations with visible state, so hypotheses can be explored and challenged.",
+    "bearer": "interactive task environment",
+    "consumed_inputs": [
+      "data",
+      "available operations",
+      "reader goals"
+    ],
+    "produced_outputs": [
+      "reachable alternative views",
+      "new or revised questions"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Open questions require multiple views or subsets",
+      "Reader can perform and interpret operations"
+    ],
+    "trigger": [
+      "Open questions require multiple views or subsets",
+      "Reader can perform and interpret operations"
+    ],
+    "nontrigger": "One known scalar or stable single comparison",
+    "cheap_alternative": "Sorted table, two static views or short source excerpt",
+    "costs": [
+      "goal formation",
+      "input actions",
+      "view coordination",
+      "latency",
+      "training",
+      "maintenance"
+    ],
+    "criticism": "Exploration can produce selective evidence, overload or lost state; taxonomy is not proof of discovery benefit.",
+    "support_sources": [
+      "VIS-S06",
+      "VIS-S11",
+      "VIS-S26"
+    ],
+    "contrary_sources": [
+      "VIS-S12",
+      "VIS-S21"
+    ],
+    "evidence_ceiling": "Conditional design mechanism with source-based examples; no local usability trial",
+    "profiles": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-STATE"
+    ],
+    "attributes": [
+      "VIS-A02",
+      "VIS-A06",
+      "VIS-A08"
+    ],
+    "predicate": {
+      "id": "VIS-T05",
+      "signature": "ExplorationUseful(interface,reader,question_set,cost_budget)",
+      "quantifier": "Declared questions and discovery episode",
+      "modality": "conditional empirical/interpretive",
+      "assessment": "Observe useful questions/results, errors and full interaction burden against sufficient alternatives",
+      "PASS": "Material inquiry benefit within burden criterion",
+      "FAIL": "No benefit or material harm at the criterion",
+      "UNKNOWN": "Operations or consequences not observed",
+      "INAPPLICABLE": "No interactive inquiry needed"
+    },
+    "positive_witness": "Filtering by context reveals an apparent method advantage depends on one workload.",
+    "adverse_witness": "A filter hides contrary cases and an exported view omits the active restriction.",
+    "retirement_or_reentry": "Retire when cheaper views supply the same needed capability; reopen on growing task complexity.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P06",
+    "title": "Uncertainty display must preserve the decision-relevant distribution",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Showing hypothetical outcomes or distributions can support probabilistic reasoning better than some summary graphics.",
+    "evolved": "Choose the uncertainty representation for the needed joint/marginal inference, disclose model and finite-sample limits, and compare it with sufficient numbers or text; visible uncertainty is not proof of calibrated action.",
+    "problem": "A mean, error bar or clean status mark conceals variation, dependence, missingness or epistemic limits that can reverse a decision.",
+    "failure_mechanism": "A mean, error bar or clean status mark conceals variation, dependence, missingness or epistemic limits that can reverse a decision.",
+    "constructive_mechanism": "Expose relevant distributions, explicit unknown states and alternative outcomes in a form the receiver can interrogate.",
+    "bearer": "uncertainty representation and inference",
+    "consumed_inputs": [
+      "uncertainty model",
+      "dependence",
+      "task threshold"
+    ],
+    "produced_outputs": [
+      "conditional probability/range/unknown interpretation"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Uncertainty can change inference or warranted confidence",
+      "Model/observation status identified"
+    ],
+    "trigger": [
+      "Uncertainty can change inference or warranted confidence",
+      "Model/observation status identified"
+    ],
+    "nontrigger": "Decision robust to full plausible range and concise disclosure sufficient",
+    "cheap_alternative": "Probability/interval table or explicit qualitative bound",
+    "costs": [
+      "estimation",
+      "rendering",
+      "viewing/sampling",
+      "integration",
+      "false precision risk"
+    ],
+    "criticism": "HOP advantages vary by task; animation introduces sampling/integration costs. Rhetorical omission studies do not prove a specific graphic improves action.",
+    "support_sources": [
+      "VIS-S15",
+      "VIS-S16",
+      "VIS-S19"
+    ],
+    "contrary_sources": [],
+    "evidence_ceiling": "Task-specific published evidence plus analytical constraints; unknown uncertainty stays unknown",
+    "profiles": [
+      "VIS-PROFILE-UNCERTAINTY",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A04",
+      "VIS-A05"
+    ],
+    "predicate": {
+      "id": "VIS-T06",
+      "signature": "UncertaintyAdequate(view,distribution,task)",
+      "quantifier": "All uncertainty components needed for the declared inference",
+      "modality": "conditional semantic adequacy",
+      "assessment": "Check distribution/dependence content and actual inference; distinct empirical calibration check if claimed",
+      "PASS": "Needed uncertainty retained and intelligibly qualified at declared scope",
+      "FAIL": "Omitted/relabelled uncertainty changes the warranted conclusion",
+      "UNKNOWN": "Distribution or comprehension evidence missing",
+      "INAPPLICABLE": "Uncertainty immaterial to bounded task"
+    },
+    "positive_witness": "Joint paired outcomes distinguish probability of A exceeding B.",
+    "adverse_witness": "Identical marginal summaries conceal covariance and therefore different ordering probability.",
+    "retirement_or_reentry": "Reopen on changed dependence, sampling, model or payoff.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P07",
+    "title": "Evaluate the claimed consequential outcome",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Visualization evaluation can measure perception, insight, experience, reasoning or decision payoff.",
+    "evolved": "Bind evaluation to the actual contribution; inspect task information value and distinguish extraction from action optimization. Preserve open-ended insight as an interpretive claim when no defensible payoff model exists.",
+    "problem": "A correct or popular display is called useful even though the task offers no decision-changing information; insight counts are treated as truth.",
+    "failure_mechanism": "A correct or popular display is called useful even though the task offers no decision-changing information; insight counts are treated as truth.",
+    "constructive_mechanism": "Choose question-specific outcomes/comparators and, where justified, calculate the no-information baseline and ideal-information ceiling before expensive evaluation.",
+    "bearer": "evaluation design and inference",
+    "consumed_inputs": [
+      "claimed outcome",
+      "task/information/payoff or qualitative question",
+      "comparator"
+    ],
+    "produced_outputs": [
+      "interpretable evidence of benefit/limit"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Comparative or end-to-end efficacy is claimed"
+    ],
+    "trigger": [
+      "Comparative or end-to-end efficacy is claimed"
+    ],
+    "nontrigger": "Only a mechanical rendering claim is being assessed",
+    "cheap_alternative": "Direct correctness check or small analytical discriminator appropriate to a narrower claim",
+    "costs": [
+      "design",
+      "recruitment or model execution",
+      "analysis",
+      "mis-specified utility risk"
+    ],
+    "criticism": "Rational utility depends on declared states/payoffs and ideal extraction; it cannot absorb all meaningful sensemaking or values.",
+    "support_sources": [
+      "VIS-S13",
+      "VIS-S14",
+      "VIS-S19",
+      "VIS-S29"
+    ],
+    "contrary_sources": [],
+    "evidence_ceiling": "Methodological/formal conditional result; actual human/agent superiority remains untested here",
+    "profiles": [
+      "VIS-PROFILE-EVIDENCE",
+      "VIS-PROFILE-READER"
+    ],
+    "attributes": [
+      "VIS-A03",
+      "VIS-A04",
+      "VIS-A06"
+    ],
+    "predicate": {
+      "id": "VIS-T07",
+      "signature": "EfficacySupported(design,claim,population,context)",
+      "quantifier": "Claimed effect in specified population/context",
+      "modality": "evidential sufficiency, separate from truth",
+      "assessment": "Audit construct validity, information equality, comparator, uncertainty and costs",
+      "PASS": "Evidence supports only the stated effect and scope",
+      "FAIL": "Instrument cannot discriminate claim or adverse evidence defeats it",
+      "UNKNOWN": "Missing comparative evidence",
+      "INAPPLICABLE": "No efficacy claim"
+    },
+    "positive_witness": "A task with positive value of information separates a helpful signal from a persuasive display.",
+    "adverse_witness": "Both conditions imply the same optimal action; higher accuracy does not imply higher payoff.",
+    "retirement_or_reentry": "Reopen on changed payoff, action set, outcome or comparator.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P08",
+    "title": "Truthful elements can produce a misleading message",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Graphical distortion and rhetorical selection can change interpretation while numbers remain accurate.",
+    "evolved": "Assess data, scale, layout, annotation and reader conventions jointly; a correct datum does not warrant a claim about magnitude, causality, completeness or decision relevance.",
+    "problem": "Visual salience or caption logic makes an unsupported inference feel obvious.",
+    "failure_mechanism": "Visual salience or caption logic makes an unsupported inference feel obvious.",
+    "constructive_mechanism": "Pair alternative encodings with explicit semantic claims; inspect materially changed premises and preserve contrary evidence.",
+    "bearer": "communicative visualization and message",
+    "consumed_inputs": [
+      "data",
+      "encoding",
+      "caption",
+      "context",
+      "reader"
+    ],
+    "produced_outputs": [
+      "supported interpretation or identified distortion"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "A message/inference is drawn from the view"
+    ],
+    "trigger": [
+      "A message/inference is drawn from the view"
+    ],
+    "nontrigger": "Purely decorative element with no evidential claim",
+    "cheap_alternative": "Numerical comparison and explicit causal/uncertainty limits",
+    "costs": [
+      "critical reading",
+      "alternative views",
+      "potential cognitive burden"
+    ],
+    "criticism": "Not every cropped axis is deceptive; context may require zoom. Response change is not itself proof of worse accuracy.",
+    "support_sources": [
+      "VIS-S17",
+      "VIS-S18",
+      "VIS-S30"
+    ],
+    "contrary_sources": [
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S25"
+    ],
+    "evidence_ceiling": "Published message-specific evidence; model/caption generalization limited by source access",
+    "profiles": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A01",
+      "VIS-A03",
+      "VIS-A09"
+    ],
+    "predicate": {
+      "id": "VIS-T08",
+      "signature": "MessageWarranted(view,caption,data,context)",
+      "quantifier": "Each material asserted message",
+      "modality": "interpretive/evidential",
+      "assessment": "Contrast implied and warranted propositions; paired ground-truth task when empirical effect claimed",
+      "PASS": "Message supported with relevant qualifications",
+      "FAIL": "Counterexample demonstrates unsupported implication",
+      "UNKNOWN": "Missing context, semantics or reader evidence",
+      "INAPPLICABLE": "No message claim"
+    },
+    "positive_witness": "A difference is reported with units, denominator and suitable scale.",
+    "adverse_witness": "Values 98 and 100 use bar baseline 97: visible lengths 1 and 3 invite a threefold comparison of the original quantities.",
+    "retirement_or_reentry": "Reopen when annotation/context or likely reading conventions change.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P09",
+    "title": "Accessible analytical agency exceeds mere alternative text",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Text descriptions and screen-reader structures can make visualization content accessible.",
+    "evolved": "Preserve the intended reader’s ability to obtain overview, inspect evidence and test alternative interpretations through suitable operations; retain familiar representations and evaluate the actual readership.",
+    "problem": "A caption offers only the author’s conclusion; raw sequential values technically accessible but practically onerous.",
+    "failure_mechanism": "A caption offers only the author’s conclusion; raw sequential values technically accessible but practically onerous.",
+    "constructive_mechanism": "Select useful semantic levels, navigable grouping and user-chosen details, with a familiar table/text route.",
+    "bearer": "reader-interface capability",
+    "consumed_inputs": [
+      "data semantics",
+      "reader modality/expertise",
+      "required operations"
+    ],
+    "produced_outputs": [
+      "accessible exploration and qualified understanding"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Intended readers need alternative modalities or navigation"
+    ],
+    "trigger": [
+      "Intended readers need alternative modalities or navigation"
+    ],
+    "nontrigger": "A short plain-text fact already supplies the complete task",
+    "cheap_alternative": "Structured text/table with headings and explicit conclusion limits",
+    "costs": [
+      "co-design",
+      "training",
+      "assistive compatibility",
+      "maintenance",
+      "extra modality complexity"
+    ],
+    "criticism": "Preference is not performance; richer prototypes can be harder to learn, and accessibility populations are heterogeneous. Benthic preserves overlapping groups yet users can lack global spatial understanding; independent onboarding and authoring costs remain (VIS-S26).",
+    "support_sources": [
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "contrary_sources": [],
+    "evidence_ceiling": "Bounded reader studies; no claim of universal human accessibility from syntax or model success",
+    "profiles": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-SEMANTICS"
+    ],
+    "attributes": [
+      "VIS-A07",
+      "VIS-A06"
+    ],
+    "predicate": {
+      "id": "VIS-T09",
+      "signature": "AccessibleTask(interface,reader,task,tools)",
+      "quantifier": "Required task operations for actual intended reader conditions",
+      "modality": "capability/empirical",
+      "assessment": "Observe or test operations with intended readers and assistive tools",
+      "PASS": "Required operations supported at declared criterion",
+      "FAIL": "Material operation unavailable or unusable",
+      "UNKNOWN": "Intended-reader evidence missing",
+      "INAPPLICABLE": "Modality-specific claim not made"
+    },
+    "positive_witness": "A reader navigates from overview to a contradictory datum and revises the interpretation.",
+    "adverse_witness": "An accurate static description cannot answer an unanticipated question, or unfamiliar navigation is worse than a table.",
+    "retirement_or_reentry": "Reopen on reader, assistive tool, device or task change.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P10",
+    "title": "Human and model evidence require different receiving tests",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "A visualization that helps human perception should also help an agent reading images.",
+    "evolved": "Keep human perception, accessible exploration, machine-readable specification checking, static chart QA, and chart-grounded agent action claims separate. Evaluate the actual versioned reader and instrument with comparable data, tools, opportunities and baselines; include absent-information questions and baseline errors.",
+    "problem": "Human task findings, chart QA benchmark scores and text-only model recall are conflated as evidence of visual competence.",
+    "failure_mechanism": "Human task findings, chart QA benchmark scores and text-only model recall are conflated as evidence of visual competence.",
+    "constructive_mechanism": "Construct matched chart/text/structured-input tasks for the actual receiver with independent truth and controlled hints, sampling and budget.",
+    "bearer": "cross-population efficacy inference",
+    "consumed_inputs": [
+      "source result",
+      "new receiver specification",
+      "actual input",
+      "reference answer"
+    ],
+    "produced_outputs": [
+      "justified transfer bound or new evidence need"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "A claim crosses human/model or model-version/modality boundaries"
+    ],
+    "trigger": [
+      "A claim crosses human/model or model-version/modality boundaries"
+    ],
+    "nontrigger": "Interpretation remains within source population/task",
+    "cheap_alternative": "Supply exact structured data or text when no visual inference is needed",
+    "costs": [
+      "benchmark curation",
+      "model calls",
+      "annotation",
+      "version drift",
+      "correlated errors"
+    ],
+    "criticism": "Benchmarks can hide simplified tasks or change-only metrics; current preprints are not independent replications or native capability evidence. Current evidence includes executable browser actions (VIS-S29), not only QA. Specification+image studies do not establish image-only reasoning (VIS-S28); judge scores depend on answerability and uncertainty criteria (VIS-S27).",
+    "support_sources": [
+      "VIS-S04",
+      "VIS-S10",
+      "VIS-S22",
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S27",
+      "VIS-S28",
+      "VIS-S29"
+    ],
+    "contrary_sources": [
+      "VIS-S25"
+    ],
+    "evidence_ceiling": "Selected primary empirical reports through November2026 plus analytical instrument criticism; no replication, deployment assurance, current-model ranking or human-to-agent transfer proven here.",
+    "profiles": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A02",
+      "VIS-A03",
+      "VIS-A07"
+    ],
+    "predicate": {
+      "id": "VIS-T10",
+      "signature": "TransferSupported(source_result,target_reader,target_task)",
+      "quantifier": "Specified transferred effect",
+      "modality": "evidential/empirical",
+      "assessment": "Check mechanism correspondence then obtain actual receiver evidence; no purely syntactic PASS",
+      "PASS": "Target-specific evidence supports bounded transfer",
+      "FAIL": "Target counterexample defeats claimed sufficiency",
+      "UNKNOWN": "No target evidence or unsupported bridge",
+      "INAPPLICABLE": "No population/modality transfer"
+    },
+    "positive_witness": "The actual model reads held-out chart variants with equivalent data and verified answers.",
+    "adverse_witness": "An image-unavailable agent answers from a caption, or changed answer is labelled deception without checking whether it became more correct.",
+    "retirement_or_reentry": "Reopen on model/version, input, tools, prompt or benchmark change.",
+    "disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P11",
+    "title": "Alternative representations expose hidden model inadequacy",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Graphical examination complements numerical statistical summaries.",
+    "evolved": "When a summary can hide a task-relevant structure, compare representations or diagnostics that retain that structure; a discovered pattern generates a hypothesis that still needs scientific assessment.",
+    "problem": "A sufficient statistic under an assumed model is treated as sufficient evidence that the model holds.",
+    "failure_mechanism": "A sufficient statistic under an assumed model is treated as sufficient evidence that the model holds.",
+    "constructive_mechanism": "Show residuals, distributions, disaggregation or relation-preserving views; compare what each abstraction makes observable.",
+    "bearer": "data-analysis representation and model adequacy",
+    "consumed_inputs": [
+      "observations",
+      "summary/model",
+      "task-relevant alternatives"
+    ],
+    "produced_outputs": [
+      "candidate anomaly or improved abstraction"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Model assumptions or aggregation may conceal consequential differences"
+    ],
+    "trigger": [
+      "Model assumptions or aggregation may conceal consequential differences"
+    ],
+    "nontrigger": "Exact small dataset already transparent or task truly depends only on stated statistic",
+    "cheap_alternative": "Numerical residual test or disaggregated table",
+    "costs": [
+      "exploration",
+      "false discoveries",
+      "review and confirmatory inquiry"
+    ],
+    "criticism": "Pattern visibility is not confirmation; multiple exploratory choices increase selection risk.",
+    "support_sources": [
+      "VIS-S02",
+      "VIS-S07"
+    ],
+    "contrary_sources": [
+      "VIS-S08",
+      "VIS-S19"
+    ],
+    "evidence_ceiling": "Constructive possibility supported by analytical/source demonstrations, not measured novel discovery rate",
+    "profiles": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A01",
+      "VIS-A02",
+      "VIS-A05"
+    ],
+    "predicate": {
+      "id": "VIS-T11",
+      "signature": "SummaryAdequate(summary,data,task,model_class)",
+      "quantifier": "Declared task within stated model class",
+      "modality": "conditional analytical/empirical",
+      "assessment": "Search for data consistent with summary but requiring materially different action; test actual adequacy assumptions",
+      "PASS": "Adequate within explicit model/task boundary",
+      "FAIL": "Witness shares summary and differs materially",
+      "UNKNOWN": "Model membership or task sufficiency unestablished",
+      "INAPPLICABLE": "No lossy summary used"
+    },
+    "positive_witness": "Equal mean outcomes have different threshold risk, prompting a distribution-sensitive design.",
+    "adverse_witness": "A visually striking cluster is sampling noise or appears only after selective filtering.",
+    "retirement_or_reentry": "Reopen when summary, model class, task or selection changes.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  },
+  {
+    "id": "VIS-P12",
+    "title": "Recoverable exploration supports qualified reuse, not truth",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "origin": "inherited science with scoped researcher reconstruction",
+    "original": "Interactive analytics should preserve history, states and annotations.",
+    "evolved": "Retain enough data/version, transformation and reasoning context to reconstruct a consequential view and its qualification; replay can support challenge and transfer but cannot certify the original inference.",
+    "problem": "A successor receives a screenshot or conclusion without the filter or source version that made it meaningful.",
+    "failure_mechanism": "A successor receives a screenshot or conclusion without the filter or source version that made it meaningful.",
+    "constructive_mechanism": "Preserve compact consequential states and links to their data/interpretation; let a receiver inspect alternatives and changed premises.",
+    "bearer": "analytical record and receiving operation",
+    "consumed_inputs": [
+      "data identity",
+      "view/filter state",
+      "annotation and claim scope"
+    ],
+    "produced_outputs": [
+      "reconstructible evidence view",
+      "re-entry route"
+    ],
+    "consumer": "Designer, analyst or receiver named in the task profile",
+    "assumptions": [
+      "Consequential exploratory path may be reused, challenged or resumed"
+    ],
+    "trigger": [
+      "Consequential exploratory path may be reused, challenged or resumed"
+    ],
+    "nontrigger": "Single direct observation fully captured in a short note",
+    "cheap_alternative": "A concise conditional note containing source, filter and limit",
+    "costs": [
+      "capture",
+      "storage",
+      "curation",
+      "replay incompatibility",
+      "receiver burden"
+    ],
+    "criticism": "Exhaustive action logging can obscure decisive rationale; reproducing a wrong graph reproduces its error.",
+    "support_sources": [
+      "VIS-S06",
+      "VIS-S11"
+    ],
+    "contrary_sources": [
+      "VIS-S12",
+      "VIS-S17"
+    ],
+    "evidence_ceiling": "Conditional engineering/design mechanism; no source proves that more logging causes better knowledge transfer",
+    "profiles": [
+      "VIS-PROFILE-STATE",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "attributes": [
+      "VIS-A08",
+      "VIS-A09",
+      "VIS-A06"
+    ],
+    "predicate": {
+      "id": "VIS-T12",
+      "signature": "RecoverableView(record,receiver,question)",
+      "quantifier": "Consequential state/claim needed for the stated receiving question",
+      "modality": "reconstruction capability",
+      "assessment": "Cold reconstruction of state and qualifications, distinct from truth assessment",
+      "PASS": "Needed view/context reconstructed at stated resolution",
+      "FAIL": "Missing material state yields wrong reconstruction",
+      "UNKNOWN": "Dependencies or receiver operation unavailable",
+      "INAPPLICABLE": "No later reconstruction need"
+    },
+    "positive_witness": "A successor finds the exact filtered subgroup and explains the old conclusion’s limit.",
+    "adverse_witness": "Identical screenshot survives but data revision and filter are lost; historical result is applied to a new population.",
+    "retirement_or_reentry": "Retire redundant traces while preserving decisive rationale; reopen on data/tool/context changes.",
+    "disposition": "REFINED",
+    "applicability": "CONDITIONAL",
+    "truth": "Not universally adjudicated; predicate-specific evidence required",
+    "evaluator_state": "LITERATURE_AND_ANALYTICAL_ASSESSMENT",
+    "research_state": "EXAMINED_WITH_DECLARED_LIMITS",
+    "independent_qualification": "PENDING",
+    "authority_boundary": "Scientific representation/assessment only; a view creates no effect or accepting authority.",
+    "engineering_question": "Does this conditional capability improve the actual reader task enough to justify its measured total cost?"
+  }
+]

@@ -1,0 +1,94 @@
+{
+  "id": "PREP-V3-C01",
+  "role": "NONAUTHOR_PREPARATION_FINDING_NOT_TERMINAL_QUALIFICATION",
+  "recorded_at_utc": "2026-12-07T06:59:40.198053+00:00",
+  "source_hashes": {
+    "work-v3/native_receiving/receiving.py": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3",
+    "work-v3/native_receiving/RESULTS.json": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a",
+    "work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json": "f880899d557c559dd023336e80d1f0d3a5bab373e984ba63ec0ac9d0ba515b99"
+  },
+  "result_kind": "ACTUAL_SCHEMA_INTERPRETATION_PREMISE_RESTRICTION",
+  "result_source_role": null,
+  "result_native_interpretation": null,
+  "result_numeric_test_pointers": [],
+  "disposition": {
+    "id": "V3N-D085",
+    "source": "A2:CMP-05",
+    "target": "A1:DB-01",
+    "new_status": "material",
+    "scientific_disposition_kind": "QUERY_RELATIVE_NATIVE_ADMISSION",
+    "interpretation_map": "Trace the named context -> basis/answer -> factorization derivations with exact source identities. CMP-01 receives the dependency result at its explicit 'External interpretation if applied' input, not by retyping it as H/pi/q.",
+    "receiving_operation": "Traverse the exact derivation graph, identify shared roots, and restrict the external identity/schema-interpretation warrant in DB01 to the actual supplied premises.",
+    "changed_consequence": "The finite query relation remains established on the stipulated K1 semantics. Reusing its basis/evaluator/factorization derivations supplies zero additional external observations for the identity/schema interpretation; an external-equivalence claim cannot use these derivations as independent support.",
+    "actual_receiving_result": {
+      "results_pointer": "RESULTS.json#/operations/DB01_NATIVE_FRONTIER/A2:CMP-05",
+      "kind": "ACTUAL_SCHEMA_INTERPRETATION_PREMISE_RESTRICTION",
+      "traced_roots": {
+        "DG_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "CDUB_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "old_closure_answer_agreement": [
+          "K1_incidence"
+        ],
+        "CMP01_old_answer_factorization": [
+          "K1_incidence"
+        ],
+        "CMP01_changed_answer_factorization": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      },
+      "independent_empirical_roots": [],
+      "receiving_consequence": "The finite query relation remains established on the stipulated K1 semantics. Reusing its basis/evaluator/factorization derivations supplies zero additional external observations for the identity/schema interpretation; an external-equivalence claim cannot use these derivations as independent support.",
+      "mathematical_verdict_changed": false,
+      "external_meaning_warrant": "MODEL_STIPULATION_ONLY"
+    }
+  },
+  "scope": "Correct source attribution in active author receiving/results/disposition. This does not deny that CMP05 can supply an actual premise constraint to DB01 and does not require withdrawing its valid currentness/provenance contribution or repeating numeric science.",
+  "initial_observed_source_reads": {
+    "work-v3/native_receiving/receiving.py": {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/receiving.py",
+      "sha256": "a2cfdfa265b74f88773a71dfd6701ad8ac259531b23dbc606497bb8b41cdbd5e",
+      "read_at_utc": "2026-12-07T06:56:35.045165+00:00",
+      "scope": "entire code"
+    },
+    "work-v3/native_receiving/RESULTS.json": {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/RESULTS.json",
+      "sha256": "eab516fccb77487ec05954f438d01049033661b247d3b8a22204ee956276befd",
+      "read_at_utc": "2026-12-07T06:56:47.578783+00:00",
+      "scope": "CMP05 DB01 frontier source role and actual numerical table routes"
+    },
+    "work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json": {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "e74581c9d8357fa2e8f7c909393845868a8e717d0588239d47b541fff4dacbd0",
+      "read_at_utc": "2026-12-07T06:57:19.140407+00:00",
+      "scope": "CMP05 directed disposition full science fields, excluding long native-record receipts"
+    }
+  },
+  "initial_observed_result_kind": "ACTUAL_QUERY_RELATIVE_RECEIVING",
+  "initial_observed_numeric_test_pointers": [
+    "/constructions/24/results/same_version_control",
+    "/constructions/24/results/old_closure_for_new_question",
+    "/constructions/24/results/refined_representation"
+  ],
+  "initial_finding": "CMP05 carries a premise/derivation lineage role; generic finite-table branch instead treats its inherited OP02 tables as its DB01 numerical query-relative source contribution. The intended provenance-only code branch is skipped because tests is nonempty.",
+  "current_status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_COMPLETE_PACKAGE_REVIEW",
+  "current_readback_note": "At 06:59:40 the result now uses the intended premise-restriction branch. The independent initial finding remains historical; current disposition/result alignment is being checked as author repair proceeds.",
+  "repair_readback": {
+    "read_at_utc": "2026-12-07T07:00:07.066878+00:00",
+    "hashes": {
+      "work-v3/native_receiving/receiving.py": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3",
+      "work-v3/native_receiving/RESULTS.json": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a",
+      "work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json": "f880899d557c559dd023336e80d1f0d3a5bab373e984ba63ec0ac9d0ba515b99"
+    },
+    "result_kind": "ACTUAL_SCHEMA_INTERPRETATION_PREMISE_RESTRICTION",
+    "numeric_tests_attributed_to_CMP05": false,
+    "result_disposition_agree": true,
+    "current_receiving_operation": "Traverse the exact derivation graph, identify shared roots, and restrict the external identity/schema-interpretation warrant in DB01 to the actual supplied premises.",
+    "current_changed_consequence": "The finite query relation remains established on the stipulated K1 semantics. Reusing its basis/evaluator/factorization derivations supplies zero additional external observations for the identity/schema interpretation; an external-equivalence claim cannot use these derivations as independent support.",
+    "review_conclusion": "Specific source-attribution concern addressed in current source, result and directed disposition. No replacement science authored by critic. Complete active-record/intake propagation is not yet examined."
+  }
+}

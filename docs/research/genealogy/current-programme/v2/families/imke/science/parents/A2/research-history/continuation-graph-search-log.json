@@ -1,0 +1,43 @@
+{
+  "schema": "A2-continuation-search-receipt-1",
+  "id": "SEARCH-GTS-V2-01",
+  "date": "2026-12-06",
+  "purpose": "Receive D-identified final primary material and develop the missing graph-repair mechanism/comparator proportionately",
+  "review_inputs": [
+    "received-D-review/IMKE-D-Review-20261206/IMKE-A2-Scientific-Continuation.md",
+    "received-D-review/IMKE-D-Review-20261206/IMKE-A2-Detailed-Review.md",
+    "received-D-review/IMKE-D-Review-20261206/review/a2/REVIEW.md"
+  ],
+  "existing_science_received": [
+    "A2-Conceptual-Models-Author-v1/reports/02-MDE-and-Graph-Transformation.md",
+    "A2-Conceptual-Models-Author-v1/data/registry.json: GTS-05/06, PRO-GTS-05, ATR-GTS-06, PRE-GTS-06, BR-GTS-07, SRC-GTS-08, CASE-GTS-04",
+    "A2-Conceptual-Models-Author-v1/data/composition-model.json: CFG-A2-03",
+    "A2-Conceptual-Models-Author-v1/data/engineering-intake.json: INT-A2-02/08",
+    "A2-Conceptual-Models-Author-v1/data/documentation-dispositions.json: DOC-A2-04/05/09"
+  ],
+  "primary_navigation": {
+    "method": "Direct supplied primary URL followed by section/definition/theorem find and focused open operations",
+    "url": "https://lmcs.episciences.org/17597/pdf",
+    "navigation_targets": [
+      "Definition 4.1",
+      "Theorem 5.22",
+      "Corollary 5.24",
+      "6.2.1.",
+      "6.2.2.",
+      "6.2.4.",
+      "optimal"
+    ],
+    "receipt": "source-receipt.json",
+    "broad_search": "NOT_REQUIRED_FOR_THIS_D_IDENTIFIED_PRIMARY_CORRECTION"
+  },
+  "scientific_selection": "Use one explicit typed graph with two disciplined perturbations. Add a complete finite global control, an elementary binary assignment formulation and an analytic weight threshold. No novelty quota or large artificial benchmark.",
+  "execution": {
+    "command": "python continuation-v2/graph/graph_repair.py",
+    "result_file": "results.json",
+    "status": "PASS",
+    "checked_states": 16,
+    "checked_one_step_deltas": 40,
+    "mismatches": 0
+  },
+  "stopping_reason": "D's missing method, comparator and evaluator boundaries have been substantively received; the constructive surviving claims are complete for the declared finite space. Unaffected investigations are preserved rather than repeated."
+}

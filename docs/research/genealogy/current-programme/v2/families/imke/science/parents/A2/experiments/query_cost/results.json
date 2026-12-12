@@ -1,0 +1,1049 @@
+{
+  "id": "EX-V2-Q01",
+  "question": "Does the existing fixture distinguish exact policy search from the received cheap cost-aware control?",
+  "fixture": "fixture.json",
+  "fixture_sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+  "predecessor_case": "EX-C02",
+  "reviewer_discriminator": "D-A2-EX01",
+  "assumptions": {
+    "prior": "uniform over the four declared hypotheses",
+    "oracle": "deterministic, total and correct",
+    "cost_units": "stipulated units, not measured time, money or tokens",
+    "objective": "identify the hypothesis exactly",
+    "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured"
+  },
+  "tie_break": "Lexicographic query ID; hypotheses and allowed tests are unchanged.",
+  "original_costs": {
+    "policies": {
+      "information_gain": {
+        "mean_stipulated_cost_exact": "10",
+        "mean_stipulated_cost": 10.0,
+        "worst_stipulated_cost": 10.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "10",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "9"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "10",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "9"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "10",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "9"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "10",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "9"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "information_gain_per_cost": {
+        "mean_stipulated_cost_exact": "9/4",
+        "mean_stipulated_cost": 2.25,
+        "worst_stipulated_cost": 3.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "1",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "3",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_both",
+                "answer": true,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "3",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_both",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "exact_expected_cost": {
+        "mean_stipulated_cost_exact": "9/4",
+        "mean_stipulated_cost": 2.25,
+        "worst_stipulated_cost": 3.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "1",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "3",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_both",
+                "answer": true,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "3",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "is_both",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "initial_scores": [
+      {
+        "query": "balanced_expensive",
+        "information_bits": 1.0,
+        "stipulated_cost": "9",
+        "information_per_cost": 0.1111111111111111
+      },
+      {
+        "query": "is_A",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_B",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_both",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_healthy",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      }
+    ]
+  },
+  "all_unit_costs": {
+    "policies": {
+      "information_gain": {
+        "mean_stipulated_cost_exact": "2",
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "information_gain_per_cost": {
+        "mean_stipulated_cost_exact": "2",
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "exact_expected_cost": {
+        "mean_stipulated_cost_exact": "2",
+        "mean_stipulated_cost": 2.0,
+        "worst_stipulated_cost": 2.0,
+        "all_identified": true,
+        "traces": [
+          {
+            "actual": "A_failed",
+            "retained": [
+              "A_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": true,
+                "live_after": [
+                  "A_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "retained": [
+              "B_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": true,
+                "live_after": [
+                  "B_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "retained": [
+              "both_failed"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": false,
+                "live_after": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "B_failed",
+                  "both_failed"
+                ],
+                "query": "is_B",
+                "answer": false,
+                "live_after": [
+                  "both_failed"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          },
+          {
+            "actual": "healthy",
+            "retained": [
+              "healthy"
+            ],
+            "stipulated_cost": "2",
+            "steps": [
+              {
+                "live_before": [
+                  "A_failed",
+                  "B_failed",
+                  "both_failed",
+                  "healthy"
+                ],
+                "query": "balanced_expensive",
+                "answer": true,
+                "live_after": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query_cost": "1"
+              },
+              {
+                "live_before": [
+                  "A_failed",
+                  "healthy"
+                ],
+                "query": "is_A",
+                "answer": false,
+                "live_after": [
+                  "healthy"
+                ],
+                "query_cost": "1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "initial_scores": [
+      {
+        "query": "balanced_expensive",
+        "information_bits": 1.0,
+        "stipulated_cost": "1",
+        "information_per_cost": 1.0
+      },
+      {
+        "query": "is_A",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_B",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_both",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      },
+      {
+        "query": "is_healthy",
+        "information_bits": 0.8112781244591328,
+        "stipulated_cost": "1",
+        "information_per_cost": 0.8112781244591328
+      }
+    ]
+  },
+  "finding": "Information-gain/cost greedy and exact expected-cost search tie on both received regimes. The fixture demonstrates the consequence of query prices, not an incremental advantage of exact policy optimization.",
+  "preserved_result": "EX-C02's cost-blind information-gain counterexample and fixed-singleton-chain cost reversal remain valid at their original scope; all original files and results are unchanged.",
+  "comparison_stop": "No stronger comparative claim over a competent cost-aware baseline is retained, so no additional policy benchmark is required by this continuation.",
+  "unknowns": [
+    "General optimality of the ratio policy",
+    "Policy computation and setup cost",
+    "Real human or provider cost",
+    "Nonuniform priors or unreliable answers",
+    "Value for an action objective that differs from exact identification"
+  ],
+  "evidence_class": "Executed author receiving of a reviewer-provided finite comparator; no independent empirical replication or field efficacy claim."
+}

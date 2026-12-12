@@ -1,0 +1,619 @@
+[
+  {
+    "id": "IR-01",
+    "name": "Contextual need and relevance",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Match the query to the most relevant document.",
+    "evolved_statement": "Treat relevance as an item–need–task–assessor–time judgment; preserve topicality, novelty, authority, applicability, usefulness and satisfaction separately when they can change the decision.",
+    "admission_reason": "A well-matched phrase can answer the wrong question; exploration can change what must be known.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Primary theoretical/conceptual support and analytical distinction; human-centered originals partly abstract-access bounded.",
+    "applicability": {
+      "trigger": "Ambiguous/evolving needs, conflicting evidence or transfers whose context affects use",
+      "nontrigger": "No need/query/relevance judgment is used or asserted in the assessed operation. A verified simple lookup may instead satisfy this obligation cheaply when it is assessed."
+    },
+    "bearer": "Search episode and relevance judgment",
+    "problem": "A well-matched phrase can answer the wrong question; exploration can change what must be known.",
+    "failure_mechanism": "Query treated as complete need; topical match silently promoted to useful, true or current evidence.",
+    "constructive_mechanism": "Maintain a provisional need and explicit judgment dimensions, permitting reasoned revision after reading.",
+    "inputs": "Task and current question; candidate content and context",
+    "outputs": "Ranked/selected candidates plus reasons and unresolved dimensions",
+    "consumer": "Reader or task-level assessor",
+    "assumptions_dependencies": "Need can be expressed sufficiently for present step; source truth and authority assessed separately",
+    "cheap_alternative": "Direct identifier lookup or ask one decisive clarifying question",
+    "benefit": "Better problem formulation and recognition of differently worded evidence",
+    "costs": "Interpretation and bookkeeping can exceed value for simple searches",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "Human search models do not establish agent cognition; dimensions can conflict and not admit one scalar.",
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-03",
+      "SRC-IR-22",
+      "SRC-IR-23",
+      "SRC-IR-24"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-NEED",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-RELEVANCE"
+    ],
+    "predicate_ids": [
+      "PRED-IR-NEED"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-NEED"
+    ],
+    "qualification": "Primary theoretical/conceptual support and analytical distinction; human-centered originals partly abstract-access bounded.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Packet latency evidence answers network lag despite wording.",
+      "adverse": "Topically similar legacy precedent is inapplicable.",
+      "cheap": "Known record ID resolves the need directly."
+    },
+    "open_questions": "How to elicit only dimensions material to a task without burdensome universal schemas?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-02",
+    "name": "Representation and ranking fit",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Use the strongest semantic retriever to obtain the best evidence.",
+    "evolved_statement": "Choose lexical, probabilistic, language-model, dense, reranking or fusion methods against the task, corpus, candidate coverage and total cost; interpret scores only according to demonstrated semantics.",
+    "admission_reason": "Vocabulary mismatch, term dependence, sparse data and domain shifts affect different ranking families differently.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Established mechanisms, historical empirical scopes, executed score-scale counterexample; no current universal winner.",
+    "applicability": {
+      "trigger": "A method choice could materially alter discovery, ranking or resource use",
+      "nontrigger": "No ranking, comparative method-fit or score-interpretation claim is used or assessed. An exact lookup is a valid cheap method when method fit is assessed."
+    },
+    "bearer": "Retrieval procedure on a collection snapshot",
+    "problem": "Vocabulary mismatch, term dependence, sparse data and domain shifts affect different ranking families differently.",
+    "failure_mechanism": "Unstated tokenization/chunking/training assumptions, missing candidates, correlated fusion errors and uncalibrated scores.",
+    "constructive_mechanism": "Compare simple baselines with complementary representations; keep representation version, negative-sampling and scoring assumptions visible.",
+    "inputs": "Query, corpus, model/index, budget, judgments",
+    "outputs": "Candidate ranking and calibrated claims about its limits",
+    "consumer": "Search operator and evaluator",
+    "assumptions_dependencies": "Relevant item exists and is representable; evaluation distribution is informative; no calibration inferred from monotone ranking",
+    "cheap_alternative": "Literal/Boolean lookup, lexical BM25 or small corpus scan",
+    "benefit": "Can find evidence beyond exact wording while preserving low-cost exact-match strengths",
+    "costs": "Index build, embeddings, model training, approximate search, reranking and maintenance; unmeasured here",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "DPR has task-specific lexical counterexamples; BEIR pool bias can change rank comparisons; fusion cannot create absent evidence.",
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-02",
+      "SRC-IR-08",
+      "SRC-IR-09",
+      "SRC-IR-11",
+      "SRC-IR-18"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-RANKER",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-COST"
+    ],
+    "predicate_ids": [
+      "PRED-IR-RANK",
+      "PRED-IR-QRELS"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-RANKING",
+      "PROFILE-IR-COVERAGE"
+    ],
+    "qualification": "Established mechanisms, historical empirical scopes, executed score-scale counterexample; no current universal winner.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Complementary rankings recover a differently represented candidate.",
+      "adverse": "Dense ranking misses exact identifier; same order has arbitrary score scale.",
+      "cheap": "Exact identifier lookup avoids ranking infrastructure."
+    },
+    "open_questions": "For a proposed workload, what gain survives fresh judgments and lifecycle cost accounting?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-03",
+    "name": "Accountable iterative reformulation",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Relevant top results should improve the next query.",
+    "evolved_statement": "Use feedback and reformulation to repair vocabulary or refine the question, while tracing added information and testing for drift; distinguish improving a stable query representation from changing the need.",
+    "admission_reason": "Original words can conceal decisive evidence; early attractive results can narrow inquiry incorrectly.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Known feedback/interaction mechanisms; constructed matched-corpus query contrast, not discovery or competence estimate.",
+    "applicability": {
+      "trigger": "Uncertain wording, missed concepts or new evidence alters the question",
+      "nontrigger": "Known direct lookup already sufficient"
+    },
+    "bearer": "Sequence of query/need transitions",
+    "problem": "Original words can conceal decisive evidence; early attractive results can narrow inquiry incorrectly.",
+    "failure_mechanism": "Pseudo-relevance assumptions reinforce a misleading first result; generated reasoning adds unacknowledged answers or shifts task.",
+    "constructive_mechanism": "Record parent query, evidence/feedback origin and changed constraints; retain a competing formulation or counterquestion when material.",
+    "inputs": "Previous query, received evidence, feedback and allowed new information",
+    "outputs": "Revised question/representation with rationale and comparison",
+    "consumer": "Researcher or next retrieval step",
+    "assumptions_dependencies": "Feedback may be wrong; generated reasoning cannot be treated as independent evidence of its own correctness",
+    "cheap_alternative": "One explicit synonym/identifier expansion or follow a cited source",
+    "benefit": "Constructive discovery and better questions without requiring a permanent index",
+    "costs": "Additional searches, judging, model calls and drift monitoring; source vocabulary work is real input",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "BRIGHT/RECOR interventions often add reasoning/history; gains do not isolate unaided procedural intelligence.",
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-03",
+      "SRC-IR-14",
+      "SRC-IR-15"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-FEEDBACK",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-NEED",
+      "ATTR-IR-COST"
+    ],
+    "predicate_ids": [
+      "PRED-IR-FEEDBACK",
+      "PRED-IR-NEED"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-INTERACTION",
+      "PROFILE-IR-NEED"
+    ],
+    "qualification": "Known feedback/interaction mechanisms; constructed matched-corpus query contrast, not discovery or competence estimate.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Provided packet/latency reformulation raises decisive fixture from rank2 to1.",
+      "adverse": "Blind pricing expansion lowers it to3.",
+      "cheap": "Direct follow-up of one explicit citation."
+    },
+    "open_questions": "When does model-generated reformulation add useful warranted concepts without label leakage or selection drift?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-04",
+    "name": "Marginal evidence selection",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Remove redundant results and maximize diversity.",
+    "evolved_statement": "Select evidence by marginal task contribution, allowing both relevant novelty and justified independent corroboration; diversity must retain a relevance constraint and cannot substitute for validity.",
+    "admission_reason": "Limited attention can be consumed by duplicates while decisive contrary evidence remains unread.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Established heuristic plus analytical portfolio distinction; finite task-utility witness executed.",
+    "applicability": {
+      "trigger": "Several candidate items compete for limited attention",
+      "nontrigger": "Single decisive source or task requires complete enumeration"
+    },
+    "bearer": "Selected evidence portfolio under a reading budget",
+    "problem": "Limited attention can be consumed by duplicates while decisive contrary evidence remains unread.",
+    "failure_mechanism": "Independent document scores ignore portfolio overlap; indiscriminate novelty promotes distraction and removes needed corroboration.",
+    "constructive_mechanism": "Compare coverage of material propositions and source dependence before allocating bounded context; MMR is one known heuristic.",
+    "inputs": "Candidates, relevance dimensions, overlap/source dependence, budget",
+    "outputs": "Ordered evidence portfolio with omission reasons",
+    "consumer": "Reader or evidence integrator",
+    "assumptions_dependencies": "Useful novelty and redundancy can be judged; source independence is not inferred from distinct URLs",
+    "cheap_alternative": "Read a compact authoritative record; simple top-k if few useful items",
+    "benefit": "Surprising relevant evidence and complementary facts become available",
+    "costs": "Pairwise comparison and judgment overhead; summarizing risks context loss",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "MMR pilot small and summary evaluation confounded; corroboration may be valuable redundancy; missing candidates remain missing.",
+    "source_ids": [
+      "SRC-IR-05",
+      "SRC-IR-06"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-RELEVANCE",
+      "ATTR-IR-CONTEXT",
+      "ATTR-IR-COST",
+      "ATTR-IR-CORPUS"
+    ],
+    "predicate_ids": [
+      "PRED-IR-MARGINAL"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-USE",
+      "PROFILE-IR-RANKING"
+    ],
+    "qualification": "Established heuristic plus analytical portfolio distinction; finite task-utility witness executed.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Adverse item replaces second copy of ordinary success in two-item budget.",
+      "adverse": "Novel irrelevant record displaces essential premise.",
+      "cheap": "Two clearly complementary passages need no diversity model."
+    },
+    "open_questions": "Can marginal utility be assessed cheaply enough, and when is corroboration independent rather than copied?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-05",
+    "name": "Coverage and judgment aware evaluation",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "A higher retrieval metric proves a better retrieval system.",
+    "evolved_statement": "Interpret retrieval scores only with corpus scope, relevance definition, judgment selection, unjudged policy, and uncertainty; incomplete or biased labels may change the apparent method order.",
+    "admission_reason": "Test collections expose only selected judgments; an unjudged item is not known nonrelevant.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Primary incomplete-label experiments, BEIR direct rejudgment and exact finite rank-reversal probe.",
+    "applicability": {
+      "trigger": "Metrics or absence claims depend on a sampled/pooled judged set",
+      "nontrigger": "No retrieval-evaluation or absence claim depends on judgments or corpus coverage in the assessed operation. Complete known judgments can satisfy this obligation; they do not make it inapplicable."
+    },
+    "bearer": "Comparative retrieval evaluation",
+    "problem": "Test collections expose only selected judgments; an unjudged item is not known nonrelevant.",
+    "failure_mechanism": "Pool contributors shape evaluated positives; treating absence of labels as negatives penalizes novel retrieval.",
+    "constructive_mechanism": "Inspect judged coverage, rejudge material holes, perform sensitivity analysis and qualify metric claims.",
+    "inputs": "Corpus, qrels, pool formation, rankings, metric specification",
+    "outputs": "Bounded comparison and unresolved-label burden",
+    "consumer": "Scientific evaluator",
+    "assumptions_dependencies": "Judgment rubric meaningful; robustness method's sampling assumptions hold; no universal bias correction",
+    "cheap_alternative": "Small explicit adjudication of consequential unjudged items",
+    "benefit": "Avoids spurious rankings and identifies where new judgments are valuable",
+    "costs": "Judging cost, assessor disagreement, sampling uncertainty; cannot cheaply exhaust open corpus",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "Bpref reduces sensitivity to missing judgments under studied conditions but does not cure systematically biased pools.",
+    "source_ids": [
+      "SRC-IR-04",
+      "SRC-IR-06",
+      "SRC-IR-11"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-RANKER"
+    ],
+    "predicate_ids": [
+      "PRED-IR-QRELS"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-COVERAGE",
+      "PROFILE-IR-TASK"
+    ],
+    "qualification": "Primary incomplete-label experiments, BEIR direct rejudgment and exact finite rank-reversal probe.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Rejudging b,c restores B's higher fixture AP.",
+      "adverse": "Observed AP favors A although complete labels favor B.",
+      "cheap": "Inspect the few novel top results rather than rebuild benchmark."
+    },
+    "open_questions": "Which selection mechanism generated missing labels, and can sampling identify the relevant correction?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-06",
+    "name": "Task outcome beyond ranking proxy",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Improved ranking yields better justified decisions.",
+    "evolved_statement": "Measure missed material evidence and justified task outcomes alongside ranking; attribute gains only to an identified contrast with information, tools, task and resource differences explicit.",
+    "admission_reason": "A metric may reward topical documents that do not change the right judgment.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Primary task/benchmark evidence plus constructed endpoint disagreement; actual IMPLEMENTAUDIT gain not evaluated.",
+    "applicability": {
+      "trigger": "Claim concerns reasoning, learning or decision improvement",
+      "nontrigger": "Pure ranking-method arithmetic claim restricted to that endpoint"
+    },
+    "bearer": "End-to-end research/decision configuration",
+    "problem": "A metric may reward topical documents that do not change the right judgment.",
+    "failure_mechanism": "Proxy optimization, reader bottleneck, label leakage, unequal information or endpoint mismatch.",
+    "constructive_mechanism": "Define task-level endpoint and adverse evidence, include no-retrieval/direct-lookup alternatives, and separate retrieval from interpretation effects.",
+    "inputs": "Configurations, common task, information-access account, judgments, costs",
+    "outputs": "Task-effect assessment or an explicitly unmeasured hypothesis",
+    "consumer": "Scientific receiver or designer",
+    "assumptions_dependencies": "Outcome can be externally judged; no causal identification from a benchmark average alone",
+    "cheap_alternative": "Direct answer from already available authoritative evidence; compact context",
+    "benefit": "Finds improvements that matter and rejects costly proxy-only gains",
+    "costs": "Human/domain assessment, controlled comparison and context costs",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "Hersh human study limited and not equivalence proof; TEMPO no-retrieval comparison warns more evidence may hurt in its setup.",
+    "source_ids": [
+      "SRC-IR-07",
+      "SRC-IR-13",
+      "SRC-IR-15",
+      "SRC-IR-16",
+      "SRC-IR-17"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-FEEDBACK",
+      "ATTR-IR-COST"
+    ],
+    "predicate_ids": [
+      "PRED-IR-TASK"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-TASK"
+    ],
+    "qualification": "Primary task/benchmark evidence plus constructed endpoint disagreement; actual IMPLEMENTAUDIT gain not evaluated.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Lower topical nDCG fixture includes disabling fact and permits justified decision.",
+      "adverse": "Perfect topical nDCG misses adverse fact.",
+      "cheap": "Existing received source already settles question."
+    },
+    "open_questions": "Which task endpoint captures justified decisions without judge leakage, hindsight or dependence on one reference answer?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-07",
+    "name": "Evidence use after retrieval",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "If the decisive document is retrieved, it informs the answer.",
+    "evolved_statement": "Assess whether received evidence is preserved and supports the output under context, placement, contradiction and truncation constraints; retrieval success is an intermediate event.",
+    "admission_reason": "Available passages can be missed, drowned by distraction or misintegrated.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Primary controlled contextual and benchmark observations; general conditional use requirement is analytical.",
+    "applicability": {
+      "trigger": "Substantive output depends on supplied text",
+      "nontrigger": "Retrieval-only task ends at returning an identifier/list"
+    },
+    "bearer": "Reader/generator episode using selected evidence",
+    "problem": "Available passages can be missed, drowned by distraction or misintegrated.",
+    "failure_mechanism": "Reader/generator limitations, ordering effects, summaries dropping qualifiers, attractive conflicts and unsupported synthesis.",
+    "constructive_mechanism": "Build compact support-linked context, preserve necessary counterevidence and compare use fidelity/answers under controlled context changes where warranted.",
+    "inputs": "Exact received passages/order, context budget, task, output",
+    "outputs": "Support map and qualified conclusion",
+    "consumer": "Human or model evidence consumer",
+    "assumptions_dependencies": "Received text faithful; task rubric meaningful; citations are checked against passages",
+    "cheap_alternative": "Read the one decisive passage directly",
+    "benefit": "Turns retrieved content into inspectable evidence and reveals integration failures",
+    "costs": "Context tokens, reading/checking and tracing; overly compact context can omit premise",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "Lost-in-middle tested older models; long context can outperform short RAG in some benchmarks; neither universal ordering rule nor RAG mandate follows.",
+    "source_ids": [
+      "SRC-IR-10",
+      "SRC-IR-12",
+      "SRC-IR-13",
+      "SRC-IR-16",
+      "SRC-IR-17",
+      "SRC-IR-27"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-CONTEXT",
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-RELEVANCE",
+      "ATTR-IR-COST"
+    ],
+    "predicate_ids": [
+      "PRED-IR-USE",
+      "PRED-IR-TASK"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-USE",
+      "PROFILE-IR-TASK"
+    ],
+    "qualification": "Primary controlled contextual and benchmark observations; general conditional use requirement is analytical.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Conflicting sources retained with explicit conditional answer.",
+      "adverse": "Relevant paper retrieved but caveat outside excerpt; answer overstates.",
+      "cheap": "Small complete passage beats needless pipeline."
+    },
+    "open_questions": "What minimal context preserves all decisive premises for a given consumer and task?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-08",
+    "name": "Temporal and contextual applicability in discovery",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Retrieve a similar successful precedent for the present problem.",
+    "evolved_statement": "Use semantic similarity to discover candidates, then condition use on relevant time, version and preconditions; temporal questions may require a sequence of complementary evidence rather than one recent document.",
+    "admission_reason": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+    "evidence_strength": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+    "applicability": {
+      "trigger": "Time, environment or preconditions can change whether evidence applies",
+      "nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability."
+    },
+    "bearer": "Prior evidence proposed for current or temporal task",
+    "problem": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+    "failure_mechanism": "Topical retrieval collapses valid time and record time, version changes, populations or exceptional conditions.",
+    "constructive_mechanism": "Represent task-sensitive context and retain unknown applicability; search temporal gaps and conflicting periods when they matter.",
+    "inputs": "Task context, item context, source basis and unknown fields",
+    "outputs": "Conditional precedent or temporally adequate evidence set",
+    "consumer": "Evidence user, with provenance/currentness inputs from Database/Archival constituents",
+    "assumptions_dependencies": "Metadata/context trustworthy enough; temporal similarity alone insufficient; retrieval does not adjudicate authenticity",
+    "cheap_alternative": "Open the current authoritative record or explicit versioned statement",
+    "benefit": "Useful experience transfer and temporal explanation without false analogy",
+    "costs": "Context receipt/maintenance and temporal search can be costly; avoid maximal checks on stable trivial facts",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "TEMPO sparse labels and LLM judgments limit benchmark claims; more recent is not always more applicable.",
+    "source_ids": [
+      "SRC-IR-01",
+      "SRC-IR-16"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-APPLICABILITY",
+      "ATTR-IR-NEED",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-RELEVANCE"
+    ],
+    "predicate_ids": [
+      "PRED-IR-APPLY"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-USE",
+      "PROFILE-IR-NEED"
+    ],
+    "qualification": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "Version-specific precedent explains matching conditions.",
+      "adverse": "Older exception omitted because latest document ranks higher.",
+      "cheap": "Explicit current-version lookup resolves issue."
+    },
+    "open_questions": "Which context fields are decision-relevant and what provenance level is sufficient for the use?",
+    "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established"
+  },
+  {
+    "id": "IR-09",
+    "name": "Scoped stopping and abstention",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Stop when no further relevant results appear.",
+    "evolved_statement": "Stop when the task is adequately answered at stated limits, or further inquiry is not proportionate under an explicitly bounded assessment; preserve unresolved material questions, source gaps and reopening triggers. For the developed finite action model, compare STOP with direct reading and contingent resolving inquiry, and retain UNKNOWN when necessary estimates do not support a preference. Distinguish page, query and inquiry termination; neither observed human stopping nor model-relative STOP proves open-world absence.",
+    "admission_reason": "Open information environments rarely permit certified completeness, but unlimited inquiry wastes resources.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE",
+    "evidence_strength": "Open-world/finite-world distinction plus exact finite action-choice derivation and competent cheap-equivalent decision table; no empirical optimal-stopping or native-benefit claim.",
+    "applicability": {
+      "trigger": "Material question has been investigated and termination must be justified",
+      "nontrigger": "The operation is not an inquiry/search episode and no stopping decision is asserted. A simple verified lookup can justify stopping with a cheap PASS, not automatic INAPPLICABLE."
+    },
+    "bearer": "Search termination decision",
+    "problem": "Open information environments rarely permit certified completeness, but unlimited inquiry wastes resources.",
+    "failure_mechanism": "Premature closure, arbitrary search quotas or infinite search without an outcome criterion.",
+    "constructive_mechanism": "Preserve task/coverage and residual uncertainty and give a proportionate qualitative sufficiency, constraint or bounded-unknown reason. Where a numerical action comparison is claimed, compare terminal task value with conditional information consequences and full cost under an explicitly declared model. Neither branch turns examined scope into exhaustive global coverage.",
+    "inputs": "Task alternatives and consequences; received evidence; covered/uncovered scope; available action and outcome model; cost/estimation basis; policy horizon and uncertainty bounds",
+    "outputs": "Answered/qualified/unresolved disposition; chosen STOP or continuation when warranted; examined action domain, residual burden and reopen route",
+    "consumer": "Research consumer and next investigator",
+    "assumptions_dependencies": "General qualitative branch: a stated question/task, identifiable examined scope and outstanding leads, an explicit stopping/constraint reason, and preserved residual uncertainty/reentry. This branch requires no probability model or D/T horizon. Optional quantitative branch: utility, uncertainty, outcome and cost assumptions are defensible or explicitly stipulated in common units. The baseline closed form assumes state-independent unresolved outcomes; the posterior-aware table also handles the examined state-dependent variant. Faithful/current resolution and a one-D/one-T horizon constrain that finite example only.",
+    "cheap_alternative": "Stop after an adequate known-source lookup; when a conditional extra inquiry matters, a handwritten two-step decision table is sufficient for the developed finite model.",
+    "benefit": "A specific task-relative termination or continuation decision with recoverable uncertainty; measured net benefit is not established.",
+    "costs": "For real inquiry, source access, reading, interpretation, parameter acquisition and decision effort can matter. The finite fixture starts with supplied forecasts and charges only D/T costs plus any known prospective information-policy activation charge h; it does not model acquiring missing estimates before deciding whether to STOP. Real parameter-acquisition and decision effort remain unmeasured.",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "Berrypicking describes evolving search, not a universal stopping theorem; complete corpus enumeration sometimes permits stronger bounded negatives. Primary stopping studies use simulations grounded in human logs; fitted simple depth baselines are competitive, and descriptive fit is not a normative sufficiency rule. The developed two-step table matches exhaustive finite-policy comparison. Missing estimates can leave policy choice unresolved; certainty about stopping cannot be inferred from an arbitrary parameter point.",
+    "source_ids": [
+      "SRC-IR-03",
+      "SRC-IR-04",
+      "SRC-IR-26",
+      "SRC-IR-27",
+      "SRC-IR-28",
+      "SRC-IR-29"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-STOP",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-COST",
+      "ATTR-IR-OUTCOME"
+    ],
+    "predicate_ids": [
+      "PRED-IR-STOP"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-STOP",
+      "PROFILE-IR-COVERAGE"
+    ],
+    "qualification": "The finite comparison establishes conditional action ordering over its declared policy class. It does not establish a universally optimal inquiry, exhaustive source coverage, the optimizer candidate domain, measured efficacy or required planning machinery.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "The declared finite model can select STOP when maximum attainable information benefit is below all inquiry costs; the conclusion is model-relative.",
+      "adverse": "A source-access failure or unsupported point estimate is used to claim no further material evidence or a globally optimal STOP.",
+      "cheap": "A known record settles the task; stop. If not, the explicit two-step table can equal a general planner."
+    },
+    "open_questions": "For a real use, which outcome probabilities, consequences and costs are supported, and do their admitted ranges change the preferred policy?",
+    "evaluator_state": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+    "continuation_evidence": [
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/inquiry/RESULTS.json",
+      "research/continuation/inquiry/receiving-results.json"
+    ],
+    "assessment_modes": {
+      "general": "Qualitative scope/coverage and justified stopping or abstention; may qualify the examined evidence for another claim.",
+      "quantitative_example": "Finite D/T/STOP comparison; its extra probability, utility and horizon premises apply only when that numerical conclusion is invoked."
+    }
+  },
+  {
+    "id": "IR-10",
+    "name": "Economical counterevidence and next inquiry",
+    "disciplines": [
+      "Information Retrieval"
+    ],
+    "original_statement": "Search widely for corroborating evidence, then synthesize.",
+    "evolved_statement": "Choose among material information actions by their conditional effect on a stated task decision, their dependencies, uncertainty and full acquisition/interpretation cost. In the developed finite case, compare direct reading, a targeted resolving inquiry, contingent continuation and STOP; a two-step table attains the same choices as full finite-policy evaluation. Preserve unresolved comparisons when the necessary estimates are unavailable.",
+    "admission_reason": "Repeated confirmation can improve apparent confidence without improving the decision or discovering better solutions.",
+    "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+    "research_status": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE",
+    "evidence_strength": "Primary action-economics receiving and exact conditional policy comparison; one-step scoring can differ from contingent choice, but the strongest cheap table matches the finite planner. Real discovery and net benefit remain unmeasured.",
+    "applicability": {
+      "trigger": "At least one consequential unresolved alternative remains and available information actions or STOP must be compared.",
+      "nontrigger": "No inquiry/action-choice assessment is asserted and no material uncertainty remains. A direct read or justified STOP can be the adequate cheap choice in an active comparison; simplicity alone is not INAPPLICABLE."
+    },
+    "bearer": "Task-scoped adaptive inquiry decision and its evidence/outcome packet",
+    "problem": "Repeated confirmation can improve apparent confidence without improving the decision or discovering better solutions.",
+    "failure_mechanism": "Search biased toward familiar language/success cases, correlated sources and missing adverse conditions.",
+    "constructive_mechanism": "Define terminal alternatives, information consequences and available actions; consider direct reading and STOP. Compare contingent policies using warranted or explicitly stipulated forecasts, charge modeled access/interpretation and known prospective activation costs, and carry a resolved condition or explicit unresolved outcome into the next branch. Missing forecasts and the cost of acquiring them remain a separate, unmodeled metainquiry rather than free model inputs.",
+    "inputs": "Need and current evidence; terminal alternatives/consequences; state uncertainty; source identity/version/locator; action outcome and cost models with provenance; available actions/horizon",
+    "outputs": "A selected information action or contingent policy, justified STOP, or bounded unresolved policy set; received observation packet and reopen condition",
+    "consumer": "Researcher/design investigator",
+    "assumptions_dependencies": "General qualitative configuration: the unresolved alternative is consequential, proposed evidence can discriminate it, its acquisition route and costs are stated, and an adequate cheap read/STOP is considered. The developed finite quantitative example adds one attempt of D and T, faithful/current resolved observations, fully resolving T and common-unit utilities/costs. State independence supports its simple closed form; the posterior-aware table handles the state-dependent null variant. Those example premises do not govern every qualitative inquiry.",
+    "cheap_alternative": "Directly read the identified decisive source. When contingent continuation matters, use the three-entry decision table for STOP, T, and D followed by T only if unresolved and worthwhile; it exactly matches the full finite comparison under its assumptions.",
+    "benefit": "Makes an actual conditional next-action decision and exposes when extra inquiry is unnecessary or unresolved. No measured economic superiority, autonomous term discovery or original general priority is asserted.",
+    "costs": "Real formulation, locator recovery, access, reading, scope/currentness checks, interpretation, estimation, decision computation and maintenance remain relevant burdens. The finite comparison already has supplied forecasts; h is a known prospective preparation/activation cost incurred only when D/T begins, not a modeled cost of acquiring unknown forecasts. Real estimate-acquisition costs and efficacy are unmeasured.",
+    "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+    "criticism_contrary_evidence": "A competent two-step table matches the full finite planner, so general planning infrastructure is unnecessary here. Ranking relevance does not supply action value; supplied vocabulary is not discovery; myopic comparison can miss contingent cost savings, while unsupported forecasts can invalidate the adaptive preference.",
+    "source_ids": [
+      "SRC-IR-03",
+      "SRC-IR-05",
+      "SRC-IR-07",
+      "SRC-IR-14",
+      "SRC-IR-16",
+      "SRC-IR-28",
+      "SRC-IR-29"
+    ],
+    "attribute_ids": [
+      "ATTR-IR-NEED",
+      "ATTR-IR-RELEVANCE",
+      "ATTR-IR-COST",
+      "ATTR-IR-STOP",
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-FEEDBACK"
+    ],
+    "predicate_ids": [
+      "PRED-IR-NEXT",
+      "PRED-IR-TASK",
+      "PRED-IR-STOP"
+    ],
+    "profile_ids": [
+      "PROFILE-IR-INTERACTION",
+      "PROFILE-IR-TASK",
+      "PROFILE-IR-STOP"
+    ],
+    "qualification": "Retain the bounded constructive decision mechanism and the older qualitative inquiry configuration; reject universal optimum, planner necessity, measured benefits and original scientific novelty. Missing decisive forecasts can yield UNKNOWN rather than a fabricated choice.",
+    "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+    "cases": {
+      "positive": "D-first with T only after unresolved D beats T-first under the stated cost/resolution threshold; the cheap decision table obtains the same policy.",
+      "adverse": "A state-independent failure calculation is transferred to state-dependent access failure, or source arrival is treated as accurate resolution.",
+      "cheap": "Raise T cost and D alone is preferred; nearly settled state uncertainty makes STOP preferable; missing forecasts leave UNKNOWN."
+    },
+    "open_questions": "Are the task-specific outcome/cost/utility forecasts warranted, including state-dependent access failure and misinterpretation; does their acquisition cost exceed the attainable benefit?",
+    "evaluator_state": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED",
+    "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+    "continuation_evidence": [
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/inquiry/RESULTS.json",
+      "research/continuation/inquiry/receiving-results.json"
+    ]
+  }
+]

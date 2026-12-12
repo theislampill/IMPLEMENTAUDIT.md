@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-06T18:57:36.747883+00:00",
+  "files": [
+    {
+      "path": "research/retrieval/candidate-history.json",
+      "sha256": "44e29f95534c5af77acd24a44dfb4e65aff050124ff01f2a5fcd16b9e7b307fa",
+      "count": 18,
+      "scope": "length/identity only, not full source-record semantic review"
+    },
+    {
+      "path": "research/retrieval/sources.json",
+      "sha256": "70256826ffc9fd1f6d605c28e3ca5da5b2ab29d26654f958f5b834ea558c9d40",
+      "count": 31,
+      "scope": "length/identity only, not full source-record semantic review"
+    },
+    {
+      "path": "research/retrieval/attributes.json",
+      "sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "count": 12,
+      "scope": "length/identity only, not full source-record semantic review"
+    },
+    {
+      "path": "research/retrieval/predicates.json",
+      "sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "count": 10,
+      "scope": "length/identity only, not full source-record semantic review"
+    },
+    {
+      "path": "research/retrieval/profiles.json",
+      "sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "count": 7,
+      "scope": "length/identity only, not full source-record semantic review"
+    }
+  ],
+  "finding": "IR-STATUS.md current-sounding final count says 27 sources; current register has 31. Original other counts agree. Await explicit historical/current reconciliation."
+}

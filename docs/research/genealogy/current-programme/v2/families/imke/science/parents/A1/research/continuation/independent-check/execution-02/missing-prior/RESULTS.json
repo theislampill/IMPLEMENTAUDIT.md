@@ -1,0 +1,12 @@
+{
+  "investigation_id": "A1-W02-FINITE-INQUIRY",
+  "evidence_kind": "BOUNDED_MODEL_INPUT_VALIDATION_NOT_ESTIMATION",
+  "status": "UNKNOWN_MODEL_INCOMPLETE",
+  "missing_fields": [
+    "base.prior_bad"
+  ],
+  "inputs_sha256": "b997b22327a84e1e0e1f3fd2e3d3f570cff758e2a947f0a4620bf57326a3b18a",
+  "script_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+  "decision_and_receiving_execution": "NOT_RUN_WITH_INCOMPLETE_MODEL",
+  "scope": "Missing required fields do not become zero or calibrated probabilities. Present but invalid values are separately rejected by the declared numeric/domain checks."
+}

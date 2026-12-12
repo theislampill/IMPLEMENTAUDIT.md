@@ -1,0 +1,942 @@
+{
+  "status": "AUTHOR_PUBLIC_PREPARATION_CHECKS_PASS",
+  "independent_terminal_acceptance": false,
+  "parent_files": 489,
+  "checks": [
+    {
+      "id": "embedded-native-bodies",
+      "pass": true,
+      "detail": {
+        "record_occurrences": 108,
+        "unique_native_ids": 89,
+        "meaning": "Full native record equality at its JSON pointer; not whole-file hash equality."
+      }
+    },
+    {
+      "id": "A1:research/integration/CANONICAL-CLAIMS.json-scientific-object",
+      "pass": true,
+      "detail": {
+        "public_only_field": "/public_evidence_boundary"
+      }
+    },
+    {
+      "id": "A1:research/integration/COMPOSITE-CLAIMS.json-scientific-object",
+      "pass": true,
+      "detail": {
+        "public_only_field": "/public_evidence_boundary"
+      }
+    },
+    {
+      "id": "A2:data/registry.json-scientific-arrays",
+      "pass": true,
+      "detail": {
+        "equal_arrays": {
+          "candidates": 84,
+          "properties": 46,
+          "attributes": 58,
+          "predicates": 51,
+          "profiles": 47,
+          "branches": 45,
+          "cases": 45,
+          "open_questions": 35,
+          "historical_relations": 34,
+          "within_discipline_relations": 104
+        },
+        "nonidentical_wrapper_or_access_arrays": [
+          "metadata",
+          "sources"
+        ]
+      }
+    },
+    {
+      "id": "projection-only-two-access-fields",
+      "pass": true,
+      "detail": [
+        {
+          "pointer": "/VIS-P03-E01/received_refs",
+          "operation": "remove",
+          "private_value_kind": "eight raw source-access tool reference IDs",
+          "public_source": "A3:scientific/vis/transport-evidence.json#/records/0",
+          "remaining_record_equal_to_public_source": true
+        },
+        {
+          "pointer": "/KM-P12-study/tool_refs",
+          "operation": "remove",
+          "private_value_kind": "four raw source-access tool reference IDs",
+          "public_source": "A3:scientific/km/sources.json#/sources/19",
+          "remaining_record_equal_to_public_source": true
+        }
+      ]
+    },
+    {
+      "id": "qf02-public-replay-only-digest-change",
+      "pass": true,
+      "detail": {
+        "semantic_check_count": 16,
+        "only_changed_field": "/operands_sha256",
+        "private": "e897b7318179c11ec09a677338ae0d53b6fb7d4aa89216aca2c11a4ca32885e5",
+        "public": "493d28f0fc8d44d0fc703b323d6a9dc05297b4d1021e8d72b8e89a340362a345",
+        "execution": {
+          "script": "replay/qf02/check_qf02.py",
+          "script_sha256": "13ef8d6c0c63dc8c99b4fa0149756cb15eea711e10397e17e5b9d41842d1f897",
+          "stdout": "{\"status\": \"AUTHOR_AFFECTED_CHECKS_PASS\", \"checks\": 16, \"material\": 13, \"unresolved\": 3, \"independent_acceptance\": false}",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "qf02-construction-exact",
+      "pass": true,
+      "detail": {
+        "construction": "S-QF02-X01"
+      }
+    },
+    {
+      "id": "qf03/policy_receiving.py-portable-replay",
+      "pass": true,
+      "detail": {
+        "result_equal": true,
+        "execution": {
+          "script": "replay/qf03/policy_receiving.py",
+          "script_sha256": "75d9024946748d4988b39776c8d8b9fc8df31ab4ccbf6e6e033311e1e0efbf90",
+          "stdout": "{\"status\": \"PASS\", \"inherited_workloads\": 2, \"named_policies\": 3, \"new_binary_contexts\": 2, \"exact_changed_incidence\": [{\"policy\": \"uniform_careful\", \"attribute\": \"time_ok\", \"before\": false, \"after\": true}], \"common_feasible\": [\"typed_routing\"], \"common_cost_optimal\": []}",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "root/dependence_question.py-portable-replay",
+      "pass": true,
+      "detail": {
+        "result_equal": true,
+        "execution": {
+          "script": "replay/root/dependence_question.py",
+          "script_sha256": "4a636565561ae84e051c961ccbd6fb493a522c1015ee98090e5ba449f03004a6",
+          "stdout": "{\"case\": \"S-V2-R01\", \"all_checks_pass\": true, \"mean_values\": [\"3/100\", \"3/100\", \"3/100\"], \"any_error_values\": [\"1/50\", \"149/5000\", \"3/100\"], \"inherited_W01_expected_misses\": \"11/10\"}",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "root/currentness_receiving.py-portable-replay",
+      "pass": true,
+      "detail": {
+        "result_equal": true,
+        "execution": {
+          "script": "replay/root/currentness_receiving.py",
+          "script_sha256": "28136333edca518832a409ff79ab53e3ee2551a3c02d2580974fe874da858ae8",
+          "stdout": "{\"case\": \"S-V2-R02\", \"all_checks_pass\": true}",
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "id": "qf01-public-only-layout-replay",
+      "pass": true,
+      "detail": {
+        "result_equal": true,
+        "private_input_files_used": 0,
+        "execution": {
+          "script": "replay/qf01/constructive_receiving.py",
+          "script_sha256": "7a639776c29e5b3e4ad9cdb0bf38dc293351bb5a627159dc6137dcd663e46c88",
+          "stdout": "{\"feature_loses_host_but_preserves_menu\": true, \"refinement_preserves_joint_task\": true, \"decoder_change_changes_context_without_code_change\": true, \"content_quotient_not_well_defined\": true, \"source_carriers_not_identified\": true}",
+          "exit_code": 0
+        }
+      }
+    }
+  ],
+  "native_body_checks": [
+    {
+      "id": "A1:DB-01",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-02",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/1",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-03",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/2",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-04",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/3",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-05",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-06",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/5",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-07",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/6",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-08",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/7",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-09",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/8",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-10",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/9",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-11",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/10",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-12",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-13",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/12",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-14",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/13",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-15",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:DB-16",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/15",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-01",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/16",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-02",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/17",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-03",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/18",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-04",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/19",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-05",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/20",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-06",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/21",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-07",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/22",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-08",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/23",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-09",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:IR-10",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-01",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/26",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-02",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/27",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-03",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/28",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-04",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/29",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-05",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/30",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-06",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/31",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-07",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-08",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-09",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-10",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/35",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-11",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/36",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:AR-12",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/37",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:CI-01",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/38",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:CI-02",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:CI-03",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A1:CI-04",
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/41",
+      "historical_native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "provided_public_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-01",
+      "alias": "A2:data/registry.json#/properties/0",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-02",
+      "alias": "A2:data/registry.json#/properties/1",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-03",
+      "alias": "A2:data/registry.json#/properties/2",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-04",
+      "alias": "A2:data/registry.json#/properties/3",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-05",
+      "alias": "A2:data/registry.json#/properties/4",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-06",
+      "alias": "A2:data/registry.json#/properties/5",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-01",
+      "alias": "A2:data/registry.json#/properties/6",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-02",
+      "alias": "A2:data/registry.json#/properties/7",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-03",
+      "alias": "A2:data/registry.json#/properties/8",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-04",
+      "alias": "A2:data/registry.json#/properties/9",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-05",
+      "alias": "A2:data/registry.json#/properties/10",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-06",
+      "alias": "A2:data/registry.json#/properties/11",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-07",
+      "alias": "A2:data/registry.json#/properties/12",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-01",
+      "alias": "A2:data/registry.json#/properties/13",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-02",
+      "alias": "A2:data/registry.json#/properties/14",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-03",
+      "alias": "A2:data/registry.json#/properties/15",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-04",
+      "alias": "A2:data/registry.json#/properties/16",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-05",
+      "alias": "A2:data/registry.json#/properties/17",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-06",
+      "alias": "A2:data/registry.json#/properties/18",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-07",
+      "alias": "A2:data/registry.json#/properties/19",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-01",
+      "alias": "A2:data/registry.json#/properties/20",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-02",
+      "alias": "A2:data/registry.json#/properties/21",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-03",
+      "alias": "A2:data/registry.json#/properties/22",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-04",
+      "alias": "A2:data/registry.json#/properties/23",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-05",
+      "alias": "A2:data/registry.json#/properties/24",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-06",
+      "alias": "A2:data/registry.json#/properties/25",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-07",
+      "alias": "A2:data/registry.json#/properties/26",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P01",
+      "alias": "A2:data/registry.json#/properties/27",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P02",
+      "alias": "A2:data/registry.json#/properties/28",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P03",
+      "alias": "A2:data/registry.json#/properties/29",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P04",
+      "alias": "A2:data/registry.json#/properties/30",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P05",
+      "alias": "A2:data/registry.json#/properties/31",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P06",
+      "alias": "A2:data/registry.json#/properties/32",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P07",
+      "alias": "A2:data/registry.json#/properties/33",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P08",
+      "alias": "A2:data/registry.json#/properties/34",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P09",
+      "alias": "A2:data/registry.json#/properties/35",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P10",
+      "alias": "A2:data/registry.json#/properties/36",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P11",
+      "alias": "A2:data/registry.json#/properties/37",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P12",
+      "alias": "A2:data/registry.json#/properties/38",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P13",
+      "alias": "A2:data/registry.json#/properties/39",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-01",
+      "alias": "A2:data/registry.json#/properties/40",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-02",
+      "alias": "A2:data/registry.json#/properties/41",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-03",
+      "alias": "A2:data/registry.json#/properties/42",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-04",
+      "alias": "A2:data/registry.json#/properties/43",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-05",
+      "alias": "A2:data/registry.json#/properties/44",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-06",
+      "alias": "A2:data/registry.json#/properties/45",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-01",
+      "alias": "A2:data/registry.json#/properties/0",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-02",
+      "alias": "A2:data/registry.json#/properties/1",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-04",
+      "alias": "A2:data/registry.json#/properties/3",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:FCA-05",
+      "alias": "A2:data/registry.json#/properties/4",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:ONT-05",
+      "alias": "A2:data/registry.json#/properties/10",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-03",
+      "alias": "A2:data/registry.json#/properties/15",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:MDE-05",
+      "alias": "A2:data/registry.json#/properties/17",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-01",
+      "alias": "A2:data/registry.json#/properties/20",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-02",
+      "alias": "A2:data/registry.json#/properties/21",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-05",
+      "alias": "A2:data/registry.json#/properties/24",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:GTS-06",
+      "alias": "A2:data/registry.json#/properties/25",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P03",
+      "alias": "A2:data/registry.json#/properties/29",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P07",
+      "alias": "A2:data/registry.json#/properties/33",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:DIA-P10",
+      "alias": "A2:data/registry.json#/properties/36",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-01",
+      "alias": "A2:data/registry.json#/properties/40",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-02",
+      "alias": "A2:data/registry.json#/properties/41",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-03",
+      "alias": "A2:data/registry.json#/properties/42",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-04",
+      "alias": "A2:data/registry.json#/properties/43",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A2:CMP-06",
+      "alias": "A2:data/registry.json#/properties/45",
+      "historical_native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "provided_public_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "native_body_equal": true
+    },
+    {
+      "id": "A3:DSR-P08",
+      "alias": "A3:scientific/dsr/properties.json#/properties/7",
+      "historical_native_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "provided_public_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "native_body_equal": true
+    }
+  ],
+  "projection": {
+    "schema": "IMKE-S-NEW-PUBLIC-PROJECTION-20261207-v1",
+    "private_input": "corrections/qf02/QF02-OPERANDS.json",
+    "private_input_sha256": "e897b7318179c11ec09a677338ae0d53b6fb7d4aa89216aca2c11a4ca32885e5",
+    "public_output_sha256": "493d28f0fc8d44d0fc703b323d6a9dc05297b4d1021e8d72b8e89a340362a345",
+    "exact_json_pointer_diff": [
+      {
+        "pointer": "/VIS-P03-E01/received_refs",
+        "operation": "remove",
+        "private_value_kind": "eight raw source-access tool reference IDs",
+        "public_source": "A3:scientific/vis/transport-evidence.json#/records/0",
+        "remaining_record_equal_to_public_source": true
+      },
+      {
+        "pointer": "/KM-P12-study/tool_refs",
+        "operation": "remove",
+        "private_value_kind": "four raw source-access tool reference IDs",
+        "public_source": "A3:scientific/km/sources.json#/sources/19",
+        "remaining_record_equal_to_public_source": true
+      }
+    ],
+    "all_other_values_preserved": true,
+    "private_lane_unchanged": true,
+    "purpose": "Apply exactly the inherited public source boundary to two newly extracted operand records; retain all findings, values, URLs, read scopes, adverse evidence and limits.",
+    "check_results_disposition": {
+      "path": "corrections/qf02/QF02-CHECK-RESULTS.json",
+      "classification": "PUBLIC_REPLAY_BINDING",
+      "only_allowed_json_difference": "/operands_sha256"
+    },
+    "lane_manifest_disposition": "Keep QF02-LANE-MANIFEST.json and QF02-DELIVERY-RECEIPT.json as historical private-lane receipts; they are not the public manifest. Current public files have separate exact hashes.",
+    "public_check_results_sha256": "537846c924a769fe3c7769366fa1a2d56a9bc60a3773c47989582450752ba092",
+    "private_check_results_sha256": "962413ddde7c5786010eaea8718f50d679eb2b07a9be465f1052ac7a460596b7"
+  },
+  "constituent_suite_reruns": 0,
+  "new_empirical_trials": 0,
+  "scope": "Finite replay and source/projection correspondence only. Does not assess or replace either independent S qualification."
+}

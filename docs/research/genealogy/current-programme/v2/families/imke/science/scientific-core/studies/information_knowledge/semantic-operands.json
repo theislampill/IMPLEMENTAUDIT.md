@@ -1,0 +1,416 @@
+{
+  "A1": {
+    "DB-01": [
+      "same numeral with milliseconds versus seconds; object/role key distinguished from value equality",
+      "interpretation map and identity-sensitive answer",
+      "research/database/Database-Systems-Research.md#31-independence-does-not-choose-the-right-meaning"
+    ],
+    "DB-02": [
+      "constraint-valid date or authentic measurement record whose worldly assertion is false",
+      "separate internal-admissibility and external-evidence verdict",
+      "research/database/Database-Systems-Research.md#43-structural-consistency-does-not-establish-worldly-truth"
+    ],
+    "DB-03": [
+      "AB/AC projections of {(a,b1,c1),(a,b2,c2)} add two spurious join tuples; declared part→price permits a different lossless split",
+      "lossless-join condition and concrete failed decomposition",
+      "research/database/Database-Systems-Research.md#32-normalization-is-conditional-reconstruction-not-an-aesthetic-rule"
+    ],
+    "DB-04": [
+      "one expenditure 100 joined to two labels yields 200 under label-occurrence counting and 100 under expenditure-once counting",
+      "explicit counted unit and denominator/query interpretation",
+      "research/database/Database-Systems-Research.md#41-correct-execution-can-answer-the-wrong-question"
+    ],
+    "DB-05": [
+      "missing amount has permitted completions 0 and 10; threshold >5 is undecided",
+      "possible-world boundary on absence-based conclusions",
+      "research/database/Database-Systems-Research.md#42-unknown-absent-and-false-require-different-evidence"
+    ],
+    "DB-06": [
+      "two on-call transactions clear disjoint flags after reading one snapshot, violating the at-least-one invariant",
+      "state, schedule and invariant separated from snapshot coherence",
+      "research/database/Database-Systems-Research.md#51-transaction-correctness-is-a-family-of-obligations"
+    ],
+    "DB-07": [
+      "release-1 PASS joined by name to release-2 requirement; context join supplies no applicable observation",
+      "version/context-qualified evidence relation",
+      "research/database/Database-Systems-Research.md#52-when-recorded-and-when-valid-are-different-questions"
+    ],
+    "DB-08": [
+      "left-origin x and right-origin x both become union {x}; origin question is lost unless a tag is retained",
+      "question-specific loss witness and origin-residual repair",
+      "research/database/Database-Systems-Research.md#53-a-schema-transformation-can-preserve-values-and-lose-answers"
+    ],
+    "DB-09": [
+      "source locator, positive witness set, derivation and future-update dependency answer different questions",
+      "typed explanation choice and unsupported-use boundary",
+      "research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+    ],
+    "DB-10": [
+      "positive relational annotation laws do not automatically cover difference, aggregates or a natural-language summary",
+      "operator-domain qualification on a claimed explanation",
+      "research/database/Database-Systems-Research.md#62-difference-and-aggregation-are-substantive-extensions"
+    ],
+    "DB-11": [
+      "certain answers over mapping solutions differ from answers invariant across policy-selected repairs",
+      "explicit admissible-instance/conflict policy",
+      "research/database/Database-Systems-Research.md#71-mapping-semantics-determine-what-an-integrated-answer-means"
+    ],
+    "DB-12": [
+      "R={a}, S={} gives a in R EXCEPT S; insertion into S removes it despite no old positive witness of that row",
+      "negative/predicate dependency and selective-rederivation obligation",
+      "research/database/Database-Systems-Research.md#72-a-view-can-be-maintained-cheaply-only-with-the-right-changes"
+    ],
+    "DB-13": [
+      "direct read/scan is an available plan; setup, updates, calibration and checking belong to its comparison horizon",
+      "plan-space and all-in-cost input; no native measured benefit",
+      "research/database/Database-Systems-Research.md#81-physical-optimization-has-a-bounded-objective"
+    ],
+    "DB-14": [
+      "agreement with a versioned semantic-query reference can preserve its systematic error; upstream summary can change downstream filter quality",
+      "reference-relative versus task-relative evidence boundary",
+      "research/database/Database-Systems-Research.md#82-current-frameworks-change-the-cost-problem-and-the-guarantee"
+    ],
+    "DB-15": [
+      "two displayed derivations depend on the same event of probability .8; independence would falsely yield .96",
+      "shared-event identity and model-relative dependence correction",
+      "research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+    ],
+    "DB-16": [
+      "max(10,5)+1 equals max(10,4)+1 =11 although the second local branch improves",
+      "specific strictness counterexample; representative-preservation remains separate",
+      "research/database/Database-Systems-Research.md#9-a-scoped-analytical-challenge-to-pareto-composition"
+    ],
+    "IR-01": [
+      "humid-operation need differs from topical similarity to dry-success descriptions",
+      "explicit information need and separate relevance dimensions",
+      "research/retrieval/IR-REPORT.md#4-need-interaction-feedback-and-useful-surprise"
+    ],
+    "IR-02": [
+      "rank scores .1,.2,.7 and 27,37,87 give the same order",
+      "ranking/representation candidate without calibrated probabilities",
+      "research/retrieval/IR-REPORT.md#3-ranking-methods-what-their-mechanisms-can-and-cannot-establish"
+    ],
+    "IR-03": [
+      "provided vocabulary moves a decisive passage from rank 2 to 1; misleading expansion moves it to 3",
+      "attributed query change and information-added distinction",
+      "research/retrieval/IR-REPORT.md#9-executed-discriminators-and-what-they-actually-show"
+    ],
+    "IR-04": [
+      "two topical successes omit an adverse condition under a two-item budget; a less topical adverse passage changes support",
+      "selected evidence portfolio with dependence/omission rationale",
+      "research/retrieval/IR-REPORT.md#4-need-interaction-feedback-and-useful-surprise"
+    ],
+    "IR-05": [
+      "omitted-positive labels reverse AP comparison; a judged-only metric does not reconstruct systematically omitted positives",
+      "evaluated population, judgment process and unresolved-label burden",
+      "research/retrieval/IR-REPORT.md#5-evaluation-judgments-metrics-transfer-and-justified-outcomes"
+    ],
+    "IR-06": [
+      "topical nDCG@2 of 1 omits the required adverse fact, while .5912 includes it",
+      "ranking proxy separated from the declared consequential endpoint",
+      "research/retrieval/IR-REPORT.md#9-executed-discriminators-and-what-they-actually-show"
+    ],
+    "IR-07": [
+      "an exact received passage can lose its qualifier in an answer; support map binds actual claims to passages",
+      "evidence-use/support map with interpretation limits",
+      "research/continuation/OPTIMIZER-RECEIVING.md"
+    ],
+    "IR-08": [
+      "old method success with unknown/mismatched version or condition remains a candidate with unknown/failed applicability",
+      "task-sensitive applicability input without erasing historical validity",
+      "research/retrieval/IR-REPORT.md#10-scientific-worked-cases-beyond-the-arithmetic-fixture"
+    ],
+    "IR-09": [
+      "STOP and incomplete model are distinct; coverage of examined alternatives is not complete global feasibility",
+      "scoped residual uncertainty, stopping and precise reopening condition",
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+    ],
+    "IR-10": [
+      "finite D/T/STOP model yields D then T only on null with gain 53/25; competent posterior-aware table ties planner",
+      "conditional next-question policy and separately supplied forecasts/costs",
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+    ],
+    "AR-01": [
+      "byte-identical draft and approval are different activity/role occurrences",
+      "record occurrence identity and contextual relation",
+      "research/continuation/OPTIMIZER-RECEIVING.md"
+    ],
+    "AR-02": [
+      "genuine faulty laboratory log is evidence of what was observed/believed, without guaranteeing the measured proposition",
+      "distinct authenticity, reliability, usability and truth assessments",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#22-authenticity-is-not-a-single-quantity-called-trust"
+    ],
+    "AR-03": [
+      "appraisal chooses a population under declared future questions and may retain failed experience for diagnostic value",
+      "selection/omission rationale and reappraisal condition",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#3-appraisal-competing-answers-to-what-deserves-preservation"
+    ],
+    "AR-04": [
+      "original description and attributed later correction remain separate assertions; new name supplies a finding route",
+      "layered descriptive revision without independent corroboration",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#5-description-representation-and-current-automation"
+    ],
+    "AR-05": [
+      "unit/codebook context unavailable after creation cannot be reconstructed from an invented plausible label",
+      "capture-before-loss requirement for a named future question",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#4-time-custody-and-the-scope-of-recordkeeping"
+    ],
+    "AR-06": [
+      "120 milliseconds and 120 microseconds share bits but require different codebooks; known receiver knowledge may suffice",
+      "receiver/objective-specific interpretation dependency",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#6-preservation-means-maintaining-a-usable-relationship-to-meaning"
+    ],
+    "AR-07": [
+      "extraction retains symbols while losing which table value belongs to which row",
+      "objective-specific relation-preservation condition",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#6-preservation-means-maintaining-a-usable-relationship-to-meaning"
+    ],
+    "AR-08": [
+      "superseded approval remains historically authentic but does not decide current permitted use",
+      "historical account plus separate current-use assessment",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#22-authenticity-is-not-a-single-quantity-called-trust"
+    ],
+    "AR-09": [
+      "two histories share Method A passed but differ in humid support; method-only question is still determined",
+      "question-fiber collision and material distinction to reopen",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#7-a-precise-discriminator-for-economical-knowledge-retention"
+    ],
+    "AR-10": [
+      "distributed data and codebook require actual maintenance/access responsibility; central copy is a sufficient alternative",
+      "responsibility/access map over a stated horizon",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#4-time-custody-and-the-scope-of-recordkeeping"
+    ],
+    "AR-11": [
+      "institutional naming can omit a material attributed community perspective without making one contributor representative of everyone",
+      "declared scope, known omission and attribution-preserving alternative",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#5-description-representation-and-current-automation"
+    ],
+    "AR-12": [
+      "unchanged query over changed data differs from a prior issued report; snapshot may suffice for the historical question",
+      "dynamic subject and recreating-versus-rerunning distinction",
+      "research/archives/ARCHIVAL-SCIENCE-REPORT.md#6-preservation-means-maintaining-a-usable-relationship-to-meaning"
+    ],
+    "CI-01": [
+      "filter-before-top2 and ranked refill recover humid adverse/positive records; top2-then-filter misses both",
+      "applicability-qualified evidence set and retained unknowns",
+      "research/integration/INTERNAL-SYNTHESIS.md#2-selection-and-applicability-a-constructive-interaction-with-a-cheap-alternative"
+    ],
+    "CI-02": [
+      "three scoped history projections are injective on original domain despite missing literal author field; coarser summary collides",
+      "determination versus available decoder versus observed receiving",
+      "research/integration/INTERNAL-SYNTHESIS.md#3-preservation-relative-to-a-question-useful-composition-established-mathematics"
+    ],
+    "CI-03": [
+      "nine independent baseline edits show existing-positive-witness invalidation misses three changes; broader screen agrees at its admitted scope",
+      "change-screen result and bounded dependency/re-entry map",
+      "research/integration/INTERNAL-SYNTHESIS.md#4-selective-rederivation-requires-more-than-the-witnesses-of-yesterdays-answer"
+    ],
+    "CI-04": [
+      "feedback adds an attributed alternate description; later retrieval of that derived description is not a new witness",
+      "source-versus-description dependency and changed discovery route",
+      "research/integration/INTERNAL-SYNTHESIS.md#5-feedback-can-improve-description-without-manufacturing-independent-confirmation"
+    ]
+  },
+  "A3": {
+    "DSR-P01": [
+      "routing task: total time≤300 and expected misses≤2; the uniform fast and careful procedures each violate one constraint",
+      "a task-specific outcome vector and comparator requirement",
+      "scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+    ],
+    "DSR-P02": [
+      "a .99 accuracy target remains failed at .95 even after speed is newly prioritized",
+      "explicit old/new frame and retained historical failure",
+      "scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+    ],
+    "DSR-P03": [
+      "software and training change together; two causal models fit observed 10→6 but disagree off-diagonal",
+      "claim/evidence distinction and a missing discriminating observation",
+      "scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+    ],
+    "DSR-P04": [
+      "type-sensitive routing is useful only with the supplied case-type distinction; changed workload can favor the simple careful procedure",
+      "conditional prescription and a changed-context counterindication",
+      "scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+    ],
+    "DSR-P05": [
+      "post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence",
+      "evaluation-question/instrument specification",
+      "scientific/dsr/DSR-Research-Report.md#5-evaluation-what-the-episode-can-actually-tell-us"
+    ],
+    "DSR-P06": [
+      "joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied",
+      "situated episode requirements and uncontrolled-influence boundary",
+      "scientific/dsr/DSR-Research-Report.md#3-historical-development-without-a-single-forced-lineage"
+    ],
+    "DSR-P07": [
+      "known conditional routing is not a new scientific law; problem/solution knowledge and scope determine the contribution delta",
+      "prior-knowledge comparison and bounded novelty claim",
+      "scientific/dsr/DSR-Research-Report.md#8-contribution-and-the-contemporary-frontier"
+    ],
+    "DSR-P08": [
+      "fast/careful/routed alternatives and 101 type-blind mixtures form an explicit bounded candidate space",
+      "construction candidates, feasible-space limits and cheap alternative",
+      "scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+    ],
+    "DSR-P09": [
+      "contemporaneous decisions, retrospective reconstruction, access limits and failures have different provenance",
+      "a reconstructible rationale specification rather than document count",
+      "scientific/dsr/properties.json#/properties/8"
+    ],
+    "DSR-P10": [
+      "one decision has unresolved questions, study options and costs; a cheap exact discriminator can settle a narrower claim",
+      "prioritized inquiry requirement and preserved residual uncertainty",
+      "scientific/dsr/properties.json#/properties/9"
+    ],
+    "DSR-P11": [
+      "a conceptual generator/evaluator scaffold has no observed autonomous improvement; an actual bounded trial remains required",
+      "untested candidate/evaluator research question",
+      "scientific/dsr/properties.json#/properties/10"
+    ],
+    "VIS-P01": [
+      "strict prerequisite versus useful-background edge changes whether a dependency/time join is contradictory",
+      "typed relation/encoding interpretation",
+      "scientific/vis/report.md#executed-finite-discriminators"
+    ],
+    "VIS-P02": [
+      "domain/task abstraction, encoding and implementation have different validity obligations",
+      "task-to-operation map and localized validity threat",
+      "scientific/vis/properties.json#/1"
+    ],
+    "VIS-P03": [
+      "candidate encoding is distinct from Heer–Bostock Experiment1A proportional-judgment observation",
+      "an untested display option or separately selected original-task observation",
+      "scientific/vis/transport-evidence.json"
+    ],
+    "VIS-P04": [
+      "dependency at time2 versus dependent event at time1 supplies a joined inconsistency on the shared identities",
+      "particular relation reconstruction operation",
+      "scientific/vis/report.md#executed-finite-discriminators"
+    ],
+    "VIS-P05": [
+      "selected short-runtime observations have failure fraction0 while full observations have1/3",
+      "explicit filter and alternative evidence-view state",
+      "scientific/vis/report.md#executed-finite-discriminators"
+    ],
+    "VIS-P06": [
+      "joint pairs (1,0),(3,2) and (1,2),(3,0) share marginals but yield P(A>B)=1 versus1/2",
+      "dependence-sensitive decision distinction",
+      "scientific/vis/report.md#executed-finite-discriminators"
+    ],
+    "VIS-P07": [
+      "perceptual extraction, insight, correct decision and sustained use are different outcomes",
+      "a consequential-outcome and matched-information requirement",
+      "scientific/vis/properties.json#/6"
+    ],
+    "VIS-P08": [
+      "values98 and100 give different geometric ratios under zero versus97 baseline",
+      "literal-value versus implied-message counterexample",
+      "scientific/vis/report.md#executed-finite-discriminators"
+    ],
+    "VIS-P09": [
+      "specified nonvisual grouping/description can reconstruct an entity/time/value association; Benthic local relation use does not establish global layout knowledge",
+      "candidate grouping operation and separately scoped inherited operation/limitation",
+      "scientific/vis/accessible-operation-evidence.json"
+    ],
+    "VIS-P10": [
+      "model spec checking, static chart QA, browser action and human use require distinct receiving tests",
+      "input-mode/population/task transfer boundary",
+      "scientific/vis/properties.json#/9"
+    ],
+    "VIS-P11": [
+      "selected equal summaries can hide different relation/shape structure; a rival representation exposes a candidate inadequacy",
+      "actual abstraction-loss question and alternative-view requirement",
+      "scientific/vis/properties.json#/10"
+    ],
+    "VIS-P12": [
+      "data identity, filter and annotation recover a selected view without certifying unrestricted source truth",
+      "source/view-state reconstruction contract",
+      "scientific/vis/properties.json#/11"
+    ],
+    "KM-P01": [
+      "historical retained contribution can be reachable but not currently usable; source route and interpretation are separate",
+      "contribution/bearer/recovery requirement",
+      "scientific/km/properties.json#/properties/0"
+    ],
+    "KM-P02": [
+      "accurately articulated rule and worked example do not establish skill under changed conditions",
+      "practice-relevant distinction and missing enactment premise",
+      "scientific/km/properties.json#/properties/1"
+    ],
+    "KM-P03": [
+      "existing concepts, experience and dialogue can generate candidates; new design does not identify conversion rather than construction",
+      "candidate-generation route with rival account",
+      "scientific/km/properties.json#/properties/2"
+    ],
+    "KM-P04": [
+      "producer, practitioner, novice and secondary-analyst uses can require different contextualization; sanitization can remove useful detail",
+      "receiver-specific question and contextualization requirement",
+      "scientific/km/properties.json#/properties/3"
+    ],
+    "KM-P05": [
+      "directory/resource routing is distinct from competence and successful communication; technical analogue must identify its own bearer",
+      "concrete source-route requirement for the declared source catalogue",
+      "scientific/km/properties.json#/properties/4"
+    ],
+    "KM-P06": [
+      "correctly recalled old rule may fail because recipient resources or conditions differ",
+      "source/recipient premise-comparison and capacity-gap question",
+      "scientific/km/properties.json#/properties/5"
+    ],
+    "KM-P07": [
+      "divergent practice accounts can motivate a diagnostic test; repeated agreement need not be independent evidence",
+      "anomaly/rival-account/test separation",
+      "scientific/km/properties.json#/properties/6"
+    ],
+    "KM-P08": [
+      "rapid convergence can remove alternatives useful under later change; exploration has a resource horizon",
+      "retained alternative and stopping/reopening requirement",
+      "scientific/km/properties.json#/properties/7"
+    ],
+    "KM-P09": [
+      "mechanism mapping can support recombination but superficial resemblance breaks transfer",
+      "relation-preserving analogy requirement and mismatch discriminator",
+      "scientific/km/properties.json#/properties/8"
+    ],
+    "KM-P10": [
+      "withdrawing active guidance differs from deleting its historical account; noisy evaluators can discard useful experience",
+      "renewal decision, historical retention and evaluator-dependence distinction",
+      "scientific/km/properties.json#/properties/9"
+    ],
+    "KM-P11": [
+      "technical memory selection depends on task distribution, representation, retriever and evaluator; successful-only corpus and task-shift limits remain",
+      "experience-selection/evaluation object and explicit transfer boundary",
+      "scientific/km/properties.json#/properties/10"
+    ],
+    "KM-P12": [
+      "assisted workplace outcome does not establish unsupported durable capability; selected worker groups and outages need their own evidence",
+      "assistance-versus-learning outcome and sampling distinction",
+      "scientific/km/properties.json#/properties/11"
+    ],
+    "KM-P13": [
+      "two parties can share syntax while a consequential constraint remains unrepresented",
+      "explicit shared-object dependency and conflicting ends",
+      "scientific/km/properties.json#/properties/12"
+    ],
+    "KM-P14": [
+      "an outcome mismatch may concern a governing premise rather than execution; factual discrepancy does not authorize objective change",
+      "premise-revision question with separate normative authority",
+      "scientific/km/properties.json#/properties/13"
+    ],
+    "C-P01": [
+      "unconditional cache1+50p, checked3+5p, fresh6; change probability differs from conditional numerical-error probability",
+      "conditional reuse mechanism and distinct loss-event requirements",
+      "scientific/composite/report.md#5-constructed-discriminator-adaptation-and-useful-recombination"
+    ],
+    "C-P02": [
+      "identical means A6/B7 support different optimal choices after tail penalty20; penalty10 admits common actionA",
+      "decision-specific representation distinction and common-action boundary",
+      "scientific/composite/report.md#4-constructed-discriminator-what-a-summary-must-preserve"
+    ],
+    "C-P03": [
+      "creation40+maintenance10 versus saving2 per use has break-even25; old history need not guide current action",
+      "use-horizon and renewal-cost requirement",
+      "scientific/composite/report.md#6-joint-compatibility-and-economical-retention"
+    ]
+  }
+}

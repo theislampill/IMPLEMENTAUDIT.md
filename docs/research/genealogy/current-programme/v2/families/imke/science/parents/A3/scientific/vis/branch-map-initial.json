@@ -1,0 +1,77 @@
+{
+  "created_before_search": true,
+  "date": "2026-12-06",
+  "scope": "A3 Information Visualization only; contributing author not independent reviewer",
+  "branches": [
+    {
+      "id": "VIS-B01",
+      "branch": "Statistical graphics and visual grammar",
+      "question": "What relations can be represented, and does a visual variable preserve their type?",
+      "initial_routes": "Bertin; Cleveland-McGill; competing holistic/context-sensitive accounts",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B02",
+      "branch": "External cognition and graphical inference",
+      "question": "When does a diagram change search and inference rather than merely display facts?",
+      "initial_routes": "Larkin-Simon; distributed representations; no assumed superiority over text",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B03",
+      "branch": "Task/data abstraction and nested validity",
+      "question": "Which upstream abstraction failures survive a perfect rendering?",
+      "initial_routes": "Munzner nested model; Brehmer-Munzner task typology",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B04",
+      "branch": "Interaction and sensemaking",
+      "question": "When do filtering, linking, overview/detail and history support discovery?",
+      "initial_routes": "Shneiderman; Heer-Shneiderman; Pirolli-Card; interaction cost and provenance",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B05",
+      "branch": "Insight versus decision evaluation",
+      "question": "Which outcome warrants a claim of improved judgment?",
+      "initial_routes": "North insight; Lam evaluation taxonomy; rational-agent benchmark",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B06",
+      "branch": "Uncertainty and distribution communication",
+      "question": "Which uncertainty representations improve relevant inference under a specified payoff?",
+      "initial_routes": "Hullman HOP; uncertainty omission; correlation and multivariate limits",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B07",
+      "branch": "Misleading truth, salience and semantics",
+      "question": "Can factually correct charts promote unwarranted conclusions?",
+      "initial_routes": "Scale/aggregation/casual semantics; rhetorical effects; concrete adverse witnesses",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B08",
+      "branch": "Accessibility and expertise",
+      "question": "Which readers can access and use which representation?",
+      "initial_routes": "Screen readers, nonvisual access, chart literacy; affordance preservation",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B09",
+      "branch": "Human versus model visual reasoning",
+      "question": "How must transfer of human graphical results to VLMs be bounded?",
+      "initial_routes": "ChartQA/CharXiv and newer primary benchmarks, versions",
+      "state": "NOT_YET_INVESTIGATED"
+    },
+    {
+      "id": "VIS-B10",
+      "branch": "Within-field composition and alternatives",
+      "question": "Which jointly applicable configuration supports useful discovery, at what cost?",
+      "initial_routes": "Constructive composition; text/table/graphic/interaction alternatives; nontrigger",
+      "state": "NOT_YET_INVESTIGATED"
+    }
+  ]
+}

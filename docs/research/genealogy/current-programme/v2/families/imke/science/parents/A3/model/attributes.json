@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "DSR-A01",
+    "property": "DSR-P01",
+    "record_locator": "scientific/dsr/properties.json#/properties/0/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A01",
+      "bearer": "use configuration",
+      "type": "structured outcome vector",
+      "domain": "Named consequences and thresholds",
+      "unit": "task-specific units",
+      "observation": "Direct task outcome measurement, with affected-party elicitation for valued thresholds",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A02",
+    "property": "DSR-P01",
+    "record_locator": "scientific/dsr/properties.json#/properties/0/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A02",
+      "bearer": "candidate versus comparator",
+      "type": "cost vector",
+      "domain": "creation/use/error/maintenance/owner effort",
+      "unit": "time or explicitly declared resource units",
+      "observation": "Account for all measured cost components; mark omitted costs",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A03",
+    "property": "DSR-P01",
+    "record_locator": "scientific/dsr/properties.json#/properties/0/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A03",
+      "bearer": "use configuration",
+      "type": "scope descriptor",
+      "domain": "task/population/context/version",
+      "unit": "categorical",
+      "observation": "Record the actual environment and differences from intended use",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A04",
+    "property": "DSR-P02",
+    "record_locator": "scientific/dsr/properties.json#/properties/1/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A04",
+      "bearer": "frame transition",
+      "type": "structured delta",
+      "domain": "added/removed constraints and goals",
+      "unit": "categorical plus original units",
+      "observation": "Compare explicit earlier and later frames",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A05",
+    "property": "DSR-P02",
+    "record_locator": "scientific/dsr/properties.json#/properties/1/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A05",
+      "bearer": "reframing premise",
+      "type": "evidence object",
+      "domain": "observation/argument/preference change",
+      "unit": "evidence kind",
+      "observation": "Identify what was learned and whether it existed before outcome",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A06",
+    "property": "DSR-P02",
+    "record_locator": "scientific/dsr/properties.json#/properties/1/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A06",
+      "bearer": "old objective",
+      "type": "outcome status",
+      "domain": "met/unmet/unknown/no longer desired",
+      "unit": "categorical",
+      "observation": "Retest or retain original result separately from the revised goal",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A07",
+    "property": "DSR-P03",
+    "record_locator": "scientific/dsr/properties.json#/properties/2/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A07",
+      "bearer": "claim",
+      "type": "nominal type",
+      "domain": "artifact utility/mechanism/method/transfer/theory",
+      "unit": "categorical",
+      "observation": "Parse what bearer and quantifier the conclusion actually concerns",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A08",
+    "property": "DSR-P03",
+    "record_locator": "scientific/dsr/properties.json#/properties/2/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A08",
+      "bearer": "claim/evidence pair",
+      "type": "discriminated rival set",
+      "domain": "named observationally distinguishable accounts",
+      "unit": "set",
+      "observation": "State each rival's differing prediction and compare with actual evidence",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A09",
+    "property": "DSR-P03",
+    "record_locator": "scientific/dsr/properties.json#/properties/2/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A09",
+      "bearer": "knowledge claim",
+      "type": "scope set",
+      "domain": "observed case to proposed class",
+      "unit": "context descriptors",
+      "observation": "List observed cases and unobserved scope separately",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A10",
+    "property": "DSR-P04",
+    "record_locator": "scientific/dsr/properties.json#/properties/3/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A10",
+      "bearer": "prescription",
+      "type": "conditional relation",
+      "domain": "goal/context/action/mechanism/outcome",
+      "unit": "typed relation",
+      "observation": "Identify causal or formal role for each condition",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A11",
+    "property": "DSR-P04",
+    "record_locator": "scientific/dsr/properties.json#/properties/3/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A11",
+      "bearer": "source-to-receiver transfer",
+      "type": "context difference set",
+      "domain": "enabling/blocking/unknown differences",
+      "unit": "set",
+      "observation": "Inspect receiver task, capability and control relative to source",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A12",
+    "property": "DSR-P04",
+    "record_locator": "scientific/dsr/properties.json#/properties/3/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A12",
+      "bearer": "adapted prescription",
+      "type": "evidence disposition",
+      "domain": "retained/weakened/invalidated/unexamined",
+      "unit": "categorical",
+      "observation": "Reassess source support under each changed premise",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A13",
+    "property": "DSR-P05",
+    "record_locator": "scientific/dsr/properties.json#/properties/4/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A13",
+      "bearer": "evaluation episode",
+      "type": "purpose",
+      "domain": "formative/summative/both with stated use",
+      "unit": "categorical",
+      "observation": "Ask how the finding will actually change design or judgment",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A14",
+    "property": "DSR-P05",
+    "record_locator": "scientific/dsr/properties.json#/properties/4/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A14",
+      "bearer": "evaluation episode",
+      "type": "setting/timing pair",
+      "domain": "artificial/naturalistic/mixed; ex ante/ex post",
+      "unit": "categorical",
+      "observation": "Inspect actual users, problem, system and artifact stage",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A15",
+    "property": "DSR-P05",
+    "record_locator": "scientific/dsr/properties.json#/properties/4/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A15",
+      "bearer": "evaluation comparison",
+      "type": "information/opportunity alignment",
+      "domain": "matched/differing/unknown conditions",
+      "unit": "structured comparison",
+      "observation": "Compare tasks, evidence, tools, training and allowed actions",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A16",
+    "property": "DSR-P06",
+    "record_locator": "scientific/dsr/properties.json#/properties/5/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A16",
+      "bearer": "ensemble",
+      "type": "change trace",
+      "domain": "technology/practice/roles/context",
+      "unit": "versioned events",
+      "observation": "Observe who changed what and when",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A17",
+    "property": "DSR-P06",
+    "record_locator": "scientific/dsr/properties.json#/properties/5/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A17",
+      "bearer": "intervention result",
+      "type": "attribution ambiguity",
+      "domain": "named competing contributors",
+      "unit": "set",
+      "observation": "Compare artifact and contextual changes against the observed result",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A18",
+    "property": "DSR-P06",
+    "record_locator": "scientific/dsr/properties.json#/properties/5/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A18",
+      "bearer": "participation",
+      "type": "role and interest coverage",
+      "domain": "affected groups and missing voices",
+      "unit": "categorical",
+      "observation": "Inspect actual participation rather than claim universal stakeholder representation",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A19",
+    "property": "DSR-P07",
+    "record_locator": "scientific/dsr/properties.json#/properties/6/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A19",
+      "bearer": "proposed contribution",
+      "type": "knowledge maturity",
+      "domain": "known/partly known/unknown with evidence",
+      "unit": "categorical",
+      "observation": "Inspect literature and actual baseline practice, not designer familiarity",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A20",
+    "property": "DSR-P07",
+    "record_locator": "scientific/dsr/properties.json#/properties/6/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A20",
+      "bearer": "candidate versus prior art",
+      "type": "material delta",
+      "domain": "changed constraint/mechanism/outcome/knowledge",
+      "unit": "structured difference",
+      "observation": "Show why the delta changes a construction or inference",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A21",
+    "property": "DSR-P07",
+    "record_locator": "scientific/dsr/properties.json#/properties/6/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A21",
+      "bearer": "prior-art claim",
+      "type": "search scope",
+      "domain": "queries/sources/date/access bounds",
+      "unit": "text and date",
+      "observation": "Use actual search log and state inaccessible relevant work",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A22",
+    "property": "DSR-P08",
+    "record_locator": "scientific/dsr/properties.json#/properties/7/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A22",
+      "bearer": "search space",
+      "type": "candidate/constraint set",
+      "domain": "explicit finite set or declared heuristic scope",
+      "unit": "set",
+      "observation": "List actual evaluated and unevaluated alternatives",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A23",
+    "property": "DSR-P08",
+    "record_locator": "scientific/dsr/properties.json#/properties/7/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A23",
+      "bearer": "search process",
+      "type": "incremental cost/gain",
+      "domain": "nonnegative resource cost and criterion change",
+      "unit": "declared units",
+      "observation": "Record marginal gains and exploration expense",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A24",
+    "property": "DSR-P08",
+    "record_locator": "scientific/dsr/properties.json#/properties/7/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A24",
+      "bearer": "solution",
+      "type": "optimality status",
+      "domain": "feasible/best observed/proven optimum/unknown",
+      "unit": "categorical",
+      "observation": "Require exhaustive or mathematical argument before optimum label",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A25",
+    "property": "DSR-P09",
+    "record_locator": "scientific/dsr/properties.json#/properties/8/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A25",
+      "bearer": "rationale",
+      "type": "temporal provenance",
+      "domain": "contemporaneous/reconstructed/unknown",
+      "unit": "categorical",
+      "observation": "Inspect dated working evidence and acknowledge reconstructed reasoning",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A26",
+    "property": "DSR-P09",
+    "record_locator": "scientific/dsr/properties.json#/properties/8/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A26",
+      "bearer": "claim",
+      "type": "receiving traceability",
+      "domain": "specific premise/source/alternative/limit links",
+      "unit": "typed links",
+      "observation": "Attempt to reconstruct the actual inference, not merely open a file",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A27",
+    "property": "DSR-P09",
+    "record_locator": "scientific/dsr/properties.json#/properties/8/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A27",
+      "bearer": "rationale",
+      "type": "burden and access",
+      "domain": "capture/review effort and access restrictions",
+      "unit": "time plus access status",
+      "observation": "Measure when possible; otherwise declare cost unknown",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A28",
+    "property": "DSR-P10",
+    "record_locator": "scientific/dsr/properties.json#/properties/9/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A28",
+      "bearer": "study option",
+      "type": "cost bound",
+      "domain": "creation/execution/interpretation/delay",
+      "unit": "declared resource units",
+      "observation": "Estimate intervals or record actual effort; retain unmeasured components",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A29",
+    "property": "DSR-P10",
+    "record_locator": "scientific/dsr/properties.json#/properties/9/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A29",
+      "bearer": "uncertainty",
+      "type": "decision consequence",
+      "domain": "can reverse/can refine/cannot change/unknown",
+      "unit": "categorical",
+      "observation": "Construct alternatives consistent with current evidence and compare decisions",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A30",
+    "property": "DSR-P10",
+    "record_locator": "scientific/dsr/properties.json#/properties/9/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A30",
+      "bearer": "deferred inquiry",
+      "type": "re-entry condition",
+      "domain": "specific changed premise or stake",
+      "unit": "logical condition",
+      "observation": "Name the observation that would invalidate stopping",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A31",
+    "property": "DSR-P11",
+    "record_locator": "scientific/dsr/properties.json#/properties/10/attributes/0",
+    "definition": {
+      "attribute_id": "DSR-A31",
+      "bearer": "trial",
+      "type": "independently anchored outcome",
+      "domain": "task-specific output and constraints",
+      "unit": "declared units",
+      "observation": "Use actual external observations; self-description is not the outcome",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A32",
+    "property": "DSR-P11",
+    "record_locator": "scientific/dsr/properties.json#/properties/10/attributes/1",
+    "definition": {
+      "attribute_id": "DSR-A32",
+      "bearer": "generation/evaluation pair",
+      "type": "dependence profile",
+      "domain": "shared model/data/rubric/context/unknown",
+      "unit": "structured relation",
+      "observation": "Expose common failure sources; separate roles alone is insufficient",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "DSR-A33",
+    "property": "DSR-P11",
+    "record_locator": "scientific/dsr/properties.json#/properties/10/attributes/2",
+    "definition": {
+      "attribute_id": "DSR-A33",
+      "bearer": "candidate change",
+      "type": "regression profile",
+      "domain": "improvement/equivalence/regression/unknown",
+      "unit": "criterion-specific",
+      "observation": "Compare old and changed versions under the same task conditions",
+      "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+      "currentness": "Version and context bound; re-observe when defining premises change."
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "VIS-A01",
+    "record_locator": "scientific/vis/attributes.json#/0",
+    "definition": {
+      "id": "VIS-A01",
+      "name": "semantic_mapping",
+      "bearer": "data-to-view specification",
+      "domain": "typed mapping from data relation/scale/unit/status to visual channel",
+      "units": "categorical schema",
+      "status": "inspected/derived",
+      "measurement": "schema plus domain interpretation",
+      "missing": "UNKNOWN if relation meaning unspecified",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A02",
+    "record_locator": "scientific/vis/attributes.json#/1",
+    "definition": {
+      "id": "VIS-A02",
+      "name": "task_signature",
+      "bearer": "reader-task pair",
+      "domain": "goal, input, output, action space and payoff or interpretive goal",
+      "units": "typed record",
+      "status": "elicited/assumed",
+      "measurement": "task specification plus observation",
+      "missing": "UNKNOWN if task or intended reader absent",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A03",
+    "record_locator": "scientific/vis/attributes.json#/2",
+    "definition": {
+      "id": "VIS-A03",
+      "name": "interpretation_error",
+      "bearer": "task response",
+      "domain": "difference from domain-grounded reference answer",
+      "units": "task-dependent error; avoid arbitrary composite score",
+      "status": "observed only in actual trials",
+      "measurement": "record response, reference and judging method",
+      "missing": "unobserved is UNKNOWN",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A04",
+    "record_locator": "scientific/vis/attributes.json#/3",
+    "definition": {
+      "id": "VIS-A04",
+      "name": "expected_utility",
+      "bearer": "decision policy and information state",
+      "domain": "expected payoff under declared state distribution",
+      "units": "declared payoff units",
+      "status": "derived or estimated",
+      "measurement": "sum/integral with explicit distribution; estimates carry uncertainty",
+      "missing": "UNKNOWN for unestablished distribution; zero value is not a failed display",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A05",
+    "record_locator": "scientific/vis/attributes.json#/4",
+    "definition": {
+      "id": "VIS-A05",
+      "name": "uncertainty_description",
+      "bearer": "quantity/relation",
+      "domain": "distribution or bounded qualitative statement with source and dependence",
+      "units": "probability/interval/category as appropriate",
+      "status": "observed/estimated/assumed distinguished",
+      "measurement": "source and model checking",
+      "missing": "unknown, missing, absent and inapplicable distinct",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A06",
+    "record_locator": "scientific/vis/attributes.json#/5",
+    "definition": {
+      "id": "VIS-A06",
+      "name": "total_representation_cost",
+      "bearer": "artifact/session lifecycle",
+      "domain": "construction, reading, interaction, learning, rendering, maintenance and receiving",
+      "units": "minutes/tokens/currency separately unless conversion justified",
+      "status": "measured components plus explicitly unmeasured terms",
+      "measurement": "instrumented timings/cost log",
+      "missing": "unmeasured is UNKNOWN not free",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A07",
+    "record_locator": "scientific/vis/attributes.json#/6",
+    "definition": {
+      "id": "VIS-A07",
+      "name": "reader_access",
+      "bearer": "reader with tools",
+      "domain": "ability to perform needed operations with available modalities",
+      "units": "operation-by-operation categorical result",
+      "status": "observed/assumed",
+      "measurement": "task walkthrough or intended-reader study",
+      "missing": "not visually available is not machine-read success",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A08",
+    "record_locator": "scientific/vis/attributes.json#/7",
+    "definition": {
+      "id": "VIS-A08",
+      "name": "view_state_identity",
+      "bearer": "interactive view at time",
+      "domain": "data version plus transformation/filter/annotation state",
+      "units": "structured identifier",
+      "status": "recorded",
+      "measurement": "state export and replay inspection",
+      "missing": "absent state makes replay UNKNOWN",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "VIS-A09",
+    "record_locator": "scientific/vis/attributes.json#/8",
+    "definition": {
+      "id": "VIS-A09",
+      "name": "provenance_status",
+      "bearer": "displayed assertion",
+      "domain": "origin, scope/version and proposed/established/rejected/unresolved status",
+      "units": "categorical",
+      "status": "recorded",
+      "measurement": "claim/source audit",
+      "missing": "a legitimate source does not prove assertion truth",
+      "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+      "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "KM-A01-01",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/attributes/0",
+    "definition": {
+      "name": "bearer_kind",
+      "domain": "person | artifact | routine | linked system | unknown",
+      "meaning": "Where the recoverable contribution resides.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A01-02",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/attributes/1",
+    "definition": {
+      "name": "recovery_path",
+      "domain": "named access/interpretation route plus availability interval",
+      "meaning": "How a receiver reaches relevant content or capability.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A01-03",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/attributes/2",
+    "definition": {
+      "name": "context_anchor",
+      "domain": "problem, premises, action and observed consequence",
+      "meaning": "What the retained contribution was actually about.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A01-04",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/attributes/3",
+    "definition": {
+      "name": "enactment_status",
+      "domain": "observed | unobserved | failed | not relevant",
+      "meaning": "Whether useful action, separately from recovery, was assessed.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A02-01",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/attributes/0",
+    "definition": {
+      "name": "articulation_form",
+      "domain": "rule | example | demonstration | analogy | mixed",
+      "meaning": "What is offered to aid performance.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A02-02",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/attributes/1",
+    "definition": {
+      "name": "receiver_experience",
+      "domain": "task-relevant history or explicitly unknown",
+      "meaning": "Resources already available to the receiver.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A02-03",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/attributes/2",
+    "definition": {
+      "name": "situational_discriminations",
+      "domain": "specified distinctions and observations",
+      "meaning": "What must be noticed to act appropriately.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A02-04",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/attributes/3",
+    "definition": {
+      "name": "assistance_level",
+      "domain": "supported performance | unaided performance | transfer performance",
+      "meaning": "Separates following guidance from acquired capability.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A03-01",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/attributes/0",
+    "definition": {
+      "name": "creation_operation",
+      "domain": "articulation | transfer | recombination | new discrimination | unresolved",
+      "meaning": "Classification of the claimed change, allowing uncertainty.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A03-02",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/attributes/1",
+    "definition": {
+      "name": "before_after_content",
+      "domain": "bounded old and new contributions",
+      "meaning": "Basis for deciding whether a claim concerns new construction.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A03-03",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/attributes/2",
+    "definition": {
+      "name": "justification_basis",
+      "domain": "observation | formal derivation | stakeholder acceptance | mixed",
+      "meaning": "Acceptance is distinguished from support.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A03-04",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/attributes/3",
+    "definition": {
+      "name": "rival_explanations",
+      "domain": "explicit alternative causal/conceptual accounts",
+      "meaning": "Prevents retrospective single-story certainty.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A04-01",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/attributes/0",
+    "definition": {
+      "name": "reuser_situation",
+      "domain": "shared-work producer | practitioner | novice | secondary miner | mixed/unknown",
+      "meaning": "Task-relative reuse situation.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A04-02",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/attributes/1",
+    "definition": {
+      "name": "knowledge_distance",
+      "domain": "specified missing context/skills, not an invented scalar",
+      "meaning": "What the receiver cannot assume.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A04-03",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/attributes/2",
+    "definition": {
+      "name": "packaging_operation",
+      "domain": "selection | annotation | explanation | contact routing | demonstration",
+      "meaning": "Work needed to make contribution usable.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A04-04",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/attributes/3",
+    "definition": {
+      "name": "reuse_horizon",
+      "domain": "frequency and stability estimate with uncertainty",
+      "meaning": "Used to compare preparation burden with likely value.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A05-01",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/attributes/0",
+    "definition": {
+      "name": "expertise_address",
+      "domain": "person/role/artifact identifier plus topical scope",
+      "meaning": "Where to seek contribution.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A05-02",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/attributes/1",
+    "definition": {
+      "name": "route_reliability",
+      "domain": "observed successful/failed accesses under named conditions",
+      "meaning": "Reliability is empirical and context-bound.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A05-03",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/attributes/2",
+    "definition": {
+      "name": "coordination_history",
+      "domain": "known arrangement, replacement/change record or unknown",
+      "meaning": "Existing division of work may matter.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A05-04",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/attributes/3",
+    "definition": {
+      "name": "consumer_compatibility",
+      "domain": "task/tool/representation match",
+      "meaning": "A capable producer's trace may not suit a consumer.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A06-01",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/attributes/0",
+    "definition": {
+      "name": "prior_related_resources",
+      "domain": "specified concepts/skills/tools and evidence",
+      "meaning": "Inputs for recognizing and applying a contribution.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A06-02",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/attributes/1",
+    "definition": {
+      "name": "causal_ambiguity",
+      "domain": "known links | disputed links | unobserved links",
+      "meaning": "Uncertainty about what actually produces outcomes.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A06-03",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/attributes/2",
+    "definition": {
+      "name": "relationship_conditions",
+      "domain": "contact, access, willingness, coordination and authority as separate fields",
+      "meaning": "Factors affecting transfer operations.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A06-04",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/attributes/3",
+    "definition": {
+      "name": "local_replication_criteria",
+      "domain": "recipient outcome and acceptable adaptation",
+      "meaning": "What successful use means here.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A07-01",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/attributes/0",
+    "definition": {
+      "name": "experience_account",
+      "domain": "bounded event, interpretation, uncertainty and context",
+      "meaning": "Distinguishes what occurred from its explanation.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A07-02",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/attributes/1",
+    "definition": {
+      "name": "anomaly",
+      "domain": "mismatch between prediction/procedure and observation",
+      "meaning": "May initiate inquiry.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A07-03",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/attributes/2",
+    "definition": {
+      "name": "joint_test",
+      "domain": "proposed or executed discrimination among explanations",
+      "meaning": "Narrative coherence alone is insufficient.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A07-04",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/attributes/3",
+    "definition": {
+      "name": "community_revision",
+      "domain": "change in shared account and practice",
+      "meaning": "Result to be assessed rather than assumed.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A08-01",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/attributes/0",
+    "definition": {
+      "name": "search_horizon",
+      "domain": "specified future task/change horizon",
+      "meaning": "Determines whether delayed gains matter.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A08-02",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/attributes/1",
+    "definition": {
+      "name": "candidate_diversity",
+      "domain": "substantive alternative premises/actions, not raw count",
+      "meaning": "Different names can encode the same idea.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A08-03",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/attributes/2",
+    "definition": {
+      "name": "convergence_pressure",
+      "domain": "mechanism removing alternatives",
+      "meaning": "For example consensus, reward allocation or memory pruning.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A08-04",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/attributes/3",
+    "definition": {
+      "name": "exploration_cost",
+      "domain": "time, resources, immediate errors, opportunity cost",
+      "meaning": "Must be counted alongside prospective benefit.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A09-01",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/attributes/0",
+    "definition": {
+      "name": "source_mechanism",
+      "domain": "cause/relation/component proposed for transfer",
+      "meaning": "What the analogy preserves.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A09-02",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/attributes/1",
+    "definition": {
+      "name": "mapping",
+      "domain": "source roles to target roles plus mismatches",
+      "meaning": "Exposes where analogy can fail.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A09-03",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/attributes/2",
+    "definition": {
+      "name": "combination",
+      "domain": "specified arrangement and interactions",
+      "meaning": "An original configuration may emerge.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A09-04",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/attributes/3",
+    "definition": {
+      "name": "novelty_scope",
+      "domain": "new to team/task/domain or unestablished",
+      "meaning": "Prevents unsupported world-first claims.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A10-01",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/attributes/0",
+    "definition": {
+      "name": "knowledge_age_status",
+      "domain": "new/unconsolidated | established | unknown",
+      "meaning": "Distinguishes failure to embed from loss after establishment.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A10-02",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/attributes/1",
+    "definition": {
+      "name": "change_intent",
+      "domain": "accidental | deliberate | mixed | unknown",
+      "meaning": "Intent does not determine value.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A10-03",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/attributes/2",
+    "definition": {
+      "name": "active_influence",
+      "domain": "eligible guidance | dormant history | prohibited use | unassessed",
+      "meaning": "Tracks effect on current decisions.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A10-04",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/attributes/3",
+    "definition": {
+      "name": "retention_obligation",
+      "domain": "historical/learning need and recovery cost",
+      "meaning": "Deletion may remove a needed negative case.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A11-01",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/attributes/0",
+    "definition": {
+      "name": "memory_unit",
+      "domain": "raw trajectory | procedural abstraction | source-attributed chunk | other",
+      "meaning": "Representation that enters selection.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A11-02",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/attributes/1",
+    "definition": {
+      "name": "selection_profile",
+      "domain": "retriever/reranker, query, budget, allowed corpus",
+      "meaning": "Determines what can influence execution.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A11-03",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/attributes/2",
+    "definition": {
+      "name": "evaluator_profile",
+      "domain": "criterion, reliability evidence, failure modes",
+      "meaning": "A noisy judge can reverse curation effects.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A11-04",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/attributes/3",
+    "definition": {
+      "name": "transfer_direction",
+      "domain": "within task | forward | backward | cross-agent",
+      "meaning": "Outcomes must remain distinct.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A11-05",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/attributes/4",
+    "definition": {
+      "name": "cost_basis",
+      "domain": "tokens, interaction steps, compute/money, maintenance",
+      "meaning": "A larger context can reduce interaction yet increase input cost.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A12-01",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/attributes/0",
+    "definition": {
+      "name": "assistance_mode",
+      "domain": "suggestion | documentation link | other",
+      "meaning": "What the AI actually supplies.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A12-02",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/attributes/1",
+    "definition": {
+      "name": "receiver_profile",
+      "domain": "experience/skill and task conditions",
+      "meaning": "Moderators rather than a single average recipient.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A12-03",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/attributes/2",
+    "definition": {
+      "name": "outcome_type",
+      "domain": "speed | quality | satisfaction | retention | unaided transfer",
+      "meaning": "Must not be collapsed.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A12-04",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/attributes/3",
+    "definition": {
+      "name": "support_availability",
+      "domain": "present | absent/outage | withdrawn",
+      "meaning": "Distinguishes on-tool and off-tool evidence.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A13-01",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/attributes/0",
+    "definition": {
+      "name": "local_ends",
+      "domain": "named criteria/constraints for each participating practice",
+      "meaning": "What each participant must accomplish.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A13-02",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/attributes/1",
+    "definition": {
+      "name": "boundary_type",
+      "domain": "syntactic | semantic | pragmatic/mixed | unknown",
+      "meaning": "Analytic distinction, not an automatic classifier.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A13-03",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/attributes/2",
+    "definition": {
+      "name": "object_affordance",
+      "domain": "what each participant can represent, inspect and change",
+      "meaning": "Determines whether actual stakes can be expressed.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A13-04",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/attributes/3",
+    "definition": {
+      "name": "dependency",
+      "domain": "cross-role effect of a proposed change",
+      "meaning": "Basis for joint feasibility.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A14-01",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/attributes/0",
+    "definition": {
+      "name": "governing_account",
+      "domain": "goals, norms, causal premises and status",
+      "meaning": "What makes particular outcomes/actions relevant.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A14-02",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/attributes/1",
+    "definition": {
+      "name": "espoused_account",
+      "domain": "stated rationale",
+      "meaning": "May differ from behavior.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A14-03",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/attributes/2",
+    "definition": {
+      "name": "observed_strategy",
+      "domain": "actual choices/consequences under conditions",
+      "meaning": "Basis for testing the account.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "KM-A14-04",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/attributes/3",
+    "definition": {
+      "name": "revision_scope",
+      "domain": "parameter | action method | causal premise | normative goal",
+      "meaning": "Separates distinct kinds of change.",
+      "missing": "unknown; must not be silently imputed",
+      "unit": "categorical or structured descriptive value; any quantitative instantiation requires an explicitly declared task-specific unit"
+    },
+    "value_status": "ATTRIBUTE_DEFINITION; actual values are separately source-extracted, model-assumed, observed or unmeasured",
+    "currentness": "Context/version changes reopen dependent claims"
+  },
+  {
+    "id": "C-A01",
+    "record_locator": "scientific/composite/attributes.json#/0",
+    "definition": {
+      "id": "C-A01",
+      "bearer": "episode",
+      "type": "context descriptor",
+      "domain": "task, receiver, environment, tools, version",
+      "unit": "categorical",
+      "observation": "Inspect the actual receiving episode; no equivalence from a shared task name",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A02",
+    "record_locator": "scientific/composite/attributes.json#/1",
+    "definition": {
+      "id": "C-A02",
+      "bearer": "claim",
+      "type": "applicability relation",
+      "domain": "satisfied, violated, unknown, inapplicable",
+      "unit": "four-state relation",
+      "observation": "Compare stated source assumptions to receiver conditions; preserve partial satisfaction",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A03",
+    "record_locator": "scientific/composite/attributes.json#/2",
+    "definition": {
+      "id": "C-A03",
+      "bearer": "representation",
+      "type": "information partition",
+      "domain": "states made indistinguishable by a view",
+      "unit": "finite set or qualitative distinction",
+      "observation": "Enumerate fibers in the finite study; interpret task-relevant omissions in situated work",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A04",
+    "record_locator": "scientific/composite/attributes.json#/3",
+    "definition": {
+      "id": "C-A04",
+      "bearer": "decision",
+      "type": "consequence function",
+      "domain": "named outcomes, constraints and losses",
+      "unit": "declared units or outcome vector",
+      "observation": "Specify decision criterion before claiming improvement; mark contested values",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A05",
+    "record_locator": "scientific/composite/attributes.json#/4",
+    "definition": {
+      "id": "C-A05",
+      "bearer": "receiver",
+      "type": "available operation set",
+      "domain": "inspection, query, adaptation, execution, interpretation",
+      "unit": "categorical set",
+      "observation": "Record actual modality, tools, expertise and authority; do not infer capability from a role label",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A06",
+    "record_locator": "scientific/composite/attributes.json#/5",
+    "definition": {
+      "id": "C-A06",
+      "bearer": "configuration",
+      "type": "joint feasibility",
+      "domain": "one concrete configuration satisfies required interfaces",
+      "unit": "witness or unknown",
+      "observation": "Construct a common witness or show incompatibility; pairwise overlap alone is insufficient",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A07",
+    "record_locator": "scientific/composite/attributes.json#/6",
+    "definition": {
+      "id": "C-A07",
+      "bearer": "reuse horizon",
+      "type": "total burden",
+      "domain": "creation, receiving, use, error, inquiry, maintenance, owner effort",
+      "unit": "declared resource vector",
+      "observation": "Measure or state assumptions; do not equate artifact length with owner effort",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  },
+  {
+    "id": "C-A08",
+    "record_locator": "scientific/composite/attributes.json#/7",
+    "definition": {
+      "id": "C-A08",
+      "bearer": "evidence",
+      "type": "support and dependence",
+      "domain": "analytical, empirical, interpretive, unperformed; shared source/evaluator",
+      "unit": "typed provenance",
+      "observation": "Inspect design, actual exposure and scope; role separation is not independent empirical replication",
+      "unknown_behavior": "Missing is UNKNOWN, never zero or a failed test",
+      "currentness": "Version and context bound"
+    },
+    "value_status": "DEFINITION; observed/extracted/assumed values stay separately typed"
+  }
+]

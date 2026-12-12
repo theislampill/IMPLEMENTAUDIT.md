@@ -1,0 +1,326 @@
+{
+  "experiment_kind": "AUTHOR_CONSTRUCTED_FINITE_DISCRIMINATORS",
+  "python": "3.12.16",
+  "inputs_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+  "selection": {
+    "rank_then_filter_no_refill": [],
+    "filter_then_rank": [],
+    "rank_filter_refill": [
+      "r1",
+      "r2"
+    ],
+    "refill_metadata_checks": 5,
+    "prefilter_metadata_checks": 5,
+    "constructive_candidate_methods": [],
+    "adverse_evidence": [],
+    "cheap_direct": [
+      "r1"
+    ],
+    "unknown_retained": [],
+    "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+  },
+  "preservation": [
+    {
+      "projection": "summary",
+      "question": "method_tried",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "summary",
+      "question": "humid_outcome",
+      "determines_on_enumerated_domain": false,
+      "counterexamples": [
+        {
+          "left": "h1",
+          "right": "h2",
+          "answers": [
+            "UNKNOWN",
+            "PASS"
+          ]
+        },
+        {
+          "left": "h1",
+          "right": "h3",
+          "answers": [
+            "UNKNOWN",
+            "FAIL"
+          ]
+        },
+        {
+          "left": "h2",
+          "right": "h3",
+          "answers": [
+            "PASS",
+            "FAIL"
+          ]
+        }
+      ],
+      "domain_size": 3
+    },
+    {
+      "projection": "summary",
+      "question": "historical_author",
+      "determines_on_enumerated_domain": false,
+      "counterexamples": [
+        {
+          "left": "h1",
+          "right": "h2",
+          "answers": [
+            "investigator-1",
+            "investigator-2"
+          ]
+        },
+        {
+          "left": "h1",
+          "right": "h3",
+          "answers": [
+            "investigator-1",
+            "investigator-3"
+          ]
+        },
+        {
+          "left": "h2",
+          "right": "h3",
+          "answers": [
+            "investigator-2",
+            "investigator-3"
+          ]
+        }
+      ],
+      "domain_size": 3
+    },
+    {
+      "projection": "scoped",
+      "question": "method_tried",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "scoped",
+      "question": "humid_outcome",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "scoped",
+      "question": "historical_author",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "full",
+      "question": "method_tried",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "full",
+      "question": "humid_outcome",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    },
+    {
+      "projection": "full",
+      "question": "historical_author",
+      "determines_on_enumerated_domain": true,
+      "counterexamples": [],
+      "domain_size": 3
+    }
+  ],
+  "refresh": [
+    {
+      "edit_id": "e1",
+      "full_recompute": [
+        "B"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": false,
+      "scoped_dependency_result": [
+        "B"
+      ],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e2",
+      "full_recompute": [
+        "B",
+        "C"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": false,
+      "scoped_dependency_trigger": true,
+      "scoped_dependency_result": [
+        "B",
+        "C"
+      ],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e3",
+      "full_recompute": [],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": false,
+      "scoped_dependency_trigger": true,
+      "scoped_dependency_result": [],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e4",
+      "full_recompute": [
+        "B"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": false,
+      "scoped_dependency_result": [
+        "B"
+      ],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e5",
+      "full_recompute": [],
+      "positive_only_trigger": true,
+      "positive_only_result": [],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": true,
+      "scoped_dependency_result": [],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e6",
+      "full_recompute": [
+        "B"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": false,
+      "scoped_dependency_result": [
+        "B"
+      ],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e7",
+      "full_recompute": [],
+      "positive_only_trigger": true,
+      "positive_only_result": [],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": true,
+      "scoped_dependency_result": [],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e8",
+      "full_recompute": [
+        "A",
+        "B"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": false,
+      "scoped_dependency_trigger": true,
+      "scoped_dependency_result": [
+        "A",
+        "B"
+      ],
+      "scoped_dependency_agrees": true
+    },
+    {
+      "edit_id": "e9",
+      "full_recompute": [
+        "B"
+      ],
+      "positive_only_trigger": false,
+      "positive_only_result": [
+        "B"
+      ],
+      "positive_only_agrees": true,
+      "scoped_dependency_trigger": false,
+      "scoped_dependency_result": [
+        "B"
+      ],
+      "scoped_dependency_agrees": true
+    }
+  ],
+  "refresh_equivalence_scope": {
+    "answer_value": "set equality of eligible-method outputs; EXECUTED",
+    "support_identity": "NOT_EVALUATED as paired old/new support equality",
+    "applicability_observation": "NOT_EVALUATED as a separate paired assertion; current scope enters the answer query",
+    "full_workflow_guarantee": "NOT established for receivers requiring support/history equivalence"
+  },
+  "refresh_counts": {
+    "cases": 9,
+    "positive_only_mismatches": 3,
+    "scoped_dependency_mismatches": 0,
+    "positive_only_recomputations": 2,
+    "scoped_dependency_recomputations": 5,
+    "full_recomputations": 9
+  },
+  "semantic_change": {
+    "sha256": "e29c9c180c6279b0b02abd6a1801c7c04082cf486ec027aa13515e4f3884bb6b",
+    "byte_identity_equal": true,
+    "v1_ms": 32,
+    "v2_ms": 64,
+    "v1_meets_limit": true,
+    "v2_meets_limit": false,
+    "limit_ms": 50
+  },
+  "joint_contexts": {
+    "pairwise_intersections": {
+      "DB|IR": [
+        2
+      ],
+      "DB|AR": [
+        1
+      ],
+      "IR|AR": [
+        3
+      ]
+    },
+    "three_way_intersection": [],
+    "all_pairs_nonempty": true
+  },
+  "conjunction_countermodel": {
+    "authentic_record": true,
+    "query_evaluated_correctly": true,
+    "retrieved_relevant_record": true,
+    "representation_understood": true,
+    "external_sensor_miscalibrated": true,
+    "external_claim_true": false
+  },
+  "limits": [
+    "Constructed cases; no empirical superiority, statistical inference or native activation.",
+    "Counters are recomputations/metadata checks, not wall time, tokens or total upkeep.",
+    "Refresh agreement is for enumerated single edits from the baseline, not arbitrary sequences, queries or unknown schema changes.",
+    "Question-relative determination on three histories does not imply an economical or universally sufficient decoder.",
+    "The externally false conjunction assigns the independent sensor-error premise; it demonstrates logical non-entailment, not measured error frequency.",
+    "The reference and triggered recomputations share one query implementation; the comparison tests screening decisions, not independent query correctness.",
+    "The screen requests full recomputation for unknown edit classes, but the fixture mutator rejects unsupported operations; no unknown-operation execution was observed."
+  ]
+}

@@ -1,0 +1,3740 @@
+{
+  "schema": "IMKE-A2-GRAPH-COMPOSITE-RECEIVING-AUDIT-1",
+  "role": "AUTHOR_CONTINUATION_NOT_INDEPENDENT_QUALIFICATION",
+  "source_subject": "IMKE-A2-AUTHOR-20261206-v2",
+  "source_core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "scope": {
+    "required_incident_directions": 14,
+    "directly_dependent_CMP02_directions": 14,
+    "total": 28,
+    "no_target_positive_count": true
+  },
+  "source_receipts": [
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/registry.json",
+      "sha256": "add847013cf4186a37287e6a8dbc58e6c4c81b4ee7082fc5fb8efc5f4d145fe9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/receiving-contracts.json",
+      "sha256": "80716d21422edac16ccbcfdc72ac8ea356ca876f7887b62fce77dadf65ef0934"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/graph_repair/results.json",
+      "sha256": "d191e403423398136513eb351328ea096fd0b2cce275367c73652a48342ac388"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/relations.json",
+      "sha256": "2f97dd0fbbc1259592dbd3b6359f86c2355dcca4526c84d97d3a022c6ee2796b"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/02-MDE-and-Graph-Transformation.md",
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/12-Receiving-Operations.md",
+      "sha256": "b2de325bc02754df3367019256af82def7306f4a379e012ad9f5eea485936bfb"
+    }
+  ],
+  "constructions": [
+    {
+      "id": "GR-CMP-V3-01",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-01",
+        "operation": "Receive actual GX→GY application as H; ask the already supplied D-membership question under HasHost.",
+        "factorization": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "pi": {
+            "GX": true,
+            "GY": true
+          },
+          "q": {
+            "GX": true,
+            "GY": false
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "GX",
+              "right": "GY",
+              "representation": true,
+              "left_answer": true,
+              "right_answer": false
+            }
+          ]
+        }
+      },
+      "covered_direction_ids": [
+        "GTS-01=>CMP-01",
+        "CMP-01=>GTS-01"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-02",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-02",
+        "operation": "Receive the existing two matches and inspect rZ after rY: GX enables rZ, GY does not.",
+        "native_residual_check": {
+          "rY_at_GX": "GY",
+          "rZ_at_GX_enabled": true,
+          "rZ_at_GY_enabled": false
+        },
+        "factorization": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "pi": {
+            "GX": true,
+            "GY": true
+          },
+          "q": {
+            "GX": true,
+            "GY": false
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "GX",
+              "right": "GY",
+              "representation": true,
+              "left_answer": true,
+              "right_answer": false
+            }
+          ]
+        }
+      },
+      "covered_direction_ids": [
+        "GTS-02=>CMP-01",
+        "CMP-01=>GTS-02"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-03",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-03",
+        "operation": "Receive the distinct irreducible endpoints GY/GZ; test exact endpoint-host answer under HasHost.",
+        "factorization": {
+          "H": [
+            "GY",
+            "GZ"
+          ],
+          "pi": {
+            "GY": true,
+            "GZ": true
+          },
+          "q": {
+            "GY": "y",
+            "GZ": "z"
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "GY",
+              "right": "GZ",
+              "representation": true,
+              "left_answer": "y",
+              "right_answer": "z"
+            }
+          ]
+        },
+        "retained_endpoint_refinement": {
+          "H": [
+            "GY",
+            "GZ"
+          ],
+          "pi": {
+            "GY": true,
+            "GZ": false
+          },
+          "q": {
+            "GY": "y",
+            "GZ": "z"
+          },
+          "factors": true,
+          "lost_pairs": []
+        }
+      },
+      "covered_direction_ids": [
+        "GTS-03=>CMP-01",
+        "CMP-01=>GTS-03"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-04",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-04",
+        "operation": "Receive closure-failure witness GX→GY for D={GX}; test domain membership under HasHost.",
+        "selected_domain": [
+          "GX"
+        ],
+        "closure_failure": {
+          "source": "GX",
+          "target": "GY",
+          "source_in_D": true,
+          "target_in_D": false
+        },
+        "factorization": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "pi": {
+            "GX": true,
+            "GY": true
+          },
+          "q": {
+            "GX": true,
+            "GY": false
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "GX",
+              "right": "GY",
+              "representation": true,
+              "left_answer": true,
+              "right_answer": false
+            }
+          ]
+        },
+        "retained_domain_refinement": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "pi": {
+            "GX": true,
+            "GY": false
+          },
+          "q": {
+            "GX": true,
+            "GY": false
+          },
+          "factors": true,
+          "lost_pairs": []
+        }
+      },
+      "covered_direction_ids": [
+        "GTS-04=>CMP-01",
+        "CMP-01=>GTS-04"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-05",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-05",
+        "operation": "Receive the hard-admissible state carrier/flag; test the existing ScoreZero goal.",
+        "factorization": {
+          "H": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "pi": {
+            "XX": true,
+            "XY": true,
+            "YX": true,
+            "YY": true
+          },
+          "q": {
+            "XX": false,
+            "XY": false,
+            "YX": false,
+            "YY": true
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "XX",
+              "right": "YY",
+              "representation": true,
+              "left_answer": false,
+              "right_answer": true
+            },
+            {
+              "left": "XY",
+              "right": "YY",
+              "representation": true,
+              "left_answer": false,
+              "right_answer": true
+            },
+            {
+              "left": "YX",
+              "right": "YY",
+              "representation": true,
+              "left_answer": false,
+              "right_answer": true
+            }
+          ]
+        },
+        "boundary": "The hard-validity abstraction does not preserve the soft goal. It remains a correct hard-validity answer."
+      },
+      "covered_direction_ids": [
+        "GTS-05=>CMP-01",
+        "CMP-01=>GTS-05"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-06",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "source": "GTS-06",
+        "operation": "Receive actual violation values as q on the hard-valid carrier; separately assess score representation for exact endpoint and ScoreZero questions.",
+        "factorization": {
+          "H": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "pi": {
+            "XX": true,
+            "XY": true,
+            "YX": true,
+            "YY": true
+          },
+          "q": {
+            "XX": 2,
+            "XY": 3,
+            "YX": 3,
+            "YY": 0
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "XX",
+              "right": "XY",
+              "representation": true,
+              "left_answer": 2,
+              "right_answer": 3
+            },
+            {
+              "left": "XX",
+              "right": "YX",
+              "representation": true,
+              "left_answer": 2,
+              "right_answer": 3
+            },
+            {
+              "left": "XX",
+              "right": "YY",
+              "representation": true,
+              "left_answer": 2,
+              "right_answer": 0
+            },
+            {
+              "left": "XY",
+              "right": "YY",
+              "representation": true,
+              "left_answer": 3,
+              "right_answer": 0
+            },
+            {
+              "left": "YX",
+              "right": "YY",
+              "representation": true,
+              "left_answer": 3,
+              "right_answer": 0
+            }
+          ]
+        },
+        "score_for_exact_endpoint": {
+          "H": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "pi": {
+            "XX": 2,
+            "XY": 3,
+            "YX": 3,
+            "YY": 0
+          },
+          "q": {
+            "XX": [
+              "X",
+              "X"
+            ],
+            "XY": [
+              "X",
+              "Y"
+            ],
+            "YX": [
+              "Y",
+              "X"
+            ],
+            "YY": [
+              "Y",
+              "Y"
+            ]
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "XY",
+              "right": "YX",
+              "representation": 3,
+              "left_answer": [
+                "X",
+                "Y"
+              ],
+              "right_answer": [
+                "Y",
+                "X"
+              ]
+            }
+          ]
+        },
+        "score_for_zero_goal": {
+          "H": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "pi": {
+            "XX": 2,
+            "XY": 3,
+            "YX": 3,
+            "YY": 0
+          },
+          "q": {
+            "XX": false,
+            "XY": false,
+            "YX": false,
+            "YY": true
+          },
+          "factors": true,
+          "lost_pairs": []
+        },
+        "boundary": "Equal scores preserve ScoreZero but not endpoint identity. Neither test supplies a legal move or proves general strategy optimality.",
+        "score_for_one_step_zero_move": {
+          "H": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "pi": {
+            "XX": 2,
+            "XY": 3,
+            "YX": 3,
+            "YY": 0
+          },
+          "q": {
+            "XX": [],
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ]
+            ],
+            "YX": [
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ],
+            "YY": []
+          },
+          "factors": false,
+          "lost_pairs": [
+            {
+              "left": "XY",
+              "right": "YX",
+              "representation": 3,
+              "left_answer": [
+                [
+                  "moveMethod",
+                  "a",
+                  "X",
+                  "Y"
+                ]
+              ],
+              "right_answer": [
+                [
+                  "moveMethod",
+                  "b",
+                  "X",
+                  "Y"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "covered_direction_ids": [
+        "GTS-06=>CMP-01",
+        "CMP-01=>GTS-06"
+      ]
+    },
+    {
+      "id": "GR-CMP-V3-07",
+      "kind": "ANALYTICAL_PARTIAL_RECEIVING_NOT_FINITE_TGG_EXECUTION",
+      "definition": {
+        "source": "GTS-07",
+        "evidence_mode": "ANALYTICAL_PARTIAL_RECEIVING_NOT_FINITE_TGG_EXECUTION",
+        "source_type": "Source←correspondence→target, integrated language and graph modifications",
+        "carrier": "Any supplied nonempty admitted language L of typed triples (S,C,T), with the exact identity/equality convention fixed.",
+        "pi": "piS(S,C,T)=S",
+        "q": "qT(S,C,T)=T",
+        "derived_condition": "For every z,z' in L, piS(z)=piS(z') implies qT(z)=qT(z'). Equivalently, the S-to-T projection of L is functional.",
+        "necessity": "A reduced target decoder applied to equal source components must return equal targets.",
+        "sufficiency": "If every source fiber has one target, define the reduced target decoder on piS(L) by that target; the condition makes the choice independent of the representative.",
+        "actual_consequence": "The typed-triple framework supplies exact positional maps and turns source-only target reconstruction into a precise functionality obligation. Correspondence variation alone is harmless to this q when T is unchanged.",
+        "particular_language_functionality": "UNKNOWN_NO_PARTICULAR_LANGUAGE_VERDICT_COMPUTED",
+        "remaining": [
+          "A supplied admitted L and its nonempty scope for a particular test",
+          "Chosen equality/task semantics and data availability",
+          "Any actual functionality proof or lost triple pair",
+          "Original generated-rule determinism, purity, tightness, policy and proof-access limits remain separate"
+        ],
+        "reverse": "The same criterion is an information-retention/policy obligation for source-only reconstruction, not a generated synchronization or inverse-law certificate."
+      },
+      "covered_direction_ids": [
+        "GTS-07=>CMP-01",
+        "CMP-01=>GTS-07"
+      ]
+    },
+    {
+      "id": "GR-CMP2-V3-01",
+      "kind": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "definition": {
+        "profile": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+        "action_identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone",
+        "fork_menus": {
+          "GX": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "GY": [],
+          "GZ": []
+        },
+        "fork_endpoint_common": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GY",
+            "GZ"
+          ],
+          "menus": {
+            "GY": [],
+            "GZ": []
+          },
+          "common": []
+        },
+        "fork_source_result_common": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        },
+        "repair_domain_common": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "XX",
+            "XY"
+          ],
+          "menus": {
+            "XX": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ],
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ]
+        },
+        "repair_equal_score_common": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "XY",
+            "YX"
+          ],
+          "menus": {
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ],
+            "YX": [
+              [
+                "moveMethod",
+                "a",
+                "Y",
+                "X"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ]
+          },
+          "common": []
+        },
+        "selected_action_receiving": [
+          {
+            "from": "XX",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YX",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": 1,
+            "leaves_selected_D": true
+          },
+          {
+            "from": "XY",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YY",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": -3,
+            "leaves_selected_D": true
+          }
+        ],
+        "separate_reverse_independence_check": {
+          "first_action": [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          "independently_supplied_second_action": [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ],
+          "a_then_b": "YY",
+          "b_then_a": "YY"
+        },
+        "separate_reverse_join_check": {
+          "left_leg_from_common_action": {
+            "from": "XY",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YY"
+          },
+          "independently_supplied_right_leg": {
+            "from": "YX",
+            "action": [
+              "moveMethod",
+              "b",
+              "X",
+              "Y"
+            ],
+            "to": "YY"
+          },
+          "same_target": true,
+          "persistent_nodes": [
+            "X",
+            "Y",
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "known_empty_vs_absent": {
+          "known_empty_GY": [],
+          "missing_menu_control": {
+            "status": "INCOMPLETE_MISSING_MENU",
+            "H": [
+              "GX",
+              "GY"
+            ],
+            "missing_menus": [
+              "GY"
+            ],
+            "common": null
+          }
+        },
+        "limits": [
+          "No diagnosis Safe menu is imported or invented; weak AB remains outside this graph calculation",
+          "No external safety, authorization or universal improvement inference",
+          "No common immediate ground action does not imply no separate paths to a common endpoint",
+          "No TGG common-action identity/menu was supplied by the positional projection argument"
+        ]
+      },
+      "covered_direction_ids": [
+        "GTS-01=>CMP-02",
+        "GTS-02=>CMP-02",
+        "GTS-03=>CMP-02",
+        "GTS-04=>CMP-02",
+        "GTS-05=>CMP-02",
+        "GTS-06=>CMP-02",
+        "CMP-02=>GTS-01",
+        "CMP-02=>GTS-02",
+        "CMP-02=>GTS-03",
+        "CMP-02=>GTS-04",
+        "CMP-02=>GTS-05",
+        "CMP-02=>GTS-06"
+      ]
+    },
+    {
+      "id": "GR-CMP2-V3-TGG-LIMIT",
+      "kind": "EXAMINED_ACTION_IDENTITY_LIMIT",
+      "definition": "Typed triple projections do not themselves supply a common TGG update action or a matched action menu on a selected candidate population.",
+      "covered_direction_ids": [
+        "GTS-07=>CMP-02",
+        "CMP-02=>GTS-07"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "id": "GTS-01=>CMP-01",
+      "source_id": "GTS-01",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-01"
+      ],
+      "source_operation": "Receive the actual admitted ground rY application GX→GY, with the graph/match/type identities retained.",
+      "actual_source_output": {
+        "derivation": "GX --rY--> GY",
+        "graphs": [
+          "GX",
+          "GY"
+        ]
+      },
+      "interpretation_map": "The rule application supplies the two modeled states H. The already interpreted HasHost and D predicates are evaluated on those same graph IDs.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": "HasHost",
+        "q": "membership in existing D={GX}"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-01",
+        "calculation": {
+          "source": "GTS-01",
+          "operation": "Receive actual GX→GY application as H; ask the already supplied D-membership question under HasHost.",
+          "factorization": {
+            "H": [
+              "GX",
+              "GY"
+            ],
+            "pi": {
+              "GX": true,
+              "GY": true
+            },
+            "q": {
+              "GX": true,
+              "GY": false
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "GX",
+                "right": "GY",
+                "representation": true,
+                "left_answer": true,
+                "right_answer": false
+              }
+            ]
+          }
+        }
+      },
+      "consequence": "HasHost is true at GX and GY, while D-membership is true and false. The actual source/result pair falsifies source-only sufficiency for that question.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive CMP-01’s lost GX/GY pair for the existing HostX/domain predicate.",
+        "consequence": "Reject the insufficient compressed guard: rY applies at GX and not GY. This supplies a required distinction to application screening, not a general DPO admissibility theorem.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-02=>CMP-01",
+      "source_id": "GTS-02",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-02"
+      ],
+      "source_operation": "Inspect the two existing rY/rZ matches at GX and rZ residual applicability after rY produces GY.",
+      "actual_source_output": {
+        "rY_at_GX_result": "GY",
+        "rZ_enabled_before": true,
+        "rZ_enabled_after": false,
+        "shared_deleted_edge": [
+          "m",
+          "host",
+          "x"
+        ]
+      },
+      "interpretation_map": "Residual-enabling truth is the already supplied HostX edge predicate on this fixed typed carrier; both rules preserve all nodes.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": "HasHost",
+        "q": "rZ enabled in the declared two-rule system"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-02",
+        "calculation": {
+          "source": "GTS-02",
+          "operation": "Receive the existing two matches and inspect rZ after rY: GX enables rZ, GY does not.",
+          "native_residual_check": {
+            "rY_at_GX": "GY",
+            "rZ_at_GX_enabled": true,
+            "rZ_at_GY_enabled": false
+          },
+          "factorization": {
+            "H": [
+              "GX",
+              "GY"
+            ],
+            "pi": {
+              "GX": true,
+              "GY": true
+            },
+            "q": {
+              "GX": true,
+              "GY": false
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "GX",
+                "right": "GY",
+                "representation": true,
+                "left_answer": true,
+                "right_answer": false
+              }
+            ]
+          }
+        }
+      },
+      "consequence": "The before/after interference witness gives equal coarse representations and different residual-enabling answers. The missing-match diagnosis is no longer merely a generic relevance claim.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the lost before/after residual-enabling distinction returned by CMP-01.",
+        "consequence": "The interference receiver must retain the deletion/use resource. A HasHost-only summary cannot validate the residual step, while the actual retained edge check shows it disabled.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-03=>CMP-01",
+      "source_id": "GTS-03",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-03",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-03"
+      ],
+      "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+      "actual_source_output": {
+        "source": "GX",
+        "endpoints": [
+          "GY",
+          "GZ"
+        ],
+        "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+      },
+      "interpretation_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+      "target_arguments": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": "HasHost",
+        "q": "exact endpoint host"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-03",
+        "calculation": {
+          "source": "GTS-03",
+          "operation": "Receive the distinct irreducible endpoints GY/GZ; test exact endpoint-host answer under HasHost.",
+          "factorization": {
+            "H": [
+              "GY",
+              "GZ"
+            ],
+            "pi": {
+              "GY": true,
+              "GZ": true
+            },
+            "q": {
+              "GY": "y",
+              "GZ": "z"
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "GY",
+                "right": "GZ",
+                "representation": true,
+                "left_answer": "y",
+                "right_answer": "z"
+              }
+            ]
+          },
+          "retained_endpoint_refinement": {
+            "H": [
+              "GY",
+              "GZ"
+            ],
+            "pi": {
+              "GY": true,
+              "GZ": false
+            },
+            "q": {
+              "GY": "y",
+              "GZ": "z"
+            },
+            "factors": true,
+            "lost_pairs": []
+          }
+        }
+      },
+      "consequence": "GY/GZ are an actual lost pair. The endpoint-host distinction is not recoverable from HasHost, independently of any general quotient-confluence claim.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-03",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive CMP-01’s nonconstant-fiber witness for exact endpoint host.",
+        "consequence": "Reject equality of HasHost as evidence that the two endpoint graphs coincide; retain the host distinction in the join-witness representation. The actual graph nonjoinability argument remains separately supplied.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-04=>CMP-01",
+      "source_id": "GTS-04",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-04",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-04"
+      ],
+      "source_operation": "Receive the existing domain-closure counterexample GX→GY with D={GX}.",
+      "actual_source_output": {
+        "step": [
+          "GX",
+          "GY"
+        ],
+        "D": [
+          "GX"
+        ],
+        "GX_in_D": true,
+        "GY_in_D": false
+      },
+      "interpretation_map": "Restrict the already supplied graph predicates and selected domain to the witness source/result IDs.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": "HasHost",
+        "q": "membership in D"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-04",
+        "calculation": {
+          "source": "GTS-04",
+          "operation": "Receive closure-failure witness GX→GY for D={GX}; test domain membership under HasHost.",
+          "selected_domain": [
+            "GX"
+          ],
+          "closure_failure": {
+            "source": "GX",
+            "target": "GY",
+            "source_in_D": true,
+            "target_in_D": false
+          },
+          "factorization": {
+            "H": [
+              "GX",
+              "GY"
+            ],
+            "pi": {
+              "GX": true,
+              "GY": true
+            },
+            "q": {
+              "GX": true,
+              "GY": false
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "GX",
+                "right": "GY",
+                "representation": true,
+                "left_answer": true,
+                "right_answer": false
+              }
+            ]
+          },
+          "retained_domain_refinement": {
+            "H": [
+              "GX",
+              "GY"
+            ],
+            "pi": {
+              "GX": true,
+              "GY": false
+            },
+            "q": {
+              "GX": true,
+              "GY": false
+            },
+            "factors": true,
+            "lost_pairs": []
+          }
+        }
+      },
+      "consequence": "The closure-failure witness supplies the exact domain-membership distinction lost by HasHost. This source role differs from the fork endpoint witness.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-04",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the lost domain-membership pair and its explicit HostX refinement.",
+        "consequence": "Reject the coarse domain filter that conceals leaving D; retain the actual GX→GY closure-failure witness. No closure or termination proof is fabricated.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-05=>CMP-01",
+      "source_id": "GTS-05",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-05",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-05"
+      ],
+      "source_operation": "Receive the hard-admissible four-state carrier and hard-validity predicate from the constrained typed repair construction.",
+      "actual_source_output": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "HardValid": {
+          "XX": true,
+          "XY": true,
+          "YX": true,
+          "YY": true
+        }
+      },
+      "interpretation_map": "The hard predicate and goal are evaluated on the same existing host assignments; no conversion to fault hypotheses is made.",
+      "target_arguments": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": "HardValid",
+        "q": "existing ScoreZero predicate"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-05",
+        "calculation": {
+          "source": "GTS-05",
+          "operation": "Receive the hard-admissible state carrier/flag; test the existing ScoreZero goal.",
+          "factorization": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "pi": {
+              "XX": true,
+              "XY": true,
+              "YX": true,
+              "YY": true
+            },
+            "q": {
+              "XX": false,
+              "XY": false,
+              "YX": false,
+              "YY": true
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "XX",
+                "right": "YY",
+                "representation": true,
+                "left_answer": false,
+                "right_answer": true
+              },
+              {
+                "left": "XY",
+                "right": "YY",
+                "representation": true,
+                "left_answer": false,
+                "right_answer": true
+              },
+              {
+                "left": "YX",
+                "right": "YY",
+                "representation": true,
+                "left_answer": false,
+                "right_answer": true
+              }
+            ]
+          },
+          "boundary": "The hard-validity abstraction does not preserve the soft goal. It remains a correct hard-validity answer."
+        }
+      },
+      "consequence": "The hard-validity flag loses the distinction between YY and each nonzero-score state. Preserving hard validity therefore does not make that representation sufficient for the supplied progress/goal question.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-05",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the loss of ScoreZero under the HardValid abstraction.",
+        "consequence": "Keep the goal/progress predicate as a separate receiving argument. The actual constrained-rule operation cannot use hard preservation as its success/goal certificate.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-06=>CMP-01",
+      "source_id": "GTS-06",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-06",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-06"
+      ],
+      "source_operation": "Receive the actual anchored-base violation scores, identified endpoints and legal move outputs.",
+      "actual_source_output": {
+        "scores": {
+          "XX": 2,
+          "XY": 3,
+          "YX": 3,
+          "YY": 0
+        },
+        "same_score_endpoints": [
+          "XY",
+          "YX"
+        ]
+      },
+      "interpretation_map": "Every score retains the original host-assignment ID and named objective version. The representation and question choices are explicit existing predicates on that same table.",
+      "target_arguments": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": "HardValid for score answer; supplied score for endpoint and goal questions",
+        "q": "violation score, exact endpoint, or ScoreZero as separately named"
+      },
+      "independent_supplied_arguments": [
+        "The named representation and question not produced by this source remain supplied by the cited current graph-predicate/repair records.",
+        "CMP-01 elementary factorization operation."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-06",
+        "calculation": {
+          "source": "GTS-06",
+          "operation": "Receive actual violation values as q on the hard-valid carrier; separately assess score representation for exact endpoint and ScoreZero questions.",
+          "factorization": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "pi": {
+              "XX": true,
+              "XY": true,
+              "YX": true,
+              "YY": true
+            },
+            "q": {
+              "XX": 2,
+              "XY": 3,
+              "YX": 3,
+              "YY": 0
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "XX",
+                "right": "XY",
+                "representation": true,
+                "left_answer": 2,
+                "right_answer": 3
+              },
+              {
+                "left": "XX",
+                "right": "YX",
+                "representation": true,
+                "left_answer": 2,
+                "right_answer": 3
+              },
+              {
+                "left": "XX",
+                "right": "YY",
+                "representation": true,
+                "left_answer": 2,
+                "right_answer": 0
+              },
+              {
+                "left": "XY",
+                "right": "YY",
+                "representation": true,
+                "left_answer": 3,
+                "right_answer": 0
+              },
+              {
+                "left": "YX",
+                "right": "YY",
+                "representation": true,
+                "left_answer": 3,
+                "right_answer": 0
+              }
+            ]
+          },
+          "score_for_exact_endpoint": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "pi": {
+              "XX": 2,
+              "XY": 3,
+              "YX": 3,
+              "YY": 0
+            },
+            "q": {
+              "XX": [
+                "X",
+                "X"
+              ],
+              "XY": [
+                "X",
+                "Y"
+              ],
+              "YX": [
+                "Y",
+                "X"
+              ],
+              "YY": [
+                "Y",
+                "Y"
+              ]
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "XY",
+                "right": "YX",
+                "representation": 3,
+                "left_answer": [
+                  "X",
+                  "Y"
+                ],
+                "right_answer": [
+                  "Y",
+                  "X"
+                ]
+              }
+            ]
+          },
+          "score_for_zero_goal": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "pi": {
+              "XX": 2,
+              "XY": 3,
+              "YX": 3,
+              "YY": 0
+            },
+            "q": {
+              "XX": false,
+              "XY": false,
+              "YX": false,
+              "YY": true
+            },
+            "factors": true,
+            "lost_pairs": []
+          },
+          "boundary": "Equal scores preserve ScoreZero but not endpoint identity. Neither test supplies a legal move or proves general strategy optimality.",
+          "score_for_one_step_zero_move": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "pi": {
+              "XX": 2,
+              "XY": 3,
+              "YX": 3,
+              "YY": 0
+            },
+            "q": {
+              "XX": [],
+              "XY": [
+                [
+                  "moveMethod",
+                  "a",
+                  "X",
+                  "Y"
+                ]
+              ],
+              "YX": [
+                [
+                  "moveMethod",
+                  "b",
+                  "X",
+                  "Y"
+                ]
+              ],
+              "YY": []
+            },
+            "factors": false,
+            "lost_pairs": [
+              {
+                "left": "XY",
+                "right": "YX",
+                "representation": 3,
+                "left_answer": [
+                  [
+                    "moveMethod",
+                    "a",
+                    "X",
+                    "Y"
+                  ]
+                ],
+                "right_answer": [
+                  [
+                    "moveMethod",
+                    "b",
+                    "X",
+                    "Y"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "consequence": "The hard flag does not preserve the score; score preserves ScoreZero but loses endpoint identity and the one-step zero-move answer on XY/YX. This is a question-specific receiving calculation, not a strategy-superiority result.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Arbitrary graph quotient behavior, external fault/ontology meanings, general reachability and graph theorem transfer.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-06",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the score-fiber tests for exact endpoint identity, the actual zero-reaching move, and ScoreZero.",
+        "consequence": "Reject score-only state reuse for the named match-selection question while retaining the score-only zero-goal decoder. Local ranking, path policy, global optimum and external quality remain distinct.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-01",
+      "source_id": "CMP-01",
+      "target_id": "GTS-01",
+      "reverse_id": "GTS-01=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-01"
+      ],
+      "source_operation": "Receive CMP-01’s lost GX/GY pair for the existing HostX/domain predicate.",
+      "actual_source_output": {
+        "lost_pair": [
+          "GX",
+          "GY"
+        ],
+        "same_HasHost": true,
+        "required_answers": [
+          true,
+          false
+        ]
+      },
+      "interpretation_map": "On these fixed typed states the rY L-edge condition and D-membership are the same HostX predicate. Retain it instead of treating HasHost as an applicability test.",
+      "target_arguments": {
+        "rule": "rY",
+        "host_candidates": [
+          "GX",
+          "GY"
+        ],
+        "proposed_summary": "HasHost",
+        "required_guard": "host(m,x) exists"
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-01",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "Reject the insufficient compressed guard: rY applies at GX and not GY. This supplies a required distinction to application screening, not a general DPO admissibility theorem.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-01=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the actual admitted ground rY application GX→GY, with the graph/match/type identities retained.",
+        "consequence": "HasHost is true at GX and GY, while D-membership is true and false. The actual source/result pair falsifies source-only sufficiency for that question.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-02",
+      "source_id": "CMP-01",
+      "target_id": "GTS-02",
+      "reverse_id": "GTS-02=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-02"
+      ],
+      "source_operation": "Receive the lost before/after residual-enabling distinction returned by CMP-01.",
+      "actual_source_output": {
+        "lost_pair": [
+          "GX",
+          "GY"
+        ],
+        "q": "rZ enabled",
+        "q_values": [
+          true,
+          false
+        ]
+      },
+      "interpretation_map": "The lost answer identifies the actual edge predicate needed by residual applicability; this is an identity map on the existing graph states and rule matches.",
+      "target_arguments": {
+        "matches": [
+          "rY at GX",
+          "rZ at GX"
+        ],
+        "after_first": "GY",
+        "required_resource": [
+          "m",
+          "host",
+          "x"
+        ]
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-02",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "The interference receiver must retain the deletion/use resource. A HasHost-only summary cannot validate the residual step, while the actual retained edge check shows it disabled.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-02=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Inspect the two existing rY/rZ matches at GX and rZ residual applicability after rY produces GY.",
+        "consequence": "The before/after interference witness gives equal coarse representations and different residual-enabling answers. The missing-match diagnosis is no longer merely a generic relevance claim.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-03",
+      "source_id": "CMP-01",
+      "target_id": "GTS-03",
+      "reverse_id": "GTS-03=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-03"
+      ],
+      "source_operation": "Receive CMP-01’s nonconstant-fiber witness for exact endpoint host.",
+      "actual_source_output": {
+        "lost_pair": [
+          "GY",
+          "GZ"
+        ],
+        "q_values": [
+          "y",
+          "z"
+        ],
+        "refined_predicate": "HostY on this two-state carrier"
+      },
+      "interpretation_map": "The endpoints are the existing join-analysis objects. Their type-distinct host attachments are not erased by a proposed reduced endpoint comparison.",
+      "target_arguments": {
+        "critical_fork_endpoints": [
+          "GY",
+          "GZ"
+        ],
+        "proposed_endpoint_encoding": "HasHost",
+        "required_observation": "typed host endpoint"
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-03",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "Reject equality of HasHost as evidence that the two endpoint graphs coincide; retain the host distinction in the join-witness representation. The actual graph nonjoinability argument remains separately supplied.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-03=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+        "consequence": "GY/GZ are an actual lost pair. The endpoint-host distinction is not recoverable from HasHost, independently of any general quotient-confluence claim.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-04",
+      "source_id": "CMP-01",
+      "target_id": "GTS-04",
+      "reverse_id": "GTS-04=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-04"
+      ],
+      "source_operation": "Receive the lost domain-membership pair and its explicit HostX refinement.",
+      "actual_source_output": {
+        "lost_pair": [
+          "GX",
+          "GY"
+        ],
+        "D_membership": [
+          true,
+          false
+        ],
+        "refinement": "HostX"
+      },
+      "interpretation_map": "Map CMP-01’s q back to the exact existing domain predicate, using the same state IDs.",
+      "target_arguments": {
+        "D": [
+          "GX"
+        ],
+        "transition": [
+          "GX",
+          "GY"
+        ],
+        "proposed_domain_encoding": "HasHost",
+        "corrected_filter": "HostX"
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-04",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "Reject the coarse domain filter that conceals leaving D; retain the actual GX→GY closure-failure witness. No closure or termination proof is fabricated.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-04=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the existing domain-closure counterexample GX→GY with D={GX}.",
+        "consequence": "The closure-failure witness supplies the exact domain-membership distinction lost by HasHost. This source role differs from the fork endpoint witness.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-05",
+      "source_id": "CMP-01",
+      "target_id": "GTS-05",
+      "reverse_id": "GTS-05=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-05"
+      ],
+      "source_operation": "Receive the loss of ScoreZero under the HardValid abstraction.",
+      "actual_source_output": {
+        "zero_state": "YY",
+        "nonzero_states": [
+          "XX",
+          "XY",
+          "YX"
+        ],
+        "all_hard_valid": true
+      },
+      "interpretation_map": "The returned lost pairs identify which existing goal answers cannot be replaced by the hard-validity flag.",
+      "target_arguments": {
+        "constrained_state_population": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "hard_question": "HardValid",
+        "progress_question": "ScoreZero"
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-05",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "Keep the goal/progress predicate as a separate receiving argument. The actual constrained-rule operation cannot use hard preservation as its success/goal certificate.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-05=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the hard-admissible four-state carrier and hard-validity predicate from the constrained typed repair construction.",
+        "consequence": "The hard-validity flag loses the distinction between YY and each nonzero-score state. Preserving hard validity therefore does not make that representation sufficient for the supplied progress/goal question.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-06",
+      "source_id": "CMP-01",
+      "target_id": "GTS-06",
+      "reverse_id": "GTS-06=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-06"
+      ],
+      "source_operation": "Receive the score-fiber tests for exact endpoint identity, the actual zero-reaching move, and ScoreZero.",
+      "actual_source_output": {
+        "score_fiber": [
+          "XY",
+          "YX"
+        ],
+        "score": 3,
+        "zero_moves": [
+          [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ]
+        ],
+        "ScoreZero_decoder": "score == 0"
+      },
+      "interpretation_map": "The lost endpoint/move pair maps directly to the original candidate-match IDs; it is not a claim that every use of the score is inadequate.",
+      "target_arguments": {
+        "candidate_state_representation": "violation score alone",
+        "required_match_question": "which actual ground move reaches YY in one step",
+        "retained_host_identity": "a and b host assignments"
+      },
+      "independent_supplied_arguments": [
+        "The original graph/rule/profile, exact predicate meanings and target-specific checks.",
+        "A lost distinction does not itself prove the whole target predicate."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-06",
+        "receiving_use": "Apply the returned concrete distinction/refinement to the named graph input check."
+      },
+      "consequence": "Reject score-only state reuse for the named match-selection question while retaining the score-only zero-goal decoder. Local ranking, path policy, global optimum and external quality remain distinct.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General correctness of a graph engine, quotient rewriting, all join/closure/progress premises or global strategy behavior.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-06=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the actual anchored-base violation scores, identified endpoints and legal move outputs.",
+        "consequence": "The hard flag does not preserve the score; score preserves ScoreZero but loses endpoint identity and the one-step zero-move answer on XY/YX. This is a question-specific receiving calculation, not a strategy-superiority result.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-07=>CMP-01",
+      "source_id": "GTS-07",
+      "target_id": "CMP-01",
+      "reverse_id": "CMP-01=>GTS-07",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-07"
+      ],
+      "source_operation": "Receive the typed source←correspondence→target structure and generated-language semantics already defined by PRO-GTS-06.",
+      "actual_source_output": {
+        "native_structure": "z=(S,C,T)",
+        "source_projection": "piS(z)=S",
+        "target_projection": "qT(z)=T",
+        "language": "L: the admitted triple language"
+      },
+      "interpretation_map": "The projections select existing typed components. They require no invented graph-to-fault or ontology meaning adapter.",
+      "target_arguments": {
+        "H": "any supplied nonempty admitted L",
+        "pi": "piS",
+        "q": "qT when exact target-component reconstruction is the task"
+      },
+      "independent_supplied_arguments": [
+        "The particular admitted L, its nonempty/coverage conditions, and chosen equality/identity convention.",
+        "A particular functionality proof or actual counterexample pair is not supplied by the map alone."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-07",
+        "derived_condition": "For every z,z' in L, piS(z)=piS(z') implies qT(z)=qT(z'). Equivalently, the S-to-T projection of L is functional.",
+        "proof": [
+          "A reduced target decoder applied to equal source components must return equal targets.",
+          "If every source fiber has one target, define the reduced target decoder on piS(L) by that target; the condition makes the choice independent of the representative."
+        ]
+      },
+      "consequence": "A genuine positional representation input is received. Source-only exact target reconstruction is reduced to the precise functionality condition of the projected consistency relation; no particular language verdict is claimed.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "PRO-GTS-06",
+        "SRC-GTS-10",
+        "reports/02-MDE-and-Graph-Transformation.md#GTS-07"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Functionality of a particular unprovided triple language.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Generated-rule correctness/inverse laws and inaccessible full proof obligations.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "ANALYTICAL_PARTIAL_RECEIVING",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-01=>GTS-07",
+        "status": "MATERIAL_RELATION",
+        "operation": "Derive the exact source-fiber condition for the selected source-only target reconstruction question.",
+        "consequence": "Constrain a proposed source-only reconstruction contract without promoting it to a synchronization, bijectivity or inverse-law proof.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-01=>GTS-07",
+      "source_id": "CMP-01",
+      "target_id": "GTS-07",
+      "reverse_id": "GTS-07=>CMP-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP-V3-07"
+      ],
+      "source_operation": "Derive the exact source-fiber condition for the selected source-only target reconstruction question.",
+      "actual_source_output": {
+        "obligation": "For every z,z' in L, piS(z)=piS(z') implies qT(z)=qT(z'). Equivalently, the S-to-T projection of L is functional.",
+        "evidence_mode": "conditional analytical result; no finite TGG pass/fail verdict"
+      },
+      "interpretation_map": "Interpret source-fiber constancy as an information-retention/reconstruction obligation on the same typed-triple language, with correspondence and target-exclusive data distinguished.",
+      "target_arguments": {
+        "target_question": "Can the entire selected target component be reconstructed from S alone?",
+        "policy_input": "Require target equality throughout each admitted source fiber; otherwise retain target information or a policy/input that selects it."
+      },
+      "independent_supplied_arguments": [
+        "Particular L and any actual lost pair or functionality proof.",
+        "The original generated synchronization rules and all determinism/purity/tightness/policy conditions."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP01_receiving/GR-CMP-V3-07",
+        "analytic_check": "If target variation remains in a source fiber, a source-only decoder cannot exist; varying only C with fixed T does not defeat this q."
+      },
+      "consequence": "Constrain a proposed source-only reconstruction contract without promoting it to a synchronization, bijectivity or inverse-law proof.",
+      "independent_premises": [
+        "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+        "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+        "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+      ],
+      "evidence": [
+        "PRO-GTS-06",
+        "SRC-GTS-10",
+        "reports/02-MDE-and-Graph-Transformation.md#GTS-07"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Whether any particular synchronization meets its native laws.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "A concrete language’s target determinacy or external meaning.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "ANALYTICAL_PARTIAL_RECEIVING",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-07=>CMP-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Receive the typed source←correspondence→target structure and generated-language semantics already defined by PRO-GTS-06.",
+        "consequence": "A genuine positional representation input is received. Source-only exact target reconstruction is reduced to the precise functionality condition of the projected consistency relation; no particular language verdict is claimed.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-01=>CMP-02",
+      "source_id": "GTS-01",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-01",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Actual GX→GY source/result graphs",
+      "actual_source_output": {
+        "H": [
+          "GX",
+          "GY"
+        ]
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "Safe": {
+          "GX": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "GY": []
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/fork_source_result_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        }
+      },
+      "consequence": "The existing rule source/result population is a valid H input. Its complete two-rule legal menus have no common step.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-01",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Supplies an actual candidate rule/match to the application receiver; the target checks produce YX/YY and retain the hard-validity profile.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-02=>CMP-02",
+      "source_id": "GTS-02",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Actual before/after residual applicability of rZ around rY",
+      "actual_source_output": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "rZ_enabled": [
+          true,
+          false
+        ]
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "Safe": {
+          "GX": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "GY": []
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/fork_source_result_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        }
+      },
+      "consequence": "Residual rule loss changes the relevant menu. There is no one named ground step enabled at both received states.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Both already supplied paths reach YY with the same persistent identities. This is the scoped residual comparison, not a theorem about all edits.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-03=>CMP-02",
+      "source_id": "GTS-03",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-03",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Actual competing irreducible endpoints GY/GZ",
+      "actual_source_output": {
+        "H": [
+          "GY",
+          "GZ"
+        ]
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "Safe": {
+          "GY": [],
+          "GZ": []
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/fork_endpoint_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GY",
+            "GZ"
+          ],
+          "menus": {
+            "GY": [],
+            "GZ": []
+          },
+          "common": []
+        }
+      },
+      "consequence": "The complete declared two-rule system supplies known empty endpoint menus. The common legal-step set is empty, not incomplete.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-03",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Supplies a real candidate join leg. Receiving also establishes why the empty common-immediate-action intersection on {XY,YX} is not a nonjoinability certificate. No arbitrary critical-pair theorem is imported.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-04=>CMP-02",
+      "source_id": "GTS-04",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-04",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Actual domain-closure source/result witness GX→GY",
+      "actual_source_output": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "D": [
+          "GX"
+        ]
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "Safe": {
+          "GX": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "GY": []
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/fork_source_result_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        }
+      },
+      "consequence": "The received domain-exit pair changes the candidate carrier to include a terminal state; the actual menu intersection is empty.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-REL-V2-03",
+        "experiments/receiving_operations/results.json#/fca_graph",
+        "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-04",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Returns concrete closure counterexamples for this declared D. A common legal step need not preserve the selected input domain.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-05=>CMP-02",
+      "source_id": "GTS-05",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-05",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "MATERIAL_RELATION",
+      "old_contract_ids": [
+        "REL-V2-CMP02"
+      ],
+      "old_block_id": "BLOCK-V2-0006",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "The named hard-valid legal step menu on the existing Host_a_X carrier",
+      "actual_source_output": {
+        "H": [
+          "XX",
+          "XY"
+        ],
+        "acceptable_action": "declared legal hard-preserving ground step"
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "XX",
+          "XY"
+        ],
+        "Safe": {
+          "XX": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            [
+              "moveMethod",
+              "b",
+              "X",
+              "Y"
+            ]
+          ],
+          "XY": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            [
+              "moveMethod",
+              "b",
+              "Y",
+              "X"
+            ]
+          ]
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/repair_domain_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "XX",
+            "XY"
+          ],
+          "menus": {
+            "XX": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ],
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ]
+        }
+      },
+      "consequence": "The actual hard-restricted menus intersect at moveMethod(a,X,Y). This preserves a scoped useful input without identifying physical acceptability or goal achievement.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "This is a same-carrier dependency of the newly received graph population/question. Existing GTS05/06 positives are retained with their actual graph menus, not the unrelated fault-menu contract.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-05",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Both transitions preserve the hard requirements; +1 and −3 deltas distinguish hard admissibility from uniform improvement.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-06=>CMP-02",
+      "source_id": "GTS-06",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-06",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "MATERIAL_RELATION",
+      "old_contract_ids": [
+        "REL-V2-CMP02"
+      ],
+      "old_block_id": "BLOCK-V2-0006",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "The actual graph state/score and legal-action records, including the equal-score pair",
+      "actual_source_output": {
+        "H": [
+          "XY",
+          "YX"
+        ],
+        "score": 3
+      },
+      "interpretation_map": "Identity on the named persistent graph IDs. Acceptability means only FORMAL_LEGAL_STEP; the entire enabled-rule/match menu is derived from the shipped rules/one-step output.",
+      "target_arguments": {
+        "H": [
+          "XY",
+          "YX"
+        ],
+        "Safe": {
+          "XY": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            [
+              "moveMethod",
+              "b",
+              "Y",
+              "X"
+            ]
+          ],
+          "YX": [
+            [
+              "moveMethod",
+              "a",
+              "Y",
+              "X"
+            ],
+            [
+              "moveMethod",
+              "b",
+              "X",
+              "Y"
+            ]
+          ]
+        },
+        "action_class": "one declared legal ground rewrite"
+      },
+      "independent_supplied_arguments": [
+        "The existing complete two-rule or anchored-base one-step relation supplies the menus, independently of the source’s other theorem conclusions.",
+        "No diagnosis menu, external safety or utility is supplied."
+      ],
+      "receiving_calculation": {
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency/repair_equal_score_common",
+        "value": {
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "H": [
+            "XY",
+            "YX"
+          ],
+          "menus": {
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ],
+            "YX": [
+              [
+                "moveMethod",
+                "a",
+                "Y",
+                "X"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ]
+          },
+          "common": []
+        }
+      },
+      "consequence": "Equal scalar scores do not supply a common immediate ground action. Distinct source-specific zero-reaching moves remain available and their endpoint is the same YY.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "A common real-world fault intervention or external safety.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Common optimal progress under every state; broader reachability/strategy claims.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "This is a same-carrier dependency of the newly received graph population/question. Existing GTS05/06 positives are retained with their actual graph menus, not the unrelated fault-menu contract.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-06",
+        "status": "MATERIAL_RELATION",
+        "operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+        "consequence": "Supplies a candidate to score and exposes state-dependent +1/−3 effects. No probabilities, expected improvement or new exact-optimizer advantage are invented.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-01",
+      "source_id": "CMP-02",
+      "target_id": "GTS-01",
+      "reverse_id": "GTS-01=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "candidate_ground_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "source_carrier": [
+          "XX",
+          "XY"
+        ]
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "rule": "moveMethod",
+        "matches": "a at X, target Y, in each named host"
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Apply the selected common action separately to XX and XY using their actual matches.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": [
+          {
+            "from": "XX",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YX",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": 1,
+            "leaves_selected_D": true
+          },
+          {
+            "from": "XY",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YY",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": -3,
+            "leaves_selected_D": true
+          }
+        ]
+      },
+      "consequence": "Supplies an actual candidate rule/match to the application receiver; the target checks produce YX/YY and retain the hard-validity profile.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-01=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Actual GX→GY source/result graphs",
+        "consequence": "The existing rule source/result population is a valid H input. Its complete two-rule legal menus have no common step.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-02",
+      "source_id": "CMP-02",
+      "target_id": "GTS-02",
+      "reverse_id": "GTS-02=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "selected_first_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ]
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "initial_state": "XX",
+        "second_action": [
+          "moveMethod",
+          "b",
+          "X",
+          "Y"
+        ]
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Use the selected common action as one actual candidate in the existing two-step residual-independence check; the other action is independently supplied.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": {
+          "first_action": [
+            "moveMethod",
+            "a",
+            "X",
+            "Y"
+          ],
+          "independently_supplied_second_action": [
+            "moveMethod",
+            "b",
+            "X",
+            "Y"
+          ],
+          "a_then_b": "YY",
+          "b_then_a": "YY"
+        }
+      },
+      "consequence": "Both already supplied paths reach YY with the same persistent identities. This is the scoped residual comparison, not a theorem about all edits.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-02=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Actual before/after residual applicability of rZ around rY",
+        "consequence": "Residual rule loss changes the relevant menu. There is no one named ground step enabled at both received states.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-03",
+      "source_id": "CMP-02",
+      "target_id": "GTS-03",
+      "reverse_id": "GTS-03=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "selected_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "applicable_at_join_endpoint": "XY"
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "independent_move_fork": "XX→XY and XX→YX",
+        "left_join_leg": "XY→YY using selected action",
+        "independent_right_join_leg": "YX→YY using moveMethod(b,X,Y)"
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Restrict the selected action to the compatible existing endpoint XY, then compare its result with the independently supplied other join leg. All five persistent nodes are retained.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": {
+          "left_leg_from_common_action": {
+            "from": "XY",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YY"
+          },
+          "independently_supplied_right_leg": {
+            "from": "YX",
+            "action": [
+              "moveMethod",
+              "b",
+              "X",
+              "Y"
+            ],
+            "to": "YY"
+          },
+          "same_target": true,
+          "persistent_nodes": [
+            "X",
+            "Y",
+            "a",
+            "b",
+            "c"
+          ]
+        }
+      },
+      "consequence": "Supplies a real candidate join leg. Receiving also establishes why the empty common-immediate-action intersection on {XY,YX} is not a nonjoinability certificate. No arbitrary critical-pair theorem is imported.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-03=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Actual competing irreducible endpoints GY/GZ",
+        "consequence": "The complete declared two-rule system supplies known empty endpoint menus. The common legal-step set is empty, not incomplete.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-04",
+      "source_id": "CMP-02",
+      "target_id": "GTS-04",
+      "reverse_id": "GTS-04=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "old_contract_ids": [
+        "REL-V2-NEGATIVE"
+      ],
+      "old_block_id": "BLOCK-V2-0035",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "selected_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "selected_domain": [
+          "XX",
+          "XY"
+        ]
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "D": "existing Host_a_X extent {XX,XY}",
+        "successors": [
+          "YX",
+          "YY"
+        ]
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Apply the selected common action and test the original domain predicate on each actual result.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": [
+          {
+            "from": "XX",
+            "to": "YX",
+            "leaves_D": true
+          },
+          {
+            "from": "XY",
+            "to": "YY",
+            "leaves_D": true
+          }
+        ]
+      },
+      "consequence": "Returns concrete closure counterexamples for this declared D. A common legal step need not preserve the selected input domain.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-04=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "Actual domain-closure source/result witness GX→GY",
+        "consequence": "The received domain-exit pair changes the candidate carrier to include a terminal state; the actual menu intersection is empty.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-05",
+      "source_id": "CMP-02",
+      "target_id": "GTS-05",
+      "reverse_id": "GTS-05=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "selected_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "H": [
+          "XX",
+          "XY"
+        ]
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "hard_requirements": "unique hosting and fixedHost(c,Y)",
+        "progress_question": "the same versioned violation objective"
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Receive the common action as the candidate constrained step, check the supplied hard-valid flags and keep the progress deltas separate.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": [
+          {
+            "from": "XX",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YX",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": 1,
+            "leaves_selected_D": true
+          },
+          {
+            "from": "XY",
+            "action": [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ],
+            "to": "YY",
+            "hard_valid_before": true,
+            "hard_valid_after": true,
+            "delta": -3,
+            "leaves_selected_D": true
+          }
+        ]
+      },
+      "consequence": "Both transitions preserve the hard requirements; +1 and −3 deltas distinguish hard admissibility from uniform improvement.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-05=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "The named hard-valid legal step menu on the existing Host_a_X carrier",
+        "consequence": "The actual hard-restricted menus intersect at moveMethod(a,X,Y). This preserves a scoped useful input without identifying physical acceptability or goal achievement.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-06",
+      "source_id": "CMP-02",
+      "target_id": "GTS-06",
+      "reverse_id": "GTS-06=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "MATERIAL_RELATION",
+      "old_contract_ids": [
+        "REL-V2-CMP02"
+      ],
+      "old_block_id": "BLOCK-V2-0006",
+      "proposed_status": "MATERIAL_RELATION",
+      "construction_ids": [
+        "GR-CMP2-V3-01"
+      ],
+      "source_operation": "Intersect the already supplied formal legal-step menus over {XX,XY}; return moveMethod(a,X,Y) with its domain and action identity.",
+      "actual_source_output": {
+        "selected_action": [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        "H": [
+          "XX",
+          "XY"
+        ]
+      },
+      "interpretation_map": "Identity on the action tuple and persistent nodes. The receiver binds it only at a state where the actual match is present.",
+      "target_arguments": {
+        "candidate_action": "the selected ground move",
+        "state_specific_scoring": "existing versioned objective"
+      },
+      "independent_supplied_arguments": [
+        "The original typed graph, rule, hard conditions and versioned score.",
+        "Any other join/commutation leg and target theorem premise is independently supplied, not implied by common acceptability."
+      ],
+      "receiving_calculation": {
+        "operation": "Evaluate the same actual candidate action against the two existing state-score records.",
+        "result": "experiments/composite_receiving/graph/results.json#/CMP02_dependency",
+        "value": [
+          {
+            "from": "XX",
+            "to": "YX",
+            "delta": 1
+          },
+          {
+            "from": "XY",
+            "to": "YY",
+            "delta": -3
+          }
+        ]
+      },
+      "consequence": "Supplies a candidate to score and exposes state-dependent +1/−3 effects. No probabilities, expected improvement or new exact-optimizer advantage are invented.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "CASE-GTS-V2-01",
+        "CASE-FCA-V2-04",
+        "experiments/graph_repair/results.json#/variants/0",
+        "experiments/fca_basis/results.json#/graph_port"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "General graph-engine, theorem or real-world intervention correctness.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        {
+          "claim": "Uniform improvement or preservation of an arbitrary domain.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "EXISTING_OPERATION_RECEIVED_WITH_A_SEPARATE_REVERSE_JUDGMENT",
+      "reason": "The specified source output is consumed by the actual receiver calculation. The former generic missing-map/negative fallback omitted this operation; the source is not required to establish the whole target.",
+      "evidence_mode": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-06=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "operation": "The actual graph state/score and legal-action records, including the equal-score pair",
+        "consequence": "Equal scalar scores do not supply a common immediate ground action. Distinct source-specific zero-reaching moves remain available and their endpoint is the same YY.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "GTS-07=>CMP-02",
+      "source_id": "GTS-07",
+      "target_id": "CMP-02",
+      "reverse_id": "CMP-02=>GTS-07",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "construction_ids": [
+        "GR-CMP2-V3-TGG-LIMIT"
+      ],
+      "source_operation": "Receive the typed-triple positional projection argument and screen its actual scope for a common-action use.",
+      "actual_source_output": {
+        "available": "typed source/correspondence/target positions and conditional reconstruction criterion",
+        "not_supplied": "a particular TGG action population with match/persistent-identity equivalence across the candidate triples"
+      },
+      "interpretation_map": "No action-identity or menu interpretation is inferred from the positional projection of a triple. The two finite ground graph-action contexts have different native objects from a TGG update.",
+      "target_arguments": {
+        "requested": "live triple population plus same-action interpretation and acceptable update menus, or a TGG modification/match supplied by a common-action result"
+      },
+      "independent_supplied_arguments": [
+        "An actual selected action carrier and operational update/match interpretation, not only graph-component projections."
+      ],
+      "receiving_calculation": {
+        "status": "NO_COMMON_ACTION_MAP_SUPPLIED_BY_THE_RECEIVED_PROJECTION",
+        "finite_TGG_execution": false
+      },
+      "consequence": "Retain the precise action-mapping gap. This exclusion does not undo the supported GTS07↔CMP01 positional reconstruction operation.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "PRO-GTS-06",
+        "SRC-GTS-10"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Common TGG update across an unspecified candidate population.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "RETAINED_SCOPED_HYPOTHESIS_WITH_PRECISE_MISSING_OPERAND",
+      "reason": "The absent operand is the common action/update identity and menu relation. It is not missing full synchronization proof, absence of a finite worked triple, or a demand that the source prove the whole receiver.",
+      "evidence_mode": "EXAMINED_ACTION_IDENTITY_LIMIT",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "CMP-02=>GTS-07",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "operation": "Receive the typed-triple positional projection argument and screen its actual scope for a common-action use.",
+        "consequence": "Retain the precise action-mapping gap. This exclusion does not undo the supported GTS07↔CMP01 positional reconstruction operation.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    },
+    {
+      "id": "CMP-02=>GTS-07",
+      "source_id": "CMP-02",
+      "target_id": "GTS-07",
+      "reverse_id": "GTS-07=>CMP-02",
+      "old_subject": "IMKE-A2-AUTHOR-20261206-v2",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "old_contract_ids": [
+        "REL-V2-HYPOTHESIS"
+      ],
+      "old_block_id": "BLOCK-V2-0028",
+      "proposed_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "construction_ids": [
+        "GR-CMP2-V3-TGG-LIMIT"
+      ],
+      "source_operation": "Receive the typed-triple positional projection argument and screen its actual scope for a common-action use.",
+      "actual_source_output": {
+        "available": "typed source/correspondence/target positions and conditional reconstruction criterion",
+        "not_supplied": "a particular TGG action population with match/persistent-identity equivalence across the candidate triples"
+      },
+      "interpretation_map": "No action-identity or menu interpretation is inferred from the positional projection of a triple. The two finite ground graph-action contexts have different native objects from a TGG update.",
+      "target_arguments": {
+        "requested": "live triple population plus same-action interpretation and acceptable update menus, or a TGG modification/match supplied by a common-action result"
+      },
+      "independent_supplied_arguments": [
+        "An actual selected action carrier and operational update/match interpretation, not only graph-component projections."
+      ],
+      "receiving_calculation": {
+        "status": "NO_COMMON_ACTION_MAP_SUPPLIED_BY_THE_RECEIVED_PROJECTION",
+        "finite_TGG_execution": false
+      },
+      "consequence": "Retain the precise action-mapping gap. This exclusion does not undo the supported GTS07↔CMP01 positional reconstruction operation.",
+      "independent_premises": [
+        "The modeled task is one formal legal step on the named graph carrier, not physical repair or a fault-state action menu.",
+        "Action equality is rule ID plus persistent method, old host and target host IDs; the input graph version is fixed.",
+        "Known empty legal menus and absent menus are different; no missing menu is silently filled.",
+        "Other target premises and source-specific theorem conditions remain separate."
+      ],
+      "evidence": [
+        "PRO-GTS-06",
+        "SRC-GTS-10"
+      ],
+      "stronger_unresolved": [
+        {
+          "claim": "Common TGG update across an unspecified candidate population.",
+          "status": "UNRESOLVED_AFTER_EXAMINATION"
+        }
+      ],
+      "disposition": "RETAINED_SCOPED_HYPOTHESIS_WITH_PRECISE_MISSING_OPERAND",
+      "reason": "The absent operand is the common action/update identity and menu relation. It is not missing full synchronization proof, absence of a finite worked triple, or a demand that the source prove the whole receiver.",
+      "evidence_mode": "EXAMINED_ACTION_IDENTITY_LIMIT",
+      "review_status": "AUTHOR_DISPOSITION_FOR_BOTH_FUNCTIONS_AFFECTED_RECEIVING_NOT_INDEPENDENT_QUALIFICATION",
+      "reverse_judgment": {
+        "id": "GTS-07=>CMP-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "operation": "Receive the typed-triple positional projection argument and screen its actual scope for a common-action use.",
+        "consequence": "Retain the precise action-mapping gap. This exclusion does not undo the supported GTS07↔CMP01 positional reconstruction operation.",
+        "independent_assessment": true
+      },
+      "author_lane": "graph",
+      "producer_branch": "Named source operation and its exact scientific output; no promotion to another native output type."
+    }
+  ],
+  "author_reconsideration": [
+    {
+      "initial_tentative_disposition": "GTS07↔CMP01 U because no finite triple population was executed",
+      "correction": "Rejected that reason. Existing typed positional projections supply real analytical operands; independent H/q/particular-language premises must not be mistaken for a missing map. The exact reconstruction condition is derived and no particular-language verdict is claimed."
+    }
+  ],
+  "preserved_limits": [
+    "All accepted v2 disciplinary theorems and nine suite files unchanged.",
+    "No new literature, benchmark, native implementation or publication.",
+    "The graph action task is FORMAL_LEGAL_STEP only; weak diagnosis AB still has no supplied Safe menu.",
+    "No graph-to-fault or ontology decoder is invented.",
+    "TGG source-law and inaccessible-proof limits remain separate."
+  ],
+  "counts": {
+    "CMP01": {
+      "MATERIAL_RELATION": 14,
+      "UNRESOLVED_AFTER_EXAMINATION": 0,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 0
+    },
+    "CMP02": {
+      "MATERIAL_RELATION": 12,
+      "UNRESOLVED_AFTER_EXAMINATION": 2,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 0
+    }
+  },
+  "successor_precision_receipt": {
+    "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+    "direction": "CMP-02=>GTS-03",
+    "change": "critical_fork key renamed independent_move_fork; same endpoints, same join legs, same status and calculations. V3 scientific conclusions preserved."
+  }
+}

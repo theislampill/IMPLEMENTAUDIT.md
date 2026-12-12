@@ -1,0 +1,75 @@
+{
+  "kind": "AUTHOR_REASONED_SEMANTIC_DISCRIMINATORS",
+  "new_empirical_observations": false,
+  "cases": [
+    {
+      "id": "SC-01",
+      "case": "Untested dot alternative to retained bar guidance, same task/population.",
+      "operand": "ENCODING_CANDIDATE",
+      "inquiry_input": true,
+      "empirical_admission": false,
+      "EncodingBenefit": "UNKNOWN",
+      "retirement_justified": false,
+      "reason": "Domain relevance and a proposed encoding do not create an observed comparison."
+    },
+    {
+      "id": "SC-02",
+      "case": "Constructed retained proposition contradicts the exact position/length proportional-judgment comparison in VIS-P03-E01.",
+      "operand": "VIS-P03-E01",
+      "source_observation_exists": true,
+      "empirical_admission": "SOURCE_CONTRAST_ONLY",
+      "current_practical_benefit": "NOT_AUTOMATICALLY_ASSIGNED",
+      "retirement_justified": "Requires applicability/cost/rare-use/objective assessment",
+      "reason": "Actual source evidence bears on the stated source-scoped proposition; no current organizational interference or completed retirement is observed."
+    },
+    {
+      "id": "SC-03",
+      "case": "Source human visual accuracy result is offered as a new agent or nonvisual-reader performance result.",
+      "operand": "VIS-P03-E01",
+      "empirical_current_effect_admitted": false,
+      "EncodingBenefit": "UNKNOWN",
+      "reason": "Changed population/modality lacks justified applicability."
+    },
+    {
+      "id": "SC-04",
+      "case": "Source accuracy significance exists but target practical threshold and costs are unspecified.",
+      "source_result_exists": true,
+      "current_practical_benefit_PASS": false,
+      "EncodingBenefit": "UNKNOWN",
+      "reason": "Source significance is not the target practical criterion."
+    },
+    {
+      "id": "SC-05",
+      "case": "Independently reachable labeled retained record and a specified nonvisual grouping operation expose the association needed by its recovery question.",
+      "partial_interpretation": "CONDITIONAL_MATERIAL",
+      "inherited_operation": "VIS-P09-E01",
+      "current_AccessibleTask": "UNKNOWN_WITHOUT_READER_EVIDENCE",
+      "durability_truth_current_use_certified": false,
+      "recovery_gain": "UNKNOWN",
+      "reason": "One interpretation step can contribute while independent access, truth and outcomes remain separate."
+    },
+    {
+      "id": "SC-06",
+      "case": "Caption repeats old conclusion; needed association or spatial relation is absent.",
+      "required_partial_operation": "ABSENT_OR_UNESTABLISHED",
+      "current_AccessibleTask": "UNKNOWN_OR_FAIL_IF_MISSING_OPERATION_IS_ESTABLISHED",
+      "reason": "The missing required relation is an operand-level limitation, not failure to implement the whole archive."
+    },
+    {
+      "id": "SC-07",
+      "case": "Existing VIS-X04/VIS-X05 rule and relations enter a worked-example operation.",
+      "partial_example": "CONDITIONAL_MATERIAL",
+      "original_analytical_result": "PRESERVED",
+      "human_skill_or_learning_observed": false,
+      "reason": "Available example, actual understanding and skill under variation are separate claims."
+    },
+    {
+      "id": "SC-08",
+      "case": "A compact accessible table supplies all required labels/associations at adequate cost.",
+      "richer_interface_necessary": false,
+      "partial_mechanism_erased": false,
+      "adoption": "Depends on actual criteria",
+      "reason": "A sufficient substitute defeats necessity, not the existence of a scoped contribution."
+    }
+  ]
+}

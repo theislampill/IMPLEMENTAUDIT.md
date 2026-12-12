@@ -1,0 +1,34 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T07:59:09.088757+00:00",
+  "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SCIENTIFIC-CRITIQUE.md",
+  "sha256": "432c69ee18fb6660c22d9747b7b2cc7bcbb637e821329ef1dfddd3963750704f",
+  "reviewed_draft_hashes": {
+    "INPUTS.json": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+    "RESULTS.json": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+    "receiving.py": "88fcc0cc68865da6f5dd0c787065801057baf93b59d254130462c7f53cd22181",
+    "DIRECTIONAL-DISPOSITIONS.json": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798"
+  },
+  "map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "checks_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SCIENTIFIC-CHECKS.json",
+  "checks_sha256": "f5baa09c0a269551a35cc36a426226946228c09da0dea3623d23e4f65d6e4a3b",
+  "findings": [
+    {
+      "id": "PREP-V3-R01",
+      "status": "ADDRESSED_IN_AUTHOR_DRAFT_READBACK"
+    },
+    {
+      "id": "PREP-V3-R02",
+      "status": "SOURCE_BINDING_REPAIR_PENDING_READBACK"
+    }
+  ],
+  "no_author_core_mutation": true,
+  "no_terminal_qualification": true,
+  "scope": "DB05 envelope/reverse, AR02 symbolic facet and C05 validation/joint witnesses; not final gap screen.",
+  "subsequent_readback": {
+    "at_utc": "2026-12-07T08:07:45.020363+00:00",
+    "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SOURCE-BINDING-READBACK.json",
+    "sha256": "bf40ff1366121af4d2e80b41f5f5b347815a33d88dcbe3027213f7e6af495323",
+    "status": "PREP_V3_R02_ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_PACKAGE"
+  }
+}

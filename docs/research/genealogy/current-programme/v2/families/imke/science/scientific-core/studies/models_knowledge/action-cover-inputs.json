@@ -1,0 +1,80 @@
+{
+  "source": "A2:experiments/fca_actions/inputs.json#/existing_action_outputs",
+  "sha256": "a6c18eb001e40955aace442c00b7bbabfe04096d3915cddecfa4ad180cfc6592",
+  "repair_domain_common": {
+    "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+    "H": [
+      "XX",
+      "XY"
+    ],
+    "menus": {
+      "XX": [
+        [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        [
+          "moveMethod",
+          "b",
+          "X",
+          "Y"
+        ]
+      ],
+      "XY": [
+        [
+          "moveMethod",
+          "a",
+          "X",
+          "Y"
+        ],
+        [
+          "moveMethod",
+          "b",
+          "Y",
+          "X"
+        ]
+      ]
+    },
+    "common": [
+      [
+        "moveMethod",
+        "a",
+        "X",
+        "Y"
+      ]
+    ]
+  },
+  "repair_selected_action_receiving": [
+    {
+      "from": "XX",
+      "action": [
+        "moveMethod",
+        "a",
+        "X",
+        "Y"
+      ],
+      "to": "YX",
+      "hard_valid_before": true,
+      "hard_valid_after": true,
+      "delta": 1,
+      "leaves_selected_D": true
+    },
+    {
+      "from": "XY",
+      "action": [
+        "moveMethod",
+        "a",
+        "X",
+        "Y"
+      ],
+      "to": "YY",
+      "hard_valid_before": true,
+      "hard_valid_after": true,
+      "delta": -3,
+      "leaves_selected_D": true
+    }
+  ],
+  "status": "Exact copied inherited operands. S introduces only a separately declared receiving criterion."
+}

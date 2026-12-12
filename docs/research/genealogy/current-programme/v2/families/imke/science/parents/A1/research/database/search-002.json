@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system1_search_query",
+  "queries": [
+    {
+      "q": "site.research.ibm.com Fagin 1977 multivalued dependencies new normal form relational databases"
+    },
+    {
+      "q": "Imielinski Lipski 1984 incomplete information relational databases pdf"
+    },
+    {
+      "q": "Reiter 1978 closed world data bases pdf"
+    },
+    {
+      "q": "A critique of ANSI SQL isolation levels Berenson Bernstein Gray Melton O Neil 1995 pdf"
+    }
+  ],
+  "branch": "dependencies, incomplete information, isolation",
+  "purpose": "Find formal sources and known counterexamples; verify authoritative coverage"
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Recover final RDA full recommendations and primary curation criticism; provenance validity/truth distinction; archival user study route",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://www.rd-alliance.org/wp-content/uploads/2025/04/20250404_0830Z_Dynamic_data_citation.pdf"
+      },
+      {
+        "ref_id": "https://zenodo.org/records/16635573/files/RDA-DC-Recommendations_250404_2p_final.pdf"
+      },
+      {
+        "ref_id": "https://www.w3.org/TR/2013/REC-prov-constraints-20130430/"
+      }
+    ],
+    "system1_search_query": [
+      {
+        "q": "\"Updating the DCC Curation Lifecycle Model\" authors 2020",
+        "recency": 3650
+      },
+      {
+        "q": "\"Accidentally Found on Purpose\" \"Duff\" \"Johnson\" archive doi"
+      }
+    ],
+    "response_length": "long"
+  }
+}

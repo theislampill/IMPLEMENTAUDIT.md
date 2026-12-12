@@ -1,0 +1,141 @@
+{
+  "status": "AUTHOR_PREPARED_TARGET_NEUTRAL_CONTENT",
+  "dispositions": [
+    {
+      "id": "DOC-01",
+      "likely_topic": "Research genealogy and scientific reading route",
+      "audience": "Researchers and future scientific reviewers",
+      "supporting_property_ids": [
+        "DB-01",
+        "IR-01",
+        "AR-01",
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "warranted_explanation": "Add the complete A1 lineage science and its three constituent histories, criticisms, full claims, negative findings and evidence routes to a clearly versioned future scientific edition.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "Do not rewrite earlier family/account populations or claim S completion; maintain the historical edition and exact new subject identity.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor."
+    },
+    {
+      "id": "DOC-02",
+      "likely_topic": "Discipline descriptions and shared vocabulary",
+      "audience": "Developers and researchers interpreting evidence",
+      "supporting_property_ids": [
+        "DB-02",
+        "DB-05",
+        "DB-07",
+        "DB-09",
+        "IR-01",
+        "IR-08",
+        "AR-02",
+        "AR-06"
+      ],
+      "warranted_explanation": "Explain why internal validity, factual truth, provenance type, relevance, historical authenticity and current applicability answer different questions.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "State which claims are formal, conceptual, empirical, author analytical or merely proposed for use.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor."
+    },
+    {
+      "id": "DOC-03",
+      "likely_topic": "Constructive information-use methods and alternatives",
+      "audience": "Users evaluating methods and future maintainers",
+      "supporting_property_ids": [
+        "IR-10",
+        "DB-12",
+        "DB-13",
+        "AR-09",
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04",
+        "IR-09"
+      ],
+      "warranted_explanation": "Explain D/T/stop finite action comparison, posterior-aware cheap-table equivalence, direct-read/stop winners, informative-null boundary, interval UNKNOWN and model-acquisition costs. Connect actual current outcome packet to next branch; keep old selection/refill, handoff, refresh and short-note alternatives.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "Do not imply a universal optimum, new general theorem, mandatory infrastructure or all-components necessity.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor.",
+      "evidence_routes": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/CI-FORMAL-RECEIVING.md"
+      ]
+    },
+    {
+      "id": "DOC-04",
+      "likely_topic": "Architecture and receiving boundaries",
+      "audience": "People reading system architecture/capability explanations",
+      "supporting_property_ids": [
+        "IR-06",
+        "IR-07",
+        "DB-14",
+        "CI-01",
+        "CI-02",
+        "CI-03"
+      ],
+      "warranted_explanation": "Explain that storing, finding, preserving and using evidence are distinct stages; a local check or retrieved result does not establish final task success.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "Any diagram or behavior description must match actually delivered source. No current implementation change is established by A1 science.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor."
+    },
+    {
+      "id": "DOC-05",
+      "likely_topic": "Capability and evaluation claims",
+      "audience": "Prospective users and evaluators",
+      "supporting_property_ids": [
+        "IR-05",
+        "IR-06",
+        "DB-13",
+        "DB-16",
+        "AR-02"
+      ],
+      "warranted_explanation": "Label present results as research and finite observations; identify proposed development and the separate evidence needed for actual delivered capability. Preserve exact k=2 observations, corrected k=0 boundary, known projection-result correction and source-specific conditional relations. Finite policy values are authored model calculations; cheap-table adequacy is a positive result.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "No observed production efficacy, general intelligence gain, net lifecycle savings or installed new capability is claimed.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor."
+    },
+    {
+      "id": "DOC-06",
+      "likely_topic": "Scientific status, evidence access and delivery state",
+      "audience": "Adviser, reviewers, public readers and successor executors",
+      "supporting_property_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "warranted_explanation": "Show author freeze, independent scientific/public receiving, publication destination delivery and native incorporation as separate states with faithful full-data routes. Distinguish received D findings, completed author corrections, bounded independent consistency checking, and the still-pending two terminal functions on the corrected freeze. Public cold evidence remains derived rather than verbatim.",
+      "current_status": "V2_AUTHOR_CONTINUATION_CONTENT_PREPARED; D v1 findings received; corrected-subject qualification pending; unpublished; no native capability claim",
+      "status_boundary": "An unpublished draft, valid manifest or private handoff is not public incorporation or acceptance; unavailable originals retain exact access limits.",
+      "destination": "B resolves then-current maintained documentation/research owners; A1 does not allocate canonical paths.",
+      "proposed_disposition": "RECEIVE_AND_ASSESS_WARRANTED_UPDATE",
+      "no_update_condition": "A later source-based assessment may find the relevant surface already accurate and complete; document that named surface and evidence rather than infer NO_CHANGE here.",
+      "change_dependency": "A changed scientific premise, evidence ceiling, review state or actual capability receipt reopens affected wording only.",
+      "continuation_state": "W01/W02/W03 and dependent consistency corrections travel with the exact successor."
+    }
+  ],
+  "authority": "No public source was edited, no generated portal output changed, and no capability delivery is asserted.",
+  "historic_preservation": "Earlier scientific editions, counts, identities and adverse findings remain intact; this is a proposed receiving increment."
+}

@@ -1,0 +1,37 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "first_exposure_at_utc": "2026-12-07T08:21:13.822335+00:00",
+  "files": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "741aecdfbe11ca13de86b28b3057a6650b3ce7a60d45027e365e7fb493351dc2",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "56ce1ef64b2ed3d3540bb36412e04a96413e8852345222ce79604adc3e731818",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    }
+  ],
+  "known_in_progress_change": "Author is replacing active delivery prefix corrections/v3/residual with residual_audit; exact historical snapshots retained. No scientific result change claimed."
+}

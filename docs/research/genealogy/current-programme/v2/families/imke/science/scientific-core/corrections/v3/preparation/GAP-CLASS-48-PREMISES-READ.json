@@ -1,0 +1,598 @@
+{
+  "role": "NONAUTHOR_PREPARATION_EVIDENCE_ONLY",
+  "read_at_utc": "2026-12-07T08:03:52.812818+00:00",
+  "source_path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+  "source_sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4",
+  "counts": {
+    "material": 935,
+    "unresolved": 2929,
+    "explicit_pending": 0
+  },
+  "classes": [
+    {
+      "id": "A1:AR-01",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining products refer to model objects, fault hypotheses, graphs or abstract constraints without an actual creating/receiving activity interpretation for these objects. This is a carrier-role distinction, not denial of their identities. The existing C04/C06 activity-defined occurrences receive the independent scaling, competency, preservation, candidate and lawful-edit criteria as explicit exceptions; no source is credited with originating another source\u2019s event evidence.",
+      "counts": {
+        "members": 46,
+        "material": 11,
+        "unresolved": 35,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-02",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining CMP05 lineage is qualitative support genealogy, GTS07 states only a conditional language with no supplied literal decoder, and ONT06/07 lack their specific transactions/candidates. These do not execute an additional quality facet on the supplied objects. Actual source-owned finite decoder/consumer operations and C08 supply a modeled semantic-usability facet; no whole authenticity, reliability, external truth or human-usability result is required.",
+      "counts": {
+        "members": 46,
+        "material": 42,
+        "unresolved": 4,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-03",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Temporary query truncation, feature selection, model abstraction and repair-view restriction are actual. They do not include an appraisal mandate or a retention/documentation-scope decision about a record population across future uses. Treating every transient view as archival appraisal would add that missing task. The loss witnesses remain received at their selection/model/identity destinations; no record destruction is inferred.",
+      "counts": {
+        "members": 46,
+        "material": 0,
+        "unresolved": 46,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-04",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source outputs describe their models, but no separate original-record/attributed-description/current-interpretation layer is bound to these receiver operations. Contextual truth/version changes alone are not silently labeled a description revision. The explicit C03 copy/conflict/repair and C04 modeled-role edit are received; numeric likelihood output alone does not acquire a new attribution role.",
+      "counts": {
+        "members": 46,
+        "material": 5,
+        "unresolved": 41,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-05",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining native changes or outputs do not identify a creation/capture decision whose loss of then-available context affects a declared later use. Being temporally ordered is insufficient. The actual seed/cache, result-version key and intended-codebook loss cases are received. No universal capture burden, logging mandate or unknown future-use guarantee is required.",
+      "counts": {
+        "members": 46,
+        "material": 7,
+        "unresolved": 39,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-06",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "CMP05 supplies a premise graph, not an intended decoder; GTS07 states only a conditional triple language and no actual recoverable function instance; ONT06/07 lack the named transaction/candidate. The actual available finite decoders and failed-consumer collision cases are separately received. No general human intelligibility result is inferred.",
+      "counts": {
+        "members": 46,
+        "material": 42,
+        "unresolved": 4,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-07",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining qualitative CMP05 premise graph and uninstantiated ONT06/07 cases do not provide an actual source-object transformation plus fixed significant observation on the same carrier. Every source-owned finite transformation and conditional GTS07 criterion has a separate receipt; no universal preservation is required.",
+      "counts": {
+        "members": 46,
+        "material": 43,
+        "unresolved": 3,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-08",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining alternatives, domains or transformations lack an actual historical-valid/current-factual-use comparison after the same stated edit. A hypothetical different world/model is not a version event. The complete reviewed currentness frontier has explicit operation-specific positives; none requires operational authority to admit factual applicability.",
+      "counts": {
+        "members": 46,
+        "material": 19,
+        "unresolved": 27,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-09",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Only the specifically uninstantiated ONT06 transaction and ONT07 learned candidate remain here; their actual frameworks and future receiving requirements are recorded. All actual finite H/pi/q products, qualitative interpretation restrictions and conditional typed-language criterion have positive receipts.",
+      "counts": {
+        "members": 46,
+        "material": 44,
+        "unresolved": 2,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-10",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The native mathematical products, provenance graphs and record-role fixtures are acknowledged, but do not supply a custody/responsibility/access route and an actual accountability question. A rule match, person ID or diagram arrow is not an institutional authority/custody assignment. No permissions are inferred.",
+      "counts": {
+        "members": 46,
+        "material": 0,
+        "unresolved": 46,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-11",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Alternative interpretations and competing models are present, but no situated community/perspective correction and participatory receiving operation is supplied. Authored f/o meanings or a codebook change cannot by themselves stand for a community\u2019s perspective or authorization.",
+      "counts": {
+        "members": 46,
+        "material": 0,
+        "unresolved": 46,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:AR-12",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining products do not enact a changing data/rule/version manifestation on the same receiving boundary. Different feasible designs, alternative fault models and conditional ontology-evolution frameworks are not themselves performed version changes. Actual closure, graph, migration and repair manifestations are explicit positive controls.",
+      "counts": {
+        "members": 46,
+        "material": 20,
+        "unresolved": 26,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:CI-01",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source role lacks an actual finite retrieval ordering, applicability filter and selected evidence budget for a named information need. Numeric costs, diagnosis rankings or finite model carriers alone do not supply that selection process. C01/C02 fixed-ranking, counterexample and unknown operations are explicit exceptions.",
+      "counts": {
+        "members": 46,
+        "material": 6,
+        "unresolved": 40,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:CI-02",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "CMP05\u2019s qualitative dependency graph is not an actual compact recovery route; GTS07 supplies only a conditional language; ONT06/07 lack their instances. All actual finite source-owned decoder/consumer routes and collision restrictions are separately received, without requiring empirical comprehension or complete receiver proof.",
+      "counts": {
+        "members": 46,
+        "material": 42,
+        "unresolved": 4,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:CI-03",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source comparisons have no actual reused answer with a supplied source/question/context delta and dependency-sensitive reuse operation. Distinct model alternatives alone do not establish such a reuse episode. Actual closure/graph/renderer/withdrawal updates are explicit controls; unaffected outputs are retained where justified.",
+      "counts": {
+        "members": 46,
+        "material": 22,
+        "unresolved": 24,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:CI-04",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining objects and assertions do not provide an attributed feedback/derived-source route used as purported fresh corroboration in this receiving task. Shared file location is not a source dependence model, and different names are not independence evidence. Actual CMP05 and DIA common-event/dependence operations remain admitted.",
+      "counts": {
+        "members": 46,
+        "material": 3,
+        "unresolved": 43,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-01",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining ONT06/07 frameworks are acknowledged. ONT06 has no actual old/new ontology transaction or intended invariant bound in the supplied producer; ONT07 has no actual learned candidate interpreted on these native carriers. A framework name cannot supply that missing instance. All actual representation/interpretation products, including conditional GTS07 and qualitative CMP05, have separate positive receipts.",
+      "counts": {
+        "members": 46,
+        "material": 44,
+        "unresolved": 2,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-02",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The available representation/factorization, query, rank, cost, graph-step or module-coverage output is acknowledged. In these remaining source roles it is not a separately interpreted internal integrity/admissibility/repair assertion or an actual formal-pass-to-intended-meaning discriminator. Named implication, constraint, law, repair, formal-admissibility and qualitative evidence-type operations have explicit exceptions. The issue is the role of the supplied assertion, not an unavailable world-truth result.",
+      "counts": {
+        "members": 46,
+        "material": 21,
+        "unresolved": 25,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-03",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Actual projections, graph states, model transformations and complete finite tables are acknowledged. The remaining roles do not state a decomposition into relations together with a shared tuple identity/dependency and reconstruction question. An observation-preserving map or generated graph step is not automatically a lossless-join dependency. The literal C05 decomposition controls are retained.",
+      "counts": {
+        "members": 46,
+        "material": 4,
+        "unresolved": 42,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-04",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "CMP05 is an actual qualitative premise graph; it does not supply an own numerical query table. ONT06/07 lack their explicit version/candidate instances as documented. All actually interpreted finite query/denotation products and conditional GTS07 semantics are separately received.",
+      "counts": {
+        "members": 46,
+        "material": 43,
+        "unresolved": 3,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-05",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Design choices, graph states/rewrites, model/view versions, exact closure tables and qualitative lineage are present. For these remaining roles no same-partial-instance completion/epistemic-alternative interpretation and negative/certain query is supplied: different designs or temporally indexed states are not silently made co-possible completions of one unknown record. The actual fault alternatives, metadata ambiguity, partial incidence, f/o interpretations, empty-module countermodels and occurrence ambiguity are explicit positive exceptions. No external-world completeness is demanded for those formal partial contributions.",
+      "counts": {
+        "members": 46,
+        "material": 28,
+        "unresolved": 18,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-06",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Sequential graph interference, context edits and cache invalidation are actual operations, but the supplied roles do not define transactions, read/write visibility, commit/recovery or a concurrent schedule interpreted as such on these carriers. A before/after state comparison alone is not a snapshot/serializability execution. No graph concurrency/database transaction map is invented.",
+      "counts": {
+        "members": 46,
+        "material": 0,
+        "unresolved": 46,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-07",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining products include static alternatives, output classes, theory/model choices or merely conditional languages. Their identifiers do not by themselves specify a consequential cross-receipt entity/role/version compatibility join in these source roles. Actual migration, graph-currentness, closure-context and C05 condition joins are already explicit exceptions; common-source genealogy remains qualitative where appropriate.",
+      "counts": {
+        "members": 46,
+        "material": 21,
+        "unresolved": 25,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-08",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining operations change an answer, solve a problem, rewrite a graph or restrict a mathematical carrier; they do not claim to replace/convert a record schema or interpretation while carrying an old question. Exact source values are not denied. Native rename/renderer, OP04 vocabulary/field conversion and C08 codebook reuse are the actual declared conversion exceptions; a bare projection is not promoted into a migration.",
+      "counts": {
+        "members": 46,
+        "material": 12,
+        "unresolved": 34,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-09",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source role may provide an answer, candidate set, question, constraint or temporal label. A file hash or author receipt is not itself a native derivation of that answer. No additional typed where/why/how mapping is asserted merely from object IDs. Actual dependency graphs, module conflict supports, ground-rule/match/path traces and two-record migration/validation traces are separately received; these limited traces do not require a complete provenance algebra.",
+      "counts": {
+        "members": 46,
+        "material": 9,
+        "unresolved": 37,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-10",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The supplied sums, probabilities, score deltas, implication tests and root graphs are real. They do not declare provenance annotations plus the relevant operator-specific algebra for negation/aggregation on these tuples. A single why-not ground witness or ordinary arithmetic equality is not such an algebra. Qualitative lineage and event identity remain usable in their admitted DB09/DB15/CI04 scopes.",
+      "counts": {
+        "members": 46,
+        "material": 0,
+        "unresolved": 46,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-11",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining products provide hypotheses, contexts, model updates, soft graph objectives or representations. They do not specify an integrated assertion-theory conflict/repair interpretation or an actual conflict input on that same carrier. A low repair score, a revised hypothesis or a semantic loss witness is not automatically a factual-data repair policy. C03 root conflicts/repairs and the native CMP04 shared-variable conflict are separately received without requiring complete repair from each source.",
+      "counts": {
+        "members": 46,
+        "material": 4,
+        "unresolved": 42,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-12",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining products are static comparisons, alternative theories/models, rule frameworks or answer-class restrictions. They do not supply an actual edit plus maintained-view dependency-sensitive update on the same source carrier. A design alternative and an unperformed ontology-evolution instance are not observed edits. Actual row, renderer, graph and withdrawal/interpretation updates have explicit positive receipts.",
+      "counts": {
+        "members": 46,
+        "material": 22,
+        "unresolved": 24,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-13",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "A task, candidate or score can be meaningful without a total lifecycle estimate. The remaining roles nonetheless lack an actual same-task execution/maintenance comparison, distinct candidate feasibility restriction or cost consequence bound to that comparison; bare alternative hypotheses are not execution plans. Actual typed closure counts, query-policy controls, graph strategy meters, C01 direct checks and allocation/representation controls are explicit exceptions. Unknown costs never erase those exceptions.",
+      "counts": {
+        "members": 46,
+        "material": 12,
+        "unresolved": 34,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-14",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source roles provide meanings, exact questions, hypotheses or loss witnesses without an actual reference-operator/validation comparison bound to a claimed operator output. No erroneous predictor or empirical accuracy rate is fabricated from an unrecoverable question. Actual finite closure, projection/rejoin, migration, lens and graph-delta reference comparisons are explicit exceptions; they do not require an unclaimed numerical calibration or prove external factual truth.",
+      "counts": {
+        "members": 46,
+        "material": 14,
+        "unresolved": 32,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-15",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining roles may concern evaluation, identity, authority, cost, constraints or shared carriers, but do not supply an actual event-root/conditional-dependence/corroboration operation for the asserted combination. This does not demand numeric calibration of a legitimate qualitative restriction. The resolved QF02 receiving and admitted CMP05/DIA common-source and conditional-error products are preserved unchanged.",
+      "counts": {
+        "members": 46,
+        "material": 4,
+        "unresolved": 42,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:DB-16",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "Local counts, costs, scores, projections and candidate sets are present, but these roles do not supply a substitutable subplan metric together with a composed aggregator and Pareto/dominance question. Different operation counts alone do not establish monotonicity or strict propagation. The actual max-path plateau and adequate-candidate controls remain admitted.",
+      "counts": {
+        "members": 46,
+        "material": 3,
+        "unresolved": 43,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-01",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining mathematical/diagnostic/model artifacts have questions and purposes, but no bound retrieval need/relevance judgment over the C01 information-task corpus or another actually received retrieval set. A fault query or design objective is not silently recast as a document-relevance assessment. The five actual C01/C02 A2 roles are preserved.",
+      "counts": {
+        "members": 46,
+        "material": 5,
+        "unresolved": 41,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-02",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining values, rankings of diagnoses and design scores are not the actual representation/ranking operation of an information retrieval need on a declared retrieval corpus. No score is invented. C01 fixed ranking/selected-view operations and their admitted source roles remain positive controls.",
+      "counts": {
+        "members": 46,
+        "material": 6,
+        "unresolved": 40,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-03",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining questions/criteria are not an attributed retrieval reformulation with an actually compared retrieval result on the supplied task. C01 counterexample-query and C05 typed-observation reformulations already have positive controls. Merely asking a new graph or diagnosis query is not that retrieval operation.",
+      "counts": {
+        "members": 46,
+        "material": 8,
+        "unresolved": 38,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-04",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining hypotheses, truth assignments, model rows or candidate designs are not a specified nonredundant evidence-selection set for the receiving information task. Distinct values do not prove independent roots. Actual C01 omitted counterevidence and C03/C07 common-source contributions remain material.",
+      "counts": {
+        "members": 46,
+        "material": 8,
+        "unresolved": 38,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-05",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining population or completeness certificate concerns its native mathematical/diagnostic answer class. It is not itself a judged retrieval corpus or absence claim with the same relevance rubric. C01/C02 contains that explicit mapping and is received; no generic retrieval metric or qrels is invented for other source roles.",
+      "counts": {
+        "members": 46,
+        "material": 6,
+        "unresolved": 40,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-06",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source results may be exact and useful, but they are not a supplied information-task configuration comparison with a task endpoint distinct from its retrieval/selection proxy. C01/C02 has the actual endpoint disagreement and direct comparator and is received. No human, LLM or external decision performance is inferred from formal source success.",
+      "counts": {
+        "members": 46,
+        "material": 5,
+        "unresolved": 41,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-07",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining source role is not an actual evidence-consumer context episode with specified supplied/omitted evidence and a supported conclusion in this receiving task. C01/C02 supplies precisely those support maps and outcomes. A source result merely existing in a file is not evidence that a different reader used it.",
+      "counts": {
+        "members": 46,
+        "material": 6,
+        "unresolved": 40,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-08",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "A model/version/graph change can establish currentness without being a discovery/applicability filter on retrieved evidence. The remaining source roles do not bind such a retrieval set and selection operation; C01/C02 versioned retrieval is the explicit exception. No authority result is required for its actual current factual-use distinction.",
+      "counts": {
+        "members": 46,
+        "material": 5,
+        "unresolved": 41,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-09",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining native computations may terminate or give a complete answer for a mathematical output class. A query/algorithm termination receipt is not automatically an inquiry STOP/continue assessment for a stated information task and unresolved consequences. Actual C01/C02 refutation/unknown stopping, the common-action case and diagnosis inquiry policy are preserved. No quantitative cost forecast is required for a real qualitative stop; it is the bound stopping decision that differs here.",
+      "counts": {
+        "members": 46,
+        "material": 8,
+        "unresolved": 38,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A1:IR-10",
+      "kind": "A2_SOURCE_TO_A1_NATIVE_TARGET",
+      "stopping_premise": "The remaining outputs can identify uncertainty or possible measurements, but do not state an actually compared information-action/STOP choice with the receiving task consequence. A candidate sensor or design alone supplies neither an executed resolving inquiry nor a forecast of its value. Actual direct-counterexample and native diagnosis policy/control receipts remain material; full economic quantification is not demanded of a sufficient qualitative action comparison.",
+      "counts": {
+        "members": 46,
+        "material": 9,
+        "unresolved": 37,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:FCA",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 product is acknowledged in the source-role index. Its native question, constraint, cost, provenance, authority or uncertainty is not an already interpreted object/attribute/completion/scale/relation input for the specific FCA operation listed here. The C01/C02/C04/C05 actual incidence, question, unknown and codebook routes are explicit positive exceptions. In particular, a repair theory or an unspecified uncertainty cannot silently become unknown incidence cells, and a relational projection/rejoin does not by itself define an FCA selected-feature object-identity policy. This is a specific missing interpretation/operation, not absent source evidence.",
+      "counts": {
+        "members": 252,
+        "material": 88,
+        "unresolved": 164,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:ONT",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 rows, formal-context implication, tuple query or source-quality assessment are real. Context-local closure/implication is not silently promoted to ontology entailment or an ontology version/learning transaction: the theory, query polarity, logic and world-domain contract must actually be received. Existing C03 propositional theory/conflict and C04/C05 explicit intended predicates/competency cases are positive controls. No additional OWL/world mapping is fabricated, and partial consistency contributions are not required to prove the whole receiver.",
+      "counts": {
+        "members": 294,
+        "material": 24,
+        "unresolved": 270,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:MDE",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 criterion/product has no separately mapped model/view, fixed observation, update/complement, same-task candidate or validation operation for this native target beyond the explicit positive cases. C01/C02 literal selected-view/purpose/validation, C04 occurrence/codebook and C05 projection/rejoin operations are received. An available policy, source receipt or cost unit is not automatically a new transformation, lens complement or translator test; the actual target input/operation is stated per member.",
+      "counts": {
+        "members": 294,
+        "material": 87,
+        "unresolved": 207,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:GTS",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 datum or constraint does not identify typed graph nodes/edges, the rule/match, application condition, graph-domain/goal predicate or local occurrence evaluator on the native graph carrier. Generic change, dependency, logical consistency or identity is not that graph interpretation. No schema-to-graph, document-to-node or transaction-to-match map is manufactured. Actual source requirements remain available for a later explicit graph construction.",
+      "counts": {
+        "members": 294,
+        "material": 0,
+        "unresolved": 294,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:DIA",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 evidence, constraint, view, question or cost is not bound as a component/abnormality/observation/explanation/query/ranking/cache operand under the particular native diagnosis semantics. C03 roots/conflicts, C05 observations, C07 event dependence, and actual inquiry/currentness cases are explicit exceptions. An arbitrary Boolean attribute or text assertion is not silently called a fault hypothesis or a reliable diagnostic oracle.",
+      "counts": {
+        "members": 546,
+        "material": 46,
+        "unresolved": 500,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    },
+    {
+      "id": "A2-FAMILY:CMP",
+      "kind": "A1_SOURCE_TO_A2_NATIVE_TARGETS",
+      "stopping_premise": "The remaining A1 source has a real native product, but no distinct interpreted answer/action/configuration/constraint/evidence/change operation for this exact composite receiver beyond its positive cases. Shared foundations and a returned unchanged native result do not create separate reverse credit. C03/C05 actual conjunction, C04/C06 protected-feasibility, C01/C02 actual context-view, and explicit evidence/action/maintenance bindings are identified separately. A merely type-compatible future construction is not counted as an executed contribution.",
+      "counts": {
+        "members": 252,
+        "material": 77,
+        "unresolved": 175,
+        "pending": 0
+      },
+      "pending_explicit_exceptions": []
+    }
+  ],
+  "critical_negative_controls": [
+    "Design/repair options are not automatically completions of one partially known database instance.",
+    "Formal context implication does not silently become ontology entailment without a received theory/query contract.",
+    "A source root graph is not a probability calibration or numerical query table.",
+    "A graph rewrite is not a database transaction/visibility schedule.",
+    "Transient view selection is not archival appraisal without a record-population mandate/retention decision.",
+    "Finite operator/decoder validation can support its actual partial facet without empirical, authority or whole-receiver proof.",
+    "Existing interpreted rows, original/reference outputs and shared genealogy are not denied because another receiver uses them."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "VIS-PROFILE-SEMANTICS": {
+    "bearer": "data-to-view specification",
+    "dimensions": [
+      "entity and relation meaning",
+      "measurement scale/unit",
+      "aggregation denominator",
+      "missingness and selection",
+      "asserted/proposed/rejected state",
+      "graphical channel mapping"
+    ],
+    "unknown": "Missing type/denominator remains UNKNOWN; no numeric zero substituted.",
+    "change": "Any data transformation or semantic mapping change invalidates applicable interpretation checks."
+  },
+  "VIS-PROFILE-READER": {
+    "bearer": "reader-task interaction",
+    "dimensions": [
+      "human expertise and visual abilities, or exact model/version",
+      "input modality actually supplied",
+      "training and permitted tools",
+      "goal and available actions",
+      "time/inference budget"
+    ],
+    "unknown": "Unobserved population performance remains UNKNOWN; another population is not a substitute.",
+    "change": "Model version, reader population, modality, instruction, or task change reopens efficacy."
+  },
+  "VIS-PROFILE-EVIDENCE": {
+    "bearer": "evaluation design and result",
+    "dimensions": [
+      "question",
+      "construct and outcome measure",
+      "comparator information equality",
+      "randomization/selection",
+      "measurement error",
+      "uncertainty",
+      "cost accounting",
+      "inference boundary"
+    ],
+    "unknown": "Unrun comparison is UNKNOWN; a nontrigger is INAPPLICABLE.",
+    "change": "Changed outcome, data source, cutoff or comparison scope requires re-evaluation."
+  },
+  "VIS-PROFILE-UNCERTAINTY": {
+    "bearer": "uncertain quantity/relation",
+    "dimensions": [
+      "aleatory/epistemic/source/measurement uncertainty",
+      "joint versus marginal distribution",
+      "calibration/model assumptions",
+      "finite-sample error",
+      "unknown versus absent",
+      "decision consequence"
+    ],
+    "unknown": "Unknown uncertainty magnitude cannot be encoded as zero.",
+    "change": "New data, dependence structure or modeling premise reopens intervals and distribution-based conclusions."
+  },
+  "VIS-PROFILE-STATE": {
+    "bearer": "interactive analytical session",
+    "dimensions": [
+      "data/version",
+      "filter and transformation state",
+      "view specification",
+      "annotation author/time",
+      "derived claim and status",
+      "restoration route"
+    ],
+    "unknown": "Absent history permits only reconstruction hypotheses.",
+    "change": "Replay with changed data does not reproduce the original observation unless explicitly rebound."
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "INT-01",
+    "question": "Do selection and applicability commute under top-k budgets?",
+    "inquiry_plan": "Compare equal-corpus alternative operation orders, unknown applicability, refill and direct lookup.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-02",
+    "question": "What preservation context is sufficient for specified later questions?",
+    "inquiry_plan": "Indistinguishable-history counterexample, known query families and changing receiver; prior-art subsumption.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-03",
+    "question": "Which source or interpretation changes invalidate derived answers?",
+    "inquiry_plan": "Positive, negative and semantic dependencies; selective rederivation versus current-source read.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-04",
+    "question": "Can retrieval feedback improve future description without circularly certifying a preferred answer?",
+    "inquiry_plan": "Model feedback, provenance and authority distinctions; analytical constructive and adverse cases.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-05",
+    "question": "Does faithful archival context plus correct derivation imply a relevant or true decision?",
+    "inquiry_plan": "Counterexamples and positive joint assignment; no universal sufficiency.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-06",
+    "question": "What does combination add beyond existing curation/provenance/retrieval concepts?",
+    "inquiry_plan": "Search primary cross-field prior art; classify useful composition vs scientific novelty and lower-arity alternatives.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  },
+  {
+    "id": "INT-07",
+    "question": "What useful information must reach L2/L3/S without preempting their science?",
+    "inquiry_plan": "Typed exports, information loss, unknowns, actual shared-source dependence and revision propagation.",
+    "initial_state": "NOT_YET_INVESTIGATED"
+  }
+]

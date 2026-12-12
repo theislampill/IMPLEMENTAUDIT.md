@@ -1,0 +1,170 @@
+{
+  "canonical_population": [
+    "IR-01",
+    "IR-02",
+    "IR-03",
+    "IR-04",
+    "IR-05",
+    "IR-06",
+    "IR-07",
+    "IR-08",
+    "IR-09",
+    "IR-10"
+  ],
+  "disciplinary_membership": {
+    "Information Retrieval": [
+      "IR-01",
+      "IR-02",
+      "IR-03",
+      "IR-04",
+      "IR-05",
+      "IR-06",
+      "IR-07",
+      "IR-08",
+      "IR-09",
+      "IR-10"
+    ]
+  },
+  "mapping": [
+    {
+      "candidate_id": "CAND-IR-01",
+      "canonical_ids": [
+        "IR-01"
+      ],
+      "disposition": "REJECTED_AS_UNIVERSAL_NARROWED"
+    },
+    {
+      "candidate_id": "CAND-IR-02",
+      "canonical_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-06",
+        "IR-07",
+        "IR-08"
+      ],
+      "disposition": "SPLIT_REJECTED_STRONG_FORM"
+    },
+    {
+      "candidate_id": "CAND-IR-03",
+      "canonical_ids": [
+        "IR-02"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-04",
+      "canonical_ids": [
+        "IR-02"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-05",
+      "canonical_ids": [
+        "IR-03"
+      ],
+      "disposition": "CONDITIONAL_NARROWED"
+    },
+    {
+      "candidate_id": "CAND-IR-06",
+      "canonical_ids": [
+        "IR-01",
+        "IR-03"
+      ],
+      "disposition": "REJECTED_AS_EXHAUSTIVE"
+    },
+    {
+      "candidate_id": "CAND-IR-07",
+      "canonical_ids": [
+        "IR-04"
+      ],
+      "disposition": "REJECTED_CONDITIONAL_ALTERNATIVE"
+    },
+    {
+      "candidate_id": "CAND-IR-08",
+      "canonical_ids": [
+        "IR-05"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-09",
+      "canonical_ids": [
+        "IR-05"
+      ],
+      "disposition": "REJECTED_NARROWED"
+    },
+    {
+      "candidate_id": "CAND-IR-10",
+      "canonical_ids": [
+        "IR-06"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-11",
+      "canonical_ids": [
+        "IR-07"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-12",
+      "canonical_ids": [
+        "IR-02",
+        "IR-07"
+      ],
+      "disposition": "REJECTED_BOTH_UNIVERSALS"
+    },
+    {
+      "candidate_id": "CAND-IR-13",
+      "canonical_ids": [
+        "IR-08"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-14",
+      "canonical_ids": [
+        "IR-05",
+        "IR-09"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-15",
+      "canonical_ids": [
+        "IR-03",
+        "IR-06"
+      ],
+      "disposition": "REJECTED_AS_INFERENCE_UNRESOLVED_EFFICACY"
+    },
+    {
+      "candidate_id": "CAND-IR-16",
+      "canonical_ids": [
+        "IR-10"
+      ],
+      "disposition": "RETAINED_SCOPED_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED"
+    },
+    {
+      "candidate_id": "CAND-IR-17",
+      "canonical_ids": [
+        "IR-10",
+        "IR-09",
+        "IR-02"
+      ],
+      "disposition": "REJECTED"
+    },
+    {
+      "candidate_id": "CAND-IR-18",
+      "canonical_ids": [
+        "IR-09",
+        "IR-06"
+      ],
+      "disposition": "REJECTED_AS_INFERENCE"
+    }
+  ],
+  "excluded_material_candidates": [],
+  "rule": "Rejected/unresolved candidate content remains in scoped canonical counterexample-bearing representatives; no status-only exclusion.",
+  "identity_note": "Some strong hypotheses split across distinct bearers; canonical inclusion is not acceptance of the original strong statement."
+}

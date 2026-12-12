@@ -1,0 +1,34 @@
+{
+  "schema": "scientific-text-storage-view/1",
+  "prepared_date": "2026-12-07",
+  "logical_path": "parents/A1/research/integration/PAIR-INDEX.csv",
+  "logical": {
+    "bytes": 109968,
+    "sha256": "0794b36b1512969ce96e2a557ffb37cb5225d8ad7d4f47a914062bcfc5759c23",
+    "git_blob_sha1": "6adc6e6865fdcf1eb9b1e54066ac183d1e04f675"
+  },
+  "payload": {
+    "href": "PAIR-INDEX.csv.gz",
+    "encoding": "gzip",
+    "uncompressed": {
+      "bytes": 109968,
+      "sha256": "0794b36b1512969ce96e2a557ffb37cb5225d8ad7d4f47a914062bcfc5759c23",
+      "git_blob_sha1": "6adc6e6865fdcf1eb9b1e54066ac183d1e04f675"
+    },
+    "bytes": 5269,
+    "sha256": "9d969279edb6bbfb9ab564a423c9ab1c49148ce55e6d99482f35a2c4f3291e00",
+    "git_blob_sha1": "1d49e183075f9e8fa709175aa0570e5392d7d356"
+  },
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md",
+  "use_boundary": "Reading presentation only. Restore the complete logical tree before applying a patch, executing an instrument, using original schemas, or checking historical byte identities.",
+  "representation": "csv-cell-preserving-reading-view",
+  "rows": 1261,
+  "cells": 6305,
+  "parser": "Python standard-library csv.reader, newline=\"\", UTF-8",
+  "proof": "Every ordered parsed cell is exact; quoting and physical record line endings differ. No metadata row is inserted.",
+  "reading_view": {
+    "bytes": 121317,
+    "sha256": "863ca8447b3ab489df0201e4d17be919fab77fd36daf2496e9e889d1f251ff23",
+    "git_blob_sha1": "d7c4ded848f03de66a4b33c39e10bf97e5ae420a"
+  }
+}

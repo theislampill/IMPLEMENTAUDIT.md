@@ -1,0 +1,1559 @@
+{
+  "id": "RECEIVE-ARIR-DIA03-03",
+  "received_date": "2026-12-06",
+  "role": "A1 author and archival receiving coauthor; informed response to bounded nonauthor diagnostic, not independent qualification",
+  "diagnostic_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+  "diagnostic_sha256": "08b2f0ff5f317500162ea4778661d2f4641c7c68240e183cab7dfc6ebe46c960",
+  "diagnostic_bytes": 23106,
+  "diagnostic_read_scope": "Complete 157-line report including all five findings, individual disposition table, exact frozen inputs, assessment rule, exposure and limitations. Relevant exact IR-02/04/09 properties and predicates, AR-02/05/06/07/08 statement/input/output/interface/assumption/applicability fields and interpretation/objective/currentness attributes were received; no literature or positive-cell re-investigation.",
+  "prior_cross_sha256": "19ddcab203f71d5b7f0d8f137a2314feda34a64e960c5bf76cdd420cccbc6cc7",
+  "prior_census": {
+    "unordered_cross_discipline_pairs": 120,
+    "directed_slots": 240,
+    "covered_directed_slots": 240,
+    "material": 226,
+    "no_material_within_declared_scope": 14,
+    "unresolved_after_examination": 0,
+    "not_yet_examined": 0
+  },
+  "successor_census": {
+    "unordered_cross_discipline_pairs": 120,
+    "directed_slots": 240,
+    "covered_directed_slots": 240,
+    "material": 233,
+    "no_material_within_declared_scope": 7,
+    "unresolved_after_examination": 0,
+    "not_yet_examined": 0
+  },
+  "changed_directions": [
+    "IR-04->AR-07",
+    "IR-09->AR-06",
+    "IR-09->AR-02",
+    "IR-09->AR-05",
+    "IR-02->AR-06",
+    "IR-02->AR-08",
+    "IR-09->AR-08"
+  ],
+  "relation_classification_changes": 7,
+  "unaffected_member_records_unchanged": 233,
+  "unaffected_member_records_canonical_sha256": "3b92a94061c6531b0e00a0cb9ea0c84f080f1f0f9620c76001d1f4e1eb917688",
+  "property_interface_closure": {
+    "path": "research/archives/PROPERTY-REGISTER.json",
+    "claim": "AR-02",
+    "field": "attribute_ids",
+    "before": [
+      "ATTR-AR-04",
+      "ATTR-AR-05",
+      "ATTR-AR-06",
+      "ATTR-AR-07",
+      "ATTR-AR-11"
+    ],
+    "after": [
+      "ATTR-AR-04",
+      "ATTR-AR-05",
+      "ATTR-AR-06",
+      "ATTR-AR-07",
+      "ATTR-AR-11",
+      "ATTR-AR-12",
+      "ATTR-AR-13"
+    ],
+    "prior_sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82",
+    "successor_sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4",
+    "reason": "Existing receiver/interpretation-dependency input and already-linked PRED-AR-06 require existing community and representation-dependency attributes. Only ATTR-AR-12/13 references added; no cost attribute, new property, predicate, mechanism or observation.",
+    "other_property_content_unchanged": true
+  },
+  "received_current_input_subjects": [
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4"
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996"
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6"
+    },
+    {
+      "path": "research/retrieval/predicates.json",
+      "sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6"
+    },
+    {
+      "path": "research/retrieval/profiles.json",
+      "sha256": "47d75430b31722ebc957f014df085b9aaa57ba5b4bd1e543d620a41bf65d1af9"
+    }
+  ],
+  "receipt_path": "research/archives/DIA-03-DISPOSITION.json",
+  "independent_qualification": "PENDING; DIA03 is a diagnostic, and this act is author receiving/disposition only",
+  "successor_cross_sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+  "preserved_prior_negative_blocks": [
+    {
+      "id": "X-ARIR-AR-01-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-05",
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-01"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Activity and relation grounded record identity; receiver: Historical researcher, preservation receiver, current evidential user. Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A relevance judgment could be redesigned to include verified record identity, or an inquiry could actually receive missing activity evidence. Those would introduce an identity instrument or specific observation. The current missing-label/stopping mechanisms alone do not supply that relation; generic searching for identity evidence is outside this block's materiality criterion.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A relevance judgment could be redesigned to include verified record identity, or an inquiry could actually receive missing activity evidence. Those would introduce an identity instrument or specific observation. The current missing-label/stopping mechanisms alone do not supply that relation; generic searching for identity evidence is outside this block's materiality criterion.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-01",
+        "SRC-AR-01",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-14",
+        "SRC-AR-16",
+        "research/retrieval/properties.json#IR-05",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-04",
+        "SRC-IR-06",
+        "SRC-IR-11",
+        "SRC-IR-03",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-05",
+          "target_id": "AR-01",
+          "source_ports": [
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-RANKER"
+          ],
+          "target_ports": [
+            "ATTR-AR-01",
+            "ATTR-AR-02",
+            "ATTR-AR-03",
+            "ATTR-AR-10"
+          ],
+          "target_predicates": [
+            "PRED-AR-01"
+          ],
+          "contract": "Judgment-pool metrics concern relevance labels, not the activity/identity relation that constitutes the record; their correction alone does not supply missing archival identity evidence.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-01",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-01",
+            "ATTR-AR-02",
+            "ATTR-AR-03",
+            "ATTR-AR-10"
+          ],
+          "target_predicates": [
+            "PRED-AR-01"
+          ],
+          "contract": "Ending a search with a bounded unknown does not establish the record's activity or identity; this is a generic inquiry-termination rule absent a specific new identity observation.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-02-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-05",
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-02"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Separate authenticity, reliability, integrity, usability and factual truth; receiver: Historian, scientist, archival reviewer. Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A retrieved paper or a stopped inquiry may contain useful authenticity evidence, but its substantive content must be received separately. Standard relevance qrels are not quality determinations, and termination is not a creation/integrity observation. Reopen if the judgment instrument explicitly assesses the required quality or a concrete additional quality witness is supplied.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A retrieved paper or a stopped inquiry may contain useful authenticity evidence, but its substantive content must be received separately. Standard relevance qrels are not quality determinations, and termination is not a creation/integrity observation. Reopen if the judgment instrument explicitly assesses the required quality or a concrete additional quality witness is supplied.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-02",
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "research/retrieval/properties.json#IR-05",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-04",
+        "SRC-IR-06",
+        "SRC-IR-11",
+        "SRC-IR-03",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-05",
+          "target_id": "AR-02",
+          "source_ports": [
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-RANKER"
+          ],
+          "target_ports": [
+            "ATTR-AR-04",
+            "ATTR-AR-05",
+            "ATTR-AR-06",
+            "ATTR-AR-07",
+            "ATTR-AR-11"
+          ],
+          "target_predicates": [
+            "PRED-AR-02",
+            "PRED-AR-03",
+            "PRED-AR-06"
+          ],
+          "contract": "Relevance-pool bias and missing qrels are not observations of authenticity, creation reliability or factual correctness; a different quality rubric would be an added instrument.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-02",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-04",
+            "ATTR-AR-05",
+            "ATTR-AR-06",
+            "ATTR-AR-07",
+            "ATTR-AR-11"
+          ],
+          "target_predicates": [
+            "PRED-AR-02",
+            "PRED-AR-03",
+            "PRED-AR-06"
+          ],
+          "contract": "Scoped search termination can report missing evidence but cannot convert that absence into a quality determination; without a specific quality input this is generic method discipline.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-05-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-05"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Early context capture and continuum reasoning; receiver: Creators, records managers and archivists. Identify consequential context while it is available; connect ongoing creation/capture with later description, appraisal and use; revisit assumptions as functions change.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A stopping decision can bound an investigation about capture, but does not establish when context existed or whether it was recorded. Reopen if an explicit time-sensitive missing-context event changes the capture task; that would be a new substantive temporal input.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A stopping decision can bound an investigation about capture, but does not establish when context existed or whether it was recorded. Reopen if an explicit time-sensitive missing-context event changes the capture task; that would be a new substantive temporal input.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-05",
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-14",
+        "SRC-AR-16",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-03",
+        "SRC-IR-04",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-05",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-02",
+            "ATTR-AR-03",
+            "ATTR-AR-08",
+            "ATTR-AR-13",
+            "ATTR-AR-16"
+          ],
+          "target_predicates": [
+            "PRED-AR-01",
+            "PRED-AR-06",
+            "PRED-AR-10"
+          ],
+          "contract": "A search stopping rule is not a record lifecycle or continuum rule and does not decide the creation/capture relationship; metaphorical stage similarity is insufficient.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-02",
+        "IR-05",
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-06"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Community/objective-relative interpretation dependencies; receiver: Future designated community or unfamiliar current reviewer. Identify required interpretation steps and recoverable dependencies; assess the receiver's relevant knowledge and preserve/refer to missing support as economically as possible.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A ranker may find a codebook and a relevance evaluation may select candidates; their actual meaning or the receiver's demonstrated capability would then be additional evidence. A scoped stop may report the unresolved dependency without repairing it. Reopen for a specific interpretation resource or comprehension instrument, not the general availability of search.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A ranker may find a codebook and a relevance evaluation may select candidates; their actual meaning or the receiver's demonstrated capability would then be additional evidence. A scoped stop may report the unresolved dependency without repairing it. Reopen for a specific interpretation resource or comprehension instrument, not the general availability of search.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-06",
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-19",
+        "research/retrieval/properties.json#IR-02",
+        "research/retrieval/properties.json#IR-05",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-01",
+        "SRC-IR-02",
+        "SRC-IR-08",
+        "SRC-IR-09",
+        "SRC-IR-11",
+        "SRC-IR-18",
+        "SRC-IR-04",
+        "SRC-IR-06",
+        "SRC-IR-03",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-02",
+          "target_id": "AR-06",
+          "source_ports": [
+            "ATTR-IR-RANKER",
+            "ATTR-IR-QUERY",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-COST"
+          ],
+          "target_ports": [
+            "ATTR-AR-11",
+            "ATTR-AR-12",
+            "ATTR-AR-13",
+            "ATTR-AR-16",
+            "ATTR-AR-17"
+          ],
+          "target_predicates": [
+            "PRED-AR-06",
+            "PRED-AR-10"
+          ],
+          "contract": "A ranker can retrieve documentation but ranking fit itself does not establish the codebook's meaning or the designated community's ability to interpret it; generic discovery is excluded.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-05",
+          "target_id": "AR-06",
+          "source_ports": [
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-RANKER"
+          ],
+          "target_ports": [
+            "ATTR-AR-11",
+            "ATTR-AR-12",
+            "ATTR-AR-13",
+            "ATTR-AR-16",
+            "ATTR-AR-17"
+          ],
+          "target_predicates": [
+            "PRED-AR-06",
+            "PRED-AR-10"
+          ],
+          "contract": "Coverage of relevance judgments does not itself measure semantic intelligibility or tacit competence; transferring qrel completeness into understanding would require another instrument.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-06",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-11",
+            "ATTR-AR-12",
+            "ATTR-AR-13",
+            "ATTR-AR-16",
+            "ATTR-AR-17"
+          ],
+          "target_predicates": [
+            "PRED-AR-06",
+            "PRED-AR-10"
+          ],
+          "contract": "A bounded decision to stop searching does not make an unresolved representation dependency understood; without a specific dependency observation it adds no material semantic support.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-07-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-04",
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-07"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Objective-relative transformation fidelity; receiver: Preserver and later evidential user. Declare required properties, preserve relationships between versions, compare appropriate content/form/behavior, and choose migration, emulation or simpler access copies for the objective.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A selected complementary source can supply information lost by a transformation, but this changes the available package rather than showing that the original transformation preserved the property. A stopping result can acknowledge uncertainty, not compare source/target. Reopen for a specified new compound transformation or property-specific observation.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A selected complementary source can supply information lost by a transformation, but this changes the available package rather than showing that the original transformation preserved the property. A stopping result can acknowledge uncertainty, not compare source/target. Reopen for a specified new compound transformation or property-specific observation.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-07",
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-16",
+        "research/retrieval/properties.json#IR-04",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-05",
+        "SRC-IR-06",
+        "SRC-IR-03",
+        "SRC-IR-04",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-04",
+          "target_id": "AR-07",
+          "source_ports": [
+            "ATTR-IR-RELEVANCE",
+            "ATTR-IR-CONTEXT",
+            "ATTR-IR-COST",
+            "ATTR-IR-CORPUS"
+          ],
+          "target_ports": [
+            "ATTR-AR-04",
+            "ATTR-AR-11",
+            "ATTR-AR-13",
+            "ATTR-AR-14"
+          ],
+          "target_predicates": [
+            "PRED-AR-07"
+          ],
+          "contract": "Selecting diverse existing evidence can supplement a lost property from another source, but does not establish that the source-to-target transformation preserved that property.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-07",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-04",
+            "ATTR-AR-11",
+            "ATTR-AR-13",
+            "ATTR-AR-14"
+          ],
+          "target_predicates": [
+            "PRED-AR-07"
+          ],
+          "contract": "Ending an inquiry does not establish that a transformation preserved an essential property; an honest unknown is a reporting outcome, not fidelity evidence.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-02",
+        "IR-05",
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-08"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Historical validity and present applicability remain distinct; receiver: Historian, current scientist or authorized decision maker. Keep historical status, conditions and dates; add attributed supersession or reinterpretation; examine current scope and authority independently.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A method could retrieve a current authority or a benchmark could include valid-time annotations, but these add substantive currentness evidence/rubrics. Ranking-family choice, ordinary relevance-label coverage and termination do not themselves provide current scope or authority. Their generic discovery value is excluded, not the value of received current evidence.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A method could retrieve a current authority or a benchmark could include valid-time annotations, but these add substantive currentness evidence/rubrics. Ranking-family choice, ordinary relevance-label coverage and termination do not themselves provide current scope or authority. Their generic discovery value is excluded, not the value of received current evidence.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-08",
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "research/retrieval/properties.json#IR-02",
+        "research/retrieval/properties.json#IR-05",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-01",
+        "SRC-IR-02",
+        "SRC-IR-08",
+        "SRC-IR-09",
+        "SRC-IR-11",
+        "SRC-IR-18",
+        "SRC-IR-04",
+        "SRC-IR-06",
+        "SRC-IR-03",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-02",
+          "target_id": "AR-08",
+          "source_ports": [
+            "ATTR-IR-RANKER",
+            "ATTR-IR-QUERY",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-COST"
+          ],
+          "target_ports": [
+            "ATTR-AR-03",
+            "ATTR-AR-06",
+            "ATTR-AR-07",
+            "ATTR-AR-10",
+            "ATTR-AR-15"
+          ],
+          "target_predicates": [
+            "PRED-AR-02",
+            "PRED-AR-08"
+          ],
+          "contract": "Choosing a stronger ranker does not supply the present authority or scope that distinguishes current use from historical status; generic discovery of a current source is not this mechanism.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-05",
+          "target_id": "AR-08",
+          "source_ports": [
+            "ATTR-IR-JUDGMENTS",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-RANKER"
+          ],
+          "target_ports": [
+            "ATTR-AR-03",
+            "ATTR-AR-06",
+            "ATTR-AR-07",
+            "ATTR-AR-10",
+            "ATTR-AR-15"
+          ],
+          "target_predicates": [
+            "PRED-AR-02",
+            "PRED-AR-08"
+          ],
+          "contract": "Comparative relevance metrics and missing labels do not establish a source's present validity or decision authority; those require their own contextual evidence.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-08",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-03",
+            "ATTR-AR-06",
+            "ATTR-AR-07",
+            "ATTR-AR-10",
+            "ATTR-AR-15"
+          ],
+          "target_predicates": [
+            "PRED-AR-02",
+            "PRED-AR-08"
+          ],
+          "contract": "Stopping the search neither renews an old approval nor adjudicates present authority; it can report a gap, but that generic termination act supplies no currentness evidence.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    },
+    {
+      "id": "X-ARIR-AR-12-REVERSE-NEGATIVE",
+      "source_ids": [
+        "IR-09"
+      ],
+      "target_ids": [
+        "AR-12"
+      ],
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+      "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+      "target_receiving_operation": "Bounded variability and dynamic-record identity; receiver: Research reuse receiver and archive steward. Declare the record boundary and allowed variability; capture necessary data/rules or an appropriate fixed manifestation with provenance, matched to the question.",
+      "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+      "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+      "failure_or_boundary": "A search can end at an observed time, but that alone does not preserve the data/rules or declare the historical subject. Reopen for an actual captured state, fixed manifestation or rule/version evidence; the stopping timestamp is not a substitute.",
+      "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+      "plausible_contrary_use_challenge": "A search can end at an observed time, but that alone does not preserve the data/rules or declare the historical subject. Reopen for an actual captured state, fixed manifestation or rule/version evidence; the stopping timestamp is not a substitute.",
+      "evidence_refs": [
+        "research/archives/PROPERTY-REGISTER.json#AR-12",
+        "SRC-AR-13",
+        "SRC-AR-14",
+        "SRC-AR-16",
+        "research/retrieval/properties.json#IR-09",
+        "SRC-IR-03",
+        "SRC-IR-04",
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "member_specific_interfaces": [
+        {
+          "source_id": "IR-09",
+          "target_id": "AR-12",
+          "source_ports": [
+            "ATTR-IR-STOP",
+            "ATTR-IR-CORPUS",
+            "ATTR-IR-COST",
+            "ATTR-IR-OUTCOME"
+          ],
+          "target_ports": [
+            "ATTR-AR-01",
+            "ATTR-AR-11",
+            "ATTR-AR-13",
+            "ATTR-AR-14",
+            "ATTR-AR-19"
+          ],
+          "target_predicates": [
+            "PRED-AR-01",
+            "PRED-AR-07",
+            "PRED-AR-12"
+          ],
+          "contract": "Stopping a query does not freeze a live service or establish its historical data/rules; a bounded stopping statement supplies no missing dynamic-state evidence.",
+          "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        }
+      ],
+      "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+      "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+      "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+    }
+  ],
+  "preserved_all_14_prior_negative_members": [
+    {
+      "block_id": "X-ARIR-AR-01-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-05",
+        "target_id": "AR-01",
+        "source_ports": [
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RANKER"
+        ],
+        "target_ports": [
+          "ATTR-AR-01",
+          "ATTR-AR-02",
+          "ATTR-AR-03",
+          "ATTR-AR-10"
+        ],
+        "target_predicates": [
+          "PRED-AR-01"
+        ],
+        "contract": "Judgment-pool metrics concern relevance labels, not the activity/identity relation that constitutes the record; their correction alone does not supply missing archival identity evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-01-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-01",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-01",
+          "ATTR-AR-02",
+          "ATTR-AR-03",
+          "ATTR-AR-10"
+        ],
+        "target_predicates": [
+          "PRED-AR-01"
+        ],
+        "contract": "Ending a search with a bounded unknown does not establish the record's activity or identity; this is a generic inquiry-termination rule absent a specific new identity observation.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-02-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-05",
+        "target_id": "AR-02",
+        "source_ports": [
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RANKER"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-05",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-11"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-03",
+          "PRED-AR-06"
+        ],
+        "contract": "Relevance-pool bias and missing qrels are not observations of authenticity, creation reliability or factual correctness; a different quality rubric would be an added instrument.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-02-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-02",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-05",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-11"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-03",
+          "PRED-AR-06"
+        ],
+        "contract": "Scoped search termination can report missing evidence but cannot convert that absence into a quality determination; without a specific quality input this is generic method discipline.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-05-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-05",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-02",
+          "ATTR-AR-03",
+          "ATTR-AR-08",
+          "ATTR-AR-13",
+          "ATTR-AR-16"
+        ],
+        "target_predicates": [
+          "PRED-AR-01",
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A search stopping rule is not a record lifecycle or continuum rule and does not decide the creation/capture relationship; metaphorical stage similarity is insufficient.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-02",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A ranker can retrieve documentation but ranking fit itself does not establish the codebook's meaning or the designated community's ability to interpret it; generic discovery is excluded.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-05",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RANKER"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "Coverage of relevance judgments does not itself measure semantic intelligibility or tacit competence; transferring qrel completeness into understanding would require another instrument.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A bounded decision to stop searching does not make an unresolved representation dependency understood; without a specific dependency observation it adds no material semantic support.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-07-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-04",
+        "target_id": "AR-07",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14"
+        ],
+        "target_predicates": [
+          "PRED-AR-07"
+        ],
+        "contract": "Selecting diverse existing evidence can supplement a lost property from another source, but does not establish that the source-to-target transformation preserved that property.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-07-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-07",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14"
+        ],
+        "target_predicates": [
+          "PRED-AR-07"
+        ],
+        "contract": "Ending an inquiry does not establish that a transformation preserved an essential property; an honest unknown is a reporting outcome, not fidelity evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-02",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "contract": "Choosing a stronger ranker does not supply the present authority or scope that distinguishes current use from historical status; generic discovery of a current source is not this mechanism.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-05",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RANKER"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "contract": "Comparative relevance metrics and missing labels do not establish a source's present validity or decision authority; those require their own contextual evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "contract": "Stopping the search neither renews an old approval nor adjudicates present authority; it can report a gap, but that generic termination act supplies no currentness evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    },
+    {
+      "block_id": "X-ARIR-AR-12-REVERSE-NEGATIVE",
+      "member": {
+        "source_id": "IR-09",
+        "target_id": "AR-12",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-01",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14",
+          "ATTR-AR-19"
+        ],
+        "target_predicates": [
+          "PRED-AR-01",
+          "PRED-AR-07",
+          "PRED-AR-12"
+        ],
+        "contract": "Stopping a query does not freeze a live service or establish its historical data/rules; a bounded stopping statement supplies no missing dynamic-state evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    }
+  ],
+  "before_after_seven": [
+    {
+      "pair": "IR-04->AR-07",
+      "diagnostic_finding": "D3-F01",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-07-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-07-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-04",
+        "target_id": "AR-07",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14"
+        ],
+        "target_predicates": [
+          "PRED-AR-07"
+        ],
+        "contract": "Selecting diverse existing evidence can supplement a lost property from another source, but does not establish that the source-to-target transformation preserved that property.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-04",
+        "target_id": "AR-07",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-11"
+        ],
+        "target_predicates": [
+          "PRED-AR-07"
+        ],
+        "contract": "Task-material propositions, adverse conditions, omission reasons and independent-support distinctions in a selected evidence portfolio can identify properties that a later transformation must preserve. Use these portfolio distinctions as proposed required informational properties for a transformation of that same evidence, under the same receiving objective. Selection does not show that the transformation retained any property, repair a prior loss, establish source truth or demonstrate receiver benefit. PRED-IR-MARGINAL PASS does not imply PRED-AR-07 PASS.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "PRESERVATION_OBJECTIVE_INPUT",
+        "source_contribution": "Task-material propositions, adverse conditions, omission reasons and independent-support distinctions in a selected evidence portfolio can identify properties that a later transformation must preserve.",
+        "target_receiving_operation": "Use these portfolio distinctions as proposed required informational properties for a transformation of that same evidence, under the same receiving objective.",
+        "activation": "The selected portfolio is the source of the proposed transformation, and its material contribution is identified for the same receiver objective. Generic diversity or a different source package does not activate this interface.",
+        "independent_premises": "A justified preservation objective, the actual source and target, a specified transformation and an adequate comparison instrument remain independent. Required properties must not be selected merely to ensure a pass.",
+        "failure_or_boundary": "Selection does not show that the transformation retained any property, repair a prior loss, establish source truth or demonstrate receiver benefit. PRED-IR-MARGINAL PASS does not imply PRED-AR-07 PASS.",
+        "rationale": "The prior negative considered only supplementing evidence after loss. AR-07 explicitly accepts required properties before comparison; supplying those task-bound distinctions is a useful partial input.",
+        "diagnostic_finding": "D3-F01",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-04",
+          "research/archives/PROPERTY-REGISTER.json#AR-07",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F01",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-11",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-07"
+        ]
+      },
+      "reason": "The prior negative considered only supplementing evidence after loss. AR-07 explicitly accepts required properties before comparison; supplying those task-bound distinctions is a useful partial input."
+    },
+    {
+      "pair": "IR-09->AR-06",
+      "diagnostic_finding": "D3-F02",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-06-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-09",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A bounded decision to stop searching does not make an unresolved representation dependency understood; without a specific dependency observation it adds no material semantic support.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-09",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06"
+        ],
+        "contract": "A scoped interpretation inquiry can identify a named unresolved schema, unit convention, codebook, rule or other dependency, together with its bounded acquisition burden and reopening route. Receive the named gap and versioned inquiry scope into the representation-dependency graph and unresolved-dependency account for the specified community/objective; preserve measured or explicitly estimated costs as such. Justified stopping cannot resolve the dependency or certify intelligibility. An attempted evaluation lacking decisive interpretation evidence remains UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. The gap does not establish global nonexistence or irrecoverability.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "UNRESOLVED_INTERPRETATION_DEPENDENCY_INPUT",
+        "source_contribution": "A scoped interpretation inquiry can identify a named unresolved schema, unit convention, codebook, rule or other dependency, together with its bounded acquisition burden and reopening route.",
+        "target_receiving_operation": "Receive the named gap and versioned inquiry scope into the representation-dependency graph and unresolved-dependency account for the specified community/objective; preserve measured or explicitly estimated costs as such.",
+        "activation": "An actual inquiry concerns a required interpretation dependency of the same data object, receiver and objective, and identifies what remains unresolved and where acquisition was attempted. Generic search termination does not activate this interface.",
+        "independent_premises": "Dependency identity and version, community knowledge, actual availability, meaning and receiver comprehension still require their own evidence. Unknown acquisition cost is not zero; a suggested route has not thereby been accessed or understood.",
+        "failure_or_boundary": "Justified stopping cannot resolve the dependency or certify intelligibility. An attempted evaluation lacking decisive interpretation evidence remains UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. The gap does not establish global nonexistence or irrecoverability.",
+        "rationale": "AR-06 explicitly outputs unresolved dependencies and ATTR-AR-13 records their states. Requiring repair or comprehension before admitting the gap account wrongly demanded the whole target outcome.",
+        "diagnostic_finding": "D3-F02",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-09",
+          "research/archives/PROPERTY-REGISTER.json#AR-06",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F02",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-11",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-12",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-13",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-17",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-06"
+        ]
+      },
+      "reason": "AR-06 explicitly outputs unresolved dependencies and ATTR-AR-13 records their states. Requiring repair or comprehension before admitting the gap account wrongly demanded the whole target outcome."
+    },
+    {
+      "pair": "IR-09->AR-02",
+      "diagnostic_finding": "D3-F02",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-02-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-02-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-09",
+        "target_id": "AR-02",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-04",
+          "ATTR-AR-05",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-11"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-03",
+          "PRED-AR-06"
+        ],
+        "contract": "Scoped search termination can report missing evidence but cannot convert that absence into a quality determination; without a specific quality input this is generic method discipline.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-09",
+        "target_id": "AR-02",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13"
+        ],
+        "target_predicates": [
+          "PRED-AR-06"
+        ],
+        "contract": "A scoped inquiry identifying a named missing interpretation dependency and reopening route can qualify the semantic-usability facet of the record-quality assessment. Assess the usability facet through the already-linked PRED-AR-06 using the receiver objective, community assumptions and unresolved representation dependencies, leaving the other quality facets separate. PRED-IR-STOP PASS is not usability, authenticity or truth PASS. An attempted usability assessment with decisive missing evidence is UNKNOWN; no attempted assessment is NOT_EVALUATED. No claim of global nonexistence follows.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "SEMANTIC_USABILITY_GAP_INPUT",
+        "source_contribution": "A scoped inquiry identifying a named missing interpretation dependency and reopening route can qualify the semantic-usability facet of the record-quality assessment.",
+        "target_receiving_operation": "Assess the usability facet through the already-linked PRED-AR-06 using the receiver objective, community assumptions and unresolved representation dependencies, leaving the other quality facets separate.",
+        "activation": "The actual inquiry is bound to a required dependency for interpreting this record for this receiver and task. A generic statement that searching stopped supplies no such usability input.",
+        "independent_premises": "The dependency identity/version, its meaning, community capability and actual understanding require independent evidence. Authenticity, creation reliability, integrity and correctness of the expressed proposition retain their separate evidence requirements.",
+        "failure_or_boundary": "PRED-IR-STOP PASS is not usability, authenticity or truth PASS. An attempted usability assessment with decisive missing evidence is UNKNOWN; no attempted assessment is NOT_EVALUATED. No claim of global nonexistence follows.",
+        "rationale": "The earlier exclusion concentrated on authenticity, reliability and truth and missed the property’s explicit receiver/interpretation input and linked intelligibility predicate. Adding its existing ATTR-AR-12/13 references closes that declared interface without enlarging the scientific statement.",
+        "diagnostic_finding": "D3-F02",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-09",
+          "research/archives/PROPERTY-REGISTER.json#AR-02",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F02",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-11",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-12",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-13",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-06"
+        ]
+      },
+      "reason": "The earlier exclusion concentrated on authenticity, reliability and truth and missed the property’s explicit receiver/interpretation input and linked intelligibility predicate. Adding its existing ATTR-AR-12/13 references closes that declared interface without enlarging the scientific statement."
+    },
+    {
+      "pair": "IR-09->AR-05",
+      "diagnostic_finding": "D3-F03",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-05-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-05-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-09",
+        "target_id": "AR-05",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-02",
+          "ATTR-AR-03",
+          "ATTR-AR-08",
+          "ATTR-AR-13",
+          "ATTR-AR-16"
+        ],
+        "target_predicates": [
+          "PRED-AR-01",
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A search stopping rule is not a record lifecycle or continuum rule and does not decide the creation/capture relationship; metaphorical stage similarity is insufficient.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-09",
+        "target_id": "AR-05",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-02",
+          "ATTR-AR-13"
+        ],
+        "target_predicates": [
+          "PRED-AR-06"
+        ],
+        "contract": "A documented residual from an actual later use can name a material context question that could not be reconstructed within the declared inquiry scope. Use the receiving residual as a present/future use hypothesis and a reason to reconsider the relevant capture requirement or capture assumption. The residual does not establish that context never existed, is globally unrecoverable, or would have been cheaply captured earlier. It establishes no historical capture result, superiority of a continuum model or measured future benefit.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "LATER_USE_CONTEXT_REQUIREMENT_FEEDBACK",
+        "source_contribution": "A documented residual from an actual later use can name a material context question that could not be reconstructed within the declared inquiry scope.",
+        "target_receiving_operation": "Use the receiving residual as a present/future use hypothesis and a reason to reconsider the relevant capture requirement or capture assumption.",
+        "activation": "The named missing context arises in an actual use of these records and is material to an existing or proposed creation/capture decision. Ending research about recordkeeping alone does not activate the interface.",
+        "independent_premises": "Whether the context existed, when it could have been captured, who could capture it, the cost and feasibility of capture, and any performed capture action require independent evidence.",
+        "failure_or_boundary": "The residual does not establish that context never existed, is globally unrecoverable, or would have been cheaply captured earlier. It establishes no historical capture result, superiority of a continuum model or measured future benefit.",
+        "rationale": "AR-05 already accepts present/future use hypotheses and reopens on inability to reconstruct context. The prior lifecycle-analogy rejection omitted this operational later-use feedback port.",
+        "diagnostic_finding": "D3-F03",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-09",
+          "research/archives/PROPERTY-REGISTER.json#AR-05",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F03",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-02",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-13",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-06"
+        ]
+      },
+      "reason": "AR-05 already accepts present/future use hypotheses and reopens on inability to reconstruct context. The prior lifecycle-analogy rejection omitted this operational later-use feedback port."
+    },
+    {
+      "pair": "IR-02->AR-06",
+      "diagnostic_finding": "D3-F04",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-06-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-06-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-02",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06",
+          "PRED-AR-10"
+        ],
+        "contract": "A ranker can retrieve documentation but ranking fit itself does not establish the codebook's meaning or the designated community's ability to interpret it; generic discovery is excluded.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-02",
+        "target_id": "AR-06",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13",
+          "ATTR-AR-17"
+        ],
+        "target_predicates": [
+          "PRED-AR-06"
+        ],
+        "contract": "An actual retrieval procedure can supply a candidate or access route for a specifically required versioned interpretation resource, with supported limits on candidate coverage, representation and acquisition cost. Receive that candidate/route and its limits into the interpretation-dependency assessment, retaining candidate status until identity, version, meaning and accessibility are checked. No generic promise of improved search, measured retrieval gain, adequate meaning or demonstrated understanding is inferred. An unresolved decisive dependency remains UNKNOWN when assessed, and an unperformed assessment remains NOT_EVALUATED.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "REQUIRED_INTERPRETATION_RESOURCE_AND_ACQUISITION_LIMIT",
+        "source_contribution": "An actual retrieval procedure can supply a candidate or access route for a specifically required versioned interpretation resource, with supported limits on candidate coverage, representation and acquisition cost.",
+        "target_receiving_operation": "Receive that candidate/route and its limits into the interpretation-dependency assessment, retaining candidate status until identity, version, meaning and accessibility are checked.",
+        "activation": "The artifact and objective identify the required resource; the method actually returns or assesses candidates for that resource in a named corpus/version; and the receiving interpretation assessment uses the route or its known limits.",
+        "independent_premises": "The resource identity/version, semantic correctness, sufficiency, access and receiver knowledge/comprehension remain independent. A retrieval method’s fit or ranking score alone does not resolve a dependency.",
+        "failure_or_boundary": "No generic promise of improved search, measured retrieval gain, adequate meaning or demonstrated understanding is inferred. An unresolved decisive dependency remains UNKNOWN when assessed, and an unperformed assessment remains NOT_EVALUATED.",
+        "rationale": "The target explicitly permits external accessible representation information. The earlier negative correctly rejected score-to-understanding transfer but wrongly excluded the actual required-resource candidate and acquisition-limit input.",
+        "diagnostic_finding": "D3-F04",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-02",
+          "research/archives/PROPERTY-REGISTER.json#AR-06",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F04",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-11",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-12",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-13",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-17",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-06"
+        ]
+      },
+      "reason": "The target explicitly permits external accessible representation information. The earlier negative correctly rejected score-to-understanding transfer but wrongly excluded the actual required-resource candidate and acquisition-limit input."
+    },
+    {
+      "pair": "IR-02->AR-08",
+      "diagnostic_finding": "D3-F05",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-08-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-02",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "contract": "Choosing a stronger ranker does not supply the present authority or scope that distinguishes current use from historical status; generic discovery of a current source is not this mechanism.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-02",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-08"
+        ],
+        "contract": "For a specified present-use assessment, supported method, corpus and representation/version limits qualify the premise that a controlling current record or superseding update can be found; an actually returned candidate can enter currentness examination. Receive the actual update candidate/route and discovery limits into the currentness-evidence and scope account while retaining historical status separately. The method does not renew approval, authorize action, prove absence of unseen updates or establish present validity. If the decisive update-discovery premise remains unsupported, the attempted current-use assessment remains UNKNOWN.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "UPDATE_DISCOVERY_ASSUMPTION_AND_CANDIDATE_INPUT",
+        "source_contribution": "For a specified present-use assessment, supported method, corpus and representation/version limits qualify the premise that a controlling current record or superseding update can be found; an actually returned candidate can enter currentness examination.",
+        "target_receiving_operation": "Receive the actual update candidate/route and discovery limits into the currentness-evidence and scope account while retaining historical status separately.",
+        "activation": "The current-use inference depends on this actual procedure to discover a specified current controlling record or relevant update for the same historical record, task and time/version. Generic source discovery about authority is insufficient.",
+        "independent_premises": "Candidate identity, date/effective scope, supersession, substantive applicability and current authority require independent evidence. Candidate coverage is not completeness, and rank is not authority or factual truth.",
+        "failure_or_boundary": "The method does not renew approval, authorize action, prove absence of unseen updates or establish present validity. If the decisive update-discovery premise remains unsupported, the attempted current-use assessment remains UNKNOWN.",
+        "rationale": "AR-08 expressly assumes relevant updates can be found and otherwise leaves applicability unknown. The discovery premise is an existing receiving port even where the complete current-use judgment remains unsettled.",
+        "diagnostic_finding": "D3-F05",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-02",
+          "research/archives/PROPERTY-REGISTER.json#AR-08",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F05",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-03",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-15",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-08"
+        ]
+      },
+      "reason": "AR-08 expressly assumes relevant updates can be found and otherwise leaves applicability unknown. The discovery premise is an existing receiving port even where the complete current-use judgment remains unsettled."
+    },
+    {
+      "pair": "IR-09->AR-08",
+      "diagnostic_finding": "D3-F05",
+      "disposition": "PROMOTED_CONDITIONAL_MATERIAL",
+      "before_block_id": "X-ARIR-AR-08-REVERSE-NEGATIVE",
+      "after_block_id": "X-ARIR-AR-08-REVERSE-MATERIAL",
+      "before": {
+        "source_id": "IR-09",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "contract": "Stopping the search neither renews an old approval nor adjudicates present authority; it can report a gap, but that generic termination act supplies no currentness evidence.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-09",
+        "target_id": "AR-08",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-03",
+          "ATTR-AR-15"
+        ],
+        "target_predicates": [
+          "PRED-AR-08"
+        ],
+        "contract": "The coverage, residual and reopening account of an actual update inquiry can limit a current-use inference that relies on not finding a superseding or adverse update within a named source scope. Attach the bounded update-search account to the currentness evidence and explicitly qualify any absence-of-update premise by its corpus, time/version and unresolved leads. A justified stop does not renew authority, prove global absence of supersession, or make current applicability PASS. Missing decisive currentness evidence remains UNKNOWN when evaluated; an unperformed assessment remains NOT_EVALUATED.",
+        "status": "MATERIAL_RELATION",
+        "relation_type": "BOUNDED_UPDATE_SEARCH_WARRANT_LIMIT",
+        "source_contribution": "The coverage, residual and reopening account of an actual update inquiry can limit a current-use inference that relies on not finding a superseding or adverse update within a named source scope.",
+        "target_receiving_operation": "Attach the bounded update-search account to the currentness evidence and explicitly qualify any absence-of-update premise by its corpus, time/version and unresolved leads.",
+        "activation": "This present-use inference depends on update discovery or a bounded absence-of-update argument for the same record, task, source scope and time/version; the inquiry actually occurred.",
+        "independent_premises": "The record’s present substantive scope, controlling changes, identity and receiving authority still require evidence. Adequacy of the searched scope for the claim must itself be assessed; stopping justification is a distinct evaluation.",
+        "failure_or_boundary": "A justified stop does not renew authority, prove global absence of supersession, or make current applicability PASS. Missing decisive currentness evidence remains UNKNOWN when evaluated; an unperformed assessment remains NOT_EVALUATED.",
+        "rationale": "The prior exclusion treated reporting a gap as generic termination and missed the target’s explicit update-discovery assumption. An actual scope-bound absence warrant or residual directly constrains that premise.",
+        "diagnostic_finding": "D3-F05",
+        "evidence_refs": [
+          "research/retrieval/properties.json#IR-09",
+          "research/archives/PROPERTY-REGISTER.json#AR-08",
+          "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F05",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-03",
+          "research/archives/TYPED-SEMANTICS.json#ATTR-AR-15",
+          "research/archives/TYPED-SEMANTICS.json#PRED-AR-08"
+        ]
+      },
+      "reason": "The prior exclusion treated reporting a gap as generic termination and missed the target’s explicit update-discovery assumption. An actual scope-bound absence warrant or residual directly constrains that premise."
+    }
+  ],
+  "remaining_negative_pairs": [
+    "IR-05->AR-01",
+    "IR-09->AR-01",
+    "IR-05->AR-02",
+    "IR-05->AR-06",
+    "IR-09->AR-07",
+    "IR-05->AR-08",
+    "IR-09->AR-12"
+  ],
+  "scope_preservation": "All 226 prior material member records and all seven retained negative member records are unchanged. Only the seven flagged member records changed. Four surviving negative groups have their shared boundary/evidence lists narrowed to remaining members; the now-empty AR-05 negative block is preserved in this receipt and removed from the live partition. No primary research or canonical claim statement/mechanism was replaced.",
+  "history_semantics": "Earlier receiving receipts retain their exact stage-specific predecessor/successor subjects and counts. Their preservation statements concern those earlier correction steps. This separate later receipt records seven additional relation changes and the targeted AR-02 attribute-reference closure; current counts/hashes are in the live cross file and HANDOFF.",
+  "evaluation_boundary": "Conditional materiality does not assert activation in an executed workflow or propagate source PASS to target PASS. Meaning, fidelity, authority, actual capture and observed benefit remain independently unevaluated or require their own stated evidence.",
+  "validation_scope": "The cross validator checks coverage, counts, exact source hashes and corrupted-copy detection; additional affected-interface set membership and unchanged-member comparison are structural checks, not semantic qualification.",
+  "performed_validation": {
+    "cross": {
+      "path": "research/archives/CROSS-VALIDATION.json",
+      "sha256": "420142a09fc679a24df78d1cb332843201b7daf04ac1d5d4208bdf4e6921e470",
+      "result": "PASS",
+      "covered_directed_slots": 240,
+      "material": 233,
+      "scoped_negative": 7,
+      "all_five_received_input_hashes_match": true,
+      "corrupted_copy_controls_detected": 4
+    },
+    "constituent": {
+      "path": "research/archives/VALIDATION.json",
+      "sha256": "5686e74bd23e502a09ded6cff4949d50c14c683c782969c68793966082311ad0",
+      "result": "PASS",
+      "reason_for_bounded_rerun": "AR-02 now refers explicitly to two existing attributes, so reference integrity was rechecked; no literature or case investigation repeated.",
+      "corrupted_copy_controls_detected": 6
+    },
+    "affected_member_port_closure": "PASS; seven changed target port sets and predicate sets are subsets of their exact target property references.",
+    "unchanged_member_equality": "PASS; exact parsed JSON comparison for all 233 unaffected member records against the frozen predecessor.",
+    "limits": "Structural checks and recorded author interface reasoning do not constitute independent scientific qualification."
+  }
+}

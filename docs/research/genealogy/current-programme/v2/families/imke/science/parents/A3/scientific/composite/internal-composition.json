@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.0",
+  "scope": "A3/L3 internal composite only, not S",
+  "canonical_composite_properties": [
+    "C-P01",
+    "C-P02",
+    "C-P03"
+  ],
+  "directional_model": "composite-relations.json plus all three cross-constituent matrices, joined by the top-level normalized model",
+  "configurations": [
+    {
+      "id": "C-CFG01",
+      "title": "Conditional adaptation and economical reuse",
+      "members": [
+        "C-P01",
+        "DSR-P04",
+        "DSR-P08",
+        "DSR-P05",
+        "KM-P04",
+        "KM-P06",
+        "KM-P09"
+      ],
+      "inputs": [
+        "source-valid mechanism",
+        "receiving conditions",
+        "available check/adaptation primitives",
+        "criterion and sufficient alternative"
+      ],
+      "operation": "Use the prior mechanism inside a new conditional construction; evaluate its result; retain the adapted condition and source-valid history.",
+      "output": "A feasible adapted candidate and qualified lesson; in C-W02 an exact check yields lower expected version-staleness cost at p=1/5.",
+      "common_context": "Same relevant version, loss event, available operations, costs and snapshot through action. The receiver must actually perform the necessary check.",
+      "positive": "C-W02 primary mutable case",
+      "adverse": "C-W02 unknown detector error, unknown change probability and numerical-error loss sensitivity",
+      "ordinary": "C-W02 immutable case favors the existing cache; high change favors fresh computation",
+      "substitution": "Fresh computation is sufficient without reuse; a compact conditional note can replace a rich stored record.",
+      "cost": "Query/adaptation plus receiving, evaluation and maintenance. Only stipulated query/action cost is computed here.",
+      "feedback": "Receiving mismatch revises the conditional lesson; a revision is a new input, not proof of its own validity.",
+      "claim_ceiling": "Finite constructive possibility and source-grounded conditional mechanism; no generalized instruction benefit."
+    },
+    {
+      "id": "C-CFG02",
+      "title": "Representation-assisted discovery with a separate outcome test",
+      "members": [
+        "C-P02",
+        "DSR-P02",
+        "DSR-P03",
+        "DSR-P08",
+        "VIS-P01",
+        "VIS-P04",
+        "VIS-P06",
+        "VIS-P11",
+        "KM-P13"
+      ],
+      "inputs": [
+        "actual problem and consequence",
+        "trustworthy relations/data",
+        "reader operation and modality",
+        "candidate views and designs"
+      ],
+      "operation": "Expose a consequential distinction; inspect the resulting anomaly or dependency; form a revised frame/candidate; test the stronger outcome separately.",
+      "output": "A candidate construction or localized inadequacy that was not available from the restricted abstraction.",
+      "common_context": "Compatible identities/semantics; task and reader consistent; newly added information is not mislabeled a format effect.",
+      "positive": "C-W01 opposite optimal actions under identical means; VIS-X04 dependency/time join; source Mackinlay prior art.",
+      "adverse": "Faithful means remain insufficient; a graph with wrong edge meaning amplifies error; inaccessible operations block use.",
+      "ordinary": "Small table or direct calculation is enough for the finite examples; no interactive interface required.",
+      "substitution": "Replace a graphic with a keyed table while preserving the decisive relation; information-sufficiency conclusion survives.",
+      "cost": "Authoring, learning, inspection, access, computation and maintenance; comparative receiver costs unmeasured.",
+      "feedback": "An anomaly changes the question; the revised question changes the required abstraction. Neither direction confirms a causal account.",
+      "claim_ceiling": "Known constructive configuration; actual format or negotiation benefit requires receiver evidence."
+    },
+    {
+      "id": "C-CFG03",
+      "title": "Selective renewal over a consequential use horizon",
+      "members": [
+        "C-P03",
+        "DSR-P03",
+        "DSR-P09",
+        "DSR-P10",
+        "KM-P08",
+        "KM-P10",
+        "KM-P11",
+        "KM-P14",
+        "VIS-P12"
+      ],
+      "inputs": [
+        "retained versioned contribution",
+        "new counterevidence or drift",
+        "future use and burden",
+        "alternative maintenance/reconstruction choices"
+      ],
+      "operation": "Separate source-valid history from actionable guidance; compare retain/narrow/revise/retire choices; preserve what future decisions can use.",
+      "output": "A scoped renewal decision and re-entry condition, without a mandatory repository.",
+      "common_context": "Known or explicitly uncertain horizon, compatible cost/benefit units, adequate evaluator and preserved mandatory constraints.",
+      "positive": "C-W04 positive net value after26uses under stipulated fixed50 and saving2.",
+      "adverse": "One use gives−48; zero saving never becomes positive; weak selection can discard useful experience.",
+      "ordinary": "Short stable note or fresh reconstruction suffices when repeated value is small.",
+      "substitution": "On-demand reconstruction can replace persistent capture; retain only material state instead of every exploratory action.",
+      "cost": "Creation, receiving, review, error, curation, maintenance and owner attention; no measured lifecycle saving here.",
+      "feedback": "New outcomes can change renewal criteria; governing-assumption revision remains distinguishable from automatic deletion.",
+      "claim_ceiling": "Conditional economy and source-bounded evidence; actual longitudinal value remains unmeasured."
+    },
+    {
+      "id": "C-CFG04",
+      "title": "Small sufficient answer",
+      "members": [
+        "DSR-P10",
+        "VIS-P07",
+        "KM-P04"
+      ],
+      "inputs": [
+        "clear stable question",
+        "adequate known answer",
+        "capable receiver"
+      ],
+      "operation": "Provide the needed fact, condition and source directly.",
+      "output": "Sufficient receiving input without additional exploration or capture.",
+      "common_context": "No unresolved consequential uncertainty or expected reuse burden warrants more machinery.",
+      "positive": "VIS-X06 scalar comparison; C-W01 penalty0; C-W02 immutable case.",
+      "adverse": "A hidden changed premise or tail-sensitive objective invalidates the cheap route.",
+      "ordinary": "This is the ordinary nontrigger configuration.",
+      "substitution": "More elaborate configurations become candidates only when a concrete missing distinction or operation appears.",
+      "cost": "Direct answering/receiving; actual performance still not measured by the finite example.",
+      "feedback": "A receiving failure reopens the question; absence of failure is not a universal proof.",
+      "claim_ceiling": "Context-specific sufficiency, not blanket nonadoption."
+    },
+    {
+      "id": "C-CFG05",
+      "title": "Practice-mediated reconstruction",
+      "members": [
+        "KM-P02",
+        "KM-P05",
+        "KM-P07",
+        "KM-P13",
+        "DSR-P06",
+        "VIS-P09"
+      ],
+      "inputs": [
+        "articulated experience",
+        "actual practice opportunity or shared manipulable object",
+        "relevant expertise",
+        "receiver capabilities"
+      ],
+      "operation": "Use examples, interaction and feedback to expose what an abstract account omits; negotiate or test a changed candidate.",
+      "output": "An improved discrimination, candidate diagnosis, joint construction or precise missing-capacity/conflict finding.",
+      "common_context": "Participants or technical configurations have the relevant operations; human motives/embodiment are not imputed to models.",
+      "positive": "Source-bounded practice and boundary-object cases; Benthic provides a distinct accessible-representation example, not proof of the whole KM configuration.",
+      "adverse": "Fluent recall without enactment; local clarity with omitted global or stakeholder constraint; shared error masquerading as agreement.",
+      "ordinary": "A stable unit conversion or directly usable fact does not require practice-mediated inquiry.",
+      "substitution": "A compact example or table may suffice where the missing operation is simple; a person or unavailable tool cannot be replaced by a document merely by assertion.",
+      "cost": "Coordination, training, access, authoring and opportunity cost.",
+      "feedback": "Observed use revises both the artifact and the account; isolated causal effect remains separately assessed.",
+      "claim_ceiling": "Conditional analytical synthesis of source mechanisms; no combined field intervention performed."
+    }
+  ],
+  "joint_feasibility": {
+    "witness": "C-W03",
+    "result": "All pair intersections nonempty while triple intersection empty; adding one table-supported reuse route creates one joint witness",
+    "meaning": "Pair relations do not certify a common configuration; this is a constructed set example, not an observed product constraint"
+  },
+  "tensions": [
+    {
+      "issue": "Abstraction versus context",
+      "resolution": "Preserve or reacquire distinctions that can change receiving action; do not require every detail or accept a scope-free slogan."
+    },
+    {
+      "issue": "Exploration versus confirmatory evidence",
+      "resolution": "Keep candidate discovery separate from the test supporting a stronger claim; preserve failed alternatives and selection."
+    },
+    {
+      "issue": "Richness versus total burden",
+      "resolution": "Use a sufficient cheap alternative when additional operations cannot justify creation, access and maintenance costs."
+    },
+    {
+      "issue": "Codification versus practice",
+      "resolution": "Assess the receiver operation; an example can help without containing the full competence, and some tasks need practice or missing tools."
+    },
+    {
+      "issue": "Public science versus operative capability",
+      "resolution": "The full scientific account can be published independently after appropriate receiving/authority; no native performance follows from publication."
+    }
+  ],
+  "cycle_rule": "Feedback carries a new observation or revised candidate; it is not circular evidence for the premise that produced it."
+}

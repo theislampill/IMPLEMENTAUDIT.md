@@ -1,0 +1,194 @@
+{
+  "classification": "AUTHOR_CONSTRUCTED_FINITE_DISCRIMINATORS",
+  "assumptions": [
+    "All ranking arms receive the same corpus, context fields and fixed ranking; scores are stipulated to isolate order, not measured from a search engine.",
+    "A record outcome supports a decision only at its stated scope. PASS does not imply external correctness or future success.",
+    "Dependency experiment compares a complete finite recomputation oracle with two screening rules on the exact declared edits.",
+    "No human study, independent model replication, provider token saving or native engineering benefit is asserted."
+  ],
+  "retrieval": {
+    "question": "Which prior evidence and candidate method should be examined for a humid trial?",
+    "scope": "humid",
+    "k": 2,
+    "documents": [
+      {
+        "id": "r1",
+        "score": 10,
+        "method": "A",
+        "scope": "dry",
+        "outcome": "PASS",
+        "text": "Method A approved: strong and robust dry-room operation."
+      },
+      {
+        "id": "r2",
+        "score": 9,
+        "method": "A",
+        "scope": "dry",
+        "outcome": "PASS",
+        "text": "Robust method A release summary; repeats r1 without a new trial."
+      },
+      {
+        "id": "r3",
+        "score": 7,
+        "method": "A",
+        "scope": "humid",
+        "outcome": "FAIL",
+        "text": "Condensation ended the previous trial; contact resistance rose."
+      },
+      {
+        "id": "r4",
+        "score": 6,
+        "method": "B",
+        "scope": "humid",
+        "outcome": "PASS",
+        "text": "A sealed contact assembly completed the humid trial."
+      },
+      {
+        "id": "r5",
+        "score": 2,
+        "method": "C",
+        "scope": "cold",
+        "outcome": "PASS",
+        "text": "Low-temperature enclosure experiment."
+      }
+    ],
+    "unknown_variant": {
+      "id": "r3",
+      "scope": null
+    }
+  },
+  "histories": [
+    {
+      "id": "h1",
+      "method": "A",
+      "tests": {
+        "dry": "PASS",
+        "humid": "UNKNOWN"
+      },
+      "author": "investigator-1"
+    },
+    {
+      "id": "h2",
+      "method": "A",
+      "tests": {
+        "dry": "PASS",
+        "humid": "PASS"
+      },
+      "author": "investigator-2"
+    },
+    {
+      "id": "h3",
+      "method": "A",
+      "tests": {
+        "dry": "PASS",
+        "humid": "FAIL"
+      },
+      "author": "investigator-3"
+    }
+  ],
+  "state": {
+    "scope": "humid",
+    "threshold": 0.05,
+    "records": [
+      {
+        "id": "t1",
+        "method": "A",
+        "scope": "dry",
+        "rate": 0.02
+      },
+      {
+        "id": "t2",
+        "method": "B",
+        "scope": "humid",
+        "rate": 0.03
+      }
+    ],
+    "withdrawals": []
+  },
+  "edits": [
+    {
+      "id": "e1",
+      "operation": "append_record",
+      "value": {
+        "id": "t3",
+        "method": "C",
+        "scope": "dry",
+        "rate": 0.01
+      }
+    },
+    {
+      "id": "e2",
+      "operation": "append_record",
+      "value": {
+        "id": "t4",
+        "method": "C",
+        "scope": "humid",
+        "rate": 0.01
+      }
+    },
+    {
+      "id": "e3",
+      "operation": "append_withdrawal",
+      "value": "B"
+    },
+    {
+      "id": "e4",
+      "operation": "append_withdrawal",
+      "value": "Z"
+    },
+    {
+      "id": "e5",
+      "operation": "set_threshold",
+      "value": 0.02
+    },
+    {
+      "id": "e6",
+      "operation": "update_record",
+      "id_target": "t1",
+      "value": {
+        "rate": 0.01
+      }
+    },
+    {
+      "id": "e7",
+      "operation": "update_record",
+      "id_target": "t2",
+      "value": {
+        "rate": 0.09
+      }
+    },
+    {
+      "id": "e8",
+      "operation": "update_record",
+      "id_target": "t1",
+      "value": {
+        "scope": "humid"
+      }
+    },
+    {
+      "id": "e9",
+      "operation": "no_change",
+      "value": null
+    }
+  ],
+  "interpretation": {
+    "unchanged_bytes": "32",
+    "unit_ms_v1": 1,
+    "unit_ms_v2": 2,
+    "limit_ms": 50
+  },
+  "joint_contexts": {
+    "DB": [
+      1,
+      2
+    ],
+    "IR": [
+      2,
+      3
+    ],
+    "AR": [
+      1,
+      3
+    ]
+  }
+}

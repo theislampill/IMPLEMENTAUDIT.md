@@ -10,7 +10,9 @@ activate the deferred v0.4.1 reabsorption campaign.
 
 ## Versioned current programme
 
-The [current-programme v1 index](current-programme/v1/README.md) separately records the eight-family programme, 24 lineages and eight syntheses, exact received qualification metadata and explicit unfinished/access states. It does not rewrite the original four-family corpus or promote research into native implementation.
+The [current-programme v2 index](current-programme/v2/README.md) adds the qualified IMKE research family and its separate L1/L2/L3/S accounts: nine research families, 27 constituent positions and nine synthesis positions. These are reading positions, not new operative completions or an aggregate property count. The complete IMKE science and exact reconstruction are linked from its [family guide](current-programme/v2/families/imke/README.md); current SCI/DOC delivery is recorded by the three named [status authorities](current-programme/v2/SOURCE_STATUS.md).
+
+The unchanged [v1 index](current-programme/v1/README.md) retains its eight-family, 24-lineage/eight-synthesis, 32-unit scope and historical source-access limits. The older repository README's explicitly linked v1/current-public-corpus wording describes that version. Neither v2 nor IMKE rewrites the original four-family corpus, protected v1 records or native implementation status.
 
 ## Supplementary Memory and Discovery research
 

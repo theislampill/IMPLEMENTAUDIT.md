@@ -1,0 +1,4067 @@
+{
+  "schema": "IMKE-S-PUBLIC-SOURCE-DIGEST-ROUTES-20261207-v1",
+  "role": "Author preparation, no independent scientific terminal judgment or publication authorization",
+  "scope": "Actually referenced differing parent source files in the four corrected author lanes. A textual occurrence is provenance, not a claim that each full source was reread.",
+  "parent_counts": {
+    "A1": 229,
+    "A2": 112,
+    "A3": 148
+  },
+  "parent_total": 489,
+  "all_differing_private_public_parent_files": 90,
+  "public_parent_only_wrappers": [
+    {
+      "alias": "A1:PUBLIC-CORRESPONDENCE.json",
+      "path": "parents/A1/PUBLIC-CORRESPONDENCE.json",
+      "sha256": "1f192439de4875a55e174ec43d8ecd50c44b0cf70758de0a23efff224ce0871a",
+      "bytes": 170037,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:A2-Public-Scientific-Edition.md",
+      "path": "parents/A2/A2-Public-Scientific-Edition.md",
+      "sha256": "a0c2fd60783b7ffa17af3e785b87f34822f2939dc8ffddb21d16472462f06996",
+      "bytes": 1418857,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:ACCESS-LIMITS.md",
+      "path": "parents/A2/ACCESS-LIMITS.md",
+      "sha256": "73f193359789b9831603e733a57719cbecc179b2b20fd831f7d080203dd244fe",
+      "bytes": 4039,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:EDITION-STATUS.json",
+      "path": "parents/A2/EDITION-STATUS.json",
+      "sha256": "64b541fd01db8d5a38b2d5582ec475c253b3d5b70a7e142be78b83aa673903f7",
+      "bytes": 1228,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:PUBLIC-MANIFEST.json",
+      "path": "parents/A2/PUBLIC-MANIFEST.json",
+      "sha256": "b4d1501369a9ea952306a70974a34314d7bd971aef82707b3d3e88052e81dad8",
+      "bytes": 19430,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:REVIEW-STATUS.md",
+      "path": "parents/A2/REVIEW-STATUS.md",
+      "sha256": "b3c5507ea7837b568e133b937c3e515f3adeaa3b6ea59528d4028a89b0088dbb",
+      "bytes": 2291,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:reports/20-Scientific-Opportunities.md",
+      "path": "parents/A2/reports/20-Scientific-Opportunities.md",
+      "sha256": "6b9f75c061103e659560834fb14669b77b08363f997192c702aab4ce39ff0663",
+      "bytes": 57218,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:reports/21-Documentation-Intake.md",
+      "path": "parents/A2/reports/21-Documentation-Intake.md",
+      "sha256": "b7b4dfe5e8e557277689276da88b090e5460a89e0bf6f64b63e2c40c418cd846",
+      "bytes": 41651,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A2:verify_public.py",
+      "path": "parents/A2/verify_public.py",
+      "sha256": "daea43f6b1031f7ab27b86b8472e358dae31b4b2d68dad731b9a264de11361f9",
+      "bytes": 2435,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A3:PUBLIC-EDITION-NOTES.md",
+      "path": "parents/A3/PUBLIC-EDITION-NOTES.md",
+      "sha256": "251821446c7810b230eaefcb029b7b70bfd8e391d7adf52f682ee1eb512e04ad",
+      "bytes": 6543,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A3:PUBLIC-MANIFEST.json",
+      "path": "parents/A3/PUBLIC-MANIFEST.json",
+      "sha256": "7cf631eecbf27d0bb48d74b391470b6598352b3bda1e0deb5ca1885508574d63",
+      "bytes": 26097,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A3:PUBLIC-TRANSFORMATIONS.json",
+      "path": "parents/A3/PUBLIC-TRANSFORMATIONS.json",
+      "sha256": "277e0f479472386fe87ee4ace119f890f6e03911c11d06ffec64ccd35c6e41d5",
+      "bytes": 283309,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    },
+    {
+      "alias": "A3:validate-public.py",
+      "path": "parents/A3/validate-public.py",
+      "sha256": "8cc58d4f089523705b1c0e2fdbb1a631c65607889588adf3825f366050472d0c",
+      "bytes": 17621,
+      "semantics": "Supplied public-parent wrapper with no same-path private counterpart; not a missing scientific source."
+    }
+  ],
+  "actually_referenced_differing_files": 13,
+  "frozen_source_rule": "Do not edit either parent subject or replace consumed private digests with public digests. Supply both identities and scope the equality actually checked.",
+  "aliases_in_public": {
+    "A1": "parents/A1",
+    "A2": "parents/A2",
+    "A3": "parents/A3"
+  },
+  "routes": [
+    {
+      "alias": "A1:research/database/Database-Systems-Research.md",
+      "private_original_identity": {
+        "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/Database-Systems-Research.md",
+        "sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+        "bytes": 48031,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A1/research/database/Database-Systems-Research.md",
+        "sha256": "cbe85f25ec1b3d7f1905e64fac4b80bc7c520cfcb718ec6cc42c9ad38af78b2c",
+        "bytes": 48081,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf02/QF02-BEFORE-CONTRACTS.json",
+          "receipt_sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 20,
+          "examples": [
+            {
+              "pointer": "/opposites/0/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/1/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/2/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/3/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/3/actual_received_output/source_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/4/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/5/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/6/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/7/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/8/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/9/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/opposites/10/source_case_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-DIRECTIONAL-DELTAS.json",
+          "receipt_sha256": "4800aa30b3a2e2de89352d4cebe9ac36a5cb4817c1fb16a5cb2255dc3ec0c8a5",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "pointer": "/3/opposite/actual_received_output/source_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/10/opposite/actual_received_output/preserved_source_account",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/11/opposite/actual_received_output/technical_experience_candidate/source",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/15/opposite/actual_received_output/source_history_retained",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json",
+          "receipt_sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "pointer": "/members/3/opposite/actual_received_output/source_locator",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/members/10/opposite/actual_received_output/preserved_source_account",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/members/11/opposite/actual_received_output/technical_experience_candidate/source",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            },
+            {
+              "pointer": "/members/15/opposite/actual_received_output/source_history_retained",
+              "reference_value": "A1:research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-SOURCE-READ-SCOPES.json",
+          "receipt_sha256": "88604f4fe8bf1a61172a4094d50e65ebfa903726f9b4b5f7c663755ea274426c",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/sources/23/path",
+              "reference_value": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/Database-Systems-Research.md"
+            },
+            {
+              "pointer": "/sources/23/sha256",
+              "reference_value": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/build_pair_accounting.py",
+          "receipt_sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 16,
+          "examples": [
+            {
+              "line": 22,
+              "reference_value": "'DB-01':('same numeral with milliseconds versus seconds; object/role key distinguished from value equality','interpretation map and identity-sensitive answer','research/database/Database-Systems-Research.md#31-independence-does-not-choose-the-right-meaning'),"
+            },
+            {
+              "line": 23,
+              "reference_value": "'DB-02':('constraint-valid date or authentic measurement record whose worldly assertion is false','separate internal-admissibility and external-evidence verdict','research/database/Database-Systems-Research.md#43-structural-consistency-does-not-establish-worldly-truth'),"
+            },
+            {
+              "line": 24,
+              "reference_value": "'DB-03':('AB/AC projections of {(a,b1,c1),(a,b2,c2)} add two spurious join tuples; declared part\u2192price permits a different lossless split','lossless-join condition and concrete failed decomposition','research/database/Database-Systems-Research.md#32-normalization-is-conditional-reconstruction-not-an-aesthetic-rule'),"
+            },
+            {
+              "line": 25,
+              "reference_value": "'DB-04':('one expenditure 100 joined to two labels yields 200 under label-occurrence counting and 100 under expenditure-once counting','explicit counted unit and denominator/query interpretation','research/database/Database-Systems-Research.md#41-correct-execution-can-answer-the-wrong-question'),"
+            },
+            {
+              "line": 26,
+              "reference_value": "'DB-05':('missing amount has permitted completions 0 and 10; threshold >5 is undecided','possible-world boundary on absence-based conclusions','research/database/Database-Systems-Research.md#42-unknown-absent-and-false-require-different-evidence'),"
+            },
+            {
+              "line": 27,
+              "reference_value": "'DB-06':('two on-call transactions clear disjoint flags after reading one snapshot, violating the at-least-one invariant','state, schedule and invariant separated from snapshot coherence','research/database/Database-Systems-Research.md#51-transaction-correctness-is-a-family-of-obligations'),"
+            },
+            {
+              "line": 28,
+              "reference_value": "'DB-07':('release-1 PASS joined by name to release-2 requirement; context join supplies no applicable observation','version/context-qualified evidence relation','research/database/Database-Systems-Research.md#52-when-recorded-and-when-valid-are-different-questions'),"
+            },
+            {
+              "line": 29,
+              "reference_value": "'DB-08':('left-origin x and right-origin x both become union {x}; origin question is lost unless a tag is retained','question-specific loss witness and origin-residual repair','research/database/Database-Systems-Research.md#53-a-schema-transformation-can-preserve-values-and-lose-answers'),"
+            },
+            {
+              "line": 30,
+              "reference_value": "'DB-09':('source locator, positive witness set, derivation and future-update dependency answer different questions','typed explanation choice and unsupported-use boundary','research/database/Database-Systems-Research.md#61-different-explanations-need-different-artifacts'),"
+            },
+            {
+              "line": 31,
+              "reference_value": "'DB-10':('positive relational annotation laws do not automatically cover difference, aggregates or a natural-language summary','operator-domain qualification on a claimed explanation','research/database/Database-Systems-Research.md#62-difference-and-aggregation-are-substantive-extensions'),"
+            },
+            {
+              "line": 32,
+              "reference_value": "'DB-11':('certain answers over mapping solutions differ from answers invariant across policy-selected repairs','explicit admissible-instance/conflict policy','research/database/Database-Systems-Research.md#71-mapping-semantics-determine-what-an-integrated-answer-means'),"
+            },
+            {
+              "line": 33,
+              "reference_value": "'DB-12':('R={a}, S={} gives a in R EXCEPT S; insertion into S removes it despite no old positive witness of that row','negative/predicate dependency and selective-rederivation obligation','research/database/Database-Systems-Research.md#72-a-view-can-be-maintained-cheaply-only-with-the-right-changes'),"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/prepare_qf02.py",
+          "receipt_sha256": "c0c0a4b6271735b63fec6036b9fdc0e609c72de20a979a4182e70124ea70e4fb",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "line": 247,
+              "reference_value": " A1/'research/database/probe-results.json',A1/'research/database/Database-Systems-Research.md',"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A1/research/database/Database-Systems-Research.md\n",
+        "+++ provided-public/A1/research/database/Database-Systems-Research.md\n",
+        "@@ -268,3 +268,3 @@\n",
+        " - `probes.py` and `probe-results.json`: reproducible original finite discriminators and outputs.",
+        "-- `build_records.py`: reproducible generation of the original research registers.",
+        "+- Authoring utilities are retained privately; the complete scientific registers and finite probe code are included in this edition.",
+        " "
+      ]
+    },
+    {
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json",
+      "private_original_identity": {
+        "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json",
+        "sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+        "bytes": 207603,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A1/research/integration/CANONICAL-CLAIMS.json",
+        "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+        "bytes": 208340,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/affected-native-records.json",
+          "receipt_sha256": "c97fd57775a3ef411d791a89eaea0e70c93891d0e0287b04cfedd6b85dd586f7",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 126,
+          "examples": [
+            {
+              "pointer": "/A1:DB-01/native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/A1:DB-01/catalogue_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/A1:DB-01/native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/A1:DB-02/native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/1"
+            },
+            {
+              "pointer": "/A1:DB-02/catalogue_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/1"
+            },
+            {
+              "pointer": "/A1:DB-02/native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/A1:DB-03/native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/2"
+            },
+            {
+              "pointer": "/A1:DB-03/catalogue_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/2"
+            },
+            {
+              "pointer": "/A1:DB-03/native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/A1:DB-04/native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/3"
+            },
+            {
+              "pointer": "/A1:DB-04/catalogue_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/3"
+            },
+            {
+              "pointer": "/A1:DB-04/native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/causal-screening.json",
+          "receipt_sha256": "282e0134293e42d2eff64d5893e92e6fe7eb2ff1d8e5e47046b6e7b76fd456c4",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 7066,
+          "examples": [
+            {
+              "pointer": "/blocks/0/members/0/source_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/members/0/source_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/blocks/0/members/1/source_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/members/1/source_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/blocks/0/members/2/source_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/members/2/source_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/blocks/0/members/3/source_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/members/3/source_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/blocks/1/members/0/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/members/0/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/blocks/1/members/1/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/members/1/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/corrected-residual-blocks.json",
+          "receipt_sha256": "1263fdb6d83218225e9103f86e1419d0001c9f63bdb43dc55c3061bd1c41cb84",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 998,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/2/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/2/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/3/source_locators/5",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/3/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/4/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/4/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/5/source_locators/5",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/5/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/directional-deltas.json",
+          "receipt_sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 166,
+          "examples": [
+            {
+              "pointer": "/directions/0/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/0/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/directions/1/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/1/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/directions/2/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/2/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/directions/3/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/3/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/directions/4/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/4/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            },
+            {
+              "pointer": "/directions/5/target_native_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/directions/5/target_native_file_sha256",
+              "reference_value": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/blocks.json",
+          "receipt_sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 1396,
+          "examples": [
+            {
+              "pointer": "/0/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/0/source_locators/1",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/0/source_locators/2",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/0/source_locators/3",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/0/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A1:AR-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A1:AR-07",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A1:AR-09",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A1:CI-02",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/1/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/1/source_locators/5",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/contracts.json",
+          "receipt_sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 201,
+          "examples": [
+            {
+              "pointer": "/0/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/0/source_locators/1",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/0/source_locators/2",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/0/source_locators/3",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/0/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/1/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/1/source_locators/5",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/1/source_locators/6",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/1/source_locators/7",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/2/source_locators/1",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/2/source_locators/2",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/2/source_locators/3",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/global-predecessor-seed.json",
+          "receipt_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 4949,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/0",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/1",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/2",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/3",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:AR-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/26"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:AR-07",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:AR-09",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:CI-02",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A1:DB-01",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/4",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/5",
+              "reference_value": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/new-contracts.json",
+          "receipt_sha256": "2c37ccc79287c245b6051a8e7135bf9bd74bcd25ee94e2ab2852d3b555b686ae",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 74,
+          "examples": [
+            {
+              "pointer": "/contracts/0/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/1/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/2/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/3/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/4/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/5/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/6/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/7/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/8/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/9/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/10/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/contracts/11/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/new-material-blocks.json",
+          "receipt_sha256": "890fe68868ae188498ec27c5c0292a9cc503f3b9a47232a16fdb1c7d55d406de",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 148,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/1/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/2/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/2/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/3/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/3/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/4/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/4/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/5/source_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            },
+            {
+              "pointer": "/blocks/5/canonical_native_locators/1",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-BEFORE-CONTRACTS.json",
+          "receipt_sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 32,
+          "examples": [
+            {
+              "pointer": "/receiving/0/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/1/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/2/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/3/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/4/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/5/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/6/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/7/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/8/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/9/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/10/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/receiving/11/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-REPLACEMENT-CONTRACTS.json",
+          "receipt_sha256": "accb60bddfa2d9775d39548783fd8e7aa61f937686b270a7c494feb5abc1eb09",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 16,
+          "examples": [
+            {
+              "pointer": "/0/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/1/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/2/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/3/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/4/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/5/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/6/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/7/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/8/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/9/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/10/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            },
+            {
+              "pointer": "/11/target_locator",
+              "reference_value": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/build_pair_accounting.py",
+          "receipt_sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "line": 11,
+              "reference_value": "a1=json.loads((A1/'research/integration/CANONICAL-CLAIMS.json').read_text())['claims']"
+            },
+            {
+              "line": 380,
+              "reference_value": "def loc1(k):return f\"A1:research/integration/CANONICAL-CLAIMS.json#/claims/{ALL1.index(k)}\""
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 1,
+      "json_differences": [
+        {
+          "pointer": "/public_evidence_boundary",
+          "kind": "added_in_public"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A1:research/integration/COMPOSITE-CLAIMS.json",
+      "private_original_identity": {
+        "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/COMPOSITE-CLAIMS.json",
+        "sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+        "bytes": 69123,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A1/research/integration/COMPOSITE-CLAIMS.json",
+        "sha256": "6cba0527167cd2c641d36204a957cbabf9d58f89f243d6beed6379da4e22cf44",
+        "bytes": 69860,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/affected-native-records.json",
+          "receipt_sha256": "c97fd57775a3ef411d791a89eaea0e70c93891d0e0287b04cfedd6b85dd586f7",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 8,
+          "examples": [
+            {
+              "pointer": "/A1:CI-01/index_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-01/full_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-02/index_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-02/full_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-03/index_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-03/full_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-04/index_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/A1:CI-04/full_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/directional-deltas.json",
+          "receipt_sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 11,
+          "examples": [
+            {
+              "pointer": "/directions/39/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/40/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/45/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/50/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/52/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/57/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/59/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/62/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/directions/72/source_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/existing_material_supplements/6/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            },
+            {
+              "pointer": "/existing_material_supplements/8/target_native_record/record_path",
+              "reference_value": "research/integration/COMPOSITE-CLAIMS.json"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 1,
+      "json_differences": [
+        {
+          "pointer": "/public_evidence_boundary",
+          "kind": "added_in_public"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A2:data/registry.json",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json",
+        "sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+        "bytes": 1030346,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/data/registry.json",
+        "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+        "bytes": 1022730,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/affected-native-records.json",
+          "receipt_sha256": "c97fd57775a3ef411d791a89eaea0e70c93891d0e0287b04cfedd6b85dd586f7",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 138,
+          "examples": [
+            {
+              "pointer": "/A2:FCA-01/native_locator",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/A2:FCA-01/catalogue_locator",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/A2:FCA-01/native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/A2:FCA-02/native_locator",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/A2:FCA-02/catalogue_locator",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/A2:FCA-02/native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/A2:FCA-03/native_locator",
+              "reference_value": "A2:data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/A2:FCA-03/catalogue_locator",
+              "reference_value": "A2:data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/A2:FCA-03/native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/A2:FCA-04/native_locator",
+              "reference_value": "A2:data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/A2:FCA-04/catalogue_locator",
+              "reference_value": "A2:data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/A2:FCA-04/native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/causal-screening.json",
+          "receipt_sha256": "282e0134293e42d2eff64d5893e92e6fe7eb2ff1d8e5e47046b6e7b76fd456c4",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 7066,
+          "examples": [
+            {
+              "pointer": "/blocks/0/members/0/target_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/blocks/0/members/0/target_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/blocks/0/members/1/target_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/blocks/0/members/1/target_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/blocks/0/members/2/target_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/blocks/0/members/2/target_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/blocks/0/members/3/target_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/5"
+            },
+            {
+              "pointer": "/blocks/0/members/3/target_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/blocks/1/members/0/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/blocks/1/members/0/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/blocks/1/members/1/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/blocks/1/members/1/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/corrected-residual-blocks.json",
+          "receipt_sha256": "1263fdb6d83218225e9103f86e1419d0001c9f63bdb43dc55c3061bd1c41cb84",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 7029,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/1",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/2",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/3",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/4",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/5"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-01",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-02",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-03",
+              "reference_value": "A2:data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-06",
+              "reference_value": "A2:data/registry.json#/properties/5"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/1",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/2",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/2"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/3",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/directional-deltas.json",
+          "receipt_sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 185,
+          "examples": [
+            {
+              "pointer": "/directions/0/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/41"
+            },
+            {
+              "pointer": "/directions/0/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/1/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/42"
+            },
+            {
+              "pointer": "/directions/1/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/2/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/43"
+            },
+            {
+              "pointer": "/directions/2/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/3/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/44"
+            },
+            {
+              "pointer": "/directions/3/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/3/source_receipts/0/value/evidence/1/path",
+              "reference_value": "A2-Conceptual-Models-Author-v2/data/registry.json"
+            },
+            {
+              "pointer": "/directions/3/source_receipts/0/value/evidence/1/relative_path",
+              "reference_value": "data/registry.json"
+            },
+            {
+              "pointer": "/directions/4/source_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/45"
+            },
+            {
+              "pointer": "/directions/4/source_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/blocks.json",
+          "receipt_sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 7417,
+          "examples": [
+            {
+              "pointer": "/0/source_locators/5",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/0/source_locators/6",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/0/source_locators/7",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/6"
+            },
+            {
+              "pointer": "/0/source_locators/8",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/8"
+            },
+            {
+              "pointer": "/0/source_locators/9",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/13"
+            },
+            {
+              "pointer": "/0/source_locators/10",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/14"
+            },
+            {
+              "pointer": "/0/source_locators/11",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/15"
+            },
+            {
+              "pointer": "/0/source_locators/12",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/40"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A2:CMP-01",
+              "reference_value": "A2:data/registry.json#/properties/40"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A2:FCA-04",
+              "reference_value": "A2:data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A2:FCA-05",
+              "reference_value": "A2:data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/0/canonical_native_locators/A2:MDE-01",
+              "reference_value": "A2:data/registry.json#/properties/13"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/contracts.json",
+          "receipt_sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 194,
+          "examples": [
+            {
+              "pointer": "/0/source_locators/5",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/0/source_locators/6",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/0/source_locators/7",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/6"
+            },
+            {
+              "pointer": "/0/source_locators/8",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/8"
+            },
+            {
+              "pointer": "/0/source_locators/9",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/13"
+            },
+            {
+              "pointer": "/0/source_locators/10",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/14"
+            },
+            {
+              "pointer": "/0/source_locators/11",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/15"
+            },
+            {
+              "pointer": "/0/source_locators/12",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/40"
+            },
+            {
+              "pointer": "/1/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/1/source_locators/1",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/1/source_locators/2",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/13"
+            },
+            {
+              "pointer": "/1/source_locators/3",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/40"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/global-predecessor-seed.json",
+          "receipt_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 11021,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/5",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/6",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/7",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/6"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/8",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/8"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/9",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/13"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/10",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/14"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/11",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/15"
+            },
+            {
+              "pointer": "/blocks/0/source_locators/12",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/40"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:CMP-01",
+              "reference_value": "A2:data/registry.json#/properties/40"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-04",
+              "reference_value": "A2:data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:FCA-05",
+              "reference_value": "A2:data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/A2:MDE-01",
+              "reference_value": "A2:data/registry.json#/properties/13"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/new-contracts.json",
+          "receipt_sha256": "2c37ccc79287c245b6051a8e7135bf9bd74bcd25ee94e2ab2852d3b555b686ae",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 74,
+          "examples": [
+            {
+              "pointer": "/contracts/0/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/41"
+            },
+            {
+              "pointer": "/contracts/1/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/42"
+            },
+            {
+              "pointer": "/contracts/2/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/43"
+            },
+            {
+              "pointer": "/contracts/3/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/44"
+            },
+            {
+              "pointer": "/contracts/4/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/45"
+            },
+            {
+              "pointer": "/contracts/5/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/27"
+            },
+            {
+              "pointer": "/contracts/6/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/28"
+            },
+            {
+              "pointer": "/contracts/7/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/29"
+            },
+            {
+              "pointer": "/contracts/8/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/30"
+            },
+            {
+              "pointer": "/contracts/9/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/31"
+            },
+            {
+              "pointer": "/contracts/10/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/32"
+            },
+            {
+              "pointer": "/contracts/11/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/33"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/new-material-blocks.json",
+          "receipt_sha256": "890fe68868ae188498ec27c5c0292a9cc503f3b9a47232a16fdb1c7d55d406de",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 148,
+          "examples": [
+            {
+              "pointer": "/blocks/0/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/41"
+            },
+            {
+              "pointer": "/blocks/0/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/41"
+            },
+            {
+              "pointer": "/blocks/1/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/42"
+            },
+            {
+              "pointer": "/blocks/1/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/42"
+            },
+            {
+              "pointer": "/blocks/2/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/43"
+            },
+            {
+              "pointer": "/blocks/2/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/43"
+            },
+            {
+              "pointer": "/blocks/3/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/44"
+            },
+            {
+              "pointer": "/blocks/3/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/44"
+            },
+            {
+              "pointer": "/blocks/4/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/45"
+            },
+            {
+              "pointer": "/blocks/4/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/45"
+            },
+            {
+              "pointer": "/blocks/5/source_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/27"
+            },
+            {
+              "pointer": "/blocks/5/canonical_native_locators/0",
+              "reference_value": "A2:data/registry.json#/properties/27"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/operand-inventory.json",
+          "receipt_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 113,
+          "examples": [
+            {
+              "pointer": "/producers_and_constructions/0/native_property_locator",
+              "reference_value": "A2:data/registry.json#/properties/41"
+            },
+            {
+              "pointer": "/producers_and_constructions/0/native_property_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/producers_and_constructions/1/native_property_locator",
+              "reference_value": "A2:data/registry.json#/properties/42"
+            },
+            {
+              "pointer": "/producers_and_constructions/1/native_property_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/producers_and_constructions/2/native_property_locator",
+              "reference_value": "A2:data/registry.json#/properties/43"
+            },
+            {
+              "pointer": "/producers_and_constructions/2/native_property_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/producers_and_constructions/3/native_property_locator",
+              "reference_value": "A2:data/registry.json#/properties/44"
+            },
+            {
+              "pointer": "/producers_and_constructions/3/native_property_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/producers_and_constructions/3/native_receipt/value/evidence/1/path",
+              "reference_value": "A2-Conceptual-Models-Author-v2/data/registry.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/3/native_receipt/value/evidence/1/relative_path",
+              "reference_value": "data/registry.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/4/native_property_locator",
+              "reference_value": "A2:data/registry.json#/properties/45"
+            },
+            {
+              "pointer": "/producers_and_constructions/4/native_property_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/baseline-receipt.json",
+          "receipt_sha256": "eba74b6ade229761017b340b629c1c51fdec3d14ff744e0b6d7f0bdd6b0174fb",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 80,
+          "examples": [
+            {
+              "pointer": "/files/6/path",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json"
+            },
+            {
+              "pointer": "/files/6/sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/old_block/source_locators/1",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json; select the exact member id in properties, then its profile_ids/predicate_ids/source_ids"
+            },
+            {
+              "pointer": "/old_a2_dossiers/0/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/old_a2_dossiers/1/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/old_a2_dossiers/2/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/old_a2_dossiers/3/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/old_a2_dossiers/4/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/10"
+            },
+            {
+              "pointer": "/old_a2_dossiers/5/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/15"
+            },
+            {
+              "pointer": "/old_a2_dossiers/6/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/17"
+            },
+            {
+              "pointer": "/old_a2_dossiers/7/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/20"
+            },
+            {
+              "pointer": "/old_a2_dossiers/8/source_locators/0",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/21"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/build_accounting.py.corrected",
+          "receipt_sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "line": 13,
+              "reference_value": "reg=json.loads((A2/'data/registry.json').read_text())"
+            },
+            {
+              "line": 223,
+              "reference_value": "    DOSS.append({'id':'A2:'+pid,'title':p.get('title',p.get('evolved_statement')), 'actual_operand':operand,'receiving_operation':operation,'derived_or_received_consequence':consequence,'independent_premises':independent,'cheaper_alternative':cheap,'contract_id':cid,'source_locators':[str((A2/'data/registry.json').relative_to(BASE))+f'#/properties/{i}'], 'source_ids':p.get('source_ids',[]),'profile_ids':p.get('profile_ids',[]),'predicate_ids':p.get('predicate_ids',[]),'source_evidence_ceiling':p.get('evidence_ceiling'),'source_costs':p.get('costs'),'history_preserved':{'original_statement':p.g"
+            },
+            {
+              "line": 281,
+              "reference_value": "            b={'id':bid,'direction':('A2\u2192A3' if direction=='forward' else 'A3\u2192A2'),'status':STATUS[code],'source_ids':['A2:'+p for p in members] if direction=='forward' else ['A3:'+aid],'target_ids':['A3:'+aid] if direction=='forward' else ['A2:'+p for p in members],'rationale':op,'direction_argument':op,'disposition_argument':disposition,'guard':R[aid][2],'evidence':['a2-semantic-bindings.json']+sorted({D[p][-1] for p in members}) if code=='M' else ['a2-semantic-bindings.json'],'source_locators':[A3LOC[aid]]+['inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry."
+            },
+            {
+              "line": 299,
+              "reference_value": "    block['source_locators']=[block['source_locators'][0], 'inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json; select the exact member id in properties, then its profile_ids/predicate_ids/source_ids']"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/directional-deltas.json",
+          "receipt_sha256": "b0e9374e5ba66456a6662d13e6a56a39ef6874f70fcf355e0f07479441684e5a",
+          "methods": [
+            "exact_private_digest",
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 49,
+          "examples": [
+            {
+              "pointer": "/directions/0/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/0"
+            },
+            {
+              "pointer": "/directions/0/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/1/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/1"
+            },
+            {
+              "pointer": "/directions/1/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/2/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/3"
+            },
+            {
+              "pointer": "/directions/2/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/3/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/4"
+            },
+            {
+              "pointer": "/directions/3/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/4/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/10"
+            },
+            {
+              "pointer": "/directions/4/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            },
+            {
+              "pointer": "/directions/5/receiver_native_locator",
+              "reference_value": "A2:data/registry.json#/properties/15"
+            },
+            {
+              "pointer": "/directions/5/receiver_native_file_sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/verification.json",
+          "receipt_sha256": "52f07a44f3251f691412ee2ab9bbf0dcf8fe25201e3ee1e34554b122efe20560",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/source_digest_checks/6/path",
+              "reference_value": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json"
+            },
+            {
+              "pointer": "/source_digest_checks/6/sha256",
+              "reference_value": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 83,
+      "json_differences": [
+        {
+          "pointer": "/metadata/edition_state",
+          "kind": "added_in_public"
+        },
+        {
+          "pointer": "/sources/0/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/1/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/2/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/3/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/4/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/5/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/6/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/7/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/8/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/9/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/10/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/11/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/12/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/13/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/14/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/15/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/16/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/17/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/18/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/19/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/20/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/21/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/22/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/23/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/24/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/25/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/26/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/27/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/28/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/29/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/30/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/31/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/32/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/33/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/34/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/35/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/36/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/37/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/38/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/39/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/40/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/41/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/42/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/43/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/44/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/45/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/46/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/47/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/48/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/49/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/50/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/51/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/52/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/53/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/54/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/55/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/56/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/57/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/58/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/59/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/60/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/61/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/62/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/63/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/64/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/65/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/66/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/67/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/68/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/69/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/70/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/71/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/72/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/73/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/74/web_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/75/public_access_status",
+          "kind": "added_in_public"
+        },
+        {
+          "pointer": "/sources/75/public_limit",
+          "kind": "added_in_public"
+        },
+        {
+          "pointer": "/sources/75/url",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/sources/76/public_access_status",
+          "kind": "added_in_public"
+        },
+        {
+          "pointer": "/sources/76/public_limit",
+          "kind": "added_in_public"
+        },
+        {
+          "pointer": "/sources/76/url",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/sources/77/web_refs",
+          "kind": "omitted_in_public"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A2:data/relations.json",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/relations.json",
+        "sha256": "f518680d9bc7ef64634f637303365aba034a59fcc2d347acb66321e0bd5c1468",
+        "bytes": 9396106,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/data/relations.json",
+        "sha256": "0c169cd4e1e3227dd7238fcf2703d2ff233cec3f37201defc83074366c2dd32c",
+        "bytes": 9396210,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/directional-deltas.json",
+          "receipt_sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 36,
+          "examples": [
+            {
+              "pointer": "/directions/0/source_receipts/0/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/1/source_receipts/0/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/2/source_receipts/0/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/3/source_receipts/0/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/4/source_receipts/0/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/5/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/6/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/7/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/8/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/9/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/10/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/directions/11/source_receipts/0/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/operand-inventory.json",
+          "receipt_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 42,
+          "examples": [
+            {
+              "pointer": "/producers_and_constructions/0/native_receipt/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/1/native_receipt/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/2/native_receipt/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/3/native_receipt/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/4/native_receipt/value/predecessor/relative_path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/5/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/6/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/7/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/8/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/9/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/10/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            },
+            {
+              "pointer": "/producers_and_constructions/11/native_receipt/value/predecessor_receipt/path",
+              "reference_value": "data/relations.json"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 13,
+      "json_differences": [
+        {
+          "pointer": "/continuation_audit/old_subject_preserved",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/63/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/64/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/65/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/66/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/67/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/68/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/700/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/740/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/780/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/820/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/860/assessment_history/0/scope",
+          "kind": "value_changed"
+        },
+        {
+          "pointer": "/directions/900/assessment_history/0/scope",
+          "kind": "value_changed"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A2:reports/10-FCA-Bases-and-Exploration.md",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/10-FCA-Bases-and-Exploration.md",
+        "sha256": "110d81d25ea378924d018dfd1bf13f8577075a695852f433cc3358ae5d7fcd26",
+        "bytes": 27973,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/reports/10-FCA-Bases-and-Exploration.md",
+        "sha256": "9508a21e566da8ae127c5299cb88cc460bcf3a573673a562c6f0e74b4600b286",
+        "bytes": 27986,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/generator-replay/blocks.json",
+          "receipt_sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/23/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            },
+            {
+              "pointer": "/24/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/contracts.json",
+          "receipt_sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/23/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            },
+            {
+              "pointer": "/24/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/global-predecessor-seed.json",
+          "receipt_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "pointer": "/blocks/23/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            },
+            {
+              "pointer": "/blocks/24/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            },
+            {
+              "pointer": "/contracts/23/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            },
+            {
+              "pointer": "/contracts/24/evidence/0",
+              "reference_value": "A2/reports/10-FCA-Bases-and-Exploration.md#5"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A2/reports/10-FCA-Bases-and-Exploration.md\n",
+        "+++ provided-public/A2/reports/10-FCA-Bases-and-Exploration.md\n",
+        "@@ -218,2 +218,2 @@\n",
+        " ",
+        "-**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Exact source receipts and contributor integration proposals remain in `research-history/continuation-*`; current authoritative scientific records are in `data/`.",
+        "+**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Public source receipts remain in `research-history/`; private assembly proposals are disclosed in `ACCESS-LIMITS.md`; current authoritative scientific records are in `data/`."
+      ]
+    },
+    {
+      "alias": "A2:reports/11-Graph-Repair-Continuation.md",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/11-Graph-Repair-Continuation.md",
+        "sha256": "6405bdaa338c9fcf9229e8b8844aaae4423d2ba6590920c3e5497c4dd52819c3",
+        "bytes": 20546,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/reports/11-Graph-Repair-Continuation.md",
+        "sha256": "744dd5b4b97568761f149aedeb9631fc95e7714bd988a25afa118baf3b555346",
+        "bytes": 20491,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/generator-replay/blocks.json",
+          "receipt_sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "pointer": "/25/evidence/0",
+              "reference_value": "A2/reports/11-Graph-Repair-Continuation.md#5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/contracts.json",
+          "receipt_sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "pointer": "/25/evidence/0",
+              "reference_value": "A2/reports/11-Graph-Repair-Continuation.md#5"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/global-predecessor-seed.json",
+          "receipt_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/blocks/25/evidence/0",
+              "reference_value": "A2/reports/11-Graph-Repair-Continuation.md#5"
+            },
+            {
+              "pointer": "/contracts/25/evidence/0",
+              "reference_value": "A2/reports/11-Graph-Repair-Continuation.md#5"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A2/reports/11-Graph-Repair-Continuation.md\n",
+        "+++ provided-public/A2/reports/11-Graph-Repair-Continuation.md\n",
+        "@@ -2,3 +2,3 @@\n",
+        " ",
+        "-**Status:** substantive author continuation, 2026-12-06. This is an A2 scientific contribution for the successor to the received frozen author subject. It is neither independent qualification nor native implementation. **Affected records:** GTS-05/06, PRO-GTS-05, ATR-GTS-06, PRE-GTS-06, BR-GTS-07, SRC-GTS-08 and the receiving paths identified in `research-history/continuation-graph-integration.json`.",
+        "+**Status:** substantive author continuation, 2026-12-06. This is an A2 scientific contribution for the successor to the received frozen author subject. It is neither independent qualification nor native implementation. **Affected records:** GTS-05/06, PRO-GTS-05, ATR-GTS-06, PRE-GTS-06, BR-GTS-07, SRC-GTS-08 and the receiving paths identified in `data/registry.json`.",
+        " ",
+        "@@ -208,5 +208,5 @@\n",
+        " - `research-history/continuation-graph-search-log.json`: actual source navigation and received review inputs.",
+        "-- `research-history/continuation-graph-integration.json`: structured affected-record and receiving proposals for the root integrator.",
+        "-",
+        "-",
+        "-**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Exact source receipts and contributor integration proposals remain in `research-history/continuation-*`; current authoritative scientific records are in `data/`.",
+        "+- `data/registry.json`: structured affected-record and receiving proposals for the root integrator.",
+        "+",
+        "+",
+        "+**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Public source receipts remain in `research-history/`; private assembly proposals are disclosed in `ACCESS-LIMITS.md`; current authoritative scientific records are in `data/`."
+      ]
+    },
+    {
+      "alias": "A2:reports/12-Receiving-Operations.md",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/12-Receiving-Operations.md",
+        "sha256": "80197ae5e811da894f980785b4a50ab6a61c225be6a7e349a916fdcbade58448",
+        "bytes": 34836,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/reports/12-Receiving-Operations.md",
+        "sha256": "1fd12daae45048df77d43555a197b33908d2f3737cfae2e023db47158cff84ee",
+        "bytes": 34885,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/directional-deltas.json",
+          "receipt_sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 6,
+          "examples": [
+            {
+              "pointer": "/directions/21/source_receipts/0/value/evidence/1/path",
+              "reference_value": "A2-Conceptual-Models-Author-v2/reports/12-Receiving-Operations.md"
+            },
+            {
+              "pointer": "/directions/21/source_receipts/0/value/evidence/1/relative_path",
+              "reference_value": "reports/12-Receiving-Operations.md"
+            },
+            {
+              "pointer": "/directions/22/source_receipts/0/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/directions/23/source_receipts/0/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/directions/24/source_receipts/0/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/directions/25/source_receipts/0/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/blocks.json",
+          "receipt_sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "pointer": "/15/evidence/1",
+              "reference_value": "A2/reports/12-Receiving-Operations.md#2"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/generator-replay/contracts.json",
+          "receipt_sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "pointer": "/15/evidence/1",
+              "reference_value": "A2/reports/12-Receiving-Operations.md#2"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/global-predecessor-seed.json",
+          "receipt_sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/blocks/15/evidence/1",
+              "reference_value": "A2/reports/12-Receiving-Operations.md#2"
+            },
+            {
+              "pointer": "/contracts/15/evidence/1",
+              "reference_value": "A2/reports/12-Receiving-Operations.md#2"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf01/operand-inventory.json",
+          "receipt_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 7,
+          "examples": [
+            {
+              "pointer": "/producers_and_constructions/23/native_receipt/value/evidence/1/path",
+              "reference_value": "A2-Conceptual-Models-Author-v2/reports/12-Receiving-Operations.md"
+            },
+            {
+              "pointer": "/producers_and_constructions/23/native_receipt/value/evidence/1/relative_path",
+              "reference_value": "reports/12-Receiving-Operations.md"
+            },
+            {
+              "pointer": "/producers_and_constructions/24/native_receipt/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/producers_and_constructions/25/native_receipt/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/producers_and_constructions/26/native_receipt/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/producers_and_constructions/27/native_receipt/value/evidence/2",
+              "reference_value": "reports/12-Receiving-Operations.md#3-fca-and-graph-operations-the-map-its-consequence-and-its-distinct-reverses"
+            },
+            {
+              "pointer": "/producers_and_constructions/62/native_receipt/value/existing_candidate/source",
+              "reference_value": "reports/12-Receiving-Operations.md section 3.6; REL-V2-GRAPH-WITNESS-FCA"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A2/reports/12-Receiving-Operations.md\n",
+        "+++ provided-public/A2/reports/12-Receiving-Operations.md\n",
+        "@@ -156,3 +156,3 @@\n",
+        " ",
+        "-The complete authored selections are in `research-history/continuation-relations-build_population.py`; `data/receiving-contracts.json` supplies each mathematical construction and its explicit covered direction IDs. The code expands authored assessments and checks census/reverse identity. It does not discover scientific relations from common words or automatically classify a port match as material. The following describes the substantive arguments behind those selections.",
+        "+The complete authored selections are in the historical private population generator (see `ACCESS-LIMITS.md`); `data/receiving-contracts.json` supplies each mathematical construction and its explicit covered direction IDs. The code expands authored assessments and checks census/reverse identity. It does not discover scientific relations from common words or automatically classify a port match as material. The following describes the substantive arguments behind those selections.",
+        " ",
+        "@@ -202,3 +202,3 @@\n",
+        " ",
+        "-The twelve preserved direct bridges are listed exactly in `research-history/continuation-relations-population-summary.json`: four FCA/ontology-completion directions, two model/TGG directions and six ontology-debugging directions. They were audited and retained under their received source profiles; they are excluded only from the subset whose old positivity depended on the defective generic promotion. The two focused cache-factorization directions likewise retain an explicit mathematical warrant. Other focused operations are received where their actual request or witness has been supplied, rather than receiving an automatic exception for having had a longer sentence.",
+        "+The twelve preserved direct bridges are listed exactly in `data/receiving-audit.json`: four FCA/ontology-completion directions, two model/TGG directions and six ontology-debugging directions. They were audited and retained under their received source profiles; they are excluded only from the subset whose old positivity depended on the defective generic promotion. The two focused cache-factorization directions likewise retain an explicit mathematical warrant. Other focused operations are received where their actual request or witness has been supplied, rather than receiving an automatic exception for having had a longer sentence.",
+        " ",
+        "@@ -210,5 +210,5 @@\n",
+        " ",
+        "-`experiments/receiving_operations/run_discriminators.py` is a standalone standard-library scientific script. Its four cases cover the module hitting constraint and limits, the lawful context update, the exact graph fork/subgraph control and the alignment nonidentifiability example. `experiments/receiving_operations/fixture.json` is an exact copy of W01's immutable fixture, with matching SHA-256 recorded in `research-history/continuation-relations-integration.json`; this makes the receiving suite runnable in a temporary directory without reaching into the sibling investigation. Only this new suite was rerun for the portability correction. The original five reproduced suites were preserved.",
+        "-",
+        "-`research-history/continuation-relations-build_population.py` is an author integration generator that reads the frozen v1 relations and emits the complete proposed population, contracts and summary. It validates identity/reverse coverage; it is not scientific evidence that all 899 material mappings were executed. Their warrants are the stated primary-source contracts, explicit analytical maps and the identified finite constructions. `research-history/continuation-relations-integration.json` provides the four case records, affected property/profile additions, intake/documentation changes and the exact admission rule. Root owns the successor freeze and complete public/documentation propagation. D's independent qualification remains a separate operation on that exact successor.",
+        "+`experiments/receiving_operations/run_discriminators.py` is a standalone standard-library scientific script. Its four cases cover the module hitting constraint and limits, the lawful context update, the exact graph fork/subgraph control and the alignment nonidentifiability example. `experiments/receiving_operations/fixture.json` is an exact copy of W01's immutable fixture, with matching SHA-256 recorded in the historical private integration proposal (current science is in `data/registry.json`); this makes the receiving suite runnable in a temporary directory without reaching into the sibling investigation. Only this new suite was rerun for the portability correction. The original five reproduced suites were preserved.",
+        "+",
+        "+the historical private population generator (see `ACCESS-LIMITS.md`) is an author integration generator that reads the frozen v1 relations and emits the complete proposed population, contracts and summary. It validates identity/reverse coverage; it is not scientific evidence that all 899 material mappings were executed. Their warrants are the stated primary-source contracts, explicit analytical maps and the identified finite constructions. the historical private integration proposal (current science is in `data/registry.json`) provides the four case records, affected property/profile additions, intake/documentation changes and the exact admission rule. Root owns the successor freeze and complete public/documentation propagation. D's independent qualification remains a separate operation on that exact successor.",
+        " ",
+        "@@ -225,2 +225,2 @@\n",
+        " ",
+        "-**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Exact source receipts and contributor integration proposals remain in `research-history/continuation-*`; current authoritative scientific records are in `data/`.",
+        "+**Integrated reproduction route:** run `python reproduce.py --continuation-only` at the packet root. The runner uses temporary copies and leaves the frozen evidence unchanged. Public source receipts remain in `research-history/`; private assembly proposals are disclosed in `ACCESS-LIMITS.md`; current authoritative scientific records are in `data/`."
+      ]
+    },
+    {
+      "alias": "A2:reports/15-Final-Scientific-Convergence.md",
+      "private_original_identity": {
+        "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/15-Final-Scientific-Convergence.md",
+        "sha256": "b73500c7dc89c3bb25f96f9f70b77925ceb3fe5e82bbe056a7858c3824e4c117",
+        "bytes": 82122,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A2/reports/15-Final-Scientific-Convergence.md",
+        "sha256": "054903a77294c5afdfe7669931056a077b531def5ddd2e2e2fd72d50b93694f0",
+        "bytes": 82278,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": true,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf01/read-scope.json",
+          "receipt_sha256": "15304747a99dc54dc60309b00b639830e5e0c310c590d50e409313f6b80a4a04",
+          "methods": [
+            "exact_public_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/read_scope/24/path",
+              "reference_value": "proposed-public-edition/parents/A2/reports/15-Final-Scientific-Convergence.md"
+            },
+            {
+              "pointer": "/read_scope/24/sha256",
+              "reference_value": "054903a77294c5afdfe7669931056a077b531def5ddd2e2e2fd72d50b93694f0"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A2/reports/15-Final-Scientific-Convergence.md\n",
+        "+++ provided-public/A2/reports/15-Final-Scientific-Convergence.md\n",
+        "@@ -8,3 +8,3 @@\n",
+        " ",
+        "-**Author successor:** `IMKE-A2-AUTHOR-20261206-v3`. **Date:** 6 December 2026. **State:** author convergence complete at the declared scope; both existing independent functions\u2019 affected terminal receiving pending. This is not either independent judgment. Exact frozen identity is recorded in `FREEZE.json` and the external delivery receipt.",
+        "+**Author successor:** `IMKE-A2-AUTHOR-20261206-v3`. **Date:** 6 December 2026. **State:** author convergence complete at the declared scope; both existing independent functions\u2019 affected terminal receiving pending. This is not either independent judgment. Exact frozen identity is recorded in `FREEZE.json` (withheld private author identity record for the subject stated in the source) and the external delivery receipt.",
+        " ",
+        "@@ -76,3 +76,3 @@\n",
+        " ",
+        "-The exact immutable subject is **IMKE-A2-AUTHOR-20261206-v2**, whose `CORE-MANIFEST.json` has SHA-256 `57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812`. This continuation consumes its already produced scientific outputs. It does not reopen the diagnosis literature, execute a previous suite, acquire a physical observation, implement a published source algorithm, publish, or independently qualify a successor. The controlling received findings are **A2-QF01** and **ADV-A2-01**. Exact predecessor and review-file receipts are in `experiments/composite_receiving/diagnosis/inputs.json` and `data/composite-receiving-diagnosis.json`.",
+        "+The exact immutable subject is **IMKE-A2-AUTHOR-20261206-v2**, whose historical private v2 `CORE-MANIFEST.json` (42,049 bytes; withheld and not a local public member) has SHA-256 `57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812`. This continuation consumes its already produced scientific outputs. It does not reopen the diagnosis literature, execute a previous suite, acquire a physical observation, implement a published source algorithm, publish, or independently qualify a successor. The controlling received findings are **A2-QF01** and **ADV-A2-01**. Exact predecessor and review-file receipts are in `experiments/composite_receiving/diagnosis/inputs.json` and `data/composite-receiving-diagnosis.json`.",
+        " ",
+        "@@ -598,3 +598,3 @@\n",
+        " - **S7:** `data/relations.json` and `data/receiving-contracts.json`, exact v2 direction statuses, producer/receiver ports, partial-input admission, and composite contracts.",
+        "-- **D receiving:** `inputs/IMKE-A2-Final-Scientific-Continuation.md`, both A2 judgments, and `qualification/a2-adversary/FINDING-EXISTING-OPERANDS.md`. This work receives the demonstrated common cause and its bounded causal scope; it adds no independent reviewer claim.",
+        "+- **D receiving:** `ACCESS-LIMITS.md#prior-subject-and-review-evidence`, both A2 judgments, and `qualification/a2-adversary/FINDING-EXISTING-OPERANDS.md`. This work receives the demonstrated common cause and its bounded causal scope; it adds no independent reviewer claim.",
+        " ",
+        "@@ -607,2 +607,2 @@\n",
+        " ",
+        "-Both independent functions have already judged v2. This author continuation does not reopen their unaffected conclusions or launch a replacement review. `reviews/FINAL-CONVERGENCE-HANDBACK.md` gives finding-by-finding routes for their affected terminal receiving on one identical v3 scientific core. A1 and A3 are not reopened. S remains held until the required same-core qualification is actually issued. Public publication, documentation incorporation and operative incorporation remain distinct delivery obligations.",
+        "+Both independent functions have already judged v2. This author continuation does not reopen their unaffected conclusions or launch a replacement review. `data/convergence-dispositions.json` gives finding-by-finding routes for their affected terminal receiving on one identical v3 scientific core. A1 and A3 are not reopened. S remains held until the required same-core qualification is actually issued. Public publication, documentation incorporation and operative incorporation remain distinct delivery obligations."
+      ]
+    },
+    {
+      "alias": "A3:scientific/dsr/DSR-Research-Report.md",
+      "private_original_identity": {
+        "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "sha256": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7",
+        "bytes": 26946,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A3/scientific/dsr/DSR-Research-Report.md",
+        "sha256": "10845d80ba4ae0dc3ef0eec8e9e3dfc45dd44ebc566f660ba9350dd39a181b6f",
+        "bytes": 26959,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf02/QF02-BEFORE-CONTRACTS.json",
+          "receipt_sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 3,
+          "examples": [
+            {
+              "pointer": "/receiving/0/source_case_locator",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+            },
+            {
+              "pointer": "/receiving/1/source_case_locator",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#5-evaluation-what-the-episode-can-actually-tell-us"
+            },
+            {
+              "pointer": "/receiving/2/source_case_locator",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#3-historical-development-without-a-single-forced-lineage"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json",
+          "receipt_sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 3,
+          "examples": [
+            {
+              "pointer": "/members/0/appropriate_other_receivers_preserved/4/actual_received_output/source_route",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses"
+            },
+            {
+              "pointer": "/members/1/appropriate_other_receivers_preserved/4/actual_received_output/source_route",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#5-evaluation-what-the-episode-can-actually-tell-us"
+            },
+            {
+              "pointer": "/members/2/appropriate_other_receivers_preserved/3/actual_received_output/source_route",
+              "reference_value": "A3:scientific/dsr/DSR-Research-Report.md#3-historical-development-without-a-single-forced-lineage"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/build_pair_accounting.py",
+          "receipt_sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 8,
+          "examples": [
+            {
+              "line": 144,
+              "reference_value": "'DSR-P01':('routing task: total time\u2264300 and expected misses\u22642; the uniform fast and careful procedures each violate one constraint','a task-specific outcome vector and comparator requirement','scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses'),"
+            },
+            {
+              "line": 145,
+              "reference_value": "'DSR-P02':('a .99 accuracy target remains failed at .95 even after speed is newly prioritized','explicit old/new frame and retained historical failure','scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses'),"
+            },
+            {
+              "line": 146,
+              "reference_value": "'DSR-P03':('software and training change together; two causal models fit observed 10\u21926 but disagree off-diagonal','claim/evidence distinction and a missing discriminating observation','scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses'),"
+            },
+            {
+              "line": 147,
+              "reference_value": "'DSR-P04':('type-sensitive routing is useful only with the supplied case-type distinction; changed workload can favor the simple careful procedure','conditional prescription and a changed-context counterindication','scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses'),"
+            },
+            {
+              "line": 148,
+              "reference_value": "'DSR-P05':('post-construction evaluation can be formative; formal feasibility and field-effect questions require different evidence','evaluation-question/instrument specification','scientific/dsr/DSR-Research-Report.md#5-evaluation-what-the-episode-can-actually-tell-us'),"
+            },
+            {
+              "line": 149,
+              "reference_value": "'DSR-P06':('joint artifact/practice change requires participant roles, interventions and an explicit trace; isolated method effect is not implied','situated episode requirements and uncontrolled-influence boundary','scientific/dsr/DSR-Research-Report.md#3-historical-development-without-a-single-forced-lineage'),"
+            },
+            {
+              "line": 150,
+              "reference_value": "'DSR-P07':('known conditional routing is not a new scientific law; problem/solution knowledge and scope determine the contribution delta','prior-knowledge comparison and bounded novelty claim','scientific/dsr/DSR-Research-Report.md#8-contribution-and-the-contemporary-frontier'),"
+            },
+            {
+              "line": 151,
+              "reference_value": "'DSR-P08':('fast/careful/routed alternatives and 101 type-blind mixtures form an explicit bounded candidate space','construction candidates, feasible-space limits and cheap alternative','scientific/dsr/DSR-Research-Report.md#6-executed-constructive-and-adverse-witnesses'),"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/baseline-receipt.json",
+          "receipt_sha256": "eba74b6ade229761017b340b629c1c51fdec3d14ff744e0b6d7f0bdd6b0174fb",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/files/11/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/files/11/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/directional-deltas.json",
+          "receipt_sha256": "b0e9374e5ba66456a6662d13e6a56a39ef6874f70fcf355e0f07479441684e5a",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 49,
+          "examples": [
+            {
+              "pointer": "/directions/0/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/0/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            },
+            {
+              "pointer": "/directions/1/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/1/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            },
+            {
+              "pointer": "/directions/2/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/2/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            },
+            {
+              "pointer": "/directions/3/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/3/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            },
+            {
+              "pointer": "/directions/4/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/4/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            },
+            {
+              "pointer": "/directions/5/source_product_provenance/4/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/directions/5/source_product_provenance/4/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf03/verification.json",
+          "receipt_sha256": "52f07a44f3251f691412ee2ab9bbf0dcf8fe25201e3ee1e34554b122efe20560",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/source_digest_checks/11/path",
+              "reference_value": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md"
+            },
+            {
+              "pointer": "/source_digest_checks/11/sha256",
+              "reference_value": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 0,
+      "json_differences": [],
+      "text_differences": [
+        "--- private-original/A3/scientific/dsr/DSR-Research-Report.md\n",
+        "+++ provided-public/A3/scientific/dsr/DSR-Research-Report.md\n",
+        "@@ -185,3 +185,3 @@\n",
+        " ",
+        "-For exact sources, stable URLs, versions, access status and tool references, use `sources.json`. For candidate histories and formal receiving semantics use `properties.json`. For historical relation types use `genealogy.json`. `branches.json` and `search-log.json` show how the inquiry developed. `internal-relations.json` records the constructed configuration, substitutions and tensions. `cases.json` separates executed arithmetic from manual reasoning and unperformed empirical work.",
+        "+For exact sources, stable URLs, versions, access status and public source/passage routes, use `sources.json`. For candidate histories and formal receiving semantics use `properties.json`. For historical relation types use `genealogy.json`. `branches.json` and `search-log.json` show how the inquiry developed. `internal-relations.json` records the constructed configuration, substitutions and tensions. `cases.json` separates executed arithmetic from manual reasoning and unperformed empirical work.",
+        " "
+      ]
+    },
+    {
+      "alias": "A3:scientific/km/sources.json",
+      "private_original_identity": {
+        "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/sources.json",
+        "sha256": "a0cbf7cdcd4516febeddba8c6bdb252820d36646b1ea9b9daf3f2cbba1d63d0e",
+        "bytes": 41271,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A3/scientific/km/sources.json",
+        "sha256": "ae5a013376ef148fd04742baa75a443303bf9591772120008ddcb049651e05da",
+        "bytes": 37939,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf02/QF02-DIRECTIONAL-DELTAS.json",
+          "receipt_sha256": "4800aa30b3a2e2de89352d4cebe9ac36a5cb4817c1fb16a5cb2255dc3ec0c8a5",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 5,
+          "examples": [
+            {
+              "pointer": "/10/provenance/1",
+              "reference_value": "A3:scientific/km/sources.json#KM-S21"
+            },
+            {
+              "pointer": "/10/actual_receiving_analysis/source_provenance/1",
+              "reference_value": "A3:scientific/km/sources.json#KM-S21"
+            },
+            {
+              "pointer": "/12/provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            },
+            {
+              "pointer": "/12/actual_received_output/source_provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            },
+            {
+              "pointer": "/12/actual_receiving_analysis/source_provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json",
+          "receipt_sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/members/10/provenance/1",
+              "reference_value": "A3:scientific/km/sources.json#KM-S21"
+            },
+            {
+              "pointer": "/members/12/provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-REPLACEMENT-CONTRACTS.json",
+          "receipt_sha256": "accb60bddfa2d9775d39548783fd8e7aa61f937686b270a7c494feb5abc1eb09",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "pointer": "/7/QF02_receiving_analysis/source_provenance/1",
+              "reference_value": "A3:scientific/km/sources.json#KM-S21"
+            },
+            {
+              "pointer": "/9/source_case_locator",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            },
+            {
+              "pointer": "/9/actual_received_output/source_provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            },
+            {
+              "pointer": "/9/QF02_receiving_analysis/source_provenance/0",
+              "reference_value": "A3:scientific/km/sources.json#KM-S20"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-SOURCE-READ-SCOPES.json",
+          "receipt_sha256": "88604f4fe8bf1a61172a4094d50e65ebfa903726f9b4b5f7c663755ea274426c",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/sources/16/path",
+              "reference_value": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/sources.json"
+            },
+            {
+              "pointer": "/sources/16/sha256",
+              "reference_value": "a0cbf7cdcd4516febeddba8c6bdb252820d36646b1ea9b9daf3f2cbba1d63d0e"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/prepare_qf02.py",
+          "receipt_sha256": "c0c0a4b6271735b63fec6036b9fdc0e609c72de20a979a4182e70124ea70e4fb",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 4,
+          "examples": [
+            {
+              "line": 28,
+              "reference_value": "source20=next(r for r in read(A3/'scientific/km/sources.json')['sources'] if r['id']=='KM-S20')"
+            },
+            {
+              "line": 149,
+              "reference_value": "   provenance=['A3:scientific/km/properties.json#/properties/9','A3:scientific/km/sources.json#KM-S21'],"
+            },
+            {
+              "line": 167,
+              "reference_value": "   provenance=['A3:scientific/km/sources.json#KM-S20','A3:scientific/km/properties.json#/properties/11'],"
+            },
+            {
+              "line": 244,
+              "reference_value": " A3/'scientific/km/properties.json',A3/'scientific/km/sources.json',"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 26,
+      "json_differences": [
+        {
+          "pointer": "/sources/0/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/1/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/2/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/3/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/4/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/5/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/6/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/7/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/8/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/9/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/10/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/11/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/12/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/13/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/14/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/15/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/16/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/17/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/18/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/19/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/20/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/21/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/22/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/23/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/24/tool_refs",
+          "kind": "omitted_in_public"
+        },
+        {
+          "pointer": "/sources/25/tool_refs",
+          "kind": "omitted_in_public"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A3:scientific/vis/accessible-operation-evidence.json",
+      "private_original_identity": {
+        "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/accessible-operation-evidence.json",
+        "sha256": "4845ba2751d2da8eeeefb494842fe7864cce28cd60c91de8a63766acb1def110",
+        "bytes": 3447,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A3/scientific/vis/accessible-operation-evidence.json",
+        "sha256": "02dce789a193cf2fd1ca9bfcf4bba6bc0958d7d73c61a0459b285354a35edb6c",
+        "bytes": 3240,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": false,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf02/build_pair_accounting.py",
+          "receipt_sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "line": 163,
+              "reference_value": "'VIS-P09':('specified nonvisual grouping/description can reconstruct an entity/time/value association; Benthic local relation use does not establish global layout knowledge','candidate grouping operation and separately scoped inherited operation/limitation','scientific/vis/accessible-operation-evidence.json'),"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 1,
+      "json_differences": [
+        {
+          "pointer": "/received_refs",
+          "kind": "omitted_in_public"
+        }
+      ],
+      "text_differences": []
+    },
+    {
+      "alias": "A3:scientific/vis/transport-evidence.json",
+      "private_original_identity": {
+        "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/transport-evidence.json",
+        "sha256": "5551f0fcc44971b8839a8c88dda8560d0ad23ad6472a81980b09ee4f835bbe0a",
+        "bytes": 3426,
+        "semantics": "Immutable private-original source identity. Where this digest occurs in a correction record, preserve it as the consumed or historically retained private identity; it is not a digest of the supplied public counterpart. A route mention without this digest does not itself prove private consumption."
+      },
+      "provided_public_counterpart": {
+        "path": "parents/A3/scientific/vis/transport-evidence.json",
+        "sha256": "6c22bb0c3c80826f285d6778266cde03d99d6ab8d9a9605fc3ba7144f95d4e67",
+        "bytes": 3153,
+        "semantics": "Exact owner-supplied public parent file. Alias routes resolve to this path in the public edition."
+      },
+      "byte_identity": "DIFFERENT_PUBLIC_COUNTERPART_NO_SUBSTITUTION_OF_HISTORICAL_DIGEST",
+      "private_original_digest_present_in_corrections": true,
+      "public_counterpart_digest_present_in_corrections": false,
+      "actually_referenced_by": [
+        {
+          "artifact": "corrections/qf02/QF02-BEFORE-CONTRACTS.json",
+          "receipt_sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "pointer": "/receiving/4/source_case_locator",
+              "reference_value": "A3:scientific/vis/transport-evidence.json"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-DIRECTIONAL-DELTAS.json",
+          "receipt_sha256": "4800aa30b3a2e2de89352d4cebe9ac36a5cb4817c1fb16a5cb2255dc3ec0c8a5",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 3,
+          "examples": [
+            {
+              "pointer": "/4/provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            },
+            {
+              "pointer": "/4/actual_received_output/source_provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            },
+            {
+              "pointer": "/4/actual_receiving_analysis/source_provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json",
+          "receipt_sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/members/4/provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            },
+            {
+              "pointer": "/members/4/appropriate_other_receivers_preserved/4/actual_received_output/source_route",
+              "reference_value": "A3:scientific/vis/transport-evidence.json"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-REPLACEMENT-CONTRACTS.json",
+          "receipt_sha256": "accb60bddfa2d9775d39548783fd8e7aa61f937686b270a7c494feb5abc1eb09",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 3,
+          "examples": [
+            {
+              "pointer": "/11/source_case_locator",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            },
+            {
+              "pointer": "/11/actual_received_output/source_provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            },
+            {
+              "pointer": "/11/QF02_receiving_analysis/source_provenance/0",
+              "reference_value": "A3:scientific/vis/transport-evidence.json#/records/0"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/QF02-SOURCE-READ-SCOPES.json",
+          "receipt_sha256": "88604f4fe8bf1a61172a4094d50e65ebfa903726f9b4b5f7c663755ea274426c",
+          "methods": [
+            "exact_private_digest",
+            "distinct_relative_route"
+          ],
+          "occurrences": 2,
+          "examples": [
+            {
+              "pointer": "/sources/13/path",
+              "reference_value": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/transport-evidence.json"
+            },
+            {
+              "pointer": "/sources/13/sha256",
+              "reference_value": "5551f0fcc44971b8839a8c88dda8560d0ad23ad6472a81980b09ee4f835bbe0a"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/build_pair_accounting.py",
+          "receipt_sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+          "methods": [
+            "distinct_relative_route"
+          ],
+          "occurrences": 1,
+          "examples": [
+            {
+              "line": 157,
+              "reference_value": "'VIS-P03':('candidate encoding is distinct from Heer\u2013Bostock Experiment1A proportional-judgment observation','an untested display option or separately selected original-task observation','scientific/vis/transport-evidence.json'),"
+            }
+          ]
+        },
+        {
+          "artifact": "corrections/qf02/prepare_qf02.py",
+          "receipt_sha256": "c0c0a4b6271735b63fec6036b9fdc0e609c72de20a979a4182e70124ea70e4fb",
+          "methods": [
+            "alias_route",
+            "distinct_relative_route"
+          ],
+          "occurrences": 3,
+          "examples": [
+            {
+              "line": 33,
+              "reference_value": " 'VIS-P03-E01':read(A3/'scientific/vis/transport-evidence.json')['records'][0],"
+            },
+            {
+              "line": 96,
+              "reference_value": "   provenance=['A3:scientific/vis/transport-evidence.json#/records/0'],"
+            },
+            {
+              "line": 243,
+              "reference_value": " A3/'scientific/vis/analytical-results.json',A3/'scientific/vis/transport-evidence.json',A3/'scientific/vis/properties.json',"
+            }
+          ]
+        }
+      ],
+      "json_difference_count": 1,
+      "json_differences": [
+        {
+          "pointer": "/records/0/received_refs",
+          "kind": "omitted_in_public"
+        }
+      ],
+      "text_differences": []
+    }
+  ],
+  "inspected_artifact_count": 86,
+  "source_lanes_receipt": [
+    {
+      "path": "qf01/ARTIFACT-MANIFEST.json",
+      "sha256": "30f8f9c6600fcf601addcf0d6110fa99cf04bed24e6a36dad32c32836d9ccc12",
+      "bytes": 5150
+    },
+    {
+      "path": "qf01/RECEIPT-VERIFICATION.json",
+      "sha256": "8aa92c36693f6ef82f5aa3f76b0dbb75f7de0b5bccc806eb6f4d4c91d2e174cf",
+      "bytes": 411
+    },
+    {
+      "path": "qf01/REPORT.md",
+      "sha256": "abcfdc17634195dc86314813795b027f5dea2094189d0cbec154ad92a51ff482",
+      "bytes": 26814
+    },
+    {
+      "path": "qf01/SUCCESSOR-INSTRUCTIONS.md",
+      "sha256": "00196236a966091e83b8d9888d8ccdb0c78444ca874dcc49fe5cad69ae63554a",
+      "bytes": 5488
+    },
+    {
+      "path": "qf01/affected-native-records.json",
+      "sha256": "c97fd57775a3ef411d791a89eaea0e70c93891d0e0287b04cfedd6b85dd586f7",
+      "bytes": 1273945
+    },
+    {
+      "path": "qf01/build_overlay.py",
+      "sha256": "0d8d5daf4907c04d8f239da87237333203c80f7288f9d8bcebe7cec1055c729e",
+      "bytes": 6619
+    },
+    {
+      "path": "qf01/causal-screening.json",
+      "sha256": "282e0134293e42d2eff64d5893e92e6fe7eb2ff1d8e5e47046b6e7b76fd456c4",
+      "bytes": 11997469
+    },
+    {
+      "path": "qf01/constructive-receiving-results.json",
+      "sha256": "ccbb8038ca984b0d38c6f378faeacf1986015b0ed1acd90497ea24c024a28975",
+      "bytes": 12751
+    },
+    {
+      "path": "qf01/constructive_receiving.py",
+      "sha256": "7a639776c29e5b3e4ad9cdb0bf38dc293351bb5a627159dc6137dcd663e46c88",
+      "bytes": 8864
+    },
+    {
+      "path": "qf01/correct_screening.py",
+      "sha256": "dfc0e62f3f9186eb5d8b4c13e96befb4d7b91d385b294e3fdfb8eb67c8c997dc",
+      "bytes": 43271
+    },
+    {
+      "path": "qf01/corrected-residual-blocks.json",
+      "sha256": "1263fdb6d83218225e9103f86e1419d0001c9f63bdb43dc55c3061bd1c41cb84",
+      "bytes": 11790517
+    },
+    {
+      "path": "qf01/current_build_accounting.py",
+      "sha256": "b9b5be6a760a05849af905e73759906e5e3b21f5033ab649f80cb0e09761a540",
+      "bytes": 5164
+    },
+    {
+      "path": "qf01/directional-deltas.json",
+      "sha256": "af4830d4ecddafef9849d33ff8d6dfdcfc997b94bf55ca64f57f96a6fec6c22c",
+      "bytes": 3273310
+    },
+    {
+      "path": "qf01/generator-replay/CURRENT-GENERATOR-REPLAY.json",
+      "sha256": "18a919859e60537f9a1f1307eee97e48e724768eef7825c9f605069d7a4653c0",
+      "bytes": 758
+    },
+    {
+      "path": "qf01/generator-replay/blocks.json",
+      "sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+      "bytes": 12262516
+    },
+    {
+      "path": "qf01/generator-replay/contracts.json",
+      "sha256": "91797b91dc2f1492ed15f1a20abef738a4896a87b7477d3a5d3936fba7074e04",
+      "bytes": 998530
+    },
+    {
+      "path": "qf01/generator-replay/pair-accounting.json",
+      "sha256": "4ea5a3b97bb05fda0f95f37ad18230684626b99411b3799495822c2d438a0d73",
+      "bytes": 904037
+    },
+    {
+      "path": "qf01/global-predecessor-seed.json",
+      "sha256": "cb2b2d32150a91f12800dd15cd11014bc5333f902c72e5bb0d28f69e78b5e07c",
+      "bytes": 13285331
+    },
+    {
+      "path": "qf01/impact-map.json",
+      "sha256": "c187329ef4a8f00f69949dd01b2446ac79ea82942cce93b3e1a045e3b12ef8f8",
+      "bytes": 7799
+    },
+    {
+      "path": "qf01/integration-overlay.json",
+      "sha256": "0b9766a5343d1c0f2331d5b79db66a1dedf49ac7643ef99c6704da227d1b243f",
+      "bytes": 32827
+    },
+    {
+      "path": "qf01/new-contracts.json",
+      "sha256": "2c37ccc79287c245b6051a8e7135bf9bd74bcd25ee94e2ab2852d3b555b686ae",
+      "bytes": 652699
+    },
+    {
+      "path": "qf01/new-material-blocks.json",
+      "sha256": "890fe68868ae188498ec27c5c0292a9cc503f3b9a47232a16fdb1c7d55d406de",
+      "bytes": 613045
+    },
+    {
+      "path": "qf01/operand-inventory.json",
+      "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "bytes": 1307259
+    },
+    {
+      "path": "qf01/preparation-critique.md",
+      "sha256": "8a69babe13432efa6520aa1c9b7f8d868eba0c0e436d260e7055d2a924e763a3",
+      "bytes": 5758
+    },
+    {
+      "path": "qf01/read-scope.json",
+      "sha256": "15304747a99dc54dc60309b00b639830e5e0c310c590d50e409313f6b80a4a04",
+      "bytes": 11748
+    },
+    {
+      "path": "qf01/verification.json",
+      "sha256": "417bdb9aae13a24c0ed4b933f64041fe5c9bdf0ecf4ebb15ffc73a5a272bd485",
+      "bytes": 2001
+    },
+    {
+      "path": "qf01/verify_receipts.py",
+      "sha256": "a05e0d7d7282ae20b72a1d677c9aa3e17ecc48af13bec71e3918391bdebe0e82",
+      "bytes": 2454
+    },
+    {
+      "path": "qf02/QF02-BEFORE-CONTRACTS.json",
+      "sha256": "06b00b402258419bd921f27bb38056b7c2b157ff7421d401842e8536cd3a5028",
+      "bytes": 163140
+    },
+    {
+      "path": "qf02/QF02-CHECK-RESULTS.json",
+      "sha256": "962413ddde7c5786010eaea8718f50d679eb2b07a9be465f1052ac7a460596b7",
+      "bytes": 26817
+    },
+    {
+      "path": "qf02/QF02-CONSTRUCTION.json",
+      "sha256": "2a4e94ed200dd1c996389d8fd59ba6d9fb2ab3cf72036222a7269a5e1160aa80",
+      "bytes": 2478
+    },
+    {
+      "path": "qf02/QF02-DELIVERY-RECEIPT.json",
+      "sha256": "a2c9de925da789c323ef68dab72560ad6123da85d4ca309d23745989ecbd82c8",
+      "bytes": 1327
+    },
+    {
+      "path": "qf02/QF02-DIRECTIONAL-DELTAS.json",
+      "sha256": "4800aa30b3a2e2de89352d4cebe9ac36a5cb4817c1fb16a5cb2255dc3ec0c8a5",
+      "bytes": 133168
+    },
+    {
+      "path": "qf02/QF02-GENERATOR-PATCH.diff",
+      "sha256": "edaafb4fdccc738121c2470e84378565344b42b4142fb7836df1745f9fcfa66f",
+      "bytes": 5802
+    },
+    {
+      "path": "qf02/QF02-LANE-MANIFEST.json",
+      "sha256": "5adbf79186c00f61bc57e5d2a496f54ce9434f0dda7fd7b981538148323668af",
+      "bytes": 4091
+    },
+    {
+      "path": "qf02/QF02-MEMBER-DISPOSITIONS.json",
+      "sha256": "bbfa086339dc42a9687a93ec353e56216251106dd913f96433e2238ab0341df7",
+      "bytes": 155751
+    },
+    {
+      "path": "qf02/QF02-OPERANDS.json",
+      "sha256": "e897b7318179c11ec09a677338ae0d53b6fb7d4aa89216aca2c11a4ca32885e5",
+      "bytes": 55474
+    },
+    {
+      "path": "qf02/QF02-OVERLAY-CHECK.json",
+      "sha256": "8518cf336d4d055af3ae643c4e33de002eacd671bafe8ab4cbb57f2f659de6e6",
+      "bytes": 580
+    },
+    {
+      "path": "qf02/QF02-PROPAGATION.json",
+      "sha256": "ebe424b5eee8eae3f9dfbd977ab014ea59bafacf7c5851a95bbdb261e295a07c",
+      "bytes": 12136
+    },
+    {
+      "path": "qf02/QF02-REPLACEMENT-BLOCKS.json",
+      "sha256": "6748d85a1eaf8c3943859599cb9a82bf4c888c405c2afeeeddad5df596fa06bc",
+      "bytes": 7550
+    },
+    {
+      "path": "qf02/QF02-REPLACEMENT-CONTRACTS.json",
+      "sha256": "accb60bddfa2d9775d39548783fd8e7aa61f937686b270a7c494feb5abc1eb09",
+      "bytes": 157472
+    },
+    {
+      "path": "qf02/QF02-REPLACEMENT-PAIRS.json",
+      "sha256": "baf0459a9134d86adf57972f57757d47835040fcf53e62e79348e23944c89116",
+      "bytes": 1295
+    },
+    {
+      "path": "qf02/QF02-REPLAY-RECONCILIATION.json",
+      "sha256": "49900ae42728f80c2f673bce79a5185f7497423f1a055b9d4d699fbb3ed8afef",
+      "bytes": 2864
+    },
+    {
+      "path": "qf02/QF02-SOURCE-READ-SCOPES.json",
+      "sha256": "88604f4fe8bf1a61172a4094d50e65ebfa903726f9b4b5f7c663755ea274426c",
+      "bytes": 8179
+    },
+    {
+      "path": "qf02/REPORT.md",
+      "sha256": "0cfffb9163cb2de8bd0827c836e357fde3255294b785436d9c2495a7fbf11e6f",
+      "bytes": 22425
+    },
+    {
+      "path": "qf02/apply_overlay.py",
+      "sha256": "ee27a3d9db93b302a7fd2ffe0ec86602e2e1efa499783bab0ac45cfdb9030772",
+      "bytes": 4617
+    },
+    {
+      "path": "qf02/build_pair_accounting.py",
+      "sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6",
+      "bytes": 82330
+    },
+    {
+      "path": "qf02/check_overlay.py",
+      "sha256": "adac33a29d93226509d468d2424ec5350e74d466e571284a8c37b9cb996295a2",
+      "bytes": 3263
+    },
+    {
+      "path": "qf02/check_qf02.py",
+      "sha256": "13ef8d6c0c63dc8c99b4fa0149756cb15eea711e10397e17e5b9d41842d1f897",
+      "bytes": 11055
+    },
+    {
+      "path": "qf02/db15_receiving.py",
+      "sha256": "8284eb7f7cec70eb50c35f63ff7dcd75ec2c5937f6b4febd0a2ccfcaeeabe860",
+      "bytes": 16373
+    },
+    {
+      "path": "qf02/patch_and_replay.py",
+      "sha256": "70603fa7ec8bb7079f4f83f342c1f940326360ce00efcaadfbfa6eca2da23198",
+      "bytes": 5746
+    },
+    {
+      "path": "qf02/preparation-critique.md",
+      "sha256": "52747e2d721b6cd112cd37a18e6bf23df8759d44cf2cf42ae1c9436ea81996dc",
+      "bytes": 4684
+    },
+    {
+      "path": "qf02/prepare_qf02.py",
+      "sha256": "c0c0a4b6271735b63fec6036b9fdc0e609c72de20a979a4182e70124ea70e4fb",
+      "bytes": 37060
+    },
+    {
+      "path": "qf02/receiving_cases.py",
+      "sha256": "b390907a496a4ef3e4026f6b3ba1c36e66fd597c0598b36bc0a43651c4ca17b9",
+      "bytes": 55831
+    },
+    {
+      "path": "qf03/HANDOFF-MANIFEST.json",
+      "sha256": "df03a80bb57cf626cd069338220bdb5f62046e8b9a848276674a6b42ffdc8e66",
+      "bytes": 3337
+    },
+    {
+      "path": "qf03/REPORT.md",
+      "sha256": "0be596b586abf394a70b02b21c7cbb42c60be5ee73bf05568ff287c2486e6161",
+      "bytes": 18478
+    },
+    {
+      "path": "qf03/baseline-receipt.json",
+      "sha256": "eba74b6ade229761017b340b629c1c51fdec3d14ff744e0b6d7f0bdd6b0174fb",
+      "bytes": 815805
+    },
+    {
+      "path": "qf03/build_accounting.patch",
+      "sha256": "d8296921648c8d71013b69e2278d96d0590305078c1de93e7ad54a626a340274",
+      "bytes": 2199
+    },
+    {
+      "path": "qf03/build_accounting.py.corrected",
+      "sha256": "00bdfaceae6d3832e39549a5a63f0006698af464ffe94b446eef9606159026b3",
+      "bytes": 75857
+    },
+    {
+      "path": "qf03/build_dispositions.py",
+      "sha256": "a3753279f30686b307e4bd69fbfaa44317f9b465d99026a18738838b4239b469",
+      "bytes": 24532
+    },
+    {
+      "path": "qf03/directional-deltas.json",
+      "sha256": "b0e9374e5ba66456a6662d13e6a56a39ef6874f70fcf355e0f07479441684e5a",
+      "bytes": 233194
+    },
+    {
+      "path": "qf03/policy-inputs.json",
+      "sha256": "28543af8733425a0aad7a5b74cd90e3e9853c76e30416decaf61d41bbfe688e3",
+      "bytes": 4696
+    },
+    {
+      "path": "qf03/policy-results.json",
+      "sha256": "a93a18d76edca49f8de307d625c836c08d2164395e9b0e6613be72491eb43b07",
+      "bytes": 19302
+    },
+    {
+      "path": "qf03/policy_receiving.py",
+      "sha256": "75d9024946748d4988b39776c8d8b9fc8df31ab4ccbf6e6e033311e1e0efbf90",
+      "bytes": 14513
+    },
+    {
+      "path": "qf03/preparation-critique.json",
+      "sha256": "60aa8c279d352c732d34f9508bc47584d74a6b3b581c612da4c63885549965c0",
+      "bytes": 5581
+    },
+    {
+      "path": "qf03/preparation-critique.md",
+      "sha256": "6854c26d6753fc2f01488c65b50e34b94e2504f312fa6ba043277f88688f0aac",
+      "bytes": 6596
+    },
+    {
+      "path": "qf03/propagation.json",
+      "sha256": "488372b4665f6046ef604f8f3d42abb0f42927a8aaa65c16a0dc95616fc34165",
+      "bytes": 19161
+    },
+    {
+      "path": "qf03/qf03_apply.py",
+      "sha256": "1487164db76004b0e2fc03c098c92b7de2d78e0d8ca9638260f8b572bfe9e0ef",
+      "bytes": 13454
+    },
+    {
+      "path": "qf03/qualification-receipt.json",
+      "sha256": "27ba2feb05b5cad6b04ca6474e881007cc5a6a8970a4e508739abd5b7048069b",
+      "bytes": 1562
+    },
+    {
+      "path": "qf03/read-scope.json",
+      "sha256": "1ea493910a5e3b75ab86622eef0d30be93525610bb153ac74ea2b29c468d9cc3",
+      "bytes": 2309
+    },
+    {
+      "path": "qf03/verification.json",
+      "sha256": "52f07a44f3251f691412ee2ab9bbf0dcf8fe25201e3ee1e34554b122efe20560",
+      "bytes": 11708
+    },
+    {
+      "path": "qf03/verify_affected.py",
+      "sha256": "35a5bda2be398dbec56e8f57a415cf18914082c39720d3c93d8394323c01736b",
+      "bytes": 10505
+    },
+    {
+      "path": "root/DEVELOPMENTAL-RECONSIDERATION.md",
+      "sha256": "e5095d450ba9075b42e19e7dc8952bc5b05c79f04f2bbea121dcf867e2cf715b",
+      "bytes": 22129
+    },
+    {
+      "path": "root/FOCUSED-CONTINUATION-HANDBACK.md",
+      "sha256": "ef0ffd55edd79b6a9fc8daecf19a662b19905f92d6066f681428ccce0ae1c163",
+      "bytes": 13924
+    },
+    {
+      "path": "root/INPUT-RECEIPT.json",
+      "sha256": "cd2f120501d19bdf53d91374f37e9a886da404b79c0b6b51c8b1b395336e4790",
+      "bytes": 1916
+    },
+    {
+      "path": "root/STATE.md",
+      "sha256": "640060521ce56ab16d37df2058dff7d9ef09019aea1f8d16dcc37e43337c912f",
+      "bytes": 2682
+    },
+    {
+      "path": "root/currentness-inputs.json",
+      "sha256": "c4d5375978de4231c2e3d9e111090c83343bd88eb65c647972741965629cf59b",
+      "bytes": 6982
+    },
+    {
+      "path": "root/currentness-results.json",
+      "sha256": "af95cbae4ff1706a2e8ca73f143fb8ae5550bf248fc75b317311e8447bf48c5c",
+      "bytes": 2963
+    },
+    {
+      "path": "root/currentness_receiving.py",
+      "sha256": "28136333edca518832a409ff79ab53e3ee2551a3c02d2580974fe874da858ae8",
+      "bytes": 4889
+    },
+    {
+      "path": "root/dependence-question-inputs.json",
+      "sha256": "9d915c520fb83a559bb92e885ca072b233732ebec58ccb596e0bec9f0b1eb1db",
+      "bytes": 2849
+    },
+    {
+      "path": "root/dependence-question-results.json",
+      "sha256": "035e65fe1caacb907d66ad311bf1ba0c275405760d716c31a8ec21bb519faab3",
+      "bytes": 2500
+    },
+    {
+      "path": "root/dependence_question.py",
+      "sha256": "4a636565561ae84e051c961ccbd6fb493a522c1015ee98090e5ba449f03004a6",
+      "bytes": 3708
+    },
+    {
+      "path": "root/finalize_texts.py",
+      "sha256": "71d6ba7a53db335325767c9b513bcf1a30416a4dd91e2c0653c5e336c5cdcf36",
+      "bytes": 30906
+    },
+    {
+      "path": "root/integrate.py",
+      "sha256": "9a0ab867bf8e83831c7bf12e5468bff070ec00efce27d10316964585afdde2de",
+      "bytes": 9397
+    },
+    {
+      "path": "root/propagate_science.py",
+      "sha256": "29758d0a7b0ee4726553e16c369123415fa00f321d29b77b8077eef7a63389b9",
+      "bytes": 21930
+    },
+    {
+      "path": "root/receive_inputs_v2.py",
+      "sha256": "1e7a896b9b590921ef30948a0fa7813cdf8fe072c2ddd05bf27d652fa554fca0",
+      "bytes": 3773
+    },
+    {
+      "path": "root/replay_affected.py",
+      "sha256": "fde73e2b307797103312b830580b33de355d9179c1a0219771d341057d72570a",
+      "bytes": 4170
+    }
+  ],
+  "unchanged_v1_withholding_dispositions": [
+    {
+      "private_path": "receiving/S-Scientific-Synthesis-Commission.md",
+      "private_sha256": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2",
+      "reason": "Private governing or admission coordination original; preserved in the complete author package and unchanged launch dependency.",
+      "scientific_effect": "Public input identities, scientific boundaries, current status and editorial dispositions are restated in the public source lock, README and scientific delivery account. The private coordination document is not claimed as delivered publicly."
+    },
+    {
+      "private_path": "receiving/S-ADMISSION-RECORD.json",
+      "private_sha256": "b31f0260dca6d1b049a5a40b13d93042708f2d8889c809347b0fe210f1bb4342",
+      "reason": "Private governing or admission coordination original; preserved in the complete author package and unchanged launch dependency.",
+      "scientific_effect": "Public input identities, scientific boundaries, current status and editorial dispositions are restated in the public source lock, README and scientific delivery account. The private coordination document is not claimed as delivered publicly."
+    },
+    {
+      "private_path": "receiving/EDITORIAL-PUBLICATION-FOLLOWUP.md",
+      "private_sha256": "5ecdd378d0baf743d40ef61d362b352f6d69d9fc90e0f92cf068aac74684fb13",
+      "reason": "Private governing or admission coordination original; preserved in the complete author package and unchanged launch dependency.",
+      "scientific_effect": "Public input identities, scientific boundaries, current status and editorial dispositions are restated in the public source lock, README and scientific delivery account. The private coordination document is not claimed as delivered publicly."
+    },
+    {
+      "private_path": "receiving/S-Input-Guide.md",
+      "private_sha256": "a0200563065c01eb4e54e54a860c3e08f1b7693e2ef38671ea3d5b6cffab79cb",
+      "reason": "Private governing or admission coordination original; preserved in the complete author package and unchanged launch dependency.",
+      "scientific_effect": "Public input identities, scientific boundaries, current status and editorial dispositions are restated in the public source lock, README and scientific delivery account. The private coordination document is not claimed as delivered publicly."
+    },
+    {
+      "private_path": "receiving/S-Qualification-and-B-Receiving.md",
+      "private_sha256": "0ce5d4f3dea577912c8fe2eb748a12711105d9523b2a5d5cfd830609d0529206",
+      "reason": "Private governing or admission coordination original; preserved in the complete author package and unchanged launch dependency.",
+      "scientific_effect": "Public input identities, scientific boundaries, current status and editorial dispositions are restated in the public source lock, README and scientific delivery account. The private coordination document is not claimed as delivered publicly."
+    },
+    {
+      "private_path": "studies/models_knowledge/A3-inherited-adversarial-discriminators.json",
+      "private_sha256": "ad1d631af1b2a6a40882442f2e8f3ba75d514c83602b97d4929ffb1d70384af3",
+      "reason": "Private inherited independent-review fixture; no raw reviewer archive is republished.",
+      "scientific_effect": "The exact authored triangle, action tables, derivation, finite construction and inherited attribution remain public. Direct raw-review verification requires authorized private access."
+    }
+  ],
+  "existing_v1_transformed_core_files": [
+    {
+      "private_path": "data/CANDIDATE-HISTORY.json",
+      "private_sha256": "7e2005150f97e169ac53e6901663dc558fcdb5503cefb158b733a3cf947c14fc",
+      "public_path": "scientific-core/data/CANDIDATE-HISTORY.json",
+      "public_sha256": "7e2005150f97e169ac53e6901663dc558fcdb5503cefb158b733a3cf947c14fc",
+      "transformation": "PUBLIC_PARENT_PROJECTION",
+      "scientific_effect": "Scientific content unchanged; actual public parent file hashes/access records and routes are used."
+    },
+    {
+      "private_path": "data/CANONICAL-POPULATION.json",
+      "private_sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "public_path": "scientific-core/data/CANONICAL-POPULATION.json",
+      "public_sha256": "cdc62253694be3d2bca8c6c20c7fe2f2791463978c41715464a0276f482bcd72",
+      "transformation": "PUBLIC_PARENT_PROJECTION",
+      "scientific_effect": "Scientific content unchanged; actual public parent file hashes/access records and routes are used."
+    },
+    {
+      "private_path": "data/INPUT-LOCK.json",
+      "private_sha256": "145c157460a0f50c5eeeaae3be5057ac79836c1e839baf24e111f92dc0a6868f",
+      "public_path": "scientific-core/data/INPUT-LOCK.json",
+      "public_sha256": "7d0935a91bf9259b7d5c3d89cecd2e064c7e17759a70b4c9a9e824882005dc1f",
+      "transformation": "PUBLIC_INPUT_ROUTE",
+      "scientific_effect": "Private input custody is replaced with truthful public source identities and limits."
+    },
+    {
+      "private_path": "data/SOURCE-OCCURRENCES.json",
+      "private_sha256": "6dc249df2ba83fe3139d7ce717862d5777c549aea9b07a7e61b48cd8b87afd97",
+      "public_path": "scientific-core/data/SOURCE-OCCURRENCES.json",
+      "public_sha256": "04d817fea027fda126310ef439d1d4cad28c18ec5881cab81f6f21cda0b57e06",
+      "transformation": "PUBLIC_PARENT_PROJECTION",
+      "scientific_effect": "Scientific content unchanged; actual public parent file hashes/access records and routes are used."
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+[
+  {
+    "id": "SEARCH-FCA-01",
+    "date": "2026-12-06",
+    "queries": [
+      {
+        "q": "Rudolf Wille 1982 Restructuring lattice theory formal concept analysis pdf"
+      },
+      {
+        "q": "Ganter attribute exploration incomplete knowledge expert formal concept analysis paper pdf"
+      },
+      {
+        "q": "formal concept analysis scaling relational concept analysis iceberg lattice stability primary paper"
+      }
+    ],
+    "tool": "system2",
+    "purpose": "Foundations, expert exploration, scaling and variants"
+  },
+  {
+    "id": "SEARCH-MIX-02",
+    "date": "2026-12-06",
+    "queries": [
+      {
+        "q": "\"Restructuring Lattice Theory\" \"pdf\" Wille"
+      },
+      {
+        "q": "\"Gruber\" \"Guarino\" \"ontology\" \"conceptualization\" \"1995\" pdf"
+      },
+      {
+        "q": "\"ontology engineering\" \"competency questions\" \"modularization\" alignment repair primary research"
+      }
+    ],
+    "tool": "system1",
+    "purpose": "Foundational primary availability and rival ontology conceptualization"
+  },
+  {
+    "id": "READ-MIX-03",
+    "date": "2026-12-06",
+    "routes": [
+      "https://link.springer.com/chapter/10.1007/978-94-009-7798-3_15",
+      "https://link.springer.com/article/10.1007/s40314-025-03440-3",
+      "https://arxiv.org/html/1908.08740",
+      "https://tomgruber.org/writing/ontolingua-kaj-1993.pdf"
+    ],
+    "tool": "open",
+    "purpose": "Read foundational and incomplete-context load-bearing passages"
+  },
+  {
+    "id": "READ-ONT-04",
+    "date": "2026-12-06",
+    "routes": [
+      "https://www.w3.org/TR/2012/REC-owl2-direct-semantics-20121211/",
+      "https://www.w3.org/TR/2012/REC-owl2-profiles-20121211/",
+      "https://www.w3.org/TR/2017/REC-shacl-20170720/",
+      "https://ksi.cpsc.ucalgary.ca/KAW/KAW96/guarino/guarino.html"
+    ],
+    "tool": "open",
+    "purpose": "Normative ontology semantics, expressivity and rival conceptual account"
+  },
+  {
+    "id": "SEARCH-MIX-05",
+    "date": "2026-12-06",
+    "queries": [
+      "site.w3.org/TR/ SHACL 1.2 Core 2026 Recommendation",
+      "Convergence issues in Relational Concept Analysis based on AOC-posets",
+      "Formal concept stability incremental Kuznetsov pdf"
+    ],
+    "tool": "system1",
+    "purpose": "Current standard status and frontier adverse evidence"
+  },
+  {
+    "id": "READ-FCA-06",
+    "date": "2026-12-06",
+    "routes": [
+      "https://arxiv.org/pdf/1908.08740",
+      "https://arxiv.org/pdf/2609.00054",
+      "https://jens-lehmann.org/files/2014/perspectives_on_ontology_learning.pdf",
+      "https://staff.cs.manchester.ac.uk/~sattler/publications/InstExp-IJCAI-07.pdf"
+    ],
+    "tool": "open",
+    "purpose": "Incomplete exploration, contemporary counterexample and actual FCA-ontology combined prior art; last two received via parent discovery lead"
+  },
+  {
+    "id": "READ-MIX-07",
+    "date": "2026-12-06",
+    "routes": [
+      "https://arxiv.org/html/2609.00054v1",
+      "https://arxiv.org/abs/2609.00054",
+      "https://arxiv.org/pdf/2307.16648v2",
+      "https://www.w3.org/TR/shacl-core/"
+    ],
+    "tool": "open/find",
+    "purpose": "Recover RCA proof and ontology-learning empirical methods; dated draft status; locate FCA chapter"
+  },
+  {
+    "id": "SEARCH-ONT-08",
+    "date": "2026-12-06",
+    "queries": [
+      {
+        "q": "\"LLMs4OL\" \"pdf\" ontology learning 2023 Giglou D Souza Auer"
+      },
+      {
+        "q": "\"Ontology\" \"OntoClean\" \"Guarino\" \"Welty\" pdf evaluating"
+      },
+      {
+        "q": "\"Formal Concept Analysis Methods for Interactive Ontology Learning\" 247 261"
+      }
+    ],
+    "tool": "system2",
+    "purpose": "Recover empirical ontology learner; modal category criticism; reconcile chapter identity"
+  },
+  {
+    "id": "READ-ONT-09",
+    "date": "2026-12-06",
+    "routes": [
+      "https://arxiv.org/pdf/2307.16648",
+      "https://www.loa-cnr.it/Papers/GuarinoWeltyOntoCleanv3.pdf",
+      "https://www.tib-op.org/ojs/index.php/ocp/issue/view/185",
+      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0144807"
+    ],
+    "tool": "open",
+    "purpose": "Primary empirical learner and benchmark, formal category analysis, alignment-repair method/limitations"
+  },
+  {
+    "id": "SEARCH-MIX-10",
+    "date": "2026-12-06",
+    "queries": [
+      {
+        "q": "\"Modular Reuse of Ontologies\" \"pdf\" Cuenca Grau"
+      },
+      {
+        "q": "\"Methodology for the Design and Evaluation of Ontologies\" Gruninger Fox pdf"
+      },
+      {
+        "q": "\"Ontology Evolution: Not the Same as Schema Evolution\" pdf"
+      },
+      {
+        "q": "\"Computing iceberg concept lattices with Titanic\" stumme pdf"
+      }
+    ],
+    "tool": "system2",
+    "purpose": "Primary competency/evolution/module mechanisms and FCA cost-control originals"
+  },
+  {
+    "id": "READ-MIX-11",
+    "date": "2026-12-06",
+    "routes": [
+      "https://eil.mie.utoronto.ca/wp-content/uploads/enterprise-modelling/papers/gruninger-ijcai95.pdf",
+      "https://research.vu.nl/ws/portalfiles/portal/29675469/KAIS03.pdf",
+      "https://ora.ox.ac.uk/objects/uuid:829882ab-977d-40ac-b386-5e49edcb689e",
+      "https://citeseerx.ist.psu.edu/document?doi=f6a075e0712225e7601f4482bd2dfc3b3ebcdb0a&repid=rep1&type=pdf"
+    ],
+    "tool": "open",
+    "purpose": "Read competency method, evolution, modularity and iceberg load-bearing passages"
+  },
+  {
+    "id": "SEARCH-MIX-12",
+    "date": "2026-12-06",
+    "queries": [
+      "LLMs4OL 2025 Overview",
+      "Computing iceberg concept lattices with Titanic filetype:pdf site:cs.uni-kassel.de",
+      "Convergence issues in Relational Concept Analysis filetype:pdf"
+    ],
+    "tool": "system1",
+    "purpose": "Current ontology empirical scope and unavailable-paper recovery"
+  },
+  {
+    "id": "READ-MIX-13",
+    "date": "2026-12-06",
+    "routes": [
+      "urllib arxiv.org/pdf/2609.00054 and tib-op.org 2913/2922 successfully materialized private, pdftotext inspected; not packaged",
+      "Gruninger Toronto PDF OCR pages 2–3 (pdftoppm/tesseract)",
+      "https://www.sciencedirect.com/science/article/pii/S0169023X02000575",
+      "https://arxiv.org/pdf/2012.05267"
+    ],
+    "tool": "urllib/private OCR + web open",
+    "purpose": "Load-bearing contemporary convergence proof and benchmark methods, recover scanned competency original and scaling formalism"
+  },
+  {
+    "id": "SEARCH-FCA-14",
+    "date": "2026-12-06",
+    "tool": "system1",
+    "queries": [
+      "Belohlavek Vychodil fuzzy attribute implications graded truth pdf 2016",
+      "Babin Kuznetsov Approximating Concept Stability 2012 pdf",
+      "Stumme Titanic iceberg concept lattices 2002 pdf author"
+    ],
+    "purpose": "Close graded/stability/scalability branch gap and recover inaccessible original"
+  },
+  {
+    "id": "READ-MIX-15",
+    "date": "2026-12-06",
+    "tool": "open/find",
+    "routes": [
+      "https://belohlavek.inf.upol.cz/publications/BeVy_Fal.pdf",
+      "https://www.researchgate.net/publication/262390969_Approximating_Concept_Stability",
+      "https://tomgruber.org/writing/ontolingua-kaj-1993.pdf",
+      "https://www.w3.org/TR/2017/REC-shacl-20170720/"
+    ],
+    "purpose": "Read graded implication semantics, stability definition and original translation limits; verify SHACL recursion bound"
+  },
+  {
+    "id": "SEARCH-FCA-16",
+    "date": "2026-12-06",
+    "tool": "system1",
+    "queries": [
+      "site:belohlavek.inf.upol.cz/publications/BeVy_Fal.pdf \"validity\" \"S(A\" \"hedge\"",
+      "site:belohlavek.inf.upol.cz \"Attribute dependencies for data with grades I\" \"pdf\""
+    ],
+    "purpose": "Recover graded implication semantic parameters after PDF 503; retain restricted access ceiling"
+  },
+  {
+    "id": "SEARCH-ONT-17",
+    "date": "2026-12-06",
+    "tool": "system2",
+    "queries": [
+      "\"Modular Reuse of Ontologies\" \"10.1613\""
+    ],
+    "purpose": "Verify source identity; also discovered modern ABox module and EL axiomatization descendants"
+  },
+  {
+    "id": "READ-MIX-18",
+    "date": "2026-12-06",
+    "tool": "open",
+    "routes": [
+      "https://www.iris.unina.it/retrieve/b2028f30-0371-46c2-820e-0dc738ee230e/1-s2.0-S0004370225000645-main-1.pdf",
+      "https://lat.inf.tu-dresden.de/research/reports/2023/Kr-LTCS-23-01.pdf"
+    ],
+    "purpose": "Assess whether newly discovered contemporary descendants change module assumptions or FCA/ontology integration ceiling"
+  },
+  {
+    "id": "PROBE-MIX-19",
+    "date": "2026-12-06",
+    "tool": "private_python",
+    "routes": [
+      "work/concepts_ontology/probes.py"
+    ],
+    "purpose": "Execute constructed closure, completion and finite-interpretation witnesses; no benchmark or field claim"
+  }
+]

@@ -1,0 +1,511 @@
+{
+  "id": "A1-V2-BOUNDED-INDEPENDENT-CONSISTENCY-CHECK",
+  "recorded_utc": "2026-12-06T19:17:22.256663+00:00",
+  "reviewer": "[recorded coauthor or bounded-review role]",
+  "role": "Fresh bounded nonauthor consistency checker; neither D terminal scientific function",
+  "result": "NO_UNRESOLVED_MATERIAL_INCONSISTENCY_WITHIN_EXAMINED_AFFECTED_SCOPE_AFTER_CORRECTIONS",
+  "findings": [
+    {
+      "id": "F-IC-01",
+      "author_disposition": "F-IC-01",
+      "status": "RESOLVED",
+      "basis": "execution-01 failed missing-prior challenge retained; execution-02 corrected exact case and shared presence checker received."
+    },
+    {
+      "id": "F-IC-02",
+      "author_disposition": "F-IC-02",
+      "status": "RESOLVED",
+      "basis": "Known prospective conditional activation fee distinguished from unmodeled acquisition of unknown forecasts throughout affected current text."
+    },
+    {
+      "id": "F-IC-03",
+      "author_disposition": "W01-TRACE-01",
+      "status": "RESOLVED",
+      "basis": "All43 family predecessor/current operation examples bind their actual member versions."
+    },
+    {
+      "id": "F-IC-04",
+      "author_disposition": "CI-SUM-01",
+      "status": "RESOLVED",
+      "basis": "Both CI02↔DB10 machine directions bind exact SUM [3,7]/[4,6] illustration and preserve original three-history evidence."
+    },
+    {
+      "id": "F-IC-05",
+      "author_disposition": "IR-STATUS-V2-CORRECTION",
+      "status": "RESOLVED",
+      "basis": "Current31 source count, historical27 section and exact final status SHA agree."
+    },
+    {
+      "id": "F-IC-06",
+      "author_disposition": "PUBLIC-EVIDENCE-IDENTITY-01",
+      "status": "RESOLVED",
+      "basis": "Allfive public JSON carriers preserve author objects and historical raw path/hash, adding separate explicit derived-observation route and actual hash; original author receipt unchanged."
+    }
+  ],
+  "separately_originated_correction_received": {
+    "origin": "root author",
+    "issue": "Scoped projection determines historical_author on original three-history fixture despite omitted author field.",
+    "finding_origin_claimed_by_checker": false,
+    "result": "Correction supported; original input/results preserved."
+  },
+  "current_author_files": [
+    {
+      "path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "bytes": 9414,
+      "read_scope": "Full correction account and finite boundary argument; exact adverse and positive-budget selection receiving.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "bytes": 18164,
+      "read_scope": "Correction metadata, exact adverse before/after identities/results and original-result preservation; no unrelated experiment repeated.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/probes/run_discriminators.py",
+      "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "bytes": 8195,
+      "read_scope": "Source read before execution. Only affected selection prefix lines 1–41 executed in isolated copies for original k2 and exact k0 cases; unrelated suffix not executed.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/probes/run_discriminators.py",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/probes/inputs.json",
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "bytes": 2941,
+      "read_scope": "Original fixture read for selection/projection interpretation and exact hash preservation; used in isolated affected selection prefix only.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/probes/inputs.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/probes/RESULTS.json",
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "bytes": 8773,
+      "read_scope": "Recorded selection and projection determinations inspected, including finite historical-author determinacy; full output hash preservation, not fresh execution of unaffected experiments.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/probes/RESULTS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "bytes": 17009,
+      "read_scope": "Full text and corrected deltas; independently reasoned objective, finite policy class, sufficient cheap comparator, uncertainty, prospective activation charge and receiving scope.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "bytes": 16650,
+      "read_scope": "Full author account and cost-timing correction; selected consequential passage from one primary source independently checked, not every cited work.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/run_inquiry.py",
+      "sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "bytes": 14060,
+      "read_scope": "Full source before isolated execution, including corrected shared presence checker, policy enumeration and serialized receiver.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/inquiry/run_inquiry.py",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/inputs.json",
+      "sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "bytes": 2782,
+      "read_scope": "Full declared model/cases, independent exact arithmetic for all six numerical cases, uncertainty premise and actual missing-prior challenge.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/inquiry/inputs.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/RESULTS.json",
+      "sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "bytes": 23791,
+      "read_scope": "Full modeled results and limitations; exact replay and independently calculated finite branches, with corrected startup receiving.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/inquiry/RESULTS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/receiving-inputs.json",
+      "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "bytes": 2663,
+      "read_scope": "Full authored analytical packets, observation/condition/version and remaining-action bindings; no source authentication or empirical observation asserted.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/inquiry/receiving-inputs.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/receiving-results.json",
+      "sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "bytes": 3661,
+      "read_scope": "Full finite receiver transitions and exact isolated replay; no cold receiver or live retrieval performed.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/inquiry/receiving-results.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/CI-FORMAL-RECEIVING.md",
+      "sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "bytes": 10283,
+      "read_scope": "Full four CI-to-DB16 promotions, reverse controls, eight DB10 maps and final exact SUM clarification.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/CI-FORMAL-RECEIVING.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+      "sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "bytes": 179130,
+      "read_scope": "Affected correction account and exact final SUM receiving changes; historical and current meanings distinguished.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/CI-RELATION-CORRECTIONS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/CI-CROSS-BLOCKS.json",
+      "sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "bytes": 173328,
+      "read_scope": "Affected four CI→DB16 promotions, four reverse controls, eight DB10 interfaces and IR09/10 endpoint receiving; final exact SUM pair read. Other directions not newly qualified.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/CI-CROSS-BLOCKS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/COMPOSITE-CLAIMS.json",
+      "sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "bytes": 69123,
+      "read_scope": "Affected CI01/02 property/attribute/predicate/profile fields, instrument/inquiry interfaces and authorship correction; all four CI derived source copies compared mechanically. No universal CI qualification.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/COMPOSITE-CLAIMS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/probes/METHOD-AND-FINDINGS.md",
+      "sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "bytes": 10852,
+      "read_scope": "Full text read, including zero-budget and finite projection-authorship corrections; inherited unaffected results treated as context.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/probes/METHOD-AND-FINDINGS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/INTERNAL-SYNTHESIS.md",
+      "sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "bytes": 27604,
+      "read_scope": "Full earlier text plus all final changes, including root-originated authorship correction and known prospective activation/unknown forecast-acquisition boundary.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/INTERNAL-SYNTHESIS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/CONFIGURATIONS.json",
+      "sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "bytes": 11217,
+      "read_scope": "Full current configurations and affected inquiry/cheap-alternative propagation; no adoption authorization.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/CONFIGURATIONS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "bytes": 10262,
+      "read_scope": "Full disposition/intake text; checked affected inquiry wording and pending native owner inspection, not actual documentation implementation.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/OPERATIVE-INTAKE.json",
+      "sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "bytes": 16319,
+      "read_scope": "Full intake text; affected inputs, alternatives, evidence/cost limitations and no native adoption.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/OPERATIVE-INTAKE.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/S-HANDOFF.json",
+      "sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "bytes": 3422,
+      "read_scope": "Full handoff text; affected scientific scope, later receiving and independent-author boundaries.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/S-HANDOFF.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "bytes": 44693,
+      "read_scope": "IR09 and IR10 full current records and related inquiry scope; unchanged original properties not substantively requalified.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/properties.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/predicates.json",
+      "sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "bytes": 25154,
+      "read_scope": "Affected PRED-IR-STOP, PRED-IR-NEXT and linked task scope; missing/uncertain premises, qualitative branch and finite numerical branch.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/predicates.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/profiles.json",
+      "sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "bytes": 6809,
+      "read_scope": "Affected stopping/interaction/task/coverage profile fields and their referenced source-to-derived equality.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/profiles.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/attributes.json",
+      "sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "bytes": 10590,
+      "read_scope": "Affected IR09/10 referenced need, relevance, corpus, cost, outcome, feedback and stopping fields; uncertainty and estimation semantics.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/attributes.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/IR-STATUS.md",
+      "sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "bytes": 2998,
+      "read_scope": "Current successor count/status and explicitly historical predecessor text; final SHA bound by status correction, no old-study requalification.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/IR-STATUS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/retrieval/IR-REPORT.md",
+      "sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "bytes": 48261,
+      "read_scope": "Affected economical-inquiry section 4.1 and changed inquiry/cost/missing-input passages; no fresh full-field review.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/retrieval/IR-REPORT.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "bytes": 151754,
+      "read_scope": "All twelve required receiving cases and causal screen of 43 families/121 historical directions; concrete operator/reverse/positive controls; final predecessor/current operation traceability.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/OPTIMIZER-RECEIVING.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "bytes": 58586,
+      "read_scope": "Full current twelve-interface receiving account and causal admission-rule discussion, cheap alternatives and conditional evidence ceilings.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/OPTIMIZER-RECEIVING.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "bytes": 8185,
+      "read_scope": "Narrow predecessor/current label correction and exact member-operation bindings; no new scientific experiment.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/DB-CROSS-BLOCKS.json",
+      "sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "bytes": 854933,
+      "read_scope": "Twelve DB16 incoming cases, affected operator/grouped/reverse/outward sibling clauses and preserved controls; final 96 before/after objects verified mechanically. Not all 704 DB directions scientifically qualified.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/DB-CROSS-BLOCKS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "bytes": 74449,
+      "read_scope": "Current source hashes, population/principal findings, every 48 ARIR current contract/status/reason and every 16 CI receiving status/reason in bounded complete chunks.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/STATUS-CORRECTION.json",
+      "sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "bytes": 552,
+      "read_scope": "Full final status count and exact after-SHA correction.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/STATUS-CORRECTION.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/FINDING-DISPOSITIONS.md",
+      "sha256": "5103d2b53a4e1337506e8ea5dead88238c458353db09abb5c591a7771a33d5a9",
+      "bytes": 14143,
+      "read_scope": "Full earlier disposition text plus final F-IC06 public-evidence correction; correct origin attribution and terminal limits.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/FINDING-DISPOSITIONS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/FINDING-DISPOSITIONS.json",
+      "sha256": "dbce493e0d282f67572039b5631788bdc015838645236a8a24b91e412087abef",
+      "bytes": 14700,
+      "read_scope": "Disposition metadata/keys and final public-evidence finding; full corresponding narrative received through FINDING-DISPOSITIONS.md, not a separate complete semantic JSON reread.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/FINDING-DISPOSITIONS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/continuation/W01-RELATION-DISPOSITION.json",
+      "sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "bytes": 578935,
+      "read_scope": "Exact metadata, counts, required cases, preserved controls and all 96 before/after object identities; verified 46/64 direction union106 vs expanded279.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/continuation/W01-RELATION-DISPOSITION.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/COMMISSION-COVERAGE.md",
+      "sha256": "980f0c94fca43cb067b6112bb0780c59243f2dde4dad189849894a49f0efb3ea",
+      "bytes": 9337,
+      "read_scope": "Full final navigation/commission coverage text and W01–W04 routes; affected current/historical and D-context/qualified-subject distinctions, not new qualification of all original commission claims.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/COMMISSION-COVERAGE.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/SHARED-SEMANTICS.md",
+      "sha256": "5c08b23c84d00866a530659ad4209056a3eed39eefe817a77d24ff5ba3b4172d",
+      "bytes": 8184,
+      "read_scope": "Final successor inquiry section and adjacent status distinctions; sufficient cheap comparator, known h, missing-premise and qualitative/numerical boundary.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/SHARED-SEMANTICS.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/PAIR-COVERAGE.md",
+      "sha256": "10df0efe846b6d0d2c495dccbd5e3cd5f256be492d4b1d79a21af9f74b0f982f",
+      "bytes": 7613,
+      "read_scope": "Final v2 successor paragraphs and relation meaning definitions, exact 96 blocks/106 directions and preserved controls; not all-population semantic review.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/PAIR-COVERAGE.md",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "bytes": 207603,
+      "read_scope": "IR09/10 and four CI source subobjects compared field-for-field, affected public projection reviewed; other claims not newly qualified.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/SEMANTICS-INDEX.json",
+      "sha256": "b8b006f93236a2d0806614e66d5f4131aa4f920e45302478da29022ecbdf947f",
+      "bytes": 207545,
+      "read_scope": "Affected IR09/10 linked semantics and four CI source sets compared field-for-field; total32 derived record checks including canonical claims. Other entries not newly qualified.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/SEMANTICS-INDEX.json",
+      "same_as_current_author_worktree": true
+    },
+    {
+      "path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+      "sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+      "bytes": 360031,
+      "read_scope": "Actual pointer-bound 48 IR09/10–AR01..12 member contracts/statuses/directions, all read through current receipt; other192 member preservation only.",
+      "received_from": "deliverables/A1-Author-Subject-v2/scientific-core/research/integration/AR-IR-CROSS-BLOCKS.json",
+      "same_as_current_author_worktree": true
+    }
+  ],
+  "preview_projection_files": [
+    {
+      "path": "scientific-core/SUBJECT-STATE.json",
+      "sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "read_scope": "Full state; pending two distinct nonauthor functions and no native/publication completion."
+    },
+    {
+      "path": "proposed-public-edition/SUBJECT-STATE.json",
+      "sha256": "f71586980286e96ed8f31f8e6220982f3a0222e3ca54835f1e55a20282096954",
+      "read_scope": "Full public state; unpublished and terminal/public receiving pending."
+    },
+    {
+      "path": "proposed-public-edition/PUBLIC-SOURCE-LIMITS.md",
+      "sha256": "45f2f5374024e9e02448f72c5224391f864adb14ed338a226cb6f11b3ad845af",
+      "read_scope": "Full earlier source limitations plus exact F-IC06 historical/raw-vs-derived boundary addition."
+    },
+    {
+      "path": "proposed-public-edition/README.md",
+      "sha256": "f4ec8aa851d381fe75c2ecaa49321662453efc2318c04fd77c9c2a4a7056cec1",
+      "read_scope": "Full earlier edition status plus exact F-IC06 historical/raw-vs-derived boundary addition."
+    },
+    {
+      "path": "THREE-DELIVERY-HANDBACK.json",
+      "sha256": "02deac1265b50d6626ce0cc53c32420bcf3dc466974121ab305730bf3aba5050",
+      "read_scope": "Full earlier handback plus final L2/L3 D-context vs complete qualified-subject distinction."
+    },
+    {
+      "path": "scientific-core/A1-Information-Science-Research-Report.md",
+      "sha256": "a48f2ac1c132d762f8198f46ae1dbc02977d09fa15083000739c46c862bb27a8",
+      "read_scope": "Full author/public byte difference inspected; affected science read in source files, not entire assembled report independently qualified."
+    },
+    {
+      "path": "proposed-public-edition/A1-Information-Science-Research-Report.md",
+      "sha256": "a979fa5b703d0754df8de8b7cbb8f16ac10ae224e1e14c45af70e9e497f6b4ae",
+      "read_scope": "Full author/public byte difference inspected after F-IC06 correction: one navigation sentence. Not full terminal public fidelity/source-safety receiving."
+    },
+    {
+      "path": "proposed-public-edition/research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+      "sha256": "545e55717a65a76a76e3179cbed3f2afa08e3bc7c0dc115a3ad5597528632f33",
+      "read_scope": "Final F-IC06 correction: all original fields equal author object; added explicit public_evidence_boundary read and actual raw/derived identities verified; no cold requalification."
+    },
+    {
+      "path": "proposed-public-edition/research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+      "sha256": "b65c59322edff3f2608c776b66dcd4332e46e753d6203fb2e9d5e4e36581bfac",
+      "read_scope": "Final F-IC06 correction: all original fields equal author object; added explicit public_evidence_boundary read and actual raw/derived identities verified; no cold requalification."
+    },
+    {
+      "path": "proposed-public-edition/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_scope": "Final F-IC06 correction: all original fields equal author object; added explicit public_evidence_boundary read and actual raw/derived identities verified; no cold requalification."
+    },
+    {
+      "path": "proposed-public-edition/research/integration/COMPOSITE-CLAIMS.json",
+      "sha256": "6cba0527167cd2c641d36204a957cbabf9d58f89f243d6beed6379da4e22cf44",
+      "read_scope": "Final F-IC06 correction: all original fields equal author object; added explicit public_evidence_boundary read and actual raw/derived identities verified; no cold requalification."
+    },
+    {
+      "path": "proposed-public-edition/research/integration/SEMANTICS-INDEX.json",
+      "sha256": "331c567119667e9c787a45d808d7d8a7366efbc0621cefeb73350f270629dc3c",
+      "read_scope": "Final F-IC06 correction: all original fields equal author object; added explicit public_evidence_boundary read and actual raw/derived identities verified; no cold requalification."
+    }
+  ],
+  "preview_projection_base": "deliverables/A1-Author-Subject-v2",
+  "supporting_evidence": [
+    "CHALLENGE-MAP.md",
+    "EXPOSURE-DISCLOSURE.md",
+    "PRELIMINARY-FINDINGS.md",
+    "READ-LOG.jsonl",
+    "execution-01/RESULTS.json",
+    "execution-02/RESULTS.json",
+    "PRIMARY-SOURCE-CHECK.json",
+    "ORIGINAL-EVIDENCE-IDENTITY.json",
+    "snapshot-02/STRUCTURAL-CHECKS.json",
+    "snapshot-04/TRACEABILITY-CHECK.json",
+    "IR-STATUS-COUNT-CHECK.json",
+    "FINAL-ARTIFACT-CHECKS.json",
+    "PUBLIC-PROJECTION-CHALLENGE.json",
+    "PUBLIC-PROJECTION-CORRECTION.json"
+  ],
+  "execution_scope": {
+    "read_code_before_execution": true,
+    "isolated_copies_only": true,
+    "new_inquiry": "Exact replay of authored finite instrument and independently computed six closed-tree cases; actual removed-prior challenge before/after correction.",
+    "root_selection": "Only v1 original lines1–30/current lines1–41 affected selection prefixes, each original k2 and exact zero-budget input.",
+    "unaffected_experiments_repeated": false,
+    "cold_receivers_repeated": false,
+    "field_research_repeated": false
+  },
+  "primary_source_read_scope": {
+    "work": "Azzopardi and Zuccon (2016), An Analysis of the Cost and Benefit of Search Interactions",
+    "doi": "10.1145/2970398.2970412",
+    "sections": "Selected3.2–3.3,5.1 equations10–13,6",
+    "purpose": "Consequential cost/benefit assumptions, equal-benefit condition and estimation limitations only.",
+    "all_other_cited_sources_independently_checked": false
+  },
+  "limits": [
+    "One supporting affected consistency review; neither D terminal function and no acceptance act.",
+    "Not qualification of all1260 directed relations or all original constituent scholarship.",
+    "Not independent reading/source-safety qualification of the entire assembled report.",
+    "Authored quantitative premises are not empirical forecasts; arithmetic and replay do not validate the model.",
+    "Receiver packets implement finite branch decisions, not source authentication, actual information acquisition or empirical receiving.",
+    "No actual native implementation, publication, destination authorization or production change.",
+    "The current report and receipt, any final manifest containing them, and later preservation/disposition-only receipt changes are not independently reviewed inputs.",
+    "The root must reconcile the current_author_files hashes to the final scientific core and bind this report separately.",
+    "Public/projection findings bind the exact preview files listed. A later assembly may add this report and other administrative evidence, and requires separate hash reconciliation without claiming new scope."
+  ],
+  "independence": {
+    "prechallenge_map_saved_before_author_science_or_old_review_reasoning": true,
+    "old_D_review_reasoning_opened": false,
+    "author_science_edited_by_checker": false,
+    "subsequent_author_responses_and_corrections_received": true,
+    "shared_model_lineage_limit": true
+  },
+  "terminal_state": "PENDING_TWO_DISTINCT_NONAUTHOR_FUNCTIONS; UNPUBLISHED; DOCUMENTATION_AND_OPERATIVE_INTAKES_ONLY"
+}

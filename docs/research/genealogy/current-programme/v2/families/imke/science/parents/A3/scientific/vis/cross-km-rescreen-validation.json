@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "checks": [
+    "All 45 original N slots individually covered",
+    "42 upgraded M and 3 retained N",
+    "291 non-N slots unchanged structurally",
+    "336 identities and two-direction matrix complete",
+    "Every changed slot has shared question, operand, guard/nontrigger and independent premises",
+    "All five preserved v1 files match preservation hashes"
+  ],
+  "new_counts": {
+    "unordered_pairs": 168,
+    "directional_slots": 336,
+    "M-": 295,
+    "U-": 38,
+    "N": 3
+  },
+  "current_matrix_sha256": "f0bc3df0ab4e3bb03fabcafb3908a78bcc22720f55327d2a2b7e4237d1a26678",
+  "current_log_sha256": "e54a4573c327218457fc7910dba79a9e4f004147c20b234ef8c4aea425d60449",
+  "limit": "Structural/accountability checks only; independent scientific receiving remains pending."
+}

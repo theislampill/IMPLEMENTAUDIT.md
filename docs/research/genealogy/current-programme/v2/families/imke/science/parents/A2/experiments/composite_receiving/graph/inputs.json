@@ -1,0 +1,930 @@
+{
+  "schema": "IMKE-A2-GRAPH-COMPOSITE-RECEIVING-INPUTS-1",
+  "source_subject": "IMKE-A2-AUTHOR-20261206-v2",
+  "source_core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "source_receipts": [
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/registry.json",
+      "sha256": "add847013cf4186a37287e6a8dbc58e6c4c81b4ee7082fc5fb8efc5f4d145fe9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/receiving-contracts.json",
+      "sha256": "80716d21422edac16ccbcfdc72ac8ea356ca876f7887b62fce77dadf65ef0934"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/graph_repair/results.json",
+      "sha256": "d191e403423398136513eb351328ea096fd0b2cce275367c73652a48342ac388"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "data/relations.json",
+      "sha256": "2f97dd0fbbc1259592dbd3b6359f86c2355dcca4526c84d97d3a022c6ee2796b"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/02-MDE-and-Graph-Transformation.md",
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9"
+    },
+    {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v2",
+      "path": "reports/12-Receiving-Operations.md",
+      "sha256": "b2de325bc02754df3367019256af82def7306f4a379e012ad9f5eea485936bfb"
+    }
+  ],
+  "fork": {
+    "case_id": "CASE-REL-V2-03",
+    "graph_profile": "finite typed directed multigraphs, injective matches, node-preserving DPO host-edge replacement",
+    "complete_hosts": {
+      "x": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ]
+      },
+      "y": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "z": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "predicate_dictionary": {
+      "HostX": "host(m,x) exists",
+      "HostY": "host(m,y) exists",
+      "HostZ": "host(m,z) exists"
+    },
+    "context_rows": {
+      "GX": [
+        "HostX"
+      ],
+      "GY": [
+        "HostY"
+      ],
+      "GZ": [
+        "HostZ"
+      ]
+    },
+    "rules": {
+      "rY": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "rZ": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "intent_to_host_guard": {
+      "intent": [
+        "HostX"
+      ],
+      "guard": "host(m,x) exists",
+      "finite_admitted_domain": [
+        "GX"
+      ],
+      "actual_applicable_rules": [
+        "rY",
+        "rZ"
+      ]
+    },
+    "overlap": {
+      "nodes": {
+        "m": "Method",
+        "x": "ClassX",
+        "y": "ClassY",
+        "z": "ClassZ"
+      },
+      "edges": [
+        [
+          "m",
+          "host",
+          "x"
+        ]
+      ]
+    },
+    "subgraph_relevance_control": {
+      "overlap_is_literal_complete_context_row": false,
+      "overlap_embeds_in_admitted_GX": true,
+      "overlap_embeds_in_GY": false,
+      "consequence": "Complete-row membership would discard a relevant overlap; retain a subgraph-closure/embedding obligation."
+    },
+    "fork": {
+      "source": "GX",
+      "left": "GY",
+      "right": "GZ",
+      "left_reachable": [
+        "y"
+      ],
+      "right_reachable": [
+        "z"
+      ],
+      "common_reducts": [],
+      "reason": "Both targets are irreducible and their host endpoints have different node types."
+    },
+    "selected_domain_closed": false,
+    "partial_input": {
+      "HostX": null,
+      "HostY": null,
+      "HostZ": false,
+      "background": "exactly one host among x,y,z",
+      "admitted_completions": [
+        "GX",
+        "GY"
+      ],
+      "fork_possible": true,
+      "fork_necessary": false
+    },
+    "scope": "The input genuinely lacks host evidence. If its host is already available, use it and remove incompatible completions. This is an exact two-rule construction, not a general critical-pair implementation or a theorem that FCA computes confluence.",
+    "reverse": "The rewrite fork can be projected to modeled rows by this dictionary. Its existence alone neither resolves an unknown actual host nor supplies an expert's universal FCA answer."
+  },
+  "repair": {
+    "variant": "anchored_base",
+    "graph": {
+      "nodes": {
+        "X": "Class",
+        "Y": "Class",
+        "a": "Method",
+        "b": "Method",
+        "c": "Method"
+      },
+      "edges": [
+        [
+          "dep",
+          "a",
+          "b"
+        ],
+        [
+          "dep",
+          "a",
+          "c"
+        ],
+        [
+          "dep",
+          "b",
+          "a"
+        ],
+        [
+          "dep",
+          "b",
+          "c"
+        ],
+        [
+          "fixedHost",
+          "c",
+          "Y"
+        ],
+        [
+          "host",
+          "a",
+          "X"
+        ],
+        [
+          "host",
+          "b",
+          "X"
+        ],
+        [
+          "host",
+          "c",
+          "Y"
+        ]
+      ]
+    },
+    "movable_methods": [
+      "a",
+      "b"
+    ],
+    "complete_assignment_table": [
+      {
+        "state": "XX",
+        "host": {
+          "c": "Y",
+          "a": "X",
+          "b": "X"
+        },
+        "score": 2,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "c"
+          ],
+          [
+            "w4",
+            "b",
+            "c"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 2
+        }
+      },
+      {
+        "state": "XY",
+        "host": {
+          "c": "Y",
+          "a": "X",
+          "b": "Y"
+        },
+        "score": 3,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "b"
+          ],
+          [
+            "w4",
+            "a",
+            "c"
+          ],
+          [
+            "w4",
+            "b",
+            "a"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 3
+        }
+      },
+      {
+        "state": "YX",
+        "host": {
+          "c": "Y",
+          "a": "Y",
+          "b": "X"
+        },
+        "score": 3,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "b"
+          ],
+          [
+            "w4",
+            "b",
+            "a"
+          ],
+          [
+            "w4",
+            "b",
+            "c"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 3
+        }
+      },
+      {
+        "state": "YY",
+        "host": {
+          "c": "Y",
+          "a": "Y",
+          "b": "Y"
+        },
+        "score": 0,
+        "violations": [],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 0
+        }
+      }
+    ],
+    "all_one_step_predictions": [
+      {
+        "from": "XX",
+        "to": "YX",
+        "move": [
+          "a",
+          "Y"
+        ],
+        "predicted_delta": 1,
+        "whole_reevaluation_delta": 1,
+        "hard_valid": true
+      },
+      {
+        "from": "XX",
+        "to": "XY",
+        "move": [
+          "b",
+          "Y"
+        ],
+        "predicted_delta": 1,
+        "whole_reevaluation_delta": 1,
+        "hard_valid": true
+      },
+      {
+        "from": "XY",
+        "to": "YY",
+        "move": [
+          "a",
+          "Y"
+        ],
+        "predicted_delta": -3,
+        "whole_reevaluation_delta": -3,
+        "hard_valid": true
+      },
+      {
+        "from": "XY",
+        "to": "XX",
+        "move": [
+          "b",
+          "X"
+        ],
+        "predicted_delta": -1,
+        "whole_reevaluation_delta": -1,
+        "hard_valid": true
+      },
+      {
+        "from": "YX",
+        "to": "XX",
+        "move": [
+          "a",
+          "X"
+        ],
+        "predicted_delta": -1,
+        "whole_reevaluation_delta": -1,
+        "hard_valid": true
+      },
+      {
+        "from": "YX",
+        "to": "YY",
+        "move": [
+          "b",
+          "Y"
+        ],
+        "predicted_delta": -3,
+        "whole_reevaluation_delta": -3,
+        "hard_valid": true
+      },
+      {
+        "from": "YY",
+        "to": "XY",
+        "move": [
+          "a",
+          "X"
+        ],
+        "predicted_delta": 3,
+        "whole_reevaluation_delta": 3,
+        "hard_valid": true
+      },
+      {
+        "from": "YY",
+        "to": "YX",
+        "move": [
+          "b",
+          "X"
+        ],
+        "predicted_delta": 3,
+        "whole_reevaluation_delta": 3,
+        "hard_valid": true
+      }
+    ],
+    "endpoint_space_equals_reachable_space": true,
+    "maximum_constructed_path_length": 2,
+    "strict_greedy": {
+      "score": 2,
+      "host": {
+        "a": "X",
+        "b": "X",
+        "c": "Y"
+      },
+      "path": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        }
+      ],
+      "meter": {
+        "whole_score_calls": 1,
+        "whole_truth_tests": 10,
+        "move_scores": 2,
+        "local_truth_tests": 28
+      }
+    },
+    "bounded_initial_worsening": {
+      "score": 0,
+      "host": {
+        "a": "Y",
+        "b": "Y",
+        "c": "Y"
+      },
+      "path": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        },
+        {
+          "state": "YX",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 3,
+          "move": [
+            "a",
+            "Y"
+          ],
+          "delta": 1
+        },
+        {
+          "state": "YY",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 0,
+          "move": [
+            "b",
+            "Y"
+          ],
+          "delta": -3
+        }
+      ],
+      "branches_including_baseline": 3,
+      "meter": {
+        "whole_score_calls": 3,
+        "whole_truth_tests": 30,
+        "move_scores": 12,
+        "local_truth_tests": 168
+      },
+      "meaning": "Try each one-step departure from the greedy terminal, then strict descent; retain best including baseline."
+    },
+    "finite_global_control": {
+      "score": 0,
+      "host": {
+        "c": "Y",
+        "a": "Y",
+        "b": "Y"
+      },
+      "all_optimal_states": [
+        "YY"
+      ],
+      "path_with_same_rule": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        },
+        {
+          "state": "YX",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 3,
+          "move": [
+            "a",
+            "Y"
+          ],
+          "delta": 1
+        },
+        {
+          "state": "YY",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 0,
+          "move": [
+            "b",
+            "Y"
+          ],
+          "delta": -3
+        }
+      ],
+      "meter": {
+        "whole_score_calls": 4,
+        "whole_truth_tests": 40
+      },
+      "complete_for": "All 4 assignments to the declared fixed classes respecting fixedHost."
+    }
+  },
+  "existing_repair_predicates": {
+    "case_id": "CASE-FCA-V2-04",
+    "input_graph_case": "CASE-GTS-V2-01",
+    "attribute_meanings": {
+      "Host_a_X": "host(a)=X",
+      "Host_a_Y": "host(a)=Y",
+      "Host_b_X": "host(b)=X",
+      "Host_b_Y": "host(b)=Y",
+      "ScoreZero": "The named graph version's supplied violation score equals zero."
+    },
+    "G1_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y",
+          "ScoreZero"
+        ]
+      }
+    ],
+    "G2_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y"
+        ]
+      }
+    ],
+    "compiled_host_guard": "host(a)=Y AND host(b)=Y",
+    "guard_extent_G1": [
+      "YY"
+    ],
+    "guard_extent_G2": [
+      "YY"
+    ],
+    "host_intent_closure_G1": [
+      "Host_a_Y",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "host_intent_closure_G2": [
+      "Host_a_Y",
+      "Host_b_Y"
+    ],
+    "host_intent_implies_zero_G1": true,
+    "host_intent_implies_zero_G2": false,
+    "zero_extent_G1": [
+      "YY"
+    ],
+    "zero_extent_G2": [],
+    "zero_closure_G2": [
+      "Host_a_X",
+      "Host_a_Y",
+      "Host_b_X",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "zero_closure_G2_is_vacuous": true,
+    "move_a_from_X_guard": "host(a)=X",
+    "move_a_from_X_admitted_states": [
+      "XX",
+      "XY"
+    ],
+    "path_with_goal_only": [
+      "XX",
+      "YX",
+      "YY"
+    ],
+    "path_with_zero_as_every_state_invariant": null,
+    "partial_YY_zero_completion_count": 2,
+    "partial_context_scope": "A separate partial receiving input with host cells and the three negative score cells, but no received score/background fact already settling YY. If the full graph/evaluator is received, retain only its compatible completion.",
+    "partial_YY_zero_possible_host_intent_implies_zero": true,
+    "partial_YY_zero_necessary_host_intent_implies_zero": false,
+    "boundary": "The FCA port compiles supplied state predicates and finite extents; it proves no graph rewrite confluence, universal repair or new predicate discovery."
+  },
+  "tgg_profile": {
+    "id": "PRO-GTS-06",
+    "discipline": "GTS/MDE",
+    "name": "Typed triple-graph synchronization",
+    "bearer": "Source←correspondence→target, integrated language and graph modifications",
+    "assumptions": [
+      "Empty start graph in inspected derived model framework",
+      "Generated operational rules deterministic for Thm1 correctness/completeness",
+      "For sufficient determinism check: almost-injective matches, termination and strict-confluent critical pairs",
+      "Weak inverse: purity plus at most one conservative policy",
+      "Full inverse: also tightness and no policy"
+    ],
+    "semantics": "Consistency is membership in the generated triple language; updates preserve declared interfaces and correspondence.",
+    "obligations": [
+      "Do not identify by name without evidence",
+      "Track exclusive information",
+      "Distinguish theorem statements read from full proof access"
+    ],
+    "excluded_claims": [
+      "All TGGs invertible",
+      "TGG consistency establishes external ontology truth"
+    ],
+    "source_ids": [
+      "SRC-GTS-10"
+    ],
+    "activation_trigger": "Recurring two-domain synchronization needs explicit identity and correspondence",
+    "cheaper_or_alternative_profile": "One-way mapping or manual correspondence for small cases"
+  },
+  "tgg_property": {
+    "id": "GTS-07",
+    "evolved_statement": "Typed triples can define consistency and generated synchronization, with determinism and stronger purity/tightness/policy assumptions required for the respective laws.",
+    "bearer": "Triple grammar, correspondence, modifications and generated operations",
+    "mechanism": "Generate operations from triple language and check law-specific prerequisites",
+    "inputs": [
+      "Source/target models",
+      "Correspondence graph",
+      "Updates",
+      "TGG",
+      "Policies"
+    ],
+    "outputs": [
+      "Integrated consistent models and scoped law evidence"
+    ],
+    "profile_ids": [
+      "PRO-GTS-06"
+    ],
+    "criticism": "Full inverse demands more than correctness; same-name replacement can reuse wrong information; full proof access limited.",
+    "source_ids": [
+      "SRC-GTS-09",
+      "SRC-GTS-10"
+    ],
+    "evidence_ceiling": "Selected primary definitions and theorem statements, not independent proof audit"
+  },
+  "composite_contracts": [
+    {
+      "id": "REL-V2-CMP01",
+      "title": "Named operands of CMP-01",
+      "warrant_class": "AUTHOR_ANALYTICAL_CONSTRUCTION",
+      "common_context": "EX-C01 fixes H, pi_alarm and q_detection/q_localization; the general elementary factorization proof applies to any supplied deterministic q and pi, including a cache key.",
+      "receiving_operation": "Receive the actually supplied H, pi or required q; apply fiber constancy. A violating pair supplies the exact distinction a view/selection/question must restore.",
+      "material_consequence": "Preserves a named answer or exhibits its actual loss; does not identify every downstream interpretation.",
+      "remaining_independent_premises": [
+        "Same declared carrier/meaning and version",
+        "The other target arguments remain independently supplied",
+        "External adequacy and comparative net benefit remain unmeasured"
+      ],
+      "evidence": [
+        "EX-C01",
+        "DIA-SCASE-02",
+        "reports/12-Receiving-Operations.md §5.8"
+      ],
+      "no_automatic_symmetry": true,
+      "covered_direction_ids": [
+        "CMP-01=>DIA-P01",
+        "CMP-01=>DIA-P04",
+        "CMP-01=>DIA-P06",
+        "CMP-01=>DIA-P08",
+        "CMP-01=>DIA-P11",
+        "CMP-01=>FCA-01",
+        "CMP-01=>FCA-02",
+        "CMP-01=>FCA-03",
+        "CMP-01=>FCA-04",
+        "CMP-01=>FCA-05",
+        "CMP-01=>MDE-01",
+        "CMP-01=>MDE-02",
+        "CMP-01=>MDE-03",
+        "CMP-01=>MDE-05",
+        "CMP-01=>MDE-07",
+        "CMP-01=>ONT-03",
+        "CMP-01=>ONT-04",
+        "CMP-01=>ONT-05",
+        "DIA-P01=>CMP-01",
+        "DIA-P04=>CMP-01",
+        "DIA-P06=>CMP-01",
+        "DIA-P08=>CMP-01",
+        "DIA-P11=>CMP-01",
+        "FCA-01=>CMP-01",
+        "FCA-03=>CMP-01",
+        "FCA-04=>CMP-01",
+        "FCA-05=>CMP-01",
+        "MDE-01=>CMP-01",
+        "MDE-02=>CMP-01",
+        "MDE-03=>CMP-01",
+        "MDE-07=>CMP-01",
+        "ONT-03=>CMP-01",
+        "ONT-04=>CMP-01",
+        "ONT-05=>CMP-01"
+      ]
+    },
+    {
+      "id": "REL-V2-CMP02",
+      "title": "Named operands of CMP-02",
+      "warrant_class": "AUTHOR_ANALYTICAL_CONSTRUCTION",
+      "common_context": "EX-C03 fixes nonempty H={A_failed,B_failed} and acceptable menus with pause as their common modeled action.",
+      "receiving_operation": "Receive the explicit population/menu or required action class; compute/interrogate the intersection. A partial search restricts the quantifier to its returned set.",
+      "material_consequence": "Changes the required identification/inquiry objective and exposes that forbidding pause empties the common set.",
+      "remaining_independent_premises": [
+        "Same declared carrier/meaning and version",
+        "The other target arguments remain independently supplied",
+        "External adequacy and comparative net benefit remain unmeasured"
+      ],
+      "evidence": [
+        "EX-C03",
+        "reports/12-Receiving-Operations.md §5.8"
+      ],
+      "no_automatic_symmetry": true,
+      "covered_direction_ids": [
+        "CMP-02=>DIA-P04",
+        "CMP-02=>DIA-P06",
+        "CMP-02=>DIA-P07",
+        "CMP-02=>DIA-P10",
+        "CMP-02=>FCA-05",
+        "CMP-02=>GTS-06",
+        "CMP-02=>MDE-01",
+        "CMP-02=>MDE-05",
+        "CMP-02=>ONT-03",
+        "DIA-P01=>CMP-02",
+        "DIA-P04=>CMP-02",
+        "DIA-P06=>CMP-02",
+        "DIA-P07=>CMP-02",
+        "DIA-P08=>CMP-02",
+        "DIA-P10=>CMP-02",
+        "FCA-05=>CMP-02",
+        "GTS-05=>CMP-02",
+        "GTS-06=>CMP-02",
+        "MDE-01=>CMP-02",
+        "MDE-05=>CMP-02",
+        "ONT-03=>CMP-02"
+      ]
+    }
+  ],
+  "scope": "Exact output excerpts from accepted instruments. New calculations only receive these outputs in CMP-01/CMP-02 or their explicitly identified reverse consumers. No accepted instrument is rerun; no new physical action menu is introduced.",
+  "excerpt_origins": {
+    "fork": {
+      "path": "experiments/receiving_operations/results.json",
+      "pointer": "/fca_graph",
+      "copy_mode": "complete value"
+    },
+    "repair": {
+      "path": "experiments/graph_repair/results.json",
+      "pointer": "/variants/0",
+      "copy_mode": "complete value; anchored_base"
+    },
+    "existing_repair_predicates": {
+      "path": "experiments/fca_basis/results.json",
+      "pointer": "/graph_port",
+      "copy_mode": "complete value"
+    },
+    "tgg_profile": {
+      "path": "data/registry.json",
+      "record": "profiles/id=PRO-GTS-06",
+      "copy_mode": "complete record"
+    },
+    "tgg_property": {
+      "path": "data/registry.json",
+      "record": "properties/id=GTS-07",
+      "copy_mode": "selected fields, exact values",
+      "fields": [
+        "id",
+        "evolved_statement",
+        "bearer",
+        "mechanism",
+        "inputs",
+        "outputs",
+        "profile_ids",
+        "criticism",
+        "source_ids",
+        "evidence_ceiling"
+      ]
+    },
+    "composite_contracts": {
+      "path": "data/receiving-contracts.json",
+      "record_ids": [
+        "REL-V2-CMP01",
+        "REL-V2-CMP02"
+      ],
+      "copy_mode": "complete records"
+    }
+  }
+}

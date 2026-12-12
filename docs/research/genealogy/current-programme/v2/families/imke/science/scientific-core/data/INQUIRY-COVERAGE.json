@@ -1,0 +1,271 @@
+{
+  "schema": "IMKE-S-inquiry-coverage-v1",
+  "inquiries": [
+    {
+      "id": "SQ01",
+      "commission_question": "Information, concepts and relevance",
+      "candidate_ids": [
+        "S-N01",
+        "S-N04"
+      ],
+      "configuration_ids": [
+        "S-CFG02"
+      ],
+      "examined_result": "Specific counterexample queries change finite theory; scope-qualified ranking is not oracle completeness. Missing incidence remains explicit.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "focused_continuation": {
+        "result": "Concrete occurrence and policy contexts are now available. Finite incidence/closure is useful within its stated interpretation; external category adequacy and open-corpus completeness are not supplied.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The existing occurrence rows now enter their actual exploration and known-cell ports: draft refutes the unaccepted empty-premise Approved implication. The same native standard supports the accepted policy-row counterexample. C01/C02 selected r2/r4 views fail to determine both the C02 full Boolean implication and the distinct C01/C02 warranted FALSE/UNKNOWN status. An actual counterexample packet restores only the scoped status decoder, not the unobserved r5 truth. These source-specific view/purpose/validation products and independent CMP01 criteria now enter their native duties. Direct scans remain adequate; no complete oracle or new external observation is inferred.",
+          "C05 original and reconstructed contexts remain different. Spurious rejoin rows cannot be received as observed original counterexamples. The new five-column scale enumeration has ten closed target extents whose preimages are closed in the original two-row context, yet the nonempty target Humid/PASS extent has empty original preimage. Closure compatibility does not supply source-witness preservation. Actual context/scale and original/rejoined comparison products enter FCA04/FCA05; separate reverse criteria restrict the original query or comparison. The direct original table remains adequate, with no new observation or FCA06 relation invented."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction."
+      }
+    },
+    {
+      "id": "SQ02",
+      "commission_question": "Context-preserving experience and transfer",
+      "candidate_ids": [
+        "S-N03",
+        "S-N06",
+        "S-N10",
+        "S-N14"
+      ],
+      "configuration_ids": [
+        "S-CFG01",
+        "S-CFG06"
+      ],
+      "examined_result": "Historical retention, current applicability, available decoder and current use are distinct; targeted reopening constructed, cold-receiver effectiveness unmeasured.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "QF02_reconsideration": "Qualify reuse of selected experience by actual root, population and filter. S-QF02-X01 constructs a faithful scoped note; missing source outcomes remain unresolved and require source reopening, not duplicate counting.",
+      "focused_continuation": {
+        "result": "Actual diagnosis-version, migration-decoder and workload-criterion changes distinguish answer currentness, decoding availability and retained feasibility. Stop only at the unestablished specific external binding.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The existing C04 lawful role edit and its absent new approval observation remain unchanged. Occurrence identity and codebooks can supply real interpreted rows and criteria without creating a historical event; an actual formal counterexample may constrain several native receivers with one genealogy.",
+          "The accepted evidence-withdrawal/common-action result is unchanged. Arbitrary graph states or design choices do not automatically become epistemic alternatives. In this specific GTS03 construction S already supplies the nonempty possible-current-state family H={GY,GZ}, same entity m and fixed HostX/HostY questions; DB05 therefore receives model-relative FALSE and UNKNOWN respectively. No new action menu, action-cover result or evidence-withdrawal operation is supplied by this correction.",
+          "The existing GTS03 family result now has its actual DB05 receiving route: HostX is false at every received endpoint, while HostY has both true and false possibilities and stays UNKNOWN. Preserve historical GX truth, current-family applicability and no selected branch. Existing K1/K2, migration/renderer, model-version and graph/lens comparisons remain unchanged; no full dependency graph or arbitrary-edit guarantee is inferred.",
+          "The finite interpreter consumes only supplied representation and available decoder information; its semantic-usability facet enters AR02 without unclaimed authenticity or external truth. OP14 qualitative root-ID sets plus the actual two-entry kind dictionary preserve the declared root identity/kind task, while count-only loses identity and withheld dictionary retains IDs but UNKNOWN kinds. This is separate from OP02 numerical closures. Exact receiving remains distinct from mathematical decoder existence, full graph recovery and human/future-community usability. Three earlier graph decoders are v2 S materializations; source ownership is explicit. An accepted possible-answer envelope remains a different task from exact q."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction.",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SQ03",
+      "commission_question": "Abstraction, transformation and artifacts",
+      "candidate_ids": [
+        "S-N03",
+        "S-N04",
+        "S-N07",
+        "S-N09",
+        "S-N13"
+      ],
+      "configuration_ids": [
+        "S-CFG04",
+        "S-CFG07"
+      ],
+      "examined_result": "Different sufficient encodings and noncommuting losses tested; cover and continuation derivations expose real construction choices. Direct table often adequate.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "focused_continuation": {
+        "result": "QF01 recovers current A2 representations and exact decoder/loss operands; QF03 adds policy criterion receiving. Original graph/lens results remain; missing policy-to-graph maps are not invented.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The existing C04 lawful role edit and its absent new approval observation remain unchanged. Occurrence identity and codebooks can supply real interpreted rows and criteria without creating a historical event; an actual formal counterexample may constrain several native receivers with one genealogy.",
+          "C05 original and reconstructed contexts remain different. Spurious rejoin rows cannot be received as observed original counterexamples. The new five-column scale enumeration has ten closed target extents whose preimages are closed in the original two-row context, yet the nonempty target Humid/PASS extent has empty original preimage. Closure compatibility does not supply source-witness preservation. Actual context/scale and original/rejoined comparison products enter FCA04/FCA05; separate reverse criteria restrict the original query or comparison. The direct original table remains adequate, with no new observation or FCA06 relation invented.",
+          "The accepted support-cover derivation and observation-limited encoding boundary are unchanged. New query/fidelity/decoder receiving preserves the exact source question rather than equating answer recovery, action feasibility and optimality. Reusing one finite table at several duties adds no new general theorem.",
+          "The native query-relative preservation calculation is now received at DB01 as well as AR09. Literal available v2 decoder tables are actually consumed at declared finite ports; a concrete collision still rejects exact representation-only recovery. The independently received DB05 envelope E(v)={q(h):pi(h)=v} supplies a different truthful possible-answer question on the actual C04/f-o carriers; a singleton permits exact recovery, while a nonsingleton preserves UNKNOWN for original q. This constructive weaker question does not silently satisfy the original exact task. Mathematical functionality, accessible interpretation and executed consumer success remain separate.",
+          "Semantic feasibility precedes comparison: the faster untagged plan is not an adequate equal-output comparator, while tagged alternatives tie at root11. Native basis/evaluator and other actual operation counts may contribute bounded cost dimensions without inventing a whole-lifecycle numeric total. No strict root improvement or measured adoption benefit is inferred."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction."
+      }
+    },
+    {
+      "id": "SQ04",
+      "commission_question": "Diagnosis, inconsistency and economical inquiry",
+      "candidate_ids": [
+        "S-N02",
+        "S-N05",
+        "S-N06",
+        "S-N08"
+      ],
+      "configuration_ids": [
+        "S-CFG03",
+        "S-CFG05"
+      ],
+      "examined_result": "Exact conflicts, duplicated assumptions and decision query models constructed; no identification of true external cause or calibrated priors.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "QF02_reconsideration": "Keep qualitative common-source warnings even where calibration is unavailable. New source-specific W03 and conditional-error mappings are useful inputs; actual cause, independent evidence and prior/likelihood calibration remain separate. No new scientific admission or generic experiment campaign is needed to make those partial contributions concrete.",
+      "focused_continuation": {
+        "result": "Actual common-root/logical-event restrictions replace generic relabeling. Expected count and joint-event risk require different information. Policy workload inquiry is conditional on independently supplied prior, cost and observation reliability.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "Actual assertion/diagnosis admissibility, conflict and output-coverage products retain their formal scope. Their internal verdict or repair does not become an external factual or authority guarantee. Source roots, original histories and independent opposite criteria remain distinct.",
+          "QF02 is preserved without reopening. New model-relative certain/possible and integrity receiving must keep candidate support, joint probability, ranking and external evidence distinct. An interpreted alternative set is not automatically an independent observation or a probability measure.",
+          "The accepted evidence-withdrawal/common-action result is unchanged. Arbitrary graph states or design choices do not automatically become epistemic alternatives. In this specific GTS03 construction S already supplies the nonempty possible-current-state family H={GY,GZ}, same entity m and fixed HostX/HostY questions; DB05 therefore receives model-relative FALSE and UNKNOWN respectively. No new action menu, action-cover result or evidence-withdrawal operation is supplied by this correction.",
+          "The accepted decision-directed query results and QF03 4p-c boundary remain unchanged. Actual source evaluator/action comparisons may supply partial plan feasibility or operation costs; unknown preparation and lifecycle costs are retained rather than demanded as a prerequisite to any contribution."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction.",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SQ05",
+      "commission_question": "Solution discovery and design knowledge",
+      "candidate_ids": [
+        "S-N01",
+        "S-N07",
+        "S-N08",
+        "S-N10"
+      ],
+      "configuration_ids": [
+        "S-CFG02",
+        "S-CFG04",
+        "S-CFG05"
+      ],
+      "examined_result": "Counterexample acquisition, action coding and selective refinement construct useful solutions; richer algorithms have no demonstrated incremental field advantage.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "focused_continuation": {
+        "result": "Eleven QF03 reverse branches now have separately supplied A3 products and actual new S receiver operations; eight retain particular mapping gaps. All nineteen old copied products are withdrawn and all forwards preserved.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The existing occurrence rows now enter their actual exploration and known-cell ports: draft refutes the unaccepted empty-premise Approved implication. The same native standard supports the accepted policy-row counterexample. C01/C02 selected r2/r4 views fail to determine both the C02 full Boolean implication and the distinct C01/C02 warranted FALSE/UNKNOWN status. An actual counterexample packet restores only the scoped status decoder, not the unobserved r5 truth. These source-specific view/purpose/validation products and independent CMP01 criteria now enter their native duties. Direct scans remain adequate; no complete oracle or new external observation is inferred.",
+          "The accepted support-cover derivation and observation-limited encoding boundary are unchanged. New query/fidelity/decoder receiving preserves the exact source question rather than equating answer recovery, action feasibility and optimality. Reusing one finite table at several duties adds no new general theorem.",
+          "The accepted decision-directed query results and QF03 4p-c boundary remain unchanged. Actual source evaluator/action comparisons may supply partial plan feasibility or operation costs; unknown preparation and lifecycle costs are retained rather than demanded as a prerequisite to any contribution.",
+          "The existing GTS03 family result now has its actual DB05 receiving route: HostX is false at every received endpoint, while HostY has both true and false possibilities and stays UNKNOWN. Preserve historical GX truth, current-family applicability and no selected branch. Existing K1/K2, migration/renderer, model-version and graph/lens comparisons remain unchanged; no full dependency graph or arbitrary-edit guarantee is inferred."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction.",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SQ06",
+      "commission_question": "Interpretation, visualization and action",
+      "candidate_ids": [
+        "S-N03",
+        "S-N07",
+        "S-N14",
+        "S-N16"
+      ],
+      "configuration_ids": [
+        "S-CFG09"
+      ],
+      "examined_result": "Encoding adequacy and decoder failures examined; actual A3 evidence retained. Human/LLM/accessibility transfer remains bounded unresolved rather than invented new experiments.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "QF02_reconsideration": "Reconsideration develops a concrete truth-sensitive paired-event receiving operation from VIS-X03 and a three-row view/source composition from VIS-X05. Neither supplies human, accessibility or model performance data. One direct truth table or original source table is sufficient at these scopes.",
+      "focused_continuation": {
+        "result": "Known finite decoders and native observation units enable useful scoped receiving. Actual cold interpretation, accessible display, learning and field performance are separate unperformed investigations.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The existing C04 lawful role edit and its absent new approval observation remain unchanged. Occurrence identity and codebooks can supply real interpreted rows and criteria without creating a historical event; an actual formal counterexample may constrain several native receivers with one genealogy.",
+          "The accepted support-cover derivation and observation-limited encoding boundary are unchanged. New query/fidelity/decoder receiving preserves the exact source question rather than equating answer recovery, action feasibility and optimality. Reusing one finite table at several duties adds no new general theorem.",
+          "The finite interpreter consumes only supplied representation and available decoder information; its semantic-usability facet enters AR02 without unclaimed authenticity or external truth. OP14 qualitative root-ID sets plus the actual two-entry kind dictionary preserve the declared root identity/kind task, while count-only loses identity and withheld dictionary retains IDs but UNKNOWN kinds. This is separate from OP02 numerical closures. Exact receiving remains distinct from mathematical decoder existence, full graph recovery and human/future-community usability. Three earlier graph decoders are v2 S materializations; source ownership is explicit. An accepted possible-answer envelope remains a different task from exact q.",
+          "No new best-display or human/LLM transfer conclusion. Literal table/decoder receiving is a finite formal consumer construction, not a human comprehension or visualization trial. A direct table remains an adequate alternative where demonstrated."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction."
+      }
+    },
+    {
+      "id": "SQ07",
+      "commission_question": "Joint applicability and higher order",
+      "candidate_ids": [
+        "S-N06",
+        "S-N09",
+        "S-N12",
+        "S-N13"
+      ],
+      "configuration_ids": [
+        "S-CFG10",
+        "S-CFG11"
+      ],
+      "examined_result": "Common witness, temporal closure, incompatible premises and joint costs examined. Pairwise sufficiency does not prove global use; lineage substitutions reduce arity.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "QF02_reconsideration": "The repaired dependence interface can combine with a criterion, decoder or model without making them synonymous. Joint law, conditional event, identity and selection provide different operations; a higher-order composition must bind their carrier and requested statistic. No irreducibly three-lineage claim follows from the corrected directional count.",
+      "focused_continuation": {
+        "result": "New optional information/model/design compositions have exact carrier/criterion requirements and direct substitutes. The existing joint-witness counterexample still blocks a pairwise-to-higher-order inference.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "The accepted evidence-withdrawal/common-action result is unchanged. Arbitrary graph states or design choices do not automatically become epistemic alternatives. In this specific GTS03 construction S already supplies the nonempty possible-current-state family H={GY,GZ}, same entity m and fixed HostX/HostY questions; DB05 therefore receives model-relative FALSE and UNKNOWN respectively. No new action menu, action-cover result or evidence-withdrawal operation is supplied by this correction.",
+          "The native query-relative preservation calculation is now received at DB01 as well as AR09. Literal available v2 decoder tables are actually consumed at declared finite ports; a concrete collision still rejects exact representation-only recovery. The independently received DB05 envelope E(v)={q(h):pi(h)=v} supplies a different truthful possible-answer question on the actual C04/f-o carriers; a singleton permits exact recovery, while a nonsingleton preserves UNKNOWN for original q. This constructive weaker question does not silently satisfy the original exact task. Mathematical functionality, accessible interpretation and executed consumer success remain separate.",
+          "The actual C04 semantic predicate can constrain the same three C06 plan assignments together with their existing root equation. Two tagged witnesses remain; all three satisfy the equation, so the semantic criterion supplies the exclusion. This is a scoped partial-constraint contribution, not a new pairwise-to-joint obstruction or irreducibly three-lineage result.",
+          "Semantic feasibility precedes comparison: the faster untagged plan is not an adequate equal-output comparator, while tagged alternatives tie at root11. Native basis/evaluator and other actual operation counts may contribute bounded cost dimensions without inventing a whole-lifecycle numeric total. No strict root improvement or measured adoption benefit is inferred."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction.",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SQ08",
+      "commission_question": "Recursive development and burden",
+      "candidate_ids": [
+        "S-N13",
+        "S-N15"
+      ],
+      "configuration_ids": [
+        "S-CFG11"
+      ],
+      "examined_result": "Research used immutable receiving and selective evidence reuse; no self-certification or native efficacy. Full-cost comparison and actual independent review remain necessary for stronger claims.",
+      "status": "EXAMINED_WITH_BOUNDED_FRONTIER",
+      "QF02_reconsideration": "Selected successes and repeated author/source/evaluator products do not become independent evidence by feedback. New bounded receiving constructions are available; longitudinal improvement and net burden remain unresolved. Stop after actual source-specific mappings and countercontrols unless a stronger consequential claim supplies a reason for further evidence.",
+      "focused_continuation": {
+        "result": "A bounded feedback component is now constructed. General recursive research improvement remains unresolved because no new longitudinal/independent outcome comparison or measured all-in burden is supplied.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+        "status": "AFFECTED_SCIENTIFIC_RECONSIDERATION_COMPLETE_AT_STATED_SCOPE"
+      },
+      "final_scientific_continuation": {
+        "actual_consequences": [
+          "Semantic feasibility precedes comparison: the faster untagged plan is not an adequate equal-output comparator, while tagged alternatives tie at root11. Native basis/evaluator and other actual operation counts may contribute bounded cost dimensions without inventing a whole-lifecycle numeric total. No strict root improvement or measured adoption benefit is inferred.",
+          "The bounded feedback, counterexample, currentness and correction mechanisms are richer and explicitly connected. The stronger general self-improving research loop remains examined unresolved. Neither correcting this author process nor passing replay/structural checks supplies recursive improvement, autonomous source truth or independent acceptance."
+        ],
+        "causal_stop": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "no_positive_or_novelty_quota": true,
+        "stronger_questions": "No new broad literature, empirical, native implementation or general recursive-improvement programme is required by this correction."
+      }
+    }
+  ],
+  "search_change_account": "The corrections add concrete scientific receiving and bounded developmental constructions. Preserved prior-art findings suffice for these elementary scoped claims; no new worldwide novelty or general empirical capability is asserted and no broad campaign is repeated.",
+  "stopping_reason": "The v3 terminal receiving found one explicit false absence premise within the already repaired explicit classifier. The existing interpreted GTS03 successor family is now received at DB05; its reverse and the other seventeen examined neighboring boundaries remain unchanged. This completes the bounded commissioned reconciliation. Missing register data remains an error, and no global saturation, new inquiry campaign or novelty quota is asserted.",
+  "not_saturation_claim": true,
+  "final_causal_evidence": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+  "v4_focused_causal_evidence": [
+    "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+    "corrections/v4/BEFORE-AFTER.json",
+    "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+  ]
+}

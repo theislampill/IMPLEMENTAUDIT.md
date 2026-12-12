@@ -1,0 +1,429 @@
+{
+  "status": "AUTHOR_CORRECTION_AFTER_BOUNDED_NONAUTHOR_PREPARATION_CRITIQUE",
+  "finding": "FSC-02",
+  "old_subject": "A3-L3-author-v1",
+  "old_core_manifest_sha256": "b98bf183407a0583d1247238b1a77b5f6deb42590704795e39951a5cd6f0c195",
+  "old_matrix_sha256": "868633d1582e744161b4ff6baff4fb5e8db5198e897a2ddbb6015de800c1add6",
+  "new_matrix_sha256": "1d22f31bbf2c8dc3ba7fb18fb80579e19bc927c7552978eb0809cd782b05bbc9",
+  "changes": [
+    {
+      "id": "DSR-VIS-11-04-D_TO_V",
+      "old": {
+        "id": "DSR-VIS-11-04-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P04",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P04"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/3",
+        "source_output_locator": "properties.json#/properties/10/limits_evidence_ceiling",
+        "receiver_input_locator": "../vis/properties.json#/3/consumed_inputs",
+        "source_outputs": [
+          "Examined absence of actual AI-design trial and its claim boundary"
+        ],
+        "receiver_inputs": [
+          "same facts",
+          "inference rules",
+          "indexing/layout"
+        ],
+        "rule_binding": "Whether external visual structure helps this self-design arrangement depends on unobserved model operators and cost.",
+        "rationale": "Whether external visual structure helps this self-design arrangement depends on unobserved model operators and cost.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded AI-assisted or self-design hypothesis with External representation changes inferential work; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T04",
+          "required": [
+            "same facts",
+            "inference rules",
+            "indexing/layout"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T04",
+          "criterion_alignment": "Whether external visual structure helps this self-design arrangement depends on unobserved model operators and cost."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P04",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S04"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Analytical computational mechanism; actual performance depends on receiver and interface"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-04-V_TO_D",
+        "reentry": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost."
+      },
+      "new": {
+        "id": "DSR-VIS-11-04-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P04",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P04"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/3",
+        "source_output_locator": "properties.json#/properties/10/produces",
+        "receiver_input_locator": "../vis/properties.json#/3/consumed_inputs",
+        "source_outputs": [
+          "Prospective CandidateAssessment for an AI-generated external representation; no such candidate or assessment is supplied by this packet."
+        ],
+        "receiver_inputs": [
+          "same facts",
+          "inference rules",
+          "indexing/layout"
+        ],
+        "rule_binding": "Whether a bounded AI generator can produce an information-equivalent external representation whose indexing or layout reduces a specified reader’s search or recomputation is unresolved; neither the generated candidate nor the reader effect was observed here.",
+        "rationale": "Whether a bounded AI generator can produce an information-equivalent external representation whose indexing or layout reduces a specified reader’s search or recomputation is unresolved; neither the generated candidate nor the reader effect was observed here.",
+        "shared_question": "A bounded AI-generated candidate supplies a prospective input to VIS-P04; its specified visual receiver and operation, not the AI generator as recipient of a visual aid, define this forward question.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T04",
+          "required": [
+            "same facts",
+            "inference rules",
+            "indexing/layout"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T04",
+          "criterion_alignment": "Whether a bounded AI generator can produce an information-equivalent external representation whose indexing or layout reduces a specified reader’s search or recomputation is unresolved; neither the generated candidate nor the reader effect was observed here."
+        },
+        "consequence": "The forward source-to-visual-receiver effect remains unresolved until an actual candidate, independent criterion, receiver observations and full costs are supplied. The paired reverse question is separately retained.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P04",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S04"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Analytical computational mechanism; actual performance depends on receiver and interface"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-04-V_TO_D",
+        "reentry": "Fix the generator version, source facts, allowed inference rules and reader operations; compare the generated indexing/layout with a sufficient information-equivalent baseline. Observe search/recomputation, errors and total construction/receiving costs without supplying extra facts or attempts.",
+        "discriminator": "Fix the generator version, source facts, allowed inference rules and reader operations; compare the generated indexing/layout with a sufficient information-equivalent baseline. Observe search/recomputation, errors and total construction/receiving costs without supplying extra facts or attempts."
+      },
+      "reason": "FSC-02: distinguish generated candidate contribution to the visual operation from the reverse route in which visualization assists AI design."
+    },
+    {
+      "id": "DSR-VIS-11-05-D_TO_V",
+      "old": {
+        "id": "DSR-VIS-11-05-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P05",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P05"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/4",
+        "source_output_locator": "properties.json#/properties/10/limits_evidence_ceiling",
+        "receiver_input_locator": "../vis/properties.json#/4/consumed_inputs",
+        "source_outputs": [
+          "Examined absence of actual AI-design trial and its claim boundary"
+        ],
+        "receiver_inputs": [
+          "data",
+          "available operations",
+          "reader goals"
+        ],
+        "rule_binding": "Whether interactive views improve AI design search requires an implemented visual-action interface and matched trial.",
+        "rationale": "Whether interactive views improve AI design search requires an implemented visual-action interface and matched trial.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded AI-assisted or self-design hypothesis with Interactive exploration must earn its added cost; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T05",
+          "required": [
+            "data",
+            "available operations",
+            "reader goals"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T05",
+          "criterion_alignment": "Whether interactive views improve AI design search requires an implemented visual-action interface and matched trial."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P05",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S11"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Conditional design mechanism with source-based examples; no local usability trial"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-05-V_TO_D",
+        "reentry": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost."
+      },
+      "new": {
+        "id": "DSR-VIS-11-05-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P05",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P05"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/4",
+        "source_output_locator": "properties.json#/properties/10/produces",
+        "receiver_input_locator": "../vis/properties.json#/4/consumed_inputs",
+        "source_outputs": [
+          "Prospective CandidateAssessment for AI-generated visual operations and interface behavior; no implemented candidate or receiving comparison is supplied here."
+        ],
+        "receiver_inputs": [
+          "data",
+          "available operations",
+          "reader goals"
+        ],
+        "rule_binding": "Whether a bounded AI generator can construct a visual interaction policy whose permitted operations improve a specified reader’s exploration enough to repay their added cost is unresolved; this is distinct from using views to help the generator itself.",
+        "rationale": "Whether a bounded AI generator can construct a visual interaction policy whose permitted operations improve a specified reader’s exploration enough to repay their added cost is unresolved; this is distinct from using views to help the generator itself.",
+        "shared_question": "A bounded AI-generated candidate supplies a prospective input to VIS-P05; its specified visual receiver and operation, not the AI generator as recipient of a visual aid, define this forward question.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T05",
+          "required": [
+            "data",
+            "available operations",
+            "reader goals"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T05",
+          "criterion_alignment": "Whether a bounded AI generator can construct a visual interaction policy whose permitted operations improve a specified reader’s exploration enough to repay their added cost is unresolved; this is distinct from using views to help the generator itself."
+        },
+        "consequence": "The forward source-to-visual-receiver effect remains unresolved until an actual candidate, independent criterion, receiver observations and full costs are supplied. The paired reverse question is separately retained.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P05",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S11"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Conditional design mechanism with source-based examples; no local usability trial"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-05-V_TO_D",
+        "reentry": "Fix data, reader goals, available facts and permissions; compare an actually generated interactive interface with a sufficient static or direct alternative. Measure correct useful exploration, training, interaction, construction and maintenance burden with matched opportunities.",
+        "discriminator": "Fix data, reader goals, available facts and permissions; compare an actually generated interactive interface with a sufficient static or direct alternative. Measure correct useful exploration, training, interaction, construction and maintenance burden with matched opportunities."
+      },
+      "reason": "FSC-02: distinguish generated candidate contribution to the visual operation from the reverse route in which visualization assists AI design."
+    },
+    {
+      "id": "DSR-VIS-11-11-D_TO_V",
+      "old": {
+        "id": "DSR-VIS-11-11-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P11"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/10",
+        "source_output_locator": "properties.json#/properties/10/limits_evidence_ceiling",
+        "receiver_input_locator": "../vis/properties.json#/10/consumed_inputs",
+        "source_outputs": [
+          "Examined absence of actual AI-design trial and its claim boundary"
+        ],
+        "receiver_inputs": [
+          "observations",
+          "summary/model",
+          "task-relevant alternatives"
+        ],
+        "rule_binding": "Whether this generator can discover a meaningful hidden structure through views is an untested constructive pathway.",
+        "rationale": "Whether this generator can discover a meaningful hidden structure through views is an untested constructive pathway.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded AI-assisted or self-design hypothesis with Alternative representations expose hidden model inadequacy; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T11",
+          "required": [
+            "observations",
+            "summary/model",
+            "task-relevant alternatives"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T11",
+          "criterion_alignment": "Whether this generator can discover a meaningful hidden structure through views is an untested constructive pathway."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P11",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S02"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Constructive possibility supported by analytical/source demonstrations, not measured novel discovery rate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-11-V_TO_D",
+        "reentry": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost."
+      },
+      "new": {
+        "id": "DSR-VIS-11-11-D_TO_V",
+        "source": "DSR-P11",
+        "target": "VIS-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P11"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/10",
+        "target_locator": "../vis/properties.json#/10",
+        "source_output_locator": "properties.json#/properties/10/produces",
+        "receiver_input_locator": "../vis/properties.json#/10/consumed_inputs",
+        "source_outputs": [
+          "Prospective CandidateAssessment for an AI-generated alternative summary or representation of fixed observations; no such alternative or confirmed diagnosis is supplied here."
+        ],
+        "receiver_inputs": [
+          "observations",
+          "summary/model",
+          "task-relevant alternatives"
+        ],
+        "rule_binding": "Whether a bounded AI generator can supply an alternative summary or representation that lets a specified receiver diagnose a task-relevant inadequacy in an existing model is unresolved; no candidate representation or confirmed diagnostic result was observed here.",
+        "rationale": "Whether a bounded AI generator can supply an alternative summary or representation that lets a specified receiver diagnose a task-relevant inadequacy in an existing model is unresolved; no candidate representation or confirmed diagnostic result was observed here.",
+        "shared_question": "A bounded AI-generated candidate supplies a prospective input to VIS-P11; its specified visual receiver and operation, not the AI generator as recipient of a visual aid, define this forward question.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "VIS-T11",
+          "required": [
+            "observations",
+            "summary/model",
+            "task-relevant alternatives"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A31",
+            "DSR-A32",
+            "DSR-A33"
+          ],
+          "target_predicate": "VIS-T11",
+          "criterion_alignment": "Whether a bounded AI generator can supply an alternative summary or representation that lets a specified receiver diagnose a task-relevant inadequacy in an existing model is unresolved; no candidate representation or confirmed diagnostic result was observed here."
+        },
+        "consequence": "The forward source-to-visual-receiver effect remains unresolved until an actual candidate, independent criterion, receiver observations and full costs are supplied. The paired reverse question is separately retained.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P11",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S02"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Constructive possibility supported by analytical/source demonstrations, not measured novel discovery rate"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-11-V_TO_D",
+        "reentry": "Fix the observations, model, task and allowed evidence; receive an actual generated alternative representation and compare it with a sufficient existing one. Check whether the receiver identifies a real model inadequacy against an independent criterion, preserving false discoveries, unchanged adequate cases and total costs.",
+        "discriminator": "Fix the observations, model, task and allowed evidence; receive an actual generated alternative representation and compare it with a sufficient existing one. Check whether the receiver identifies a real model inadequacy against an independent criterion, preserving false discoveries, unchanged adequate cases and total costs."
+      },
+      "reason": "FSC-02: distinguish generated candidate contribution to the visual operation from the reverse route in which visualization assists AI design."
+    }
+  ],
+  "unchanged": "All other 261 directional records, all three corrected unresolved statuses, all property bytes and all population counts. Reverse questions remain separately authored and unchanged.",
+  "acceptance": "Affected fresh receiving and both formal D functions remain pending."
+}

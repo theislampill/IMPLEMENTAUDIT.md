@@ -1,0 +1,388 @@
+{
+  "role": "A1 archival scientific coauthor; not independent reviewer or S",
+  "state": "AUTHOR_CONSTITUENT_CORRECTED_FOR_A1_RE_RECEIVING",
+  "independent_qualification": "PENDING_REQUIRED_D_FUNCTIONS",
+  "research_cutoff": "2026-12-06 America/New_York",
+  "canonical_population": [
+    {
+      "id": "AR-01",
+      "title": "Activity and relation grounded record identity",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-02",
+      "title": "Separate authenticity, reliability, integrity, usability and factual truth",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-03",
+      "title": "Contextual appraisal under future-use uncertainty",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-04",
+      "title": "Accountable, revisable descriptive assertions",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-05",
+      "title": "Early context capture and continuum reasoning",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-06",
+      "title": "Community/objective-relative interpretation dependencies",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-07",
+      "title": "Objective-relative transformation fidelity",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-08",
+      "title": "Historical validity and present applicability remain distinct",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-09",
+      "title": "Question-relative compact preservation",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-10",
+      "title": "Distributed custody with explicit stewardship responsibility",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-11",
+      "title": "Representation limits and situated community participation",
+      "disciplines": [
+        "Archival Science"
+      ]
+    },
+    {
+      "id": "AR-12",
+      "title": "Bounded variability and dynamic-record identity",
+      "disciplines": [
+        "Archival Science"
+      ]
+    }
+  ],
+  "readable_report": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+  "property_register": "research/archives/PROPERTY-REGISTER.json",
+  "typed_interface": "research/archives/TYPED-SEMANTICS.json",
+  "source_register": "research/archives/SOURCE-REGISTER.json",
+  "candidate_history": "research/archives/CANDIDATE-HISTORY.json",
+  "genealogy_coverage_limits": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+  "relations_configurations_novelty": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+  "cases": "research/archives/CASES-AND-OBSERVATIONS.json",
+  "cross_constituent_addition": {
+    "path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+    "sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+    "unordered_pairs": 120,
+    "directed_slots": 240,
+    "material": 233,
+    "scoped_negative": 7,
+    "unresolved": 0,
+    "unexamined": 0,
+    "authorship": "A1 internal coauthor integration after constituent report, not independent review"
+  },
+  "source_edition_corrections": [
+    {
+      "source": "SRC-AR-13",
+      "identity": "OAIS CCSDS650.0-M-3 Issue3 December2024",
+      "consequence": "Use Preservation Objectives/current representation and transformation model; no certification or infrastructure mandate"
+    },
+    {
+      "source": "SRC-AR-14",
+      "identity": "RiC-CM1.0.1 August2026 PDF; released2026-09-30",
+      "consequence": "Seed1.0 is superseded; preserve exact author-domain/inverse-relation corrections"
+    },
+    {
+      "source": "SRC-AR-15",
+      "identity": "RiC-O1.1 May22,2025",
+      "consequence": "Documentation still states CM1.0alignment; no automatic1.0.1implementation equivalence proved"
+    }
+  ],
+  "scientific_opportunities": [
+    {
+      "configuration": "CONFIG-AR-01",
+      "opportunity": "Compact evidence with a maintained source/context reopen path",
+      "condition": "Question, community and dependencies explicit; actual receiver gain unmeasured"
+    },
+    {
+      "configuration": "CONFIG-AR-02",
+      "opportunity": "Layered accountable descriptions and alternative access routes",
+      "condition": "Source equivalence/evidence checked; total user benefit unmeasured"
+    },
+    {
+      "configuration": "CONFIG-AR-03",
+      "opportunity": "Objective-specific transformation preserving needed meaning/behavior",
+      "condition": "Required properties and comparison instrument supplied"
+    },
+    {
+      "configuration": "CONFIG-AR-04",
+      "opportunity": "Selective preservation of failed or mistaken experience for later learning",
+      "condition": "Keep diagnostic conditions; distinguish historic record from current applicability"
+    },
+    {
+      "configuration": "CONFIG-AR-05",
+      "opportunity": "Bounded dynamic evidence with explicit distributed responsibilities",
+      "condition": "Stable subject, versions and sustainable access; central/static alternatives remain valid"
+    }
+  ],
+  "neutral_receiving_contract": {
+    "inputs": "Complete source/claim/history/typed/relationship/case populations with actual evidence ceilings",
+    "outputs": "Scoped conceptual and analytical contributions for integrated A1 science",
+    "next_receiver": "Parent A1 author integration, then adviser/D nonauthor qualification; later S/B only through reviewed receiving",
+    "native_mapping": "NOT_PERFORMED; no current-source runtime or production incorporation claimed",
+    "authority": "No publication, deployment, external messaging, deletion, transfer or acceptance authority inferred"
+  },
+  "documentation_dispositions": {
+    "proposed_scientific_edition": "Include readable findings and full machine scientific populations, preserving limitations and source/version identities; root owns final public projection/correspondence",
+    "validation": "Include as limited structural validation, not scientific review",
+    "cache": "Exclude _source_cache/ entirely; retain source URLs/DOIs/sections/access/fingerprints only",
+    "private_transcripts": "Do not treat agent messages, tool transcripts or internal contract as scientific evidence/public deliverable"
+  },
+  "validation": {
+    "constituent": "PASS; six corrupted-copy controls including the prior cheap-success/nontrigger substitution defect; structural status checks do not prove semantic correctness",
+    "cross_block": "PASS; four corrupted-copy controls, all five input hashes match; 240 directions, 233 material / 7 scoped negatives. Seven changed interfaces have valid target ports; the other 233 member records equal the predecessor.",
+    "commands": [
+      "python research/archives/validate_archival.py",
+      "python research/archives/validate_archival_ir.py"
+    ],
+    "python_version": "3.12.16"
+  },
+  "unresolved_and_unperformed": [
+    "Exact primary original-text limits for Cook1997, Dutchmanual, full archival-bond1997/Cook2005 and Bolam2026 methods are in source/coverage registers; no unsupported claim built on unavailable content.",
+    "No target deployment or general cold-user efficacy, total cost optimum, universal metadata sufficiency or universal appraisal optimum established.",
+    "All CASE-AR examples are manually reasoned constructions. Parent later integrated probes must retain their own dates, exposures and outcome limits.",
+    "Two required independent scientific review functions remain for adviser/D; this author contribution does not satisfy them."
+  ],
+  "change_invalidation": "Changed canonical meaning/port or receiving scope reopens affected relations/census; changed source version reopens dependent property_ids; public projection must preserve these boundaries. Exact current hashes below identify authored files before final parent packaging.",
+  "artifact_manifest_excluding_self_and_caches": [
+    {
+      "path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "sha256": "d675ae7bed4cf2d5e635af9f419b62900a81b15d6642c11c6261704e1e4804a3",
+      "bytes": 43105
+    },
+    {
+      "path": "research/archives/CANDIDATE-HISTORY.json",
+      "sha256": "f152b7876f810b6faa2437cb89c79108a770606f478ce2c163b8d7f16363c7ab",
+      "bytes": 37055
+    },
+    {
+      "path": "research/archives/CASES-AND-OBSERVATIONS.json",
+      "sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "bytes": 17037
+    },
+    {
+      "path": "research/archives/CROSS-VALIDATION.json",
+      "sha256": "420142a09fc679a24df78d1cb332843201b7daf04ac1d5d4208bdf4e6921e470",
+      "bytes": 1527
+    },
+    {
+      "path": "research/archives/DIA-03-DISPOSITION.json",
+      "sha256": "719aa474165e4bf18c8c2187558104092dbeb2bcde35d57a7e2e085a39c2a8c5",
+      "bytes": 82101
+    },
+    {
+      "path": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+      "sha256": "ab58fbe308ed6a3b536b19f6bc04a57794f20e11165f58265f85663550058cfc",
+      "bytes": 26917
+    },
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4",
+      "bytes": 65978
+    },
+    {
+      "path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+      "sha256": "7522e55fece65e55c84c925ce418743d950b461c0a38b07fb472c54f5b769b83",
+      "bytes": 2185
+    },
+    {
+      "path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+      "sha256": "b228f90abef1ff469bfba9cbfa2ae5c740f0561acf7a813d2ab62a210107d711",
+      "bytes": 10019
+    },
+    {
+      "path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+      "sha256": "40b223e177851e0da90aa7196435784725caa4843c05cd4bb027701ceea1767c",
+      "bytes": 23806
+    },
+    {
+      "path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+      "sha256": "9a77cdc95fdc6a169ca477f396c7b3d068ebb721a3a25da99b2009e705a24a3a",
+      "bytes": 41009
+    },
+    {
+      "path": "research/archives/SEARCH-LOG.json",
+      "sha256": "f7ee4c65da349cf0ead33a0e15f52b1d6d1112b6ec1bbce6220ca05b0b24a637",
+      "bytes": 11645
+    },
+    {
+      "path": "research/archives/SOURCE-REGISTER.json",
+      "sha256": "85a11de2e6e9ce633be17fdbed07ed092fb64b8e25713ee7b9a088c7feb83a49",
+      "bytes": 31540
+    },
+    {
+      "path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+      "sha256": "cd4b786822c84da604caf6f83bb791ec6e45c0ed7dda2c36a6d6385addb4eaa7",
+      "bytes": 47858
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996",
+      "bytes": 59485
+    },
+    {
+      "path": "research/archives/VALIDATION.json",
+      "sha256": "5686e74bd23e502a09ded6cff4949d50c14c683c782969c68793966082311ad0",
+      "bytes": 1484
+    },
+    {
+      "path": "research/archives/validate_archival.py",
+      "sha256": "f38a8b50d9628673846efbf4851054502cbe162aab55a64b2288d2a8424c50a5",
+      "bytes": 8842
+    },
+    {
+      "path": "research/archives/validate_archival_ir.py",
+      "sha256": "d25f69c97ee4a26efed1bebb2eb8a0fc1653e96b5b359113b47b549ef27debf3",
+      "bytes": 3628
+    }
+  ],
+  "bounded_receiving_updates": [
+    {
+      "id": "RECEIVE-ARIR-IRAPPLY-01",
+      "path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+      "sha256": "b228f90abef1ff469bfba9cbfa2ae5c740f0561acf7a813d2ab62a210107d711",
+      "input": "research/retrieval/predicates.json#PRED-IR-APPLY",
+      "received_predicates_file_sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6",
+      "affected_directions": 24,
+      "contract_wording_clarifications": 2,
+      "relation_classification_changes": 0,
+      "unaffected_member_records_unchanged": 216,
+      "validation": "CROSS-VALIDATION.json PASS; all five input-subject hashes match"
+    },
+    {
+      "id": "RECEIVE-ARIR-STATUS-02",
+      "status_correction_path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+      "status_correction_sha256": "cd4b786822c84da604caf6f83bb791ec6e45c0ed7dda2c36a6d6385addb4eaa7",
+      "receiving_path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+      "receiving_sha256": "40b223e177851e0da90aa7196435784725caa4843c05cd4bb027701ceea1767c",
+      "scope": "12AR property applicability records,6linked profiles,12explicit predicate applicability interfaces,1case label and2configuration scope clarifications; fiveIR nontrigger edits and oneCI-04→AR-10contract received",
+      "canonical_ids_and_established_mechanisms": "UNCHANGED",
+      "cheap_alternatives": "PRESERVED_AS_LOW_BURDEN_REALIZATIONS_NOT_ABSENT_TRIGGERS",
+      "cross_contract_wording_clarifications": 1,
+      "cross_classification_changes": 4,
+      "changed_directions": [
+        "IR-03->AR-10",
+        "IR-04->AR-10",
+        "IR-09->AR-10",
+        "IR-10->AR-10"
+      ],
+      "cross_member_records_otherwise_unchanged": 235,
+      "received_inputs": [
+        {
+          "path": "research/archives/PROPERTY-REGISTER.json",
+          "sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82"
+        },
+        {
+          "path": "research/archives/TYPED-SEMANTICS.json",
+          "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996"
+        },
+        {
+          "path": "research/retrieval/properties.json",
+          "sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6"
+        },
+        {
+          "path": "research/retrieval/predicates.json",
+          "sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6"
+        },
+        {
+          "path": "research/retrieval/profiles.json",
+          "sha256": "47d75430b31722ebc957f014df085b9aaa57ba5b4bd1e543d620a41bf65d1af9"
+        }
+      ],
+      "independent_qualification": "PENDING; root/adviser owns final diagnostic disposition"
+    },
+    {
+      "id": "RECEIVE-ARIR-DIA03-03",
+      "path": "research/archives/DIA-03-DISPOSITION.json",
+      "sha256": "719aa474165e4bf18c8c2187558104092dbeb2bcde35d57a7e2e085a39c2a8c5",
+      "diagnostic_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+      "diagnostic_sha256": "08b2f0ff5f317500162ea4778661d2f4641c7c68240e183cab7dfc6ebe46c960",
+      "scope": "Seven exact flagged reverse AR/IR directions, plus AR-02 existing interpretation-interface closure only; no prior positive or literature re-investigation.",
+      "changed_directions": [
+        "IR-04->AR-07",
+        "IR-09->AR-06",
+        "IR-09->AR-02",
+        "IR-09->AR-05",
+        "IR-02->AR-06",
+        "IR-02->AR-08",
+        "IR-09->AR-08"
+      ],
+      "cross_classification_changes": 7,
+      "cross_member_records_otherwise_unchanged": 233,
+      "preserved_prior_negative_records": 14,
+      "canonical_claim_ids_statements_mechanisms_observations": "UNCHANGED",
+      "property_interface_change": "Only AR-02.attribute_ids added existing ATTR-AR-12/13 required by already-linked PRED-AR-06.",
+      "received_inputs": [
+        {
+          "path": "research/archives/PROPERTY-REGISTER.json",
+          "sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4"
+        },
+        {
+          "path": "research/archives/TYPED-SEMANTICS.json",
+          "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996"
+        },
+        {
+          "path": "research/retrieval/properties.json",
+          "sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6"
+        },
+        {
+          "path": "research/retrieval/predicates.json",
+          "sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6"
+        },
+        {
+          "path": "research/retrieval/profiles.json",
+          "sha256": "47d75430b31722ebc957f014df085b9aaa57ba5b4bd1e543d620a41bf65d1af9"
+        }
+      ],
+      "current_cross_sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+      "current_census": {
+        "unordered_cross_discipline_pairs": 120,
+        "directed_slots": 240,
+        "covered_directed_slots": 240,
+        "material": 233,
+        "no_material_within_declared_scope": 7,
+        "unresolved_after_examination": 0,
+        "not_yet_examined": 0
+      },
+      "independent_qualification": "PENDING; final D review remains separate."
+    }
+  ],
+  "receiving_history_interpretation": "Each bounded_receiving_updates entry and earlier standalone receipt binds its own predecessor/successor stage; preserved old hashes and counts are historical, not assertions about the live final subject. The current cross_constituent_addition, final receipt and artifact manifest bind this handoff."
+}

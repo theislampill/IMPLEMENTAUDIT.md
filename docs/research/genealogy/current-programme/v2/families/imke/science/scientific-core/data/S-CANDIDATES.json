@@ -1,0 +1,1112 @@
+{
+  "schema": "IMKE-S-candidates-v2",
+  "predetermined_novelty_quota": false,
+  "candidates": [
+    {
+      "id": "S-N01",
+      "title": "Implication-directed counterexample acquisition",
+      "candidate_kind": "constructive_mechanism",
+      "parents": [
+        "A1:CI-01",
+        "A1:IR-03",
+        "A1:IR-05",
+        "A2:FCA-01",
+        "A2:FCA-02",
+        "A2:FCA-03"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB02",
+        "SB03"
+      ],
+      "bearer_and_criterion": "A finite ranked context supports Snapshot⇒Reversible, while implication-directed acquisition returns r3 and refutes it on the interpreted current carrier.",
+      "derivation_or_operation": "A finite ranked context supports Snapshot⇒Reversible, while implication-directed acquisition returns r3 and refutes it on the interpreted current carrier.",
+      "positive_or_failure_witness": "S12-C01/C02",
+      "assumptions_and_evidence_ceiling": "An open-corpus no-hit cannot confirm; natural-language incidence and population completeness unestablished.",
+      "necessity_removal_substitution": [
+        {
+          "element": "named implication",
+          "removal_or_substitution_result": "Without it the displayed targeted query is not selected; a user-supplied counterquestion can substitute."
+        },
+        {
+          "element": "interpreted counterexample",
+          "removal_or_substitution_result": "Without warranted membership/signed incidence, the hit is not a refutation; a direct complete table can supply the same row."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Direct scan of the named implication; no lattice or general retrieval engine needed.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "FCA exploration, A1 scoped acquisition; Jäschke–Rudolph2013 directly joins exploration and Web search. A2 CMP-06 already supplies scoped oracle/guard mechanisms.",
+        "useful_scoped_composition": "A finite ranked context supports Snapshot⇒Reversible, while implication-directed acquisition returns r3 and refutes it on the interpreted current carrier.",
+        "relative_to_received_IMPLEMENTAUDIT": "New receiving discriminator and guard refinement relative to the inspected A/SPR accounts; broad retrieval–FCA mechanism is not new.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_MECHANISM",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_SCOPE_ENRICHED",
+        "findings": [
+          "QF01",
+          "QF03"
+        ],
+        "scientific_reconsideration": "QF01 makes the existing occurrence-defined formal context available, while QF03 adds a separately supplied design-policy context. Neither repairs an open-corpus no-hit into an exhaustive counterexample oracle. The original ranked-retrieval counterexample and its unknown-incidence control remain unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The existing occurrence rows now enter their actual exploration and known-cell ports: draft refutes the unaccepted empty-premise Approved implication. The same native standard supports the accepted policy-row counterexample. C01/C02 selected r2/r4 views fail to determine both the C02 full Boolean implication and the distinct C01/C02 warranted FALSE/UNKNOWN status. An actual counterexample packet restores only the scoped status decoder, not the unobserved r5 truth. These source-specific view/purpose/validation products and independent CMP01 criteria now enter their native duties. Direct scans remain adequate; no complete oracle or new external observation is inferred.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N02",
+      "title": "Source-root diagnostic repair with historical retention",
+      "candidate_kind": "constructive_mechanism",
+      "parents": [
+        "A1:DB-09",
+        "A1:DB-11",
+        "A1:AR-04",
+        "A1:AR-08",
+        "A2:DIA-P03",
+        "A2:DIA-P10"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB01",
+        "SB04"
+      ],
+      "bearer_and_criterion": "Four record occurrences have three assertion roots; two minimal conflicts yield repairs {b} and {a,c}; current-use removal disables dependents while every historical record remains.",
+      "derivation_or_operation": "Four record occurrences have three assertion roots; two minimal conflicts yield repairs {b} and {a,c}; current-use removal disables dependents while every historical record remains.",
+      "positive_or_failure_witness": "S12-C03",
+      "assumptions_and_evidence_ceiling": "Incomplete conflicts provide necessary constraints only; no actual cause, probability or deletion permission follows.",
+      "necessity_removal_substitution": [
+        {
+          "element": "assertion-root map",
+          "removal_or_substitution_result": "Without it copied b can be mistaken for an independent assumption; explicit manual duplicate identification substitutes."
+        },
+        {
+          "element": "fixed consistency contract",
+          "removal_or_substitution_result": "Without exact formulas/conflict semantics no repair judgment follows; a four-valuation table realizes it cheaply."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Four-valuation truth table plus source links; retain records and annotate present use.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Conflict/hitting-set duality and database repair/diagnosis are inherited; Salimi–Bertossi2015 gives direct prior art. AMA r18 already separates current ineligibility and retained history.",
+        "useful_scoped_composition": "Four record occurrences have three assertion roots; two minimal conflicts yield repairs {b} and {a,c}; current-use removal disables dependents while every historical record remains.",
+        "relative_to_received_IMPLEMENTAUDIT": "New explicit joined IMKE carrier and receiving outputs; general repair or retention criterion is inherited.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_MECHANISM",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_RECEIVING_REFINED",
+        "findings": [
+          "QF02"
+        ],
+        "scientific_reconsideration": "The existing source-root conflict/repair construction remains valid. QF02 now requires an actual same-root or event relation before a qualitative counting/dependence restriction is received; evaluation purpose, authority and lifecycle cost cannot supply that relation.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf02/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "Actual assertion/diagnosis admissibility, conflict and output-coverage products retain their formal scope. Their internal verdict or repair does not become an external factual or authority guarantee. Source roots, original histories and independent opposite criteria remain distinct.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N03",
+      "title": "Lawful synchronization versus historical occurrence",
+      "candidate_kind": "relationship_and_counterexample",
+      "parents": [
+        "A1:AR-01",
+        "A1:AR-02",
+        "A1:AR-07",
+        "A2:MDE-03",
+        "A2:FCA-01"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB01",
+        "SB06",
+        "SB07"
+      ],
+      "bearer_and_criterion": "The product lens preserves its declared roundtrip laws while putting draft→approved; no approval event has been observed.",
+      "derivation_or_operation": "The product lens preserves its declared roundtrip laws while putting draft→approved; no approval event has been observed.",
+      "positive_or_failure_witness": "S12-C04",
+      "assumptions_and_evidence_ceiling": "A valid data edit neither proves nor disproves a separately observed real approval.",
+      "necessity_removal_substitution": [
+        {
+          "element": "record-role question",
+          "removal_or_substitution_result": "Without this question content-only projection may suffice; role information is not universally necessary."
+        },
+        {
+          "element": "external occurrence claim",
+          "removal_or_substitution_result": "Without such a claim the lens is simply a valid modeled edit; no extra historical evidence is required."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Keep the original role-bearing record and an explicit edit/event distinction.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A1 authenticity/event distinctions; A2 lens laws; SPR interpretation/effect separation and SSS operation-correspondence distinctions subsume the general boundary.",
+        "useful_scoped_composition": "The product lens preserves its declared roundtrip laws while putting draft→approved; no approval event has been observed.",
+        "relative_to_received_IMPLEMENTAUDIT": "New bounded counterexample and exact cross-lineage interpretation, not new law of lenses or archival authenticity.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_NEW_PARTIAL_CONTEXT_RECEIVING",
+        "findings": [
+          "QF01"
+        ],
+        "scientific_reconsideration": "The two equal-content occurrences now form the explicit Approved context for FCA-01. A singleton modeled extent is useful even though it supplies no new external approval event. The original lens-law/history counterexample remains unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The existing C04 lawful role edit and its absent new approval observation remain unchanged. Occurrence identity and codebooks can supply real interpreted rows and criteria without creating a historical event; an actual formal counterexample may constrain several native receivers with one genealogy.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N04",
+      "title": "Association-preserving model observation",
+      "candidate_kind": "relationship_and_failure_witness",
+      "parents": [
+        "A1:DB-03",
+        "A1:DB-04",
+        "A2:FCA-01",
+        "A2:ONT-02",
+        "A2:DIA-P05",
+        "A2:FCA-06"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB02",
+        "SB04"
+      ],
+      "bearer_and_criterion": "Projecting condition and outcome away from their association then joining creates humid-PASS, changing three explicitly interpreted model receivers.",
+      "derivation_or_operation": "Projecting condition and outcome away from their association then joining creates humid-PASS, changing three explicitly interpreted model receivers.",
+      "positive_or_failure_witness": "S12-C05",
+      "assumptions_and_evidence_ceiling": "Downstream formal correctness cannot restore missing association; no real observational error rate measured.",
+      "necessity_removal_substitution": [
+        {
+          "element": "condition-outcome association",
+          "removal_or_substitution_result": "Remove it and the false witness appears; a warranted dependency or richer key can substitute."
+        },
+        {
+          "element": "actual consuming query",
+          "removal_or_substitution_result": "If humid success is irrelevant, this loss need not defeat that different use."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Retain the original two-row relation.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Database lossless decomposition and query preservation already explain the failure; no stronger ontology/FCA/diagnosis theorem is needed.",
+        "useful_scoped_composition": "Projecting condition and outcome away from their association then joining creates humid-PASS, changing three explicitly interpreted model receivers.",
+        "relative_to_received_IMPLEMENTAUDIT": "New joined model-receiving witness; inherited preservation property.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_NATIVE_COUNTERPARTS_RECEIVED",
+        "findings": [
+          "QF01"
+        ],
+        "scientific_reconsideration": "The admitted A2 relational outputs and actual H/pi/q tables supply additional consequential losses and sufficient decoders to information preservation. Their carrier-specific meaning is retained; association cannot be recovered from an absent relation.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "C05 original and reconstructed contexts remain different. Spurious rejoin rows cannot be received as observed original counterexamples. The new five-column scale enumeration has ten closed target extents whose preimages are closed in the original two-row context, yet the nonempty target Humid/PASS extent has empty original preimage. Closure compatibility does not supply source-witness preservation. Actual context/scale and original/rejoined comparison products enter FCA04/FCA05; separate reverse criteria restrict the original query or comparison. The direct original table remains adequate, with no new observation or FCA06 relation invented.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N05",
+      "title": "Duplicate evidence and diagnostic probability",
+      "candidate_kind": "relationship_and_counterexample",
+      "parents": [
+        "A1:DB-15",
+        "A1:IR-04",
+        "A2:DIA-P04",
+        "A2:CMP-05",
+        "A2:DIA-P11",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB01",
+        "SB08"
+      ],
+      "bearer_and_criterion": "One root and two routes to it both produce posterior4/5; two separately warranted conditionally independent events produce16/17.",
+      "derivation_or_operation": "One root and two routes to it both produce posterior4/5; two separately warranted conditionally independent events produce16/17.",
+      "positive_or_failure_witness": "S12-C07",
+      "assumptions_and_evidence_ceiling": "Likelihoods and prior stipulated; distinct roots do not prove independence.",
+      "necessity_removal_substitution": [
+        {
+          "element": "event identity",
+          "removal_or_substitution_result": "Without known shared origin duplicate detection can remain unknown; equality of values does not suffice."
+        },
+        {
+          "element": "joint likelihood model",
+          "removal_or_substitution_result": "Without it there is no warranted posterior; qualitative dependence warning can remain useful."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "One event identifier and direct arithmetic.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Bayesian dependence, A1 provenance and A2 shared-evaluator criticism are inherited; repeated citation is not independent corroboration.",
+        "useful_scoped_composition": "One root and two routes to it both produce posterior4/5; two separately warranted conditionally independent events produce16/17.",
+        "relative_to_received_IMPLEMENTAUDIT": "New numeric cross-lineage illustration, not a new probability rule.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "QF02_reconsideration": "The duplicate-evidence probability construction remains supported by its actual source roots and stipulated joint likelihoods. QF02 supplies additional native shared-root and conditional-event examples; it does not substitute evaluation purpose, objective authority or lifecycle cost for those premises. Preserve the distinction between the S12-C07 posterior 4/5 versus 16/17 and DB-CASE-07 union 4/5 versus 24/25. Different roots still do not prove conditional independence.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_STATISTIC_DEPENDENCE_CLARIFIED",
+        "findings": [
+          "QF02",
+          "QF01"
+        ],
+        "scientific_reconsideration": "The duplicate-root probability construction remains unchanged. The corrected DB-15 contracts distinguish roots, events and logical/conditional-error relations. S-V2-R01 shows that expected counts need only the supplied marginals, whereas the changed any-error question differs across three explicit joint completions. No numerical calibration is demanded for a sufficient qualitative restriction.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf02/REPORT.md",
+          "corrections/qf01/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "QF02 is preserved without reopening. New model-relative certain/possible and integrity receiving must keep candidate support, joint probability, ranking and external evidence distinct. An interpreted alternative set is not automatically an independent observation or a probability measure.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N06",
+      "title": "Evidence-withdrawal polarity for common actions",
+      "candidate_kind": "new_derivation_and_example",
+      "parents": [
+        "A1:DB-05",
+        "A1:DB-12",
+        "A1:AR-08",
+        "A2:CMP-02",
+        "A3:C-P01"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB04",
+        "SB05"
+      ],
+      "bearer_and_criterion": "With fixed compatibility maps, withdrawing constraints enlarges H and can only shrink its common acceptable actions; deleting a candidate world has opposite polarity.",
+      "derivation_or_operation": "With fixed compatibility maps, withdrawing constraints enlarges H and can only shrink its common acceptable actions; deleting a candidate world has opposite polarity.",
+      "positive_or_failure_witness": "S-R01",
+      "assumptions_and_evidence_ceiling": "Nonempty populations required; no actual-world inclusion or external action authorization supplied.",
+      "necessity_removal_substitution": [
+        {
+          "element": "fixed warranted evidence-to-world map",
+          "removal_or_substitution_result": "Without it withdrawal need not have the stipulated meaning; revise the map explicitly instead of claiming monotonicity."
+        },
+        {
+          "element": "same action class and complete menus",
+          "removal_or_substitution_result": "Changing actions or supplying missing menus changes the comparison; a direct two-world table substitutes."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Two tables: active evidence constraints and acceptable actions, retaining historical records.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Elementary set inclusion, A2/A3 common-action criteria, de Kleer/Doyle truth maintenance and AMA selective current-use retirement are inherited.",
+        "useful_scoped_composition": "With fixed compatibility maps, withdrawing constraints enlarges H and can only shrink its common acceptable actions; deleting a candidate world has opposite polarity.",
+        "relative_to_received_IMPLEMENTAUDIT": "New explicit typed polarity derivation and discriminator in this receiving corpus; no whole-programme uniqueness claim.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_DERIVATION",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "AFFECTED_RECONSIDERATION_RESULT_UNCHANGED",
+        "findings": [
+          "QF01",
+          "QF02",
+          "QF03"
+        ],
+        "scientific_reconsideration": "Evidence withdrawal still enlarges a compatible nonempty population and can shrink its common-action set under fixed complete menus. None of the three corrections reverses that inclusion argument. Shared-root constraints and newly received criteria remain separately bound; the original finite witness and analytical FCA incidence are preserved.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md",
+          "corrections/qf02/REPORT.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The accepted evidence-withdrawal/common-action result is unchanged. Arbitrary graph states or design choices do not automatically become epistemic alternatives. In this specific GTS03 construction S already supplies the nonempty possible-current-state family H={GY,GZ}, same entity m and fixed HostX/HostY questions; DB05 therefore receives model-relative FALSE and UNKNOWN respectively. No new action menu, action-cover result or evidence-withdrawal operation is supplied by this correction.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+          "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false,
+        "v4_finding": "IMKE-S-V3-QF01-R"
+      }
+    },
+    {
+      "id": "S-N07",
+      "title": "Action-support cover for representation design",
+      "candidate_kind": "new_derivation_and_constructive_mechanism",
+      "parents": [
+        "A1:AR-09",
+        "A2:CMP-01",
+        "A2:CMP-02",
+        "A3:C-P02",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB05",
+        "SB06"
+      ],
+      "bearer_and_criterion": "For finite nonempty H, finite ground actions, complete fixed acceptance menus and state-informed encoding without additional coding restrictions, minimum adequate representation labels equal minimum action-support cover. A complete empty menu makes both problems infeasible (value +infinity by convention); a missing menu leaves the result unknown. Adequate partitions may have incomparable maximal coarsenings.",
+      "derivation_or_operation": "For finite nonempty H, finite ground actions, complete fixed acceptance menus and state-informed encoding without additional coding restrictions, minimum adequate representation labels equal minimum action-support cover. A complete empty menu makes both problems infeasible (value +infinity by convention); a missing menu leaves the result unknown. Adequate partitions may have incomparable maximal coarsenings.",
+      "positive_or_failure_witness": "action-cover",
+      "assumptions_and_evidence_ceiling": "No efficient general solver, practical coding benefit or wider priority established.",
+      "necessity_removal_substitution": [
+        {
+          "element": "common action per cell",
+          "removal_or_substitution_result": "Without it cells cannot support the declared decision; a fixed universal action permits one cell."
+        },
+        {
+          "element": "encoder information",
+          "removal_or_substitution_result": "Removing true-state access restricts coding to observed cells; a query may supply the missing distinction at added cost."
+        },
+        {
+          "element": "complete fixed acceptance sets",
+          "removal_or_substitution_result": "Unknown sets cannot support the cover certificate; independent receiver criteria must be obtained."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Small action-support table or direct enumeration; no general optimizer required.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Common-action intersection and the triangle witness are inherited, including A3 adversarial evidence. Tuncel et al2002 directly connect admissible scalar codebooks and support covers; Li/Walsh/Littman2006 preserve common optimal actions in abstraction. The explicit bipartite proof here does not import their stronger dynamic/asymptotic claims.",
+        "useful_scoped_composition": "For finite nonempty H, finite ground actions, complete fixed acceptance menus and state-informed encoding without additional coding restrictions, minimum adequate representation labels equal minimum action-support cover. A complete empty menu makes both problems infeasible (value +infinity by convention); a missing menu leaves the result unknown. Adequate partitions may have incomparable maximal coarsenings.",
+        "relative_to_received_IMPLEMENTAUDIT": "New explicit derivation, encoder restriction and A2 legal/nonworsening receiving relative to inspected source material; the triangle itself is not new.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_DERIVATION",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_NEW_POLICY_CARRIER_BRANCH",
+        "findings": [
+          "QF03"
+        ],
+        "scientific_reconsideration": "QF03 receives literal A3 policy identities and actual acceptability criteria into A2. Routing is feasible in both supplied workloads, although no displayed policy is cost optimal in both. QF01 also shows that the existing relational bit suffices for the exact supplied formal menu while losing host identity; the existing HostY bit preserves the joint task. This is a bounded additional common-action/representation branch; the existing action-cover theorem, observation obstruction and nonunique-maximal-compression examples remain unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The accepted support-cover derivation and observation-limited encoding boundary are unchanged. New query/fidelity/decoder receiving preserves the exact source question rather than equating answer recovery, action feasibility and optimality. Reusing one finite table at several duties adds no new general theorem.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N08",
+      "title": "Decision-directed inquiry with an entropy countercontrol",
+      "candidate_kind": "new_example_and_configuration",
+      "parents": [
+        "A1:IR-10",
+        "A2:DIA-P07",
+        "A2:CMP-02",
+        "A3:DSR-P10",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB05",
+        "SB09"
+      ],
+      "bearer_and_criterion": "For one query followed by terminal action, a 0.469-bit query resolves every action cell at cost1; a 1-bit diagonal query does not and totals3 under supplied loss; exact identification totals2. A diagonal→action-class adaptive continuation totals2, not3, and still exceeds the direct action query.",
+      "derivation_or_operation": "For one query followed by terminal action, a 0.469-bit query resolves every action cell at cost1; a 1-bit diagonal query does not and totals3 under supplied loss; exact identification totals2. A diagonal→action-class adaptive continuation totals2, not3, and still exceeds the direct action query.",
+      "positive_or_failure_witness": "S-R02",
+      "assumptions_and_evidence_ceiling": "Stipulated priors, losses, costs; metainquiry cost and actual retrieval quality unmeasured.",
+      "necessity_removal_substitution": [
+        {
+          "element": "action objective",
+          "removal_or_substitution_result": "Removing it changes what information matters; exact identity can legitimately favor the identity query."
+        },
+        {
+          "element": "outcome/cost model",
+          "removal_or_substitution_result": "Without warranted forecasts the numeric policy is unestablished; a qualitative discriminating question can remain useful."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "A competent two-entry posterior-aware table ties the selector.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Value-of-information and decision-specific inquiry are established in A1/A2 and prior work including Wendt1969; no new optimal-inquiry principle is claimed.",
+        "useful_scoped_composition": "For one query followed by terminal action, a 0.469-bit query resolves every action cell at cost1; a 1-bit diagonal query does not and totals3 under supplied loss; exact identification totals2. A diagonal→action-class adaptive continuation totals2, not3, and still exceeds the direct action query.",
+        "relative_to_received_IMPLEMENTAUDIT": "New fixed four-world discriminator and typed integration, not a new general result.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_EXAMPLE",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_NEW_CRITERION_RELATIVE_INQUIRY",
+        "findings": [
+          "QF03"
+        ],
+        "scientific_reconsideration": "For the admitted two-workload policy table, routing already meets feasibility. Under cost minimization, a perfect workload query with independent prior p=P(N=10) and cost c changes the selected policy and has gross expected saving4p relative to the fixed common-feasible routing baseline, hence that comparison has net benefit iff4p>c. An optimal no-query reading requires0<p<1 and feasibility on every retained workload; with trusted p=1, careful is already available without a query. The prior, query reliability and acquisition burden are not supplied by A3. The original four-world entropy/value discriminator remains unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The accepted decision-directed query results and QF03 4p-c boundary remain unchanged. Actual source evaluator/action comparisons may supply partial plan feasibility or operation costs; unknown preparation and lifecycle costs are retained rather than demanded as a prerequisite to any contribution.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N09",
+      "title": "Present-answer and continuation-preserving reuse",
+      "candidate_kind": "new_derivation_and_example",
+      "parents": [
+        "A1:DB-08",
+        "A1:DB-12",
+        "A2:MDE-02",
+        "A3:KM-P04",
+        "A2:MDE-04",
+        "A2:DIA-P13"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB06",
+        "SB07"
+      ],
+      "bearer_and_criterion": "Question factorization plus reduced closure of every admitted deterministic operation implies correct answers after finite sequences; first-bit projection fails copy-second-to-first.",
+      "derivation_or_operation": "Question factorization plus reduced closure of every admitted deterministic operation implies correct answers after finite sequences; first-bit projection fails copy-second-to-first.",
+      "positive_or_failure_witness": "S-R03",
+      "assumptions_and_evidence_ceiling": "Total deterministic model; empirical receiver, nondeterministic/stochastic and unrestricted future-task claims unperformed.",
+      "necessity_removal_substitution": [
+        {
+          "element": "current-question factorization",
+          "removal_or_substitution_result": "Without it the initial answer can already fail."
+        },
+        {
+          "element": "closure for each admitted operation",
+          "removal_or_substitution_result": "Removing it permits equal retained states with different successors; targeted source reopening substitutes for a fixed closed representation."
+        },
+        {
+          "element": "enabledness for partial operations",
+          "removal_or_substitution_result": "Not in total-map theorem; a partial extension must preserve it independently."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Retain both bits or reopen the second bit only before the particular operation.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Abstraction homomorphisms/bisimulation and consumer-relative preservation are established, including Castellani1987 and SPR EPLT-C0003; A1 single-edit witnesses do not assert this stronger theorem.",
+        "useful_scoped_composition": "Question factorization plus reduced closure of every admitted deterministic operation implies correct answers after finite sequences; first-bit projection fails copy-second-to-first.",
+        "relative_to_received_IMPLEMENTAUDIT": "New joined receiving derivation and bounded continuation discriminator, not a new transition-system theorem.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_DERIVATION",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "TOTAL_MAP_DERIVATION_PRESERVED_PARTIAL_DECODER_SCOPE_ADDED",
+        "findings": [
+          "QF01"
+        ],
+        "scientific_reconsideration": "S-V2-R02 receives A2 OP09: the migrated representation determines ADA/LIN but the old renderer is undefined. An available partial decoder must be defined on the reached image and return the protected answers. The original total deterministic continuation theorem is unchanged; partial enabledness, complete dependency semantics and arbitrary future operations remain separate.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The native query-relative preservation calculation is now received at DB01 as well as AR09. Literal available v2 decoder tables are actually consumed at declared finite ports; a concrete collision still rejects exact representation-only recovery. The independently received DB05 envelope E(v)={q(h):pi(h)=v} supplies a different truthful possible-answer question on the actual C04/f-o carriers; a singleton permits exact recovery, while a nonsingleton preserves UNKNOWN for original q. This constructive weaker question does not silently satisfy the original exact task. Mathematical functionality, accessible interpretation and executed consumer success remain separate.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N10",
+      "title": "Changed-question selective reopening",
+      "candidate_kind": "new_example_and_constructive_mechanism",
+      "parents": [
+        "A1:CI-02",
+        "A1:AR-06",
+        "A2:CMP-01",
+        "A3:KM-P04",
+        "A3:C-P03",
+        "A2:DIA-P13",
+        "A2:MDE-04",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB06",
+        "SB07"
+      ],
+      "bearer_and_criterion": "The old historical-answer view fails the record-supported answer to a newly stipulated applicability question; reopening the exception only in the affected fiber restores that answer while irrelevant colour and full state remain unrecovered. Whether the record assertions hold in the world or warrant current external use remains a separate evidence and interpretation requirement.",
+      "derivation_or_operation": "The old historical-answer view fails the record-supported answer to a newly stipulated applicability question; reopening the exception only in the affected fiber restores that answer while irrelevant colour and full state remain unrecovered. Whether the record assertions hold in the world or warrant current external use remains a separate evidence and interpretation requirement.",
+      "positive_or_failure_witness": "S-IK-X02",
+      "assumptions_and_evidence_ceiling": "Available interpretation and actual receiver success remain separate.",
+      "necessity_removal_substitution": [
+        {
+          "element": "new question distinction",
+          "removal_or_substitution_result": "If the question is unchanged, reopening may add no value."
+        },
+        {
+          "element": "accessible captured exception",
+          "removal_or_substitution_result": "Without it reopening cannot recover a fact; new observation or unresolved status replaces false reconstruction."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Short conditional note or direct source read.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A1 AR-09/CI-02, A2 factorization, A3 renewal, SPR consumer-relative representation and EPM-084 selective affected handoff are inherited.",
+        "useful_scoped_composition": "The old historical-answer view fails the record-supported answer to a newly stipulated applicability question; reopening the exception only in the affected fiber restores that answer while irrelevant colour and full state remain unrecovered. Whether the record assertions hold in the world or warrant current external use remains a separate evidence and interpretation requirement.",
+        "relative_to_received_IMPLEMENTAUDIT": "New finite task-change discriminator and partial-recovery consequence; no new generic reopening property.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_MECHANISM",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "MECHANISM_EXTENDED_BY_ACTUAL_VERSION_AND_CRITERION_CASES",
+        "findings": [
+          "QF01",
+          "QF03"
+        ],
+        "scientific_reconsideration": "S-V2-R02 distinguishes changed diagnosis under a fixed observation, unchanged migration answer with unavailable old decoder, and a routing policy whose feasibility survives while cost optimality changes. The OP09 affected list is received conditionally, without inventing a complete dependency graph. OP02 also supplies the old-closure plus membership-bit decoder that recovers all16 updated answers after the supplied row addition, with3 changed and13 retained; this is not arbitrary-edit completeness. The original record-supported selective-reopening witness remains valid at its narrower scope.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The existing GTS03 family result now has its actual DB05 receiving route: HostX is false at every received endpoint, while HostY has both true and false possibilities and stays UNKNOWN. Preserve historical GX truth, current-family applicability and no selected branch. Existing K1/K2, migration/renderer, model-version and graph/lens comparisons remain unchanged; no full dependency graph or arbitrary-edit guarantee is inferred.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+          "corrections/v4/SCIENTIFIC-RECONCILIATION.md"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false,
+        "v4_finding": "IMKE-S-V3-QF01-R"
+      }
+    },
+    {
+      "id": "S-N11",
+      "title": "Appraisal and episode identity in evaluation",
+      "candidate_kind": "new_example_and_relationship",
+      "parents": [
+        "A1:AR-03",
+        "A1:DB-04",
+        "A1:DB-15",
+        "A3:DSR-P05",
+        "A3:VIS-P07"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB08"
+      ],
+      "bearer_and_criterion": "Success-only selection and duplicated descriptions reverse the ranking of two methods on12 stipulated episodes; true episode grouping restores3/4 versus5/6; missing-count alone admits either ordering.",
+      "derivation_or_operation": "Success-only selection and duplicated descriptions reverse the ranking of two methods on12 stipulated episodes; true episode grouping restores3/4 versus5/6; missing-count alone admits either ordering.",
+      "positive_or_failure_witness": "S-IK-X01",
+      "assumptions_and_evidence_ceiling": "Exact authored proportions; no causal effect, independent participant sample or deployment probability.",
+      "necessity_removal_substitution": [
+        {
+          "element": "correct episode measure",
+          "removal_or_substitution_result": "Deduplicating equal outcomes gives a false population. Explicit episode keys can be replaced by independently known multiplicity weights: half for each duplicated ordinary description, one for each boundary description; the tested weighted rates agree."
+        },
+        {
+          "element": "outcome coverage",
+          "removal_or_substitution_result": "Omitting three outcomes leaves64 completions; known count cannot choose their values."
+        },
+        {
+          "element": "declared target population",
+          "removal_or_substitution_result": "A different legitimate selected population answers a different comparison."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Read the12-row episode table; three selective new reads exclude setup/identity/checking costs and are no all-in saving.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "Selection bias and experimental-unit dependence are established; BWP current case-identity and denominator receiving directly precede this mechanism.",
+        "useful_scoped_composition": "Success-only selection and duplicated descriptions reverse the ranking of two methods on12 stipulated episodes; true episode grouping restores3/4 versus5/6; missing-count alone admits either ordering.",
+        "relative_to_received_IMPLEMENTAUDIT": "New numeric IMKE appraisal–identity–evaluation construction, not a new statistical property.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "ADMITTED_SCOPED_EXAMPLE",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "QF02_reconsideration": "Retain the original twelve-episode construction and DSR-P05's valid role choosing the evaluation question. Withdraw any reading that DSR-P05 purpose/timing supplies event identity. Newly calculated selection receiving has S=A-success, P(A)=P(S)=3/4, P(A and S)=3/4 versus independence product 9/16, and P(A|S)=1. New bounded S-QF02-X01 joins the native VIS-X05 selected view to its source: five description occurrences yield erroneous full-source 1/5, correct root grouping and direct source yield 1/3. Selection scope and overlap are different obligations. Neither establishes independent empirical samples, calibration or a new general statistical property.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_UNIT_AND_SHARED_WITNESS_BOUNDARIES_SHARPENED",
+        "findings": [
+          "QF02"
+        ],
+        "scientific_reconsideration": "QF02 binds each retained contribution to an actual response, episode, row, case or shared-source occurrence. Multiple criteria on one response do not become independent response trials; an exact common-root restriction does not impute omitted outcomes. The original evaluation reversal,64 completions and weighting alternative remain unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf02/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "No change to accepted episode/source identity, selection, aggregation or empirical access ceilings. Three C-W06 responses and24criterion judgments retain their original units; no new participant, response or native efficacy trial is introduced.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N12",
+      "title": "Joint witness and information order",
+      "candidate_kind": "configuration_refinement",
+      "parents": [
+        "A1:CI-02",
+        "A2:CMP-04",
+        "A3:C-P01",
+        "A3:C-P02"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB05",
+        "SB06"
+      ],
+      "bearer_and_criterion": "Three pairwise-compatible candidate sets can lack a common representation/action witness; an added decoder changes the premise, not merely the label.",
+      "derivation_or_operation": "Three pairwise-compatible candidate sets can lack a common representation/action witness; an added decoder changes the premise, not merely the label.",
+      "positive_or_failure_witness": "S-R04; action-cover triangle",
+      "assumptions_and_evidence_ceiling": "No irreducible three-lineage necessity established.",
+      "necessity_removal_substitution": [
+        {
+          "element": "joint claim",
+          "removal_or_substitution_result": "If only pairwise uses are intended no triple witness is required."
+        },
+        {
+          "element": "shared meanings/epoch",
+          "removal_or_substitution_result": "Different intended versions do not supply one common current witness; explicit separate uses can remain adequate."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "One direct common table or select a compatible subset of mechanisms.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A2 CMP-04, A3 adversary triangle and SPR/AMA/SSS higher-order constructions explicitly subsume the pattern.",
+        "useful_scoped_composition": "Three pairwise-compatible candidate sets can lack a common representation/action witness; an added decoder changes the premise, not merely the label.",
+        "relative_to_received_IMPLEMENTAUDIT": "New application/recorded configuration check; inherited result.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "REJECT_NEW_PROPERTY_RETAIN_CONFIGURATION",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "CONFIGURATION_RETAINED_NO_NEW_PROPERTY",
+        "findings": [
+          "QF01",
+          "QF02",
+          "QF03"
+        ],
+        "scientific_reconsideration": "The pairwise-versus-triple common-witness obstruction remains unchanged. New policy/model compositions have one explicitly bound carrier and criterion; a collection of positive pairwise entries still does not prove a higher-order common witness or irreducible three-lineage result.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md",
+          "corrections/qf02/REPORT.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The actual C04 semantic predicate can constrain the same three C06 plan assignments together with their existing root equation. Two tagged witnesses remain; all three satisfy the equation, so the semantic criterion supplies the exclusion. This is a scoped partial-constraint contribution, not a new pairwise-to-joint obstruction or irreducibly three-lineage result.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N13",
+      "title": "Semantic feasibility before local cost comparison",
+      "candidate_kind": "relationship_and_example",
+      "parents": [
+        "A1:DB-13",
+        "A1:DB-16",
+        "A2:MDE-06",
+        "A3:DSR-P01",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB06",
+        "SB09"
+      ],
+      "bearer_and_criterion": "Reject the faster role-erasing representation; retain the faster adequate representation even though max-path root latency stays11. Fixed preparation cost28 needs more than28 uses for stipulated benefit.",
+      "derivation_or_operation": "Reject the faster role-erasing representation; retain the faster adequate representation even though max-path root latency stays11. Fixed preparation cost28 needs more than28 uses for stipulated benefit.",
+      "positive_or_failure_witness": "S12-C06; S-R04 cost",
+      "assumptions_and_evidence_ceiling": "No measured runtime, token, maintenance or owner-time saving.",
+      "necessity_removal_substitution": [
+        {
+          "element": "preservation criterion",
+          "removal_or_substitution_result": "Without it a fast wrong answer can be falsely feasible."
+        },
+        {
+          "element": "all-in equal-task cost",
+          "removal_or_substitution_result": "Omitting construction/review/maintenance produces a different comparison; no numerical comparison is needed for a simple adequate use."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Direct adequate representation and simple sensitivity arithmetic.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A1 corrected plateau/existence distinction, A2 end-to-end costs, A3 contextual fitness and earlier joint-economics science already supply the criteria.",
+        "useful_scoped_composition": "Reject the faster role-erasing representation; retain the faster adequate representation even though max-path root latency stays11. Fixed preparation cost28 needs more than28 uses for stipulated benefit.",
+        "relative_to_received_IMPLEMENTAUDIT": "New joined feasibility/cost illustration; no new Pareto or lifecycle-value theorem.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "QF02_reconsideration": "Lifecycle resource science and competent cheaper configurations remain supported independently of the rejected C-P03 cost-to-dependence adapter. C-P03 now contributes a separate actual C-W06 context/criterion dependence restriction. Ordinary prose input bytes and stipulated horizon arithmetic remain different from measured owner time or all-in cost.",
+      "focused_continuation": {
+        "status": "FEASIBILITY_FIRST_RESULT_PRESERVED_COST_BRANCH_ENRICHED",
+        "findings": [
+          "QF03"
+        ],
+        "scientific_reconsideration": "The native W01/W05 policy values preserve all setup/per-item costs and show that an admissible selection can change with workload. At10 tasks careful cost80 beats routing84 while both satisfy the stated constraints. This does not establish global optimality beyond the three policies or an operational saving. The original answer-changing cheap-candidate exclusion is unchanged.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "Semantic feasibility precedes comparison: the faster untagged plan is not an adequate equal-output comparator, while tagged alternatives tie at root11. Native basis/evaluator and other actual operation counts may contribute bounded cost dimensions without inventing a whole-lifecycle numeric total. No strict root improvement or measured adoption benefit is inferred.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N14",
+      "title": "Available decoder separate from determinacy",
+      "candidate_kind": "relationship_and_counterexample",
+      "parents": [
+        "A1:AR-06",
+        "A1:AR-09",
+        "A2:CMP-01",
+        "A3:KM-P01",
+        "A2:MDE-04",
+        "A2:FCA-06"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB06"
+      ],
+      "bearer_and_criterion": "Injective codes still determine approval, but swapped codebook reverses both answers and missing codebook leaves interpretation unknown.",
+      "derivation_or_operation": "Injective codes still determine approval, but swapped codebook reverses both answers and missing codebook leaves interpretation unknown.",
+      "positive_or_failure_witness": "S12-C08",
+      "assumptions_and_evidence_ceiling": "No measured cold-receiver performance.",
+      "necessity_removal_substitution": [
+        {
+          "element": "available correct interpretation",
+          "removal_or_substitution_result": "Without it mathematical determinacy remains but this decoding cannot be credited."
+        },
+        {
+          "element": "particular code choice",
+          "removal_or_substitution_result": "Replace by a labelled table and no opaque codebook is necessary."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Use transparent labels or a small linked codebook.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A1 finite-authorship correction, A2 factorization, A3 recoverability and Nash–Segoufin–Vianu2010 determinacy/rewriting distinction already separate these requirements.",
+        "useful_scoped_composition": "Injective codes still determine approval, but swapped codebook reverses both answers and missing codebook leaves interpretation unknown.",
+        "relative_to_received_IMPLEMENTAUDIT": "New discriminating case, not a new information-preservation theorem.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "focused_continuation": {
+        "status": "RESULT_PRESERVED_ACTUAL_MIGRATION_DECODER_ADDED",
+        "findings": [
+          "QF01"
+        ],
+        "scientific_reconsideration": "The actual OP09 old renderer is undefined on both migrated rows even though the new decoder returns ADA/LIN. The actual relational feature needs the additional HostY bit to distinguish GY from GZ for the host question. These add concrete available/absent decoder branches to the original codebook example, without a cold-receiver efficacy claim.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The finite interpreter consumes only supplied representation and available decoder information; its semantic-usability facet enters AR02 without unclaimed authenticity or external truth. OP14 qualitative root-ID sets plus the actual two-entry kind dictionary preserve the declared root identity/kind task, while count-only loses identity and withheld dictionary retains IDs but UNKNOWN kinds. This is separate from OP02 numerical closures. Exact receiving remains distinct from mathematical decoder existence, full graph recovery and human/future-community usability. Three earlier graph decoders are v2 S materializations; source ownership is explicit. An accepted possible-answer envelope remains a different task from exact q.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N15",
+      "title": "A self-improving recursive research loop",
+      "candidate_kind": "stronger_hypothesis",
+      "parents": [
+        "A1:CI-04",
+        "A2:CMP-05",
+        "A2:CMP-06",
+        "A3:DSR-P11",
+        "A3:KM-P11",
+        "A3:DSR-P08"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB02",
+        "SB03",
+        "SB07",
+        "SB08"
+      ],
+      "bearer_and_criterion": "Proposed retrieval–model–design feedback could improve later research generations; current constructions supply particular inputs but no self-validating or general net improvement.",
+      "derivation_or_operation": "Proposed retrieval–model–design feedback could improve later research generations; current constructions supply particular inputs but no self-validating or general net improvement.",
+      "positive_or_failure_witness": "All S constructions as limited components",
+      "assumptions_and_evidence_ceiling": "No longitudinal, native or independent empirical comparison; stronger benefit is examined-unresolved.",
+      "necessity_removal_substitution": [
+        {
+          "element": "new warranted observation/premise",
+          "removal_or_substitution_result": "Without it cycling the same evidence does not strengthen an external claim."
+        },
+        {
+          "element": "independent criterion and baseline",
+          "removal_or_substitution_result": "Without them changing the evaluation or representation can manufacture success; direct current check can substitute for retained history."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Fixed direct inspection, a conditional note and a competent short table.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A1/A2 feedback/currentness and A3 bounded AI hypothesis; AMA N014 already rejects a bundle as a new operational-closure property.",
+        "useful_scoped_composition": "Proposed retrieval–model–design feedback could improve later research generations; current constructions supply particular inputs but no self-validating or general net improvement.",
+        "relative_to_received_IMPLEMENTAUDIT": "Explicit assembled research opportunity, not an established new programme capability.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "EXAMINED_UNRESOLVED_STRONGER_CAPABILITY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "QF02_reconsideration": "The corrected receiving operations permit scoped feedback notes and selected-evidence criticism, but cycling a retained result or evaluator label is still not new independent evidence. Selection on the same success and common model/source roots obstruct self-confirmation. General recursive improvement, causal benefit and net resource savings remain unresolved.",
+      "focused_continuation": {
+        "status": "BOUNDED_COMPONENT_DEVELOPED_STRONGER_CLAIM_REMAINS_UNRESOLVED",
+        "findings": [
+          "QF01",
+          "QF02",
+          "QF03"
+        ],
+        "scientific_reconsideration": "QF03 now supplies a real finite return component: A3 policy/criterion values enter an A2 context, question or common-action test and can yield a criterion-relative next inquiry. This is more than the old copied A2 return. The separate supplied OP02 closure maintenance decoder realizes another bounded update component. It still supplies no new external observation, longitudinal comparison, independently judged research-generation outcome or evidence of general net self-improvement.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf01/REPORT.md",
+          "corrections/qf02/REPORT.md",
+          "corrections/qf03/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "The bounded feedback, counterexample, currentness and correction mechanisms are richer and explicitly connected. The stronger general self-improving research loop remains examined unresolved. Neither correcting this author process nor passing replay/structural checks supplies recursive improvement, autonomous source truth or independent acceptance.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    },
+    {
+      "id": "S-N16",
+      "title": "One best human/LLM display form",
+      "candidate_kind": "rejected_strengthening",
+      "parents": [
+        "A3:VIS-P03",
+        "A3:VIS-P09",
+        "A3:VIS-P10",
+        "A3:C-P02",
+        "A1:CI-02"
+      ],
+      "parent_membership": "Support/receiving membership; not a universal conjunctive necessity claim.",
+      "bridge_ids": [
+        "SB06",
+        "SB10"
+      ],
+      "bearer_and_criterion": "Representation choice can change available distinctions and inferential work; current evidence does not establish a universally superior graphic, schema or prompt form.",
+      "derivation_or_operation": "Representation choice can change available distinctions and inferential work; current evidence does not establish a universally superior graphic, schema or prompt form.",
+      "positive_or_failure_witness": "Inherited A3 C-W05/C-W06 only",
+      "assumptions_and_evidence_ceiling": "No new human, accessibility or LLM trial performed by S.",
+      "necessity_removal_substitution": [
+        {
+          "element": "actual receiver and task",
+          "removal_or_substitution_result": "Removing either makes effectiveness ungrounded."
+        },
+        {
+          "element": "matched information and independent outcome",
+          "removal_or_substitution_result": "Without them format effects are confounded by extra hints/information; a plain table may suffice."
+        }
+      ],
+      "minimum_arity": "As displayed, uses at least two scientific operations; disciplines are replaceable by adequate direct mechanisms. No irreducibly three-lineage claim.",
+      "cheaper_sufficient_alternative": "Plain source-linked prose or table with the necessary distinctions.",
+      "resource_consequences": "Preparation, source acquisition, interpretation, computation, failed alternatives, checking, coordination, review, maintenance and owner effort. Numerical counts have only the particular study units; no aggregate operational saving.",
+      "novelty": {
+        "inherited_foundation": "A3 explicitly separates human, LLM, accessibility and artifact evidence; ordinary prose is sufficient in its fixed supplied-policy cases.",
+        "useful_scoped_composition": "Representation choice can change available distinctions and inferential work; current evidence does not establish a universally superior graphic, schema or prompt form.",
+        "relative_to_received_IMPLEMENTAUDIT": "No new superiority claim; preserve inherited adequacy and the useful choice problem.",
+        "wider_scientific_novelty": "Not claimed. Focused primary-source searches and known exact antecedents bound the claim; no absence-of-search inference or exhaustive world-priority claim."
+      },
+      "disposition": "REJECT_UNIVERSAL_CLAIM_RETAIN_CONDITIONAL_OPPORTUNITY",
+      "reentry": "Reopen if the actual question, carrier, map, source support, observation/receiver, objective, action class or total-cost evidence changes; preserve unaffected results.",
+      "QF02_reconsideration": "Retain rejection of universal display-form superiority. C-W06 consists of three distinct response occurrences scored on eight fixed criteria each, with shared model-family/content/oracle limitations; it is not 24 independent receiver trials and does not establish population equivalence. VIS-X03's truth-sensitive event mapping is a constructive scoring improvement, not a newly measured modality or format effect. The original prose sufficiency observation survives.",
+      "focused_continuation": {
+        "status": "CONDITIONAL_RELATION_PRESERVED_STRONGER_UNIVERSAL_CLAIM_REJECTED",
+        "findings": [
+          "QF02"
+        ],
+        "scientific_reconsideration": "The actual A3 shared-study and response-unit branches restrict confidence and counting; they do not merge human interpretation, LLM response and durable learning into one efficacy mechanism. QF02 preserves their distinct populations and limits. The original refusal of a universal receiver form remains justified.",
+        "evidence": [
+          "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md",
+          "corrections/qf02/REPORT.md"
+        ],
+        "source_evidence_ceiling": "Admitted parent constructed/scoped observations retain their original ceilings; new S receiving is not an independent external observation.",
+        "stronger_property_or_native_effect": "NOT_ESTABLISHED_BY_THIS_CORRECTION"
+      },
+      "final_scientific_continuation": {
+        "finding": "IMKE-S-V2-QF01-R",
+        "assessment": "No new best-display or human/LLM transfer conclusion. Literal table/decoder receiving is a finite formal consumer construction, not a human comprehension or visualization trial. A direct table remains an adequate alternative where demonstrated.",
+        "evidence": [
+          "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+          "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json"
+        ],
+        "four_way_novelty_judgments_preserved": true,
+        "independent_acceptance": false
+      }
+    }
+  ],
+  "new_general_properties_claimed": 0,
+  "note": "Zero broader property claims follows explicit subsumption/narrowing. Useful mechanisms, derivations and examples are retained, not erased.",
+  "focused_continuation": "All16 reconsidered against actual QF01–QF03 corrected science; no predetermined new property count.",
+  "status_semantics": "ADMITTED_SCOPED and other candidate dispositions are S author retention decisions at their stated scopes, not independent scientific admission of this v2 subject.",
+  "final_continuation_status": "AUTHOR_CORRECTED; same existing independent terminal functions pending",
+  "v4_focused_continuation": {
+    "finding": "IMKE-S-V3-QF01-R",
+    "new_experiments": 0,
+    "accepted_v3_candidates_preserved": 16,
+    "only_affected_notes": [
+      "S-N06",
+      "S-N10"
+    ],
+    "no_new_general_property": true
+  }
+}

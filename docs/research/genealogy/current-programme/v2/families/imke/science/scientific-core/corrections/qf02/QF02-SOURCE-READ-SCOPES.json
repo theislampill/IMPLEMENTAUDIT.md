@@ -1,0 +1,161 @@
+{
+  "scope": "Complete focused continuation order; QF02 sections and exact populations; all sixteen native records and both directions; listed case sections/fields. Large result files were received selectively for the stated operands, not claimed wholly reread or independently requalified. No new primary-paper reading or empirical result.",
+  "sources": [
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "bytes": 1661272
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/receiving_cases.py",
+      "sha256": "a3e76745d1f55ab3798aa1f3ded4e654590c01aaf75df0bdb56f7b7401392b2f",
+      "bytes": 56060
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/build_pair_accounting.py",
+      "sha256": "f3e811f369959b677d41ed1923e1dda458897d64e1ae991710664e5037bfe0c4",
+      "bytes": 81991
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/contracts.json",
+      "sha256": "2308e57bd0abd1bcdcff12a198b2bed7a0aa41b9e2c9029f2f75c0c32f7acaf5",
+      "bytes": 16427405
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/pair-accounting.json",
+      "sha256": "3b44512e4d8f1866eeb44544dea461dbb50e470e1fec36830fbb99cd2d8c688d",
+      "bytes": 703033
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/finite-results.json",
+      "sha256": "f9bae34cd5d558d76006a290fcecdcf92dea5b52d8052dd34590931a20a58a03",
+      "bytes": 5689
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/REPORT.md",
+      "sha256": "59406976a21a1dd19f424b6e03a1c021b68e75473d66c3036744b123d2815e27",
+      "bytes": 29418
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/inquiry.json",
+      "sha256": "06a197f963c6d88d2f26bf4141dea4cf9e91a07603f37db16f3b4f441e1eafe4",
+      "bytes": 9101
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/neutral-intake.json",
+      "sha256": "b373ce30339b8423661d64ba41ae54ad0b5b82308badb631c7b51565cadc1dd8",
+      "bytes": 3539
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+      "sha256": "16461719310df02fa7ed05d222051e8bed946c3b4975403da1f1f07846d65f6a",
+      "bytes": 8258
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+      "sha256": "89d91487e646e9babb4503067eb96121e9edd4bd065661525380aaaa7a98b2d6",
+      "bytes": 3205
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+      "sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "bytes": 102136
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/analytical-results.json",
+      "sha256": "d3c48ba9ebdd36198de347ba8cb1c750d19550299a276123177fe2785b35f7b4",
+      "bytes": 12247
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/transport-evidence.json",
+      "sha256": "5551f0fcc44971b8839a8c88dda8560d0ad23ad6472a81980b09ee4f835bbe0a",
+      "bytes": 3426
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/properties.json",
+      "sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "bytes": 52775
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/properties.json",
+      "sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "bytes": 134393
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/sources.json",
+      "sha256": "a0cbf7cdcd4516febeddba8c6bdb252820d36646b1ea9b9daf3f2cbba1d63d0e",
+      "bytes": 41271
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/properties.json",
+      "sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "bytes": 20024
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/study-inputs.json",
+      "sha256": "1edc80a3ff2738c4caed97c30b4a2149535a5388b68f21866af8f5461846e0f4",
+      "bytes": 3184
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/study-results.json",
+      "sha256": "450f1877afafaa3b44e49ac581561fd0439b5f31d6b369d605cd6b5f5f46423e",
+      "bytes": 9064
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/matched-receivers/AUTHOR-ASSESSMENT.json",
+      "sha256": "6e0360ec5bdcf1ab7d27d020bb9bab18761415a375cc538be9adb7f606986fea",
+      "bytes": 31381
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/matched-receivers/PROTOCOL.json",
+      "sha256": "43ee93eeb1e4b7ab2dff1703511e11ec61ed68724003fbf01e358916cef14a13",
+      "bytes": 3736
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/probe-results.json",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "bytes": 12683
+    },
+    {
+      "path": "baseline/IMKE-S-AUTHOR-20261206-v1/inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/Database-Systems-Research.md",
+      "sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+      "bytes": 48031
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/IMKE-S-Focused-Continuation-Order.md",
+      "sha256": "11829b7958527d0407aded4853967561bc500e51428d8980ea66ede9809beaa9",
+      "bytes": 13907
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/DIRECTIONAL-FIRST-FUNCTION-CONTRIBUTION.md",
+      "sha256": "9d1b3ee54e8a2995f1aaaccab56d4fd29d094f83b8d790ad8d5ed626ad1655b4",
+      "bytes": 25044
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/causal-populations.json",
+      "sha256": "cb488ead36558325baaa65f2dc1ef1320a09a2381f49c6a01f3cb891046b1783",
+      "bytes": 192414
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/independent-receiving-witnesses.json",
+      "sha256": "dab538aa756defddb0906516fd70d2f4c0273fba2840fceeb2ae696013d0da95",
+      "bytes": 8890
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+      "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542",
+      "bytes": 32275
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+      "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1",
+      "bytes": 18678
+    }
+  ],
+  "read_limitations": [
+    "C-W06: occurrence metadata, score vectors and dependence/design limits received from the qualified author assessment; no fresh independent rescoring of raw responses.",
+    "KM-S20 and VIS-P03-E01: admitted source receipts, not newly read primary papers or raw data.",
+    "KM-P11 conditional calculation: existing S stipulated rows, not an A3 participant dataset.",
+    "A1/A2/A3 remain immutable and their six terminal judgments are not reopened."
+  ]
+}

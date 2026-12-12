@@ -1,0 +1,20 @@
+# A3 constructed analytical studies — protocol before execution
+
+Date: 6 December 2026. Investigator: A3 author. Evidence class: finite constructed models and explicit analytical derivation. No human participant, production repository, native child, or field deployment is observed. Values are stipulated dimensionless loss/cost units, not measured latency, tokens, dollars or owner time.
+
+## Questions and models
+
+1. **Task-sensitive representation.** Two finite worlds have identical means for two alternatives but different tail outcomes. Ask whether a mean-only summary admits one decision that is optimal in both worlds when a threshold penalty matters. Also ask whether changing only the loss function changes the preferred design. Use all ten equally likely outcomes per alternative. Compare a complete raw table and a complete task-arranged table with identical facts; their mathematical information is equivalent. Deliberately dropping tail information is a separate information-loss ablation, not a fair empirical comparison of visual and textual formats.
+2. **Conditional reuse and constructive recombination.** A previously validated cache is reconsidered under changed immutability and validation premises. Compare fresh retrieval, unconditional caching, and caching with a version check using the same supplied probabilities, costs and soundness assumptions. Ask whether a conditional lesson enables a known mechanism to be adapted; test an unsound validator and an unknown change probability. This is a model calculation, not learned competence.
+3. **Joint feasibility.** Three mechanism constraints may have pairwise common options but no common option across all three. Enumerate the declared option sets, then change one set and examine a genuinely jointly satisfiable configuration. The sets describe design suitability, reader affordances and available reuse routes, not external permissions.
+4. **Capture economics.** Compute the reuse horizon at which a richer record earns fixed creation and maintenance cost under stated per-use savings. Vary the horizon and the savings; preserve negative net-value cases. No actual maintenance saving is inferred.
+
+## Outcomes, alternatives and invalidation
+
+Report all scores and feasible sets, including exact ties, not only winning methods. A finite counterexample can refute a universal sufficiency claim. It cannot establish superiority of a universal replacement. State separate results for model validity, missing assumptions, real receiver performance and adoption.
+
+For a representation r of states x with a finite common action set A and known loss L, decision sufficiency for optimal action requires a nonempty intersection of optimal-action sets for every representation fiber. Necessity: a policy that observes only r(x) must choose one action for that fiber, and it must be optimal in every member. Sufficiency: select a member of each nonempty intersection. The study checks the finite cases; this elementary derivation is not claimed as a novel theorem. A more costly representation may still be unnecessary for an easy task.
+
+## Execution and review
+
+Use Python standard library and exact rational arithmetic. Retain inputs, code, full JSON output and runtime metadata. Independent review should inspect numerical and interpretive conclusions and propose changed-premise counterexamples. Any later model-receiver exercise must have its own input receipt and exposure record. No result from a cold model receiver will be described as a randomized or causal comparison.

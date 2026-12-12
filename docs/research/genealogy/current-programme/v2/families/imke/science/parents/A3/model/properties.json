@@ -1,0 +1,1576 @@
+[
+  {
+    "id": "DSR-P01",
+    "title": "Context-relative artifact fitness",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/0",
+    "source_ids": [
+      "DSR-S01",
+      "DSR-S02",
+      "DSR-S05",
+      "DSR-S06",
+      "DSR-S17"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P01"
+    ],
+    "predicate_ids": [
+      "DSR-Q01"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "PurposeContext",
+        "fields": [
+          "purpose",
+          "affected parties",
+          "task",
+          "environment",
+          "constraint priorities"
+        ]
+      },
+      {
+        "type": "OutcomeComparison",
+        "fields": [
+          "candidate",
+          "baseline",
+          "outcome vector",
+          "uncertainty",
+          "total cost"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "ScopedFitnessJudgment",
+        "fields": [
+          "fit/unfit/unknown/incomparable",
+          "scope",
+          "unmet constraint",
+          "residual externality"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P02",
+    "title": "Accountable problem–solution co-evolution",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/1",
+    "source_ids": [
+      "DSR-S02",
+      "DSR-S03",
+      "DSR-S04",
+      "DSR-S16",
+      "DSR-S18"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P02"
+    ],
+    "predicate_ids": [
+      "DSR-Q02"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "Frame",
+        "fields": [
+          "need",
+          "stakeholders",
+          "assumptions",
+          "objective",
+          "scope"
+        ]
+      },
+      {
+        "type": "ConstructiveFeedback",
+        "fields": [
+          "candidate consequence",
+          "surprise",
+          "contradiction",
+          "source"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "ReframingDelta",
+        "fields": [
+          "old/new frame",
+          "evidence for change",
+          "preserved failed objective",
+          "new solution opportunity",
+          "changed discriminator"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P03",
+    "title": "Separation of artifact, mechanism and knowledge claims",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/2",
+    "source_ids": [
+      "DSR-S05",
+      "DSR-S06",
+      "DSR-S08",
+      "DSR-S15",
+      "DSR-S18"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P03"
+    ],
+    "predicate_ids": [
+      "DSR-Q03"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "ClaimSet",
+        "fields": [
+          "utility",
+          "mechanism",
+          "method efficacy",
+          "transfer",
+          "novelty"
+        ]
+      },
+      {
+        "type": "EvidenceAndRivals",
+        "fields": [
+          "observations",
+          "design",
+          "alternative causal accounts",
+          "scope"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "ClaimSupportMap",
+        "fields": [
+          "supported claim",
+          "unresolved rival",
+          "needed discriminator",
+          "scope ceiling"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P04",
+    "title": "Conditional design knowledge and contextual adaptation",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/3",
+    "source_ids": [
+      "DSR-S03",
+      "DSR-S08",
+      "DSR-S10",
+      "DSR-S15",
+      "DSR-S17"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P04"
+    ],
+    "predicate_ids": [
+      "DSR-Q04"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "SourceDesignKnowledge",
+        "fields": [
+          "goal",
+          "intervention",
+          "mechanism",
+          "context",
+          "evidence",
+          "limits"
+        ]
+      },
+      {
+        "type": "ReceiverSituation",
+        "fields": [
+          "task differences",
+          "available skills",
+          "controllable variables",
+          "resources"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "AdaptedPrescription",
+        "fields": [
+          "local realization",
+          "retained/changed assumptions",
+          "expected effect",
+          "counterindication",
+          "test requirement"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P05",
+    "title": "Question- and risk-matched evaluation episodes",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/4",
+    "source_ids": [
+      "DSR-S09",
+      "DSR-S10",
+      "DSR-S11"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P05"
+    ],
+    "predicate_ids": [
+      "DSR-Q05"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "EvaluationQuestion",
+        "fields": [
+          "claim",
+          "bearer",
+          "criterion",
+          "comparator",
+          "uncertainty",
+          "risk"
+        ]
+      },
+      {
+        "type": "ResourcesAndContext",
+        "fields": [
+          "setting availability",
+          "participants",
+          "cost",
+          "timing"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "EvaluationEpisode",
+        "fields": [
+          "purpose",
+          "setting",
+          "timing",
+          "instrument",
+          "comparison",
+          "result",
+          "inference boundary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P06",
+    "title": "Situated reciprocal shaping",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/5",
+    "source_ids": [
+      "DSR-S06",
+      "DSR-S10",
+      "DSR-S16",
+      "DSR-S17"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P06"
+    ],
+    "predicate_ids": [
+      "DSR-Q06"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "SituatedEnsemble",
+        "fields": [
+          "artifact versions",
+          "participant roles",
+          "practice",
+          "interventions",
+          "feedback"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "SituatedLearning",
+        "fields": [
+          "joint changes",
+          "observed outcome",
+          "local explanation candidates",
+          "conditional lesson",
+          "uncontrolled influences"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P07",
+    "title": "Knowledge-relative contribution and exaptation",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/6",
+    "source_ids": [
+      "DSR-S04",
+      "DSR-S12",
+      "DSR-S15"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P07"
+    ],
+    "predicate_ids": [
+      "DSR-Q07"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "PriorKnowledgeComparison",
+        "fields": [
+          "known problem",
+          "known solution",
+          "search boundary",
+          "candidate change",
+          "unresolved prior art"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "ContributionAccount",
+        "fields": [
+          "type",
+          "nontrivial delta",
+          "receiver benefit",
+          "prior-art limit",
+          "novelty status"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P08",
+    "title": "Bounded constructive search and recombination",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/7",
+    "source_ids": [
+      "DSR-S01",
+      "DSR-S02",
+      "DSR-S04",
+      "DSR-S06",
+      "DSR-S09"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P08"
+    ],
+    "predicate_ids": [
+      "DSR-Q08"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "ConstructionSpace",
+        "fields": [
+          "available principles",
+          "interfaces",
+          "constraints",
+          "known alternatives"
+        ]
+      },
+      {
+        "type": "SearchFeedback",
+        "fields": [
+          "failure",
+          "comparison",
+          "remaining uncertainty",
+          "budget"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "CandidateConstruction",
+        "fields": [
+          "configuration",
+          "feasibility",
+          "tradeoff",
+          "failed variants",
+          "stopping rationale"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P09",
+    "title": "Proportionate rationale transparency",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/8",
+    "source_ids": [
+      "DSR-S09",
+      "DSR-S15",
+      "DSR-S18"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P09"
+    ],
+    "predicate_ids": [
+      "DSR-Q09"
+    ],
+    "retention_disposition": "QUALIFIED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "ActualResearchTrace",
+        "fields": [
+          "choices",
+          "versions",
+          "evidence",
+          "failures",
+          "access limits",
+          "retrospective reconstructions"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "ReconstructibleRationale",
+        "fields": [
+          "claim-to-evidence links",
+          "assumption history",
+          "unknowns",
+          "receiver questions",
+          "access boundary"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P10",
+    "title": "Evaluation economy by consequential uncertainty",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/9",
+    "source_ids": [
+      "DSR-S01",
+      "DSR-S11",
+      "DSR-S18",
+      "DSR-S19"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P10"
+    ],
+    "predicate_ids": [
+      "DSR-Q10"
+    ],
+    "retention_disposition": "QUALIFIED_ANALYTICAL; CURRENT_METHOD_EFFICACY_UNRESOLVED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "InquiryPortfolio",
+        "fields": [
+          "questions",
+          "decision effects",
+          "study options",
+          "cost bounds",
+          "mandatory constraints",
+          "existing evidence"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "PrioritizedInquiry",
+        "fields": [
+          "chosen study",
+          "omitted study",
+          "sufficiency argument",
+          "residual unknown",
+          "re-entry trigger"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DSR-P11",
+    "title": "Bounded AI-assisted or self-design hypothesis",
+    "discipline_membership": [
+      "Design Science Research"
+    ],
+    "record_locator": "scientific/dsr/properties.json#/properties/10",
+    "source_ids": [
+      "DSR-S03",
+      "DSR-S20"
+    ],
+    "profile_ids": [
+      "DSR-PROFILE-P11"
+    ],
+    "predicate_ids": [
+      "DSR-Q11"
+    ],
+    "retention_disposition": "UNRESOLVED_MECHANISM; OVERCLAIM_REJECTED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      {
+        "type": "BoundedDesignTrial",
+        "fields": [
+          "generator version",
+          "task",
+          "baseline",
+          "candidate",
+          "external criteria",
+          "actual observations"
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "type": "CandidateAssessment",
+        "fields": [
+          "measured change",
+          "constraint failures",
+          "evaluator dependence",
+          "unresolved generality",
+          "reject/retain decision"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "VIS-P01",
+    "title": "Semantic expressiveness before visual effectiveness",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/0",
+    "source_ids": [
+      "VIS-S01",
+      "VIS-S05",
+      "VIS-S08",
+      "VIS-S17"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-SEMANTICS"
+    ],
+    "predicate_ids": [
+      "VIS-T01"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "typed data",
+      "domain relation meaning",
+      "task distinction"
+    ],
+    "outputs": [
+      "interpretable relation display",
+      "identified semantic loss"
+    ]
+  },
+  {
+    "id": "VIS-P02",
+    "title": "Task and abstraction have distinct validity obligations",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/1",
+    "source_ids": [
+      "VIS-S08",
+      "VIS-S09",
+      "VIS-S13"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-READER"
+    ],
+    "predicate_ids": [
+      "VIS-T02"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "domain need",
+      "intended reader",
+      "candidate abstraction"
+    ],
+    "outputs": [
+      "traceable task design",
+      "localized validity threat"
+    ]
+  },
+  {
+    "id": "VIS-P03",
+    "title": "Perceptual efficiency is task and population conditioned",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/2",
+    "source_ids": [
+      "VIS-S03",
+      "VIS-S10",
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S30"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T03"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "quantities and scale",
+      "required comparison",
+      "reader/display characteristics"
+    ],
+    "outputs": [
+      "candidate lower-error encoding",
+      "separately received source-identified empirical comparison with original task, sampled population, display, uncertainty and limits"
+    ]
+  },
+  {
+    "id": "VIS-P04",
+    "title": "External representation changes inferential work",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/3",
+    "source_ids": [
+      "VIS-S04",
+      "VIS-S09",
+      "VIS-S21",
+      "VIS-S22",
+      "VIS-S30"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-READER"
+    ],
+    "predicate_ids": [
+      "VIS-T04"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "same facts",
+      "inference rules",
+      "indexing/layout"
+    ],
+    "outputs": [
+      "reduced search/recomputation opportunities",
+      "candidate discoveries"
+    ]
+  },
+  {
+    "id": "VIS-P05",
+    "title": "Interactive exploration must earn its added cost",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/4",
+    "source_ids": [
+      "VIS-S06",
+      "VIS-S11",
+      "VIS-S12",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-STATE"
+    ],
+    "predicate_ids": [
+      "VIS-T05"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "data",
+      "available operations",
+      "reader goals"
+    ],
+    "outputs": [
+      "reachable alternative views",
+      "new or revised questions"
+    ]
+  },
+  {
+    "id": "VIS-P06",
+    "title": "Uncertainty display must preserve the decision-relevant distribution",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/5",
+    "source_ids": [
+      "VIS-S15",
+      "VIS-S16",
+      "VIS-S19"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-UNCERTAINTY",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T06"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "uncertainty model",
+      "dependence",
+      "task threshold"
+    ],
+    "outputs": [
+      "conditional probability/range/unknown interpretation"
+    ]
+  },
+  {
+    "id": "VIS-P07",
+    "title": "Evaluate the claimed consequential outcome",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/6",
+    "source_ids": [
+      "VIS-S13",
+      "VIS-S14",
+      "VIS-S19",
+      "VIS-S29"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-EVIDENCE",
+      "VIS-PROFILE-READER"
+    ],
+    "predicate_ids": [
+      "VIS-T07"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "claimed outcome",
+      "task/information/payoff or qualitative question",
+      "comparator"
+    ],
+    "outputs": [
+      "interpretable evidence of benefit/limit"
+    ]
+  },
+  {
+    "id": "VIS-P08",
+    "title": "Truthful elements can produce a misleading message",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/7",
+    "source_ids": [
+      "VIS-S17",
+      "VIS-S18",
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S25",
+      "VIS-S30"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T08"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "data",
+      "encoding",
+      "caption",
+      "context",
+      "reader"
+    ],
+    "outputs": [
+      "supported interpretation or identified distortion"
+    ]
+  },
+  {
+    "id": "VIS-P09",
+    "title": "Accessible analytical agency exceeds mere alternative text",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/8",
+    "source_ids": [
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-SEMANTICS"
+    ],
+    "predicate_ids": [
+      "VIS-T09"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "data semantics",
+      "reader modality/expertise",
+      "required operations"
+    ],
+    "outputs": [
+      "accessible exploration and qualified understanding"
+    ]
+  },
+  {
+    "id": "VIS-P10",
+    "title": "Human and model evidence require different receiving tests",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/9",
+    "source_ids": [
+      "VIS-S04",
+      "VIS-S10",
+      "VIS-S22",
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S25",
+      "VIS-S27",
+      "VIS-S28",
+      "VIS-S29"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-READER",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T10"
+    ],
+    "retention_disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "source result",
+      "new receiver specification",
+      "actual input",
+      "reference answer"
+    ],
+    "outputs": [
+      "justified transfer bound or new evidence need"
+    ]
+  },
+  {
+    "id": "VIS-P11",
+    "title": "Alternative representations expose hidden model inadequacy",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/10",
+    "source_ids": [
+      "VIS-S02",
+      "VIS-S07",
+      "VIS-S08",
+      "VIS-S19"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-SEMANTICS",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T11"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "observations",
+      "summary/model",
+      "task-relevant alternatives"
+    ],
+    "outputs": [
+      "candidate anomaly or improved abstraction"
+    ]
+  },
+  {
+    "id": "VIS-P12",
+    "title": "Recoverable exploration supports qualified reuse, not truth",
+    "discipline_membership": [
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/vis/properties.json#/11",
+    "source_ids": [
+      "VIS-S06",
+      "VIS-S11",
+      "VIS-S12",
+      "VIS-S17"
+    ],
+    "profile_ids": [
+      "VIS-PROFILE-STATE",
+      "VIS-PROFILE-EVIDENCE"
+    ],
+    "predicate_ids": [
+      "VIS-T12"
+    ],
+    "retention_disposition": "REFINED",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "data identity",
+      "view/filter state",
+      "annotation and claim scope"
+    ],
+    "outputs": [
+      "reconstructible evidence view",
+      "re-entry route"
+    ]
+  },
+  {
+    "id": "KM-P01",
+    "title": "Distributed retention with reconstructable access",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/0",
+    "source_ids": [
+      "KM-S01",
+      "KM-S10",
+      "KM-S18"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P01"
+    ],
+    "predicate_ids": [
+      "KM-Q01-01",
+      "KM-Q01-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Past decision/action record",
+      "Bearer/access information",
+      "Current question and context"
+    ],
+    "outputs": [
+      "Recoverable historical contribution",
+      "Explicit gap between availability and current usability"
+    ]
+  },
+  {
+    "id": "KM-P02",
+    "title": "Articulation depends on situated knowing",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/1",
+    "source_ids": [
+      "KM-S02",
+      "KM-S03",
+      "KM-S04",
+      "KM-S05"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P02"
+    ],
+    "predicate_ids": [
+      "KM-Q02-01",
+      "KM-Q02-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Articulated account",
+      "Relevant examples/practice environment",
+      "Receiver prior capability"
+    ],
+    "outputs": [
+      "Improved discriminations or an identified learning gap",
+      "Observed enactment evidence when actually tested"
+    ]
+  },
+  {
+    "id": "KM-P03",
+    "title": "Knowledge creation through interaction, with conversion contested",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/2",
+    "source_ids": [
+      "KM-S02",
+      "KM-S04",
+      "KM-S05",
+      "KM-S06",
+      "KM-S07"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P03"
+    ],
+    "predicate_ids": [
+      "KM-Q03-01",
+      "KM-Q03-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Experience and observations",
+      "Existing concepts/materials",
+      "Unresolved problem or opportunity"
+    ],
+    "outputs": [
+      "Candidate concepts/configurations",
+      "Rival account and assessment requirements"
+    ]
+  },
+  {
+    "id": "KM-P04",
+    "title": "Receiver-specific reuse preparation",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/3",
+    "source_ids": [
+      "KM-S09",
+      "KM-S14"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P04"
+    ],
+    "predicate_ids": [
+      "KM-Q04-01",
+      "KM-Q04-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Source contribution",
+      "Receiver task/profile",
+      "Reuse/cost estimate"
+    ],
+    "outputs": [
+      "Receiver-oriented contribution",
+      "Explicit residual contact or training need"
+    ]
+  },
+  {
+    "id": "KM-P05",
+    "title": "Transactive expertise location and coordination",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/4",
+    "source_ids": [
+      "KM-S10",
+      "KM-S11",
+      "KM-S23"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P05"
+    ],
+    "predicate_ids": [
+      "KM-Q05-01",
+      "KM-Q05-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Problem/topic",
+      "Expertise/source directory",
+      "Availability and communication/retrieval route"
+    ],
+    "outputs": [
+      "Selected contribution/contact",
+      "Route performance evidence"
+    ]
+  },
+  {
+    "id": "KM-P06",
+    "title": "Absorption and relational transfer",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/5",
+    "source_ids": [
+      "KM-S12",
+      "KM-S13"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P06"
+    ],
+    "predicate_ids": [
+      "KM-Q06-01",
+      "KM-Q06-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Source practice/rationale",
+      "Recipient resources",
+      "Local goals/conditions"
+    ],
+    "outputs": [
+      "Adapted practice or missing-capacity diagnosis",
+      "Conditional evidence of transfer"
+    ]
+  },
+  {
+    "id": "KM-P07",
+    "title": "Collective inquiry through practice narratives",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/6",
+    "source_ids": [
+      "KM-S05",
+      "KM-S08"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P07"
+    ],
+    "predicate_ids": [
+      "KM-Q07-01",
+      "KM-Q07-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Anomalous observations",
+      "Different experiential accounts",
+      "Shared test opportunities"
+    ],
+    "outputs": [
+      "Candidate joint diagnosis",
+      "Revised practice/account or unresolved disagreement"
+    ]
+  },
+  {
+    "id": "KM-P08",
+    "title": "Exploration under convergence pressure",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/7",
+    "source_ids": [
+      "KM-S12",
+      "KM-S15"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P08"
+    ],
+    "predicate_ids": [
+      "KM-Q08-01",
+      "KM-Q08-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Current solution/code",
+      "Alternative candidates",
+      "Feedback and resource horizon"
+    ],
+    "outputs": [
+      "Evaluable alternatives",
+      "Reasoned retention/search stopping judgment"
+    ]
+  },
+  {
+    "id": "KM-P09",
+    "title": "Analogical brokering and recombination",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/8",
+    "source_ids": [
+      "KM-S05",
+      "KM-S12",
+      "KM-S17"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P09"
+    ],
+    "predicate_ids": [
+      "KM-Q09-01",
+      "KM-Q09-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Prior solutions from distinct contexts",
+      "Current problem/constraints",
+      "Mechanism mappings"
+    ],
+    "outputs": [
+      "Candidate configurations",
+      "Mismatch and evaluation requirements"
+    ]
+  },
+  {
+    "id": "KM-P10",
+    "title": "Selective forgetting and renewal",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/9",
+    "source_ids": [
+      "KM-S18",
+      "KM-S19",
+      "KM-S21",
+      "KM-S22"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P10"
+    ],
+    "predicate_ids": [
+      "KM-Q10-01",
+      "KM-Q10-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Retained contributions/routines",
+      "Current conditions",
+      "Evidence of utility/interference"
+    ],
+    "outputs": [
+      "Revised active guidance",
+      "Preserved history or documented justified loss"
+    ]
+  },
+  {
+    "id": "KM-P11",
+    "title": "Agent experience selection under task shift",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/10",
+    "source_ids": [
+      "KM-S21",
+      "KM-S22",
+      "KM-S23"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P11"
+    ],
+    "predicate_ids": [
+      "KM-Q11-01",
+      "KM-Q11-02",
+      "KM-Q11-03"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Query–trajectory or abstract experience",
+      "Retrieval/evaluation configuration",
+      "Task outcomes and costs"
+    ],
+    "outputs": [
+      "Selected guidance",
+      "Bounded utility/interference estimate",
+      "Policy revision candidate"
+    ]
+  },
+  {
+    "id": "KM-P12",
+    "title": "Human AI assistance and durable learning",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/11",
+    "source_ids": [
+      "KM-S20",
+      "KM-S25"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P12"
+    ],
+    "predicate_ids": [
+      "KM-Q12-01",
+      "KM-Q12-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Workplace traces and AI suggestions",
+      "Worker action/discretion",
+      "Outcome and availability data"
+    ],
+    "outputs": [
+      "Scoped assistance effect",
+      "Separate learning hypothesis/evidence"
+    ]
+  },
+  {
+    "id": "KM-P13",
+    "title": "Consequential boundary transformation",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/12",
+    "source_ids": [
+      "KM-S12",
+      "KM-S13",
+      "KM-S24"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P13"
+    ],
+    "predicate_ids": [
+      "KM-Q13-01",
+      "KM-Q13-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Local knowledge/ends",
+      "Shared manipulable representation",
+      "Differences/dependencies"
+    ],
+    "outputs": [
+      "Revised joint candidate",
+      "Explicit unresolved conflict or acceptable tradeoff"
+    ]
+  },
+  {
+    "id": "KM-P14",
+    "title": "Governing-assumption inquiry and revision",
+    "discipline_membership": [
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/km/properties.json#/properties/13",
+    "source_ids": [
+      "KM-S15",
+      "KM-S16"
+    ],
+    "profile_ids": [
+      "KM-PROFILE-P14"
+    ],
+    "predicate_ids": [
+      "KM-Q14-01",
+      "KM-Q14-02"
+    ],
+    "retention_disposition": "canonical_scoped_research_proposition",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "Observed outcomes",
+      "Espoused/action-governing account",
+      "Alternative frames"
+    ],
+    "outputs": [
+      "Candidate revised account",
+      "Changed-premise tests and separately authorized choice if needed"
+    ]
+  },
+  {
+    "id": "C-P01",
+    "title": "Receiver-sensitive conditional design reuse",
+    "discipline_membership": [
+      "Design Science Research",
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/composite/properties.json#/0",
+    "source_ids": [
+      "C-S01",
+      "C-S03",
+      "C-S04",
+      "C-S05"
+    ],
+    "profile_ids": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REUSE",
+      "C-PROFILE-ECONOMY"
+    ],
+    "predicate_ids": [
+      "C-Q01"
+    ],
+    "retention_disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "source claim, rationale, evidence and scope",
+      "receiving task and changed premises",
+      "available primitives and skills",
+      "criterion and sufficient alternative"
+    ],
+    "outputs": [
+      "adapted candidate and its conditions",
+      "scoped reuse result or unresolved transfer question",
+      "revised conditional lesson preserving the source-valid domain"
+    ]
+  },
+  {
+    "id": "C-P02",
+    "title": "Representation-assisted constructive reframing",
+    "discipline_membership": [
+      "Design Science Research",
+      "Information Visualization"
+    ],
+    "record_locator": "scientific/composite/properties.json#/1",
+    "source_ids": [
+      "C-S01",
+      "C-S02",
+      "C-S03",
+      "C-S04"
+    ],
+    "profile_ids": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REPRESENTATION",
+      "C-PROFILE-ECONOMY"
+    ],
+    "predicate_ids": [
+      "C-Q02"
+    ],
+    "retention_disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "task and decision consequence",
+      "observations and current abstraction",
+      "reader modality and inference operations",
+      "alternative representations and candidate actions"
+    ],
+    "outputs": [
+      "identified information insufficiency or candidate anomaly",
+      "revised frame or new candidate",
+      "explicit distinction needed by the receiving decision"
+    ]
+  },
+  {
+    "id": "C-P03",
+    "title": "Cost-conditional knowledge renewal",
+    "discipline_membership": [
+      "Design Science Research",
+      "Knowledge Management"
+    ],
+    "record_locator": "scientific/composite/properties.json#/2",
+    "source_ids": [
+      "C-S02",
+      "C-S04",
+      "C-S05"
+    ],
+    "profile_ids": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REUSE",
+      "C-PROFILE-ECONOMY"
+    ],
+    "predicate_ids": [
+      "C-Q03"
+    ],
+    "retention_disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "research_state": "EXAMINED_WITH_EXPLICIT_LIMITS",
+    "independent_qualification": "PENDING_D",
+    "authority": "SCIENTIFIC_INPUT_ONLY",
+    "inputs": [
+      "existing claim and versioned experience",
+      "new outcome or drift evidence",
+      "reuse horizon and receiving demand",
+      "creation, inquiry, use and maintenance costs",
+      "sufficient alternative and constraints"
+    ],
+    "outputs": [
+      "conditional retain, narrow, revise, retire or defer decision",
+      "preserved source-valid history and new re-entry condition",
+      "cost and uncertainty account"
+    ]
+  }
+]

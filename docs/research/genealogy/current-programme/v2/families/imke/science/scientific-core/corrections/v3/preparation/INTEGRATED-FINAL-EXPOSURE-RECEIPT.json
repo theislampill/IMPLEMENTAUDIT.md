@@ -1,0 +1,181 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "captured_at_utc": "2026-12-07T08:43:30.676396+00:00",
+  "frozen_initial_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "first_v3_author_exposure_at_utc": "2026-12-07T06:55:24.226053+00:00",
+  "first_integrated_snapshot_exposure": {
+    "role": "NONAUTHOR_PREPARATION_ONLY",
+    "first_exposure_at_utc": "2026-12-07T08:28:00.100636+00:00",
+    "snapshot_path": "/workspace/scratch/7547a8aa813d/work-v3/root/INTEGRATED-PREPARATION-SNAPSHOT.json",
+    "snapshot_sha256": "dd2de302d4965d9d57ad5e5068db00a5f468867ece8c6e8c54700968fbb7ab36",
+    "scope": "Actual integrated v3 selected files; final core freeze and public projection not yet claimed."
+  },
+  "final_preparation_snapshot_sha256": "0ebcb6e1fa84efb4aeb8f3e718218a5d97d0558432cb3b6206ca5bf162018f91",
+  "final_dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+  "postmap_exposure_sha256_at_this_receipt": "1755780325e37cbbdac2ff40d3516fea4fb663a3684cd466a815b0d2cf11c714",
+  "latest_reads": [
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "1578ba3ea6b5c5aea9fd28c60be3f8f96fdbac0a4bbc20dfaeb9cc867a00e2e4",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/BEFORE-AFTER.json",
+      "sha256": "7f8ed3a8f49dad21a33f3cb6b45d02c714e4455b9b44a0dcc9d41e3a78db022d",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "17e188fbaeb072d282e8495e4e0020417a03bb7741fda96832e4d2b77e9fc03f",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/methods/receiving_registry.py",
+      "sha256": "53713e24e698a9ecee940a3ec3ddf0bd6148c304dd157ee021e5a590bdabbc04",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "5668a00bb9a709b89e57472ae9c118211116690dd4775665031bca41c7e616c0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "3db7b342fbf49d54d4e71a4de9973d8a281209f6b168d14933f5ffbd9c28acd0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/RELATION-BLOCKS.json",
+      "sha256": "95fc1c181ecec26dee778bdfaaeeae5b1a02f729e19edae71668ac048288f34a",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "4e049f789457633a4fd675803ca0ac3c6c1b44f86d48360a7c5f822519cc906d",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/INTEGRATION-PREPARATION-REPAIR.json",
+      "sha256": "45ee3838864e86e35b3c9a38bd6dc38c037c97014132715628ef9ac2b28c2b62",
+      "scope": "Full repair schema, before/after field populations and declared scope; actual reported repairs independently compared."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/AUTHOR-DRAFT-RECONCILIATION.json",
+      "sha256": "c0fa75839316d47550e32e0c4a41348588df152f1981d70e6d5c278fd310d1d4",
+      "scope": "All22 reconciliation entries,14local noncredits versus8superseded U, with exact current routes."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/AUTHOR-CHECKPOINT-ROUTES.json",
+      "sha256": "c7bab093fcf4e99c11e911af51698bbcbf88ec0dfbc0872e157265db5960be24",
+      "scope": "Eight original author receipt paths/hashes mechanically checked by current-route validator."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "scope": "Exact prior scientific hash and20 corrected C05 role fields with actual primary/additional routes."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "3c9cebfb527a5cc0544ece70a2588b69f2fe061c8cdc76262bdc8e9f705776a1",
+      "scope": "The20 cited current C05 role products compared with exact incoming counterparts."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/native/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+      "scope": "Bounded alternatives V3N-D072/D075 preserved S12-K08 and V3N-D078 condition-indexed validation reference, native operation/independent premises/limits."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/methods/validate_current_receiving.py",
+      "sha256": "7031a960bc433ecd2b1b58433180f04288a36cc9efbcd0ce726a26fd9cd4f82f",
+      "scope": "Current recursive result-route logic, checkpoint, opposite and intake checks; executed read-only with receipt written in preparation."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/studies/information_models/build_accounting.py",
+      "sha256": "8cec886d9d8a20287b15ce2092605ae47c7a39ce6c81d6af06ab9be3ed29e89c",
+      "scope": "Full current wrapper source; consumes explicit registry; not executed."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "sha256": "f167679295a172bba04222a38d2371147c44469d2cdf1215404dc6a33a258136",
+      "scope": "Full relevant support/CLI/history/current-guidance fields and resolved stale task note."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8689c55d974c1f74b9736b436f387a871b16e789ba0cda8eed8687b5a49ecf3e",
+      "scope": "All8 final disposition/authority/delivery fields."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/S-CANDIDATES.json",
+      "sha256": "0c79642af4fe2f4b730d6541e7a7e336ee37b2c06dc9b0dad04fd615e8efd293",
+      "scope": "All16 current-note presence plus propagation source; not a new full scientific review."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/CONFIGURATIONS.json",
+      "sha256": "817f1845cc7fd1c297f20b4175847a51b6afa9ba04a6e83135ea57276b2ad7f3",
+      "scope": "All11 current-note presence plus propagation source; not a new full scientific review."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/INQUIRY-COVERAGE.json",
+      "sha256": "864b52d3960d13aef453612561aeb84b47d7f1cca18930d0b5d84e94194f2cbf",
+      "scope": "All8 current-note presence plus bounded stopping source."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/SEMANTIC-BRIDGE.json",
+      "sha256": "0d290bc46d11daff757a04629fb415368cb1afc98e7b0366deb3f720e577a912",
+      "scope": "All10 current-note presence plus propagation source."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/integrate_v3.py",
+      "sha256": "035b3134dcdd084535a519bd36408a3f8304cc53b9e8866428287ac5acd5e75c",
+      "scope": "Final moved-result route binder and normalization read; source resolution changes location, not values."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/propagate_v3.py",
+      "sha256": "a981660214be52cf73b740a6388f9e7d8ba9b5372c1bfb0b96ee9a40cb34610f",
+      "scope": "Final current-subject metadata updates at intake after earlier full propagation read."
+    }
+  ],
+  "boundary": "Final scientific-core freeze and actual proposed-public delivery correspondence follow this author preparation readback. No terminal qualification is asserted."
+}

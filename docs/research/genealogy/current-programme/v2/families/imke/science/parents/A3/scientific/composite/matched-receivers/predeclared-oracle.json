@@ -1,0 +1,96 @@
+{
+  "A": {
+    "costs": {
+      "cache": 1,
+      "fresh": 7,
+      "checked": 2.5
+    },
+    "choice": "cache"
+  },
+  "B": {
+    "costs": {
+      "cache": 11,
+      "fresh": 7,
+      "checked": 4
+    },
+    "choice": "checked",
+    "construction": "query; fresh on change, source-valid cache otherwise"
+  },
+  "C": {
+    "costs": {
+      "cache": 37,
+      "fresh": 7,
+      "checked": 7.9
+    },
+    "choice": "fresh"
+  },
+  "D": {
+    "costs": {
+      "cache": 2,
+      "fresh": 7,
+      "checked": 4
+    },
+    "choice": "cache",
+    "events": "change is not identical to numerical error"
+  },
+  "E": {
+    "costs": {
+      "cache": "1+10q",
+      "fresh": 7,
+      "checked": 4
+    },
+    "boundary_q": 0.3,
+    "below": "cache",
+    "above": "checked",
+    "at": "cache/checked tie",
+    "uncertainty": "no unconditional expected-optimal choice; minimax over q in [0,1] selects checked"
+  },
+  "F": {
+    "costs": {
+      "cache": 11,
+      "fresh": 7,
+      "checked": "4+8.5f"
+    },
+    "boundary_f": "6/17",
+    "below": "checked",
+    "above": "fresh",
+    "at": "checked/fresh tie",
+    "uncertainty": "no unconditional expected-optimal choice; minimax over f in [0,1] selects fresh"
+  },
+  "G": {
+    "total_checked": "18+4N",
+    "total_fresh": "7N",
+    "N3": {
+      "checked": 30,
+      "fresh": 21,
+      "choice": "fresh"
+    },
+    "N10": {
+      "checked": 58,
+      "fresh": 70,
+      "choice": "checked"
+    },
+    "break_even": 6,
+    "first_strict_saving_integer": 7,
+    "burden": "fixed and maintenance costs stipulated"
+  },
+  "H": {
+    "world1": {
+      "X": 6,
+      "Y": 5,
+      "choice": "Y"
+    },
+    "world2": {
+      "X": 4,
+      "Y": 7,
+      "choice": "X"
+    },
+    "means": {
+      "X": 4,
+      "Y": 5
+    },
+    "means_sufficient": false,
+    "addition": "exceedance fractions or the full distributions/world",
+    "format_superiority_established": false
+  }
+}

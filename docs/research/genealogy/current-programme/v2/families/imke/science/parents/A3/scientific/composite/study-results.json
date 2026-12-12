@@ -1,0 +1,413 @@
+{
+  "evidence_class": "CONSTRUCTED_FINITE_MODEL",
+  "units": "stipulated dimensionless loss units",
+  "representation": {
+    "summaries": {
+      "W1": {
+        "A": {
+          "mean": 6,
+          "threshold_exceedance_probability": "1/10",
+          "raw_outcomes": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            24
+          ],
+          "task_arranged_outcomes": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            24
+          ]
+        },
+        "B": {
+          "mean": 7,
+          "threshold_exceedance_probability": 0,
+          "raw_outcomes": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ],
+          "task_arranged_outcomes": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+          ]
+        }
+      },
+      "W2": {
+        "A": {
+          "mean": 6,
+          "threshold_exceedance_probability": 0,
+          "raw_outcomes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "task_arranged_outcomes": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "B": {
+          "mean": 7,
+          "threshold_exceedance_probability": "1/10",
+          "raw_outcomes": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            34
+          ],
+          "task_arranged_outcomes": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            34
+          ]
+        }
+      }
+    },
+    "decisions": [
+      {
+        "world": "W1",
+        "penalty": 0,
+        "expected_losses": {
+          "A": 6,
+          "B": 7
+        },
+        "optimal": [
+          "A"
+        ]
+      },
+      {
+        "world": "W1",
+        "penalty": 10,
+        "expected_losses": {
+          "A": 7,
+          "B": 7
+        },
+        "optimal": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "world": "W1",
+        "penalty": 20,
+        "expected_losses": {
+          "A": 8,
+          "B": 7
+        },
+        "optimal": [
+          "B"
+        ]
+      },
+      {
+        "world": "W2",
+        "penalty": 0,
+        "expected_losses": {
+          "A": 6,
+          "B": 7
+        },
+        "optimal": [
+          "A"
+        ]
+      },
+      {
+        "world": "W2",
+        "penalty": 10,
+        "expected_losses": {
+          "A": 6,
+          "B": 8
+        },
+        "optimal": [
+          "A"
+        ]
+      },
+      {
+        "world": "W2",
+        "penalty": 20,
+        "expected_losses": {
+          "A": 6,
+          "B": 9
+        },
+        "optimal": [
+          "A"
+        ]
+      }
+    ],
+    "fiber_checks": [
+      {
+        "penalty": 0,
+        "same_mean_representation": true,
+        "joint_optimal_actions": [
+          "A"
+        ],
+        "mean_summary_sufficient_for_these_worlds": true
+      },
+      {
+        "penalty": 10,
+        "same_mean_representation": true,
+        "joint_optimal_actions": [
+          "A"
+        ],
+        "mean_summary_sufficient_for_these_worlds": true
+      },
+      {
+        "penalty": 20,
+        "same_mean_representation": true,
+        "joint_optimal_actions": [],
+        "mean_summary_sufficient_for_these_worlds": false
+      }
+    ],
+    "equal_information_raw_vs_sorted": true,
+    "human_or_model_format_gain": "UNMEASURED"
+  },
+  "reuse": {
+    "scenarios": [
+      {
+        "id": "immutable",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 1,
+          "checked_cache": 3
+        },
+        "optimal_among_evaluable": [
+          "cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "mutable",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 11,
+          "checked_cache": 4
+        },
+        "optimal_among_evaluable": [
+          "checked_cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "frequent_change",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 41,
+          "checked_cache": 7
+        },
+        "optimal_among_evaluable": [
+          "fresh"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "cache_check_tie",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": "29/9",
+          "checked_cache": "29/9"
+        },
+        "optimal_among_evaluable": [
+          "cache",
+          "checked_cache"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "check_fresh_tie",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 31,
+          "checked_cache": 6
+        },
+        "optimal_among_evaluable": [
+          "checked_cache",
+          "fresh"
+        ],
+        "not_evaluable": {},
+        "global_optimum_certified": true
+      },
+      {
+        "id": "validator_unsafe",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 11
+        },
+        "optimal_among_evaluable": [
+          "fresh"
+        ],
+        "not_evaluable": {
+          "checked_cache": "UNKNOWN: false-negative rate and consequent risk not supplied; cannot reuse sound-validator formula"
+        },
+        "global_optimum_certified": false
+      },
+      {
+        "id": "change_unknown",
+        "expected_losses": "UNKNOWN: change probability not supplied",
+        "sound_check_policy": "check then retrieve on change; exact expected loss requires p",
+        "direct_fresh_loss": 6,
+        "claims": "No optimum certified from absent probability"
+      }
+    ],
+    "cache_vs_fresh_threshold_p": "1/10",
+    "checked_cache_vs_fresh_threshold_p": "3/5",
+    "cache_vs_checked_cache_threshold_p": "2/45",
+    "check_semantics": "validator_sound=true means an exact iff check with neither false negatives nor false positives, with a stable common snapshot from checking through action; false means the false-negative rate is unspecified",
+    "loss_semantics": "Primary model charges stale_loss for returning an outdated relevant version, even if its numerical result happens to coincide. It is not a model of numerical-error probability unless every relevant change makes the answer incorrect.",
+    "different_loss_event_sensitivity": [
+      {
+        "id": "moderate_change_low_error",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 3,
+          "checked_cache": 4
+        },
+        "optimal_among_these_procedures": [
+          "cache"
+        ]
+      },
+      {
+        "id": "frequent_change_low_error",
+        "expected_losses": {
+          "fresh": 6,
+          "cache": 5,
+          "checked_cache": 7
+        },
+        "optimal_among_these_procedures": [
+          "cache"
+        ]
+      },
+      {
+        "id": "numerical_error_rate_unknown",
+        "expected_optimum": "UNKNOWN: probability of numerical incorrectness conditional on change not supplied",
+        "fresh": 6,
+        "checked_cache": 4
+      }
+    ]
+  },
+  "joint": {
+    "pairwise_intersections": {
+      "design_suitability & reader_affordance": [
+        "table"
+      ],
+      "design_suitability & reuse_route": [
+        "interactive"
+      ],
+      "reader_affordance & reuse_route": [
+        "prose"
+      ]
+    },
+    "all_pairwise_nonempty": true,
+    "joint_intersection": [],
+    "changed_reuse_joint": [
+      "table"
+    ]
+  },
+  "economics": {
+    "net_values": [
+      {
+        "uses": 1,
+        "net_value": -48
+      },
+      {
+        "uses": 10,
+        "net_value": -30
+      },
+      {
+        "uses": 25,
+        "net_value": 0
+      },
+      {
+        "uses": 26,
+        "net_value": 2
+      },
+      {
+        "uses": 100,
+        "net_value": 150
+      }
+    ],
+    "break_even_uses": 25,
+    "sensitivity": [
+      {
+        "per_use_saving": 0,
+        "break_even_uses": "NEVER_POSITIVE"
+      },
+      {
+        "per_use_saving": 1,
+        "break_even_uses": 50
+      },
+      {
+        "per_use_saving": 2,
+        "break_even_uses": 25
+      },
+      {
+        "per_use_saving": 5,
+        "break_even_uses": 10
+      }
+    ],
+    "measured_real_costs": false
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "script_sha256": "5a43ac0f37f98cd10e76a592f14a0a289f9f64afef3106ab611c0a5c152e193f",
+    "inputs_sha256": "1edc80a3ff2738c4caed97c30b4a2149535a5388b68f21866af8f5461846e0f4"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "S-IK-source-exposure-v1",
+  "author_role": "S author-support A1/A3; not either independent S scientific function",
+  "date": "2026-12-06",
+  "full_narratives_and_judgments": [
+    {
+      "path": "received/programme/S-Scientific-Synthesis-Commission.md",
+      "bytes": 45993,
+      "sha256": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2",
+      "actual_inspection": "Full governing text; a truncated redisplay was completed by a separate §§6–7 read"
+    },
+    {
+      "path": "inputs/governing-strengthened/06-Scientific-Standards-and-Qualification.md",
+      "bytes": 33804,
+      "sha256": "60b74c8e89f1accf61a4ebd2d6a848d2c6e311c171d75ea828942d82e9ad1b83",
+      "actual_inspection": "Full"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "bytes": 21230,
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa",
+      "actual_inspection": "Full"
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/Database-Systems-Research.md",
+      "bytes": 48031,
+      "sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/retrieval/IR-REPORT.md",
+      "bytes": 48261,
+      "sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "bytes": 43105,
+      "sha256": "d675ae7bed4cf2d5e635af9f419b62900a81b15d6642c11c6261704e1e4804a3",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/INTERNAL-SYNTHESIS.md",
+      "bytes": 27604,
+      "sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/SHARED-SEMANTICS.md",
+      "bytes": 8184,
+      "sha256": "5c08b23c84d00866a530659ad4209056a3eed39eefe817a77d24ff5ba3b4172d",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+      "bytes": 26946,
+      "sha256": "2a7c5b01a7b1978c9dcb6579eb93db625dd5a8224b2c3b260c02ddd1111541e7",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/report.md",
+      "bytes": 25396,
+      "sha256": "a887164f2d7e8f7b6873e8e75b1c1525d08ea36859e3b8bc5f631cbc27938247",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/report.md",
+      "bytes": 37645,
+      "sha256": "067d90cfabecbce075a9703e6f82e6a19c0593714becd5ea9e2ee3fff15e2299",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/report.md",
+      "bytes": 25401,
+      "sha256": "c5ae04cdf83d2a2ad7f04ddd80fd78c07099df370668cf264fd20c1ed701f3e0",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/continuation/report.md",
+      "bytes": 16127,
+      "sha256": "aa2fdf117e38359685b147d5dd900ec5cbabc4bdb284c086686ba78f6cf10814",
+      "actual_inspection": "Full substantive narrative, using bounded sequential slices where necessary"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A1-First-Scientific-Judgment.md",
+      "bytes": 13000,
+      "sha256": "673f9de659f46199edb190c521ef96f3be0379f92973a52d6287781609fee956",
+      "actual_inspection": "Full actual terminal judgment, including scope, correction history and evidence limits"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A1-Adversarial-Judgment.md",
+      "bytes": 25815,
+      "sha256": "0812ae5f9a8a715f34203d3b1d7a159150e38e6cd95cef648915a303ceab07f0",
+      "actual_inspection": "Full actual terminal judgment, including scope, correction history and evidence limits"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A3-First-Scientific-Judgment.md",
+      "bytes": 11153,
+      "sha256": "d353eb4bc1596534c358e5791af493d4db06303dd3a03fd1beac800de54734c3",
+      "actual_inspection": "Full actual terminal judgment, including scope, correction history and evidence limits"
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A3-Adversarial-Judgment.md",
+      "bytes": 26527,
+      "sha256": "1b24f981f526519547692d93507535a9f507a489012fa4c50992813e82f65f5f",
+      "actual_inspection": "Full actual terminal judgment, including scope, correction history and evidence limits"
+    }
+  ],
+  "canonical_semantic_field_reads": [
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json",
+      "bytes": 207603,
+      "sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "actual_inspection": "All 42 IDs/titles/bearers/mechanisms/inputs/outputs/qualifications inspected. An earlier oversized dump was truncated and receives no additional whole-record semantic-read credit."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/model/properties.json",
+      "bytes": 39220,
+      "sha256": "c68766751d59f97e1774408c9111be822d1aad168d4a9106c8fb38a8b5e8c62a",
+      "actual_inspection": "All 40 canonical identity/locator/input/output records inspected; frozen pending labels received as history, not a current hold."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+      "bytes": 102136,
+      "sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "actual_inspection": "All properties: original bearer/mechanism/consumed/produced semantic fields inspected, together with the full associated narrative. Complete original records preserved and exactly addressable; no fresh full-field rereading claim."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/vis/properties.json",
+      "bytes": 52775,
+      "sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "actual_inspection": "All properties: original bearer/mechanism/consumed/produced semantic fields inspected, together with the full associated narrative. Complete original records preserved and exactly addressable; no fresh full-field rereading claim."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/km/properties.json",
+      "bytes": 134393,
+      "sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "actual_inspection": "All properties: original bearer/mechanism/consumed/produced semantic fields inspected, together with the full associated narrative. Complete original records preserved and exactly addressable; no fresh full-field rereading claim."
+    },
+    {
+      "path": "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/composite/properties.json",
+      "bytes": 20024,
+      "sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "actual_inspection": "All properties: original bearer/mechanism/consumed/produced semantic fields inspected, together with the full associated narrative. Complete original records preserved and exactly addressable; no fresh full-field rereading claim."
+    }
+  ],
+  "selected_programme_ancestry": [
+    {
+      "path": "inputs/governing-strengthened/evidence/expanded-src/docs/research/genealogy/current-programme/v1/families/bwp/current/BWP-S.md",
+      "bytes": 19374,
+      "sha256": "3b95df804aed65d09ca999fe59bdd63bc2d55c8dddfed9cd56fb989fd90ffd8f",
+      "actual_inspection": "Actual scientific passages on ten events/five cards/three requests/twelve memberships, equal counts with unequal memberships, denominator return, evaluation-unit/dependence scope and sufficient relation table; contextual lines and qualification limits. Not a whole BWP field investigation."
+    },
+    {
+      "path": "inputs/governing-strengthened/evidence/expanded-src/docs/research/genealogy/current-programme/v1/families/bwp/current/properties/BWP-L3/epm-084.md",
+      "bytes": 29715,
+      "sha256": "d2be01b4cdeb233b94b21143db4fd14268870bde88cf3e812090636bd0331381",
+      "actual_inspection": "Selected rendered scientific paragraphs on material handoffs, dependency-specific reassessment, short qualification substitute, costs and novelty. Oversized HTML-style display was truncated; not a complete original-record read."
+    },
+    {
+      "path": "inputs/governing-strengthened/evidence/selected-excerpts/AMA-S-N014-BASE-AND-R18.json",
+      "bytes": 6037,
+      "sha256": "6138acb8c2fba973a51cdc96ce375d9f5814e170d5fc12e7d40dc3c4aae4ca5e",
+      "actual_inspection": "Provided selected base candidate and complete r18 reassessment at this derived excerpt scope, preserving omission and exact pinned original source identity. Not full 7.4 MB underlying AMA composition reading."
+    }
+  ],
+  "mechanical_receiving": "INPUT-CUSTODY.json: 45 identity matches plus 1393 listed payload byte/hash checks. All six terminal judgment identities bound; only the four A1/A3 terminal texts substantively read in this child. No constituent experimental suite rerun.",
+  "public_evidence_receiving": "D full boundaries and actual terminal reviews carry A1 private raw/public derived response distinctions and A3 response-transformation limits. Core/public manifest equality is mechanical custody; public source-role semantics are preserved separately.",
+  "not_fresh_full_read": [
+    "Every primary reference cited by A1/A3",
+    "Every assembled full-report byte where underlying component narratives were read",
+    "Every historical source/candidate/predicate/configuration/intake byte",
+    "Private raw cold-response objects as independent new observations",
+    "A2 terminal scientific text in this child",
+    "Entire BWP/AMA/SPR original scientific populations"
+  ],
+  "original_routes_preserved": "Each contract has source/target canonical JSON pointer and exact case report heading or JSON pointer. Validator resolves every such locator. Complete originals remain immutable.",
+  "independent_review_exposure": "No S independent first-function or adversarial reasoning received. Root IK-F01 is author quality feedback, not an independent review. A constituent reviews are inherited admitted evidence."
+}

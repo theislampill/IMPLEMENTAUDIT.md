@@ -1,0 +1,163 @@
+{
+  "schema": "IMKE-S-v3-integrated-author-evidence-manifest",
+  "role": "AUTHOR_SCIENTIFIC_EVIDENCE_NOT_TERMINAL_QUALIFICATION",
+  "source_checkpoint_manifest": {
+    "schema": "IMKE-S-V3-CURRENTNESS-PORT-AUTHOR-LANE-1",
+    "files": [
+      {
+        "path": "AUTHOR-VERIFICATION.json",
+        "bytes": 15866,
+        "sha256": "ba06a35dc27763c9a893ed2d02b94cf9f2a189bd7595f1d060b0b553c32cb125"
+      },
+      {
+        "path": "DIRECTIONAL-DISPOSITIONS.json",
+        "bytes": 2954758,
+        "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+      },
+      {
+        "path": "INPUTS.json",
+        "bytes": 1069000,
+        "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17"
+      },
+      {
+        "path": "PROPAGATION.json",
+        "bytes": 4563,
+        "sha256": "c83bf56032453e7644223dba3e73614210180089f8b4cb71c860f2db7d6df23b"
+      },
+      {
+        "path": "REPORT.md",
+        "bytes": 19003,
+        "sha256": "30aa64172e188d96f2254a02d9b6da4c2bff4098bca9939eea60496cf6e30a3b"
+      },
+      {
+        "path": "RESULTS.json",
+        "bytes": 232065,
+        "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+      },
+      {
+        "path": "SOURCE-RECEIPTS.json",
+        "bytes": 53969,
+        "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757"
+      },
+      {
+        "path": "build_dispositions.py",
+        "bytes": 13186,
+        "sha256": "4a444fe9c7715b3d106c0c29605f71ae9a530987fcdae9cc92cb37cae1719680"
+      },
+      {
+        "path": "build_inputs.py",
+        "bytes": 5843,
+        "sha256": "adf2ec9b0b13301951dbd76f79dad8de3adc7b2cf0fac9a0b152366230fb6651"
+      },
+      {
+        "path": "integration-overlay.json",
+        "bytes": 31489,
+        "sha256": "e9c6f26c347ebc58e54b6e2acedca8fc02d8f141b26b248051f4bf39f9ce9444"
+      },
+      {
+        "path": "new-contracts.json",
+        "bytes": 683340,
+        "sha256": "d5dc06e87d8cbe68f85b18a54b333705a3b1f27efff167fd071c1c29e0a61458"
+      },
+      {
+        "path": "new-material-blocks.json",
+        "bytes": 157537,
+        "sha256": "cf1bb3eab548437aa5a828952d55ab6a23c0c1a38c7f411903b8cdbcd0147611"
+      },
+      {
+        "path": "receiving.py",
+        "bytes": 36343,
+        "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7"
+      },
+      {
+        "path": "verify_and_freeze.py",
+        "bytes": 4200,
+        "sha256": "4fb32e5a38b4aab5783dfad911010e13fc14618d729b47482cfa6a2a1a28183b"
+      }
+    ],
+    "role": "Bounded author propagation extension; independent qualification remains separate."
+  },
+  "current_integration": "Reconciled directional status/opposite metadata; actual instruments, inputs and results preserve their source checkpoint bytes.",
+  "files": [
+    {
+      "path": "AUTHOR-VERIFICATION.json",
+      "bytes": 15866,
+      "sha256": "ba06a35dc27763c9a893ed2d02b94cf9f2a189bd7595f1d060b0b553c32cb125"
+    },
+    {
+      "path": "CURRENT-READING.md",
+      "bytes": 656,
+      "sha256": "4ee497d6cfefa2a4516e1ffca7b655432d2b4fe1a797463d8678b40b7b248f1b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 3308090,
+      "sha256": "0e886db5f4b6561be5da561bae17a410c74b9885fdea811b04519d73641c278a"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1069000,
+      "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17"
+    },
+    {
+      "path": "PROPAGATION.json",
+      "bytes": 4563,
+      "sha256": "c83bf56032453e7644223dba3e73614210180089f8b4cb71c860f2db7d6df23b"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 19003,
+      "sha256": "30aa64172e188d96f2254a02d9b6da4c2bff4098bca9939eea60496cf6e30a3b"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 232065,
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+    },
+    {
+      "path": "SOURCE-RECEIPTS.json",
+      "bytes": 53969,
+      "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757"
+    },
+    {
+      "path": "build_dispositions.py",
+      "bytes": 13186,
+      "sha256": "4a444fe9c7715b3d106c0c29605f71ae9a530987fcdae9cc92cb37cae1719680"
+    },
+    {
+      "path": "build_inputs.py",
+      "bytes": 5843,
+      "sha256": "adf2ec9b0b13301951dbd76f79dad8de3adc7b2cf0fac9a0b152366230fb6651"
+    },
+    {
+      "path": "integration-overlay.json",
+      "bytes": 31489,
+      "sha256": "e9c6f26c347ebc58e54b6e2acedca8fc02d8f141b26b248051f4bf39f9ce9444"
+    },
+    {
+      "path": "new-contracts.json",
+      "bytes": 683340,
+      "sha256": "d5dc06e87d8cbe68f85b18a54b333705a3b1f27efff167fd071c1c29e0a61458"
+    },
+    {
+      "path": "new-material-blocks.json",
+      "bytes": 157537,
+      "sha256": "cf1bb3eab548437aa5a828952d55ab6a23c0c1a38c7f411903b8cdbcd0147611"
+    },
+    {
+      "path": "preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 2954758,
+      "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+    },
+    {
+      "path": "receiving.py",
+      "bytes": 36343,
+      "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7"
+    },
+    {
+      "path": "verify_and_freeze.py",
+      "bytes": 4200,
+      "sha256": "4fb32e5a38b4aab5783dfad911010e13fc14618d729b47482cfa6a2a1a28183b"
+    }
+  ]
+}

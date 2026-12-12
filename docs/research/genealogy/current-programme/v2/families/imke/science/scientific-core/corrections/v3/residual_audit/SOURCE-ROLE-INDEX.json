@@ -1,0 +1,3208 @@
+{
+  "schema": "IMKE-S-v3-source-role-review-index-v1",
+  "sources": {
+    "A1:DB-01": {
+      "id": "A1:DB-01",
+      "native_bearer": "logical schema, representation and physical access plan",
+      "native_outputs": [
+        "interpreted answer",
+        "explicit equivalence/scope claim"
+      ],
+      "native_mechanism": "Declare keys, roles and identity; interpret stored data through an explicit schema and language; optimize physical access within answer-preserving transformations.",
+      "native_scope": {
+        "trigger": "representation changes, identity-sensitive queries, multiple physical plans or migrations",
+        "nontrigger": "no identity-sensitive use or claim about preserving required answers across a representation/access choice is being assessed; an adequate direct read can instead satisfy an applicable requirement cheaply"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:DB-01",
+          "binding": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+          "contract": "S12-K01"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:DB-01",
+          "binding": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+          "contract": "S12-K20"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:DB-01",
+          "binding": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+          "contract": "S12-K20"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-02": {
+      "id": "A1:DB-02",
+      "native_bearer": "database instance plus constraint and repair specification",
+      "native_outputs": [
+        "constraint verdict",
+        "separate external-evidence requirement"
+      ],
+      "native_mechanism": "State the exact constraints checked, preserve conflicts, and keep separate evidence for external facts, authority and applicability.",
+      "native_scope": {
+        "trigger": "a claim is justified by schema validation, integrity checks or repair invariance",
+        "nontrigger": "a presentation-only artifact makes no factual or integrity guarantee"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A1:DB-02",
+          "binding": "Export the explicit inconsistent assertion set under propositional consistency; internal repair does not establish external truth.",
+          "contract": "S12-K15"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-03": {
+      "id": "A1:DB-03",
+      "native_bearer": "relation schema, dependencies and proposed decomposition",
+      "native_outputs": [
+        "lossless-join qualification",
+        "constraint and cost tradeoff"
+      ],
+      "native_mechanism": "Specify dependencies over admissible instances; prove the chosen lossless reconstruction condition and check which constraints remain locally enforceable; compare workload cost.",
+      "native_scope": {
+        "trigger": "repeated facts have update risk or a schema is being decomposed",
+        "nontrigger": "no dependency-based decomposition, reconstructed view or update-anomaly-control claim is proposed or relied on; an immutable source is only a cheap control, not an exemption when decomposition is actually used"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A1:DB-03",
+          "binding": "Export the original two-row relation and the loss-producing projection/rejoin witness; the chosen decomposition has no supplied losslessness dependency.",
+          "contract": "S12-K11"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-04": {
+      "id": "A1:DB-04",
+      "native_bearer": "query expression, language version and input instance",
+      "native_outputs": [
+        "query result",
+        "denotation-alignment qualification"
+      ],
+      "native_mechanism": "Record collection and null semantics, identify the counted entity, and validate the query against a small discriminating example or formal specification.",
+      "native_scope": {
+        "trigger": "aggregation, joins, duplicates, missing values or rewriting affect the requested answer",
+        "nontrigger": "no query/derived-answer denotation is being claimed or assessed; a direct scalar lookup still has a denotation when used to answer a question"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A1:DB-04",
+          "binding": "Export exact set-join/query denotation: q_humid_PASS changes from false to true after the rejoin.",
+          "contract": "S12-K11"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-05": {
+      "id": "A1:DB-05",
+      "native_bearer": "query, source coverage contract and incomplete-data representation",
+      "native_outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "native_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+      "native_scope": {
+        "trigger": "negative conclusions, missing values, incomplete sources or mappings",
+        "nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A1:DB-05",
+          "binding": "Export absence of a known-negative witness without a closed-world completeness warrant.",
+          "contract": "S12-K09"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-06": {
+      "id": "A1:DB-06",
+      "native_bearer": "transaction schedule, isolation semantics, invariant and failure model",
+      "native_outputs": [
+        "visibility/invariant/recovery-qualified verdicts"
+      ],
+      "native_mechanism": "Specify invariants and conflict/visibility model; use an appropriate serializable schedule, explicit invariant guard or coordination where required; state the durability/failure assumptions separately.",
+      "native_scope": {
+        "trigger": "concurrent changes or multi-object invariants, or a guarantee that state survives specified failures",
+        "nontrigger": "no concurrency, multi-object state-coherence, transactional invariant or failure-recovery guarantee is relied on; a simple immutable read can otherwise satisfy a relevant obligation without a transaction framework"
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-07": {
+      "id": "A1:DB-07",
+      "native_bearer": "joined records and their entity/context/time dimensions",
+      "native_outputs": [
+        "applicable joined evidence or absence of applicable evidence"
+      ],
+      "native_mechanism": "Carry sufficient context and time dimensions; join on compatible scope or use explicit temporal overlap/cross-version rules; distinguish prior recorded belief from current reconstructed history.",
+      "native_scope": {
+        "trigger": "cross-version, cross-time, cross-role or cross-scope evidence composition",
+        "nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:DB-07",
+          "binding": "Export the compatibility predicate version=2; records in another version cannot be joined into the current represented scope.",
+          "contract": "S12-K08"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A1:DB-07",
+          "binding": "Export condition as part of observation compatibility, preventing dry PASS from becoming a humid PASS assertion.",
+          "contract": "S12-K11"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-08": {
+      "id": "A1:DB-08",
+      "native_bearer": "schema versions, transformation and query family",
+      "native_outputs": [
+        "qualified preservation statement",
+        "loss declaration or retained origin/inverse"
+      ],
+      "native_mechanism": "Version the interpretation and transform; inspect loss/invertibility; preserve necessary residual information or narrow the promised future question family.",
+      "native_scope": {
+        "trigger": "schema evolution, record conversion, merge or meaning-changing field reuse",
+        "nontrigger": "no schema/interpretation transformation or migration-preservation claim is involved; a demonstrably unchanged copy is a cheap successful case if preservation is being assessed"
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-08",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-09": {
+      "id": "A1:DB-09",
+      "native_bearer": "derived datum and typed provenance artifact",
+      "native_outputs": [
+        "typed provenance artifact",
+        "supported and unsupported uses"
+      ],
+      "native_mechanism": "Select where/why/how or other explicitly defined lineage; preserve identifiers and transformations adequate for the consumer's question; keep evidence judgments separate.",
+      "native_scope": {
+        "trigger": "derived answers need traceability, explanation, deletion analysis or support comparison",
+        "nontrigger": "no origin, traceability, explanation, derivation or maintenance-provenance question is requested or relied on; an adequate precise locator/local derivation can PASS an applicable fit requirement cheaply"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A1:DB-09",
+          "binding": "Export record-to-assumption roots a,b,b,c, preserving the difference between display routes and underlying assertions.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:DB-09",
+          "binding": "Export record-to-assumption roots a,b,b,c, preserving the difference between display routes and underlying assertions.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:DB-09",
+          "binding": "Export that the two evidence displays are one event.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-09",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-10": {
+      "id": "A1:DB-10",
+      "native_bearer": "annotated query algebra and aggregation/difference operators",
+      "native_outputs": [
+        "supported algebraic scope",
+        "counterexample or qualified extension"
+      ],
+      "native_mechanism": "State operator laws and annotation domain; use an applicable extension or preserve richer computation; test disputed order/grouping behavior or retain the full inputs.",
+      "native_scope": {
+        "trigger": "negation, difference, aggregate values, nested aggregates or semantic summarization",
+        "nontrigger": "no negative/aggregate/semantic-reduction or other extension beyond an established operator/domain guarantee is claimed; a supported extension is a successful applicable case"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:DB-10",
+          "binding": "For positive union provenance, export idempotent event lineage b OR b=b; no negation/aggregation provenance extension is assumed.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-10",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-11": {
+      "id": "A1:DB-11",
+      "native_bearer": "sources, mapping, global constraints and answer semantics",
+      "native_outputs": [
+        "qualified integrated answer",
+        "conflict/uncertainty record"
+      ],
+      "native_mechanism": "Declare mapping directions and semantics; retain conflicts; select and expose certain-answer or repair-based policy with its language/complexity limits.",
+      "native_scope": {
+        "trigger": "multiple independently modeled sources or exchange into another schema",
+        "nontrigger": "no source integration, schema exchange, mapping or conflict/repair guarantee is used; a single-source answer does not require unrelated integration machinery"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A1:DB-11",
+          "binding": "Export the declared subset-removal policy over assertion roots and the exact original/remaining theory rather than an unspecified cleansing operation.",
+          "contract": "S12-K15"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-11",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-12": {
+      "id": "A1:DB-12",
+      "native_bearer": "materialized view, dependency description and update stream",
+      "native_outputs": [
+        "new view/warrant",
+        "invalidation set and version linkage"
+      ],
+      "native_mechanism": "Track relation/predicate and contextual dependencies adequate for admitted updates; apply validated delta rules; compare with full recomputation on discriminating cases; refresh the particular consumer's result or warrant.",
+      "native_scope": {
+        "trigger": "reused derived views over changing data or interpretation",
+        "nontrigger": "a one-time direct read has no maintained derived state"
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-12",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-13": {
+      "id": "A1:DB-13",
+      "native_bearer": "query/maintenance workload and candidate physical plans",
+      "native_outputs": [
+        "qualified plan choice and uncertainty",
+        "no-net-benefit outcome when justified"
+      ],
+      "native_mechanism": "Separate correctness from cost; state the candidate space and objective; include a direct baseline and end-to-end overhead; measure the intended workload before a benefit claim.",
+      "native_scope": {
+        "trigger": "multiple materially different execution or maintenance choices with repeated/nontrivial cost",
+        "nontrigger": "no optimization/net-benefit comparison or strategy preference requiring a cost claim is being assessed; an exact cheap read remains a valid candidate in an applicable comparison"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:DB-13",
+          "binding": "Export the workload: decide the single named C01 implication on the four supplied current rows; do not require a complete theory.",
+          "contract": "S12-K23"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:DB-13",
+          "binding": "Export the fixed task/horizon, root-latency objective and semantic feasible set rather than comparing only local speed.",
+          "contract": "S12-K21"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-13",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-14": {
+      "id": "A1:DB-14",
+      "native_bearer": "semantic operator or composite AI query plan",
+      "native_outputs": [
+        "reference-relative guarantee",
+        "observed task-quality/cost record or NOT_EVALUATED"
+      ],
+      "native_mechanism": "Declare the reference and failure probability; preserve calibration data/protocol; evaluate end-to-end tasks and relevant repeat variability; compare with direct evidence reading.",
+      "native_scope": {
+        "trigger": "LLMs decide map/filter/join/rank/aggregate meaning or approximations replace reference evaluations",
+        "nontrigger": "a learned physical locator is followed by exact verified access and does not decide semantic truth"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A1:DB-14",
+          "binding": "Export the direct original-relation answer as a reference discriminator for the candidate projection/rejoin.",
+          "contract": "S12-K11"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-14",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-15": {
+      "id": "A1:DB-15",
+      "native_bearer": "probabilistic query result or evidence combination",
+      "native_outputs": [
+        "model-relative probability or unsupported-combination flag"
+      ],
+      "native_mechanism": "Preserve event identity/lineage and calculate under an applicable probabilistic model; distinguish formal query probability from calibrated belief in external claims.",
+      "native_scope": {
+        "trigger": "probabilities or confidence are combined across derived or overlapping evidence",
+        "nontrigger": "no quantitative probability combination or qualitative independent-corroboration claim is made; absence of numbers alone does not exempt an independence assertion"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:DB-15",
+          "binding": "Export the explicit prior/likelihood/dependence distinction between one event and two conditionally independent events.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-15",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:DB-16": {
+      "id": "A1:DB-16",
+      "native_bearer": "Pareto plan space, substitutable subplan and metric aggregation functions",
+      "native_outputs": [
+        "counterexample to stronger formulation",
+        "qualified weaker proposition"
+      ],
+      "native_mechanism": "Check the aggregator's monotonicity and strictness separately; state whether the goal preserves every plan, every frontier outcome, or existence of an optimal representative.",
+      "native_scope": {
+        "trigger": "compositional multiobjective optimization, especially max/min or saturated metrics",
+        "nontrigger": "no composed optimization or Pareto subplan-substitution claim is made for this use"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:DB-16",
+          "binding": "Export max(10,local)+1 with local latencies 5,4,3 and the finite plateau witness.",
+          "contract": "S12-K21"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:DB-16",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-01": {
+      "id": "A1:IR-01",
+      "native_bearer": "Search episode and relevance judgment",
+      "native_outputs": "Ranked/selected candidates plus reasons and unresolved dimensions",
+      "native_mechanism": "Maintain a provisional need and explicit judgment dimensions, permitting reasoned revision after reading.",
+      "native_scope": {
+        "trigger": "Ambiguous/evolving needs, conflicting evidence or transfers whose context affects use",
+        "nontrigger": "No need/query/relevance judgment is used or asserted in the assessed operation. A verified simple lookup may instead satisfy this obligation cheaply when it is assessed."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-02": {
+      "id": "A1:IR-02",
+      "native_bearer": "Retrieval procedure on a collection snapshot",
+      "native_outputs": "Candidate ranking and calibrated claims about its limits",
+      "native_mechanism": "Compare simple baselines with complementary representations; keep representation version, negative-sampling and scoring assumptions visible.",
+      "native_scope": {
+        "trigger": "A method choice could materially alter discovery, ranking or resource use",
+        "nontrigger": "No ranking, comparative method-fit or score-interpretation claim is used or assessed. An exact lookup is a valid cheap method when method fit is assessed."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:IR-02",
+          "binding": "Export the actual rank order and top-two selection; ranking makes r3 unavailable in the first supplied sample.",
+          "contract": "S12-K08"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-03": {
+      "id": "A1:IR-03",
+      "native_bearer": "Sequence of query/need transitions",
+      "native_outputs": "Revised question/representation with rationale and comparison",
+      "native_mechanism": "Record parent query, evidence/feedback origin and changed constraints; retain a competing formulation or counterquestion when material.",
+      "native_scope": {
+        "trigger": "Uncertain wording, missed concepts or new evidence alters the question",
+        "nontrigger": "Known direct lookup already sufficient"
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-04": {
+      "id": "A1:IR-04",
+      "native_bearer": "Selected evidence portfolio under a reading budget",
+      "native_outputs": "Ordered evidence portfolio with omission reasons",
+      "native_mechanism": "Compare coverage of material propositions and source dependence before allocating bounded context; MMR is one known heuristic.",
+      "native_scope": {
+        "trigger": "Several candidate items compete for limited attention",
+        "nontrigger": "Single decisive source or task requires complete enumeration"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:IR-04",
+          "binding": "Identify copied evidence as no additional independent corroboration despite two retrieval routes.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-05": {
+      "id": "A1:IR-05",
+      "native_bearer": "Comparative retrieval evaluation",
+      "native_outputs": "Bounded comparison and unresolved-label burden",
+      "native_mechanism": "Inspect judged coverage, rejudge material holes, perform sensitivity analysis and qualify metric claims.",
+      "native_scope": {
+        "trigger": "Metrics or absence claims depend on a sampled/pooled judged set",
+        "nontrigger": "No retrieval-evaluation or absence claim depends on judgments or corpus coverage in the assessed operation. Complete known judgments can satisfy this obligation; they do not make it inapplicable."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:IR-05",
+          "binding": "Export the fact that the selected two rows do not exhaust the four current records or an external intended universe.",
+          "contract": "S12-K08"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A1:IR-05",
+          "binding": "Export the missing-source/partial-judgment boundary when r3 is unavailable and r5 is unknown.",
+          "contract": "S12-K09"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-06": {
+      "id": "A1:IR-06",
+      "native_bearer": "End-to-end research/decision configuration",
+      "native_outputs": "Task-effect assessment or an explicitly unmeasured hypothesis",
+      "native_mechanism": "Define task-level endpoint and adverse evidence, include no-retrieval/direct-lookup alternatives, and separate retrieval from interpretation effects.",
+      "native_scope": {
+        "trigger": "Claim concerns reasoning, learning or decision improvement",
+        "nontrigger": "Pure ranking-method arithmetic claim restricted to that endpoint"
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-07": {
+      "id": "A1:IR-07",
+      "native_bearer": "Reader/generator episode using selected evidence",
+      "native_outputs": "Support map and qualified conclusion",
+      "native_mechanism": "Build compact support-linked context, preserve necessary counterevidence and compare use fidelity/answers under controlled context changes where warranted.",
+      "native_scope": {
+        "trigger": "Substantive output depends on supplied text",
+        "nontrigger": "Retrieval-only task ends at returning an identifier/list"
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:IR-07",
+          "binding": "Export the surviving post-truncation evidence IDs, which omit the known counterexample r3.",
+          "contract": "S12-K08"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A1:IR-07",
+          "binding": "Export the actual available signed evidence, preserving unknown r5 rather than inventing a negative cell.",
+          "contract": "S12-K09"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-08": {
+      "id": "A1:IR-08",
+      "native_bearer": "Prior evidence proposed for current or temporal task",
+      "native_outputs": "Conditional precedent or temporally adequate evidence set",
+      "native_mechanism": "Represent task-sensitive context and retain unknown applicability; search temporal gaps and conflicting periods when they matter.",
+      "native_scope": {
+        "trigger": "Time, environment or preconditions can change whether evidence applies",
+        "nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:IR-08",
+          "binding": "Export current applicability of version-2 rows and exclusion of the historically separate r1.",
+          "contract": "S12-K08"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-08",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-09": {
+      "id": "A1:IR-09",
+      "native_bearer": "Search termination decision",
+      "native_outputs": "Answered/qualified/unresolved disposition; chosen STOP or continuation when warranted; examined action domain, residual burden and reopen route",
+      "native_mechanism": "Preserve task/coverage and residual uncertainty and give a proportionate qualitative sufficiency, constraint or bounded-unknown reason. Where a numerical action comparison is claimed, compare terminal task value with conditional information consequences and full cost under an explicitly declared model. Neither branch turns examined scope into exhaustive global coverage.",
+      "native_scope": {
+        "trigger": "Material question has been investigated and termination must be justified",
+        "nontrigger": "The operation is not an inquiry/search episode and no stopping decision is asserted. A simple verified lookup can justify stopping with a cheap PASS, not automatic INAPPLICABLE."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A1:IR-09",
+          "binding": "Export an incomplete inquiry/stop receipt instead of a complete-theory claim after the available evidence is exhausted.",
+          "contract": "S12-K09"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-09",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:IR-10": {
+      "id": "A1:IR-10",
+      "native_bearer": "Task-scoped adaptive inquiry decision and its evidence/outcome packet",
+      "native_outputs": "A selected information action or contingent policy, justified STOP, or bounded unresolved policy set; received observation packet and reopen condition",
+      "native_mechanism": "Define terminal alternatives, information consequences and available actions; consider direct reading and STOP. Compare contingent policies using warranted or explicitly stipulated forecasts, charge modeled access/interpretation and known prospective activation costs, and carry a resolved condition or explicit unresolved outcome into the next branch. Missing forecasts and the cost of acquiring them remain a separate, unmodeled metainquiry rather than free model inputs.",
+      "native_scope": {
+        "trigger": "At least one consequential unresolved alternative remains and available information actions or STOP must be compared.",
+        "nontrigger": "No inquiry/action-choice assessment is asserted and no material uncertainty remains. A direct read or justified STOP can be the adequate cheap choice in an active comparison; simplicity alone is not INAPPLICABLE."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:IR-10",
+          "binding": "Export direct counterexample inspection as an available next action with no fabricated acquisition forecast.",
+          "contract": "S12-K23"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:IR-10",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-01": {
+      "id": "A1:AR-01",
+      "native_bearer": "Record resource, its instantiations and an evidentially relevant relation set",
+      "native_outputs": [
+        "Attributable record identity and contextual routes"
+      ],
+      "native_mechanism": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+      "native_scope": {
+        "trigger": "A record identity, creating/receiving role, aggregation relationship or evidential-context claim is made or relied upon.",
+        "nontrigger": "No archival record-identity or contextual/evidential claim is made or relied upon in the assessed operation, as in a solely byte-level operation. Original-order/aggregation facets are untriggered only when no such relationship is part of the task; an already identified record can satisfy an active identity criterion cheaply.",
+        "adequate_low_burden_realization": "Keep an adequate original file plus existing catalog/transaction reference when it already identifies the record; no new graph required.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-01",
+          "binding": "Export two activity-defined occurrences with equal content and different draft/approval roles.",
+          "contract": "S12-K01"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-01",
+          "binding": "Export two activity-defined occurrences with equal content and different draft/approval roles.",
+          "contract": "S12-K20"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:AR-01",
+          "binding": "Export two activity-defined occurrences with equal content and different draft/approval roles.",
+          "contract": "S12-K20"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-02": {
+      "id": "A1:AR-02",
+      "native_bearer": "Record, its creation/preservation history, an expressed proposition and a specified use",
+      "native_outputs": [
+        "Separate defeasible quality assessments and warranted use limits"
+      ],
+      "native_mechanism": "Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+      "native_scope": {
+        "trigger": "At least one authenticity, creation-reliability, integrity, semantic-usability or factual-correctness judgment is made or relied upon; select the relevant facets explicitly.",
+        "nontrigger": "Determine applicability facet by facet. External factual verification is untriggered when the sole question is what the record says and no truth claim about its referent is made. That does not deactivate authenticity, integrity or interpretation facets used to answer the historical question. Each other facet is untriggered only when its quality claim is neither made nor relied upon; the whole property is untriggered only when none is assessed.",
+        "adequate_low_burden_realization": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-03": {
+      "id": "A1:AR-03",
+      "native_bearer": "Record population and appraisal/documentation decision under a declared mandate",
+      "native_outputs": [
+        "Selection rationale, retained context, disclosed omissions and reappraisal conditions"
+      ],
+      "native_mechanism": "Combine justified function/context analysis with informational uniqueness, specific documentation needs and accountable perspective review; retain adverse or failed evidence when consequential.",
+      "native_scope": {
+        "trigger": "A retention, selection, documentation-scope or reappraisal judgment about a record population and its purposes, uncertainty or costs is being made or assessed.",
+        "nontrigger": "No appraisal, retention/selection, documentation-scope or collection-value judgment is made or assessed. Reading a record without making such a judgment does not activate appraisal; choosing an adequate existing holding in an actual appraisal decision remains an applicable lower-burden realization.",
+        "adequate_low_burden_realization": "Reuse an adequate existing collection/reference and retain only a unique supplement or short appraisal rationale when a new repository adds no material evidence.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-04": {
+      "id": "A1:AR-04",
+      "native_bearer": "Description statements and their relationship to source records and users",
+      "native_outputs": [
+        "Traceable revised descriptions and navigable contexts"
+      ],
+      "native_mechanism": "Layer source wording, later description, evidence, revision history and optional alternate names; use structured context when it serves a demonstrated task.",
+      "native_scope": {
+        "trigger": "A descriptive assertion, name, contextual representation or revision is created, assessed or relied upon to find or interpret records.",
+        "nontrigger": "No descriptive assertion or contextual/naming representation is created, revised, assessed or relied upon in the declared operation. If no revision occurs, only the revision-specific facet is untriggered; accountability for an existing description remains active when it is used. An adequate identifier/title does not by itself deactivate the description criterion.",
+        "adequate_low_burden_realization": "An adequate exact title/identifier and a brief corrective note may suffice; a complete RiC graph is not always warranted.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A1:AR-04",
+          "binding": "Export copied-description-b as an attributable derivative of root b rather than an additional independent observation.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:AR-04",
+          "binding": "Export copied-description-b as an attributable derivative of root b rather than an additional independent observation.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:AR-04",
+          "binding": "Attribute the second description to the same event root.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-05": {
+      "id": "A1:AR-05",
+      "native_bearer": "Recordkeeping processes and context across time/space",
+      "native_outputs": [
+        "Earlier identified context requirements and feedback between functions"
+      ],
+      "native_mechanism": "Identify consequential context while it is available; connect ongoing creation/capture with later description, appraisal and use; revisit assumptions as functions change.",
+      "native_scope": {
+        "trigger": "A creating/capturing decision or a claim about timing and cross-stage recordkeeping dependencies could affect the context available for a declared later use.",
+        "nontrigger": "The assessed operation makes no creation/capture-timing or cross-stage dependency decision or claim, and no relevant contextual loss at those stages is at issue. Existing complete context can make further capture unnecessary while still satisfying an active capture/context requirement; it is not by itself absence of the requirement.",
+        "adequate_low_burden_realization": "Use existing contextual records and a minimal creation note when adequate; no universal all-events logging.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-06": {
+      "id": "A1:AR-06",
+      "native_bearer": "Data plus representation dependencies, receiving community and stated objective",
+      "native_outputs": [
+        "Bounded intelligibility basis and unresolved dependencies"
+      ],
+      "native_mechanism": "Identify required interpretation steps and recoverable dependencies; assess the receiver's relevant knowledge and preserve/refer to missing support as economically as possible.",
+      "native_scope": {
+        "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+        "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+        "adequate_low_burden_realization": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C08",
+          "source": "A1:AR-06",
+          "binding": "Export the exact original role codebook 0=draft,1=approved and its altered or unavailable alternatives.",
+          "contract": "S12-K06"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-07": {
+      "id": "A1:AR-07",
+      "native_bearer": "Source/target instantiations, transformation and preservation objective",
+      "native_outputs": [
+        "Derived instantiation with scoped fidelity evidence and stated losses"
+      ],
+      "native_mechanism": "Declare required properties, preserve relationships between versions, compare appropriate content/form/behavior, and choose migration, emulation or simpler access copies for the objective.",
+      "native_scope": {
+        "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+        "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+        "adequate_low_burden_realization": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-07",
+          "binding": "Export role-sensitive approval answer as the significant property that the candidate transformation must retain.",
+          "contract": "S12-K01"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-07",
+          "binding": "Export role-sensitive approval answer as the significant property that the candidate transformation must retain.",
+          "contract": "S12-K20"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:AR-07",
+          "binding": "Export role-sensitive approval answer as the significant property that the candidate transformation must retain.",
+          "contract": "S12-K20"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-08": {
+      "id": "A1:AR-08",
+      "native_bearer": "Historical record and present proposed inference/action at time t",
+      "native_outputs": [
+        "Preserved historical account plus distinct current-use assessment"
+      ],
+      "native_mechanism": "Keep historical status, conditions and dates; add attributed supersession or reinterpretation; examine current scope and authority independently.",
+      "native_scope": {
+        "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+        "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+        "adequate_low_burden_realization": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:AR-08",
+          "binding": "Distinguish the historically valid version-1 occurrence from the current version-2 question.",
+          "contract": "S12-K08"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-08",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-09": {
+      "id": "A1:AR-09",
+      "native_bearer": "Projection of source contexts and a receiving question over a declared domain",
+      "native_outputs": [
+        "Scoped adequacy or a counterexample identifying lost information"
+      ],
+      "native_mechanism": "Choose retained distinctions for the receiver's actual question; keep a reopenable source route and material adverse conditions; use a short summary when the target is truly narrower.",
+      "native_scope": {
+        "trigger": "A summary, projection or substituted representation is proposed or assessed for preserving answers to a declared question over an admitted context domain.",
+        "nontrigger": "No projection/summary/substitution adequacy claim is made or assessed. If an identity projection or complete source is explicitly assessed as the representation, the criterion remains applicable and may be straightforwardly satisfied. A short summary that answers a narrow question is a successful scoped case, not INAPPLICABLE.",
+        "adequate_low_burden_realization": "For 'which method was tried?', 'method A' may be sufficient even when it cannot establish humid-condition success.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-09",
+          "binding": "Export the compact content-only candidate, the protected approval question and its two-history loss witness.",
+          "contract": "S12-K01"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:AR-09",
+          "binding": "Export the compact content-only candidate, the protected approval question and its two-history loss witness.",
+          "contract": "S12-K20"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:AR-09",
+          "binding": "Export the compact content-only candidate, the protected approval question and its two-history loss witness.",
+          "contract": "S12-K20"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-09",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-10": {
+      "id": "A1:AR-10",
+      "native_bearer": "Record/dependency network and its responsible actors over a horizon",
+      "native_outputs": [
+        "Responsibility map and justified storage/reference arrangement"
+      ],
+      "native_mechanism": "Specify who maintains which record, representation information and access path; preserve handoff evidence and alternatives appropriate to the objective.",
+      "native_scope": {
+        "trigger": "The declared task and horizon depend on custody, continuing access or maintenance of a record or interpretation resource, or stewardship coverage is asserted for those dependencies.",
+        "nontrigger": "There is demonstrably no ongoing custody/access/maintenance dependency within the declared task horizon and no stewardship-coverage claim is made. An already received artifact used only for an immediate operation can meet that absence condition; using an existing maintained reference for future access still activates stewardship responsibility.",
+        "adequate_low_burden_realization": "Use an existing maintained copy and stable reference rather than copying an entire archive; copy only what the objective and risk justify.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-10",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-11": {
+      "id": "A1:AR-11",
+      "native_bearer": "Collection and descriptive/appraisal decisions relative to affected people and a declared scope",
+      "native_outputs": [
+        "More assessable plural contexts and explicit unresolved representation limits"
+      ],
+      "native_mechanism": "Expose selection boundaries and alternative evidence, invite situated contextual correction where relevant, and distinguish a perspective's provenance from its factual warrant and operational authority.",
+      "native_scope": {
+        "trigger": "A claim about collection/description representation, omissions or relevant perspectives is made or relied upon, or a materially affected perspective/stewardship relationship needs consideration.",
+        "nontrigger": "Assess representation and participation facets separately. A participation facet is untriggered only when no affected perspective or stewardship relationship is material to the declared question; the label neutral or routine does not establish that absence. Representation/omission accountability remains active whenever a collection or description is used to support such a claim. The whole property is untriggered only when neither facet is assessed.",
+        "adequate_low_burden_realization": "A focused attributed correction or omission note can be enough; no universal consultation ceremony for routine neutral material.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-11",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:AR-12": {
+      "id": "A1:AR-12",
+      "native_bearer": "Dynamic record candidate, generating environment and observed manifestation",
+      "native_outputs": [
+        "Identifiable dynamic subject and scoped recreation/preservation basis"
+      ],
+      "native_mechanism": "Declare the record boundary and allowed variability; capture necessary data/rules or an appropriate fixed manifestation with provenance, matched to the question.",
+      "native_scope": {
+        "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+        "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+        "adequate_low_burden_realization": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:AR-12",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:CI-01": {
+      "id": "A1:CI-01",
+      "native_bearer": "Selection workflow on one finite candidate corpus, task context and evidence budget",
+      "native_outputs": [
+        "qualified candidate set",
+        "unresolved applicability items",
+        "supportive/adverse evidence available for the next judgment"
+      ],
+      "native_mechanism": "DB supplies query/order semantics; IR supplies finite-budget selection and need; AR supplies record purpose, condition and historical/current distinction. These are substantive interacting mechanisms, not three independent confirmations.",
+      "native_scope": {
+        "trigger": "A truncated discovery set can be consumed as current evidence and applicability differs among candidates.",
+        "nontrigger": "A known, directly readable record already answers the exact question and its applicability is explicit."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A1:CI-01",
+          "binding": "Export the actual qualify-then-refill result {r2,r4}, correcting late filtering while retaining its limited coverage.",
+          "contract": "S12-K08"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:CI-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:CI-02": {
+      "id": "A1:CI-02",
+      "native_bearer": "Preserved handoff, question family, admissible histories and specified receiving context",
+      "native_outputs": [
+        "question-relative adequacy or collision witness",
+        "received answer/action at stated observation scope",
+        "unresolved interpretation or access burden"
+      ],
+      "native_mechanism": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+      "native_scope": {
+        "trigger": "A compact or transformed package is expected to support a later question without the author present.",
+        "nontrigger": "The known receiver already has the exact source and sufficient knowledge for a simple question."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:CI-02",
+          "binding": "Export the proposed compact route and the required approval answer, allowing rejection or refinement instead of declaring every detail necessary.",
+          "contract": "S12-K01"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A1:CI-02",
+          "binding": "Export the proposed compact route and the required approval answer, allowing rejection or refinement instead of declaring every detail necessary.",
+          "contract": "S12-K20"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A1:CI-02",
+          "binding": "Export the proposed compact route and the required approval answer, allowing rejection or refinement instead of declaring every detail necessary.",
+          "contract": "S12-K20"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:CI-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:CI-03": {
+      "id": "A1:CI-03",
+      "native_bearer": "Versioned derived evidence answer together with a receiving question and change screen",
+      "native_outputs": [
+        "qualified reuse or recomputation decision",
+        "new answer and support version",
+        "unknown/missed-dependency escalation"
+      ],
+      "native_mechanism": "Database maintenance supplies query/delta obligations; archival preservation supplies interpretation and historical-status dependencies; retrieval supplies changed questions and newly found evidence that can require reselection. DB-12 already covers interpretation changes and changed support under equal values. This is a workflow-level specialization joining that complete maintenance obligation to changed information needs, new discovery and a named receiving outcome; it does not strengthen the parent theorem.",
+      "native_scope": {
+        "trigger": "A derived result is reused after observed source, context, interpretation or question changes.",
+        "nontrigger": "One small current query can simply be recomputed or its primary source reread."
+      },
+      "actual_inventory_bindings": [],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:CI-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A1:CI-04": {
+      "id": "A1:CI-04",
+      "native_bearer": "Versioned cycle from inquiry through description revision to later discovery and use",
+      "native_outputs": [
+        "attributed correction/alternate finding route or unresolved claim",
+        "preserved revision relation",
+        "dependence-qualified later evidence use"
+      ],
+      "native_mechanism": "Retrieval supplies vocabulary/need feedback, archival description distinguishes source and interpretive layer, database provenance/versioning identifies shared derivation and update effects. No requirement for a database server or graph follows.",
+      "native_scope": {
+        "trigger": "A failed or productive search suggests a term, relation or contextual correction that may affect future discovery.",
+        "nontrigger": "Exact title/identifier already locates a sufficient source; no revision is needed."
+      },
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A1:CI-04",
+          "binding": "Export the dependency of the copied description on b, so feedback or redescription cannot serve as fresh corroboration.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:CI-04",
+          "binding": "Export the dependency of the copied description on b, so feedback or redescription cannot serve as fresh corroboration.",
+          "contract": "S12-K14"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A1:CI-04",
+          "binding": "Export the source dependency so revised/repeated wording is not treated as another observation.",
+          "contract": "S12-K18"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A1:CI-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-01": {
+      "id": "A2:FCA-01",
+      "native_bearer": "Finite formal context K=(G,M,I), formal concept (A,B), candidate implication X⇒Y",
+      "native_outputs": [
+        "Closed groups",
+        "Context-valid implications",
+        "Candidate abstraction with unresolved external interpretation"
+      ],
+      "native_mechanism": "Compute derivations A′ and B′, use double derivation as closure, inspect extents/intents and counterexamples; compare alternative attributes.",
+      "native_scope": "Unambiguous crisp incidence within a stated finite context; not necessarily a complete real population.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_01",
+          "source_operation": "Compute X'' and (X',X'') in the supplied finite incidence; export its predicate set, extent, and the context-local implication X=>X''.",
+          "actual_product": {
+            "description": "Closed snapshot extent {local_snapshot,remote_snapshot} and intent {snapshot,reversible}; the source also records the actual corrupt-snapshot counterexample.",
+            "source_native_branch": "Closed snapshot extent {local_snapshot,remote_snapshot} and intent {snapshot,reversible}; the source also records the actual corrupt-snapshot counterexample.",
+            "construction_ids": [
+              "OP01"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Interpret the returned extent as pi(g)=[g belongs to snapshot extent] on the four named source rows. Preserve the existing row identities and reversible predicate. The added corrupt row is the same supplied source-code literal.",
+          "premises": [
+            "Incidence and meanings are those stipulated by the source case.",
+            "A new verified feature would need its separately supplied incidence; the receiving result does not discover verification."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A2:FCA-01",
+          "binding": "Export the sample-valid candidate Snapshot→Reversible as a question about the intended current scope.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A2:FCA-01",
+          "binding": "Export the sample-valid candidate Snapshot→Reversible as a question about the intended current scope.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:FCA-01",
+          "binding": "Export Dry→PASS true on original incidence and false after the rejoin, identifying the spurious dry-FAIL object.",
+          "contract": "S12-K12"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-02": {
+      "id": "A2:FCA-02",
+      "native_bearer": "Exploration state, background implication theory, expert/oracle and counterexample context",
+      "native_outputs": [
+        "Scoped equivalent implication basis or explicitly partial accepted theory",
+        "Actual counterexample rows and unresolved questions",
+        "Certified closure answers for the declared domain/evaluator",
+        "Versioned change effects and affected-cache invalidation",
+        "Evidence that may motivate an externally specified vocabulary refinement; no automatic new-attribute discovery"
+      ],
+      "native_mechanism": "Compute incidence closure and accepted-theory closure; select a theory-closed seed whose example closure is larger; ask an unentailed implication; add a warranted rule or actual counterexample, or retain unknown. Extract equivalent DG/CDUB representations if useful, execute a certified evaluator/order, and invalidate affected certificates under explicit context or semantic version changes.",
+      "native_scope": "Logical validity is defined for a common intended universe; identity is shared and contradictory knowledge is handled outside the cited conflict-free theorem.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_02",
+          "source_operation": "Return the already supplied versioned implication basis and certified evaluator/closure answers, or the actual scoped implication, counterexample or unknown exploration response. This receiving branch consumes the certified K1/K2 closure-answer tables on the existing attribute seeds.",
+          "actual_product": {
+            "description": "The certified 16 K1 closure answers and the three changed K2 answers: ac,bc,abc change from abcd to abc; all other supplied answers retain their values. The actual new row is u_abc={a,b,c}.",
+            "source_native_branch": "The certified 16 K1 closure answers and the three changed K2 answers: ac,bc,abc change from abcd to abc; all other supplied answers retain their values. The actual new row is u_abc={a,b,c}.",
+            "construction_ids": [
+              "OP02"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "H is the 16 declared attribute seeds; pi(X)=C_K1(X), q(X)=C_K2(X), using the received answer tables. Source output C_K1 and the updated answers are values of the native closure operation, not a requested future FCA adapter.",
+          "premises": [
+            "The context update is addition of the received row r; deletion and changed attribute meanings are different operations.",
+            "The old and new closure outputs refer to the declared finite attribute universe.",
+            "Other exploration premises and external expert reliability remain independent."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A2:FCA-02",
+          "binding": "Export its unresolved implication and the exact antecedent/negative-consequent shape of an admissible counterexample.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A2:FCA-02",
+          "binding": "Export its unresolved implication and the exact antecedent/negative-consequent shape of an admissible counterexample.",
+          "contract": "S12-K10"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-03": {
+      "id": "A2:FCA-03",
+      "native_bearer": "Partial context and declared completion family",
+      "native_outputs": [
+        "Necessary/possible validity",
+        "Counter-completion witness",
+        "Targeted missing observation"
+      ],
+      "native_mechanism": "Retain partial evidence; construct compatible completions or equivalent symbolic bounds; distinguish all-completion from some-completion claims.",
+      "native_scope": "Unknown concerns a crisp latent incidence with fixed semantics; contradictions must be resolved or modeled separately.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_03",
+          "source_operation": "Enumerate or symbolically constrain the nonempty completions of specified unknown cells under the supplied background; export separate existential and universal results.",
+          "actual_product": {
+            "description": "Two compatible completions already returned for the unknown A cell: A=false gives A=>B true; A=true gives A=>B false. The necessary/possible envelope is false/true.",
+            "source_native_branch": "Two compatible completions already returned for the unknown A cell: A=false gives A=>B true; A=true gives A=>B false. The necessary/possible envelope is false/true.",
+            "construction_ids": [
+              "OP03"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "H consists of those two source completions. pi forgets only the unknown completion bit and retains the identical supplied partial context; q is the received A=>B truth value.",
+          "premises": [
+            "Only compatible completions are in H.",
+            "No probability weighting or measurement resolving the unknown is supplied."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A2:FCA-03",
+          "binding": "Export the undecided reversible(r5) cell and the explicit false/true completion discriminator.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A2:FCA-03",
+          "binding": "Export the undecided reversible(r5) cell and the explicit false/true completion discriminator.",
+          "contract": "S12-K10"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-04": {
+      "id": "A2:FCA-04",
+      "native_bearer": "Scale map σ: G→H or graded incidence table with declared truth algebra",
+      "native_outputs": [
+        "Closed abstract view",
+        "Lost-distinction record",
+        "Alternative measurement/feature design"
+      ],
+      "native_mechanism": "Choose task-relevant attribute predicates; check scale preimages of target extents; compare finer/coarser scales; declare grade domain, connectives and hedge before reasoning.",
+      "native_scope": "Scale and incidence meanings are documented; graded truth is justified rather than inferred from missingness.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_04",
+          "source_operation": "Apply the given scale sigma and record the exact original pairs it identifies; use explicit crisp predicates in the finite constructions, not an unreceived fuzzy-to-logical translation.",
+          "actual_product": {
+            "description": "CASE-FCA-03 supplies sigma(f)=sigma(o)=incident, with f carrying component_fault and o observation_invalid, while their required inquiries are component investigation and remeasurement.",
+            "source_native_branch": "CASE-FCA-03 supplies sigma(f)=sigma(o)=incident, with f carrying component_fault and o observation_invalid, while their required inquiries are component investigation and remeasurement.",
+            "construction_ids": [
+              "OP04"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Use the source's exact constant scale as pi and its two authored inquiry outcomes as q. CASE-ONT-02 supplies the identical predicate distinction; no graded truth translation is used.",
+          "premises": [
+            "The two inquiry outcomes are stipulated task meanings, not a complete safe-action menu.",
+            "No missingness/probability/fuzzy-degree identification is made."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:FCA-04",
+          "binding": "Export the pair collapsed by content-only scaling and separated by Approved.",
+          "contract": "S12-K02"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-05": {
+      "id": "A2:FCA-05",
+      "native_bearer": "Concept selection policy, implication subset, stability estimator",
+      "native_outputs": [
+        "Selected view",
+        "Omitted-case ledger",
+        "Cost comparison"
+      ],
+      "native_mechanism": "Start from required questions and protected distinctions; compare direct rows and adequate small tables with basis/evaluator alternatives on equal incidence and output. Account separately for extraction, ordering/index setup, query work, storage and context changes; use support/stability only for its declared selection objective.",
+      "native_scope": "Reduction is assessed against specified questions, not assumed harmless from size alone.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_05",
+          "source_operation": "Choose named columns/concepts for a protected question, returning their IDs and the distinctions/cases omitted.",
+          "actual_product": {
+            "description": "The selected compact closure-answer table and CASE-FCA-03's smaller incident view; the source explicitly requires protecting questions and accounting for version changes.",
+            "source_native_branch": "The selected compact closure-answer table and CASE-FCA-03's smaller incident view; the source explicitly requires protecting questions and accounting for version changes.",
+            "construction_ids": [
+              "OP02",
+              "OP04"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Use selected answer representation pi=C_K1 on attribute seeds for the K2 closure task, and the supplied incident scale on f/o for the inquiry task. These are separate same-carrier constructions, never composed by matching labels.",
+          "premises": [
+            "Questions and version labels remain explicit.",
+            "Actual setup/query/update costs are separate from answer preservation."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A2:FCA-05",
+          "binding": "Export the omitted decisive r3 and the selected-view failure for the named implication question.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A2:FCA-05",
+          "binding": "Export the omitted decisive r3 and the selected-view failure for the named implication question.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:FCA-05",
+          "binding": "Export role as the selected feature needed for this task, with content-only explicitly rejected.",
+          "contract": "S12-K02"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:FCA-06": {
+      "id": "A2:FCA-06",
+      "native_bearer": "Relational context family, scaling operator and iterative concept construction",
+      "native_outputs": [
+        "Relational concepts",
+        "Fixpoint or cycle witness",
+        "Retained historical extents if needed"
+      ],
+      "native_mechanism": "Define existential/strict-universal scaling and concept identity by extent; either use a justified convergent setting or retain accumulated relational attributes and their interpretation; detect cycles.",
+      "native_scope": "Exact RCA variant and finite semantic identity space are specified; graph drawing alone does not supply those semantics.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_FCA_06",
+          "source_operation": "For a fixed supplied finite relation R, form the attribute exists-R.B by the explicit existential incidence test; retain the original iteration/convergence limits.",
+          "actual_product": {
+            "description": "Report 12 explicitly supplies R=witnessedStep={(GX,GY),(GX,GZ)} and the relation attribute exists-R.HostY. Directly evaluating that already defined operand yields GX=true, GY=false, GZ=false.",
+            "source_native_branch": "Report 12 explicitly supplies R=witnessedStep={(GX,GY),(GX,GZ)} and the relation attribute exists-R.HostY. Directly evaluating that already defined operand yields GX=true, GY=false, GZ=false.",
+            "construction_ids": [
+              "OP05"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the actual graph-state IDs; pi(g)=exists successor y in witnessedStep with HostY(y). q(g) is the already interpreted current HostX/HostY/HostZ value. This reconstructs a supplied formal operand; no RCA iteration or encoder is run.",
+          "premises": [
+            "R is exactly the two witnessed edges and all host predicates retain the supplied meaning.",
+            "Any RCA iteration, changed relation, or wider graph population requires its own inputs."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:FCA-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-01": {
+      "id": "A2:ONT-01",
+      "native_bearer": "Conceptual contract, vocabulary, interpretation and metaproperties",
+      "native_outputs": [
+        "Scoped commitments",
+        "Category alternatives",
+        "Residual disagreement"
+      ],
+      "native_mechanism": "Make meaning constraints explicit; use examples and counterexamples; where suitable use conditional rigidity/identity analysis to expose consequences of category choices.",
+      "native_scope": "Meaning comparison is needed; ontological metaproperties are used only with accepted modal premises.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_01",
+          "source_operation": "Return the declared finite predicate/identity interpretation and the interpretations it excludes; these are authored commitments, not measurements.",
+          "actual_product": {
+            "description": "CASE-ONT-02's explicit conceptual commitments distinguish f:(fault=true,invalid=false) from o:(fault=false,invalid=true); the proposed weaker Incident category retains both cases, whereas fault<=>invalid excludes both.",
+            "source_native_branch": "CASE-ONT-02's explicit conceptual commitments distinguish f:(fault=true,invalid=false) from o:(fault=false,invalid=true); the proposed weaker Incident category retains both cases, whereas fault<=>invalid excludes both.",
+            "construction_ids": [
+              "OP04"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Interpret Incident as fault OR invalid on those existing intended interpretations. Use pi=Incident and q=fault or the given investigation question. Do not treat the wrong equivalence as a total faithful map of f/o.",
+          "premises": [
+            "These are explicit authored intended interpretations.",
+            "No label identity is promoted to identity of entities or meanings."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:ONT-01",
+          "binding": "Export the explicitly declared draft/approval role distinction and occurrence identity criterion.",
+          "contract": "S12-K03"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-02": {
+      "id": "A2:ONT-02",
+      "native_bearer": "Ontology O, interpretation class, data graph D, shape graph S and query q",
+      "native_outputs": [
+        "Entailment/non-entailment or undecided result",
+        "Conformance/violation/failure receipt",
+        "Separate adequacy question"
+      ],
+      "native_mechanism": "Type the result by its semantics; verify premises and version; preserve unknown/failed execution status; require an external correspondence for claims about the world.",
+      "native_scope": "OWL2 Direct Semantics2012 or SHACL2017 edition actually applies; other dialects require their own contract.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_02",
+          "source_operation": "Evaluate a named formula against the supplied theory and return entailment, countermodel or unknown with the exact theory/query vocabulary.",
+          "actual_product": {
+            "description": "Two actual finite models of the Sensor/Device assertions: both have Sensor_s=Device_s=true, while Fault_s is false in one and true in the other. Each is an existing countermodel for one answer polarity.",
+            "source_native_branch": "Two actual finite models of the Sensor/Device assertions: both have Sensor_s=Device_s=true, while Fault_s is false in one and true in the other. Each is an existing countermodel for one answer polarity.",
+            "construction_ids": [
+              "OP06"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the received interpretations; pi(I)=(Sensor_s,Device_s); q(I)=Fault_s. No new OWL/DL implementation or closed-world assumption is introduced.",
+          "premises": [
+            "The interpretations satisfy the stated finite formulas.",
+            "A non-entailment witness is not an observation of the actual fault status."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:ONT-02",
+          "binding": "Export the extra humid PASS modeled fact and, under the independently supplied one-outcome background, the contradiction with humid FAIL.",
+          "contract": "S12-K12"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-03": {
+      "id": "A2:ONT-03",
+      "native_bearer": "Task-scoped competency suite and alternative conceptualizations",
+      "native_outputs": [
+        "Adequacy judgment for tested scope",
+        "Missing conceptual relation",
+        "Alternative design or decision to keep simple notation"
+      ],
+      "native_mechanism": "Derive questions from motivating scenarios, include positive/negative/unknown and compositional cases, test whether a cheaper existing contract already suffices; refine definitions when distinctions fail.",
+      "native_scope": "Question meanings and answer evidence can be specified independently of the representation under test.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_03",
+          "source_operation": "Return the explicitly listed competency formulas and their required positive, negative or unknown answers; required answers remain distinct from observed answers.",
+          "actual_product": {
+            "description": "The explicit competency query exists x A(x), with expected answers T={A(a)}:true and conditional module M=empty:false in received CASE-ONT-03.",
+            "source_native_branch": "The explicit competency query exists x A(x), with expected answers T={A(a)}:true and conditional module M=empty:false in received CASE-ONT-03.",
+            "construction_ids": [
+              "OP07"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Use this actual required query as q over the two supplied theory artifacts, and pi as their common selected signature Sigma={A}. Answer means entailment under the cited counterexample, not instance presence under a closed-world assumption.",
+          "premises": [
+            "The source-received answers and query-class boundary stand as given.",
+            "No new module extractor or ontology evolution transaction is asserted."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:ONT-03",
+          "binding": "Export the mismatched expected approval answer under pi0 for the stipulated scenario pair.",
+          "contract": "S12-K04"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:ONT-03",
+          "binding": "Export the failed humid-PASS competency question with its independently stipulated expected answer false.",
+          "contract": "S12-K12"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-04": {
+      "id": "A2:ONT-04",
+      "native_bearer": "Mapping between source/target concepts, relations or theories",
+      "native_outputs": [
+        "Qualified mapping",
+        "Loss/refutation witness",
+        "Candidate alternative mapping or selective non-alignment"
+      ],
+      "native_mechanism": "Specify mapping type/direction; check formal consequences and preserved task answers; record unsupported target expressions and contextual conditions; repair only against an explicit objective.",
+      "native_scope": "Meaning relation can be justified and target expressivity supports the claimed transfer.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_04",
+          "source_operation": "Return the supplied directed vocabulary map rho, the paired interpretations and its claimed equality/inclusion or loss; do not invent rho from matching spellings.",
+          "actual_product": {
+            "description": "The existing directed weaker Incident mapping and exact f/o distinction; the same packet exhibits logical satisfiability of fault<=>invalid elsewhere while its intended f/o cases are excluded.",
+            "source_native_branch": "The existing directed weaker Incident mapping and exact f/o distinction; the same packet exhibits logical satisfiability of fault<=>invalid elsewhere while its intended f/o cases are excluded.",
+            "construction_ids": [
+              "OP04"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Receive the supplied Incident interpretation fault OR invalid as the actual coarse pi; retain the separate observation-validity predicate when answering the explanation question. Directionality follows this mapping only.",
+          "premises": [
+            "The mapping and both endpoint meanings are explicit.",
+            "Any external or learned mapping would need its own interpretation evidence."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-05": {
+      "id": "A2:ONT-05",
+      "native_bearer": "Ontology O, module M⊆O, signature Σ, consequence class Q and extractor",
+      "native_outputs": [
+        "Module and qualified preservation receipt",
+        "Excluded queries",
+        "Cost comparison"
+      ],
+      "native_mechanism": "Specify observable consequence class; use a proved conservative/locality or conditional extraction criterion under its hypotheses; compare extraction plus downstream cost.",
+      "native_scope": "Chosen logic and extractor conditions hold; for2025 conditional scheme, consistent SRIQ(D) and its restricted consequence classes, with no unrestricted nominals/universal-role transfer.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_05",
+          "source_operation": "Return M subset K, the protected signature/query class and the exact preservation ceiling. Conflict extraction from M is an additional explicitly defined operation, not a module theorem.",
+          "actual_product": {
+            "description": "Received conditional module M=empty for T={A(a)}, selected signature {A}; the source reports T entails exists A and M does not, outside the protected restricted query class.",
+            "source_native_branch": "Received conditional module M=empty for T={A(a)}, selected signature {A}; the source reports T entails exists A and M does not, outside the protected restricted query class.",
+            "construction_ids": [
+              "OP07"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the actual T/M artifact descriptions and selected signature, with q the explicit existential entailment query. There is no inference that shared signature equals shared consequence semantics.",
+          "premises": [
+            "The selected query is interpreted as in the published counterexample.",
+            "Query-class protection, update semantics and repair completeness are distinct premises."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:ONT-05",
+          "binding": "Export actual conflict {a,b} from subtheory M, under the same background and formula meanings.",
+          "contract": "S12-K16"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-06": {
+      "id": "A2:ONT-06",
+      "native_bearer": "Versioned ontology change and affected consumers' observation contracts",
+      "native_outputs": [
+        "Bounded compatibility result",
+        "Affected receiving routes",
+        "Revised conceptual alternatives"
+      ],
+      "native_mechanism": "Classify domain/conceptualization/specification change; specify intended deltas and invariants; trace dependencies; retest affected observations and consciously invalidate obsolete ones.",
+      "native_scope": "Versions and intended invariants are explicit; preservation is not required for intentionally corrected false beliefs.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_06",
+          "source_operation": "Return the explicit old/new axiom or vocabulary edit and the named protected queries whose answers may change.",
+          "actual_product": {
+            "description": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+            "source_native_branch": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+            "construction_ids": [],
+            "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+          },
+          "native_map": "No achieved map is asserted. K1->K2 is an FCA context update; CASE-ONT-03 is a module/query comparison. Neither is silently relabeled as an already performed ontology evolution transaction.",
+          "premises": [
+            "Missing native version-transition/purpose operand, not a demand for a complete evolution theorem."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:ONT-07": {
+      "id": "A2:ONT-07",
+      "native_bearer": "Learning pipeline, generated candidate and evaluation/correction process",
+      "native_outputs": [
+        "Candidate vocabulary/relations",
+        "Error/correction profile",
+        "Decision whether assistance is worthwhile"
+      ],
+      "native_mechanism": "Generate alternative candidates with sources; compare to simple extraction/reuse; validate factual and conceptual claims separately; measure total correction and downstream error on held-out tasks.",
+      "native_scope": "Input rights/access and task evidence are available; intended evaluation differs from merely matching a reference string.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_ONT_07",
+          "source_operation": "Return candidate predicates/formulas and their source labels as proposals awaiting validation, not as true axioms or an authoritative oracle.",
+          "actual_product": {
+            "description": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+            "source_native_branch": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+            "construction_ids": [],
+            "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+          },
+          "native_map": "No achieved learned-output interpretation map is asserted. Hand-authored Incident, witnessedStep, a Boolean ontology fragment, and field migration are not reported as learned candidates.",
+          "premises": [
+            "The gap is the interpreted candidate operand, not unmeasured net benefit alone and not a blanket demand to run the learner."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:ONT-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-01": {
+      "id": "A2:MDE-01",
+      "native_bearer": "Model/purpose/language/interpretation tuple",
+      "native_outputs": [
+        "Preserved/collapsed/unknown distinction map",
+        "Scoped adequacy judgment"
+      ],
+      "native_mechanism": "Purpose-indexed abstraction and explicit preservation observations",
+      "native_scope": [
+        "PRO-MDE-01"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_01",
+          "source_operation": "Return the declared carrier H, required question q and retained/collapsed distinctions for the chosen model.",
+          "actual_product": {
+            "description": "The explicit purposes are first-field observation versus complement recovery in CASE-MDE-01, and two independent workers with exact fault localization in EX-C04; the actual view/model values are supplied.",
+            "source_native_branch": "The explicit purposes are first-field observation versus complement recovery in CASE-MDE-01, and two independent workers with exact fault localization in EX-C04; the actual view/model values are supplied.",
+            "construction_ids": [
+              "OP08",
+              "OP12"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Set q to each stated purpose on its original carrier: first/second coordinate on C={0,1,2}^2, or meets_task on the eight deployment choices. Use the existing projection or monitor-omitted choice view as pi.",
+          "premises": [
+            "Purpose questions are explicitly fixed.",
+            "These authored semantics are not field observations or a universally useful model choice."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:MDE-01",
+          "binding": "Export the exact preserved/collapsed distinction map for these two occurrences.",
+          "contract": "S12-K02"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C08",
+          "source": "A2:MDE-01",
+          "binding": "Export the difference between preserved code distinction and wrong decoded role answer.",
+          "contract": "S12-K07"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-02": {
+      "id": "A2:MDE-02",
+      "native_bearer": "Transformer and its source/target semantics",
+      "native_outputs": [
+        "Artifact and scoped semantic obligation result"
+      ],
+      "native_mechanism": "State and discharge receiver-specific semantic obligations",
+      "native_scope": [
+        "PRO-MDE-02"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_02",
+          "source_operation": "Apply the given representation map pi and compare the explicitly mapped observations or answers; return the preservation direction and counterexamples.",
+          "actual_product": {
+            "description": "The actual transformation name->display_name preserves Ada/Lin, and the new renderer returns ADA/LIN; the unchanged old renderer fails on the new records.",
+            "source_native_branch": "The actual transformation name->display_name preserves Ada/Lin, and the new renderer returns ADA/LIN; the unchanged old renderer fails on the new records.",
+            "construction_ids": [
+              "OP09"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "H contains the two old objects. pi=T sends each to its actual migrated object; q=uppercase(name). The actual new renderer d=uppercase(display_name) satisfies d(T(h))=q(h).",
+          "premises": [
+            "Both uppercase operations have the existing string meaning.",
+            "The old renderer on new rows is not a total map and is not misclassified as a fiber-constancy counterexample."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:MDE-02",
+          "binding": "Export the failed pi0 preservation obligation and successful pi1 obligation on the declared finite domain.",
+          "contract": "S12-K04"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:MDE-02",
+          "binding": "Export the concrete q_humid_PASS preservation failure of the projection/rejoin.",
+          "contract": "S12-K12"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C08",
+          "source": "A2:MDE-02",
+          "binding": "Export the failed observable result under the altered decoder.",
+          "contract": "S12-K07"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-03": {
+      "id": "A2:MDE-03",
+      "native_bearer": "View/relation and update operations",
+      "native_outputs": [
+        "Consistent candidate repair(s) and information-loss account"
+      ],
+      "native_mechanism": "Law profile plus explicit complement and update policy",
+      "native_scope": [
+        "PRO-MDE-03",
+        "PRO-MDE-04"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_03",
+          "source_operation": "Read or replace the typed view in C=V x N by get(V,N)=V and put(Vnew,(Vold,N))=(Vnew,N); retain IDs/meanings, complement and the semantic view fingerprint.",
+          "actual_product": {
+            "description": "The existing lens has get(a,b)=a and retained complement b; the bad_put witness sends (1,2) to (1,0). Source law checks are preserved, not rerun.",
+            "source_native_branch": "The existing lens has get(a,b)=a and retained complement b; the bad_put witness sends (1,2) to (1,0). Source law checks are preserved, not rerun.",
+            "construction_ids": [
+              "OP08"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on C={0,1,2}^2, pi=get, q_first=a or q_complement=b. The source's exact complement value is interpreted directly.",
+          "premises": [
+            "The finite source tuples and coordinate interpretations are fixed.",
+            "Passing algebraic lens laws does not establish external units/meaning."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:MDE-03",
+          "binding": "Export the actual get/put edit from (same text,draft,note0) to (same text,approved,note0), its preserved notes complement and finite law results.",
+          "contract": "S12-K05"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-04": {
+      "id": "A2:MDE-04",
+      "native_bearer": "Change transaction and dependency closure",
+      "native_outputs": [
+        "Migrated artifacts",
+        "Revised obligations",
+        "Retained evidence scope"
+      ],
+      "native_mechanism": "Couple language edit, instance migration and consumer repair",
+      "native_scope": [
+        "PRO-MDE-05"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_04",
+          "source_operation": "Apply the specified model/schema edit and identify consumers by the actual affected fields or explicit dependency edges; no completeness of an unreceived dependency map is inferred.",
+          "actual_product": {
+            "description": "CASE-MDE-03 already outputs migrated p1/display_name=Ada and p2/display_name=Lin, stale-consumer KeyError('name'), repaired outputs ADA/LIN, and affected models/renderer/snapshot dependencies.",
+            "source_native_branch": "CASE-MDE-03 already outputs migrated p1/display_name=Ada and p2/display_name=Lin, stale-consumer KeyError('name'), repaired outputs ADA/LIN, and affected models/renderer/snapshot dependencies.",
+            "construction_ids": [
+              "OP09"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Use the actual migration output as pi on the two original object identities, and the existing uppercase-name observation as q. The new decoder reads display_name; the old expression's undefinedness is recorded separately.",
+          "premises": [
+            "The field migration and string interpretation remain exactly as supplied.",
+            "Affected-dependency completeness and broader application semantics remain independent."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-05": {
+      "id": "A2:MDE-05",
+      "native_bearer": "Candidate generator and candidate set",
+      "native_outputs": [
+        "Candidate set with tradeoffs, rejected/unknown entries and evidence"
+      ],
+      "native_mechanism": "Generate bounded feasible alternatives and assess a quality vector",
+      "native_scope": [
+        "PRO-MDE-06"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_05",
+          "source_operation": "Enumerate the declared finite alternatives and return their actual assignments, constraints and task assessments; EX-C04's eight alternatives are the reusable concrete input.",
+          "actual_product": {
+            "description": "The four actual feasible task placements AAA,AAB,BBA,BBB, with supplied score definitions (cross-processor dependency count,maximum load) and score values (0,3)/(1,2).",
+            "source_native_branch": "The four actual feasible task placements AAA,AAB,BBA,BBB, with supplied score definitions (cross-processor dependency count,maximum load) and score values (0,3)/(1,2).",
+            "construction_ids": [
+              "OP10"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "H is those exact placement outputs; pi assigns the stated objective vector. q_exact returns the named u/v/w allocation, while q_score returns the objective vector. Values are interpreted as model alternatives, not fault hypotheses or action-safe worlds.",
+          "premises": [
+            "The source's dependency/load objectives are stipulated.",
+            "A candidate option is not silently retyped as a possible-world population with Safe menus."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:MDE-05",
+          "binding": "Export the two adequate tagged candidates and rejected untagged candidate with their task-relative evidence.",
+          "contract": "S12-K22"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A2:MDE-05",
+          "binding": "Export the two adequate tagged candidates and rejected untagged candidate with their task-relative evidence.",
+          "contract": "S12-K22"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-06": {
+      "id": "A2:MDE-06",
+      "native_bearer": "Practice/workload/organization/comparator",
+      "native_outputs": [
+        "Benefit/cost assessment with uncertainty and scope"
+      ],
+      "native_mechanism": "Contextual lifecycle evaluation",
+      "native_scope": [
+        "PRO-MDE-07"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_06",
+          "source_operation": "Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits.",
+          "actual_product": {
+            "description": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+            "source_native_branch": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+            "construction_ids": [
+              "OP10"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Receive the actual required-output branch of the comparison: q_exact on the four named allocations, or q_score for the stated objective evaluation. Compare the score-only view with these actual outcomes; this is not a generic cost-warning adapter.",
+          "premises": [
+            "The compared information and outcome definitions are held equal.",
+            "Setup, use, integration, revision and correction costs remain unknown; equal answers do not fill them."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:MDE-06",
+          "binding": "Export the actual equal root result and unmeasured burden dimensions.",
+          "contract": "S12-K22"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A2:MDE-06",
+          "binding": "Export the actual equal root result and unmeasured burden dimensions.",
+          "contract": "S12-K22"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:MDE-07": {
+      "id": "A2:MDE-07",
+      "native_bearer": "Translator run, suite and oracle",
+      "native_outputs": [
+        "Counterexample or bounded pass/unknown with excluded features"
+      ],
+      "native_mechanism": "Trace/observation-based independent checks with coverage register",
+      "native_scope": [
+        "PRO-MDE-02",
+        "PRO-MDE-07"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_MDE_07",
+          "source_operation": "Return the actual tested inputs, expected/mapped observations, failures and coverage boundary of a finite validation receipt.",
+          "actual_product": {
+            "description": "This property is bounded translator validation, not ontology learning. Its existing CASE-MDE-03 receipt contains actual migration rows, old/new expected render observations, the missing-name failure and coverage; CASE-MDE-01 supplies the actual bad_put complement witness.",
+            "source_native_branch": "This property is bounded translator validation, not ontology learning. Its existing CASE-MDE-03 receipt contains actual migration rows, old/new expected render observations, the missing-name failure and coverage; CASE-MDE-01 supplies the actual bad_put complement witness.",
+            "construction_ids": [
+              "OP09",
+              "OP08"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the tested old/new object pairs and tuple values. For migration, pi=T and q=uppercase(name), with actual new decoder uppercase(display_name). For the lens control, pi=get and q=second coordinate. No manually authored value is called a learned proposal.",
+          "premises": [
+            "These are existing interpreted candidate transformations, not learned type names.",
+            "The authored oracle's source dependence and excluded features remain recorded.",
+            "Independent external validation remains separate from this author receiving calculation."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:MDE-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-01": {
+      "id": "A2:GTS-01",
+      "native_bearer": "Rule/match/host graph/profile",
+      "native_outputs": [
+        "Admissible derivation or obstruction witness"
+      ],
+      "native_mechanism": "Explicit interface plus profile-correct application conditions",
+      "native_scope": [
+        "PRO-GTS-01",
+        "PRO-GTS-02"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_01",
+          "source_operation": "Receive the actual admitted ground rY application GX→GY, with the graph/match/type identities retained.",
+          "actual_product": {
+            "derivation": "GX --rY--> GY",
+            "graphs": [
+              "GX",
+              "GY"
+            ]
+          },
+          "native_map": "The rule application supplies the two modeled states H. The already interpreted HasHost and D predicates are evaluated on those same graph IDs.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-02": {
+      "id": "A2:GTS-02",
+      "native_bearer": "Two initially enabled rule matches",
+      "native_outputs": [
+        "Independence certificate, conflict witness or unknown"
+      ],
+      "native_mechanism": "Check residual applicability and common-result witness",
+      "native_scope": [
+        "PRO-GTS-01",
+        "PRO-GTS-02"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_02",
+          "source_operation": "Inspect the two existing rY/rZ matches at GX and rZ residual applicability after rY produces GY.",
+          "actual_product": {
+            "rY_at_GX_result": "GY",
+            "rZ_enabled_before": true,
+            "rZ_enabled_after": false,
+            "shared_deleted_edge": [
+              "m",
+              "host",
+              "x"
+            ]
+          },
+          "native_map": "Residual-enabling truth is the already supplied HostX edge predicate on this fixed typed carrier; both rules preserve all nodes.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-03": {
+      "id": "A2:GTS-03",
+      "native_bearer": "System critical-pair analysis",
+      "native_outputs": [
+        "Conditional local certificate or unresolved/adverse status"
+      ],
+      "native_mechanism": "Retain strong joins, relevance and theorem prerequisites",
+      "native_scope": [
+        "PRO-GTS-03"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_03",
+          "source_operation": "Receive the competing irreducible endpoints of the existing nonjoinable fork.",
+          "actual_product": {
+            "source": "GX",
+            "endpoints": [
+              "GY",
+              "GZ"
+            ],
+            "supplied_nonjoinability_scope": "The declared two ground rules; both endpoints irreducible with differently typed host endpoints."
+          },
+          "native_map": "GY and GZ retain their supplied typed node identities. HasHost is the existing existential host predicate; q reads the existing host endpoint.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-04": {
+      "id": "A2:GTS-04",
+      "native_bearer": "Rewrite relation and input language D",
+      "native_outputs": [
+        "Scoped normal-form uniqueness or counterexample/unknown"
+      ],
+      "native_mechanism": "Theorem-qualified closure/termination/strong-join analysis",
+      "native_scope": [
+        "PRO-GTS-03"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_04",
+          "source_operation": "Receive the existing domain-closure counterexample GX→GY with D={GX}.",
+          "actual_product": {
+            "step": [
+              "GX",
+              "GY"
+            ],
+            "D": [
+              "GX"
+            ],
+            "GX_in_D": true,
+            "GY_in_D": false
+          },
+          "native_map": "Restrict the already supplied graph predicates and selected domain to the witness source/result IDs.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-05": {
+      "id": "A2:GTS-05",
+      "native_bearer": "Rules, nested constraints, pre/post-state",
+      "native_outputs": [
+        "Restricted rule/certificate plus progress status"
+      ],
+      "native_mechanism": "Construct or check application conditions and explicit existence obligation",
+      "native_scope": [
+        "PRO-GTS-04"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_05",
+          "source_operation": "Receive the hard-admissible four-state carrier and hard-validity predicate from the constrained typed repair construction.",
+          "actual_product": {
+            "H": [
+              "XX",
+              "XY",
+              "YX",
+              "YY"
+            ],
+            "HardValid": {
+              "XX": true,
+              "XY": true,
+              "YX": true,
+              "YY": true
+            }
+          },
+          "native_map": "The hard predicate and goal are evaluated on the same existing host assignments; no conversion to fault hypotheses is made.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-06": {
+      "id": "A2:GTS-06",
+      "native_bearer": "Candidate match, constraints and strategy",
+      "native_outputs": [
+        "Exact local per-constraint deltas",
+        "Chosen path and endpoint with hard-validity witness",
+        "Complete finite optimum or other certified bound when available",
+        "Context-version and metric-change invalidation conditions"
+      ],
+      "native_mechanism": "Count local repairs and impairments; choose an explicitly specified descent, initial-worsening or global assignment strategy; verify a legal realizing path and distinguish attained score from certified optimum.",
+      "native_scope": [
+        "PRO-GTS-05"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_06",
+          "source_operation": "Receive the actual anchored-base violation scores, identified endpoints and legal move outputs.",
+          "actual_product": {
+            "scores": {
+              "XX": 2,
+              "XY": 3,
+              "YX": 3,
+              "YY": 0
+            },
+            "same_score_endpoints": [
+              "XY",
+              "YX"
+            ]
+          },
+          "native_map": "Every score retains the original host-assignment ID and named objective version. The representation and question choices are explicit existing predicates on that same table.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:GTS-07": {
+      "id": "A2:GTS-07",
+      "native_bearer": "Triple grammar, correspondence, modifications and generated operations",
+      "native_outputs": [
+        "Integrated consistent models and scoped law evidence"
+      ],
+      "native_mechanism": "Generate operations from triple language and check law-specific prerequisites",
+      "native_scope": [
+        "PRO-GTS-06"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_GTS_07",
+          "source_operation": "Receive the typed source←correspondence→target structure and generated-language semantics already defined by PRO-GTS-06.",
+          "actual_product": {
+            "native_structure": "z=(S,C,T)",
+            "source_projection": "piS(z)=S",
+            "target_projection": "qT(z)=T",
+            "language": "L: the admitted triple language"
+          },
+          "native_map": "The projections select existing typed components. They require no invented graph-to-fault or ontology meaning adapter.",
+          "premises": [
+            "Use the exact received carrier, persistent identities, predicate meanings and graph version.",
+            "CMP-01 requires a nonempty carrier and total pi/q on it; independently supplied target arguments remain independently supplied.",
+            "Modeled graph witnesses do not settle an unknown empirical observation or external task adequacy."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:GTS-07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P01": {
+      "id": "A2:DIA-P01",
+      "native_bearer": "Versioned diagnosis problem and each derived candidate",
+      "native_outputs": [
+        "Typed candidate set",
+        "explicit excluded/unrepresented possibilities",
+        "scope of inference"
+      ],
+      "native_mechanism": "Keep the interpretation map from components/modes/observations to formulas and label the inferential result with its version and evidence class.",
+      "native_scope": "Any consumer treats a diagnostic output as evidence for an explanation or action.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P01",
+          "source_operation": "Return model-relative candidate identities and scope for the already enumerated two-gate cases.",
+          "actual_product": {
+            "weak_input0_output1": [
+              "A_failed",
+              "B_failed",
+              "both_failed"
+            ],
+            "strong_input0_output1": [
+              "A_failed",
+              "B_failed"
+            ]
+          },
+          "native_map": {
+            "component_faults_to_hypothesis_ids": {
+              "healthy": [],
+              "A_failed": [
+                "A"
+              ],
+              "B_failed": [
+                "B"
+              ],
+              "both_failed": [
+                "A",
+                "B"
+              ]
+            },
+            "scope": "fixed input0/output1 and chosen fault model"
+          },
+          "premises": [
+            "Normal/abnormal meanings and the observation regime are stipulated, not discovered by factorization.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:DIA-P01",
+          "binding": "Export the typed humid observation set and its difference between original and reconstructed inputs.",
+          "contract": "S12-K13"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P02": {
+      "id": "A2:DIA-P02",
+      "native_bearer": "Admission relation and abnormal-behavior language",
+      "native_outputs": [
+        "Admissible explanations",
+        "declared weak/strong scope",
+        "valid representation of remaining assignments"
+      ],
+      "native_mechanism": "Define satisfaction/explanation formula and full mode assignments; restrict simplifications to the model class whose theorem supports them.",
+      "native_scope": "Fault knowledge is incomplete, models contain explicit fault behavior, or explanatory entailment is claimed.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P02",
+          "source_operation": "Evaluate the supplied weak/strong diagnosis admission criterion; receive its existing all_diagnoses output.",
+          "actual_product": {
+            "weak": [
+              "A_failed",
+              "B_failed",
+              "both_failed"
+            ],
+            "strong": [
+              "A_failed",
+              "B_failed"
+            ]
+          },
+          "native_map": {
+            "identity": {
+              "healthy": [],
+              "A_failed": [
+                "A"
+              ],
+              "B_failed": [
+                "B"
+              ],
+              "both_failed": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          "premises": [
+            "Keep the fixed weak/strong fault law, input0 and stipulated output1; the target does not establish them.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P03": {
+      "id": "A2:DIA-P03",
+      "native_bearer": "Conflict family, minimal diagnosis set and enumeration procedure",
+      "native_outputs": [
+        "Subset-minimal candidates",
+        "coverage status",
+        "conflict evidence"
+      ],
+      "native_mechanism": "Check conflict definition, minimal-hitting-set condition, algorithm version and coverage certificate separately.",
+      "native_scope": "Conflict-based diagnosis computation or claimed complete enumeration.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P03",
+          "source_operation": "Return the existing complete subset-minimal diagnosis output and its declared answer class.",
+          "actual_product": {
+            "returned_H": [
+              "A_failed",
+              "B_failed"
+            ],
+            "answer_class": "all subset-minimal diagnoses of the weak input-0/output-1 problem"
+          },
+          "native_map": {
+            "identity": {
+              "healthy": [],
+              "A_failed": [
+                "A"
+              ],
+              "B_failed": [
+                "B"
+              ],
+              "both_failed": [
+                "A",
+                "B"
+              ]
+            },
+            "coverage": "complete for subset-minimal outputs only"
+          },
+          "premises": [
+            "The accepted finite minimal-output calculation is used; no unreceived enumeration/pruning implementation is validated.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:DIA-P03",
+          "binding": "Export the complete finite root-removal alternatives {b} and {a,c}.",
+          "contract": "S12-K17"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P04": {
+      "id": "A2:DIA-P04",
+      "native_bearer": "Candidate preference and probability claim",
+      "native_outputs": [
+        "Ranked or incomparable alternatives",
+        "probability scope",
+        "sensitivity/unknown status"
+      ],
+      "native_mechanism": "Name the comparator and event; calculate under explicit assumptions; expose omitted mass and sensitivity or retain an unordered set.",
+      "native_scope": "Prioritization, probability claims or decisions among alternatives.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P04",
+          "source_operation": "Return the supplied candidate population and exact posterior ranking question.",
+          "actual_product": {
+            "H": [
+              "AC",
+              "B",
+              "AB",
+              "BC",
+              "ABC"
+            ],
+            "posterior": {
+              "AC": "999/1099",
+              "B": "81/1099",
+              "AB": "9/1099",
+              "BC": "9/1099",
+              "ABC": "1/1099"
+            }
+          },
+          "native_map": {
+            "candidate_id": "concatenated component fault IDs A,B,C; no hypothesis substitution"
+          },
+          "premises": [
+            "The supplied priors/likelihoods, exact normalization and candidate denominator are fixed.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:DIA-P04",
+          "binding": "Export the two different posteriors together with their exact one-event versus independent-event hypotheses.",
+          "contract": "S12-K19"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A2:DIA-P04",
+          "binding": "Export the two different posteriors together with their exact one-event versus independent-event hypotheses.",
+          "contract": "S12-K19"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P05": {
+      "id": "A2:DIA-P05",
+      "native_bearer": "Observation acquisition model and model-revision alternatives",
+      "native_outputs": [
+        "Extended candidate space",
+        "qualified exclusions",
+        "retest or revision request"
+      ],
+      "native_mechanism": "Represent error mechanisms or distributions with provenance, obtain independent checks where valuable, and recompute all dependent results when evidence changes.",
+      "native_scope": "Uncertain, conflicting, uncalibrated or OOD-sensitive observations.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P05",
+          "source_operation": "Return the existing trusted/revisable-sensor minimal explanation alternatives.",
+          "actual_product": {
+            "trusted_H": [
+              "A",
+              "B"
+            ],
+            "revisable_H": [
+              "A",
+              "B",
+              "S"
+            ],
+            "stipulated_actual_fault": "S",
+            "truth_in_trusted_H": false,
+            "truth_in_revisable_H": true
+          },
+          "native_map": {
+            "A": "faulty first component",
+            "B": "faulty second component",
+            "S": "revisable sensor-fault alternative in the existing case"
+          },
+          "premises": [
+            "Use the existing case's sensor-error semantics and minimal answer class; S is stipulated, not discovered from a live device.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:DIA-P05",
+          "binding": "Export the shared-event model and the request for an actually new observation if further corroboration is required.",
+          "contract": "S12-K19"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:DIA-P05",
+          "binding": "Export the live model/transformation-error alternative for the contradictory reconstructed observation.",
+          "contract": "S12-K13"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A2:DIA-P05",
+          "binding": "Export the shared-event model and the request for an actually new observation if further corroboration is required.",
+          "contract": "S12-K19"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P06": {
+      "id": "A2:DIA-P06",
+      "native_bearer": "Sequential query and answer-induced update",
+      "native_outputs": [
+        "Candidate partition",
+        "licensed exclusions",
+        "next query or unresolved status"
+      ],
+      "native_mechanism": "Construct and validate the candidate partition; receive answer with its intended reference and reliability; update only licensed exclusions.",
+      "native_scope": "Sequential measurement or expert question selection.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P06",
+          "source_operation": "Return the existing typed deterministic is_both query and its exact yes-set.",
+          "actual_product": {
+            "query_id": "is_both",
+            "yes": [
+              "both_failed"
+            ],
+            "no": [
+              "healthy",
+              "A_failed",
+              "B_failed"
+            ]
+          },
+          "native_map": {
+            "query_to_q": "q(h)=true iff h is both_failed; Boolean fault_A and fault_B"
+          },
+          "premises": [
+            "The finite fixture's oracle predicts a total deterministic correct Boolean answer.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P07": {
+      "id": "A2:DIA-P07",
+      "native_bearer": "Inquiry/repair policy",
+      "native_outputs": [
+        "Worthwhile inquiry",
+        "defer/act/stop decision",
+        "explicit unknown economic value"
+      ],
+      "native_mechanism": "Compare expected/ordinal decision consequences before and after available queries; stop when no justified improvement exceeds cost or a common acceptable action exists.",
+      "native_scope": "Queries or repairs have material differential consequences.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P07",
+          "source_operation": "Receive the existing EX-C02/EX-V2-Q01 requested output: exact identification of the modeled hypothesis.",
+          "actual_product": {
+            "required_question": "q(h)=h",
+            "question_values": {
+              "healthy": "healthy",
+              "A_failed": "A_failed",
+              "B_failed": "B_failed",
+              "both_failed": "both_failed"
+            }
+          },
+          "native_map": {
+            "hypothesis_id_to_required_answer": "identity on healthy,A_failed,B_failed,both_failed"
+          },
+          "premises": [
+            "The information need is independently stipulated as exact modeled identity.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P07",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P08": {
+      "id": "A2:DIA-P08",
+      "native_bearer": "Search implementation/run and result class",
+      "native_outputs": [
+        "Appropriate computation mode",
+        "resource-qualified result",
+        "partial/complete status"
+      ],
+      "native_mechanism": "Match theorem premises to parameters; expose retained structures and coverage; select a solver/baseline for the needed guarantee.",
+      "native_scope": "Large or hard diagnosis search and any resource guarantee.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P08",
+          "source_operation": "Return the existing finite output receipt with population and complete-for-minimal-answer-class status.",
+          "actual_product": {
+            "H": [
+              "A_failed",
+              "B_failed"
+            ],
+            "coverage": "complete subset-minimal output; not all compatible weak assignments"
+          },
+          "native_map": {
+            "population_receipt_to_H": "use returned IDs exactly, preserving its declared answer-class qualifier"
+          },
+          "premises": [
+            "Preserved finite output receipt only; no new solver memory bound or algorithm guarantee.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P08",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P09": {
+      "id": "A2:DIA-P09",
+      "native_bearer": "Temporal fault hypothesis and trace",
+      "native_outputs": [
+        "Temporal candidate set",
+        "qualified exoneration",
+        "new discriminating condition"
+      ],
+      "native_mechanism": "Index faults/observations by run and interval; represent manifestation/state where material; select activating or intermediate observations.",
+      "native_scope": "Intermittent behavior, hidden faults, repeated tests or dynamic systems.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P09",
+          "source_operation": "Return the existing distinction between a modeled fault condition and its observation-scoped manifestation in STRONG-0.",
+          "actual_product": {
+            "H": [
+              "healthy",
+              "both_failed"
+            ],
+            "observed_final_value": {
+              "healthy": 0,
+              "both_failed": 0
+            },
+            "condition_question": {
+              "healthy": false,
+              "both_failed": true
+            }
+          },
+          "native_map": {
+            "run_scope": "fixed input0, normal NOT gates, faulty buffer gates; condition=both_failed, observation=final output0"
+          },
+          "premises": [
+            "Only one stipulated activation/run is compared; no time-series model is invented.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C05",
+          "source": "A2:DIA-P09",
+          "binding": "Export the humid condition whose outcome cannot be inferred from dry behavior.",
+          "contract": "S12-K13"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P09",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P10": {
+      "id": "A2:DIA-P10",
+      "native_bearer": "Repair/revision and its postconditions",
+      "native_outputs": [
+        "Concrete correction design",
+        "outcome assessment",
+        "representation refinement or unresolved result"
+      ],
+      "native_mechanism": "Map each available action to predicted outcomes under relevant alternatives; retain requirements; verify postrepair observations and reopen model if outcomes disagree.",
+      "native_scope": "Diagnosis is consumed by intervention, knowledge revision or design improvement.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P10",
+          "source_operation": "Receive the already proposed intermediate-wire representation change in report03 section11.",
+          "actual_product": {
+            "candidate_view": "intermediate output of first gate under input0",
+            "predicted_values": {
+              "healthy": 1,
+              "both_failed": 0
+            }
+          },
+          "native_map": {
+            "first_gate_prediction": "normal NOT(0)=1; abnormal buffer(0)=0 under the preserved strong model"
+          },
+          "premises": [
+            "The predicted intermediate values come from the fixed strong model and supplied proposal.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:DIA-P10",
+          "binding": "Export those alternatives as current-interpretation correction designs with outcome status unobserved.",
+          "contract": "S12-K17"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P10",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P11": {
+      "id": "A2:DIA-P11",
+      "native_bearer": [
+        "Conflict family, probabilistic assumptions, approximation procedure and requested component-level output"
+      ],
+      "native_outputs": [
+        "Approximate component ranking with unresolved calibration/guarantees",
+        "Different output contract from joint diagnosis"
+      ],
+      "native_mechanism": "Request a component-level output and process conflict structure directly; validate the chosen fidelity rather than assume all-diagnosis enumeration.",
+      "native_scope": [
+        "Inspection ordering or component suspicion is sufficient for the consumer"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P11",
+          "source_operation": "Receive the already supplied component-output counterexample, including posterior support and marginal summary.",
+          "actual_product": {
+            "source_case": "DIA-SCASE-01",
+            "support_H": [
+              "a",
+              "b"
+            ],
+            "supplied_marginals": {
+              "a": 0.6,
+              "b": 0.4
+            },
+            "joint_probability_of_top_two": 0,
+            "same_information_summary_exact_identity": {
+              "status": "FAIL",
+              "fiber_constant": false,
+              "domain": [
+                "a",
+                "b"
+              ],
+              "projection": {
+                "a": "{\"a\": 0.6, \"b\": 0.4}",
+                "b": "{\"a\": 0.6, \"b\": 0.4}"
+              },
+              "question": {
+                "a": "a",
+                "b": "b"
+              },
+              "fibers": {
+                "{\"a\": 0.6, \"b\": 0.4}": [
+                  "a",
+                  "b"
+                ]
+              },
+              "lost_pairs": [
+                [
+                  "a",
+                  "b"
+                ]
+              ],
+              "reduced_answers": null
+            },
+            "same_information_summary_inspection_first": {
+              "status": "PASS",
+              "fiber_constant": true,
+              "domain": [
+                "a",
+                "b"
+              ],
+              "projection": {
+                "a": "{\"a\": 0.6, \"b\": 0.4}",
+                "b": "{\"a\": 0.6, \"b\": 0.4}"
+              },
+              "question": {
+                "a": "a",
+                "b": "a"
+              },
+              "fibers": {
+                "{\"a\": 0.6, \"b\": 0.4}": [
+                  "a",
+                  "b"
+                ]
+              },
+              "lost_pairs": [],
+              "reduced_answers": {
+                "{\"a\": 0.6, \"b\": 0.4}": "a"
+              }
+            },
+            "boundary": "Given the same stipulated uncertain-information state, its suspicion ranking does not identify the realized joint fault. No claim about the unread estimator or an arbitrary probability-preserving projection."
+          },
+          "native_map": {
+            "support_state_ids": {
+              "a": [
+                "a"
+              ],
+              "b": [
+                "b"
+              ]
+            },
+            "summary_to_pi": "the same given suspicion information is available in either possible realized state"
+          },
+          "premises": [
+            "Only the finite output-contract example is used, not a source estimator implementation.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P11",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P12": {
+      "id": "A2:DIA-P12",
+      "native_bearer": [
+        "Modeled circuit/network, observation regime and virtual perturbation procedure",
+        "Search/traversal implementation and runtime"
+      ],
+      "native_outputs": [
+        "Conditionally reduced suspect population, with pruning soundness unresolved",
+        "Traversal result and declared resource/completeness status"
+      ],
+      "native_mechanism": "Compare virtual key-node flips with expected modeled observations, separately manage traversal with an explicit iterative structure; receive each mechanism’s conditions.",
+      "native_scope": [
+        "Agreement observations can conceal relevant faults under the modeled activation semantics",
+        "Observed or predictable recursive-stack limitation"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P12",
+          "source_operation": "Return the accepted normality-boundary counterexample explicitly attached to DIA-P12, not a virtual-suspect algorithm result.",
+          "actual_product": {
+            "adverse_witness_id": "DIA-CASE-STRONG-0",
+            "H": [
+              "healthy",
+              "both_failed"
+            ],
+            "final_output": {
+              "healthy": 0,
+              "both_failed": 0
+            },
+            "normal_law": "NOT",
+            "abnormal_law": "buffer",
+            "input": 0
+          },
+          "native_map": {
+            "branch_type": "AlreadySuppliedNormalityBoundaryWitness",
+            "identity": {
+              "healthy": [],
+              "A_failed": [
+                "A"
+              ],
+              "B_failed": [
+                "B"
+              ],
+              "both_failed": [
+                "A",
+                "B"
+              ]
+            },
+            "pi": "final output",
+            "q": "is_both"
+          },
+          "premises": [
+            "Use the explicitly supplied two-gate strong law and single observation regime.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P12",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:DIA-P13": {
+      "id": "A2:DIA-P13",
+      "native_bearer": [
+        "Simulator/data source, learned discretizer or representation, training distribution, generated model and reasoner",
+        "Cache key, cached result, diagnostic context and computation"
+      ],
+      "native_outputs": [
+        "Learned diagnostic representation with unresolved external efficacy",
+        "Reused/new diagnosis with result and context provenance"
+      ],
+      "native_mechanism": "Use an explicit observation-to-symbol model and compare against an equal-information discretization; memoize only within a declared result-equivalence context and recompute misses/invalidations.",
+      "native_scope": [
+        "Observation-to-symbol mapping is difficult or richer observations could add diagnostic distinctions",
+        "Repeated observations under stable or version-qualified diagnostic contexts"
+      ],
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_DIA_P13",
+          "source_operation": "Return the supplied same-observation, changed-model diagnostic outputs from DIA-SCASE-02.",
+          "actual_product": {
+            "v1": {
+              "observation": 1,
+              "diagnosis": [
+                "a"
+              ]
+            },
+            "v2": {
+              "observation": 1,
+              "diagnosis": [
+                "b"
+              ]
+            }
+          },
+          "native_map": {
+            "carrier": "two exact model versions paired with the same observation",
+            "pi": "observation-only key",
+            "q": "version-relative returned diagnosis"
+          },
+          "premises": [
+            "Use a fixed deterministic result contract for each given model version.",
+            "Use the stated finite model/version and exact component identities.",
+            "The theorem/calculation is model-relative; completeness for external reality and external action adequacy are not established."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:DIA-P13",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-01": {
+      "id": "A2:CMP-01",
+      "native_bearer": "A question q, modeled hypothesis set H and representation map π",
+      "native_outputs": [
+        "Question-sufficiency verdict",
+        "Lost distinctions",
+        "Candidate refinement"
+      ],
+      "native_mechanism": "Receive the actual nonempty H, representation pi and required question q, preserving their identities and interpretations; check q-constancy in pi-fibers or return exact lost distinctions. A source can materially supply one argument, a counterexample, or an interpretation/evidence-status constraint while the other premises remain independent. A parametric positional mapping can establish a conditional criterion without fabricating a finite-instance verdict.",
+      "native_scope": "Total maps on nonempty H; finite execution in EX-C01, elementary proof for arbitrary sets. No claim that H is empirically complete.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:CMP-01",
+          "binding": "Export the fiber counterexample to factorization under pi0 and the finite success under pi1.",
+          "contract": "S12-K02"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C08",
+          "source": "A2:CMP-01",
+          "binding": "Export the fact that injectivity preserves mathematical determinacy while available decoding remains separate.",
+          "contract": "S12-K07"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-01",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-02": {
+      "id": "A2:CMP-02",
+      "native_bearer": "Live hypotheses, action menu and per-hypothesis acceptability relation",
+      "native_outputs": [
+        "Common actions",
+        "No-common-action witness within menu"
+      ],
+      "native_mechanism": "Receive the exact nonempty candidate denominator under its declared coverage and action profile. With a supplied complete action menu for every candidate, intersect identical ground actions with the required class. Receive context extents, compatible graph completions and finite relational-attribute extents on their existing graph identities. A known empty menu yields an exact empty intersection; a missing menu leaves the exact answer incomplete. Independently supplied enabling/transition meanings can return a scoped necessity bound, modeled successor row or relation input to a source receiver.",
+      "native_scope": "Modeled action acceptability is explicit and H nonempty; external safety, feasibility and authorization are separately assessed.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_CMP_02",
+          "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+          "actual_product": {
+            "description": "On H={A_failed,B_failed}, the actual Safe menus are {pause,repair_A} and {pause,repair_B}; their common action is pause, and excluding pause leaves no common action.",
+            "source_native_branch": "On H={A_failed,B_failed}, the actual Safe menus are {pause,repair_A} and {pause,repair_B}; their common action is pause, and excluding pause leaves no common action.",
+            "construction_ids": [
+              "OP11"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the same named fault states; pi is the existing fault alarm. The source's acceptable-action predicate q_pause is true on both states; the full menu question has different values.",
+          "premises": [
+            "H is nonempty and both strong-case menus are complete as supplied.",
+            "The weak population adds both_failed whose Safe menu is absent; that branch remains INCOMPLETE/UNKNOWN.",
+            "A factorization theorem does not supply action safety or authority."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-02",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-03": {
+      "id": "A2:CMP-03",
+      "native_bearer": "A task, information-equivalent representations and alternative mechanism configurations",
+      "native_outputs": [
+        "Sufficient configuration",
+        "Necessity counterexample",
+        "Unmeasured burden dimensions"
+      ],
+      "native_mechanism": "Compare output sets under the same information and task; remove machinery while retaining the required semantic inputs; separate representation reduction from information deletion.",
+      "native_scope": "EX-C04 finite design space and equivalent table semantics; does not establish universal table sufficiency.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_CMP_03",
+          "source_operation": "Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit.",
+          "actual_product": {
+            "description": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+            "source_native_branch": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+            "construction_ids": [
+              "OP12"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the eight actual design choices; pi_full is the existing model, pi_table the exact choice tuple, and pi_omit drops monitor mode. q is the already supplied meets_task assessment.",
+          "premises": [
+            "Same information and outcome definitions are held fixed.",
+            "Human cost, runtime, external effectiveness and other tasks remain independent."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C04",
+          "source": "A2:CMP-03",
+          "binding": "Export a sufficient direct tagged table/representation for the same approval question.",
+          "contract": "S12-K22"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C06",
+          "source": "A2:CMP-03",
+          "binding": "Export a sufficient direct tagged table/representation for the same approval question.",
+          "contract": "S12-K22"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-03",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-04": {
+      "id": "A2:CMP-04",
+      "native_bearer": "Constraints and their joint interpretation over one configuration space",
+      "native_outputs": [
+        "Joint witness or bounded inconsistency",
+        "Alternative revisions"
+      ],
+      "native_mechanism": "Construct a joint assignment, or retain a contradictory subset and revise the objective/assumptions explicitly.",
+      "native_scope": "Ordinary simultaneous constraint satisfaction; executed binary example has three variables and three constraints.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_CMP_04",
+          "source_operation": "Conjoin requirements on one common assignment and return a joint witness or the actual conflicting subset; pairwise witnesses do not suffice.",
+          "actual_product": {
+            "description": "The existing shared x,y,z constraints x=y, y=z, x!=z, with witnesses for each pair and no joint witness among the eight assignments.",
+            "source_native_branch": "The existing shared x,y,z constraints x=y, y=z, x!=z, with witnesses for each pair and no joint witness among the eight assignments.",
+            "construction_ids": [
+              "OP13"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "H={0,1}^3 on the same named variables, pi(x,y,z)=(x,y); q_one=[y=z], q_joint=[x=y and y=z and x!=z]. These are explicitly defined receiver questions over the supplied constraint semantics.",
+          "premises": [
+            "Variables and constraints retain one shared interpretation.",
+            "The eight-assignment calculation is the existing finite case, not a domain-specific impossibility theorem."
+          ]
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-04",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-05": {
+      "id": "A2:CMP-05",
+      "native_bearer": "Evidence and derivation dependencies across context, ontology and diagnostic predictions",
+      "native_outputs": [
+        "Dependence graph",
+        "Unconfirmed premises",
+        "Candidate new observation"
+      ],
+      "native_mechanism": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+      "native_scope": "Claims of added evidential warrant across representations sharing premises; no statistical independence model is inferred from different tools or conversations.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_CMP_05",
+          "source_operation": "Trace named derivation/premise links and distinguish derived modeled data from independently observed evidence.",
+          "actual_product": {
+            "description": "The actual K1 context is the shared premise of the DG/CDUB answers and their agreement. The new u_abc row is a stipulated context delta. The source dependency operation distinguishes those derived/constructed outputs from independent empirical observations.",
+            "source_native_branch": "The actual K1 context is the shared premise of the DG/CDUB answers and their agreement. The new u_abc row is a stipulated context delta. The source dependency operation distinguishes those derived/constructed outputs from independent empirical observations.",
+            "construction_ids": [
+              "OP14",
+              "OP02"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Trace the named context -> basis/answer -> factorization derivations with exact source identities. CMP-01 receives the dependency result at its explicit 'External interpretation if applied' input, not by retyping it as H/pi/q.",
+          "premises": [
+            "The premise ledger is complete for the specifically named derivations.",
+            "World adequacy, any independently observed rows and their provenance remain separately supplied.",
+            "No general claim that all different evidence is dependent is made."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C03",
+          "source": "A2:CMP-05",
+          "binding": "Export the actual dependency graph with one root and two display descendants.",
+          "contract": "S12-K19"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C07",
+          "source": "A2:CMP-05",
+          "binding": "Export the actual dependency graph with one root and two display descendants.",
+          "contract": "S12-K19"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-05",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    },
+    "A2:CMP-06": {
+      "id": "A2:CMP-06",
+      "native_bearer": "An iterative context/commitment/hypothesis model with typed questions and versioned answers",
+      "native_outputs": [
+        "Refined candidate abstraction",
+        "Revision trace",
+        "Unresolved net benefit"
+      ],
+      "native_mechanism": "Maintain a warranted theory and observed context; generate a theory-closed unanswered implication; receive an admissible answer/counterexample or preserve unknown; apply a specified versioned edit; re-evaluate affected consequences; compile only supplied predicate meanings into the receiving operation.",
+      "native_scope": "Explicit oracle and interpretation bridge; negative or unknown answers retain their actual epistemic meaning.",
+      "actual_inventory_bindings": [
+        {
+          "inventory_id": "QF01_PRODUCER_CMP_06",
+          "source_operation": "Perform the explicit typed question/answer/counterexample update on the versioned context and hypothesis set, with unknown and candidate status retained.",
+          "actual_product": {
+            "description": "The actual u_abc row edit, invalidated abc=>d rule and changed closure answers on ac,bc,abc; the current old/new context identity is explicit.",
+            "source_native_branch": "The actual u_abc row edit, invalidated abc=>d rule and changed closure answers on ac,bc,abc; the current old/new context identity is explicit.",
+            "construction_ids": [
+              "OP02"
+            ],
+            "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+          },
+          "native_map": "Identity on the original sixteen attribute seeds; pi is the previously cached closure value and q is the actual updated closure. The bit X subset {a,b,c} uses the received row, not a learned predicate.",
+          "premises": [
+            "The fixed language and exact add-row operation remain unchanged.",
+            "A field observation, human expert, changed meanings and lifecycle burden require separate receiving."
+          ]
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C01",
+          "source": "A2:CMP-06",
+          "binding": "Export the attributed fixed-language refinement question and current example/unknown state.",
+          "contract": "S12-K10"
+        },
+        {
+          "inventory_id": "QF01_INVENTORY_S12-C02",
+          "source": "A2:CMP-06",
+          "binding": "Export the attributed fixed-language refinement question and current example/unknown state.",
+          "contract": "S12-K10"
+        }
+      ],
+      "full_native_record_ref": "INPUTS.json#/native_records/A2:CMP-06",
+      "source_receipts": {
+        "path": "scientific-core/corrections/qf01/operand-inventory.json",
+        "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588"
+      }
+    }
+  }
+}

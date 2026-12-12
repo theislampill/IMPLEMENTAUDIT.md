@@ -1,0 +1,33 @@
+{
+  "id": "A1-ORACLE-SCOPE-CLARIFICATION-01",
+  "date": "2026-12-06",
+  "kind": "Targeted author evidence-scope clarification; no new inquiry or added experiment",
+  "reason": "Independent of the screening decision is not an independently implemented query oracle. Conservative fallback policy also does not imply execution of unknown operations by the finite fixture mutator.",
+  "changed_paths": [
+    "research/integration/COMPOSITE-CLAIMS.json",
+    "research/integration/build_composite_claims.py",
+    "research/integration/INTERNAL-SYNTHESIS.md",
+    "research/probes/METHOD-AND-FINDINGS.md",
+    "research/probes/run_discriminators.py",
+    "research/probes/RESULTS.json"
+  ],
+  "before_sha256": {
+    "research/integration/COMPOSITE-CLAIMS.json": "4128c3869a5a8fd719c299e73e3a38d37e73e3b0c77406591365b58a0f48b321",
+    "research/integration/build_composite_claims.py": "99d60a0108a6928bc45283fddffcf530c13b958a8839965c48060ecc7d719e74",
+    "research/integration/INTERNAL-SYNTHESIS.md": "040a38ec1063a48476ce1a69ec185288c4bf7b9486e4ecccd731811b5d12ec0b",
+    "research/probes/METHOD-AND-FINDINGS.md": "885888dabc00363e8c0fc54a0d6acefac806d5e86b5776a569fc232cc9b6adbc",
+    "research/probes/run_discriminators.py": "c580ba4318f1df2de4b84ce886b9ecf886e35cd4f72163faf26385ac4eaa85bf",
+    "research/probes/RESULTS.json": "b05d26bfc82ea17e23bb3784503d66debfc5d0e3ddc560f08550eef7d0ea4bc1"
+  },
+  "after_sha256": {
+    "research/integration/COMPOSITE-CLAIMS.json": "6ad6063caa1689d8df486204e6b0254f85e517877afdd3d0a6d975d2fbebfb83",
+    "research/integration/build_composite_claims.py": "f78a521af714da6b89400dc92c381cd55ce1c51178641079240ef0e3ef1bf53b",
+    "research/integration/INTERNAL-SYNTHESIS.md": "8e4a6a7e15f05d3f7c51f69e29fde7e1950e3d1173abc77d4e0b1c029767ac75",
+    "research/probes/METHOD-AND-FINDINGS.md": "d65231c0f59e9e00adc245dba6d0973a732268acac1acf3d95ac30344c920309",
+    "research/probes/run_discriminators.py": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+    "research/probes/RESULTS.json": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+  },
+  "observed_results_unchanged_except_limits": true,
+  "preserved": "All finite inputs, all outputs/numbers,9-edit domain, claim IDs, relation judgments and empirical ceilings unchanged. Existing diagnostic snapshots remain exact historical inputs.",
+  "final_independent_qualification": "PENDING"
+}

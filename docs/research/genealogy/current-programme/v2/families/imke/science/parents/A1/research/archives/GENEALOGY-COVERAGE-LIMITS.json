@@ -1,0 +1,636 @@
+{
+  "schema_version": "1.0",
+  "genealogy": [
+    {
+      "id": "GEN-AR-01",
+      "from": "Muller/Feith/Fruin1898 manual",
+      "to": "Jenkinson1922 manual",
+      "type": "DOCUMENTED_RECEPTION",
+      "evidence": "Jenkinson names/cites Dutch authors repeatedly, including preface and §§1/19/29 references.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-22"
+      ],
+      "confidence": "High that Jenkinson directly engaged this predecessor; low/limited for reconstructing exact original propositions not read.",
+      "limit": "Original Dutch/1940translation not received; no priority claim beyond documented citation.",
+      "property_ids": [
+        "AR-01"
+      ]
+    },
+    {
+      "id": "GEN-AR-02",
+      "from": "Custody/administrative archive theory",
+      "to": "Jenkinson1922 impartiality/authenticity/selection doctrine",
+      "type": "PRIMARY_HISTORICAL_POSITION",
+      "evidence": "Printed pp.11–13 and128–129 specify administrative creation/custody and selector competence.",
+      "source_ids": [
+        "SRC-AR-01"
+      ],
+      "confidence": "Direct bounded text",
+      "limit": "His own warning about misleading receipt rolls constrains simplistic truth reading; not universal empirical validation.",
+      "property_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-03"
+      ]
+    },
+    {
+      "id": "GEN-AR-03",
+      "from": "Jenkinson and inherited custody-centered archive definition",
+      "to": "Schellenberg1956 value-based public-record appraisal",
+      "type": "DOCUMENTED_DISAGREEMENT_AND_REFORMULATION",
+      "evidence": "NARA official text develops primary/secondary/evidential/informational distinctions and costs in relation to inherited archive concepts.",
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-02"
+      ],
+      "confidence": "Direct primary rival positions; exact long historical influence chain not exhaustively reconstructed.",
+      "limit": "Not a linear replacement everywhere; institutions/mandates differ.",
+      "property_ids": [
+        "AR-03"
+      ]
+    },
+    {
+      "id": "GEN-AR-04",
+      "from": "Diplomatics and record theory",
+      "to": "Duranti1995/InterPARES authenticity framework",
+      "type": "EXPLICIT_DISCIPLINARY_IMPORT_AND_DEVELOPMENT",
+      "evidence": "Duranti applies documentary form/creation/transmission distinctions; InterPARES operationalizes identity/integrity and preservation requirements.",
+      "source_ids": [
+        "SRC-AR-03",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-16"
+      ],
+      "confidence": "Direct primary conceptual trajectory",
+      "limit": "Historical medieval accounts not independently verified; same project family is dependent support.",
+      "property_ids": [
+        "AR-01",
+        "AR-02",
+        "AR-07",
+        "AR-12"
+      ]
+    },
+    {
+      "id": "GEN-AR-05",
+      "from": "Giddens structuration theory; Australian recordkeeping discussions including McKemmish",
+      "to": "Upward1996/1997 continuum model",
+      "type": "DOCUMENTED_THEORETICAL_IMPORT",
+      "evidence": "Upward explicitly invokes structuration and earlier recordkeeping discussion; PartTwo names the theoretical programme.",
+      "source_ids": [
+        "SRC-AR-06",
+        "SRC-AR-07"
+      ],
+      "confidence": "High for author-declared import",
+      "limit": "Giddens originals not independently studied in this constituent; no claim that archival model verifies general social theory.",
+      "property_ids": [
+        "AR-05",
+        "AR-10"
+      ]
+    },
+    {
+      "id": "GEN-AR-06",
+      "from": "Booms1971address/1972German article",
+      "to": "1987English archival reception",
+      "type": "TRANSLATION_AND_RECEPTION",
+      "evidence": "Translator introduction identifies original and historical context; inspected conclusion articulates societal-value appraisal.",
+      "source_ids": [
+        "SRC-AR-09"
+      ],
+      "confidence": "Direct translation provenance",
+      "limit": "One work across languages, not replication; no original-German textual comparison.",
+      "property_ids": [
+        "AR-03",
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-07",
+      "from": "Cook/LAC functional-contextual appraisal",
+      "to": "LAC macroappraisal implementation1991–2001 and current institutional account",
+      "type": "DOCUMENTED_INSTITUTIONAL_DEVELOPMENT",
+      "evidence": "Official LAC methodology history identifies dates/principal contribution and context/function emphasis.",
+      "source_ids": [
+        "SRC-AR-08",
+        "SRC-AR-23"
+      ],
+      "confidence": "High for institutional account",
+      "limit": "Cook1997full text unavailable and2005only abstract/selected reception; no comprehensive original history or controlled effect.",
+      "property_ids": [
+        "AR-03",
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-08",
+      "from": "Cross-institutional documentation problem",
+      "to": "Samuels1986documentation strategy",
+      "type": "PRIMARY_CONSTRUCTIVE_REFORMULATION",
+      "evidence": "Original article scopes a coordinated subject-oriented strategy with maintained institutional responsibilities and resource limits.",
+      "source_ids": [
+        "SRC-AR-10"
+      ],
+      "confidence": "Selected direct primary argument",
+      "limit": "Does not identify one universal origin of documentation strategy; no all-institution efficacy claim.",
+      "property_ids": [
+        "AR-03",
+        "AR-05",
+        "AR-10"
+      ]
+    },
+    {
+      "id": "GEN-AR-09",
+      "from": "Critical classification scholarship including Bowker/Star and archival critiques",
+      "to": "Duff/Harris2002 accountable description",
+      "type": "DOCUMENTED_IMPORT_AND_SYNTHESIS",
+      "evidence": "Original author text cites classification critiques and archival theorists while arguing that description constructs meanings.",
+      "source_ids": [
+        "SRC-AR-11"
+      ],
+      "confidence": "Direct selected text and references",
+      "limit": "Cited source corpus not separately studied; similar vocabulary alone would not prove influence.",
+      "property_ids": [
+        "AR-04",
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-10",
+      "from": "Feminist ethics of care and human-rights archival discourse",
+      "to": "Caswell/Cifor2016 radical empathy",
+      "type": "EXPLICIT_NORMATIVE_THEORETICAL_IMPORT",
+      "evidence": "Original paper articulates creators/subjects/users/communities relationships and limits of projection/paternalism.",
+      "source_ids": [
+        "SRC-AR-12"
+      ],
+      "confidence": "Direct theoretical argument",
+      "limit": "No statistical prediction or universal ethical procedure derived.",
+      "property_ids": [
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-11",
+      "from": "Aboriginal and Torres Strait Islander protocols",
+      "to": "First Archivists Circle2006/2007Native American archival protocols",
+      "type": "DOCUMENTED_AUTHORIZED_ADAPTATION",
+      "evidence": "Protocol acknowledges permission to draw on language and ideas of the earlier network's protocols, plus local Native/non-Native coauthorship.",
+      "source_ids": [
+        "SRC-AR-19"
+      ],
+      "confidence": "Direct acknowledgement",
+      "limit": "Earlier full protocol not substantively read; North American text requires local adaptation and does not speak for all Indigenous communities.",
+      "property_ids": [
+        "AR-03",
+        "AR-04",
+        "AR-10",
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-12",
+      "from": "ICA descriptive standards and expanded-provenance debates",
+      "to": "RiC-CM1.0/1.0.1",
+      "type": "DOCUMENTED_STANDARD_EVOLUTION",
+      "evidence": "RiC §§1.5–1.6 describe retaining original provenance facets while accommodating dynamic multiple contexts and prior standards.",
+      "source_ids": [
+        "SRC-AR-14",
+        "SRC-AR-24"
+      ],
+      "confidence": "Direct normative source",
+      "limit": "Model's account is not an independent causal history of every archival tradition.",
+      "property_ids": [
+        "AR-01",
+        "AR-04",
+        "AR-11"
+      ]
+    },
+    {
+      "id": "GEN-AR-13",
+      "from": "Graph/RDF representation technologies",
+      "to": "RiC-O implementation of RiC conceptual model",
+      "type": "DOCUMENTED_TECHNICAL_IMPORT",
+      "evidence": "RiC-CM§1.5.2 explains graph representation; RiC-O introductory metadata identifies RDF/OWL implementation and compatibility.",
+      "source_ids": [
+        "SRC-AR-14",
+        "SRC-AR-15"
+      ],
+      "confidence": "Direct source statement",
+      "limit": "No ontology execution validated, no claim that all archival meanings can be formalized, no extra discipline membership from using a technology.",
+      "property_ids": [
+        "AR-04"
+      ]
+    },
+    {
+      "id": "GEN-AR-14",
+      "from": "OAIS representation-information model",
+      "to": "Question-relative compact-preservation discriminator in this inquiry",
+      "type": "AUTHOR_ANALYTICAL_CONNECTION_NOT_HISTORICAL_INFLUENCE",
+      "evidence": "We connect objective/community-relative intelligibility with a finite projection collision to explain economical preservation limits.",
+      "source_ids": [
+        "SRC-AR-13",
+        "SRC-AR-02"
+      ],
+      "confidence": "Transparent present analysis",
+      "limit": "No claim OAIS originated query determinacy or that archival model proves a novel compression theorem.",
+      "property_ids": [
+        "AR-06",
+        "AR-09"
+      ]
+    },
+    {
+      "id": "GEN-AR-15",
+      "from": "RiC instantiation distinction and InterPARES bounded variability",
+      "to": "Dynamic-record identity in this inquiry",
+      "type": "CONCEPTUAL_COMPARISON_WITH_SHARED_PROBLEM",
+      "evidence": "Both address records across multiple representations or changing presentations.",
+      "source_ids": [
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "confidence": "High for conceptual comparison",
+      "limit": "Do not infer direct intellectual influence between these two exact texts from similarity without explicit citation.",
+      "property_ids": [
+        "AR-01",
+        "AR-07",
+        "AR-12"
+      ]
+    }
+  ],
+  "branch_coverage": [
+    {
+      "id": "BR-AR-01",
+      "question": "What makes a record and a coherent archival grouping?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "claims": [
+        "AR-01",
+        "AR-12"
+      ],
+      "rivals_examined": "Original order/fonds; diplomatic activity/bond; multiple contextual relations and record/instantiation distinction",
+      "finding": "Activity and relation context matter; one physical arrangement or hash is insufficient. Definitions and identity perspectives vary.",
+      "remaining": "Original Dutch manual and full1997archival bond unreceived; exact original wording/history beyond cited evidence limited.",
+      "next_useful_inquiry": "Authorized original/translation retrieval could deepen textual genealogy; no current central property rests solely on unread original.",
+      "stop_reason": "Primary originals and current normative model resolve commissioned mechanisms and meaningful rival scopes; further source recovery presently changes historical depth rather than this bounded conclusion.",
+      "reopen": "An exact historical priority/quotation or contested original doctrine becomes load-bearing."
+    },
+    {
+      "id": "BR-AR-02",
+      "question": "Which record properties justify which claims?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "claims": [
+        "AR-02",
+        "AR-08"
+      ],
+      "rivals_examined": "Custody, creation reliability, identity/integrity, fixity, usability and external factual truth",
+      "finding": "Distinct quality/use criteria; authentic error useful for historical/diagnostic questions.",
+      "remaining": "No universal quantitative reliability/authenticity score validated.",
+      "next_useful_inquiry": "A concrete receiving decision and suitable independent factual instrument would permit empirical assessment.",
+      "stop_reason": "Definitions, strong contrary passage and explicit counterexamples discriminate conflations; generic more-citation search would not determine task-specific truth.",
+      "reopen": "Changed quality definition, record role or proposed current use."
+    },
+    {
+      "id": "BR-AR-03",
+      "question": "What should be preserved?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-01",
+        "SRC-AR-02",
+        "SRC-AR-08",
+        "SRC-AR-09",
+        "SRC-AR-10",
+        "SRC-AR-12",
+        "SRC-AR-17",
+        "SRC-AR-19",
+        "SRC-AR-23"
+      ],
+      "claims": [
+        "AR-03",
+        "AR-11"
+      ],
+      "rivals_examined": "Creator competence, evidential/informational value, functional macroappraisal, societal appraisal, documentation strategy, community responsibilities",
+      "finding": "Selection shapes evidence under uncertain future use and costs; no universal keep-all or optimal score.",
+      "remaining": "Cook1997full unavailable; Cook2005bounded; no original German Booms. Finnish study cannot observe disposed evidence or establish causal paradigm superiority.",
+      "next_useful_inquiry": "Comparative appraisal design with explicit mandate, observation of retained/omitted populations and full costs; acquiring Cook original for historical refinement.",
+      "stop_reason": "Rival selector/beneficiary mechanisms and empirical evidence ceiling substantively examined; universal optimum cannot be resolved without new objective/data.",
+      "reopen": "A concrete disposition proposal, changed mandate, community context or stronger comparative study."
+    },
+    {
+      "id": "BR-AR-04",
+      "question": "When and where does archival work occur?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-19"
+      ],
+      "claims": [
+        "AR-05",
+        "AR-10"
+      ],
+      "rivals_examined": "Operational lifecycle, logical continuum, custodial/postcustodial and shared stewardship",
+      "finding": "Early/ongoing capture and responsibility mapping may be necessary; continuum does not abolish stages or custody.",
+      "remaining": "No controlled lifecycle-versus-continuum productivity evidence; no whole historiography of national recordkeeping traditions.",
+      "next_useful_inquiry": "Specific workflow comparison with equal task/information and total burden.",
+      "stop_reason": "Original model and rival practical scope received; superiority hypothesis explicitly limited.",
+      "reopen": "Claimed universal superiority or proposed distributed arrangement needs empirical/operational evidence."
+    },
+    {
+      "id": "BR-AR-05",
+      "question": "How does description shape finding and interpretation?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-11",
+        "SRC-AR-12",
+        "SRC-AR-14",
+        "SRC-AR-15",
+        "SRC-AR-18",
+        "SRC-AR-19"
+      ],
+      "claims": [
+        "AR-04",
+        "AR-11"
+      ],
+      "rivals_examined": "Hierarchical description, expanded contextual graph, critical/participatory description, automated description",
+      "finding": "Descriptions are attributed interpretive claims; new routes can be useful without guaranteed neutrality/benefit. Exact current CM and ontology differ.",
+      "remaining": "RiC-O full execution not tested; ArchiveGPT independent raw-data check not done; Bolam full method inaccessible.",
+      "next_useful_inquiry": "Task-level retrieval/understanding comparison with total description/verification cost and explicit correction handling.",
+      "stop_reason": "Normative, critical and current empirical scopes received; no deployment benefit alleged, so source-specific frontier gap does not support or defeat a generalized gain claim.",
+      "reopen": "RiC/schema version changes, a claim about ontology entailment, or AI workflow benefit becomes material."
+    },
+    {
+      "id": "BR-AR-06",
+      "question": "What must survive for future understanding?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-14",
+        "SRC-AR-16",
+        "SRC-AR-19"
+      ],
+      "claims": [
+        "AR-06",
+        "AR-07",
+        "AR-12"
+      ],
+      "rivals_examined": "Bit fixity, representation networks, community knowledge, migration/emulation, fixed versus variable records",
+      "finding": "Intelligibility and fidelity are objective/community-relative; software and tacit competence can be dependencies.",
+      "remaining": "No universally sufficient tacit-knowledge encoding or guaranteed all-future readability; no actual migration/environment tested.",
+      "next_useful_inquiry": "Concrete artifact, objective, receiver and transformation with appropriate comparison instrument.",
+      "stop_reason": "CurrentOAISissue3 and primary archival models resolve conceptual distinctions; no implementation requested.",
+      "reopen": "New preservation objective, missing environment/dependency or a proposed universal preservation guarantee."
+    },
+    {
+      "id": "BR-AR-07",
+      "question": "Can useful knowledge survive economical selection?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-02",
+        "SRC-AR-05",
+        "SRC-AR-10",
+        "SRC-AR-13"
+      ],
+      "claims": [
+        "AR-03",
+        "AR-06",
+        "AR-09",
+        "AR-10"
+      ],
+      "rivals_examined": "Keep-all; summary-only; objective-scoped packet; maintained source reopening; cheap sufficient current reference",
+      "finding": "Finite collision identifies lost distinction; short representation can suffice for a narrower question. Reopening adds information rather than reconstructing absent data by assertion.",
+      "remaining": "No universal minimum packet, no measured cost optimum or cold-receiver gain in this constituent.",
+      "next_useful_inquiry": "ParentA1 integrated probe/independent task receiver can test bounded response behavior; real-work benefit would require actual users/tasks and total costs.",
+      "stop_reason": "Constructive/adverse/nontrigger mechanisms and alternatives are explicit. Further generic theory search cannot measure local benefit.",
+      "reopen": "Changed question domain, evidence availability, projection or measured receiving result."
+    },
+    {
+      "id": "BR-AR-08",
+      "question": "What can be measured without pretending historical reasoning is Boolean?",
+      "status": "EXAMINED_BOUNDED",
+      "sources": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-17",
+        "SRC-AR-18"
+      ],
+      "claims": [
+        "AR-01",
+        "AR-02",
+        "AR-03",
+        "AR-04",
+        "AR-05",
+        "AR-06",
+        "AR-07",
+        "AR-08",
+        "AR-09",
+        "AR-10",
+        "AR-11",
+        "AR-12"
+      ],
+      "rivals_examined": "Formal comparison, professional assessment, interpretation, perceived quality and actual decision usefulness",
+      "finding": "Twenty typed attributes, twelve scoped predicates and six profiles separate observation, uncertainty, applicability and authority; finite examples do not measure user benefit.",
+      "remaining": "Target empirical evaluations NOT_EVALUATED; independent scientific review pending; model/data replications not performed.",
+      "next_useful_inquiry": "Receive named task evaluation with controlled premises/instrument; two required nonauthor review functions belong toD.",
+      "stop_reason": "Measurement meanings and evidence ceilings established for claimed science; absence of deployment data is not recast as successful trial.",
+      "reopen": "A stronger efficacy claim, changed evaluator, corrupted evidence or reviewer counterexample."
+    }
+  ],
+  "limitations": [
+    {
+      "id": "LIMIT-AR-01",
+      "kind": "SOURCE_ACCESS_BOUND",
+      "source_ids": [
+        "SRC-AR-21",
+        "SRC-AR-22"
+      ],
+      "consequence": "No exact original-text claim or exhaustive national/historical genealogy based on Cook1997 or Dutchmanual.",
+      "reacquisition": "Original journalPDF/authorized repository forCook; original scan or authorizedLeavitttranslation forDutchmanual.",
+      "owner": "A1 author upon material historical question/review correction",
+      "blocks": "Exact original textual/priority claims only; directly sourced mechanisms have alternative primary support."
+    },
+    {
+      "id": "LIMIT-AR-02",
+      "kind": "SOURCE_ACCESS_BOUND",
+      "source_ids": [
+        "SRC-AR-04",
+        "SRC-AR-23",
+        "SRC-AR-20"
+      ],
+      "consequence": "Archivalbond/Cook2005whole arguments and Bolam numerical methods not claimed received.",
+      "reacquisition": "Publisher or lawful author full texts; Bolam institutional accepted manuscript route in source register.",
+      "owner": "A1 author if those precise claims become load-bearing",
+      "blocks": "Whole-paper or numerical comparative claims; not blanket field incompleteness."
+    },
+    {
+      "id": "LIMIT-AR-03",
+      "kind": "EMPIRICAL_UNEVALUATED",
+      "source_ids": [
+        "SRC-AR-17",
+        "SRC-AR-18"
+      ],
+      "consequence": "Received descriptive/perceived-quality results do not establish improved native workflow, cold-user understanding or total costs.",
+      "reacquisition": "New scoped receiving study or fully specified independent replication, preserving task/information/cost comparability.",
+      "owner": "Future scientific receiving study; parentA1mayadd bounded discriminator separately",
+      "blocks": "General efficacy/optimality/deployment claims."
+    },
+    {
+      "id": "LIMIT-AR-04",
+      "kind": "REQUIRED_REVIEW_PENDING",
+      "source_ids": [],
+      "consequence": "Constituent is A1 authored evidence; no independent scientific qualification.",
+      "reacquisition": "D/adviser commissions distinct nonauthor fidelity and adversarial functions on same final scientific subject.",
+      "owner": "Programme adviser/D",
+      "blocks": "Independently qualified/completely accepted programme status."
+    },
+    {
+      "id": "LIMIT-AR-05",
+      "kind": "DELIMITED_SCOPE_NOT_EXHAUSTIVENESS",
+      "source_ids": [],
+      "consequence": "Inquiry studies major directly relevant archival traditions; not exhaustive global archival history, national legislation, conservation chemistry or every community's epistemology.",
+      "reacquisition": "Focused original inquiry if omitted tradition materially changes a receiving claim.",
+      "owner": "A1 author upon scoped correction",
+      "blocks": "Field-totality and universal cultural/legal claims; not the declared scoped scientific mechanisms."
+    }
+  ],
+  "source_dependence": [
+    {
+      "id": "DEP-AR-HISTORICAL-ARCHIVES",
+      "members": [
+        "SRC-AR-01",
+        "SRC-AR-02",
+        "SRC-AR-22"
+      ],
+      "kind": "Historical reception/disagreement",
+      "note": "Shared ancestry is not replication; originals have distinct positions."
+    },
+    {
+      "id": "DEP-AR-DURANTI-INTERPARES",
+      "members": [
+        "SRC-AR-03",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-16"
+      ],
+      "kind": "Overlapping scholar/project/conceptual programme",
+      "note": "Later project requirements extend but do not independently experimentally confirm earlier concepts."
+    },
+    {
+      "id": "DEP-AR-UPWARD-CONTINUUM",
+      "members": [
+        "SRC-AR-06",
+        "SRC-AR-07"
+      ],
+      "kind": "Two parts of same conceptual programme",
+      "note": "No independent replicate."
+    },
+    {
+      "id": "DEP-AR-COOK-LAC",
+      "members": [
+        "SRC-AR-08",
+        "SRC-AR-21",
+        "SRC-AR-23"
+      ],
+      "kind": "Institutional method and principal theorist",
+      "note": "Official institutional reception is authoritative for its own practice, not separate efficacy test."
+    },
+    {
+      "id": "DEP-AR-BOOMS-TRANSLATION",
+      "members": [
+        "SRC-AR-09"
+      ],
+      "kind": "Translation/reprint",
+      "note": "German original and English translation count as one source trajectory."
+    },
+    {
+      "id": "DEP-AR-DOCUMENTATION-STRATEGY",
+      "members": [
+        "SRC-AR-10"
+      ],
+      "kind": "Single primary theoretical work",
+      "note": "Examples and program reasoning not controlled studies."
+    },
+    {
+      "id": "DEP-AR-CRITICAL-DESCRIPTION",
+      "members": [
+        "SRC-AR-11"
+      ],
+      "kind": "Single coauthored theoretical paper and author repost",
+      "note": "Uploaded version is same work."
+    },
+    {
+      "id": "DEP-AR-COMMUNITY-ETHICS",
+      "members": [
+        "SRC-AR-12"
+      ],
+      "kind": "Normative synthesis",
+      "note": "Theoretical imports not new observations."
+    },
+    {
+      "id": "DEP-AR-OAIS-STANDARD",
+      "members": [
+        "SRC-AR-13"
+      ],
+      "kind": "Standard/revision lineage",
+      "note": "Normative convergence is not measured efficacy."
+    },
+    {
+      "id": "DEP-AR-RIC-EGAD",
+      "members": [
+        "SRC-AR-14",
+        "SRC-AR-15",
+        "SRC-AR-24"
+      ],
+      "kind": "Model/ontology/revision committee lineage",
+      "note": "Different versions/representations not independent validation; explicit alignment version retained."
+    },
+    {
+      "id": "DEP-AR-FINNISH-SINGLE-CITY",
+      "members": [
+        "SRC-AR-17"
+      ],
+      "kind": "One institutional dataset",
+      "note": "Rows/record-types/processes are not independent populations or item counts."
+    },
+    {
+      "id": "DEP-AR-ARCHIVEGPT-PHOTOCARDS",
+      "members": [
+        "SRC-AR-18"
+      ],
+      "kind": "One experiment with repeated items/evaluators",
+      "note": "Selected cards, model pipeline and ratings share conditions; no separate model replication."
+    },
+    {
+      "id": "DEP-AR-PNAAM-ATSILIRN",
+      "members": [
+        "SRC-AR-19"
+      ],
+      "kind": "Acknowledged protocol adaptation/community collaboration",
+      "note": "Not all communities, not independent efficacy observations."
+    },
+    {
+      "id": "DEP-AR-BOLAM-PILOT",
+      "members": [
+        "SRC-AR-20"
+      ],
+      "kind": "Single pilot abstract only",
+      "note": "No numeric outcome consumed as independent evidence."
+    }
+  ],
+  "saturation_rule": "Stop only when materially scoped questions have mechanisms, rival/contrary positions, typed receiving boundaries and useful discriminators, or a precise examined evidence limit. Counts and search rounds are not stopping rules. Required independent review remains pending."
+}

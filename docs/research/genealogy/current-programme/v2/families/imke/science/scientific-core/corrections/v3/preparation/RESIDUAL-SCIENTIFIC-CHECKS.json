@@ -1,0 +1,87 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "checked_at_utc": "2026-12-07T07:56:49.676118+00:00",
+  "draft_hashes": {
+    "INPUTS.json": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+    "RESULTS.json": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+    "receiving.py": "88fcc0cc68865da6f5dd0c787065801057baf93b59d254130462c7f53cd22181",
+    "DIRECTIONAL-DISPOSITIONS.json": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798"
+  },
+  "native_case_receipts": [
+    {
+      "case": "S_inputs",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "S_results",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "other_inputs",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/inputs.json",
+      "sha256": "6d1eb2d770b5c1734266ca2bbfc60be9bb87951b47d3c35edc03578b1f3a16ad",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "other_results",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "diagnosis_inputs",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/diagnosis/inputs.json",
+      "sha256": "ef2574ead07f35711754dea36de9cf9466aeb2e81b27a2c472b9b0d4c93f0fb2",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "diagnosis_results",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/diagnosis/results.json",
+      "sha256": "5daa9aebb4989693f6858702100a639a25f0d3867972a4f3959f211eb3422d26",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "graph_inputs",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json",
+      "sha256": "3cb0ffb1f3468d2a9f82ffbdf661667bff3e22afe174a7c83bb63d36181dfde7",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    },
+    {
+      "case": "query_cost",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/query_cost/results.json",
+      "sha256": "9aca9dce181229adc7cf2efa008188a54ee49324f565b6db8ac410a2c040a629",
+      "declared_sha256_matches": true,
+      "pointer_value_matches": true
+    }
+  ],
+  "selected_qualitative_checks": {
+    "all8_case_receipts_exact": true,
+    "DB05_original_exact_loss_retained": true,
+    "DB05_envelope_not_empty_or_false_certainty": true,
+    "DB05_minimal_class_does_not_cover_weak": true,
+    "DB05_predicted_measurement_not_performed": true,
+    "DB05_module_nonentailment_not_negation": true,
+    "DB05_C02_both_polarities_retained": true,
+    "C05_original_and_rejoin_exact": true,
+    "C05_false_counterexample_not_original": true,
+    "C05_method_label_not_joint_witness": true,
+    "C05_actual_reference_validation_failure": true,
+    "C01_original_false_C02_unknown_not_sample_true": true,
+    "C03_incomplete_repair_not_full_witness": true,
+    "AR02_codebook_preserves_missing_unknown": true,
+    "result_input_and_code_hashes_current": true
+  },
+  "all_selected_checks_pass": true,
+  "scope": "Direct native value/boundary checks only. No native suite rerun and no mirrored all-arithmetic test campaign."
+}

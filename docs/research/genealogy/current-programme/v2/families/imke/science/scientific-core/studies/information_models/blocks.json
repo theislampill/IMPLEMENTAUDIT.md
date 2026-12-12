@@ -1,0 +1,31 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/studies/information_models/blocks.json",
+  "logical_schema": null,
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "blocks.json.gz",
+    "bytes": 1834904,
+    "sha256": "9304c4588fbcb151573bd4b254d147b73848617003118fa4a2842995679da12a",
+    "git_blob_sha1": "30e184a42a3eb6324bb3832cb92f119ab15a495f",
+    "uncompressed": {
+      "bytes": 25323574,
+      "sha256": "fc2104258c6c94ab4e1f8d941f567bde8e94daf1e8eea578355122fdabe8f152",
+      "git_blob_sha1": "8dbd3d4421d512ec2c842f479497ab577446e8a8"
+    }
+  },
+  "original_metadata": {},
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "",
+    "count": 1147
+  },
+  "record_arrays": [
+    {
+      "array": "",
+      "count": 1147
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/studies/information_models/blocks.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

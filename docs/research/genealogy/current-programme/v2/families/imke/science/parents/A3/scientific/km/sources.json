@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0",
+  "scope": "A3 Knowledge Management contributing source register; not independent review",
+  "access_date": "2026-12-06",
+  "source_count": 26,
+  "primary_evidence_policy": "Claims derive from received primary passages; copied-primary transcription is identified separately from authoritative metadata. Secondary summaries serve discovery only. Unreceived detailed text is not counted as evidence. No full copyrighted works included.",
+  "sources": [
+    {
+      "id": "KM-S01",
+      "authors": [
+        "James P. Walsh",
+        "Gerardo Rivera Ungson"
+      ],
+      "year": 1991,
+      "title": "Organizational Memory",
+      "venue": "Academy of Management Review 16(1):57–91",
+      "doi": "10.5465/amr.1991.4278992",
+      "url": "https://journals.aom.org/doi/10.5465/AMR.1991.4278992",
+      "version": "Version of record; university-hosted scan of the article",
+      "access_date": "2026-12-06",
+      "access": "Publisher abstract and indexed original p.61 inspected. Two scanned PDFs opened but OCR unusable; screenshot tool yielded text placeholders, not readable images. Parent separately recovered indexed original p81; reader identity retained.",
+      "received_parts": [
+        "Abstract",
+        "p.61: definitions, retention structure/content, acquisition/retrieval and current decision relevance",
+        "p81: construct validity, process measurement and consequences, inspected by parent investigator via indexed original text"
+      ],
+      "evidence_kind": "Conceptual organizational-memory framework",
+      "claim_bound_support": [
+        {
+          "property": "KM-P01",
+          "claim": "Historical decision information is distinct from current information; retention, acquisition/retrieval and consequences are separate objects of inquiry."
+        }
+      ],
+      "limitations": "No claim that the whole article was read; no empirical demonstration of improved decisions. Specific retention-bin detail is not used as directly inspected evidence.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S02",
+      "authors": [
+        "Ikujiro Nonaka"
+      ],
+      "year": 1994,
+      "title": "A Dynamic Theory of Organizational Knowledge Creation",
+      "venue": "Organization Science 5(1):14–37",
+      "doi": "10.1287/orsc.5.1.14",
+      "url": "https://www.uky.edu/~gmswan3/575/Nonaka_1994.pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Full-text source received; selected substantive sections inspected.",
+      "received_parts": [
+        "pp.14–19: introduction, §2.1–2.4, tacit/explicit and ontological dimensions, shared experience, conversion modes"
+      ],
+      "evidence_kind": "Conceptual theory with illustrative organizational cases",
+      "claim_bound_support": [
+        {
+          "property": "KM-P03",
+          "claim": "The proposed knowledge-creation process combines individual experience, articulation, social interaction and organizational amplification."
+        },
+        {
+          "property": "KM-P02",
+          "claim": "Its tacit category includes cognitive models and technical skills; socialization requires experience, not merely message delivery."
+        }
+      ],
+      "limitations": "Illustrative evidence does not isolate conversion from alternative explanations. The theory itself must not be reduced to document-only extraction.",
+      "related_sources": [
+        "KM-S04",
+        "KM-S05",
+        "KM-S06",
+        "KM-S07"
+      ]
+    },
+    {
+      "id": "KM-S03",
+      "authors": [
+        "Michael Polanyi"
+      ],
+      "year": 1962,
+      "title": "Tacit Knowing: Its Bearing on Some Problems of Philosophy",
+      "venue": "Reviews of Modern Physics 34(4):601–616",
+      "doi": "10.1103/RevModPhys.34.601",
+      "url": "https://faculty.uml.edu/rinnis/45.301%20Ways%20of%20Knowing/Tacit%20Knowing.htm",
+      "version": "University-hosted transcription of original article",
+      "access_date": "2026-12-06",
+      "access": "Indexed primary text inspected; direct open failed.",
+      "received_parts": [
+        "Part I: Recapitulation, subsidiary/focal integration and skilled performance",
+        "Selected later passages on incomplete formalization and the application of mathematical representations"
+      ],
+      "evidence_kind": "Philosophical argument",
+      "claim_bound_support": [
+        {
+          "property": "KM-P02",
+          "claim": "Knowing particulars through their contribution to a performed whole is not identical to attending to the particulars separately."
+        }
+      ],
+      "limitations": "Not an agent experiment or an empirical impossibility theorem about all computational representation. Exact journal page locations beyond the opening are not verified.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S04",
+      "authors": [
+        "Haridimos Tsoukas"
+      ],
+      "year": 2003,
+      "title": "Do We Really Understand Tacit Knowledge?",
+      "venue": "In M. Easterby-Smith and M.A. Lyles, eds., The Blackwell Handbook of Organizational Learning and Knowledge Management, pp.410–427",
+      "doi": null,
+      "url": "https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge",
+      "version": "Received manuscript: final draft presented at LSE, 14 June 2002, for forthcoming 2003 handbook; distinct from 2004 OUP reprint pp.141–161",
+      "access_date": "2026-12-06",
+      "access": "Primary manuscript transcription inspected; publication identity cross-checked on author's publication list.",
+      "received_parts": [
+        "Draft pp.1–5: map-reading/application and subsidiary knowing",
+        "Draft pp.9–11: Nonaka interpretation and bread-maker account",
+        "Draft conclusion pp.15–16: articulation, reminders and new action"
+      ],
+      "evidence_kind": "Philosophical/conceptual critique and reconstruction",
+      "claim_bound_support": [
+        {
+          "property": "KM-P02",
+          "claim": "Explicit accounts require skilled application in a situation."
+        },
+        {
+          "property": "KM-P03",
+          "claim": "Instructive interaction can change distinctions and performance without treating tacit knowledge as an intact hidden message converted into text."
+        }
+      ],
+      "limitations": "Reproduction is a draft, not publisher page image. Treat opposition to conversion as an argued position, not a settled result against all forms of articulation.",
+      "related_sources": [
+        "KM-S02",
+        "KM-S03",
+        "KM-S07"
+      ]
+    },
+    {
+      "id": "KM-S05",
+      "authors": [
+        "Scott D.N. Cook",
+        "John Seely Brown"
+      ],
+      "year": 1999,
+      "title": "Bridging Epistemologies: The Generative Dance Between Organizational Knowledge and Organizational Knowing",
+      "venue": "Organization Science 10(4):381–400",
+      "doi": "10.1287/orsc.10.4.381",
+      "url": "https://www.academia.edu/22157210/Bridging_Epistemologies_The_Generative_Dance_Between_Organizational_Knowledge_and_Organizational_Knowing",
+      "version": "Original article transcription; header/title checked against publisher abstract",
+      "access_date": "2026-12-06",
+      "access": "Primary full-text transcription received; selected passages inspected. Publisher reprint PDF route returned 403.",
+      "received_parts": [
+        "pp.381–384: possession/practice distinction, individual/group and tacit/explicit",
+        "pp.394–396: bread-machine reinterpretation and flute-making examples"
+      ],
+      "evidence_kind": "Conceptual reconstruction with illustrative cases",
+      "claim_bound_support": [
+        {
+          "property": "KM-P03",
+          "claim": "Knowledge used in practical inquiry can help generate new knowledge and new ways of knowing; this need not be a conversion of an already-existing content."
+        },
+        {
+          "property": "KM-P02",
+          "claim": "Knowing in practice is not exhausted by possessing explicit or tacit knowledge."
+        }
+      ],
+      "limitations": "Two-column OCR is interleaved; only clear passages used. Case illustrations are not comparative causal tests.",
+      "related_sources": [
+        "KM-S02",
+        "KM-S04"
+      ]
+    },
+    {
+      "id": "KM-S06",
+      "authors": [
+        "Stephen Gourlay"
+      ],
+      "year": 2006,
+      "title": "Conceptualizing Knowledge Creation: A Critique of Nonaka's Theory",
+      "venue": "Journal of Management Studies 43(7):1415–1436",
+      "doi": "10.1111/j.1467-6486.2006.00637.x",
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x",
+      "version": "Publisher version metadata/abstract; received manuscript labeled JMS D173 2 72 final",
+      "access_date": "2026-12-06",
+      "access": "Publisher abstract and original manuscript transcription on Academia inspected; Kingston PDF deposit inaccessible.",
+      "received_parts": [
+        "Manuscript pp.1–6: evidence/alternative explanations for SECI",
+        "pp.16–22: Deweyan behavior/experience reconstruction and conclusions"
+      ],
+      "evidence_kind": "Conceptual and evidential critique",
+      "claim_bound_support": [
+        {
+          "property": "KM-P03",
+          "claim": "Illustrations can fit alternative accounts; creating an articulated concept need not show that the same concept was tacitly present beforehand."
+        }
+      ],
+      "limitations": "Publisher and received manuscript say three modes appear plausible; institutional repository abstract says two. Preserve discrepancy rather than treating metadata wording as definitive. Critic's proposed alternative is itself not established causal law.",
+      "related_sources": [
+        "KM-S02",
+        "KM-S04",
+        "KM-S07"
+      ]
+    },
+    {
+      "id": "KM-S07",
+      "authors": [
+        "Ikujiro Nonaka",
+        "Georg von Krogh"
+      ],
+      "year": 2009,
+      "title": "Perspective—Tacit Knowledge and Knowledge Conversion: Controversy and Advancement in Organizational Knowledge Creation Theory",
+      "venue": "Organization Science 20(3):635–652",
+      "doi": "10.1287/orsc.1080.0412",
+      "url": "https://pubsonline.informs.org/doi/10.1287/orsc.1080.0412",
+      "version": "Published version; online 22 January 2009, May–June issue",
+      "access_date": "2026-12-06",
+      "access": "Publisher abstract and ETH metadata received; full text not received.",
+      "received_parts": [
+        "Abstract: continuum distinction, interaction and response to six controversy questions"
+      ],
+      "evidence_kind": "Author theoretical response",
+      "claim_bound_support": [
+        {
+          "property": "KM-P03",
+          "claim": "Authors retained and clarified conversion as interaction on a tacit/explicit continuum; the debate remained active."
+        }
+      ],
+      "limitations": "Abstract-only ceiling. No claim to adjudicate the full response or dismiss its detailed arguments.",
+      "related_sources": [
+        "KM-S04",
+        "KM-S06"
+      ]
+    },
+    {
+      "id": "KM-S08",
+      "authors": [
+        "John Seely Brown",
+        "Paul Duguid"
+      ],
+      "year": 1991,
+      "title": "Organizational Learning and Communities-of-Practice: Toward a Unified View of Working, Learning, and Innovation",
+      "venue": "Organization Science 2(1):40–57",
+      "doi": "10.1287/orsc.2.1.40",
+      "url": "https://joelchan.me/INST801-FA22%20Readings/Brown_Duguid_1991_Organizational%20Learning%20and%20Communities-of-Practice.pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Primary article selected substantive sections received.",
+      "received_parts": [
+        "pp.40–47: canonical/noncanonical practice, narration, collaboration and social construction",
+        "pp.48–49: learning in communities"
+      ],
+      "evidence_kind": "Theoretical synthesis and reanalysis of Orr's ethnography",
+      "claim_bound_support": [
+        {
+          "property": "KM-P07",
+          "claim": "Conflicting observations can be interpreted through communal stories coupled to testing; diagnosis and preservation can change together."
+        }
+      ],
+      "limitations": "Orr's fieldwork is antecedent evidence as reported by these authors, not newly conducted Brown–Duguid experiment. No universal superiority of informal stories or automatic agent community.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S09",
+      "authors": [
+        "Morten T. Hansen",
+        "Nitin Nohria",
+        "Thomas J. Tierney"
+      ],
+      "year": 1999,
+      "title": "What's Your Strategy for Managing Knowledge?",
+      "venue": "Harvard Business Review 77(2):106–116,187",
+      "doi": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10387767/",
+      "version": "Published March–April 1999 article",
+      "access_date": "2026-12-06",
+      "access": "Original article abstract received through PubMed; HBS Working Knowledge route also inspected as editorial presentation. Full HBR text not used.",
+      "received_parts": [
+        "Abstract: codification/personalization contingent strategy"
+      ],
+      "evidence_kind": "Managerial case-based strategic argument",
+      "claim_bound_support": [
+        {
+          "property": "KM-P04",
+          "claim": "Reusable codification and person-mediated expertise are different approaches whose fit depends on the organization's work and economics."
+        }
+      ],
+      "limitations": "Not a general optimal mixture, 80/20 law or causal test. HBR route has 25-word summarization cap and is not used for detailed claims.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S10",
+      "authors": [
+        "Daniel M. Wegner"
+      ],
+      "year": 1987,
+      "title": "Transactive Memory: A Contemporary Analysis of the Group Mind",
+      "venue": "In B. Mullen and G.R. Goethals, eds., Theories of Group Behavior, pp.185–208",
+      "doi": "10.1007/978-1-4612-4634-3_9",
+      "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner%20Transactive%20Memory.pdf",
+      "version": "Original chapter; publisher copyright 1987; author's bibliography calls it 1986",
+      "access_date": "2026-12-06",
+      "access": "Author-hosted chapter text received; selected conceptual sections inspected. Publisher bibliographic date checked.",
+      "received_parts": [
+        "pp.185–190: group memory, encoding/storage/retrieval and external-memory location",
+        "Author bibliography date discrepancy retained"
+      ],
+      "evidence_kind": "Theoretical analysis of human group memory",
+      "claim_bound_support": [
+        {
+          "property": "KM-P05",
+          "claim": "Distributed expertise can support group memory when people also know where information is held and communicate to obtain it."
+        }
+      ],
+      "limitations": "Human theory. Location beliefs can be wrong; a directory alone does not establish expertise. Year discrepancy must not be erased.",
+      "related_sources": [
+        "KM-S11",
+        "KM-S23"
+      ]
+    },
+    {
+      "id": "KM-S11",
+      "authors": [
+        "Daniel M. Wegner",
+        "Ralph Erber",
+        "Paula Raymond"
+      ],
+      "year": 1991,
+      "title": "Transactive Memory in Close Relationships",
+      "venue": "Journal of Personality and Social Psychology 61(6):923–929",
+      "doi": "10.1037/0022-3514.61.6.923",
+      "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner%2CErber%2C%26Raymond1991.pdf",
+      "version": "Version-of-record author-hosted scan",
+      "access_date": "2026-12-06",
+      "access": "Indexed original first-page abstract/introduction received; initial full-text route failed.",
+      "received_parts": [
+        "p.923: design, 118 individuals, natural/impromptu pairs and assigned structure"
+      ],
+      "evidence_kind": "Human laboratory memory experiment",
+      "claim_bound_support": [
+        {
+          "property": "KM-P05",
+          "claim": "Imposed division of memory can interfere with an existing relational arrangement; familiarity and explicit assignment do not combine monotonically."
+        }
+      ],
+      "limitations": "Recall was individual after studying together without communication. Dating-pair task does not establish organization-wide or agent-system effects. Methods beyond p.923 are not claimed received.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S12",
+      "authors": [
+        "Wesley M. Cohen",
+        "Daniel A. Levinthal"
+      ],
+      "year": 1990,
+      "title": "Absorptive Capacity: A New Perspective on Learning and Innovation",
+      "venue": "Administrative Science Quarterly 35(1):128–152",
+      "doi": "10.2307/2393553",
+      "url": "https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Selected primary theoretical passages, implications and conclusion inspected.",
+      "received_parts": [
+        "pp.128–135: prior knowledge, individual/organizational distinction, communication/diversity",
+        "pp.147–149: investment, adoption and empirical-claim qualifications"
+      ],
+      "evidence_kind": "Theory with firm R&D investment analysis",
+      "claim_bound_support": [
+        {
+          "property": "KM-P06",
+          "claim": "Recognition, assimilation and application depend on related knowledge and links among capabilities, not simply exposure to information."
+        },
+        {
+          "property": "KM-P08",
+          "claim": "Communication overlap and diversity can trade off."
+        }
+      ],
+      "limitations": "No direct scalar capacity measurement or causal estimate is imported. Investment proxies and authors' empirical analysis do not prove a target agent possesses absorption.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S13",
+      "authors": [
+        "Gabriel Szulanski"
+      ],
+      "year": 1996,
+      "title": "Exploring Internal Stickiness: Impediments to the Transfer of Best Practice Within the Firm",
+      "venue": "Strategic Management Journal 17, Winter Special Issue:27–43",
+      "doi": "10.1002/smj.4250171105",
+      "url": "https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Primary introduction, transfer-process account, results/discussion and limitations inspected.",
+      "received_parts": [
+        "pp.27–29: sample and process",
+        "pp.36–38: canonical weights, missing observations, interpretation and limitations"
+      ],
+      "evidence_kind": "Correlational multi-company transfer survey",
+      "claim_bound_support": [
+        {
+          "property": "KM-P06",
+          "claim": "In this sample, recipient absorption, causal ambiguity and source-recipient relations were prominent barriers; incentive-only explanations were incomplete."
+        }
+      ],
+      "limitations": "271 observations of 122 transfers in eight firms; canonical analysis used 87 complete observations, sensitivity analysis 142. Correlational design and survival selection limit causality and aborted-transfer inference.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S14",
+      "authors": [
+        "M. Lynne Markus"
+      ],
+      "year": 2001,
+      "title": "Toward a Theory of Knowledge Reuse: Types of Knowledge Reuse Situations and Factors in Reuse Success",
+      "venue": "Journal of Management Information Systems 18(1):57–93",
+      "doi": "10.1080/07421222.2001.11045671",
+      "url": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf",
+      "version": "Original published 37-page article, Summer 2001; publisher identity cross-checked. Earlier received manuscript excerpt retained as discovery trail.",
+      "access_date": "2026-12-06",
+      "access": "Root recovered a readable full original PDF; KM investigator personally inspected substantive selected passages on reuse, repurposing, costs and synthesis status.",
+      "received_parts": [
+        "pp57–60: theory-building scope and background",
+        "Selected pp63–72: reuser types, contextualization and repository differences",
+        "Selected pp79–83: repurposing costs and incentive limits",
+        "pp87–88: conclusion and remaining design-theory work"
+      ],
+      "evidence_kind": "Conceptual design-theory synthesis",
+      "claim_bound_support": [
+        {
+          "property": "KM-P04",
+          "claim": "Shared-work producers/practitioners, novices and secondary miners differ in reuse needs; an artifact prepared for one may require costly repurposing for another."
+        }
+      ],
+      "limitations": "Synthesis of published successful and unsuccessful cases, not a new controlled intervention. Typology and recommendations remain theory-building propositions.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S15",
+      "authors": [
+        "James G. March"
+      ],
+      "year": 1991,
+      "title": "Exploration and Exploitation in Organizational Learning",
+      "venue": "Organization Science 2(1):71–87",
+      "doi": "10.1287/orsc.2.1.71",
+      "url": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Selected primary introduction and model consequences inspected.",
+      "received_parts": [
+        "pp.71–74: two models and simulation assumptions",
+        "pp.79–82: turbulence, convergence, turnover and relative competition"
+      ],
+      "evidence_kind": "Analytical/simulation theory",
+      "claim_bound_support": [
+        {
+          "property": "KM-P08",
+          "claim": "Rapid mutual convergence can remove variation needed for later adaptation; exploration and exploitation have different return timing and distribution."
+        }
+      ],
+      "limitations": "Outcomes depend on specified code-learning, recruitment and changing-reality assumptions. Not evidence for a universal exploration ratio or personnel policy.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S16",
+      "authors": [
+        "Chris Argyris"
+      ],
+      "year": 1976,
+      "title": "Single-Loop and Double-Loop Models in Research on Decision Making",
+      "venue": "Administrative Science Quarterly 21(3):363–375",
+      "doi": "10.2307/2391848",
+      "url": "https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf",
+      "version": "Version-of-record scan",
+      "access_date": "2026-12-06",
+      "access": "Indexed original pp.368 and370 plus abstract received; full PDF route unavailable.",
+      "received_parts": [
+        "p.368: governing values, espoused/theories-in-use, learning scope",
+        "p.370: inquiry, advocacy, valid information and proposed behavioral strategies"
+      ],
+      "evidence_kind": "Conceptual/behavioral theory and research critique",
+      "claim_bound_support": [
+        {
+          "property": "KM-P14",
+          "claim": "Inquiry can examine governing goals/norms rather than only action strategies within them; espoused accounts need comparison with observed conduct."
+        }
+      ],
+      "limitations": "The received material is an explanatory/propositional argument, not a generic intervention effect. Argyris–Schön books are ancestry cited by this article, not fully received sources.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S17",
+      "authors": [
+        "Andrew Hargadon",
+        "Robert I. Sutton"
+      ],
+      "year": 1997,
+      "title": "Technology Brokering and Innovation in a Product Development Firm",
+      "venue": "Administrative Science Quarterly 42(4):716–749",
+      "doi": "10.2307/2393655",
+      "url": "https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf",
+      "version": "Original article; author-hosted PDF; third-party transcription matched against institutional abstract and bibliographic header",
+      "access_date": "2026-12-06",
+      "access": "Author PDF available but no readable OCR/screenshot image. Primary transcription selected methods/model passages received through Studocu.",
+      "received_parts": [
+        "pp.716–719: abstract, local theory and methods",
+        "pp.724–725: acquisition/storage/retrieval and nonlinearity qualification"
+      ],
+      "evidence_kind": "Ethnography and local process theory",
+      "claim_bound_support": [
+        {
+          "property": "KM-P09",
+          "claim": "Connections across domains, organizational retention and analogical retrieval can supply components for new configurations."
+        }
+      ],
+      "limitations": "Single firm; retrospective and observational evidence, no controlled novelty estimate. Linear stages are analytic simplification acknowledged by authors. Stanford metadata shortens title and omits Sutton; original header governs.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S18",
+      "authors": [
+        "Pablo Martin de Holan",
+        "Nelson Phillips"
+      ],
+      "year": 2004,
+      "title": "Remembrance of Things Past? The Dynamics of Organizational Forgetting",
+      "venue": "Management Science 50(11):1603–1613",
+      "doi": "10.1287/mnsc.1040.0273",
+      "url": "https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting",
+      "version": "Version-of-record transcription; distinct earlier OLK4 paper has different title",
+      "access_date": "2026-12-06",
+      "access": "Primary original article text inspected. Earlier conference paper also received but is not silently substituted for final version.",
+      "received_parts": [
+        "pp.1603–1606: definition and four-way typology",
+        "pp.1606–1611: seven hotel cases, interviews, maintenance and changed-context examples"
+      ],
+      "evidence_kind": "Exploratory multiple-case study",
+      "claim_bound_support": [
+        {
+          "property": "KM-P10",
+          "claim": "Loss of established/new knowledge can be accidental or intentional, and its value depends on the work and context."
+        }
+      ],
+      "limitations": "Seven Cuban hotel cases/78 interviews; qualitative local theory. Not a universal forgetting-rate function or support for deleting all old material.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S19",
+      "authors": [
+        "Eric W.K. Tsang",
+        "Shaker A. Zahra"
+      ],
+      "year": 2008,
+      "title": "Organizational Unlearning",
+      "venue": "Human Relations 61(10):1435–1462",
+      "doi": "10.1177/0018726708095710",
+      "url": "https://experts.umn.edu/en/publications/organizational-unlearning/",
+      "version": "Published October 2008 article",
+      "access_date": "2026-12-06",
+      "access": "Author institutional abstract/metadata received; full text not received.",
+      "received_parts": [
+        "Abstract: conceptual differentiation of unlearning and learning"
+      ],
+      "evidence_kind": "Conceptual clarification",
+      "claim_bound_support": [
+        {
+          "property": "KM-P10",
+          "claim": "Unlearning requires separate conceptual treatment; it cannot be assumed synonymous with learning."
+        }
+      ],
+      "limitations": "Abstract-level support only. No detailed taxonomy or mandatory-unlearning-before-learning proposition imported.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S20",
+      "authors": [
+        "Erik Brynjolfsson",
+        "Danielle Li",
+        "Lindsey Raymond"
+      ],
+      "year": 2025,
+      "title": "Generative AI at Work",
+      "venue": "Quarterly Journal of Economics 140(2):889–942",
+      "doi": "10.1093/qje/qjae044",
+      "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+      "version": "Final article, online 4 February 2025, May 2025 issue",
+      "access_date": "2026-12-06",
+      "access": "Primary full article available; design, data, main results, learning/outage analysis inspected.",
+      "received_parts": [
+        "§III.C: GPT-3-based assistance and worker discretion",
+        "§IV.A–C: deployment, 5,172 workers, observational staggered rollout and difference-in-differences",
+        "§V: heterogeneous productivity effects",
+        "§VI: outage evidence and cautions"
+      ],
+      "evidence_kind": "Workplace quasi-experimental observational study",
+      "claim_bound_support": [
+        {
+          "property": "KM-P12",
+          "claim": "Assistance can distribute useful patterns with heterogeneous effects; assisted output and learning during tool absence are distinct outcomes."
+        }
+      ],
+      "limitations": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S21",
+      "authors": [
+        "Zidi Xiong",
+        "Yuping Lin",
+        "Wenya Xie",
+        "Pengfei He",
+        "Zirui Liu",
+        "Jiliang Tang",
+        "Himabindu Lakkaraju",
+        "Zhen Xiang"
+      ],
+      "year": 2026,
+      "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+      "venue": "Proceedings of ACL 2026, Volume 1: Long Papers, pp.623–645",
+      "doi": "10.18653/v1/2026.acl-long.27",
+      "url": "https://aclanthology.org/2026.acl-long.27.pdf",
+      "version": "Final ACL 2026 version, July 2–7; distinct from arXiv2505.16067 earlier version",
+      "access_date": "2026-12-06",
+      "access": "Primary paper received; setup, evaluator comparisons, shift/capacity experiments and limitations inspected.",
+      "received_parts": [
+        "§3.1: RegAgent, EHRAgent, AgentDriver, CIC-IoT and GPT-4o-mini",
+        "§4: history-dependent selection and evaluator dependence",
+        "§5, Appendix A.5: clustered task shift and capacity",
+        "Appendix B.7: retained/deleted quality reversal under weak evaluator"
+      ],
+      "evidence_kind": "Controlled benchmark experiments",
+      "claim_bound_support": [
+        {
+          "property": "KM-P11",
+          "claim": "Memory expansion/deletion can propagate or suppress error depending on downstream relevance and evaluator quality."
+        }
+      ],
+      "limitations": "Benchmark-bound; synthetic RegAgent differs from application agents. Weak evaluator worsens AgentDriver and can retain lower-quality records. Final paper author list and claims differ from early preprint; do not import early 10% headline.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S22",
+      "authors": [
+        "Qisheng Hu",
+        "Quanyu Long",
+        "Wenya Wang"
+      ],
+      "year": 2026,
+      "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+      "venue": "arXiv:2604.27003v1",
+      "doi": "10.48550/arXiv.2604.27003",
+      "url": "https://arxiv.org/html/2604.27003v1",
+      "version": "Version 1, 29 April 2026; manuscript labels work in progress",
+      "access_date": "2026-12-06",
+      "access": "Primary HTML received; protocol, findings, limitations and hyperparameters inspected.",
+      "received_parts": [
+        "§2: sequential tasks and forward/backward transfer",
+        "§3–4: representation and retrieval organization",
+        "Limitations; Appendix A.1.6–A.2"
+      ],
+      "evidence_kind": "Controlled benchmark preprint",
+      "claim_bound_support": [
+        {
+          "property": "KM-P11",
+          "claim": "Frozen model parameters do not remove retrieval interference; representation and organization can change both transfer directions."
+        }
+      ],
+      "limitations": "Qwen-Plus, two environments, one task pair each, two runs/condition; 200 training and100 test instances per phase. No success-only filter. No broad empirical optimum or reproducibility claim.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S23",
+      "authors": [
+        "To Eun Kim",
+        "Xuhong He",
+        "Dishank Jain",
+        "Ambuj Agrawal",
+        "Negar Arabzadeh",
+        "Fernando Diaz"
+      ],
+      "year": 2026,
+      "title": "Multi-Agent Transactive Memory",
+      "venue": "arXiv:2606.19911v3",
+      "doi": "10.48550/arXiv.2606.19911",
+      "url": "https://arxiv.org/html/2606.19911v3",
+      "version": "Version3, 28 November 2026. arXiv comment: EACL 2027 Findings; no claim conference already occurred",
+      "access_date": "2026-12-06",
+      "access": "Primary current manuscript inspected: rationale, setup, results/limits and relevant appendices.",
+      "received_parts": [
+        "§1 and references: explicit Wegner citation",
+        "§3–4: trajectory retrieval/indexing and training",
+        "§5.2–5.5: heterogeneous routing, scope and size",
+        "Limitations, Appendices L–P"
+      ],
+      "evidence_kind": "Agent benchmark study/current manuscript",
+      "claim_bound_support": [
+        {
+          "property": "KM-P05",
+          "claim": "A technical construction explicitly adapts the transactive-memory analogy to source-attributed agent trajectories."
+        },
+        {
+          "property": "KM-P11",
+          "claim": "Successful-trajectory sharing yields gains in studied populations, but reranking effects depend on environment."
+        }
+      ],
+      "limitations": "Two benchmarks/34 consumers; successful trajectories only; reranker cross-benchmark generalization and producer welfare untested. Capability-gap correlations not significant; not every pairing benefits. Cross-task WebArena analysis retains47eligible tasks. No transfer of all human group-memory constructs.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S24",
+      "authors": [
+        "Paul R. Carlile"
+      ],
+      "year": 2002,
+      "title": "A Pragmatic View of Knowledge and Boundaries: Boundary Objects in New Product Development",
+      "venue": "Organization Science 13(4):442–455",
+      "doi": "10.1287/orsc.13.4.442.2953",
+      "url": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+      "version": "Version-of-record author-hosted PDF",
+      "access_date": "2026-12-06",
+      "access": "Primary article selected conceptual/method/case sections inspected.",
+      "received_parts": [
+        "pp.442–447: localized/embedded/invested knowledge, methods",
+        "pp.451–452: represent differences/dependencies and transform stakes"
+      ],
+      "evidence_kind": "Year-long ethnography and conceptual framework",
+      "claim_bound_support": [
+        {
+          "property": "KM-P13",
+          "claim": "A shared object must permit participants to represent and work on their actual dependencies/consequences; a useful object in one setting may obstruct another."
+        }
+      ],
+      "limitations": "One 300-person firm, 106 cross-functional events, 65+ object observations. Mechanism-oriented case evidence, not causal visual-format ranking. Roles and interests cannot be reduced to vocabulary.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S25",
+      "authors": [
+        "Batia M. Wiesenfeld",
+        "Katherine C. Kellogg"
+      ],
+      "year": 2026,
+      "title": "Generative organizational learning: Affordances for new modes of knowledge search, creation, transfer, and forgetting with LLMs",
+      "venue": "Strategic Organization 24(2)",
+      "doi": "10.1177/14761270251408580",
+      "url": "https://journals.sagepub.com/doi/full/10.1177/14761270251408580",
+      "version": "Online 9 December 2025; 2026 volume. Pagination not verified",
+      "access_date": "2026-12-06",
+      "access": "Publisher abstract and reference list received; full text restricted.",
+      "received_parts": [
+        "Abstract: Northeast Health case and proposed affordances"
+      ],
+      "evidence_kind": "Contemporary organizational case/theory lead",
+      "claim_bound_support": [
+        {
+          "property": "KM-P12",
+          "claim": "Current organizational-learning research extends the question beyond assistance to search, creation, transfer and forgetting."
+        }
+      ],
+      "limitations": "Abstract-only frontier lead, not independent support for detailed affordance efficacy or effects. Exact page range remains unresolved.",
+      "related_sources": []
+    },
+    {
+      "id": "KM-S26",
+      "authors": [
+        "Marc H. Anderson",
+        "Peter Y.T. Sun"
+      ],
+      "year": 2010,
+      "title": "What have scholars retrieved from Walsh and Ungson (1991)? A citation context study",
+      "venue": "Management Learning 41(2)",
+      "doi": "10.1177/1350507609341091",
+      "url": "https://journals.sagepub.com/doi/10.1177/1350507609341091",
+      "version": "Published article; pagination not verified",
+      "access_date": "2026-12-06",
+      "access": "Publisher abstract received.",
+      "received_parts": [
+        "Abstract: citation-context inquiry"
+      ],
+      "evidence_kind": "Empirical citation-context study, used only as methodological caution",
+      "claim_bound_support": [
+        {
+          "property": "KM-P01",
+          "claim": "Citation frequency alone does not reveal which original memory claims later authors actually use."
+        }
+      ],
+      "limitations": "No detailed results or universal misinterpretation claim. Not counted as direct theory evidence beyond abstract.",
+      "related_sources": []
+    }
+  ]
+}

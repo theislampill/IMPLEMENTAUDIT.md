@@ -1,0 +1,56 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+  "logical_schema": "IMKE-S-v3-actual-directional-receiving",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "FINAL-DIRECTIONAL-RECEIVING.json.gz",
+    "bytes": 2101313,
+    "sha256": "d84f577359f5caf1499a3d1310a14b314cc3f2bc893373e1c8759798895203d8",
+    "git_blob_sha1": "e1b22c34237702ce5d6433fd09f05f68dea298d0",
+    "uncompressed": {
+      "bytes": 18410160,
+      "sha256": "79f134c7dcfa5f26ad192a683d868d06d7232ce5a005b912bac8e2382867cd8b",
+      "git_blob_sha1": "e8e28c0a303e7ea4a538238262cdbcb5b35aa5a1"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-actual-directional-receiving",
+    "subject": "IMKE-S-AUTHOR-20261207-v4",
+    "finding": "IMKE-S-V2-QF01-R",
+    "role": "AUTHOR_SCIENTIFIC_CORRECTION_NOT_TERMINAL_ACCEPTANCE",
+    "counts": {
+      "assessed_positions": 874,
+      "new_material": 545,
+      "statuses": {
+        "material": 668,
+        "examined_unresolved": 206
+      },
+      "v3_new_material_preserved": 545,
+      "v4_new_material": 1,
+      "new_material_scope": "new_material=545 is the preserved v2-to-v3 increment; v4_new_material=1 is the separately received v3-to-v4 increment."
+    },
+    "history": "AUTHOR-DRAFT-RECONCILIATION.json",
+    "continued_findings": [
+      "IMKE-S-V2-QF01-R",
+      "IMKE-S-V3-QF01-R"
+    ]
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 874
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 874
+    },
+    {
+      "array": "/continued_findings",
+      "count": 2
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

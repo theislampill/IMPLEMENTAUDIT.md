@@ -1,0 +1,2892 @@
+[
+  {
+    "id": "V3-CP-B001",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-05"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-05",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K001"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "Only the actual premise DAG/leaf scope is attributed to this source. Any numerical closure comparison remains an independent OP02 product and is excluded from this dispatch."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B002",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-07"
+    ],
+    "target_ids": [
+      "A2:CMP-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-07",
+        "target": "A2:CMP-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K002"
+    ],
+    "rationale": "Humid/PASS is a derived recombination from the two original rows, not an additional observed witness. Its known condition/outcome incompatibility is retained.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B003",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-05"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-05",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K003"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "Only the actual premise DAG/leaf scope is attributed to this source. Any numerical closure comparison remains an independent OP02 product and is excluded from this dispatch."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B004",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-12"
+    ],
+    "target_ids": [
+      "A2:CMP-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-12",
+        "target": "A2:CMP-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K004"
+    ],
+    "rationale": "Numerical agreement is not a statement that the same premises were used, nor a new independent observation. Preserve both actual derivation supports.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B005",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-05"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-05",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K005"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "Only the actual premise DAG/leaf scope is attributed to this source. Any numerical closure comparison remains an independent OP02 product and is excluded from this dispatch."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B006",
+    "status": "material",
+    "source_ids": [
+      "A1:CI-03"
+    ],
+    "target_ids": [
+      "A2:CMP-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:CI-03",
+        "target": "A2:CMP-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K006"
+    ],
+    "rationale": "Nine agreeing output pairs are nine modeled edit checks sharing the stated base and operator meanings; they do not establish independent external corroboration.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B007",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-05"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-05",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K007"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "Only the actual premise DAG/leaf scope is attributed to this source. Any numerical closure comparison remains an independent OP02 product and is excluded from this dispatch."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B008",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:CMP-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:CMP-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K008"
+    ],
+    "rationale": "Reading the source and its flattening does not independently corroborate A→2; the derived view leaves the supplied alternative unresolved.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B009",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-01"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-01",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K009"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B010",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:FCA-01"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:FCA-01"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K010"
+    ],
+    "rationale": "Both assignments are compatible with the flattened symbols, so LimitA2 is not a shared consequence; the original association remains needed. No new observed record is invented.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B011",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-05"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-05",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K011"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B012",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-12"
+    ],
+    "target_ids": [
+      "A2:FCA-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-12",
+        "target": "A2:FCA-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K012"
+    ],
+    "rationale": "The same sum value does not preserve the support question. Keep the two original support lists or a sufficient support descriptor.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B013",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-05"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-05",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K013"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B014",
+    "status": "material",
+    "source_ids": [
+      "A1:CI-03"
+    ],
+    "target_ids": [
+      "A2:FCA-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:CI-03",
+        "target": "A2:FCA-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K014"
+    ],
+    "rationale": "The positive-witness bit loses needed distinctions; the supplied scoped bit retains this Boolean receiving question on these nine edits. This does not make one bit a decoder for every full answer.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B015",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-05"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-05",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K015"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B016",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:FCA-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:FCA-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K016"
+    ],
+    "rationale": "The symbol-only representation is adequate for the declared symbol question and inadequate for the existing A-limit question; retain the source table for association use.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B017",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-06"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-06",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K017"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B018",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-07"
+    ],
+    "target_ids": [
+      "A2:FCA-06"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-07",
+        "target": "A2:FCA-06"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K018"
+    ],
+    "rationale": "The original relation gives dry=true and humid=false; the spurious rejoin changes humid to true. Retaining context association changes the actual relational attribute.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B019",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-06"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-06",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K019"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B020",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-12"
+    ],
+    "target_ids": [
+      "A2:FCA-06"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-12",
+        "target": "A2:FCA-06"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K020"
+    ],
+    "rationale": "The relational bit distinguishes the changed support despite equal sum30. It neither recovers support multiplicity nor supplies a decoder for every aggregate.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B021",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-06"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-06",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K021"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B022",
+    "status": "material",
+    "source_ids": [
+      "A1:CI-03"
+    ],
+    "target_ids": [
+      "A2:FCA-06"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:CI-03",
+        "target": "A2:FCA-06"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K022"
+    ],
+    "rationale": "Only e2 has a supplied eligible-C successor answer, although its positive-only screen is false. The source supplies an actual interpreted relational feature at the precise missed-insertion case.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B023",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-06"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-06",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K023"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B024",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:FCA-06"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:FCA-06"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K024"
+    ],
+    "rationale": "The source relation determines the relational bit; the flattened symbols do not, because the alternative reverses the A/B values. No graph-rule or external meaning map is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B025",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-01"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-01",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K025"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B026",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-01"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-01",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K026"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B027",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-01"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-01",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K027"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B028",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-01"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-01",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K028"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B029",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-02"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-02",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K029"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B030",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-02"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-02",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K030"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B031",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-02"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-02",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K031"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B032",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-02"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-02",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K032"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B033",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-03"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-03",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K033"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B034",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-03"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-03",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K034"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B035",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-03"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-03",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K035"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B036",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-03"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-03",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K036"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B037",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-04"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-04",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K037"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B038",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-04"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-04",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K038"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B039",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-04"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-04",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K039"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B040",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-04"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-04",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K040"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B041",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-05"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-05",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K041"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B042",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-05"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-05",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K042"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B043",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-05"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-05",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K043"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B044",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-05"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-05",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K044"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B045",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-01"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-01",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K045"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B046",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-07"
+    ],
+    "target_ids": [
+      "A2:MDE-01"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-07",
+        "target": "A2:MDE-01"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K046"
+    ],
+    "rationale": "The purpose rejects the condition-dropping view on this carrier. Keeping the original two-row relation is sufficient.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B047",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-01"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-01",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K047"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B048",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-12"
+    ],
+    "target_ids": [
+      "A2:MDE-01"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-12",
+        "target": "A2:MDE-01"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K048"
+    ],
+    "rationale": "The same sum value does not preserve the support question. Keep the two original support lists or a sufficient support descriptor.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B049",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-01"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-01",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K049"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B050",
+    "status": "material",
+    "source_ids": [
+      "A1:CI-03"
+    ],
+    "target_ids": [
+      "A2:MDE-01"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:CI-03",
+        "target": "A2:MDE-01"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K050"
+    ],
+    "rationale": "The positive-witness bit loses needed distinctions; the supplied scoped bit retains this Boolean receiving question on these nine edits. This does not make one bit a decoder for every full answer.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B051",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-01"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-01",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K051"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B052",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:MDE-01"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:MDE-01"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K052"
+    ],
+    "rationale": "The symbol-only representation is adequate for the declared symbol question and inadequate for the existing A-limit question; retain the source table for association use.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B053",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-02"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-02",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K053"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B054",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:MDE-02"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:MDE-02"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K054"
+    ],
+    "rationale": "The symbol-only representation is adequate for the declared symbol question and inadequate for the existing A-limit question; retain the source table for association use.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B055",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-03"
+    ],
+    "target_ids": [
+      "A1:DB-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-03",
+        "target": "A1:DB-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K055"
+    ],
+    "rationale": "The coarse join includes a historical receipt; the scoped join returns the supplied current receipt. Any unchanged-value compatibility is supported by its explicit comparison and does not relabel history as current execution.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B056",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-03"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-03",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K056"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B057",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-03"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-03",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K057"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B058",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-07"
+    ],
+    "target_ids": [
+      "A1:DB-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-07",
+        "target": "A1:DB-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K058"
+    ],
+    "rationale": "The current view/warrant is explicit. Equal values do not suppress the actual current scope receipt; a lineage producer updates warrant roots only and supplies no numerical closure value.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B059",
+    "status": "material",
+    "source_ids": [
+      "A1:DB-12"
+    ],
+    "target_ids": [
+      "A2:MDE-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:DB-12",
+        "target": "A2:MDE-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K059"
+    ],
+    "rationale": "The same sum value does not preserve the support question. Keep the two original support lists or a sufficient support descriptor.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B060",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-07"
+    ],
+    "target_ids": [
+      "A1:CI-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-07",
+        "target": "A1:CI-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K060"
+    ],
+    "rationale": "A single artifact/change can yield different receiving decisions by question; unchanged hard validity or first-coordinate values are retained, while changed answers, old-expression failure and unknown branch identity receive different dispositions.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B061",
+    "status": "material",
+    "source_ids": [
+      "A1:CI-03"
+    ],
+    "target_ids": [
+      "A2:MDE-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:CI-03",
+        "target": "A2:MDE-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K061"
+    ],
+    "rationale": "The three named positive-only mismatches are actual bounded validation failures. The scoped result agrees on nine declared edits; support/history equivalence and wider correctness remain unevaluated.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B062",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-07"
+    ],
+    "target_ids": [
+      "A1:AR-12"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-07",
+        "target": "A1:AR-12"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K062"
+    ],
+    "rationale": "The record boundary is explicit even where answer values coincide. A family scope preserves GTS-03 uncertainty; a lineage scope identifies the premise receipt without claiming closure-generator replay.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B063",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-12"
+    ],
+    "target_ids": [
+      "A2:MDE-07"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-12",
+        "target": "A2:MDE-07"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K063"
+    ],
+    "rationale": "The symbol-only representation is adequate for the declared symbol question and inadequate for the existing A-limit question; retain the source table for association use.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B064",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-01"
+    ],
+    "target_ids": [
+      "A1:IR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-01",
+        "target": "A1:IR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K064"
+    ],
+    "rationale": "Current applicability is a task-sensitive evidential judgment on the existing retrieval/refill population. No authority, authenticity verdict, new retrieval corpus or external truth is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "C01/C02 record IDs, version fields, rank/refill and observed/unknown incidence are independent A1/S inputs. The A2 source supplies the precise question, row criterion, view-omission or completion/refinement product stated here."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B065",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-02"
+    ],
+    "target_ids": [
+      "A1:IR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-02",
+        "target": "A1:IR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K065"
+    ],
+    "rationale": "Current applicability is a task-sensitive evidential judgment on the existing retrieval/refill population. No authority, authenticity verdict, new retrieval corpus or external truth is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "C01/C02 record IDs, version fields, rank/refill and observed/unknown incidence are independent A1/S inputs. The A2 source supplies the precise question, row criterion, view-omission or completion/refinement product stated here."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B066",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-03"
+    ],
+    "target_ids": [
+      "A1:IR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-03",
+        "target": "A1:IR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K066"
+    ],
+    "rationale": "Current applicability is a task-sensitive evidential judgment on the existing retrieval/refill population. No authority, authenticity verdict, new retrieval corpus or external truth is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "C01/C02 record IDs, version fields, rank/refill and observed/unknown incidence are independent A1/S inputs. The A2 source supplies the precise question, row criterion, view-omission or completion/refinement product stated here."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B067",
+    "status": "material",
+    "source_ids": [
+      "A1:IR-08"
+    ],
+    "target_ids": [
+      "A2:FCA-03"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:IR-08",
+        "target": "A2:FCA-03"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K067"
+    ],
+    "rationale": "The current partial context and known-positive extent exclude r1, while the two r5 completions remain possible. No truth value is invented to force an extra consequence.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The A1 source is the exact finite construction named in the operation. The target contributes its native receiving criterion; no A2 output is returned unchanged as an A1 product."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B068",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-05"
+    ],
+    "target_ids": [
+      "A1:IR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-05",
+        "target": "A1:IR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K068"
+    ],
+    "rationale": "Current applicability is a task-sensitive evidential judgment on the existing retrieval/refill population. No authority, authenticity verdict, new retrieval corpus or external truth is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "C01/C02 record IDs, version fields, rank/refill and observed/unknown incidence are independent A1/S inputs. The A2 source supplies the precise question, row criterion, view-omission or completion/refinement product stated here."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B069",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-06"
+    ],
+    "target_ids": [
+      "A1:IR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-06",
+        "target": "A1:IR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K069"
+    ],
+    "rationale": "Current applicability is a task-sensitive evidential judgment on the existing retrieval/refill population. No authority, authenticity verdict, new retrieval corpus or external truth is inferred.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "C01/C02 record IDs, version fields, rank/refill and observed/unknown incidence are independent A1/S inputs. The A2 source supplies the precise question, row criterion, view-omission or completion/refinement product stated here."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B070",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-02"
+    ],
+    "target_ids": [
+      "A1:AR-02"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-02",
+        "target": "A1:AR-02"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K070"
+    ],
+    "rationale": "A usable intended interpretation is available even though the old expression fails. No authenticity or external-truth result is demanded or silently supplied.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B071",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-04"
+    ],
+    "target_ids": [
+      "A1:AR-02"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-04",
+        "target": "A1:AR-02"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K071"
+    ],
+    "rationale": "A usable intended interpretation is available even though the old expression fails. No authenticity or external-truth result is demanded or silently supplied.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "Exact OP09 rows, interpretation and current receiving task remain separately supplied."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  },
+  {
+    "id": "V3-CP-B072",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-07"
+    ],
+    "target_ids": [
+      "A1:AR-02"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-07",
+        "target": "A1:AR-02"
+      }
+    ],
+    "contract_ids": [
+      "V3-CP-K072"
+    ],
+    "rationale": "A usable intended interpretation is available even though the old expression fails. No authenticity or external-truth result is demanded or silently supplied.",
+    "guard": [
+      "Use the exact named finite carrier, question, scope, interpretation and actual supplied change.",
+      "A partial source product need not supply the receiver's independent premises or prove its whole mechanism.",
+      "Only the addressed receiver facet is asserted; no action authority, physical chronology, external truth or complete native system is inferred.",
+      "Genealogy and source-role boundaries are retained. A derived view/certificate is not another empirical observation.",
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness_extension/INPUTS.json",
+      "corrections/qf01_residual/currentness_extension/RESULTS.json",
+      "corrections/qf01_residual/currentness_extension/SOURCE-RECEIPTS.json"
+    ],
+    "exceptions": [
+      "Finite scientific receiving only; no measured efficiency, efficacy, general update completeness or deployed implementation.",
+      "GTS-03 branch identity remains unknown; GTS-05 preserves hard validity without preserving its soft score.",
+      "CMP-05 provides premise lineage and scope, not contextual numerical closures.",
+      "Preserved A1/A2/A3 and accepted S science remain unchanged; independent terminal acceptance is separate."
+    ],
+    "reentry": "Changed source carrier, scope, interpretation, native receiving task or missing typed map reopens only the affected operation."
+  }
+]

@@ -1,0 +1,857 @@
+{
+  "schema": "IMKE-S-v4-bounded-propagation-map-1",
+  "role": "AUTHOR_SUPPORT_READ_ONLY_ANALYSIS_NOT_INDEPENDENT_TERMINAL_ACCEPTANCE",
+  "finding": "IMKE-S-V3-QF01-R",
+  "scope": "One existing GTS03→DB05 operation and its actual dependent records; no experiments, native suite execution or broad population reassessment.",
+  "path_bases": {
+    "v3_author_root": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3",
+    "v3_scientific_core": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core",
+    "qualification_root": "/workspace/scratch/7547a8aa813d/received-qualification-v3",
+    "v3_public_core": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/proposed-public-edition/scientific-core"
+  },
+  "subject": {
+    "id": "IMKE-S-AUTHOR-20261207-v3",
+    "freeze": "IMKE-S-AUTHOR-20261207-v3-1d8f5c7d87ef",
+    "private_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+    "public_core_manifest_sha256": "36352f58387beb08ae299619308e617558ba2123bed49d02f65e65a520718162",
+    "public_payload_manifest_sha256": "0ff347df723d675c2b21e43d7dcc8d316bd207bba705299914bae7d6d557fe5a"
+  },
+  "qualification_receipts": [
+    {
+      "path": "handback-v3/IMKE-S-v3-Focused-Continuation-Order.md",
+      "sha256": "28277d130bd430a841846a19c035749ff3b3db5bc0bb09ba6c134154ca466109",
+      "role": "Received qualification/order evidence; not authored or replaced by this lane."
+    },
+    {
+      "path": "handback-v3/IMKE-S-v3-First-Scientific-Judgment.md",
+      "sha256": "4ef3ed56d2672a432dea0cecd8a21ab2f65738519e45d1dfda251d16a25e1b80",
+      "role": "Received qualification/order evidence; not authored or replaced by this lane."
+    },
+    {
+      "path": "handback-v3/IMKE-S-v3-Adversarial-Scientific-Judgment.md",
+      "sha256": "e673e1d8410600aa688b6793b8be2ffc5d34e4dbc1491ac6c10a9df2b171ea24",
+      "role": "Received qualification/order evidence; not authored or replaced by this lane."
+    },
+    {
+      "path": "qualification-s-v3/directional/GTS03-DB05-RECEIVING-WITNESS.json",
+      "sha256": "e9f045ad5fbfcfd997b0f58844453d0263ddaeb8e50b02bb38909912aa7e9063",
+      "role": "Received qualification/order evidence; not authored or replaced by this lane."
+    },
+    {
+      "path": "qualification-s-v3/adversary/RESIDUAL-GRAPH-FAMILY-EVIDENCE.json",
+      "sha256": "082ced9ab822e2eeb0a96c1b3f3936dbaa0c07bfab6cf8dca40ab73238f502eb",
+      "role": "Received qualification/order evidence; not authored or replaced by this lane."
+    }
+  ],
+  "actual_scientific_receipts": [
+    {
+      "path": "corrections/v3/currentness/receiving-results.json",
+      "json_pointer": "/directions/A2:GTS-03",
+      "v3_value_sha256": "4b0baa4939699d6e60b1659a99cf931f9505d52b9a274074d1f17f5d27e35906",
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+      "role": "Existing interpreted current-state family and answers; immutable predecessor evidence"
+    },
+    {
+      "path": "corrections/v3/currentness_extension/RESULTS.json",
+      "json_pointer": "/source_role_receipts/A2:GTS-03",
+      "v3_value_sha256": "97f2f761b137204a5dbc81f9318d30cd85fc6a5c66797356ad728cf27c6c9369",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+      "role": "Same entity m, literal queries, old/new answers and independent family interpretation"
+    },
+    {
+      "path": "corrections/v3/currentness_extension/RESULTS.json",
+      "json_pointer": "/incoming_operations/A2:GTS-03>A1:CI-03",
+      "v3_value_sha256": "afc748bb62b5b3427bc5dabdc99cc1e77dda5324ecf247b62d924ec846be74fb",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+      "role": "Performed current-use consequence; preserve UNKNOWN and do not select branch"
+    },
+    {
+      "path": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+      "json_pointer": "/sources/69/actual_admitted_producer",
+      "v3_value_sha256": "273f658b45641274088f85c5274adbcca78d89903dada9785022f1574ff85b2e",
+      "sha256": "256067cd1efc41082b66b556d5b90a58482bfaf636d49ab5478f8b16c89f4ad8",
+      "role": "GTS03 native fork endpoint product and source ownership"
+    },
+    {
+      "path": "data/CANONICAL-POPULATION.json",
+      "json_pointer": "/claims/4/full_native_record",
+      "v3_value_sha256": "ea43c56f5b676654fe24228a49ca0f6d8386dc449c17df86ae6bd13e4c331074",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "role": "Native DB05 partial receiver duty"
+    },
+    {
+      "path": "data/CANONICAL-POPULATION.json",
+      "json_pointer": "/claims/64/full_native_record",
+      "v3_value_sha256": "82bee5e589a5ca2e0f349dc237254b63d2c9b759750a776841eae7b7215b4ca7",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "role": "Native GTS03 duty and stronger graph boundaries"
+    }
+  ],
+  "received_operation": {
+    "source": "A2:GTS-03",
+    "target": "A1:DB-05",
+    "source_owned_product": "The existing typed fork endpoint population GY/GZ from GX, with persistent identities.",
+    "independent_S_premises": [
+      "The presently allowed state is one member of the nonempty received family H={GY,GZ}.",
+      "Entity m and fixed HostX/HostY graph predicates have the supplied meanings.",
+      "No branch is selected; this is model-relative currentness, not externally established physical chronology or completeness."
+    ],
+    "operation": "For each fixed predicate over H, evaluate universal true, existential true, universal false and existential false; keep world-proposition status separate from validity of a claimed negative warrant.",
+    "received_results": {
+      "HostX": {
+        "values": {
+          "GY": false,
+          "GZ": false
+        },
+        "certain_true": false,
+        "possible_true": false,
+        "certain_false": true,
+        "possible_false": true,
+        "status": "FALSE"
+      },
+      "HostY": {
+        "values": {
+          "GY": true,
+          "GZ": false
+        },
+        "certain_true": false,
+        "possible_true": true,
+        "certain_false": false,
+        "possible_false": true,
+        "status": "UNKNOWN"
+      }
+    },
+    "changed_receiving_consequence": "Admit a model-relative warranted HostX negative and retain UNKNOWN for HostY; do not reject this partial native DB05 input because it already serves AR08 and scope-receipt duties.",
+    "cheap_alternative": "Read the two existing endpoint/predicate rows directly; no new experiment, solver or general possible-world programme is needed.",
+    "limits": [
+      "No physical branch chosen or inferred.",
+      "No probability calibration, general world-completeness certificate or independent observation.",
+      "No strong join, critical-pair relevance or confluence certificate.",
+      "No supplied action menus or new three-lineage necessity.",
+      "No new wider novelty, recursive-improvement or native-effectiveness conclusion."
+    ]
+  },
+  "opposite": {
+    "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+    "json_pointer": "/directions/947",
+    "id": "A1:DB-05>A2:GTS-03",
+    "v3_value_sha256": "605ae9a098e7a8941ea96d35f660e4813582d05b624fd146e5ef398b01ee1129",
+    "recommended_status": "examined_unresolved",
+    "reason": "Returning DB05 certainty/possibility does not supply the independently required typed graph rule/match, relevant critical pair, strong join or confluence certificate. This lane establishes no distinct consequential reverse product."
+  },
+  "preserved_neighbor_frontier": [
+    {
+      "direction": "A2:CMP-03>A1:DB-05",
+      "v3_pointer": "/directions/2036",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "4961990323d0e01293a98871a8c7c8191c790a5f35165d4c2e2f7df56e85f964",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:CMP-04>A1:DB-05",
+      "v3_pointer": "/directions/2078",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "4af5a1aed12c549640c2f6212ad1810063a2bfa5d5f9e5d61a7ae861e58435eb",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:CMP-05>A1:DB-05",
+      "v3_pointer": "/directions/2120",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "9493631628efd1c1012ec50eecadfc95ce0a2e4d39d56414a45a532624fdcea3",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:FCA-06>A1:DB-05",
+      "v3_pointer": "/directions/2960",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "29f2132467291237aa1778d3c476d65533c6eae244fc0259a987865b408f0ac1",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-01>A1:DB-05",
+      "v3_pointer": "/directions/3002",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "42fe8732ce4b758eeb1b9ff7d9e521954e4f917c3d65e8315ed55dd2bb162c05",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-02>A1:DB-05",
+      "v3_pointer": "/directions/3044",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "ecdca8a187600b0a8910ed406961c3e148952c95dc4c2c1214c7ecd1fbd9cf99",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-04>A1:DB-05",
+      "v3_pointer": "/directions/3128",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "b43f56f1d83185b3f632b371d448d5e46635e18b6c06f2e3b581965a1fae13c0",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-05>A1:DB-05",
+      "v3_pointer": "/directions/3170",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "31b8b6d7d9176a78f4620585870d702a430c838f24cd298ef7c9e0ed1f31efe1",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-06>A1:DB-05",
+      "v3_pointer": "/directions/3212",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "673d45728b19b81261b9a761584a958733681dc2d28c672ffe2a04ae340fc107",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:GTS-07>A1:DB-05",
+      "v3_pointer": "/directions/3254",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "013e3514e1a76d9a7e6151d5cc5ed34b56374f8a2d589a9d77eef26f482674b7",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:MDE-03>A1:DB-05",
+      "v3_pointer": "/directions/3380",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "934896493dfcc279a0dee6b00a151a11b2a9ad6ce6f8e7aa7ece131ac35f2400",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:MDE-04>A1:DB-05",
+      "v3_pointer": "/directions/3422",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "bac8d826c71406fe34ba87c87e80204fd3c9656b5377531f3791e217831c377d",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:MDE-05>A1:DB-05",
+      "v3_pointer": "/directions/3464",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "df734583154b49e6559112a8eeef7afbc3c1c80b37f6e5c3cf2271ea090f89e6",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:MDE-06>A1:DB-05",
+      "v3_pointer": "/directions/3506",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "f035890cc395c9772011b86a48eeadb75ba2ca673a7f9e3cf8d7c585a8cc6d54",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:MDE-07>A1:DB-05",
+      "v3_pointer": "/directions/3548",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "ea99c97fd767805c465b7b3da470bf6057524e060bc094ef0a2ffce97b5367a3",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:ONT-06>A1:DB-05",
+      "v3_pointer": "/directions/3800",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "e60c4e5027a3e36e261b47ce5cd0df7b9e4e634102abd353a8d2b62e62deefb5",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    },
+    {
+      "direction": "A2:ONT-07>A1:DB-05",
+      "v3_pointer": "/directions/3842",
+      "status": "examined_unresolved",
+      "v3_record_sha256": "641857891f3a340c1b15b30e00c5a5833d37058b9b7ce5a4386b52f72625e20f",
+      "policy": "Preserve; no new scientific reassessment commissioned in this lane."
+    }
+  ],
+  "propagation": [
+    {
+      "id": "P01",
+      "kind": "active scientific decision",
+      "v3_anchors": [
+        {
+          "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+          "json_pointer": "/directions/3086",
+          "id": "A2:GTS-03>A1:DB-05",
+          "v3_value_sha256": "828416209d3eb7ef786b6f0336777f8ccf7e0e0c9ec6f163ba51c5d23a745145"
+        }
+      ],
+      "recommended_v4_action": "In the new successor, bind a material partial DB05 contribution to the exact supplied current-state family, same entity and predicates. Replace the false no-epistemic-interpretation/query stopping premise with the received certainty/possibility operation and its new dossier/contract. Preserve before_cell as the v3 U decision and use explicit current evidence; update active_cell and scientific input bindings. Do not redesign the already repaired explicit admission mechanism.",
+      "preserve": "Original v3 register bytes; native GTS03 and DB05 bodies; absence/stale-binding error behavior; separately unresolved opposite at /directions/947.",
+      "scientific_consequence": "HostX is false throughout H; HostY is possible true and possible false, hence UNKNOWN. Receipt location under a different native duty is not source absence."
+    },
+    {
+      "id": "P02",
+      "kind": "source-aware stopping reconciliation",
+      "v3_anchors": [
+        {
+          "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+          "json_pointer": "/classes/20/remaining_members/6",
+          "id": "A1:DB-05 class; GTS03 member",
+          "v3_value_sha256": "ba50117c0fcca6540f3c69fb82098db575072b724ddc9fb094c56c8c4fb23be5"
+        },
+        {
+          "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+          "json_pointer": "/classes/20/stopping_premise",
+          "v3_value_sha256": "2c2fbcf230083352ed8bb3001d69ea0a2381568dfdc58176800cd061a8650ad5"
+        },
+        {
+          "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+          "json_pointer": "/classes/20/counts",
+          "v3_value_sha256": "805ac96d17a5617a3590e3515f3bf313765bf740c394cabfd86fce3f0c0a7210"
+        },
+        {
+          "path": "corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+          "json_pointer": "/members/502",
+          "id": "V3A-U0503",
+          "v3_value_sha256": "481169e7ec0c76ef3b2a8d2a7a4cdfad99ec0f20c6abd67bd023781749026860"
+        }
+      ],
+      "recommended_v4_action": "Explicitly supersede only this U member in the active successor. Move or override GTS03 as a positive exception with its actual S interpretation. Limit the class stopping premise to the retained 17 source-role boundaries. Keep the v3 negative row as predecessor evidence rather than silently deleting its history. The active DB05 class becomes29 material/17 unresolved across46 sources if the single recommended correction is made.",
+      "preserve": "Other17 current DB05 U decisions;14 local construction-specific noncredits; 48-class history; no broad repeat review.",
+      "scientific_consequence": "An already supplied interpreted graph family is the explicit exception to the valid general warning that arbitrary design/graph-state sets do not automatically denote epistemic alternatives."
+    },
+    {
+      "id": "P03",
+      "kind": "relation block and branch propagation",
+      "v3_anchors": [
+        {
+          "path": "data/RELATION-BLOCKS.json",
+          "json_pointer": "/blocks/634/member_pairs/2",
+          "id": "S12-U-DB-05-GTS-R",
+          "v3_value_sha256": "67035c56f460920380d1c163a28a0ffa28c305ff57b52ddaabb81f12d5c3664e"
+        },
+        {
+          "path": "data/RELATION-BLOCKS.json",
+          "json_pointer": "/blocks/634/source_ids/2",
+          "v3_value_sha256": "7e14c75d12fea94431d02d169cc29bcdabbd3929dc8e4e685cfaff93c2171b93"
+        },
+        {
+          "path": "data/RELATION-BLOCKS.json",
+          "json_pointer": "/blocks/634/direction_argument/members/2",
+          "v3_value_sha256": "828416209d3eb7ef786b6f0336777f8ccf7e0e0c9ec6f163ba51c5d23a745145"
+        },
+        {
+          "path": "studies/information_models/blocks.json",
+          "json_pointer": "/345/member_pairs/2",
+          "id": "S12-U-DB-05-GTS-R",
+          "v3_value_sha256": "67035c56f460920380d1c163a28a0ffa28c305ff57b52ddaabb81f12d5c3664e"
+        },
+        {
+          "path": "studies/information_models/blocks.json",
+          "json_pointer": "/345/direction_argument/members/2",
+          "v3_value_sha256": "828416209d3eb7ef786b6f0336777f8ccf7e0e0c9ec6f163ba51c5d23a745145"
+        }
+      ],
+      "recommended_v4_action": "In current copies remove GTS03 from the active seven-member U block and give this member its exact positive block/contract, or use a member-specific active override with coherent status/accounting. Leave six graph members U. Refresh the global and branch source/member arrays and embedded decisions together. The current branch location is /345; origin_locator #/81 is historical and is not the current array position.",
+      "preserve": "Frozen original block, its historical origin locator, all six other GTS source-role dispositions and original pair identities."
+    },
+    {
+      "id": "P04",
+      "kind": "pair accounting",
+      "v3_anchors": [
+        {
+          "path": "data/PAIR-ACCOUNTING.json",
+          "json_pointer": "/pairs/1747/reverse",
+          "id": "A1:DB-05|A2:GTS-03",
+          "v3_value_sha256": "6a33a3b363129b2e710a19ca42acd087dccf965e846a1142f107056ec7d7527c"
+        },
+        {
+          "path": "data/PAIR-ACCOUNTING.json",
+          "json_pointer": "/pairs/1747/forward",
+          "v3_value_sha256": "b54e166eca757778f96f1459dd5312eca3b6236ddad6bb9a43304416c1268fb5"
+        },
+        {
+          "path": "studies/information_models/pair-accounting.json",
+          "json_pointer": "/206/reverse",
+          "v3_value_sha256": "6a33a3b363129b2e710a19ca42acd087dccf965e846a1142f107056ec7d7527c"
+        },
+        {
+          "path": "studies/information_models/pair-accounting.json",
+          "json_pointer": "/206/forward",
+          "v3_value_sha256": "b54e166eca757778f96f1459dd5312eca3b6236ddad6bb9a43304416c1268fb5"
+        },
+        {
+          "path": "data/PAIR-ACCOUNTING.json",
+          "json_pointer": "/counts",
+          "v3_value_sha256": "3b4e946e6bc1321bf8dd66d2cacb0fa562fee29bcbc0166977231be6cc70a9fa"
+        },
+        {
+          "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+          "json_pointer": "/counts",
+          "v3_value_sha256": "aac66cd07ecd0bac3ea0b0874f48a8a1544c53bc871afa91df73d41156173191"
+        },
+        {
+          "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+          "json_pointer": "/historical_causal_blocks/55/current_statuses",
+          "v3_value_sha256": "9a96e2e7184d7427c66bc8a39f3cd8b28f3c7dae6769abf156f586d63106537f"
+        }
+      ],
+      "recommended_v4_action": "Update only reverse in these pair arrays (A2→A1 is the reverse storage orientation). Bind the new block/contract. Reconcile live counts to global4542 material/6201 unresolved/161 bounded-no-material and A1/A2 951 material/2913 unresolved. The historical block current-status summary becomes1 material/6 unresolved. Preserve545 as accepted v3 gains; report v4+1 separately, or546 cumulative relative to v2 with that baseline explicitly named.",
+      "preserve": "5452 pairs,10904 global directions,1932 A1/A2 pairs,3864 A1/A2 directions, original v3 totals and all forward cells. Counts follow the scientific decision."
+    },
+    {
+      "id": "P05",
+      "kind": "current dossier and contract",
+      "v3_anchors": [
+        {
+          "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+          "json_pointer": "/directions",
+          "v3_value_sha256": "510bad54c8f78c577e1119890a702b470433b7464270537eb333214a570013ff"
+        },
+        {
+          "path": "data/DIRECTIONAL-CONTRACTS.json",
+          "json_pointer": "/contracts",
+          "v3_value_sha256": "c9ca237a4bc83b427b5ae8aa5777874c97ee6285056704c2a8c314ab27a42506"
+        }
+      ],
+      "recommended_v4_action": "Add a v4 receiving dossier and consequential native contract for this one direction, linked to literal pre-existing currentness and extension results. Specify GTS03 endpoint/identity ownership separately from independent S interpretation and DB05 quantifiers. A separately reasoned reverse receipt may document the unchanged U; do not credit it as a new material reverse. Current registry, pair cell, block and intake must identify the same new result.",
+      "preserve": "Original873 v3 dossiers,4058 active v3 contract bodies, their history and every accepted outcome. No duplicate experiment, independent observation or new general property."
+    },
+    {
+      "id": "P06",
+      "kind": "source/result index and genealogy",
+      "v3_anchors": [
+        {
+          "path": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+          "json_pointer": "/sources/69/actual_admitted_producer",
+          "id": "QF01_PRODUCER_GTS_03",
+          "v3_value_sha256": "273f658b45641274088f85c5274adbcca78d89903dada9785022f1574ff85b2e"
+        },
+        {
+          "path": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+          "json_pointer": "/sources/69/actual_v3_receiving_records",
+          "v3_value_sha256": "ff7ae7dbf3c734b1c8d9ddda465a91386730ae1d784fd02a7affe2bb2462e739"
+        },
+        {
+          "path": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+          "json_pointer": "/sources/20/native_outputs",
+          "id": "A1:DB-05",
+          "v3_value_sha256": "24ab18ced9730309e140741a7836ff6dc87d724475cd7d339c888bb5951a2ba4"
+        },
+        {
+          "path": "data/SOURCE-DEPENDENCE.json",
+          "json_pointer": "/final_receiving_genealogy",
+          "v3_value_sha256": "0c6dea69017284989571d12f7a3f3a0ae5190b6b9cc89662e1c84107beb869f2"
+        }
+      ],
+      "recommended_v4_action": "Add the current GTS03→DB05 receiving route and its source/result receipt while retaining the native producer as the typed irreducible endpoints. Attach the S current-state reading as an independent premise, not a native GTS03 theorem. Genealogy should state that the AR08/DB07/DB12/CI03/AR12 and DB05 uses share one existing fork construction and interpretation. The source-only DB05 index must not acquire a new outgoing GTS03 contribution.",
+      "preserve": "Native producer output, native file identities, DB05 output semantics, source roots and original currentness result hashes."
+    },
+    {
+      "id": "P07",
+      "kind": "semantic bridge",
+      "v3_anchors": [
+        {
+          "path": "data/SEMANTIC-BRIDGE.json",
+          "json_pointer": "/bridges/3/final_scientific_continuation/scope",
+          "id": "SB04",
+          "v3_value_sha256": "df292b933441b978892671a17ac24499b5caeffd5ba0aa5d4467dee3a8e582e9"
+        },
+        {
+          "path": "data/SEMANTIC-BRIDGE.json",
+          "json_pointer": "/bridges/3/independent_premises_and_forbidden_transfer",
+          "v3_value_sha256": "418bcdbaf47750fb75c0ae9b8cffbd0f76e692250b1803c7ad4cf5cdf1027167"
+        },
+        {
+          "path": "data/SEMANTIC-BRIDGE.json",
+          "json_pointer": "/bridges/6/final_scientific_continuation/scope",
+          "id": "SB07",
+          "v3_value_sha256": "55f39a89e3cf14fad79e762dea030459d10c30d9cd77a7ad8df671b127d138d1"
+        }
+      ],
+      "recommended_v4_action": "Add the actual exception to SB04: the supplied possible-current-state reading makes H={GY,GZ} a legitimate model-relative family for the fixed host predicates. Retain the general warning against automatic graph/design-to-world conversion. At SB07 link this current-family answer to continued-reuse decisions while keeping unknown branch identity separate from deterministic transition closure and operational currentness.",
+      "preserve": "Original evidence-withdrawal operation, nonempty-H premise, separate actual-world adequacy, no probabilities or action menus, SB06 decoder criteria and all total-map theorem boundaries."
+    },
+    {
+      "id": "P08",
+      "kind": "candidate notes with copied descendants",
+      "v3_anchors": [
+        {
+          "path": "data/S-CANDIDATES.json",
+          "json_pointer": "/candidates/5/final_scientific_continuation/assessment",
+          "id": "S-N06",
+          "v3_value_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825"
+        },
+        {
+          "path": "data/S-CANDIDATES.json",
+          "json_pointer": "/candidates/9/final_scientific_continuation/assessment",
+          "id": "S-N10",
+          "v3_value_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2"
+        }
+      ],
+      "recommended_v4_action": "Qualify S-N06's graph-family warning with this explicitly interpreted family; preserve its original evidence-withdrawal/common-action derivation and disposition. Reconcile S-N10's claim that graph comparisons agree with active routes by linking the DB05 FALSE/UNKNOWN receipt. No new parent necessity, candidate, theorem or novelty credit is required.",
+      "preserve": "All16 candidate IDs and conclusions; original S-R01/S-IK-X02 witnesses and four-way novelty judgments. S-N09's total deterministic theorem and S-N14's decoder distinction remain unchanged; a short boundary cross-reference is sufficient if these are mentioned. S-N15 remains unresolved."
+    },
+    {
+      "id": "P09",
+      "kind": "configuration consequences",
+      "v3_anchors": [
+        {
+          "path": "data/CONFIGURATIONS.json",
+          "json_pointer": "/configurations/5/final_scientific_continuation/assessment",
+          "id": "S-CFG06",
+          "v3_value_sha256": "e72f97f6b02326440c37b107a9d8154946b547d3860dd0467661821c8d289590"
+        },
+        {
+          "path": "data/CONFIGURATIONS.json",
+          "json_pointer": "/configurations/6/final_scientific_continuation/assessment",
+          "id": "S-CFG07",
+          "v3_value_sha256": "ec490f6bd7eaab0212ce5eb8654661df12958b4882d3a869714337914d93db95"
+        },
+        {
+          "path": "data/CONFIGURATIONS.json",
+          "json_pointer": "/configurations/9/joint_witness_and_independent_premises",
+          "id": "S-CFG10",
+          "v3_value_sha256": "e47379aeacda03677421a6b1962fef32f5ef43b9358e948d79881313897c7851"
+        }
+      ],
+      "recommended_v4_action": "At CFG06 identify the current request as receiving HostX FALSE and HostY UNKNOWN without choosing a branch. At CFG07 explicitly retain that family-level current answer as a distinct bounded operation; it does not discharge the existing total deterministic continuation premise. CFG10 needs only preservation of its boundary: this new partial epistemic input provides neither a common acceptable action nor an A3 criterion, so do not claim a completed higher-order composition.",
+      "preserve": "All11 configurations, current native ownership/efficacy status, complete menus/criterion requirements, same-task direct alternatives and full lifecycle-cost limits. CFG01/03/04/05/08/09/11 need no new scientific conclusion from this one receipt."
+    },
+    {
+      "id": "P10",
+      "kind": "inquiry mirrors and stopping",
+      "v3_anchors": [
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/inquiries/1/final_scientific_continuation/actual_consequences/1",
+          "id": "SQ02 from S-N06",
+          "v3_value_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/inquiries/1/final_scientific_continuation/actual_consequences/2",
+          "id": "SQ02 from S-N10",
+          "v3_value_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/inquiries/3/final_scientific_continuation/actual_consequences/2",
+          "id": "SQ04 from S-N06",
+          "v3_value_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/inquiries/4/final_scientific_continuation/actual_consequences/3",
+          "id": "SQ05 from S-N10",
+          "v3_value_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/inquiries/6/final_scientific_continuation/actual_consequences/0",
+          "id": "SQ07 from S-N06",
+          "v3_value_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/stopping_reason",
+          "v3_value_sha256": "d39f088a414dbd61e56520a7d1cef2d3487ecdad2128b656dccd8f1b45741a85"
+        },
+        {
+          "path": "data/INQUIRY-COVERAGE.json",
+          "json_pointer": "/final_causal_evidence",
+          "v3_value_sha256": "02e0ce4d8eedfdf68a3e492196f2f7faa48ffc4d163062102c1cbf3509806d25"
+        }
+      ],
+      "recommended_v4_action": "Propagate the two candidate clarifications into these five existing copied passages; point causal evidence to the new authoritative successor decision. State the bounded stop as one repaired false premise plus preserved independently reviewed17 neighboring boundaries, not proof that every possible relationship is settled. Other inquiry conclusions remain unchanged; no DIA-P10 intermediate-wire inquiry is required.",
+      "preserve": "Eight inquiry families, accepted prior work, bounded-frontier status, no saturation/novelty/empirical/recursive-improvement claim."
+    },
+    {
+      "id": "P11",
+      "kind": "operative endpoint links",
+      "v3_anchors": [
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/base_and_internal_opportunities/4/final_scientific_continuation",
+          "id": "INTAKE-A1:DB-05",
+          "v3_value_sha256": "b1bc45bc9d12e2b66561bd5a7ef28c86d5962a5ce91032dfc3c17f29585bedb4"
+        },
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/base_and_internal_opportunities/64/final_scientific_continuation",
+          "id": "INTAKE-A2:GTS-03",
+          "v3_value_sha256": "42eab29c0844cce3d8fb28c1a77b0d16a99ff5c378a9a19c572599c1c803526e"
+        }
+      ],
+      "recommended_v4_action": "Add the same current GTS03→DB05 dossier/contract link at both endpoints, with source-owned fork, independent family/predicate premise, FALSE/UNKNOWN output, cheap two-row table, preserved uncertainty and reentry on changed H or predicate semantics. Retain full source/body/result links. Describe the new finite epistemic use without rewriting either inherited native scientific opportunity.",
+      "preserve": "All128 original records and fields, qualified native bodies, original50 DB05 and18 GTS03 v3 endpoint links, nine supplements at both endpoints, no native implementation assignment."
+    },
+    {
+      "id": "P12",
+      "kind": "S opportunities and receiving readiness",
+      "v3_anchors": [
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/S_opportunities/5/final_scientific_continuation/assessment",
+          "id": "INTAKE-S-N06",
+          "v3_value_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825"
+        },
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/S_opportunities/9/final_scientific_continuation/assessment",
+          "id": "INTAKE-S-N10",
+          "v3_value_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2"
+        },
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/final_continuation",
+          "v3_value_sha256": "a775b2f673da3f5716adeab66cc531ef4504123651f3d639e4bd419e8d6917c3"
+        },
+        {
+          "path": "data/NEUTRAL-INTAKE.json",
+          "json_pointer": "/governance/readiness",
+          "v3_value_sha256": "39b403d6fd84641f0bfa772228ca2ce157b1246561317fd98a472b0242c19821"
+        }
+      ],
+      "recommended_v4_action": "Mirror the actual S-N06/S-N10 clarifications. Update shared subject/evidence/readiness metadata to v4 for all receiving endpoints while preserving v3 histories; the same two original qualification functions must receive the same v4 core. No changed scientific opportunity is forced for the other14 S entries.",
+      "preserve": "All16 opportunity identities and dispositions, three RLGWOs/four accepting scopes/S in L3, B1–B3/C1–C3/final D responsibility, per-role cap/reserve and owner quota reserve."
+    },
+    {
+      "id": "P13",
+      "kind": "DOC prepared dispositions",
+      "v3_anchors": [
+        {
+          "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+          "json_pointer": "/dispositions/1/final_scientific_continuation",
+          "id": "DOC-S02",
+          "v3_value_sha256": "3571583a597e4cffb1d0f34cdfe9d61afc7d7f00917e032dc8143add332fe48c"
+        },
+        {
+          "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+          "json_pointer": "/dispositions/2/final_scientific_continuation",
+          "id": "DOC-S03",
+          "v3_value_sha256": "880cc3d417a240dc85078c255b93232b287fded9f1fe9f8100614981bd25f2f5"
+        },
+        {
+          "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+          "json_pointer": "/dispositions/4/final_scientific_continuation",
+          "id": "DOC-S05",
+          "v3_value_sha256": "db3d6b9386cc15369748c2d209581a4cf57692180c9723a6371289da367490ea"
+        }
+      ],
+      "recommended_v4_action": "DOC-S02 links the new exact receiving result and corrected source routes. DOC-S03 explains this bounded certainty/possibility facet without claiming confluence, selected physical branch or deployed capability. DOC-S05 preserves the v3 adverse judgment and false exclusion as history and records its one-direction correction. DOC-S01/04/06 require at most consistent genealogy/subject/resource cross-references; their scientific requirements do not change.",
+      "preserve": "Eight dispositions and prepared/unpublished status. DOC-A2-ED01 and DOC-A2-ED02 remain separate nonblocking later-authorized-publication duties."
+    },
+    {
+      "id": "P14",
+      "kind": "subject and inherited inputs",
+      "v3_anchors": [
+        {
+          "path": "data/INPUT-LOCK.json",
+          "json_pointer": "/final_continuation",
+          "v3_value_sha256": "c91c02ba32f9550c359d053f618a71ce47680b08c9e9fa7fd3d0287fcf3b4ee1"
+        },
+        {
+          "path": "data/INPUT-LOCK.json",
+          "json_pointer": "/source_roots",
+          "v3_value_sha256": "5ad082bb1b0683afb6dfea99a14bcb0735bcf9acb5c662613756995d7ba9a0be"
+        },
+        {
+          "path": "data/INPUT-LOCK.json",
+          "json_pointer": "/independence",
+          "v3_value_sha256": "2fa4b16fce603a40a13d8064a48146285bd21897602282a23806915e0ddc13a8"
+        }
+      ],
+      "recommended_v4_action": "Bind the new exact successor and preserve v3 as exact predecessor with the received v3 qualification packet. Keep the original source-root and review/exposure chain available. Current terminal readiness is pending the same two functions on v4; do not erase their actual v3 judgments or portray them as newly blind.",
+      "preserve": "A1v2/A2v4/A3v3, all six constituent terminal judgments, v1/v2/v3 histories and originally admitted inputs."
+    },
+    {
+      "id": "P15",
+      "kind": "nonblocking private-checker guide correction",
+      "v3_anchors": [
+        {
+          "path": "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+          "json_pointer": "/private_custody_only/1/path",
+          "id": "S-V3-PUBLIC-ED01",
+          "v3_value_sha256": "7d35a8dea25f1b66a789708b8fa3dac722a100a781a67ba302b6b3748ba51f4d"
+        }
+      ],
+      "recommended_v4_action": "Correct the successor guide route to verification/preservation/check_preservation.py relative to the private author-package root. State the base explicitly: it is not scientific-core relative and the checker is not a public payload. No scientific source change or publication gate is required.",
+      "preserve": "Private-only full-custody scope, independent public replay route, all eight accepted finite instruments; no rerun requested."
+    }
+  ],
+  "narrative_routes": [
+    {
+      "path": "S-SCIENTIFIC-SYNTHESIS.md",
+      "sections": [
+        "1.2 Final residual-cause correction",
+        "2. What was received and what is being counted",
+        "incorporated reconciliation:3. Reconcile factual currentness, interpretation and execution",
+        "incorporated reconciliation:4. A consequential answer can survive after exact recovery fails",
+        "incorporated reconciliation:7. Causal stopping, preparation criticism and evidence ceilings"
+      ],
+      "action": "Add a v4 correction/addendum that distinguishes the retained v3 history from the now-current one-direction correction; update only current census statements and actual dependent prose. Explicitly exclude DB05→GTS03 from any general wording about accepted reverses. Preserve the five accepted constructive developments."
+    },
+    {
+      "path": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+      "sections": [
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "action": "Keep the received v3 artifact as historical evidence. A new v4 reconciliation should link the existing currentness operation to DB05, record the exact false premise and preserve17 neighboring limits; do not silently replace the original report."
+    },
+    {
+      "path": "SCI-DOC-OPERATIVE.md",
+      "sections": [
+        "SCI — complete scientific content",
+        "DOC — eight prepared dispositions",
+        "OPERATIVE — neutral complete intake"
+      ],
+      "action": "Bind one exact v4 subject, the narrow correction, all three distinct preparations and unchanged later authority/accepting responsibilities. Retain v3 judgments and original function exposure histories."
+    },
+    {
+      "path": "PLANNER-B1-B3-INTAKE.md",
+      "sections": [
+        "opening source/dossier routes",
+        "complete linked source routes",
+        "same two independent functions and readiness"
+      ],
+      "action": "Route to the exact final v4 evidence and complete prior inputs; summarize HostX FALSE/HostY UNKNOWN as a bounded partial input. Preserve own-lineage preparation, no new gate and final S-dependent readiness pending both existing terminals."
+    },
+    {
+      "path": "FOCUSED-CONTINUATION-HANDBACK.md",
+      "sections": [
+        "Scientific outcome",
+        "Current record and stopping basis",
+        "Preparation, preservation and independence",
+        "Three deliveries and next receiving"
+      ],
+      "action": "Explain v3 accepted545 plus one corrected receiving; bind current manifests after integration and distinguish preservation/author checks from terminal acceptance."
+    },
+    {
+      "path": "SOURCES-AND-READING.md",
+      "sections": [
+        "Final residual-cause receiving in v3",
+        "new v4 receiving note"
+      ],
+      "action": "Record actual reading of v3 order/judgments/native duty and prior executed result; no new primary-literature campaign, experiment, external observation or blind independent review is claimed."
+    }
+  ],
+  "public_correspondence": {
+    "current_path": "proposed-public-edition/PUBLIC-CORRESPONDENCE.json",
+    "affected_fields": [
+      "/private_subject",
+      "/public_subject",
+      "/private_core_manifest_sha256",
+      "/public_core_manifest_sha256",
+      "/correspondence",
+      "/private_core_file_inventory",
+      "/delivery_boundary"
+    ],
+    "current_science_source_semantic_digest": "ba9336e144d9ccb32d2d739f751d09b10bd25cdcaecbd51cd9b5b5d002c31700",
+    "policy": "Copy the same new scientific disposition, literal result values and dependent notes to the proposed public core. Preserve all six existing withholds, six established transformations and489 exact public-parent files. The two reused currentness result files are byte-identical in v3 private/public; no new raw-source exposure or transformation is required for this finite scientific contribution. Refresh manifests/correspondence only after final integration; no publication.",
+    "checked_identical_current_paths": [
+      "corrections/v3/currentness/receiving-results.json",
+      "corrections/v3/currentness_extension/RESULTS.json",
+      "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json"
+    ]
+  },
+  "private_checker_guide": {
+    "finding": "S-V3-PUBLIC-ED01",
+    "guide": "scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json#/private_custody_only/1/path",
+    "incorrect_value": "corrections/v3/preservation/check_preservation.py",
+    "actual_path_relative_to_private_author_root": "verification/preservation/check_preservation.py",
+    "actual_file_sha256": "9b018fe294838fc0ca44b3cafc8220838dc520ba153d62dceb04ff5487120991",
+    "exists": true,
+    "scope": "Private custody checker; not a public scientific payload or public-replay requirement. Nonblocking metadata preparation correction."
+  },
+  "read_only_checks": {
+    "all_listed_json_pointers_resolved": true,
+    "resolved_pointer_count": 58,
+    "source_file_receipts": [
+      {
+        "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+        "sha256": "1578ba3ea6b5c5aea9fd28c60be3f8f96fdbac0a4bbc20dfaeb9cc867a00e2e4"
+      },
+      {
+        "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+        "sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782"
+      },
+      {
+        "path": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+        "sha256": "256067cd1efc41082b66b556d5b90a58482bfaf636d49ab5478f8b16c89f4ad8"
+      },
+      {
+        "path": "corrections/v3/currentness/receiving-results.json",
+        "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+      },
+      {
+        "path": "corrections/v3/currentness_extension/RESULTS.json",
+        "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+      },
+      {
+        "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+        "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+      },
+      {
+        "path": "corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+        "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+      },
+      {
+        "path": "data/CANONICAL-POPULATION.json",
+        "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4"
+      },
+      {
+        "path": "data/CONFIGURATIONS.json",
+        "sha256": "817f1845cc7fd1c297f20b4175847a51b6afa9ba04a6e83135ea57276b2ad7f3"
+      },
+      {
+        "path": "data/DIRECTIONAL-CONTRACTS.json",
+        "sha256": "3db7b342fbf49d54d4e71a4de9973d8a281209f6b168d14933f5ffbd9c28acd0"
+      },
+      {
+        "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+        "sha256": "8689c55d974c1f74b9736b436f387a871b16e789ba0cda8eed8687b5a49ecf3e"
+      },
+      {
+        "path": "data/INPUT-LOCK.json",
+        "sha256": "e75f6d790f72322c1fc31b06040ac92021ab838441742b4f1900ee3bf4ec9acb"
+      },
+      {
+        "path": "data/INQUIRY-COVERAGE.json",
+        "sha256": "864b52d3960d13aef453612561aeb84b47d7f1cca18930d0b5d84e94194f2cbf"
+      },
+      {
+        "path": "data/NEUTRAL-INTAKE.json",
+        "sha256": "5668a00bb9a709b89e57472ae9c118211116690dd4775665031bca41c7e616c0"
+      },
+      {
+        "path": "data/PAIR-ACCOUNTING.json",
+        "sha256": "4e049f789457633a4fd675803ca0ac3c6c1b44f86d48360a7c5f822519cc906d"
+      },
+      {
+        "path": "data/RELATION-BLOCKS.json",
+        "sha256": "95fc1c181ecec26dee778bdfaaeeae5b1a02f729e19edae71668ac048288f34a"
+      },
+      {
+        "path": "data/S-CANDIDATES.json",
+        "sha256": "0c79642af4fe2f4b730d6541e7a7e336ee37b2c06dc9b0dad04fd615e8efd293"
+      },
+      {
+        "path": "data/SEMANTIC-BRIDGE.json",
+        "sha256": "0d290bc46d11daff757a04629fb415368cb1afc98e7b0366deb3f720e577a912"
+      },
+      {
+        "path": "data/SOURCE-DEPENDENCE.json",
+        "sha256": "d4fa0eb0afdc3efe2d3b5c43d9953a1b1bd0254e2203a63d77cefe951925b5da"
+      },
+      {
+        "path": "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+        "sha256": "f167679295a172bba04222a38d2371147c44469d2cdf1215404dc6a33a258136"
+      },
+      {
+        "path": "studies/information_models/blocks.json",
+        "sha256": "cd2cb8b51a063492c7d236c3c42145291e22153a2523513295a2c87f616b3e9a"
+      },
+      {
+        "path": "studies/information_models/pair-accounting.json",
+        "sha256": "5719b67492fce34288b10ad4944524f31a5211efddb9542f737b817fbd454707"
+      }
+    ],
+    "private_public_reused_results_identical": true,
+    "scientific_or_native_suites_executed": false,
+    "core_files_modified": false,
+    "independent_acceptance_asserted": false
+  },
+  "stopping_recommendation": "Stop this author-support lane after the exact known contradiction, actual dependencies, preserved opposite/17-member frontier and source-route identity are reconciled. Narrow binding/encoding consistency checks are appropriate at integration; no new broad campaign or successful reproduction is a substitute for the same two terminal functions."
+}

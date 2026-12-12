@@ -1,0 +1,484 @@
+{
+  "genealogy": [
+    {
+      "id": "H-IR-01",
+      "from": "documentation/indexing and collection experiments",
+      "to": "test-collection evaluation",
+      "relation_type": "DOCUMENTED_HISTORICAL_LINEAGE_PARTIALLY_RECEIVED",
+      "basis": [
+        "SRC-IR-19",
+        "SRC-IR-04"
+      ],
+      "claim": "Cranfield original identified; later primary work directly explicates collection/topics/judgments. Detailed Cranfield design not reconstructed from inaccessible scan."
+    },
+    {
+      "id": "H-IR-02",
+      "from": "probabilistic relevance modeling",
+      "to": "BM25 weighting and feedback",
+      "relation_type": "AUTHOR_DOCUMENTED_DEVELOPMENT",
+      "basis": [
+        "SRC-IR-20",
+        "SRC-IR-01"
+      ],
+      "claim": "Binary relevance/conditional-independence framework develops tractable term weights and practical tf/length forms; theoretical assumptions are not empirical universal truth."
+    },
+    {
+      "id": "H-IR-03",
+      "from": "vector-space indexing",
+      "to": "learned dense passage retrieval",
+      "relation_type": "SHARED_REPRESENTATIONAL_IDEA_NOT_SIMPLE_SUCCESSION",
+      "basis": [
+        "SRC-IR-02",
+        "SRC-IR-09"
+      ],
+      "claim": "Both compare representations, but learned encoders, supervision and negatives materially change assumptions. Lexical/probabilistic methods remain alternatives."
+    },
+    {
+      "id": "H-IR-04",
+      "from": "speech/language model estimation",
+      "to": "query-likelihood retrieval",
+      "relation_type": "EXPLICIT_IMPORT",
+      "basis": [
+        "SRC-IR-21",
+        "SRC-IR-18"
+      ],
+      "claim": "Document query likelihood and smoothing import language-model estimation; distinct conditioning from probability-of-relevance models."
+    },
+    {
+      "id": "H-IR-05",
+      "from": "ASK and human information behavior",
+      "to": "evolving-search account",
+      "relation_type": "PARALLEL_CHALLENGE_AND_PARTIAL_SHARED_ANCESTRY",
+      "basis": [
+        "SRC-IR-22",
+        "SRC-IR-24",
+        "SRC-IR-03"
+      ],
+      "claim": "Challenges a perfectly specified static query; Bates expressly distinguishes need change from Salton feedback. Exact ASK/Kuhlthau full frameworks not read."
+    },
+    {
+      "id": "H-IR-06",
+      "from": "binary/graded relevance evaluation",
+      "to": "incomplete-judgment and task evaluations",
+      "relation_type": "CRITICISM_AND_EXTENSION",
+      "basis": [
+        "SRC-IR-06",
+        "SRC-IR-04",
+        "SRC-IR-07",
+        "SRC-IR-11"
+      ],
+      "claim": "Gain, pool selection and task endpoint expose different assumptions; they are complementary critiques, not one replacement metric."
+    },
+    {
+      "id": "H-IR-07",
+      "from": "DPR and sequence generation",
+      "to": "RAG architectures",
+      "relation_type": "DOCUMENTED_COMPONENT_REUSE",
+      "basis": [
+        "SRC-IR-09",
+        "SRC-IR-10"
+      ],
+      "claim": "Retriever and generation composition; overlapping authors/data means shared evidence ancestry."
+    },
+    {
+      "id": "H-IR-08",
+      "from": "RAG/long-context comparison",
+      "to": "context-use and evaluation criticism",
+      "relation_type": "EMPIRICAL_CHALLENGE_WITH_SHARED_BENCHMARKS",
+      "basis": [
+        "SRC-IR-12",
+        "SRC-IR-13",
+        "SRC-IR-17"
+      ],
+      "claim": "Architecture availability and context length do not settle actual use; benchmarks differ in full/selected context and endogenous filtering."
+    },
+    {
+      "id": "H-IR-09",
+      "from": "reasoning-intensive relevance",
+      "to": "conversational and temporal retrieval",
+      "relation_type": "EXPLICIT_PROBLEM_EXTENSION_SHARED_DEPENDENCE",
+      "basis": [
+        "SRC-IR-14",
+        "SRC-IR-15",
+        "SRC-IR-16"
+      ],
+      "claim": "Contemporary tests extend relevance demands; generated data, common platforms and overlapping authors constrain independence."
+    },
+    {
+      "id": "H-IR-10",
+      "from": "feedback, novelty selection and task assessment",
+      "to": "targeted counterevidence/next inquiry",
+      "relation_type": "ANALYTICAL_CONFIGURATION_NOT_ORIGINAL_PRIORITY",
+      "basis": [
+        "SRC-IR-03",
+        "SRC-IR-05",
+        "SRC-IR-07"
+      ],
+      "claim": "A useful composition for present inquiry; no all-component necessity or original scientific novelty demonstrated."
+    },
+    {
+      "id": "H-IR-11",
+      "from": "expected search length and user stopping rules",
+      "to": "interactive query/page stopping simulations",
+      "relation_type": "PRIMARY_OPERATIONALIZATION_WITH_MODEL_BOUNDARIES",
+      "basis": [
+        "SRC-IR-26",
+        "SRC-IR-27"
+      ],
+      "claim": "Received studies distinguish query/page/session levels and map rules to simulations; descriptive human fit does not determine scientific sufficiency."
+    },
+    {
+      "id": "H-IR-12",
+      "from": "explicit search-action economics and estimation research",
+      "to": "bounded adaptive inquiry choice with a cheap decision-table equivalent",
+      "relation_type": "RECEIVED_MODEL_AND_ANALYTICAL_EXTENSION_NOT_ORIGINAL_PRIORITY",
+      "basis": [
+        "SRC-IR-28",
+        "SRC-IR-29"
+      ],
+      "claim": "A1 receives action-cost comparison and examines the information needed to apply it; its finite D/T/STOP construction is elementary decision analysis, not a new general theory or a transferred empirical benefit."
+    }
+  ],
+  "typed_relations": [
+    {
+      "from_id": "IR-01",
+      "to_id": "IR-02",
+      "type": "CONDITIONS",
+      "contribution": "Need and relevance dimensions determine which representation/metric can be useful.",
+      "activation": "Method selection for a stated task",
+      "adverse_or_limit": "Perfect lexical fit can still answer wrong need.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-02",
+      "to_id": "IR-03",
+      "type": "ENABLES_AND_LIMITS",
+      "contribution": "Representation exposes vocabulary gaps for feedback; candidate blindness constrains it.",
+      "activation": "Reformulation possible",
+      "adverse_or_limit": "Repeated top-ranked wrong source causes drift.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-03",
+      "to_id": "IR-01",
+      "type": "REVISES",
+      "contribution": "Received evidence can change need, not merely wording.",
+      "activation": "Exploratory task",
+      "adverse_or_limit": "Silent goal changes destroy comparison.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-03",
+      "to_id": "IR-02",
+      "type": "MODIFIES_INPUT",
+      "contribution": "Feedback changes representation and ranking under same method.",
+      "activation": "Explicit query change",
+      "adverse_or_limit": "Added information may explain gain.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-04",
+      "to_id": "IR-07",
+      "type": "SUPPLIES_CONTEXT",
+      "contribution": "Complementarity and corroboration govern context portfolio.",
+      "activation": "Finite reading budget",
+      "adverse_or_limit": "Novel distractor can harm use.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-02",
+      "to_id": "IR-04",
+      "type": "SUPPLIES_CANDIDATES",
+      "contribution": "Ranking is input to evidence selection.",
+      "activation": "Multiple retrieved candidates",
+      "adverse_or_limit": "Diversity cannot recover absent candidate.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-05",
+      "to_id": "IR-02",
+      "type": "QUALIFIES_EVALUATION",
+      "contribution": "Pool and labels constrain method comparisons.",
+      "activation": "Benchmark ranking claim",
+      "adverse_or_limit": "Judgment coverage may favor familiar method.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-02",
+      "to_id": "IR-05",
+      "type": "SHAPES_OBSERVATION",
+      "contribution": "Retrieval methods contributing to pools shape what gets judged.",
+      "activation": "Pooling uses returned results",
+      "adverse_or_limit": "Endogenous evaluation can disadvantage new representations.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-06",
+      "to_id": "IR-05",
+      "type": "CHOSES_ENDPOINT",
+      "contribution": "Task criterion determines which graded labels and metrics matter.",
+      "activation": "Claim concerns downstream gain",
+      "adverse_or_limit": "Topical metric alone misstates endpoint.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-05",
+      "to_id": "IR-06",
+      "type": "BOUNDS_EVIDENCE",
+      "contribution": "Incomplete judgment limits task-effect conclusions based on retrieved sets.",
+      "activation": "Outcome depends on judged evidence",
+      "adverse_or_limit": "Task assessment may have separate oracle and need its own coverage account.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-07",
+      "to_id": "IR-06",
+      "type": "MEDIATES",
+      "contribution": "Retrieved information can influence task only through actual available/useful integration.",
+      "activation": "Answer depends on supplied text",
+      "adverse_or_limit": "Better retrieval can coexist with worse answer.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-06",
+      "to_id": "IR-02",
+      "type": "SELECTS_ALTERNATIVE",
+      "contribution": "Task/cost evaluation may prefer lexical, dense, fusion or no ranking.",
+      "activation": "Alternatives measured",
+      "adverse_or_limit": "No current universal model winner.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-08",
+      "to_id": "IR-01",
+      "type": "SPECIFIES_DIMENSION",
+      "contribution": "Task context makes applicability distinct from topical relevance.",
+      "activation": "Prior/temporal evidence",
+      "adverse_or_limit": "Unverified metadata yields UNKNOWN.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-08",
+      "to_id": "IR-04",
+      "type": "CONSTRAINS_SELECTION",
+      "contribution": "Portfolio must cover relevant periods/preconditions.",
+      "activation": "Temporal or transfer task",
+      "adverse_or_limit": "Only newest record can omit decisive past condition.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-08",
+      "to_id": "IR-07",
+      "type": "CONSTRAINS_USE",
+      "contribution": "Authentic past evidence may not support present claim.",
+      "activation": "Conditional transfer",
+      "adverse_or_limit": "Similarity cannot substitute for contextual match.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-09",
+      "to_id": "IR-03",
+      "type": "BOUNDS_ITERATION",
+      "contribution": "Stop conditions prevent endless reformulation.",
+      "activation": "Diminishing material value",
+      "adverse_or_limit": "Quota stopping can miss adverse lead.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-05",
+      "to_id": "IR-09",
+      "type": "INFORMS_UNCERTAINTY",
+      "contribution": "Coverage and unknown labels bound any absence conclusion.",
+      "activation": "Termination after unsuccessful search",
+      "adverse_or_limit": "An empty open search is not closed-world negative.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-06",
+      "to_id": "IR-09",
+      "type": "DEFINES_SUFFICIENCY",
+      "contribution": "The task alternatives and consequence model determine the maximum benefit of further condition information; compare that with warranted action costs before selecting STOP.",
+      "activation": "A task-relative stopping comparison is asserted and required inputs are supplied or qualified.",
+      "adverse_or_limit": "Relevance and human stopping frequency do not supply task utility. Unsupported input estimates leave the comparison UNKNOWN.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    },
+    {
+      "from_id": "IR-10",
+      "to_id": "IR-03",
+      "type": "DIRECTS_REFORMULATION",
+      "contribution": "The action comparison can select a targeted resolving query or reject it in favor of a known-source read or STOP; any query vocabulary retains its origin and acquisition cost.",
+      "activation": "Material unresolved alternative",
+      "adverse_or_limit": "Ritual adversarial wording can distract.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    },
+    {
+      "from_id": "IR-03",
+      "to_id": "IR-10",
+      "type": "GENERATES_OPPORTUNITY",
+      "contribution": "Learning source vocabulary can expose new solution question.",
+      "activation": "Useful evidence changes concepts",
+      "adverse_or_limit": "Supplied synonyms do not establish discovery efficacy. A source locator or improved query exposes a possible action; actual state resolution requires receiving and interpreting the identified source.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    },
+    {
+      "from_id": "IR-10",
+      "to_id": "IR-04",
+      "type": "DIRECTS_PORTFOLIO",
+      "contribution": "Adverse evidence may have more marginal value than more confirmation.",
+      "activation": "Decision changes under adverse condition",
+      "adverse_or_limit": "Corroboration can still be necessary.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-04",
+      "to_id": "IR-10",
+      "type": "EXPOSES_GAPS",
+      "contribution": "Portfolio overlap reveals uncovered alternative.",
+      "activation": "Propositions and dependence visible",
+      "adverse_or_limit": "Missing topic may reflect irrelevant branch.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    },
+    {
+      "from_id": "IR-10",
+      "to_id": "IR-09",
+      "type": "SETS_REOPEN_TEST",
+      "contribution": "The next-action comparison can select STOP, direct reading or contingent inquiry and exports its examined action domain, unresolved branch and reentry condition.",
+      "activation": "A finite or otherwise explicitly scoped action comparison has been performed.",
+      "adverse_or_limit": "An optimal policy within a declared model does not prove source completeness or global absence.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    },
+    {
+      "from_id": "IR-09",
+      "to_id": "IR-10",
+      "type": "COST_CONSTRAINS",
+      "contribution": "Residual uncertainty, stopping constraints and the remaining task value bound which further actions are worth comparing; in the finite model STOP is an explicit alternative.",
+      "activation": "The task may already be adequately answered or remaining information value may be below action costs.",
+      "adverse_or_limit": "An unresolved termination does not make the missing evidence irrelevant or establish an optimizer candidate domain.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    },
+    {
+      "from_id": "IR-09",
+      "to_id": "IR-07",
+      "type": "CONDITIONS_RECEIPT",
+      "contribution": "Page or query abandonment can prevent available results being examined.",
+      "activation": "Interactive search with abandonment decisions",
+      "adverse_or_limit": "Modelled human stopping is not a universal agent-use theory.",
+      "evidence_kind": "SCIENTIFIC_ANALYTICAL_COMPOSITION_OF_CITED_MECHANISMS",
+      "status": "ASSESSED_CONDITIONAL"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "CONFIG-IR-DIRECT",
+      "members": [
+        "IR-01",
+        "IR-08",
+        "IR-09"
+      ],
+      "mechanism": "Known identifier plus directly received appropriate record resolves the need; stop.",
+      "addition": "Retains the lower-complexity adequate route. The new decision comparison can select direct-only; where continuation is material a short decision table suffices without a general planner.",
+      "countercase": "Identifier obsolete or context unknown; reopen applicability/coverage.",
+      "cost": "One lookup/read plus checks material to task.",
+      "status": "ANALYTICAL_CHEAP_ALTERNATIVE"
+    },
+    {
+      "id": "CONFIG-IR-EXPLORE",
+      "members": [
+        "IR-01",
+        "IR-02",
+        "IR-03",
+        "IR-09"
+      ],
+      "mechanism": "Provisional need generates query; received vocabulary changes formulation or question; stop on adequate task answer or bounded uncertainty.",
+      "addition": "Constructive learning about what to ask; historical evolving-search relation.",
+      "countercase": "Feedback loop narrows to attractive but irrelevant theme.",
+      "cost": "Each iteration plus judging; exact value not measured.",
+      "status": "KNOWN_MECHANISMS_NEW_CONFIGURATION"
+    },
+    {
+      "id": "CONFIG-IR-EVIDENCE",
+      "members": [
+        "IR-04",
+        "IR-06",
+        "IR-07",
+        "IR-08"
+      ],
+      "mechanism": "Complementary applicable evidence is selected, faithfully received and assessed at decision endpoint.",
+      "addition": "Joint mechanism targets useful evidence use rather than independent high scores.",
+      "countercase": "Summary removes scope or consumer ignores contradiction.",
+      "cost": "Context assembly and checking may exceed direct passage reading.",
+      "status": "USEFUL_ANALYTICAL_COMPOSITION_NOT_NOVEL_THEOREM"
+    },
+    {
+      "id": "CONFIG-IR-COUNTER",
+      "members": [
+        "IR-03",
+        "IR-04",
+        "IR-06",
+        "IR-09",
+        "IR-10"
+      ],
+      "mechanism": "Compare direct source D, resolving inquiry T, contingent D→T and STOP under a declared task/outcome/cost model; consume a resolved condition or explicit unresolved outcome, then choose the next branch.",
+      "addition": "Makes an actual conditional next-action choice. A competent two-step table equals full finite-policy comparison; the adaptive choice can differ from one-step scoring.",
+      "countercase": "Direct-only or STOP can be preferred. A locator is not a resolved observation; unsupported forecasts or state-dependent unresolved outcomes invalidate an unqualified transfer.",
+      "cost": "D/T action costs and a known prospective information-policy activation charge are explicit assumptions. The forecasts already exist at decision time. Real estimation/acquisition and decision effort remain unmeasured separate metainquiry burdens; fixture numbers are not native expense observations.",
+      "status": "DEVELOPED_CONDITIONAL_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED",
+      "continuation_evidence": [
+        "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+      ]
+    }
+  ],
+  "within_constituent_scope": "Substantive selected relationships and alternatives; no claim that every ordered IR pair is independently empirically tested.",
+  "membership_and_rejected_content": "All canonical IR-01..IR-10 retain counterexample content. Root's cross-constituent account must use the whole frozen population.",
+  "necessity_claim": "No claim all properties or all three A1 disciplines are necessary for every useful episode.",
+  "cross_constituent_interfaces": {
+    "database": "Corpus snapshot, version/currentness, query/derived representation and dependency context are inputs; IR cannot infer consistency or currency from similarity.",
+    "archival": "Authenticity/provenance, preserved record context and received passage fidelity are inputs; authentic historical evidence can remain inapplicable.",
+    "return_to_other_constituents": "Task-sensitive relevance, newly discovered sources, missed evidence and scope gaps identify what must be stored/received or reexamined; no storage/admission authority conferred. IR-09 exports examined scope and unresolved burden, not a mathematical optimizer plan domain. IR-10 exports a condition/unresolved observation packet and scoped action choice; descriptions supply locators rather than independent corroboration or automatic state resolution."
+  }
+}

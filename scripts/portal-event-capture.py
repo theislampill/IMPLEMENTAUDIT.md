@@ -26,8 +26,9 @@ PROFILE = "DOCS_PORTAL_TEST_V1"
 COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
 PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
 CLAIM_PROFILE = "DOCS_PORTAL_TEST_V4"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V5"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, CURRENT_PROFILE)
+SOURCE_LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V6"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, SOURCE_LICENSE_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -54,10 +55,15 @@ SOURCE_CONTRACTS = {
 }
 # V5 admits the reviewed source-license controls and their newly invoked helper.
 # The 49 portal invocations, custody checks and V1–V4 bindings stay unchanged.
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
+SOURCE_CONTRACTS[SOURCE_LICENSE_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
     'tests/docs-portal.test.sh': 'd41b12d1876b061538b39b8180412a242583d0739071305dffbf3176b34405e8',
     'scripts/check-public-claim-boundaries.sh': 'e34b1866bc31c19ca2fbce5d8401045b2320e826f51bd5c33c251d3e91868016',
     'tests/claim-boundary-source-license-cases.py': 'cd5ba572db1967e8d6a287d315ad034cd566af1e910f24e23e17c35ec6e2e249',
+}
+# V6 admits only the reviewed four-line IMKE navigation expectation.
+# The 49 portal invocations, ceilings and V1-V5 bindings remain unchanged.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[SOURCE_LICENSE_PROFILE] | {
+    'tests/docs-portal.test.sh': '0b3708d0bd85080b86f0deab1ab178b3fd3f22cb5acbfecb3541153501d3d970',
 }
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,

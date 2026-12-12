@@ -1,0 +1,273 @@
+[
+  {
+    "id": "VIS-C01",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "A graphical language should express the intended relational information and exploit available perceptual channels.",
+    "canonical_id": "VIS-P01",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C02",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Nested visualization design distinguishes domain characterization, task/data abstraction, encoding/interaction and algorithm realization.",
+    "canonical_id": "VIS-P02",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C03",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Elementary graphical tasks have different accuracy characteristics; common-scale position often supports precise quantitative comparison.",
+    "canonical_id": "VIS-P03",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C04",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Informationally equivalent diagrams and sentences may differ in computational efficiency through locality and explicitness.",
+    "canonical_id": "VIS-P04",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C05",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Overview/filter/detail and iterative view manipulation support exploration.",
+    "canonical_id": "VIS-P05",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C06",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Showing hypothetical outcomes or distributions can support probabilistic reasoning better than some summary graphics.",
+    "canonical_id": "VIS-P06",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C07",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Visualization evaluation can measure perception, insight, experience, reasoning or decision payoff.",
+    "canonical_id": "VIS-P07",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C08",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Graphical distortion and rhetorical selection can change interpretation while numbers remain accurate.",
+    "canonical_id": "VIS-P08",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C09",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Text descriptions and screen-reader structures can make visualization content accessible.",
+    "canonical_id": "VIS-P09",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C10",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "A visualization that helps human perception should also help an agent reading images.",
+    "canonical_id": "VIS-P10",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C11",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Graphical examination complements numerical statistical summaries.",
+    "canonical_id": "VIS-P11",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C12",
+    "admission_reason": "Distinct substantive mechanism or consequential boundary developed in the commissioned inquiry",
+    "original": "Interactive analytics should preserve history, states and annotations.",
+    "canonical_id": "VIS-P12",
+    "mapping": "SCOPED_SUCCESSOR",
+    "disposition": "REFINED",
+    "preserved_meanings": [
+      "Original conditional domain",
+      "criticism and adverse witness",
+      "evolved mechanism",
+      "evidence ceiling"
+    ],
+    "alias_exclusion_reason": null
+  },
+  {
+    "id": "VIS-C13",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "Accurate rendering guarantees a useful decision.",
+    "canonical_id": "VIS-P02",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Downstream implementation correctness leaves task and abstraction premises open.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C14",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "A graphic is always superior to text.",
+    "canonical_id": "VIS-P04",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Benefit depends on receiver operators and inferential work; cheap text/table counterexamples retained.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C15",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "More interactive operations necessarily improve discovery.",
+    "canonical_id": "VIS-P05",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Interaction costs and selective exploration are material opposing mechanisms.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C16",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "Displaying uncertainty guarantees calibrated decisions.",
+    "canonical_id": "VIS-P06",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Content, comprehension, distribution correctness and action optimization are separate.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C17",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "Response changes under visual perturbation prove deception.",
+    "canonical_id": "VIS-P10",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "A change can correct an initially wrong answer; preserve this instrument counterexample.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C18",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "Alternative text alone gives equivalent exploratory access.",
+    "canonical_id": "VIS-P09",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Static descriptions can remove the reader’s opportunity to ask different questions; some small tasks remain sufficient.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  },
+  {
+    "id": "VIS-C19",
+    "admission_reason": "Consequential universal sufficiency assumption requiring scientific disposition",
+    "original": "Reproducing the analytical view proves its conclusion.",
+    "canonical_id": "VIS-P12",
+    "mapping": "BOUNDARY_FULLY_RETAINED_IN_REPRESENTATIVE",
+    "disposition": "REJECTED",
+    "preserved_meanings": [
+      "Replay restores evidence context; correctness requires independent assessment.",
+      "Adverse and nontrigger domains retained in canonical property"
+    ],
+    "alias_exclusion_reason": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded."
+  }
+]

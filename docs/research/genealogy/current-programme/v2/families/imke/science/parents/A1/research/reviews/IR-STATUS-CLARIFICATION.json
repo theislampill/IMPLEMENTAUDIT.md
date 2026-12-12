@@ -1,0 +1,41 @@
+{
+  "id": "ROOT-IR-STATUS-CLARIFICATION-01",
+  "date": "2026-12-06",
+  "kind": "Targeted author semantic correction; no new inquiry or claim identity change",
+  "before_sha256": "1ae6fadf4ed62f4cfab5045e72821ea9a31d3f6baa54c09c18808f2b27071efc",
+  "after_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6",
+  "changes": [
+    {
+      "property_id": "IR-01",
+      "old_nontrigger": "A fully specified identifier lookup with verified target may need no elaborate relevance rubric",
+      "new_nontrigger": "No need/query/relevance judgment is used or asserted in the assessed operation. A verified simple lookup may instead satisfy this obligation cheaply when it is assessed.",
+      "reason": "Separate cheap adequate realization from absence of scientific obligation."
+    },
+    {
+      "property_id": "IR-02",
+      "old_nontrigger": "Tiny known target accessible by exact lookup",
+      "new_nontrigger": "No ranking, comparative method-fit or score-interpretation claim is used or assessed. An exact lookup is a valid cheap method when method fit is assessed.",
+      "reason": "Separate cheap adequate realization from absence of scientific obligation."
+    },
+    {
+      "property_id": "IR-05",
+      "old_nontrigger": "A verified fully enumerated fixture has no unknown labels, though relevance still stipulated",
+      "new_nontrigger": "No retrieval-evaluation or absence claim depends on judgments or corpus coverage in the assessed operation. Complete known judgments can satisfy this obligation; they do not make it inapplicable.",
+      "reason": "Separate cheap adequate realization from absence of scientific obligation."
+    },
+    {
+      "property_id": "IR-08",
+      "old_nontrigger": "Stable definition or direct historical lookup whose date is the explicit target",
+      "new_nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability.",
+      "reason": "Separate cheap adequate realization from absence of scientific obligation."
+    },
+    {
+      "property_id": "IR-09",
+      "old_nontrigger": "One explicit item has already been found and verified for simple lookup",
+      "new_nontrigger": "The operation is not an inquiry/search episode and no stopping decision is asserted. A simple verified lookup can justify stopping with a cheap PASS, not automatic INAPPLICABLE.",
+      "reason": "Separate cheap adequate realization from absence of scientific obligation."
+    }
+  ],
+  "prior_subject_preserved": "A1-Research-Checkpoint-02.zip and diagnostic-input-01 contain prior property records.",
+  "remaining_receiving": "Affected relation input receipts must reflect actual final rereading; independent qualification pending."
+}

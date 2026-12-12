@@ -1,0 +1,13 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T08:16:31.588407+00:00",
+  "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/QUALITATIVE-CONTEXT-CRITIQUE.md",
+  "sha256": "f678468f4e6dc80e82444968d5d6181ebf346b603479ca559345656034441ad7",
+  "checks_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/QUALITATIVE-CONTEXT-CHECKS.json",
+  "checks_sha256": "19ed34d33b145ff6139eb654bad384d1ddbc1285c730520e383a520c53117131",
+  "new_specific_defects_found": [],
+  "qualitative_disposition_sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+  "context_disposition_sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+  "no_author_core_mutation": true,
+  "no_terminal_qualification": true
+}

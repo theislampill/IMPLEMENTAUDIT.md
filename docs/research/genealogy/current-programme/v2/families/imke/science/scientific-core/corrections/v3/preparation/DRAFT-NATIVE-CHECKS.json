@@ -1,0 +1,340 @@
+{
+  "role": "BOUNDED_PREPARATION_CHECKS_NOT_TERMINAL_QUALIFICATION",
+  "checked_at_utc": "2026-12-07T06:58:32.000070+00:00",
+  "receipts_checked": 61,
+  "receipt_errors": [],
+  "selected_input_bindings": {
+    "fork": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json#/fork"
+    ],
+    "repair": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json#/repair"
+    ],
+    "A1_C01": [
+      "scientific-core/studies/information_models/construction-inputs.json#/C01"
+    ],
+    "A1_C01_result": [
+      "scientific-core/studies/information_models/construction-results.json#/cases/S12-C01"
+    ],
+    "OP01": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP01"
+    ],
+    "OP02": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP02"
+    ],
+    "OP05": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP05"
+    ],
+    "OP08": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP08"
+    ],
+    "OP09": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP09"
+    ],
+    "OP14": [
+      "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json#/constructions/OP14"
+    ],
+    "GR-CMP-V3-01": [
+      "proposed-public-edition/parents/A2/data/composite-receiving-audit.json#/constructions/14/definition"
+    ],
+    "GR-CMP-V3-02": [
+      "proposed-public-edition/parents/A2/data/composite-receiving-audit.json#/constructions/15/definition"
+    ],
+    "GR-CMP-V3-03": [
+      "proposed-public-edition/parents/A2/data/composite-receiving-audit.json#/constructions/16/definition"
+    ],
+    "GR-CMP-V3-04": [
+      "proposed-public-edition/parents/A2/data/composite-receiving-audit.json#/constructions/17/definition"
+    ],
+    "GR-CMP-V3-05": [
+      "proposed-public-edition/parents/A2/data/composite-receiving-audit.json#/constructions/18/definition"
+    ]
+  },
+  "finite_sources": 41,
+  "finite_table_occurrences": 92,
+  "finite_table_errors": [],
+  "literal_decoder_matches": 26,
+  "equivalent_native_reduced_answer_decoder_matches": 12,
+  "decoders_needing_attribution_clarification": [],
+  "checks": {
+    "currentness_receipts_exact": true,
+    "all_selected_inputs_match_native_receipt": true,
+    "finite_tables_match_native_operands": true,
+    "four_extra_leads": {
+      "MDE03": {
+        "input": [
+          1,
+          2
+        ],
+        "updated": [
+          1,
+          0
+        ],
+        "first_preserved": true,
+        "complement_changes": true
+      },
+      "FCA06": {
+        "actual_oriented_step": [
+          "GX",
+          "GY"
+        ],
+        "step_in_relation": true,
+        "before": true,
+        "after": false
+      },
+      "GTS03": {
+        "successors": [
+          "GY",
+          "GZ"
+        ],
+        "HostX_values": [
+          false,
+          false
+        ],
+        "HostY_values": [
+          true,
+          false
+        ]
+      },
+      "GTS05": {
+        "first_two_states": [
+          {
+            "state": "XX",
+            "host": {
+              "a": "X",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 2
+          },
+          {
+            "state": "YX",
+            "host": {
+              "a": "Y",
+              "b": "X",
+              "c": "Y"
+            },
+            "score": 3,
+            "move": [
+              "a",
+              "Y"
+            ],
+            "delta": 1
+          }
+        ],
+        "hard_values": {
+          "XX": true,
+          "YX": true
+        }
+      }
+    },
+    "AR08_reverse_CMP05": {
+      "historical": [
+        "r1"
+      ],
+      "current": [
+        "r2",
+        "r4",
+        "r3",
+        "r5"
+      ],
+      "unknown_current": [
+        "r5"
+      ],
+      "counterexamples": [
+        "r3"
+      ]
+    },
+    "OP02_changed": [
+      "ac",
+      "bc",
+      "abc"
+    ],
+    "OP02_unchanged_count": 13,
+    "all_received_decoders_available_in_native_or_v2_S_inputs": true
+  },
+  "decoder_normalization_checks": [
+    {
+      "source": "A2:DIA-P06",
+      "pointer": "/query_receiving/is_both_answer_partition_as_representation",
+      "native_keys": [
+        "status",
+        "fiber_constant",
+        "domain",
+        "projection",
+        "question",
+        "fibers",
+        "lost_pairs",
+        "reduced_answers"
+      ],
+      "native_reduced_answers": {
+        "False": false,
+        "True": true
+      },
+      "supplied_decoder": [
+        {
+          "representation": false,
+          "answer": false
+        },
+        {
+          "representation": true,
+          "answer": true
+        }
+      ],
+      "literal_normalized_decoder_match": true
+    },
+    {
+      "source": "A2:DIA-P09",
+      "pointer": "/masking_and_representation_receiving/existing_intermediate_wire_proposal",
+      "native_keys": [
+        "status",
+        "fiber_constant",
+        "domain",
+        "projection",
+        "question",
+        "fibers",
+        "lost_pairs",
+        "reduced_answers"
+      ],
+      "native_reduced_answers": {
+        "1": false,
+        "0": true
+      },
+      "supplied_decoder": [
+        {
+          "representation": 1,
+          "answer": false
+        },
+        {
+          "representation": 0,
+          "answer": true
+        }
+      ],
+      "literal_normalized_decoder_match": true
+    },
+    {
+      "source": "A2:DIA-P10",
+      "pointer": "/masking_and_representation_receiving/existing_intermediate_wire_proposal",
+      "native_keys": [
+        "status",
+        "fiber_constant",
+        "domain",
+        "projection",
+        "question",
+        "fibers",
+        "lost_pairs",
+        "reduced_answers"
+      ],
+      "native_reduced_answers": {
+        "1": false,
+        "0": true
+      },
+      "supplied_decoder": [
+        {
+          "representation": 1,
+          "answer": false
+        },
+        {
+          "representation": 0,
+          "answer": true
+        }
+      ],
+      "literal_normalized_decoder_match": true
+    },
+    {
+      "source": "A2:DIA-P12",
+      "pointer": "/masking_and_representation_receiving/existing_intermediate_wire_proposal",
+      "native_keys": [
+        "status",
+        "fiber_constant",
+        "domain",
+        "projection",
+        "question",
+        "fibers",
+        "lost_pairs",
+        "reduced_answers"
+      ],
+      "native_reduced_answers": {
+        "1": false,
+        "0": true
+      },
+      "supplied_decoder": [
+        {
+          "representation": 1,
+          "answer": false
+        },
+        {
+          "representation": 0,
+          "answer": true
+        }
+      ],
+      "literal_normalized_decoder_match": true
+    },
+    {
+      "source": "A2:DIA-P13",
+      "pointer": "/cache_receiving/versioned_key",
+      "native_keys": [
+        "status",
+        "fiber_constant",
+        "domain",
+        "projection",
+        "question",
+        "fibers",
+        "lost_pairs",
+        "reduced_answers"
+      ],
+      "native_reduced_answers": {
+        "['v1', 1]": [
+          "a"
+        ],
+        "['v2', 1]": [
+          "b"
+        ]
+      },
+      "supplied_decoder": [
+        {
+          "representation": [
+            "v1",
+            1
+          ],
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "representation": [
+            "v2",
+            1
+          ],
+          "answer": [
+            "b"
+          ]
+        }
+      ],
+      "literal_normalized_decoder_match": true
+    }
+  ],
+  "v2_S_materialized_decoder_receiving": [
+    {
+      "source": "A2:GTS-03",
+      "native_table_pointer": "/constructions/16/definition/retained_endpoint_refinement",
+      "v2_operand_inventory_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "exact_literal_decoder_already_available_in_v2_S": true,
+      "attribution": "Native A2 table supplies H/pi/q; v2 S operand inventory materializes the finite decoder. The decoder is an existing available S artifact, not newly observed native producer behavior."
+    },
+    {
+      "source": "A2:GTS-04",
+      "native_table_pointer": "/constructions/17/definition/retained_domain_refinement",
+      "v2_operand_inventory_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "exact_literal_decoder_already_available_in_v2_S": true,
+      "attribution": "Native A2 table supplies H/pi/q; v2 S operand inventory materializes the finite decoder. The decoder is an existing available S artifact, not newly observed native producer behavior."
+    },
+    {
+      "source": "A2:GTS-06",
+      "native_table_pointer": "/constructions/19/definition/score_for_zero_goal",
+      "v2_operand_inventory_sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "exact_literal_decoder_already_available_in_v2_S": true,
+      "attribution": "Native A2 table supplies H/pi/q; v2 S operand inventory materializes the finite decoder. The decoder is an existing available S artifact, not newly observed native producer behavior."
+    }
+  ]
+}

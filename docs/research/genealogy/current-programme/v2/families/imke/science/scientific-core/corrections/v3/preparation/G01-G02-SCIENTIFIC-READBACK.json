@@ -1,0 +1,71 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "checked_at_utc": "2026-12-07T08:23:49.501485+00:00",
+  "input_sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+  "results_sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+  "instrument_sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd",
+  "native_receipts": [
+    {
+      "case": "S_inputs",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "S_results",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "other_inputs",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "other_results",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "diagnosis_inputs",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "diagnosis_results",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "graph_inputs",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "query_cost",
+      "hash_matches": true,
+      "value_matches": true
+    },
+    {
+      "case": "S12_K11",
+      "hash_matches": true,
+      "value_matches": true
+    }
+  ],
+  "selected_scientific_checks": {
+    "all9_native_receipts_exact": true,
+    "nominal_scale_is_literal_inclusion": true,
+    "original_row_predicates_unchanged_on_image": true,
+    "source_preimage_empty_due_to_extra_target_object": true,
+    "closure_pass_does_not_create_source_witness": true,
+    "original_table_is_existing_native_control": true,
+    "new_nominal_enumeration_not_claimed_preexisting": true,
+    "display_root_identities_match_literal_source": true,
+    "counts_have_distinct_declared_entities": true,
+    "OP14_kinds_are_native_stipulations": true,
+    "CMP05_not_numeric_producer_or_independent_observation": true,
+    "new_result_input_and_code_hashes_match": true
+  },
+  "all_selected_checks_pass": true,
+  "source_owned_metadata_followup": "Author narrowing the common C05 bundle by actual source role across20 records, and making OP14 construction attribution explicit in D177; result/status changes not requested.",
+  "scope": "Actual nominal-scale/source-witness and root-query denotation boundaries. No all-arithmetic or native suite rerun."
+}

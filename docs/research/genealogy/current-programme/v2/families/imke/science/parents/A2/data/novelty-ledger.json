@@ -1,0 +1,1151 @@
+{
+  "metadata": {
+    "schema_version": "A2-novelty-ledger-1",
+    "date": "2026-12-06",
+    "intended_final_path": "data/novelty-ledger.json",
+    "identity": {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+      "locator": "EDITION-STATUS.json"
+    },
+    "author_role": "A2 author synthesis; both v3 judgments received, both existing functions affected v4 judgments pending."
+  },
+  "scope": "Seven novelty investigations in the composite report plus restored direct-ranking, pseudo-normal/traversal and learned/cache prior-art variants. This is a finite investigated candidate population, not an exhaustive novelty search or count quota.",
+  "admission_rule": "Originality, useful composition and empirical value are separate judgments. Rejected universals retain useful boundaries; known ancestry does not erase constructive capability; new labels do not establish emergence.",
+  "entries": [
+    {
+      "id": "NOV-A2-01",
+      "title": "Diagnostic distinctions through representation change",
+      "candidate_ids": [
+        "CAND-CMP-01"
+      ],
+      "canonical_property_ids": [
+        "CMP-01"
+      ],
+      "original_claim": "A smaller model preserves diagnosis whenever it preserves a fault alarm.",
+      "claim_summary": "Preserving a fault alarm is sufficient to preserve diagnosis under abstraction.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-01",
+          "original_claim": "A smaller model preserves diagnosis whenever it preserves a fault alarm.",
+          "disposition": "qualified_developed",
+          "representative_ids": [
+            "CMP-01"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "A smaller model preserves diagnosis whenever it preserves a fault alarm."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "Elementary factorization is established mathematics; diagnostic abstraction and prior representation research are antecedents. No new universal theorem is claimed."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PROF-CMP-01"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "ELEMENTARY_RECONSTRUCTED_FACTORING_ARGUMENT_AND_FINITE_EXPLANATORY_CASE",
+      "status": "KNOWN_GENERAL_PRINCIPLE_SCOPED_COMPOSITION_RETAINED",
+      "ancestry": [
+        "Purpose-relative representation adequacy in prior received research",
+        "Provan hybrid model/trace abstraction",
+        "Hierarchical and strong-fault structural abstraction"
+      ],
+      "assumptions": [
+        "Nonempty H",
+        "Maps π and q over same meanings",
+        "q constant on π-fibers for exact factorization",
+        "External adequacy separately justified"
+      ],
+      "argument_or_derivation": "Define reduced evaluator on each image value iff q is fiber-constant; finite enumeration checks the equivalence. Detection and localization have different q.",
+      "case_ids": [
+        "EX-C01",
+        "EX-C04"
+      ],
+      "contrary_result": "A fault flag preserves detection while merging localization states; strong-fault abstraction can produce ungroundable candidates without additional conditions.",
+      "costs": [
+        "Choosing q/population",
+        "Interpretation and mapping",
+        "Validation and maintenance"
+      ],
+      "required_future_study": "Study discovery of an empirically adequate economical representation for a real task; compare with the same-information table.",
+      "source_ids": [
+        "SRC-PREV-01",
+        "SRC-CMP-01",
+        "SRC-CMP-05",
+        "SRC-CMP-06"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-PREV-01",
+          "dependence_group": "SPR-EPLT-C0003",
+          "access_status": "selected_supplied_research_record"
+        },
+        {
+          "source_id": "SRC-CMP-01",
+          "dependence_group": "Provan-hybrid-abstraction-2009",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-05",
+          "dependence_group": "Elimelech-Stern-Kalech-2018",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-06",
+          "dependence_group": "Chittaro-Ranon-hierarchical-2001-2004",
+          "access_status": "primary_abstract"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-01": {
+            "diagnosis": "Weak H={A,B,AB} versus strong H={A,B} changes the is_both result under the same alarm. The separate reverse tests admission membership on the full four-state carrier. Exact-identification q is received from the existing query task.",
+            "graph": "Receive actual rule source/result pairs, fork endpoints, closure counterexamples, hard-valid states, score values and the exact typed-triple projections. Keep the two finite graph carriers separate.",
+            "context_and_model": "Receive the certified closure outputs, compatible completions, explicit scale/ontology meanings, finite relation attribute, lawful view, migration decoder, generated candidates and declared output/cost objectives.",
+            "changed_context_construction": "Old closure C_K1(X) loses the changed closure question. For the supplied added row r, (C_K1(X),[X subset r]) suffices via d(B,t)=B intersect r if t else B.",
+            "limits": "No ontology-evolution transaction or learned-proposal interpretation is invented. Particular TGG functionality, whole-system coverage, source-algorithm internals, external adequacy and net benefit remain independent."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-02",
+      "title": "Counterexample-driven concept/commitment/diagnosis refinement",
+      "candidate_ids": [
+        "CAND-CMP-06"
+      ],
+      "canonical_property_ids": [
+        "CMP-06",
+        "CMP-05"
+      ],
+      "original_claim": "A concept–commitment–diagnosis feedback loop reliably improves engineering abstractions and reduces inquiry burden.",
+      "claim_summary": "Combining the three mechanisms reliably improves abstractions and reduces inquiry burden.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-06",
+          "original_claim": "A concept–commitment–diagnosis feedback loop reliably improves engineering abstractions and reduces inquiry burden.",
+          "disposition": "conditional_configuration_benefit_unresolved",
+          "representative_ids": [
+            "CMP-06"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "A concept–commitment–diagnosis feedback loop reliably improves engineering abstractions and reduces inquiry burden."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "Attribute exploration, ontology completion and interactive debugging are antecedents; generic composition is not original science. Toy success does not establish external usefulness."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "A typed loop can propose a distinction, test an implication or entailment with a scoped oracle, and revise only the challenged context/commitment. Known exploration and debugging methods provide parts of this capability. Net improvement over a small direct case table remains examined-unresolved without a task-controlled receiving study."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PROF-CMP-05",
+        "PROF-CMP-06"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "ACTUAL_FIXED_LANGUAGE_CONSTRUCTION_FROM_KNOWN_METHODS_WITH_EQUAL_CONTROL_AND_EXTERNAL_BENEFIT_UNRESOLVED",
+      "status": "NET_BENEFIT_EXAMINED_UNRESOLVED_NOT_NOVEL_GENERAL_METHOD",
+      "ancestry": [
+        "Attribute exploration and incomplete contexts",
+        "FCA-supported ontology learning",
+        "Interactive ontology debugging and model revision"
+      ],
+      "assumptions": [
+        "Valid oracle/counterexample",
+        "Shared meaning and identity",
+        "Dependence recorded",
+        "Selective revision justified"
+      ],
+      "argument_or_derivation": "Each mechanism can supply a specific candidate, question or revision input, but a complete loop’s useful effects require independent evidence and comparison. The successor actually executes fixed-language gap-driven exploration, versioned context repair and graph-predicate compilation. It learns two previously unaccepted implications but ties a competent unit-consequent control at seven questions; no automatic attribute discovery or net benefit follows.",
+      "case_ids": [
+        "EX-C06",
+        "CASE-FCA-01",
+        "CASE-FCA-02",
+        "EX-C04",
+        "CASE-FCA-V2-01",
+        "CASE-FCA-V2-02",
+        "CASE-FCA-V2-03",
+        "CASE-FCA-V2-04",
+        "CASE-REL-V2-02"
+      ],
+      "contrary_result": "A direct case table can retain the useful result; a loop can merely recirculate its own assumption or ask expensive questions.",
+      "costs": [
+        "Oracle effort",
+        "Representation upkeep",
+        "Counterexample validation",
+        "Receiving and correction"
+      ],
+      "required_future_study": "Only a surviving external benefit, noisy-oracle or larger-workload claim needs a focused new study; none is implied by completion of the present mechanism.",
+      "source_ids": [
+        "SRC-FCA-02",
+        "SRC-FCA-08",
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-FCA-11",
+        "SRC-MDE-02"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-FCA-02",
+          "dependence_group": "FCA-incomplete-exploration",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-FCA-08",
+          "dependence_group": "FCA-ONT-known-integration",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-03",
+          "dependence_group": "ontology-debugging-Shchekotykhin-Rodler-2010-2014",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-04",
+          "dependence_group": "DICE-Schlobach-Cornet-2003",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-06": {
+            "admission_question_dependency": "is_both splits weak H into AB versus A/B and is constant false on the nonempty strong H; it adds no separation there.",
+            "actual_reverse_response": "The existing modeled is_A=true answer is interpreted on the same Boolean identities and restricts both received domains to A_failed. No physical answer or new fault law is invented.",
+            "context_refinement": "The already established row-addition rule gives a sufficient old-closure-plus-membership-bit decoder for the received changed closure question.",
+            "limit": "These concrete partial operations do not establish a complete feedback-loop benefit, new attribute semantics, automatic ontology evolution or general cache minimality."
+          },
+          "CMP-05": {
+            "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+            "evidence": "data/composite-receiving-audit.json",
+            "direction_ids": [
+              "CMP-01=>CMP-05",
+              "CMP-05=>CMP-01",
+              "CMP-05=>DIA-P02",
+              "DIA-P02=>CMP-05"
+            ],
+            "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+            "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-03",
+      "title": "Necessity of a five-field pipeline",
+      "candidate_ids": [
+        "CAND-CMP-03"
+      ],
+      "canonical_property_ids": [
+        "CMP-03"
+      ],
+      "original_claim": "Useful conceptual model engineering requires all five disciplines in a fixed pipeline.",
+      "claim_summary": "Useful conceptual model engineering requires all five disciplines in a fixed pipeline.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-03",
+          "original_claim": "Useful conceptual model engineering requires all five disciplines in a fixed pipeline.",
+          "disposition": "rejected_universal_retained_boundary",
+          "representative_ids": [
+            "CMP-03"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "Useful conceptual model engineering requires all five disciplines in a fixed pipeline."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "Removing a formalism is not removing the information it encoded. No general superiority or inferiority of the five disciplines follows."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "The executed construction retains its required distinctions and solution using a compact explicit table. This refutes universal five-discipline necessity; richer configurations remain conditional opportunities whose incremental benefit must be investigated for the actual task."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PROF-CMP-03"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "FINITE_REMOVAL_AND_SAME_INFORMATION_SUFFICIENCY_COUNTEREXAMPLE",
+      "status": "UNIVERSAL_NECESSITY_REJECTED_USEFUL_BOUNDARY_RETAINED",
+      "ancestry": [
+        "Known separate constituent mechanisms",
+        "Established TGG and ontology-diagnosis combinations do not require every field"
+      ],
+      "assumptions": [
+        "Same task and semantic information in control",
+        "Removing formalism is not removing its facts",
+        "No hidden answer in the control"
+      ],
+      "argument_or_derivation": "The explicit table finds the same qualifying design as the richer construction. FCA closure and rich ontology machinery can be removed in that case.",
+      "case_ids": [
+        "EX-C04"
+      ],
+      "contrary_result": "One sufficient direct control refutes universal five-way necessity; it does not establish universal table superiority or all-configuration reducibility.",
+      "costs": [
+        "Constructing fair controls",
+        "Model setup",
+        "Maintenance and correction still unmeasured"
+      ],
+      "required_future_study": "Find workloads where a specific richer operation adds a measurable useful capability or amortized advantage, with meaningful ablations.",
+      "source_ids": [
+        "SRC-CMP-02",
+        "SRC-MDE-09",
+        "SRC-GTS-10"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-CMP-02",
+          "dependence_group": "Baldan-Chatain-Haar-Konig-2008-2010",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-MDE-09",
+          "dependence_group": "Hutchinson-Whittle-Rouncefield-MDE-practice",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-GTS-10",
+          "dependence_group": "Hermann-TGG-sync; extended/conference same work; related to Stevens and graph algebra",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-03": {
+            "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+            "evidence": "data/composite-receiving-audit.json",
+            "direction_ids": [
+              "CMP-01=>CMP-03",
+              "CMP-03=>CMP-01",
+              "CMP-03=>DIA-P02",
+              "DIA-P02=>CMP-03"
+            ],
+            "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+            "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-04",
+      "title": "Common decision before complete identification",
+      "candidate_ids": [
+        "CAND-CMP-02"
+      ],
+      "canonical_property_ids": [
+        "CMP-02",
+        "DIA-P07"
+      ],
+      "original_claim": "A unique diagnosis is necessary before any useful decision.",
+      "claim_summary": "A unique diagnosis is necessary before any useful decision.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-02",
+          "original_claim": "A unique diagnosis is necessary before any useful decision.",
+          "disposition": "qualified_developed",
+          "representative_ids": [
+            "CMP-02"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "A unique diagnosis is necessary before any useful decision."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "Known objective-relative principle; retained prior ESI research already distinguishes common decisions from identification."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "For a nonempty live candidate set H and modeled acceptable-action sets Safe(h), an action valid for every candidate exists iff their intersection is nonempty; unique identification is unnecessary for that action, but can remain necessary for a more selective objective."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "DIA-PROF-05",
+        "DIA-PROF-06",
+        "PROF-CMP-02"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "KNOWN_OBJECTIVE_DEPENDENT_PRINCIPLE_AND_FINITE_ACTION_INTERSECTION",
+      "status": "UNIVERSAL_IDENTIFICATION_REQUIREMENT_REJECTED_PRIOR_ART_RETAINED",
+      "ancestry": [
+        "Received prior system-identification research explicitly separates common decision from unique reconstruction",
+        "Diagnosis decision/cost inquiry"
+      ],
+      "assumptions": [
+        "Nonempty live candidates",
+        "Explicit acceptable-action sets and required menu",
+        "No unexamined omitted alternative"
+      ],
+      "argument_or_derivation": "A common modeled action exists iff the intersection is nonempty; EX-C03 retains pause across two diagnoses.",
+      "case_ids": [
+        "EX-C03"
+      ],
+      "contrary_result": "Removing pause from the required action menu leaves no common action in that case; selective repair can still require identification.",
+      "costs": [
+        "Action-outcome modeling",
+        "Consequences of conservatism",
+        "Cost of further inquiry"
+      ],
+      "required_future_study": "Compare the value of conservative common action with a discriminating observation in a concrete setting; establish external action effects separately.",
+      "source_ids": [
+        "SRC-PREV-02",
+        "SRC-DIA-15"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-PREV-02",
+          "dependence_group": "SPR-ESI-RT10",
+          "access_status": "selected_supplied_research_record"
+        },
+        {
+          "source_id": "SRC-DIA-15",
+          "dependence_group": "DIA-Pill-deKleer-evaluation",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-02": {
+            "strong_diagnosis": "The admitted A/B population and supplied menus yield {pause}; forbidding pause yields an empty intersection.",
+            "weak_diagnosis": {
+              "H": [
+                "A_failed",
+                "B_failed",
+                "both_failed"
+              ],
+              "status": "INCOMPLETE",
+              "missing_menu": "Safe(both_failed)",
+              "common_actions": null,
+              "rule": "Do not drop AB, infer its menu, or call the missing value an empty set."
+            },
+            "minimal_output": "A complete minimal answer class {A,B} supports only that class-specific common-action claim, not a claim over all compatible weak hypotheses.",
+            "graph_profile": "FORMAL_LEGAL_STEP: the existing hard-valid ground application relation supplies complete menus. {XX,XY} admits common move(a,X,Y); equal-score {XY,YX} has no common immediate ground step but separate steps join at YY.",
+            "graph_reverse": "The actual selected move supplies application, residual/commutation, join-leg, domain-closure and score arguments. On XX/XY its score deltas are +1/-3 and both successors leave the selected Host_a_X domain.",
+            "limits": "Modeled formal legality is not physical safety, an authorized intervention, uniform improvement, optimality or a source of the missing fault menu."
+          },
+          "DIA-P07": {
+            "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+            "evidence": "data/composite-receiving-audit.json",
+            "direction_ids": [
+              "CMP-01=>DIA-P07",
+              "DIA-P07=>CMP-01"
+            ],
+            "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+            "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-05",
+      "title": "Pairwise success as a joint composition guarantee",
+      "candidate_ids": [
+        "CAND-CMP-04"
+      ],
+      "canonical_property_ids": [
+        "CMP-04"
+      ],
+      "original_claim": "If every pair of selected requirements is satisfiable, their whole composition is realizable.",
+      "claim_summary": "If each selected pair is satisfiable, their whole composition has a realization.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-04",
+          "original_claim": "If every pair of selected requirements is satisfiable, their whole composition is realizable.",
+          "disposition": "rejected_universal_retained_boundary",
+          "representative_ids": [
+            "CMP-04"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "If every pair of selected requirements is satisfiable, their whole composition is realizable."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "Elementary known consistency issue, not a new five-way theorem. Synthesis is not automatically associative."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "A common composed configuration needs a witness satisfying all participating requirements under the same variable meanings and versions. Pairwise witnesses do not imply such a common witness."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PROF-CMP-04"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "ELEMENTARY_LOGICAL_COUNTEREXAMPLE",
+      "status": "UNIVERSAL_SUFFICIENCY_REJECTED_NOT_NEW_THEOREM",
+      "ancestry": [
+        "Elementary simultaneous constraint satisfaction",
+        "Distinct formal assumptions from selected constituent methods"
+      ],
+      "assumptions": [
+        "One common variable interpretation and version",
+        "All requirements simultaneous"
+      ],
+      "argument_or_derivation": "x=y, y=z and x≠z have pairwise witnesses over binary variables but no joint witness.",
+      "case_ids": [
+        "EX-C05"
+      ],
+      "contrary_result": "Every pair has a witness while the triple has none; unrelated positive relation records cannot replace a common configuration.",
+      "costs": [
+        "Joint search",
+        "Constraint interpretation",
+        "Choosing acceptable relaxations"
+      ],
+      "required_future_study": "For a proposed real configuration, supply a common witness or explain a minimal contradictory subset and admissible objective changes.",
+      "source_ids": [],
+      "source_dependence": [],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-04": {
+            "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+            "evidence": "data/composite-receiving-audit.json",
+            "direction_ids": [
+              "CMP-01=>CMP-04",
+              "CMP-04=>CMP-01",
+              "CMP-04=>DIA-P02",
+              "DIA-P02=>CMP-04"
+            ],
+            "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+            "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-06",
+      "title": "Maximum immediate information as minimum total inquiry cost",
+      "candidate_ids": [
+        "CAND-CMP-07"
+      ],
+      "canonical_property_ids": [
+        "DIA-P07"
+      ],
+      "original_claim": "Maximizing immediate information gain minimizes total inquiry cost",
+      "claim_summary": "Maximizing one-step information gain minimizes total inquiry cost.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-07",
+          "original_claim": "Maximizing immediate information gain minimizes total inquiry cost",
+          "disposition": "rejected_universal_retained_boundary",
+          "representative_ids": [
+            "DIA-P07"
+          ],
+          "history": [
+            {
+              "stage": "candidate",
+              "claim": "Information gain may be a sufficient economical objective"
+            },
+            {
+              "stage": "executed contrary case",
+              "result": "EX-C02 costs10 versus2.25; equal-cost control reverses preference against fixed singleton chain"
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "DIA-PROF-05",
+        "DIA-PROF-06"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "EXECUTED_STIPULATED_COST_COUNTEREXAMPLE_AND_CONTROL",
+      "status": "UNIVERSAL_POLICY_REJECTED_EXISTING_PROPERTY_ALIAS_RETAINED",
+      "ancestry": [
+        "Sequential diagnosis query measures and two-stage optimization",
+        "Expert effort versus question counts",
+        "Decision/repair-oriented evaluation"
+      ],
+      "assumptions": [
+        "Four equal-prior hypotheses",
+        "Deterministic response table",
+        "Declared costs",
+        "Same tests and exact objective"
+      ],
+      "argument_or_derivation": "The original fixture refutes cost-blind information gain: mean/worst 10/10 against 2.25/3. The received cheap adaptive information-gain-per-cost comparator ties exact search at 2.25/3; both tie at 2/2 with unit costs. Thus price sensitivity is material, while an exact-optimizer increment is unsupported.",
+      "case_ids": [
+        "EX-C02",
+        "EX-V2-Q01"
+      ],
+      "contrary_result": "The equal-cost control reverses the comparison against the fixed singleton chain. A wrong-answer control tests elimination reliability, not statistical independence.",
+      "costs": [
+        "Optimization itself",
+        "Expert/instrument cost",
+        "Mistaken actions and delayed decisions"
+      ],
+      "required_future_study": "None for this corrected finite conclusion. A stronger optimal-policy advantage would require an actual discriminator against competent cheap policies.",
+      "source_ids": [
+        "SRC-DIA-11",
+        "SRC-DIA-12",
+        "SRC-DIA-13",
+        "SRC-DIA-15",
+        "SRC-CMP-03"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-DIA-11",
+          "dependence_group": "DIA-Rodler-sequential-2017-2023",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-12",
+          "dependence_group": "DIA-Rodler-sequential-2017-2023",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-13",
+          "dependence_group": "DIA-Rodler-singleton-query-lineage",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-15",
+          "dependence_group": "DIA-Pill-deKleer-evaluation",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-03",
+          "dependence_group": "ontology-debugging-Shchekotykhin-Rodler-2010-2014",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "No measured external benefit or general ratio-policy optimality. No further experiment was commissioned solely to force a positive comparison."
+    },
+    {
+      "id": "NOV-A2-07",
+      "title": "Layer agreement as independent confirmation",
+      "candidate_ids": [
+        "CAND-CMP-05"
+      ],
+      "canonical_property_ids": [
+        "CMP-05"
+      ],
+      "original_claim": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+      "claim_summary": "Agreement of a learned implication, ontology and diagnostic model independently confirms the concept.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "CAND-CMP-05",
+          "original_claim": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation.",
+          "disposition": "rejected_universal_retained_boundary",
+          "representative_ids": [
+            "CMP-05"
+          ],
+          "history": [
+            {
+              "stage": "provisional composite inquiry",
+              "claim": "Agreement between a learned implication, an ontology and its diagnostic model is independent confirmation."
+            },
+            {
+              "stage": "primary ancestry and counterexample examination",
+              "result": "This is a logical/evidential boundary reconstructed from the formal objects, not a measured human debiasing intervention."
+            },
+            {
+              "stage": "qualified author conclusion",
+              "claim": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PROF-CMP-05"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "ANALYTICAL_EVIDENCE_DEPENDENCE_BOUNDARY",
+      "status": "INDEPENDENCE_CLAIM_REJECTED_SCOPED_FEEDBACK_OPPORTUNITY_RETAINED",
+      "ancestry": [
+        "Known model/observation distinction",
+        "Ontology debugging oracle semantics",
+        "Source/evaluator dependence account"
+      ],
+      "assumptions": [
+        "Premise and derivation identities explicit",
+        "Claim is about added external warrant"
+      ],
+      "argument_or_derivation": "Reasserting or computing a consequence from one assumption adds no independent observation; new warranted evidence can nevertheless enter a feedback loop.",
+      "case_ids": [
+        "EX-C06",
+        "DIA-SCASE-02"
+      ],
+      "contrary_result": "Repeating the same answer or cached result cannot defeat an independent counterexample; hidden shared premises remain possible.",
+      "costs": [
+        "Provenance recording",
+        "Independent evidence acquisition",
+        "Receiving burden"
+      ],
+      "required_future_study": "Study whether a concrete dependency account detects hidden reuse and directs a better next inquiry without excessive cost.",
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-DIA-02",
+        "SRC-DIA-S03"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-CMP-03",
+          "dependence_group": "ontology-debugging-Shchekotykhin-Rodler-2010-2014",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-CMP-04",
+          "dependence_group": "DICE-Schlobach-Cornet-2003",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-02",
+          "dependence_group": "DIA-GDE-and-corrected-version",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-S03",
+          "dependence_group": "Tai-Ouyang-Zhang2025; extends cited Discret2Di rather than independent replication; author/institution overlap with SRC-DIA-S02",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "final_receiving_convergence": {
+        "operations": {
+          "CMP-05": {
+            "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+            "evidence": "data/composite-receiving-audit.json",
+            "direction_ids": [
+              "CMP-01=>CMP-05",
+              "CMP-05=>CMP-01",
+              "CMP-05=>DIA-P02",
+              "DIA-P02=>CMP-05"
+            ],
+            "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+            "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+          }
+        },
+        "evidence": "data/composite-receiving-audit.json",
+        "novelty_disposition": "Preserve the accepted novelty/benefit disposition. Receiving an omitted operand or applying the factorization theorem does not establish a new universal theorem or external advantage."
+      }
+    },
+    {
+      "id": "NOV-A2-08",
+      "title": "Direct approximate component ranking from conflicts",
+      "candidate_ids": [
+        "DIA-C18",
+        "CAN-DIA-S01"
+      ],
+      "canonical_property_ids": [
+        "DIA-P11"
+      ],
+      "original_claim": "Direct approximate component posteriors replace exact joint fault identification without loss.",
+      "claim_summary": "Direct approximate component posteriors replace exact joint fault identification without loss.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "DIA-C18",
+          "original_claim": "Recent pseudo-normal/incremental/critical-observation abstracts establish superior general diagnosis.",
+          "disposition": "SPLIT_AND_RETAINED_AFTER_SUPPORTING_CHALLENGE",
+          "representative_ids": [
+            "DIA-P11",
+            "DIA-P12",
+            "DIA-P13"
+          ],
+          "history": [
+            {
+              "stage": "SEARCH-DIA-05/06",
+              "judgment": "Recent leads discovered; detailed primary methods not received."
+            },
+            {
+              "stage": "bounded-frontier decision",
+              "judgment": "Use received2025critique and2026residual paper for actual current claims."
+            },
+            {
+              "stage": "F-SA-02 author correction",
+              "judgment": "Investigated all three exact sources; preserved five submechanisms in three new canonical claims and five profiles. No full algorithm or numerical benefit inferred."
+            }
+          ]
+        },
+        {
+          "candidate_id": "CAN-DIA-S01",
+          "original_claim": "Exact posterior ranking without enumeration",
+          "disposition": "NARROWED",
+          "representative_ids": [
+            "DIA-P11"
+          ],
+          "history": [
+            {
+              "stage": "primary source supplement",
+              "judgment": "Reported approximate component-ranking mechanism; exact/calibration guarantees unresolved"
+            },
+            {
+              "stage": "root author scoped split",
+              "judgment": "Distinct mechanism preserved at its actual access ceiling; not folded into a generic efficiency claim."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PRO-DIA-S01"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "REPORTED_PRIOR_ART_OUTPUT_VARIANT_WITH_FORMAL_GUARANTEES_UNRECEIVED",
+      "status": "REPORTED_PRIOR_ART_RETAINED_NOT_A2_NOVEL_SCIENCE",
+      "ancestry": [
+        "SRC-DIA-S01 IEEE2026 direct incremental approximation from conflict/hitting-set structure"
+      ],
+      "assumptions": [
+        "Component suspicion/inspection order is the actual requested output",
+        "Estimator/probability/normalization and conflict completeness received before stronger use"
+      ],
+      "argument_or_derivation": "The reported mechanism changes the output target and can avoid explicit diagnosis enumeration; current access does not establish exactness or calibration.",
+      "case_ids": [
+        "DIA-SCASE-01"
+      ],
+      "contrary_result": "In the constructed distribution supported on {a} and {b}, both marginals are positive but joint {a,b} has probability0.",
+      "costs": [
+        "Conflict acquisition",
+        "Approximation",
+        "Reference/calibration cost"
+      ],
+      "required_future_study": "Obtain exact estimator and guarantees; compare ranking fidelity with labeled conflict-frequency or bounded-sampling controls under equal information.",
+      "source_ids": [
+        "SRC-DIA-S01"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-DIA-S01",
+          "dependence_group": "Ouyang-Huang-Chi-Zhang-Zhao IEEE2026; related low-cost-identification letter discovered, relation not verified from full IEEE text",
+          "access_status": "primary_abstract"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT",
+      "continuation_boundary": "Preserve sound incomplete conflicts as useful inputs while withholding complete-repair/rank preservation and the unreceived published estimator adapter. CASE-REL-V2-01 supplies both the positive necessary constraint and adverse boundaries."
+    },
+    {
+      "id": "NOV-A2-09",
+      "title": "Pseudo-normal extraction and iterative traversal",
+      "candidate_ids": [
+        "DIA-C18",
+        "CAN-DIA-S02",
+        "CAN-DIA-S03"
+      ],
+      "canonical_property_ids": [
+        "DIA-P12"
+      ],
+      "original_claim": "Normal-looking output certifies health and iterative traversal resolves scalability.",
+      "claim_summary": "Normal-looking output certifies health and iterative traversal resolves scalability.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "DIA-C18",
+          "original_claim": "Recent pseudo-normal/incremental/critical-observation abstracts establish superior general diagnosis.",
+          "disposition": "SPLIT_AND_RETAINED_AFTER_SUPPORTING_CHALLENGE",
+          "representative_ids": [
+            "DIA-P11",
+            "DIA-P12",
+            "DIA-P13"
+          ],
+          "history": [
+            {
+              "stage": "SEARCH-DIA-05/06",
+              "judgment": "Recent leads discovered; detailed primary methods not received."
+            },
+            {
+              "stage": "bounded-frontier decision",
+              "judgment": "Use received2025critique and2026residual paper for actual current claims."
+            },
+            {
+              "stage": "F-SA-02 author correction",
+              "judgment": "Investigated all three exact sources; preserved five submechanisms in three new canonical claims and five profiles. No full algorithm or numerical benefit inferred."
+            }
+          ]
+        },
+        {
+          "candidate_id": "CAN-DIA-S02",
+          "original_claim": "Normal outputs certify healthy components",
+          "disposition": "UNIVERSAL_REJECTED_MECHANISM_RETAINED",
+          "representative_ids": [
+            "DIA-P12"
+          ],
+          "history": [
+            {
+              "stage": "primary source supplement",
+              "judgment": "Conditional pseudo-normal evidence extraction; permanent health separate"
+            },
+            {
+              "stage": "root author scoped split",
+              "judgment": "Distinct mechanism preserved at its actual access ceiling; not folded into a generic efficiency claim."
+            }
+          ]
+        },
+        {
+          "candidate_id": "CAN-DIA-S03",
+          "original_claim": "Iterative traversal solves scalability",
+          "disposition": "NARROWED",
+          "representative_ids": [
+            "DIA-P12"
+          ],
+          "history": [
+            {
+              "stage": "primary source supplement",
+              "judgment": "Recursion-stack mitigation; total resource and completeness guarantees unresolved"
+            },
+            {
+              "stage": "root author scoped split",
+              "judgment": "Distinct mechanism preserved at its actual access ceiling; not folded into a generic efficiency claim."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PRO-DIA-S02",
+        "PRO-DIA-S03"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "TWO_DISTINCT_REPORTED_PRIOR_ART_MECHANISMS",
+      "status": "REPORTED_PRIOR_ART_RETAINED_STRONGER_UNIVERSALS_REJECTED_OR_UNRESOLVED",
+      "ancestry": [
+        "SRC-DIA-S02 DKIPNO virtual key-node perturbation and separate IterativeDFS mechanism"
+      ],
+      "assumptions": [
+        "Specified fault/activation and observation regime",
+        "Key-node and pruning conditions supplied for exclusions",
+        "Traversal worklist/revisit/output contract separately supplied"
+      ],
+      "argument_or_derivation": "A model calculation can exploit agreement observations; an explicit iterative structure can mitigate recursion-stack limits. Their source guarantees are bounded by abstract-level access.",
+      "case_ids": [
+        "DIA-CASE-STRONG-0"
+      ],
+      "contrary_result": "Masked faults can agree with expected output; virtual flips are not new measurements. Removing recursive calls does not remove explicit storage or exponential search.",
+      "costs": [
+        "Model/virtual evaluation",
+        "Pruning validation",
+        "Worklist storage and implementation"
+      ],
+      "required_future_study": "Receive full method and compare against profile-correct bounded enumeration/direct structural reasoning; separately instrument recursion and total-memory behavior.",
+      "source_ids": [
+        "SRC-DIA-S02",
+        "SRC-DIA-14"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-DIA-S02",
+          "dependence_group": "Tai-Ouyang-Li-Zhou-Zhang DKIPNO; shared authors/institution with SRC-DIA-S03, not independent replication",
+          "access_status": "primary_abstract"
+        },
+        {
+          "source_id": "SRC-DIA-14",
+          "dependence_group": "DIA-deKleer-intermittent",
+          "access_status": "selected_primary_text"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT"
+    },
+    {
+      "id": "NOV-A2-10",
+      "title": "Learned multi-observation diagnosis and memoization",
+      "candidate_ids": [
+        "DIA-C18",
+        "CAN-DIA-S04",
+        "CAN-DIA-S05"
+      ],
+      "canonical_property_ids": [
+        "DIA-P13"
+      ],
+      "original_claim": "More simulated observations guarantee improvement and equal observed values justify unconditional cached reuse.",
+      "claim_summary": "More simulated observations guarantee improvement and equal observed values justify unconditional cached reuse.",
+      "original_candidate_records": [
+        {
+          "candidate_id": "DIA-C18",
+          "original_claim": "Recent pseudo-normal/incremental/critical-observation abstracts establish superior general diagnosis.",
+          "disposition": "SPLIT_AND_RETAINED_AFTER_SUPPORTING_CHALLENGE",
+          "representative_ids": [
+            "DIA-P11",
+            "DIA-P12",
+            "DIA-P13"
+          ],
+          "history": [
+            {
+              "stage": "SEARCH-DIA-05/06",
+              "judgment": "Recent leads discovered; detailed primary methods not received."
+            },
+            {
+              "stage": "bounded-frontier decision",
+              "judgment": "Use received2025critique and2026residual paper for actual current claims."
+            },
+            {
+              "stage": "F-SA-02 author correction",
+              "judgment": "Investigated all three exact sources; preserved five submechanisms in three new canonical claims and five profiles. No full algorithm or numerical benefit inferred."
+            }
+          ]
+        },
+        {
+          "candidate_id": "CAN-DIA-S04",
+          "original_claim": "More simulated observations guarantee better diagnosis",
+          "disposition": "NARROWED",
+          "representative_ids": [
+            "DIA-P13"
+          ],
+          "history": [
+            {
+              "stage": "primary source supplement",
+              "judgment": "Learned multiple-observation representation in stated simulation; transfer and cost remain empirical"
+            },
+            {
+              "stage": "root author scoped split",
+              "judgment": "Distinct mechanism preserved at its actual access ceiling; not folded into a generic efficiency claim."
+            }
+          ]
+        },
+        {
+          "candidate_id": "CAN-DIA-S05",
+          "original_claim": "Repeated observation permits unconditional reuse",
+          "disposition": "NARROWED_WITH_CONSTRUCTIVE_CONDITION",
+          "representative_ids": [
+            "DIA-P13"
+          ],
+          "history": [
+            {
+              "stage": "primary source supplement",
+              "judgment": "Memoization under diagnostic-context equivalence and invalidation"
+            },
+            {
+              "stage": "root author scoped split",
+              "judgment": "Distinct mechanism preserved at its actual access ceiling; not folded into a generic efficiency claim."
+            }
+          ]
+        }
+      ],
+      "profile_ids": [
+        "PRO-DIA-S04",
+        "PRO-DIA-S05"
+      ],
+      "profile_receiving_rule": "Select the profile matching the mechanism and claimed guarantee; this lookup population is not an AND-gate.",
+      "outcome_level": "REPORTED_PRIOR_ART_LEARNING_AND_CACHE_VARIANTS_WITH_AUTHOR_CONTEXT_CONDITION",
+      "status": "REPORTED_PRIOR_ART_RETAINED_NO_GENERAL_BENEFIT_OR_CACHE_SOUNDNESS_CLAIM",
+      "ancestry": [
+        "SRC-DIA-S03 Discret2DiMO/Discret2DiMO-DC publisher method preview",
+        "General purpose-relative result-equivalence reconstruction applied to cache keys"
+      ],
+      "assumptions": [
+        "Training/validation population and dependence explicit",
+        "Required diagnostic distinctions named",
+        "Cache key or invalidation preserves all result-relevant context"
+      ],
+      "argument_or_derivation": "The preview supports multi-observation learning and cache hit/miss behavior. A proposed safe-reuse contract is key equality implying result equivalence under declared computation, not a claim that the paper proves it.",
+      "case_ids": [
+        "DIA-SCASE-02"
+      ],
+      "contrary_result": "Equal observation value yields different diagnoses after the constructed model change; altered seeds can retain common simulator bias.",
+      "costs": [
+        "Data generation/training",
+        "Semantic correction",
+        "Key construction,lookup,memory,misses,invalidation",
+        "Shift and maintenance"
+      ],
+      "required_future_study": "Receive full algorithm/evaluation; compare fixed discretization with equal observations and direct recomputation with identical inference; test model/discretizer/evidence-window/policy changes.",
+      "source_ids": [
+        "SRC-DIA-S03",
+        "SRC-DIA-S02"
+      ],
+      "source_dependence": [
+        {
+          "source_id": "SRC-DIA-S03",
+          "dependence_group": "Tai-Ouyang-Zhang2025; extends cited Discret2Di rather than independent replication; author/institution overlap with SRC-DIA-S02",
+          "access_status": "selected_primary_text"
+        },
+        {
+          "source_id": "SRC-DIA-S02",
+          "dependence_group": "Tai-Ouyang-Li-Zhou-Zhang DKIPNO; shared authors/institution with SRC-DIA-S03, not independent replication",
+          "access_status": "primary_abstract"
+        }
+      ],
+      "novelty_boundary": "No new universal scientific theorem or general empirical superiority is admitted. Useful scoped method/configuration can remain despite known ancestry.",
+      "external_benefit": "UNKNOWN_UNLESS_A_FUTURE_TASK_CONTROLLED_STUDY_ESTABLISHES_IT"
+    }
+  ],
+  "general_conclusion": "No new universal scientific property is established. Useful task-specific derivations, finite counterexamples and conditional configurations are retained at their actual levels.",
+  "parent_removal_rule": "Remove an operation/formalism without silently removing semantic information, changing the task, strengthening the oracle or giving the control an unexplained answer.",
+  "source_dependence": "Related versions, shared authors/benchmarks/simulators and authored examples are not independent replications. Source access ceilings and dependence groups remain part of every applicable entry.",
+  "reentry": "Reopen a scoped judgment when an actual task, new evidence, exact missing method, changed premises or a new derivation could change it; no fixed zero-novelty or positive-novelty target.",
+  "linked_model": "data/composition-model.json",
+  "linked_registry": "data/registry.json",
+  "linked_relations": "data/relations.json",
+  "linked_intake": "data/engineering-intake.json",
+  "continuation_constructive_findings": [
+    {
+      "case_ids": [
+        "CASE-FCA-V2-01",
+        "CASE-FCA-V2-02",
+        "CASE-FCA-V2-03"
+      ],
+      "claim": "Equivalent basis/evaluator choices, actual fixed-language implication discovery and exact row-addition invalidation",
+      "novelty": "Known scientific mechanisms, independently worked finite instance; no wider originality claimed."
+    },
+    {
+      "case_ids": [
+        "CASE-GTS-V2-01"
+      ],
+      "claim": "Typed legal detour, global finite control, hard-profile/dependency/weight boundaries",
+      "novelty": "Original explanatory finite construction receiving known repair science; not a new global method."
+    },
+    {
+      "case_ids": [
+        "CASE-REL-V2-01",
+        "CASE-REL-V2-02",
+        "CASE-REL-V2-03",
+        "CASE-REL-V2-04"
+      ],
+      "claim": "Necessary partial-conflict constraint, actual context lens, concrete graph-domain map and alignment nonidentifiability",
+      "novelty": "Elementary/known principles given actual scoped receiving operations; no novelty quota."
+    }
+  ],
+  "convergence_note": {
+    "scope": "Existing-input receiving and a constructive sufficient cache refinement; no new theorem or novelty quota claimed.",
+    "prior_science_preserved": true,
+    "conditional_result": "Typed-triple projection functionality is a direct application of the existing factorization theorem, not a new synchronization theorem."
+  },
+  "bounded_convergence_note": {
+    "scope": "The already established common-action criterion now receives actual existing FCA graph outputs, with separate reverse operations. No new theorem, novelty quota or performance claim.",
+    "audit": "data/fca-action-receiving-audit.json",
+    "preserved_novelty_decisions": true,
+    "cheap_control": "The existing three-row table and direct finite intersections remain sufficient for this supplied question; no feature-cost or whole-method advantage is inferred."
+  }
+}

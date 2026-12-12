@@ -1,0 +1,33 @@
+{
+  "schema": "IMKE-S-NEW-PUBLIC-PROJECTION-20261207-v1",
+  "private_input": "corrections/qf02/QF02-OPERANDS.json",
+  "private_input_sha256": "e897b7318179c11ec09a677338ae0d53b6fb7d4aa89216aca2c11a4ca32885e5",
+  "public_output_sha256": "493d28f0fc8d44d0fc703b323d6a9dc05297b4d1021e8d72b8e89a340362a345",
+  "exact_json_pointer_diff": [
+    {
+      "pointer": "/VIS-P03-E01/received_refs",
+      "operation": "remove",
+      "private_value_kind": "eight raw source-access tool reference IDs",
+      "public_source": "A3:scientific/vis/transport-evidence.json#/records/0",
+      "remaining_record_equal_to_public_source": true
+    },
+    {
+      "pointer": "/KM-P12-study/tool_refs",
+      "operation": "remove",
+      "private_value_kind": "four raw source-access tool reference IDs",
+      "public_source": "A3:scientific/km/sources.json#/sources/19",
+      "remaining_record_equal_to_public_source": true
+    }
+  ],
+  "all_other_values_preserved": true,
+  "private_lane_unchanged": true,
+  "purpose": "Apply exactly the inherited public source boundary to two newly extracted operand records; retain all findings, values, URLs, read scopes, adverse evidence and limits.",
+  "check_results_disposition": {
+    "path": "corrections/qf02/QF02-CHECK-RESULTS.json",
+    "classification": "PUBLIC_REPLAY_BINDING",
+    "only_allowed_json_difference": "/operands_sha256"
+  },
+  "lane_manifest_disposition": "Keep QF02-LANE-MANIFEST.json and QF02-DELIVERY-RECEIPT.json as historical private-lane receipts; they are not the public manifest. Current public files have separate exact hashes.",
+  "public_check_results_sha256": "537846c924a769fe3c7769366fa1a2d56a9bc60a3773c47989582450752ba092",
+  "private_check_results_sha256": "962413ddde7c5786010eaea8718f50d679eb2b07a9be465f1052ac7a460596b7"
+}

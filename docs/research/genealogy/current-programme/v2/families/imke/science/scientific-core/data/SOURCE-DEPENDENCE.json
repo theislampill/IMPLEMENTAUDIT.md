@@ -1,0 +1,194 @@
+{
+  "schema": "IMKE-S-source-dependence-v1",
+  "groups": [
+    {
+      "id": "DEP01",
+      "claim_members": [
+        "A1:DB-01",
+        "A1:AR-09",
+        "A2:CMP-01",
+        "A3:C-P02"
+      ],
+      "common_ancestor_or_instrument": "Consumer-relative factorization/representation foundation",
+      "consequence": "Related derivations and repetitions are one mathematical ancestry, not independent confirmations."
+    },
+    {
+      "id": "DEP02",
+      "claim_members": [
+        "A2:CMP-02",
+        "A3:C-P01",
+        "A3:C-P02"
+      ],
+      "common_ancestor_or_instrument": "Common-action set criterion and inherited triangle",
+      "consequence": "Same criterion and A3 reviewer witness; S cover proof/fixture reuses it with attribution."
+    },
+    {
+      "id": "DEP03",
+      "claim_members": [
+        "A1:CI-01",
+        "A1:IR-10",
+        "A2:DIA-P07",
+        "A3:DSR-P10"
+      ],
+      "common_ancestor_or_instrument": "Decision-specific inquiry and stipulated costs",
+      "consequence": "Shared decision-theoretic foundation; different A/S objectives and units cannot be pooled as one measured saving."
+    },
+    {
+      "id": "DEP04",
+      "claim_members": [
+        "A1:DB-09",
+        "A1:DB-15",
+        "A2:CMP-05"
+      ],
+      "common_ancestor_or_instrument": "Provenance/shared source or oracle",
+      "consequence": "Exact event/root identifiers can establish known reuse; distinct identifiers alone do not prove independence."
+    },
+    {
+      "id": "DEP05",
+      "claim_members": [
+        "A3:VIS-P10",
+        "A3:C-P01",
+        "A3:C-P02",
+        "A3:C-P03"
+      ],
+      "common_ancestor_or_instrument": "A3 C-W05 author construction and distinct C-W06 supplied-policy observations",
+      "consequence": "Preserve C-W05 separately. C-W06 has R17/R29/R43, each with eight fixed criterion judgments, same content atoms and oracle and shared model family. Three response occurrences are not 24 independent trials, fresh contexts do not establish conditionally independent errors, and the corrected C-P03 receiving operation does not provide a general causal format effect."
+    },
+    {
+      "id": "DEP06",
+      "claim_members": [
+        "A1:CI-02",
+        "A1:CI-03",
+        "A2:MDE-04",
+        "A3:C-P03"
+      ],
+      "common_ancestor_or_instrument": "Selective reopening/renewal plus preceding SPR/AMA/EPM receiving",
+      "consequence": "General consumer/currentness criteria inherited; S examples add no independent field study."
+    },
+    {
+      "id": "DEP07",
+      "claim_members": [
+        "A2:FCA-01",
+        "A2:FCA-02",
+        "A2:CMP-06"
+      ],
+      "common_ancestor_or_instrument": "A2 actual v4 FCA/formal-action positions",
+      "consequence": "Twelve positions can share one decoded context/menu calculation; not twelve discoveries or source replications."
+    },
+    {
+      "id": "DEP08",
+      "claim_members": [
+        "A1:DB-13",
+        "A1:DB-16",
+        "A2:MDE-06",
+        "A3:DSR-P01"
+      ],
+      "common_ancestor_or_instrument": "Shared finite source examples and S author instruments",
+      "consequence": "Author-created cases are not external observations; passing two renderings of the same calculation is not independent review."
+    },
+    {
+      "id": "DEP-QF02-W03",
+      "claim_members": [
+        "A3:DSR-P03",
+        "A3:DSR-P06",
+        "A3:DSR-P09"
+      ],
+      "common_ancestor_or_instrument": "The single native DSR-W03 before/after countermodel and its linked analytical-observations record",
+      "consequence": "Four model/observation fit cells, two intervention component labels, and two report forms do not create additional independent observations. The actual two rows and one joint intervention contrast remain the common scientific witness; the off-diagonal discriminator remains unobserved."
+    },
+    {
+      "id": "DEP-QF02-VISX03",
+      "claim_members": [
+        "A3:VIS-P07",
+        "A3:VIS-P10"
+      ],
+      "common_ancestor_or_instrument": "Native VIS-X03 exhaustive paired-response truth table",
+      "consequence": "Outcome assessment and metric-transfer receiving reuse the same event-partition witness. They are distinct use constraints, not two empirical studies. No probability measure is assigned merely because four logical rows are enumerated."
+    },
+    {
+      "id": "DEP-QF02-E01",
+      "claim_members": [
+        "A3:VIS-P03"
+      ],
+      "common_ancestor_or_instrument": "VIS-P03-E01 / VIS-S10 / Heer–Bostock Experiment 1A",
+      "consequence": "The inherited A3 record and S restatement are one original experiment route; chart-response requests are distinct from the 82 reported participants, and overlap is explicitly preserved. No new replication or participant covariance estimate is supplied."
+    },
+    {
+      "id": "DEP-QF02-KMS20",
+      "claim_members": [
+        "A3:KM-P12"
+      ],
+      "common_ancestor_or_instrument": "The single received KM-S20/QJE workplace study",
+      "consequence": "Multiple summaries add no new study. Workers, chats and outage-conditioned observations remain distinct units; study-level source receipt does not supply raw cluster IDs or calibrated error dependence."
+    },
+    {
+      "id": "DEP-QF02-SELECTION",
+      "claim_members": [
+        "A3:KM-P11",
+        "A3:VIS-P12",
+        "A1:DB-15"
+      ],
+      "common_ancestor_or_instrument": "A3 selection/reconstructible-view distinctions, existing S-IK-X01 and native VIS-X05 finite rows",
+      "consequence": "S conditional-selection and overlap calculations reuse those exact authored fixtures; they are not fresh empirical observations, validation trials or independent corroborations of a deployment effect."
+    },
+    {
+      "id": "SD-V2-01",
+      "claim_members": [
+        "A1:DB-15",
+        "A2:DIA-P11",
+        "A3:DSR-P08"
+      ],
+      "shared_root": "Admitted finite stipulated probability/policy cases plus S-authored receiving alternatives",
+      "consequence": "Recomputed or projected model values are not independent empirical replications. Root R01 joint completions are hypothetical alternatives with shared marginal premises.",
+      "evidence": [
+        "corrections/root/dependence-question-inputs.json",
+        "corrections/root/dependence-question-results.json"
+      ]
+    },
+    {
+      "id": "SD-V2-02",
+      "claim_members": [
+        "A3:DSR-P08",
+        "A2:FCA-01",
+        "A2:CMP-02",
+        "A2:DIA-P07"
+      ],
+      "shared_root": "The one DSR-W01/W05 policy family supports several distinct receiving operations.",
+      "consequence": "Eleven new reverse contracts do not constitute eleven independent observations or eleven discovered general properties.",
+      "evidence": [
+        "corrections/qf03/policy-inputs.json",
+        "corrections/qf03/policy-results.json"
+      ]
+    },
+    {
+      "id": "SD-V2-03",
+      "claim_members": [
+        "A3:VIS-P07",
+        "A3:VIS-P10",
+        "A3:C-P01",
+        "A1:DB-15"
+      ],
+      "shared_root": "The exact corrected member dossiers identify shared paired truth rows and common-source branches.",
+      "consequence": "Keep the actual truth/event restriction; do not count use by several properties as independent corroboration.",
+      "evidence": [
+        "corrections/qf02/QF02-MEMBER-DISPOSITIONS.json"
+      ]
+    }
+  ],
+  "source_access_rule": "Retain native source IDs/work versions and access scopes. A primary paper accessed by several authors remains the same work. Native complete source registers remain accessible in the parent subjects; this analytical dependence list does not replace them.",
+  "reviewer_dependence": "Three support contexts and root jointly author S. Their agreement and author-side checks are not D independent acceptance.",
+  "final_receiving_genealogy": {
+    "scope": "Same actual source construction can contribute to several native duties; this does not duplicate observations or external confirmation.",
+    "source_roles": "corrections/v3/SOURCE-PRODUCT-INDEX.json",
+    "actual_received_products": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+    "specific_limits": [
+      "C04 occurrence rows remain one authored construction across FCA/context/query receiving.",
+      "C05 spurious reconstruction tuples and CASE-AR05 swapped associations remain analytical alternatives, not observed original events.",
+      "CMP05 supplies the actual premise DAG; contextual numeric OP02 tables are not its additional numerical output.",
+      "The three graph decoder materializations are v2 S resources; native A2 H/pi/q and S decoder roles remain distinguishable.",
+      "Current scope does not imply complete logical support, statistical independence or operational authority.",
+      "The GTS03 successor family is one existing fork/currentness genealogy received at an additional DB05 facet. Native endpoints, independently supplied S epistemic premises and receiving outputs remain distinct; the extra duty is not a new observation or experiment."
+    ],
+    "v4_receiving": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+  }
+}

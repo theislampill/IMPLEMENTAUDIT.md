@@ -1,0 +1,864 @@
+{
+  "evaluation_vocabulary": [
+    "PASS",
+    "FAIL",
+    "UNKNOWN",
+    "INAPPLICABLE",
+    "NOT_EVALUATED"
+  ],
+  "axes_separate": [
+    "candidate retention",
+    "applicability",
+    "evidence strength",
+    "evaluated predicate result",
+    "authority",
+    "research completion"
+  ],
+  "attributes": [
+    {
+      "id": "ATTR-DB-01",
+      "name": "subject_identity",
+      "type": "record(namespace:string, type:string, key:string, role:string?)",
+      "meaning": "Identity/equality rule for the entity, occurrence, row, object or relationship being asserted; role is material when the same entity participates differently.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "identity authority or schema author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "identity mapping, key meaning, namespace or role changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-02",
+      "name": "interpretation_context",
+      "type": "record(corpus_version, schema_version, query_version, mapping_version?, model_protocol?, environment_scope?)",
+      "meaning": "Only dimensions actually material to the question are mandatory; content hash is one identifier, not an interpretation proof.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "source owner plus query author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "any material interpretation dimension changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-03",
+      "name": "constraint_theory",
+      "type": "record(language, formulas:list, admissible_domain, scope, version)",
+      "meaning": "Formulas quantify over the intended admissible instances; observed data correlations are not silently constraints.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "domain/schema owner",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "constraint, scope or domain assumption changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-04",
+      "name": "query_semantics",
+      "type": "record(language_version, collection:{SET,BAG,LIST,GRAPH,OTHER}, equality, null_meaning, operators:list)",
+      "meaning": "Specifies what a query denotes, what counts once, and how missing values/operators behave.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "query/language author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "language, query, duplicate meaning, null convention or operator implementation changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-05",
+      "name": "admissible_worlds",
+      "type": "symbolic specification or explicit finite set of complete instances",
+      "meaning": "Possible completions/models permitted by the supplied assumptions; must distinguish a constructed finite example from all possible real worlds.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "logical modeler",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "new evidence, schema, constraints or mapping changes the model class",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-06",
+      "name": "coverage_contract",
+      "type": "record(predicate_scope, population, time_scope, soundness?, completeness?, evidence)",
+      "meaning": "A local, evidenced coverage assertion; sound and complete have mapping-relative meanings. Absent contract means no inferred negation warrant.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "source steward or evidence receiver",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "population, query predicate, coverage, source access or time scope changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-07",
+      "name": "transaction_model",
+      "type": "record(schedule, reads, writes, visibility, isolation_definition, commit_rule, failure_model?)",
+      "meaning": "Defines concurrency and recovery obligations rather than relying on a product label.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "transaction designer/observer",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "invariant, schedule, isolation semantics or failure assumptions change",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-08",
+      "name": "valid_time",
+      "type": "interval or set of intervals with explicit endpoint/uncertainty convention",
+      "meaning": "When the modeled assertion applies in its domain; may be uncertain and distinct from recording time.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "assertion authority/evidence receiver",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "retroactive correction or applicability evidence changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-09",
+      "name": "recorded_time",
+      "type": "timestamp or version order with clock/source and transaction semantics",
+      "meaning": "When the assertion entered a record system or snapshot; does not assert real-world validity.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "record system observer",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "record correction or ordering semantics change; historic entries remain historical",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-10",
+      "name": "schema_transform",
+      "type": "record(source_schema, target_schema, transform, preconditions, retained_residuals, loss_claim)",
+      "meaning": "Meaning-changing map with declared reversible/preserved query scope; successful parsing is not invertibility.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "migration author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "mapping, schema, required query family or residual retention changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-11",
+      "name": "provenance_artifact",
+      "type": "tagged union LOCATOR | WHERE | WHY | HOW | UPDATE_DEPENDENCY | OTHER_DEFINED",
+      "meaning": "A typed explanation object with source identifiers and definition; tags cannot substitute for each other without a stated conversion.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "derivation recorder",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "query, input identity/version or provenance implementation changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-12",
+      "name": "operator_laws",
+      "type": "record(operator_set, annotation_domain, required_identities, verified_scope)",
+      "meaning": "Actual algebraic assumptions such as commutative-semiring positive operations or associative/commutative aggregate monoid.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "algebra/proof author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "new operator, domain or aggregator violates or changes the laws",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-13",
+      "name": "source_mapping",
+      "type": "record(source_schema, global_or_target_schema, direction, formulas, coverage_semantics, version)",
+      "meaning": "GAV/LAV/GLAV or other explicit mapping; source authority is separate metadata, not entailed by formula satisfaction.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "integration designer",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "either schema, scope, entity resolution or mapping changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-14",
+      "name": "repair_policy",
+      "type": "record(constraints, allowed_edits, ordering_or_minimality, tie_handling)",
+      "meaning": "Specifies which repaired instances count and how answers quantify across them; not an external truth selector.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "policy owner",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "constraints or repair preference changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-15",
+      "name": "update_dependency_domain",
+      "type": "record(view, supported_update_types, tuple_dependencies, predicate_dependencies, contextual_dependencies, change_capture)",
+      "meaning": "Dependencies must cover relevant future changes, not just contributors to currently present output tuples.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "view maintainer",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "new update kind, query semantics, missed event or contextual dependency",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-16",
+      "name": "workload_cost",
+      "type": "record(horizon, query_mix, update_mix, setup, execute, maintain, validate, retain, failures, units, uncertainty)",
+      "meaning": "Comparable end-to-end costs in explicit units; toy row visits are not monetary or elapsed-time observations.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "workload observer",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "workload, backend, price, failure rate, scale or maintenance horizon changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-17",
+      "name": "reference_protocol",
+      "type": "record(model_version, prompts, invocation_pattern, reference_algorithm, metric, target, failure_probability, calibration)",
+      "meaning": "Declares a semantic operator's reference-relative guarantee; factual truth and end-to-end acceptability require separate evidence.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "operator/experiment author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "model, prompt, algorithm, metric, distribution or calibration changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-18",
+      "name": "evaluation_observations",
+      "type": "record(task_population, samples, labels_or_judge, seeds_or_repeats, outputs, costs, failures, uncertainty)",
+      "meaning": "Observed study data, including unsuccessful runs and sampling scope; no observations supplied means no operational result.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "experimental receiver",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "new population, protocol, backend or evidence of leakage/bias",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-19",
+      "name": "probability_dependence",
+      "type": "record(events, probability_interpretation, calibration_source, dependence_model, lineage)",
+      "meaning": "Identity of base events and dependence assumptions; repeated expressions of one event do not create independent events.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "probabilistic modeler",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "new ancestry, dependence, calibration or event definition",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    },
+    {
+      "id": "ATTR-DB-20",
+      "name": "metric_composition",
+      "type": "record(candidate_plan_space, metric_domains, aggregate_functions, substitutions, dominance_definition)",
+      "meaning": "Defines plan objectives and monotone/strict sensitivity assumptions, including equal-metric ties and feasibility.",
+      "admissible_observation": "Declared, versioned primary record or explicitly constructed probe input; inferred values labeled as inference.",
+      "observer_or_receiver": "optimizer/proof author",
+      "missing_semantics": "MISSING is not false, zero or inapplicable. Required missing values make the applicable predicate UNKNOWN; evaluation never attempted is NOT_EVALUATED.",
+      "currentness_and_invalidation": "aggregation, substitution, plan restrictions or dominance convention changes",
+      "authority_boundary": "Attribute recording does not by itself confer factual or operational authority."
+    }
+  ],
+  "predicates": [
+    {
+      "id": "PRED-DB-01",
+      "name": "representation_adequate",
+      "bearer": "logical schema, representation and physical access plan",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-04"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "representation changes, identity-sensitive queries, multiple physical plans or migrations",
+        "nontrigger": "no identity-sensitive use or claim about preserving required answers across a representation/access choice is being assessed; an adequate direct read can instead satisfy an applicable requirement cheaply"
+      },
+      "pass_condition": "Required identity and query distinctions are preserved by the declared representation/physical change within the stated domain.",
+      "fail_condition": "A counterexample identifies equal representations with different required answers, or an invalid physical rewrite.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-02 and DB-CASE-11 refute byte/value-only sufficiency.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen after identity, units, schema, query-family or physical-plan semantics changes.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-02",
+      "name": "constraint_verdict_bounded",
+      "bearer": "database instance plus constraint and repair specification",
+      "input_attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-13",
+        "ATTR-DB-14"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "a claim is justified by schema validation, integrity checks or repair invariance",
+        "nontrigger": "a presentation-only artifact makes no factual or integrity guarantee"
+      },
+      "pass_condition": "The output verdict states exactly the checked constraints and does not treat their satisfaction alone as an external-truth or authority proof.",
+      "fail_condition": "An external factual conclusion is justified solely by structural consistency.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "No production verdict was inspected; DB-CASE-01 distinguishes valid stored row from applicability.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on constraint/repair policy, source authority, jurisdiction, date or evidence changes.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-03",
+      "name": "decomposition_preserves_target",
+      "bearer": "relation schema, dependencies and proposed decomposition",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-03",
+        "ATTR-DB-04",
+        "ATTR-DB-16"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "repeated facts have update risk or a schema is being decomposed",
+        "nontrigger": "no dependency-based decomposition, reconstructed view or update-anomaly-control claim is proposed or relied on; an immutable source is only a cheap control, not an exemption when decomposition is actually used"
+      },
+      "pass_condition": "A justified dependency law or exhaustive finite scope establishes the required reconstruction/constraint preservation, with cost separately represented.",
+      "fail_condition": "A supplied admissible instance creates spurious or lost required answers.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-03: good finite reconstruction PASS; arbitrary AB/AC losslessness FAIL.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on dependency violation, schema change or workload shift.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-04",
+      "name": "query_matches_question",
+      "bearer": "query expression, language version and input instance",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-04"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "aggregation, joins, duplicates, missing values or rewriting affect the requested answer",
+        "nontrigger": "no query/derived-answer denotation is being claimed or assessed; a direct scalar lookup still has a denotation when used to answer a question"
+      },
+      "pass_condition": "Declared collection/null/operator semantics and the intended counted entity agree with the question in the examined domain.",
+      "fail_condition": "A discriminating instance returns the wrong intended aggregate or answer despite correct operator execution.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-04: expenditure-once question with tag join FAIL; direct sum PASS for that finite input.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on query, language version, duplicate meaning, null convention or input schema change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-05",
+      "name": "negative_answer_warranted",
+      "bearer": "query, source coverage contract and incomplete-data representation",
+      "input_attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-05",
+        "ATTR-DB-06"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "negative conclusions, missing values, incomplete sources or mappings",
+        "nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness"
+      },
+      "pass_condition": "The negative-entailment-warrant component is PASS only if a local completeness contract or stated all-worlds semantics entails the negative answer. The underlying world-proposition status is assessed separately.",
+      "fail_condition": "The asserted negative-entailment-warrant component is FAIL when a permitted completion makes the denied proposition true; this does not imply the world proposition is itself known true.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-05: asserted entailment of NOT(amount>5) has warrant status FAIL because a true completion exists; amount>5 itself has epistemic status UNKNOWN because both truth values remain possible.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen after source additions, access restoration, new completeness evidence, mapping or query-language change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "named_components": {
+        "negative_entailment_warrant_status": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED for the asserted claim that evidence entails the negative proposition.",
+        "world_proposition_status": "Known true / known false / UNKNOWN / NOT_EVALUATED under the stated model; this epistemic state is not the warrant-test result."
+      },
+      "primary_result_component": "negative_entailment_warrant_status",
+      "constructed_component_observation": {
+        "DB-CASE-05": {
+          "negative_entailment_warrant_status": "FAIL",
+          "world_proposition_status": "UNKNOWN"
+        }
+      }
+    },
+    {
+      "id": "PRED-DB-06",
+      "name": "transaction_obligation_met",
+      "bearer": "transaction schedule, isolation semantics, invariant and failure model",
+      "input_attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-07"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "concurrent changes or multi-object invariants, or a guarantee that state survives specified failures",
+        "nontrigger": "no concurrency, multi-object state-coherence, transactional invariant or failure-recovery guarantee is relied on; a simple immutable read can otherwise satisfy a relevant obligation without a transaction framework"
+      },
+      "pass_condition": "The specified schedule/isolation/guards preserve the declared invariant and any separately claimed failure-recovery obligation under the modeled assumptions.",
+      "fail_condition": "An admitted schedule or failure trace violates the invariant or claimed recovery behavior.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-06: snapshot schedule invariant FAIL; sequential guarded control PASS for supplied schedule.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on concurrent workload, invariant, isolation configuration or failure-model change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-07",
+      "name": "join_context_compatible",
+      "bearer": "joined records and their entity/context/time dimensions",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-08",
+        "ATTR-DB-09"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "cross-version, cross-time, cross-role or cross-scope evidence composition",
+        "nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE"
+      },
+      "pass_condition": "Required identity, role, valid-time and contextual dimensions align or have an explicitly justified compatibility mapping.",
+      "fail_condition": "An output joins known-incompatible contexts as if they supported the same assertion.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-01: name-only evidential join FAIL; missing release-2 observation yields UNKNOWN for release-2 claim.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on context changes, retroactive corrections, identity remapping or new validity evidence.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-08",
+      "name": "migration_preserves_questions",
+      "bearer": "schema versions, transformation and query family",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-10"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "schema evolution, record conversion, merge or meaning-changing field reuse",
+        "nontrigger": "no schema/interpretation transformation or migration-preservation claim is involved; a demonstrably unchanged copy is a cheap successful case if preservation is being assessed"
+      },
+      "pass_condition": "Every question in the original declared required-question set is preserved/reconstructible under the transformation. Honest scope disclosure is a separate component and cannot make this preservation component PASS.",
+      "fail_condition": "Two admissible source states map to one output while an original required question differs; disclosing that loss does not repair the failed preservation claim.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-11: required source-origin query preservation FAIL without residual tag. A separately declared narrower union-membership target can PASS its own preservation test; honest loss disclosure is assessed independently.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on mapping, schema, units or promised query-family change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "named_components": {
+        "required_question_preservation": "Evaluate the original declared question set without silently weakening it.",
+        "scope_disclosure": "Evaluate whether the output truthfully discloses losses and the actual narrower promise; a PASS here does not override failed preservation.",
+        "redeclared_narrower_target": "A separately identified new target may be tested on its own scope; it does not retrospectively pass the original requirement."
+      },
+      "primary_result_component": "required_question_preservation",
+      "constructed_component_observation": {
+        "DB-CASE-11": {
+          "source_origin_preservation": "FAIL",
+          "union_membership_preservation_for_separately_narrower_target": "PASS",
+          "scope_disclosure": "NOT_EVALUATED as an operational artifact"
+        }
+      }
+    },
+    {
+      "id": "PRED-DB-09",
+      "name": "provenance_fit_for_use",
+      "bearer": "derived datum and typed provenance artifact",
+      "input_attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-11",
+        "ATTR-DB-12"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "derived answers need traceability, explanation, deletion analysis or support comparison",
+        "nontrigger": "no origin, traceability, explanation, derivation or maintenance-provenance question is requested or relied on; an adequate precise locator/local derivation can PASS an applicable fit requirement cheaply"
+      },
+      "pass_condition": "The artifact's declared provenance type and query scope answer the requested explanation question without asserting unsupported truth/authority.",
+      "fail_condition": "A consumer uses an untyped or wrong provenance kind as if it answered the requested question.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "Existing witness list is inadequate for DB-CASE-08's future insertion maintenance question.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen when query language, provenance semantics, identifiers or consumer question changes.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-10",
+      "name": "algebra_extension_valid",
+      "bearer": "annotated query algebra and aggregation/difference operators",
+      "input_attribute_ids": [
+        "ATTR-DB-04",
+        "ATTR-DB-11",
+        "ATTR-DB-12"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "negation, difference, aggregate values, nested aggregates or semantic summarization",
+        "nontrigger": "no negative/aggregate/semantic-reduction or other extension beyond an established operator/domain guarantee is claimed; a supported extension is a successful applicable case"
+      },
+      "pass_condition": "The actual operator/annotation domain satisfies the construction's assumptions, or a separately validated extension supplies the required law.",
+      "fail_condition": "A required identity fails or an unsupported operator is imported under the old theorem.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "No LLM associativity evaluation; NOT_EVALUATED for that candidate application, with the formal requirement retained.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on new operators, annotation structure, aggregate implementation or reference algorithm.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-11",
+      "name": "integrated_answer_scoped",
+      "bearer": "sources, mapping, global constraints and answer semantics",
+      "input_attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-05",
+        "ATTR-DB-06",
+        "ATTR-DB-13",
+        "ATTR-DB-14"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "multiple independently modeled sources or exchange into another schema",
+        "nontrigger": "no source integration, schema exchange, mapping or conflict/repair guarantee is used; a single-source answer does not require unrelated integration machinery"
+      },
+      "pass_condition": "Mappings, coverage and repair/certain-answer policy justify the output for the stated query class and retain unresolved conflicts.",
+      "fail_condition": "The output silently chooses an unsupported mapping/repair or extends a query guarantee outside its conditions.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "Source-defined UCQ and inequality boundary inspected; no native integrated dataset evaluated.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on source schema, mapping, completeness, conflict policy or query extension.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-12",
+      "name": "maintenance_dependencies_complete",
+      "bearer": "materialized view, dependency description and update stream",
+      "input_attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-10",
+        "ATTR-DB-11",
+        "ATTR-DB-12",
+        "ATTR-DB-15",
+        "ATTR-DB-16"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "reused derived views over changing data or interpretation",
+        "nontrigger": "a one-time direct read has no maintained derived state"
+      },
+      "pass_condition": "Relevant admitted updates are captured and applied under valid delta/context rules; output/warrant is tied to the resulting version.",
+      "fail_condition": "An admitted update changes the correct view or required support but does not trigger adequate maintenance.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-08 witness-only maintenance FAIL; DB-CASE-09 group delta equals recomputation PASS for supplied update; DB-CASE-12 result equality does not prove support equality.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on query/operator, update domain, schema/context, dependency source or frequency changes.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-13",
+      "name": "net_cost_claim_supported",
+      "bearer": "query/maintenance workload and candidate physical plans",
+      "input_attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-16",
+        "ATTR-DB-18",
+        "ATTR-DB-20"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "multiple materially different execution or maintenance choices with repeated/nontrivial cost",
+        "nontrigger": "no optimization/net-benefit comparison or strategy preference requiring a cost claim is being assessed; an exact cheap read remains a valid candidate in an applicable comparison"
+      },
+      "pass_condition": "The claimed improvement compares semantically adequate alternatives over the declared horizon with setup, upkeep, validation and failure costs.",
+      "fail_condition": "A known omitted cost or incomparable quality/coverage invalidates the asserted net-benefit comparison.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-09 reports toy operation counts only. Operational net benefit NOT_EVALUATED.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on workload, model, prices/latency, update rates, failure behavior or candidate-space changes.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-14",
+      "name": "semantic_guarantee_scoped",
+      "bearer": "semantic operator or composite AI query plan",
+      "input_attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-04",
+        "ATTR-DB-17",
+        "ATTR-DB-18",
+        "ATTR-DB-20"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "LLMs decide map/filter/join/rank/aggregate meaning or approximations replace reference evaluations",
+        "nontrigger": "a learned physical locator is followed by exact verified access and does not decide semantic truth"
+      },
+      "pass_condition": "Reference, metric, calibration and probability scope are explicit; final-task quality/interaction claims have separate evidence.",
+      "fail_condition": "Reference-relative accuracy is asserted as factual truth or unsupported whole-pipeline correctness.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "No LLM runs or task-quality observations generated; operational predicate NOT_EVALUATED.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen after model/provider/prompt/reference, data distribution, quality metric, query composition or budget change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-15",
+      "name": "probability_combination_valid",
+      "bearer": "probabilistic query result or evidence combination",
+      "input_attribute_ids": [
+        "ATTR-DB-11",
+        "ATTR-DB-19"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "probabilities or confidence are combined across derived or overlapping evidence",
+        "nontrigger": "no quantitative probability combination or qualitative independent-corroboration claim is made; absence of numbers alone does not exempt an independence assertion"
+      },
+      "pass_condition": "Event identity and a justified dependence model support the probability calculation under its stated interpretation.",
+      "fail_condition": "Shared events are multiplied/unioned as if independent without justification.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-07: 0.96 independent-copy confidence FAIL under the supplied shared-event model; 0.8 PASS for that model.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on source ancestry, dependence, calibration or query change.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    },
+    {
+      "id": "PRED-DB-16",
+      "name": "pareto_composition_claim_valid",
+      "bearer": "Pareto plan space, substitutable subplan and metric aggregation functions",
+      "input_attribute_ids": [
+        "ATTR-DB-20"
+      ],
+      "output_type": "PASS | FAIL | UNKNOWN | INAPPLICABLE | NOT_EVALUATED",
+      "applicability_test": {
+        "trigger": "compositional multiobjective optimization, especially max/min or saturated metrics",
+        "nontrigger": "no composed optimization or Pareto subplan-substitution claim is made for this use"
+      },
+      "pass_condition": "The theorem's quantified claim follows from the exact plan space, substitutability and metric composition, including strictness/tie handling.",
+      "fail_condition": "An admitted nondominated whole plan contains a dominated subplan under the asserted every-plan theorem.",
+      "unknown_condition": "Applicable evaluation lacks required evidence, interpretation, coverage or decidable scope; no conversion to FAIL or INAPPLICABLE.",
+      "inapplicable_condition": "Evidence positively establishes that the trigger is absent for this bearer/use; merely missing information does not suffice.",
+      "not_evaluated_condition": "The applicable test has not been performed; research completion or possession of a predicate definition does not count as evaluation.",
+      "evaluation_scope": "Finite constructed cases only where specified; no operational/native instance evaluated.",
+      "observed_discriminator": "DB-CASE-10: strong universal formulation FAIL under supplied model; existence of equally good nondominated-subplan representative observed, not a general proof.",
+      "receiver": "A1 research receiver or later explicitly designated evaluator",
+      "invalidation": "Reopen on corrected theorem, intended plan restrictions/dominance conventions, or a proof of the weaker pruning result.",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "PROFILE-DB-EXACT-READ",
+      "purpose": "A narrow evidence query, including qualified negative answers",
+      "property_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-04",
+        "DB-05",
+        "DB-07"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01",
+        "PRED-DB-02",
+        "PRED-DB-04",
+        "PRED-DB-05",
+        "PRED-DB-07"
+      ],
+      "composition_rule": "One applicable direct source can suffice; absence requires local coverage; no mandatory index or database.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "Small source with locator, context, explicit question and adequate completeness only where negation needs it.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    },
+    {
+      "id": "PROFILE-DB-MAINTAINED-VIEW",
+      "purpose": "Recurring derived answer over changing inputs",
+      "property_ids": [
+        "DB-03",
+        "DB-04",
+        "DB-06",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-13"
+      ],
+      "predicate_ids": [
+        "PRED-DB-03",
+        "PRED-DB-04",
+        "PRED-DB-06",
+        "PRED-DB-07",
+        "PRED-DB-08",
+        "PRED-DB-09",
+        "PRED-DB-10",
+        "PRED-DB-12",
+        "PRED-DB-13"
+      ],
+      "composition_rule": "Align query semantics, observed updates, context versions and maintenance dependencies; provenance type must fit the maintenance question.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "Direct recomputation is a valid outcome when upkeep exceeds recurring savings.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    },
+    {
+      "id": "PROFILE-DB-TEMPORAL-RECORD",
+      "purpose": "Questions about prior recorded beliefs or historical domain states",
+      "property_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-07",
+        "DB-08",
+        "DB-09"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01",
+        "PRED-DB-02",
+        "PRED-DB-07",
+        "PRED-DB-08",
+        "PRED-DB-09"
+      ],
+      "composition_rule": "Keep valid time, recorded time and schema interpretation distinct; preserve only justified historical assertions and known transformations.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "Original record plus context/schema note can suffice for a narrow historical question.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    },
+    {
+      "id": "PROFILE-DB-FEDERATED-ANSWER",
+      "purpose": "Answers formed from independently modeled sources",
+      "property_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "DB-11",
+        "DB-15"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01",
+        "PRED-DB-02",
+        "PRED-DB-04",
+        "PRED-DB-05",
+        "PRED-DB-07",
+        "PRED-DB-11",
+        "PRED-DB-15"
+      ],
+      "composition_rule": "Declare identity, mapping/coverage and conflict policy; preserve certain-answer/query restrictions and source dependence.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "Direct comparison of two contradictory passages can outperform automatic integration for a small case.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    },
+    {
+      "id": "PROFILE-DB-SEMANTIC-PIPELINE",
+      "purpose": "Bulk semantic processing with LLM-based meaning decisions",
+      "property_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "DB-09",
+        "DB-10",
+        "DB-13",
+        "DB-14",
+        "DB-15",
+        "DB-16"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01",
+        "PRED-DB-04",
+        "PRED-DB-05",
+        "PRED-DB-07",
+        "PRED-DB-09",
+        "PRED-DB-10",
+        "PRED-DB-13",
+        "PRED-DB-14",
+        "PRED-DB-15",
+        "PRED-DB-16"
+      ],
+      "composition_rule": "Version reference algorithms and quality metrics; check operator interactions and algebraic assumptions; measure final task outcomes and total cost.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "Direct reading and exact computation remain admissible controls; no universal semantic engine requirement.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    },
+    {
+      "id": "PROFILE-DB-PROVENANCE",
+      "purpose": "Traceability/explanation/deletion or maintenance use of derivations",
+      "property_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01",
+        "PRED-DB-04",
+        "PRED-DB-09",
+        "PRED-DB-10",
+        "PRED-DB-12",
+        "PRED-DB-15"
+      ],
+      "composition_rule": "Specify why/where/how/update-dependency semantics and supported operator algebra; no truth, independence or complete-update inference from a generic lineage label.",
+      "evaluation_rule": "Applicability is determined for each obligation. An applicable failure defeats the corresponding promise. Any required UNKNOWN blocks PASS. NOT_EVALUATED stays separate. Optional/inapplicable predicates do not silently become evidence for another obligation.",
+      "cheap_path": "A precise source locator and local derivation may fully answer the explanation need.",
+      "observed_status": "NOT_EVALUATED for an operational bearer; constructed components documented in probe-results.json",
+      "admission_status": "RESEARCH_PROFILE_RETAINED",
+      "release_authority": "NONE",
+      "source_of_definition": "A1 author synthesis from the cited property mechanisms; not an external normative standard."
+    }
+  ]
+}

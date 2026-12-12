@@ -1,0 +1,99 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/preparation_history/GAP-before-native-partial-port-correction.json",
+  "logical_schema": "IMKE-S-v3-complete-gap-class-audit-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "GAP-before-native-partial-port-correction.json.gz",
+    "bytes": 913363,
+    "sha256": "97ae7ae27ce591b18103c6e747f4e63d6d2a6aeb730683270a6ea303c0ccb5fa",
+    "git_blob_sha1": "aecbd1dda183951bce0da08e2db22a5c16de349c",
+    "uncompressed": {
+      "bytes": 12438628,
+      "sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4",
+      "git_blob_sha1": "bcfa1de754f7b9d29e4520a87a037b8a8b1a71ab"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-complete-gap-class-audit-v1",
+    "role": "Author scientific causal-stop assessment; independent preparation and terminal qualification remain separate",
+    "scope": "42 A1 target classes and six A2 native target families over every current A1/A2 direction; all80 inventoried actual products/constructions and all88 native property records are acknowledged. This is bounded to these received products and already performed/explicitly corrected operations, not all conceivable future mappings.",
+    "class_count": 48,
+    "directed_population": 3864,
+    "native_input_sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+    "source_role_index_sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1",
+    "disposition_receipts": [
+      {
+        "lane": "native",
+        "author_path": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+      },
+      {
+        "lane": "currentness",
+        "author_path": "currentness/directional-deltas.json",
+        "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+      },
+      {
+        "lane": "currentness_extension",
+        "author_path": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+      },
+      {
+        "lane": "root",
+        "author_path": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01"
+      },
+      {
+        "lane": "semantic_usability",
+        "author_path": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+        "sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac"
+      },
+      {
+        "lane": "residual",
+        "author_path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "4e071f7ab3651dbb9c98310468a698dbabf94c56d96ddee18bd9e79710f7b9aa"
+      },
+      {
+        "lane": "context_view",
+        "author_path": "context_view/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+      }
+    ],
+    "counts": {
+      "material": 935,
+      "unresolved": 2929,
+      "explicit_pending": 0
+    },
+    "critical_negative_controls": [
+      "Design/repair options are not automatically completions of one partially known database instance.",
+      "Formal context implication does not silently become ontology entailment without a received theory/query contract.",
+      "A source root graph is not a probability calibration or numerical query table.",
+      "A graph rewrite is not a database transaction/visibility schedule.",
+      "Transient view selection is not archival appraisal without a record-population mandate/retention decision.",
+      "Finite operator/decoder validation can support its actual partial facet without empirical, authority or whole-receiver proof.",
+      "Existing interpreted rows, original/reference outputs and shared genealogy are not denied because another receiver uses them."
+    ],
+    "generator_contract": "The final active decision register must contain an explicit dossier or this explicit member review for every direction. A missing source, member, hash or receipt must fail closed as a review error, not create an unresolved no-binding claim."
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/classes",
+    "count": 48
+  },
+  "record_arrays": [
+    {
+      "array": "/disposition_receipts",
+      "count": 7
+    },
+    {
+      "array": "/classes",
+      "count": 48
+    },
+    {
+      "array": "/critical_negative_controls",
+      "count": 7
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/preparation_history/GAP-before-native-partial-port-correction.json",
+  "restoration_guide": "../../../../../SCIENTIFIC_DATA.md"
+}

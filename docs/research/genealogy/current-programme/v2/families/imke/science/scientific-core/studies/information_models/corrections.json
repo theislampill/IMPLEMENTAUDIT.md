@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S12-REV-01",
+    "stage": "author interface challenge before handoff",
+    "affected": [
+      "A1:DB-02→A2:ONT-04",
+      "A1:DB-11→A2:ONT-04"
+    ],
+    "before": "Provisional material membership in S12-K15.",
+    "after": "examined_unresolved; material membership removed.",
+    "reason": "C03 supplies a single propositional theory and a selected subtheory, not versioned paired ontologies and an actual alignment map. Shared vocabulary or removal policy does not supply that missing scientific operation. A concrete partial alignment witness could suffice; a whole alignment theorem is not demanded."
+  },
+  {
+    "id": "S12-REV-02",
+    "stage": "author interface challenge before handoff",
+    "affected": [
+      "A1:IR-09→A2:FCA-03"
+    ],
+    "before": "Provisional material membership in S12-K09.",
+    "after": "examined_unresolved; explicitly excluded member.",
+    "reason": "An incomplete stopping/coverage receipt does not alone identify a signed cell or constrain the completion family. The other actual partial-context source routes remain material; the stop receipt remains material to FCA-02/CMP-06 status and continuation receiving."
+  },
+  {
+    "id": "S12-REV-03",
+    "stage": "author wording correction before handoff",
+    "affected": [
+      "S12-K21 target A2:CMP-03"
+    ],
+    "before": "Broad adequate-baseline/necessity phrasing could imply generic cost relevance.",
+    "after": "Exact equal-root comparison of the already adequate tagged alternatives; local strictness supplies no strict-root-benefit or machinery-necessity premise.",
+    "reason": "Actual root value 11 versus 11 is received; no arbitrary cost/constraint label can establish a material relationship."
+  },
+  {
+    "id": "S12-REV-04",
+    "stage": "construction clarification before handoff",
+    "affected": [
+      "S12-C03",
+      "S12-C06"
+    ],
+    "before": "Conflicts explicitly listed and one aggregate Boolean stated directly.",
+    "after": "C03 derives minimal conflicts from all four valuations of explicit root formulas; C06 calculates strict-root propagation across the supplied plans.",
+    "reason": "Calculations should derive their finite answers from operands. This refinement changes no scientific conclusion and is not an independent experiment."
+  }
+]

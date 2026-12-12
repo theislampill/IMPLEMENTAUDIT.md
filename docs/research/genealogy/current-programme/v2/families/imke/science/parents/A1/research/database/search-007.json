@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system2_search_query",
+  "queries": [
+    {
+      "q": "\"Same Query, Different Answer\" \"2610.13823\""
+    },
+    {
+      "q": "\"The Object-Oriented Database System Manifesto\" 1989 pdf"
+    },
+    {
+      "q": "\"Querying Semi-Structured Data\" Abiteboul 1997 pdf"
+    },
+    {
+      "q": "\"Cypher: An Evolving Query Language for Property Graphs\" 2018 pdf"
+    }
+  ],
+  "branch": "alternative representation traditions and current rewrite validity",
+  "purpose": "Avoid linear relational-to-LLM history and assess semantic reordering claim"
+}

@@ -1,0 +1,525 @@
+{
+  "schema_version": "1.0",
+  "population_policy": "Finite actual identified candidate hypotheses; sources/headings/cases are not candidate quotas. All history records have a representative. No inaccessible source is hidden as exclusion.",
+  "candidate_history": [
+    {
+      "id": "H-AR-01",
+      "original_statement": "Record provenance/original order supplies evidential context",
+      "disposition": "RETAINED_NARROWED",
+      "representative_id": "AR-01",
+      "evolved_or_consumable_meaning": "Origin/activity relations are retained; single-fonds hierarchy is not complete provenance.",
+      "admission_reason": "Different dimensions of record identity are relevant to later use.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-02",
+      "original_statement": "Byte-identical objects are the same archival record",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-01",
+      "evolved_or_consumable_meaning": "Counterexample: identical wording in a draft and an issued approval has different activity/role context.",
+      "admission_reason": "A distinct criticized equivalence criterion materially interacts with storage/deduplication.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-03",
+      "original_statement": "An authentic record is factually true",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-02",
+      "evolved_or_consumable_meaning": "Authenticity assesses identity/integrity, while factual truth requires appropriate independent evidence.",
+      "admission_reason": "Quality conflation changes receiving conclusions.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-04",
+      "original_statement": "An authentic but unreliable record has no useful archival role",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-02",
+      "evolved_or_consumable_meaning": "Error/belief/action history can use an authentic record precisely because its proposition was wrong.",
+      "admission_reason": "Preserves criticism of a strong source assertion, not just a convenient straw man.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-05",
+      "original_statement": "Keeping everything maximizes future usable knowledge",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-03",
+      "evolved_or_consumable_meaning": "Uncertainty, description/retrieval costs, duplication and situated preservation responsibilities defeat universal maximization.",
+      "admission_reason": "Explicit adverse retention hypothesis has material information/cost consequences.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-06",
+      "original_statement": "Only creator-oriented administrative selection preserves impartiality",
+      "disposition": "CONTESTED_HISTORICAL_SCOPE",
+      "representative_id": "AR-03",
+      "evolved_or_consumable_meaning": "Jenkinson's competence distinction retained as historical theory; not adopted as universal legitimate appraisal criterion.",
+      "admission_reason": "Rival traditions differ on selector/beneficiary and authority, not merely vocabulary.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-07",
+      "original_statement": "A universal appraisal score can identify the best permanent collection",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "representative_id": "AR-03",
+      "evolved_or_consumable_meaning": "No complete future-use distribution or objective established; defensible contextual judgment is not optimality.",
+      "admission_reason": "Open quantitative optimum claim would alter selection and deserves a boundary.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-08",
+      "original_statement": "Standardized description is neutral and complete",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-04",
+      "evolved_or_consumable_meaning": "Standards permit interoperability while names/relations remain partial assertions requiring accountable origins.",
+      "admission_reason": "Representation properties affect interpretation and retrieval.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-09",
+      "original_statement": "A richer contextual graph always improves archival use",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "representative_id": "AR-04",
+      "evolved_or_consumable_meaning": "Expressive capacity is supported; marginal task benefit, quality and total costs are not universally established.",
+      "admission_reason": "Potential constructive mechanism retained with empirical discriminator.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-10",
+      "original_statement": "Context can always be reconstructed at the final archival stage",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-05",
+      "evolved_or_consumable_meaning": "Never-recorded roles/units/rules may be irrecoverable; early capture can be material.",
+      "admission_reason": "Temporal dependency differs from storage mechanism.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-11",
+      "original_statement": "The continuum is empirically superior to every lifecycle arrangement",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "representative_id": "AR-05",
+      "evolved_or_consumable_meaning": "Original theory supplies an integrating lens, not a universal controlled comparison.",
+      "admission_reason": "Prevents theoretical reception being mistaken for demonstrated superiority.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-12",
+      "original_statement": "Preserved bits guarantee future intelligibility",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-06",
+      "evolved_or_consumable_meaning": "Missing units/schema or lost community knowledge leaves meaning undetermined.",
+      "admission_reason": "Fixity and semantic dependency interact with preservation.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-13",
+      "original_statement": "Metadata can encode all tacit knowledge needed by every future receiver",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-06",
+      "evolved_or_consumable_meaning": "Open-ended purposes and learned capabilities defeat a universal checklist guarantee.",
+      "admission_reason": "Limits of representational sufficiency materially affect knowledge transfer.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-14",
+      "original_statement": "Any change of digital bits destroys archival authenticity",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-07",
+      "evolved_or_consumable_meaning": "Meaning-preserving migration can alter bytes; essential properties depend on objective and identity evidence.",
+      "admission_reason": "Transformation boundary distinguishes fixity from authenticity.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-15",
+      "original_statement": "A readable converted copy preserves everything significant",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-07",
+      "evolved_or_consumable_meaning": "Textual legibility can coexist with lost layout, behavior or relationships.",
+      "admission_reason": "Reverse error of bit-identity doctrine also matters.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-16",
+      "original_statement": "Historical approval or success gives present authority/applicability",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-08",
+      "evolved_or_consumable_meaning": "Past status remains evidence; changed scope, supersession or receiving authority requires separate assessment.",
+      "admission_reason": "Time-indexed receiving criterion changes independently of preservation.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-17",
+      "original_statement": "A concise evidence summary can replace source context for all later questions",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-09",
+      "evolved_or_consumable_meaning": "Dry-only and dry-plus-humid sources collapse to one summary but differ on humid reuse; narrow method-identification question survives.",
+      "admission_reason": "Loss of a question-relevant distinction is a testable negative mechanism.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-18",
+      "original_statement": "One minimum packet is sufficient for every future use",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "representative_id": "AR-09",
+      "evolved_or_consumable_meaning": "No bounded domain/question family or universal optimum supplied. Retain question-relative adequacy and reopenable source route.",
+      "admission_reason": "No claim of fixed metadata size follows from model.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-19",
+      "original_statement": "Preservation requires central physical possession of every dependency",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-10",
+      "evolved_or_consumable_meaning": "Sustained external responsibilities can suffice; duplicated local objects may still lack required context.",
+      "admission_reason": "Physical layout versus responsibility is a distinct mechanism.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-20",
+      "original_statement": "Postcustodial archival thinking removes custody/stewardship duties",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-10",
+      "evolved_or_consumable_meaning": "Distributed custody still requires responsible holders, access and maintenance.",
+      "admission_reason": "Strong misinterpretation of postcustodial model retained as boundary.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-21",
+      "original_statement": "Participation or majority representation guarantees factual correctness/completeness",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-11",
+      "evolved_or_consumable_meaning": "Contributions may repair omissions but remain situated, diverse, contestable and separately evidenced.",
+      "admission_reason": "Normative participation is not a truth-making scalar.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-22",
+      "original_statement": "An official archive gives a neutral complete account of a population",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-11",
+      "evolved_or_consumable_meaning": "Appraisal/creation/description shape partial evidence; missing perspectives can remain unknown.",
+      "admission_reason": "Selection bias matters even when all retained files are authentic.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-23",
+      "original_statement": "Repeating a query string preserves the same dynamic record",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-12",
+      "evolved_or_consumable_meaning": "Data state, generating rules, time and allowed variability can change the evidential subject.",
+      "admission_reason": "Dynamic identity affects reproducibility and historical meaning.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-24",
+      "original_statement": "Changing presentation makes every dynamic object unrecordable",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-12",
+      "evolved_or_consumable_meaning": "Bounded variability under stable data/rules or a captured manifestation can be identifiable.",
+      "admission_reason": "Constructive alternative prevents rejection of the whole dynamic-record branch.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    },
+    {
+      "id": "H-AR-25",
+      "original_statement": "Fluent machine-generated catalog descriptions establish accurate context",
+      "disposition": "REJECTED_UNIVERSAL",
+      "representative_id": "AR-04",
+      "evolved_or_consumable_meaning": "Attribution and independent checking remain necessary; specific2026 experiment measures perceived quality for a curated older-model pipeline.",
+      "admission_reason": "Frontier capability cannot erase archival distinction between source and descriptive claim.",
+      "discipline": "Archival Science",
+      "identified_in": "A1 constituent inquiry2026-12-06",
+      "ancestry": "This is a distinct candidate hypothesis/criticized assumption within the recorded inquiry, not a distinct paper or source event.",
+      "mapping_basis": "Qualified counterpart retains bearer, criterion, scope, material criticism and evidential ceiling. Rejected universal is consumed as its counterexample/boundary, never as an established positive proposition.",
+      "relation_eligibility": "Represented through distinct canonical claim identity; no rejected-row exclusion",
+      "status_axis_note": "Disposition is research retention/evolution, not a universal truth label or evidence-completeness claim"
+    }
+  ],
+  "canonical_map": [
+    {
+      "history_id": "H-AR-01",
+      "canonical_id": "AR-01",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Origin/activity relations are retained; single-fonds hierarchy is not complete provenance."
+    },
+    {
+      "history_id": "H-AR-02",
+      "canonical_id": "AR-01",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Counterexample: identical wording in a draft and an issued approval has different activity/role context."
+    },
+    {
+      "history_id": "H-AR-03",
+      "canonical_id": "AR-02",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Authenticity assesses identity/integrity, while factual truth requires appropriate independent evidence."
+    },
+    {
+      "history_id": "H-AR-04",
+      "canonical_id": "AR-02",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Error/belief/action history can use an authentic record precisely because its proposition was wrong."
+    },
+    {
+      "history_id": "H-AR-05",
+      "canonical_id": "AR-03",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Uncertainty, description/retrieval costs, duplication and situated preservation responsibilities defeat universal maximization."
+    },
+    {
+      "history_id": "H-AR-06",
+      "canonical_id": "AR-03",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Jenkinson's competence distinction retained as historical theory; not adopted as universal legitimate appraisal criterion."
+    },
+    {
+      "history_id": "H-AR-07",
+      "canonical_id": "AR-03",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "No complete future-use distribution or objective established; defensible contextual judgment is not optimality."
+    },
+    {
+      "history_id": "H-AR-08",
+      "canonical_id": "AR-04",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Standards permit interoperability while names/relations remain partial assertions requiring accountable origins."
+    },
+    {
+      "history_id": "H-AR-09",
+      "canonical_id": "AR-04",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Expressive capacity is supported; marginal task benefit, quality and total costs are not universally established."
+    },
+    {
+      "history_id": "H-AR-10",
+      "canonical_id": "AR-05",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Never-recorded roles/units/rules may be irrecoverable; early capture can be material."
+    },
+    {
+      "history_id": "H-AR-11",
+      "canonical_id": "AR-05",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Original theory supplies an integrating lens, not a universal controlled comparison."
+    },
+    {
+      "history_id": "H-AR-12",
+      "canonical_id": "AR-06",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Missing units/schema or lost community knowledge leaves meaning undetermined."
+    },
+    {
+      "history_id": "H-AR-13",
+      "canonical_id": "AR-06",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Open-ended purposes and learned capabilities defeat a universal checklist guarantee."
+    },
+    {
+      "history_id": "H-AR-14",
+      "canonical_id": "AR-07",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Meaning-preserving migration can alter bytes; essential properties depend on objective and identity evidence."
+    },
+    {
+      "history_id": "H-AR-15",
+      "canonical_id": "AR-07",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Textual legibility can coexist with lost layout, behavior or relationships."
+    },
+    {
+      "history_id": "H-AR-16",
+      "canonical_id": "AR-08",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Past status remains evidence; changed scope, supersession or receiving authority requires separate assessment."
+    },
+    {
+      "history_id": "H-AR-17",
+      "canonical_id": "AR-09",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Dry-only and dry-plus-humid sources collapse to one summary but differ on humid reuse; narrow method-identification question survives."
+    },
+    {
+      "history_id": "H-AR-18",
+      "canonical_id": "AR-09",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "No bounded domain/question family or universal optimum supplied. Retain question-relative adequacy and reopenable source route."
+    },
+    {
+      "history_id": "H-AR-19",
+      "canonical_id": "AR-10",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Sustained external responsibilities can suffice; duplicated local objects may still lack required context."
+    },
+    {
+      "history_id": "H-AR-20",
+      "canonical_id": "AR-10",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Distributed custody still requires responsible holders, access and maintenance."
+    },
+    {
+      "history_id": "H-AR-21",
+      "canonical_id": "AR-11",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Contributions may repair omissions but remain situated, diverse, contestable and separately evidenced."
+    },
+    {
+      "history_id": "H-AR-22",
+      "canonical_id": "AR-11",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Appraisal/creation/description shape partial evidence; missing perspectives can remain unknown."
+    },
+    {
+      "history_id": "H-AR-23",
+      "canonical_id": "AR-12",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Data state, generating rules, time and allowed variability can change the evidential subject."
+    },
+    {
+      "history_id": "H-AR-24",
+      "canonical_id": "AR-12",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Bounded variability under stable data/rules or a captured manifestation can be identifiable."
+    },
+    {
+      "history_id": "H-AR-25",
+      "canonical_id": "AR-04",
+      "relation": "REPRESENTED_WITH_PRESERVED_QUALIFICATION",
+      "consumable_content": "Attribution and independent checking remain necessary; specific2026 experiment measures perceived quality for a curated older-model pipeline."
+    }
+  ],
+  "aliases": [],
+  "substantive_exclusions": [],
+  "canonical_ids": [
+    "AR-01",
+    "AR-02",
+    "AR-03",
+    "AR-04",
+    "AR-05",
+    "AR-06",
+    "AR-07",
+    "AR-08",
+    "AR-09",
+    "AR-10",
+    "AR-11",
+    "AR-12"
+  ],
+  "change_rule": "Any change of bearer/criterion, polarity, applicability or material criticism triggers explicit successor mapping and parent A1 relation census reassessment."
+}

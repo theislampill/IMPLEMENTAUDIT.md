@@ -1,0 +1,3 @@
+# Current scientific reading
+
+This directory preserves actual author receiving inputs, operations, results and source receipts. Its provisional contract/block IDs and assembly overlays document the author construction; current active IDs and dispositions are in `data/PAIR-ACCOUNTING.json`, `data/DIRECTIONAL-CONTRACTS.json`, `data/RELATION-BLOCKS.json` and `corrections/v3/CAUSAL-RECEIVING-REGISTER.json`. Independent opposites are reconciled against that final register. Shared evidence is not counted as additional independent observation. The final integrated manifests bind the current bytes; original checkpoint hashes retain their historical scope.

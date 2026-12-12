@@ -1,0 +1,163 @@
+{
+  "configurations": [
+    {
+      "id": "CONFIG-A1-DIRECT",
+      "title": "Known-item direct receiving",
+      "property_ids": [
+        "DB-01",
+        "DB-04",
+        "IR-01",
+        "IR-07",
+        "IR-09",
+        "AR-01",
+        "AR-06",
+        "AR-08"
+      ],
+      "mechanism_inputs": "One known source/record and the context already sufficient for the exact question.",
+      "common_premise_account": "Identity, units, scope and question are the same for source and receiver; no broad corpus completeness premise unless making an absence claim.",
+      "constructive_witness": "Direct lookup returns r1 for the dry question; narrower history question needs only method A.",
+      "evaluation_status": "EXPLICIT_FINITE_CHEAP_CONTROLS",
+      "alternative_and_parent_removal": "No general ranker, feedback loop, new graph or maintained view required.",
+      "failure_and_dominance": "Missing/stale locator or context reopens inquiry; a cheap success is not automatic INAPPLICABLE.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-SELECT",
+      "title": "Qualified discovery and evidence portfolio",
+      "property_ids": [
+        "CI-01",
+        "DB-04",
+        "DB-07",
+        "IR-04",
+        "IR-08",
+        "AR-08"
+      ],
+      "mechanism_inputs": "Fixed ranking plus known applicability, finite attention budget and faithful receipt.",
+      "common_premise_account": "The ranking and predicate share one corpus snapshot and task interpretation; missing conditions remain UNKNOWN.",
+      "constructive_witness": "r3/r4 recovered by prefilter or refill; adverse A and supportive B coexist.",
+      "evaluation_status": "EXECUTED_FINITE_SELECTION",
+      "alternative_and_parent_removal": "Refill is an adequate lower-cost metadata-check alternative in this fixture; known-item direct read can bypass ranking.",
+      "failure_and_dominance": "A missing corpus item, erroneous condition or score order dependent on filtering can defeat this specific equality. Zero-budget guard is corrected; original k=2 observation is unchanged, and empty evidence may remain insufficient.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-HANDOFF",
+      "title": "Compact contextual receiving",
+      "property_ids": [
+        "CI-02",
+        "DB-08",
+        "IR-01",
+        "IR-07",
+        "AR-06",
+        "AR-09",
+        "AR-10"
+      ],
+      "mechanism_inputs": "Question-relative retained distinctions plus an actual accessible interpretation route.",
+      "common_premise_account": "Formal history domain and actual cold receiving arms are separate instruments; their evidence is not pooled as one theorem. Receiver can use the declared units/protocol/context.",
+      "constructive_witness": "Finite collisions expose lost distinctions; compact and over-retained cold arms both select B.",
+      "evaluation_status": "FORMAL_FINITE_AND_ACTUAL_BOUNDED_RECEIVING",
+      "alternative_and_parent_removal": "Full adequate source or known receiver knowledge can replace extra metadata; a narrower method-identity question needs less.",
+      "failure_and_dominance": "Future questions or inaccessible codebook/source route reopen adequacy. Determination, receiver correctness and cost have separate states.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-REFRESH",
+      "title": "Change-sensitive evidence reuse",
+      "property_ids": [
+        "CI-03",
+        "DB-05",
+        "DB-09",
+        "DB-12",
+        "IR-03",
+        "IR-08",
+        "AR-06",
+        "AR-12"
+      ],
+      "mechanism_inputs": "Query-specific update screen plus current full-query control and a declared equivalence target.",
+      "common_premise_account": "Baseline, query, schema, rate units and update domain are fixed. Root fixture rates are fractions; cold-case percentages are not joined without conversion.",
+      "constructive_witness": "Scoped screen matches all nine direct answer sets with five recomputations; positive-only screen misses three changes.",
+      "evaluation_status": "EXECUTED_FINITE_VALUE_EQUIVALENCE_ONLY",
+      "alternative_and_parent_removal": "Full recomputation requires no maintained dependency state and may be cheaper.",
+      "failure_and_dominance": "Unknown updates, incomplete observation and changed support require separate reassessment; no full support-equivalence or sequence guarantee.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-FEEDBACK",
+      "title": "Attributed description and discovery loop",
+      "property_ids": [
+        "CI-04",
+        "DB-09",
+        "DB-15",
+        "IR-03",
+        "IR-04",
+        "AR-04",
+        "AR-05",
+        "AR-11"
+      ],
+      "mechanism_inputs": "An inquiry exposes a material term/context correction, which remains distinct from the original source.",
+      "common_premise_account": "Correction basis and assertor are attributable; revising/retrieving a descendant is not independent factual evidence.",
+      "constructive_witness": "A sourced alternate term can add a finding route; copied shared-event support does not increase independence. The separately serialized pointer/current-good/current-bad/null/stale-version objects now enter an executed finite next-inquiry decision; a pointer does not count as observation.",
+      "evaluation_status": "ANALYTICAL_CONFIGURATION_WITH_EXECUTED_AUTHORED_TRANSITION; NO_REAL_FEEDBACK_INTERVENTION",
+      "alternative_and_parent_removal": "A short corrective note can realize the interface without a persistent knowledge graph.",
+      "failure_and_dominance": "Bad feedback, circular source agreement or misplaced community authority can worsen later use.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-JOINT",
+      "title": "A revisable information-use cycle",
+      "property_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "mechanism_inputs": "Discover qualified material, hand off necessary context, reopen changed evidence, and retain attributed descriptive learning.",
+      "common_premise_account": "One jointly coherent task/state/interpretation is required at each transition; changing the question changes dependent evaluation. Source truth, current authority and actual task success remain separate premises.",
+      "constructive_witness": "Constituent mechanisms have witnesses; the entire combined cycle was not executed end-to-end. Pairwise nonempty contexts can have empty joint intersection. W02 executes one authored retained-outcome-to-next-inquiry transition, not the complete cycle.",
+      "evaluation_status": "ANALYTICAL_JOINT_MODEL; END_TO_END_GAIN_NOT_EVALUATED",
+      "alternative_and_parent_removal": "Any stage can be bypassed when a simpler complete source/receiver operation suffices; no all-four or all-three necessity claim.",
+      "failure_and_dominance": "If storage, ranking, retention or metadata complexity dominates, the overall result can preserve/favor the wrong information or exceed useful cost.",
+      "total_cost": "Acquisition, capture, representation, checking, access, computation, receiving and upkeep all count; only explicitly reported finite counts/bytes are observed.",
+      "authority": "Research configuration only; no native effect or acceptance."
+    },
+    {
+      "id": "CONFIG-A1-INQUIRY",
+      "title": "A cheap adaptive inquiry decision",
+      "property_ids": [
+        "IR-09",
+        "IR-10",
+        "CI-01",
+        "CI-04",
+        "AR-06",
+        "AR-09",
+        "DB-08"
+      ],
+      "mechanism_inputs": "Declared task utilities/prior, D/T outcome likelihoods and costs; current source/version/outcome packet; remaining actions.",
+      "common_premise_account": "Same finite state/task/horizon and information for both competitors; state-independent null formula used only under equal resolution likelihoods. Posterior-aware table handles the informative-null case. Costs share explicit abstract units.",
+      "constructive_witness": "Baseline D→T-on-null gain53/25 beats T-first9/5; cheap table equals finite planner. Cost/prior/signal changes yield D-only, T-first, stop or an unresolved interval.",
+      "evaluation_status": "EXECUTED_EXACT_ANALYTICAL_CONSTRUCTION; NO_EMPIRICAL_EFFICACY",
+      "alternative_and_parent_removal": "A three-entry posterior-aware table or sufficient direct qualitative comparison replaces a general planner; a short current attributed record replaces richer archival machinery.",
+      "failure_and_dominance": "Unsupported estimates, changed utility/state/action set, failure/misclassification or cost-unit incompatibility prevent transferring the finite preference.",
+      "total_cost": "All input acquisition and decision costs matter. The example h=5/2 is a known charge conditional on choosing an information policy with forecasts already supplied; it yields stopping before paying the charge. Obtaining unknown forecasts and then stopping is not modeled; no measured h or real savings.",
+      "authority": "Scientific research only; no native action, adoption or acceptance.",
+      "evidence": [
+        "research/continuation/inquiry/inputs.json",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ]
+    }
+  ],
+  "cycles": [
+    "Need→selection→receiving→revised need",
+    "Source/interpretation change→invalidation→rederivation→new version",
+    "Discovery gap→attributed description→later discovery; does not close a factual-proof loop"
+  ],
+  "many_to_one": "Record context, query semantics and relevance feed one applicability-qualified selection; none independently supplies the final justified action.",
+  "one_to_many": "One interpretation/source correction can affect selection, a handoff, maintained answers and descriptive access routes.",
+  "joint_consistency": "Pairwise relation positivity is not satisfiability of all premises; common-context discriminator and independent premise fields remain mandatory."
+}

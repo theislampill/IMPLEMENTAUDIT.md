@@ -1,0 +1,165 @@
+[
+  {
+    "id": "SRC-INT-01",
+    "authors": "Digital Curation Centre",
+    "title": "DCC Curation Lifecycle Model (official explanatory page)",
+    "date_version": "Undated current page; accessed 2026-12-06",
+    "url": "https://www.dcc.ac.uk/node/64613",
+    "doi": null,
+    "inspected_sections": "Explanatory body: creators, archivists, reuse, full lifecycle actions and representation information",
+    "access_status": "FULL_BODY",
+    "access_date": "2026-12-06",
+    "evidence_kind": "PROFESSIONAL_GUIDANCE",
+    "claim_support": "Iterative curation includes description and receiving-community knowledge; reuse can create new records.",
+    "claim_limit": "A planning model does not establish comparative efficacy.",
+    "dependence": [
+      "Higgins 2008/2009; not an independent study"
+    ]
+  },
+  {
+    "id": "SRC-INT-02",
+    "authors": "Sarah Higgins",
+    "title": "The DCC Curation Lifecycle Model",
+    "date_version": "Spring 2009; TCDL Bulletin 5(1)",
+    "url": "https://bulletin.jcdl.org/Bulletin/v5n1/Higgins/higgins.html",
+    "doi": null,
+    "inspected_sections": "Complete short article body and reference list",
+    "access_status": "FULL_TEXT",
+    "access_date": "2026-12-06",
+    "evidence_kind": "AUTHOR_METHODOLOGICAL_ACCOUNT",
+    "claim_support": "The model is intentionally nonexhaustive and adaptable; author reports uses in planning and education.",
+    "claim_limit": "Examples of use are not controlled effectiveness comparisons; underlying 2008 article not fully recovered by root.",
+    "dependence": [
+      "SRC-INT-01; same DCC model"
+    ]
+  },
+  {
+    "id": "SRC-INT-03",
+    "authors": "W3C; editors Luc Moreau and Paolo Missier",
+    "title": "PROV-DM: The PROV Data Model",
+    "date_version": "W3C Recommendation 30 April 2013; latest route checked same edition",
+    "url": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/",
+    "doi": null,
+    "inspected_sections": "Abstract; §§1,2.1,2.2; 5.2.1–5.2.4 bounded primary passages",
+    "access_status": "SELECTED_PRIMARY_SECTIONS",
+    "access_date": "2026-12-06",
+    "evidence_kind": "NORMATIVE_AND_INFORMATIVE_SPECIFICATION",
+    "claim_support": "Entity/activity/derivation/responsibility are distinct; bundles can describe provenance of provenance; derivation is not inferred from every usage/generation co-occurrence.",
+    "claim_limit": "No automatic determination of actual influence or truth; report does not claim full PROV conformance.",
+    "dependence": []
+  },
+  {
+    "id": "SRC-INT-04",
+    "authors": "W3C; editors James Cheney, Paolo Missier and Luc Moreau; author Tom De Nies",
+    "title": "Constraints of the PROV Data Model",
+    "date_version": "W3C Recommendation 30 April 2013",
+    "url": "https://www.w3.org/TR/2013/REC-prov-constraints-20130430/",
+    "doi": null,
+    "inspected_sections": "Abstract; §§1.2–1.3",
+    "access_status": "SELECTED_PRIMARY_SECTIONS",
+    "access_date": "2026-12-06",
+    "evidence_kind": "NORMATIVE_SPECIFICATION",
+    "claim_support": "PROV validity describes logical consistency of a represented history, with explicit constraint categories.",
+    "claim_limit": "Consistency of representation does not establish that the recorded events occurred or the proposition is externally true. No full algorithm proof read or implemented.",
+    "dependence": [
+      "SRC-INT-03; one standards family"
+    ]
+  },
+  {
+    "id": "SRC-INT-05",
+    "authors": "Data Citation Synthesis Group; Maryann Martone (editor)",
+    "title": "Joint Declaration of Data Citation Principles",
+    "date_version": "2014 final declaration; web update metadata is not a new scientific edition",
+    "url": "https://force11.org/group/joint-declaration-of-data-citation-principles-final/",
+    "doi": "10.25490/a97f-egyk",
+    "inspected_sections": "Preamble and principles 1–8, especially 5–7",
+    "access_status": "FULL_PRINCIPLES",
+    "access_date": "2026-12-06",
+    "evidence_kind": "NORMATIVE_GUIDANCE",
+    "claim_support": "Identifiers, access/context, persistence and exact subset/version verification are distinct citation duties.",
+    "claim_limit": "Does not provide comprehensive stewardship, optimal curation, truth certification or mandatory implementation.",
+    "dependence": []
+  },
+  {
+    "id": "SRC-INT-06",
+    "authors": "Andreas Rauber, Mark A. Parsons and RDA Working Group on Data Citation",
+    "title": "Precise, Actionable Reference to Dynamic Data: Recommendations of the WGDC",
+    "date_version": "Version 2025-04-04T08:30Z; official prepublication eight-page text with DOI/published TBD; accompanying official two-page April 4 flyer",
+    "url": "https://www.rd-alliance.org/wp-content/uploads/2025/04/20250404_0830Z_Dynamic_data_citation.pdf",
+    "doi": null,
+    "inspected_sections": "Eight-page §§I–III selected passages; §V and §VII; entire two-page official flyer at https://www.rd-alliance.org/wp-content/uploads/2025/04/RDA-DC-Recommendations_250404_2p.pdf",
+    "access_status": "SELECTED_PRIMARY_SECTIONS_WITH_EDITION_LIMIT",
+    "access_date": "2026-12-06",
+    "evidence_kind": "NORMATIVE_RECOMMENDATION_DRAFT",
+    "claim_support": "Query plus time plus retained data state is an established reconstruction route; question semantics and deterministic behavior matter; only selected queries need persistence.",
+    "claim_limit": "Final Version 2 identity is separately confirmed (SRC-INT-07), but final PDFs failed retrieval; no final-byte equivalence asserted. Cannot promote its preference against export/log approaches into a universal impossibility or a mandate here.",
+    "dependence": [
+      "SRC-INT-05; explicitly addresses subset of FORCE11 principles",
+      "RDA 2015 recommendation 10.15497/RDA00016; revision not independent empirical replication"
+    ]
+  },
+  {
+    "id": "SRC-INT-07",
+    "authors": "Andreas Rauber, Mark Parsons, RDA Data Citation WG",
+    "title": "Precise, Actionable Reference to Dynamic Data: Recommendations of the WGDC",
+    "date_version": "Version 2; published 31 July 2025; document date 4 April 2025",
+    "url": "https://zenodo.org/records/16635573",
+    "doi": "10.15497/RDA00132",
+    "inspected_sections": "Official deposited metadata, date, DOI, files and licence; final PDFs inaccessible through browser tool after bounded alternate attempts",
+    "access_status": "PRIMARY_METADATA_ONLY",
+    "access_date": "2026-12-06",
+    "evidence_kind": "EDITION_IDENTITY",
+    "claim_support": "Verifies current deposited Version 2 and supersession route from 2015.",
+    "claim_limit": "Cannot certify final internal wording from metadata; SRC-INT-06 remains an explicitly different received carrier.",
+    "dependence": [
+      "SRC-INT-06; same recommendation development"
+    ]
+  },
+  {
+    "id": "SRC-INT-08",
+    "authors": "Alan Nash, Luc Segoufin and Victor Vianu",
+    "title": "Views and Queries: Determinacy and Rewriting",
+    "date_version": "July 2010; ACM TODS 35(3), article 21, 41 pp.",
+    "url": "https://dbucsd.github.io/paperpdfs/2010_3.pdf",
+    "doi": "10.1145/1806907.1806913",
+    "inspected_sections": "§1 pp.21:2–21:6: determinacy vs rewriting, exact/sound views, certain answers and related work",
+    "access_status": "SELECTED_PRIMARY_SECTIONS",
+    "access_date": "2026-12-06",
+    "evidence_kind": "FORMAL_RESEARCH",
+    "claim_support": "A view can determine an answer without an effective rewrite in a chosen language; equal-view/equal-answer criterion supplies exact prior art for question-relative preservation.",
+    "claim_limit": "No whole proof reception or claim about the current frontier of decidability; historical open problems are not repeated as current open problems.",
+    "dependence": []
+  },
+  {
+    "id": "SRC-INT-09",
+    "authors": "Sayeed Choudhury, Caihong Huang and Carole L. Palmer",
+    "title": "Updating the DCC Curation Lifecycle Model",
+    "date_version": "PDF identifies 2021, IJDC 15(1), 12 pp.; submitted 2019, accepted/presented 2020; marked Conference Pre-print",
+    "url": "https://pdfs.semanticscholar.org/626c/786dfc690e5440ccaaab1888ea0890e28d33.pdf",
+    "doi": "10.2218/ijdc.v15i1.721",
+    "inspected_sections": "Abstract/Introduction pp.1–2, approach outline p.3, recommendations/conclusion pp.8–10 (primary text mirrored; publisher retrieval failed)",
+    "access_status": "SELECTED_PRIMARY_SECTIONS",
+    "access_date": "2026-12-06",
+    "evidence_kind": "METHODOLOGICAL_STUDY_LITERATURE_AND_EXPERT_CONSULTATION",
+    "claim_support": "Criticism and proposed process-oriented, modular and cost-aware changes to object-centric curation; not every curation component applies everywhere.",
+    "claim_limit": "Proposed method, not a controlled demonstration of better engineering decisions; PDF/landing date discrepancies retained.",
+    "dependence": [
+      "SRC-INT-01/02; critical follow-up of same model"
+    ]
+  },
+  {
+    "id": "SRC-INT-10",
+    "authors": "Wendy M. Duff and Catherine A. Johnson",
+    "title": "Accidentally Found on Purpose: Information-Seeking Behavior of Historians in Archives",
+    "date_version": "1 October 2002; Library Quarterly 72(4),472–496",
+    "url": "https://www.journals.uchicago.edu/doi/abs/10.1086/lq.72.4.40039793",
+    "doi": "10.1086/lq.72.4.40039793",
+    "inspected_sections": "Publisher abstract and bibliographic record; full text behind access wall",
+    "access_status": "PRIMARY_ABSTRACT_ONLY",
+    "access_date": "2026-12-06",
+    "evidence_kind": "QUALITATIVE_EMPIRICAL_ABSTRACT",
+    "claim_support": "Abstract reports ten midcareer historians and multiple information-seeking activities including contextual knowledge building.",
+    "claim_limit": "Methods, coding and detailed observations not received; no effect size, general population inference or agent-transfer claim is based on this source.",
+    "dependence": []
+  }
+]

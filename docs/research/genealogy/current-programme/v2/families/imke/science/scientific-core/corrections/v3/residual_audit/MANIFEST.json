@@ -1,0 +1,249 @@
+{
+  "schema": "IMKE-S-v3-integrated-author-evidence-manifest",
+  "role": "AUTHOR_SCIENTIFIC_EVIDENCE_NOT_TERMINAL_QUALIFICATION",
+  "source_checkpoint_manifest": {
+    "schema": "IMKE-S-v3-residual-author-manifest-v1",
+    "subject": "IMKE-S-V3-RESIDUAL-AUDIT-AUTHOR-20261207",
+    "role": "Complete bounded author correction and preparation evidence; terminal scientific qualification separate",
+    "author_lane": "residual_audit",
+    "local_directed_dossiers": 328,
+    "local_new_material": 178,
+    "local_preserved_material": 36,
+    "local_unresolved": 114,
+    "complete_causal_audit": {
+      "classes": 48,
+      "directions": 3864,
+      "material": 950,
+      "unresolved": 2914,
+      "pending": 0
+    },
+    "file_count": 21,
+    "total_bytes": 73918125,
+    "coverage": "Every regular payload file below this lane, excluding this manifest and disposable Python caches; historical snapshots are included unchanged.",
+    "files": [
+      {
+        "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+        "bytes": 4017,
+        "sha256": "91fb9eddea9c40d6440e59d2520785a1b4f67cd2712028ee1157f000d8a0d2d8"
+      },
+      {
+        "path": "DIRECTIONAL-DISPOSITIONS.json",
+        "bytes": 5580387,
+        "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+      },
+      {
+        "path": "GAP-CLASS-AUDIT.json",
+        "bytes": 14231955,
+        "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+      },
+      {
+        "path": "INPUTS.json",
+        "bytes": 4700737,
+        "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+      },
+      {
+        "path": "PREPARATION-GAP-PREMISE-CORRECTION.json",
+        "bytes": 19318,
+        "sha256": "94098a267c65f40791166c261522d9bd334ac4790242040d5581dd778739b097"
+      },
+      {
+        "path": "PREPARATION-SOURCE-BINDING-CORRECTION.json",
+        "bytes": 55742,
+        "sha256": "ab81d7ea8d937d6382266913eb5bbc5c8513a3b05611392e025411f2b0c6cdac"
+      },
+      {
+        "path": "REPORT.md",
+        "bytes": 20163,
+        "sha256": "336230884f902621906c462da3a15ec108dde06a2ae2b6fd8de2d894e5f82786"
+      },
+      {
+        "path": "RESULTS.json",
+        "bytes": 112012,
+        "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b"
+      },
+      {
+        "path": "REVIEWED-GAP-CLASSES.json",
+        "bytes": 14231955,
+        "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+      },
+      {
+        "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+        "bytes": 11650152,
+        "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+      },
+      {
+        "path": "SOURCE-ROLE-INDEX.json",
+        "bytes": 179721,
+        "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1"
+      },
+      {
+        "path": "SUCCESSOR-INSTRUCTIONS.md",
+        "bytes": 5779,
+        "sha256": "6669d47d3adcb5bff240e6425ffbfcfd15c40cc047c25bc2a4f5a2e5b1b7dd63"
+      },
+      {
+        "path": "build_dispositions.py",
+        "bytes": 54600,
+        "sha256": "22619f9c13c21043e1a537ed22acd89cc89aa51dd1bbdcbe2b97eb4a8a56602e"
+      },
+      {
+        "path": "build_gap_audit.py",
+        "bytes": 30193,
+        "sha256": "689bcec06959e2057a24f1562994d69f526955b10c4a8b3ffc7f88baeced6408"
+      },
+      {
+        "path": "build_inputs.py",
+        "bytes": 3716,
+        "sha256": "bdd99f695197b0deeedb3f7b7117dddb133cab8d0da7cd4e454568752cf81688"
+      },
+      {
+        "path": "preparation_history/GAP-before-native-partial-port-correction.json",
+        "bytes": 12438628,
+        "sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4"
+      },
+      {
+        "path": "preparation_history/before-C05-role-ownership-correction.json",
+        "bytes": 5568419,
+        "sha256": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275"
+      },
+      {
+        "path": "preparation_history/before-source-product-correction.json",
+        "bytes": 4966231,
+        "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798"
+      },
+      {
+        "path": "receiving.py",
+        "bytes": 37420,
+        "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd"
+      },
+      {
+        "path": "source_binding.py",
+        "bytes": 18897,
+        "sha256": "fc4bbd2af1442f105a4e194161b52cb6f8948501da98bf65f595ff73114233b6"
+      },
+      {
+        "path": "verify_author_consistency.py",
+        "bytes": 8083,
+        "sha256": "dc34a0057374016c8036e3a880c9dc49750daa335b1ea20694813ea3309d6336"
+      }
+    ]
+  },
+  "current_integration": "Reconciled directional status/opposite metadata; actual instruments, inputs and results preserve their source checkpoint bytes.",
+  "files": [
+    {
+      "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+      "bytes": 4017,
+      "sha256": "91fb9eddea9c40d6440e59d2520785a1b4f67cd2712028ee1157f000d8a0d2d8"
+    },
+    {
+      "path": "CURRENT-READING.md",
+      "bytes": 656,
+      "sha256": "4ee497d6cfefa2a4516e1ffca7b655432d2b4fe1a797463d8678b40b7b248f1b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 5815234,
+      "sha256": "3c9cebfb527a5cc0544ece70a2588b69f2fe061c8cdc76262bdc8e9f705776a1"
+    },
+    {
+      "path": "GAP-CLASS-AUDIT.json",
+      "bytes": 14231955,
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 4700737,
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+    },
+    {
+      "path": "PREPARATION-GAP-PREMISE-CORRECTION.json",
+      "bytes": 19318,
+      "sha256": "94098a267c65f40791166c261522d9bd334ac4790242040d5581dd778739b097"
+    },
+    {
+      "path": "PREPARATION-SOURCE-BINDING-CORRECTION.json",
+      "bytes": 55742,
+      "sha256": "ab81d7ea8d937d6382266913eb5bbc5c8513a3b05611392e025411f2b0c6cdac"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 20163,
+      "sha256": "336230884f902621906c462da3a15ec108dde06a2ae2b6fd8de2d894e5f82786"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 112012,
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b"
+    },
+    {
+      "path": "REVIEWED-GAP-CLASSES.json",
+      "bytes": 14231955,
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+      "bytes": 11650152,
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+    },
+    {
+      "path": "SOURCE-ROLE-INDEX.json",
+      "bytes": 179721,
+      "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1"
+    },
+    {
+      "path": "SUCCESSOR-INSTRUCTIONS.md",
+      "bytes": 5779,
+      "sha256": "6669d47d3adcb5bff240e6425ffbfcfd15c40cc047c25bc2a4f5a2e5b1b7dd63"
+    },
+    {
+      "path": "build_dispositions.py",
+      "bytes": 54600,
+      "sha256": "22619f9c13c21043e1a537ed22acd89cc89aa51dd1bbdcbe2b97eb4a8a56602e"
+    },
+    {
+      "path": "build_gap_audit.py",
+      "bytes": 30193,
+      "sha256": "689bcec06959e2057a24f1562994d69f526955b10c4a8b3ffc7f88baeced6408"
+    },
+    {
+      "path": "build_inputs.py",
+      "bytes": 3716,
+      "sha256": "bdd99f695197b0deeedb3f7b7117dddb133cab8d0da7cd4e454568752cf81688"
+    },
+    {
+      "path": "preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 5580387,
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+    },
+    {
+      "path": "preparation_history/GAP-before-native-partial-port-correction.json",
+      "bytes": 12438628,
+      "sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4"
+    },
+    {
+      "path": "preparation_history/before-C05-role-ownership-correction.json",
+      "bytes": 5568419,
+      "sha256": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275"
+    },
+    {
+      "path": "preparation_history/before-source-product-correction.json",
+      "bytes": 4966231,
+      "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798"
+    },
+    {
+      "path": "receiving.py",
+      "bytes": 37420,
+      "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd"
+    },
+    {
+      "path": "source_binding.py",
+      "bytes": 18897,
+      "sha256": "fc4bbd2af1442f105a4e194161b52cb6f8948501da98bf65f595ff73114233b6"
+    },
+    {
+      "path": "verify_author_consistency.py",
+      "bytes": 8083,
+      "sha256": "dc34a0057374016c8036e3a880c9dc49750daa335b1ea20694813ea3309d6336"
+    }
+  ]
+}

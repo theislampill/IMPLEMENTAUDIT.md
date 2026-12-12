@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Inspect contrary curation argument and dynamic-citation rejected alternatives",
+  "request": {
+    "find": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "Recommendations"
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "process-oriented"
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "Not"
+      }
+    ],
+    "response_length": "long"
+  }
+}

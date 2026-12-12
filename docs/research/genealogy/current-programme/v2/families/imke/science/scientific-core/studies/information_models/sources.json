@@ -1,0 +1,60 @@
+[
+  {
+    "id": "S12-SRC-01",
+    "authors": "Nash, Segoufin and Vianu",
+    "title": "Views and Queries: Determinacy and Rewriting",
+    "version": "ACM TODS 35(3), article 21, 2010",
+    "doi": "10.1145/1806907.1806913",
+    "url": "https://dbucsd.github.io/paperpdfs/2010_3.pdf",
+    "access": "Selected primary text, abstract and introduction pp.21:1–21:3",
+    "ref": "turn812295583view3",
+    "received_claim": "Distinguishes information-theoretic determinacy from effective or language-specific rewriting. The investigation shares this established foundation with A1 and A2.",
+    "limit": "No assertion about the current status of the paper’s historical open problems. Not new independent corroboration of the same mathematical result.",
+    "access_date": "2026-12-06"
+  },
+  {
+    "id": "S12-SRC-02",
+    "authors": "Jäschke and Rudolph",
+    "title": "Attribute Exploration on the Web",
+    "version": "2013 primary author-hosted paper",
+    "url": "https://amor.cms.hu-berlin.de/~jaeschkr/pdf/jaeschke2013attribute.pdf",
+    "access": "Selected primary text §§1–4.2,4.3 linked-data comparison,5.1–5.2 and6; pp.19–34",
+    "ref": "turn812295583view1",
+    "received_claim": "Implication questions can generate searches for counterexamples; candidate object facts require interpretation. Term absence and factual absence differ; negative search and linked-data incompleteness limit confirmation. A direct structured query can suffice.",
+    "limit": "Received method and caveats; prototype or human advantage not replicated. Wider novelty of a generic retrieval/FCA loop is not claimed.",
+    "access_date": "2026-12-06",
+    "additional_refs": [
+      "turn372790210view3"
+    ]
+  },
+  {
+    "id": "S12-SRC-03",
+    "authors": "Salimi and Bertossi",
+    "title": "From Causes for Database Queries to Repairs and Model-Based Diagnosis and Back",
+    "version": "ICDT 2015, pp.342–362",
+    "doi": "10.4230/LIPIcs.ICDT.2015.342",
+    "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICDT.2015.342",
+    "access": "Primary abstract/metadata and selected full-PDF text: pp.346 diagnosis definitions; pp.352–354 diagnosis construction, Definition24 and Propositions25–29 with their stated relational/endogenous-tuple and denial-constraint scope.",
+    "ref": "turn812295583view2",
+    "received_claim": "Published connections already relate query causes, repairs under denial constraints and consistency diagnosis. Novelty cannot be inferred from naming their composition.",
+    "limit": "Selected exact definitions/statement scope received, not every proof or complexity section. S12-C03 is a propositional assertion-bundle construction; no claim of reproducing the paper’s whole relational reduction.",
+    "access_date": "2026-12-06",
+    "primary_pdf_url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol031-icdt2015/LIPIcs.ICDT.2015.342/LIPIcs.ICDT.2015.342.pdf",
+    "additional_refs": [
+      "turn372790210view1",
+      "turn831236603view1"
+    ]
+  },
+  {
+    "id": "S12-SRC-04",
+    "authors": "Yujin Yang and Heejung Lee",
+    "title": "Verifiable Knowledge Expansion through Retrieval-Grounded Formal Concept Analysis",
+    "version": "arXiv:2607.01773v1, 2 July 2026",
+    "url": "https://arxiv.org/abs/2607.01773",
+    "access": "Primary abstract returned by authoritative-source search; direct abstract and HTML open failed",
+    "ref": "turn372790210academia5",
+    "received_claim": "Reports a retrieval-grounded small-language-model oracle with FCA implication, counterexample, incidence, consistency and attribute-proposal operations. Reported evaluation has limited recovered-relation and implication scores.",
+    "limit": "No full-text review, replication or numerical result import. Existing loop ancestry only; direct inaccessible routes preserved.",
+    "access_date": "2026-12-06"
+  }
+]

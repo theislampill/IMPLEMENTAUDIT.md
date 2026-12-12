@@ -1,0 +1,1468 @@
+{
+  "schema": "IMKE-S-v3-context-view-results-1",
+  "status": "BOUNDED_CONTEXT_VIEW_RECEIVING_EXECUTED",
+  "Boolean_carrier": [
+    {
+      "id": "C02_r5_false",
+      "rows": [
+        {
+          "id": "r2",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "new-success"
+        },
+        {
+          "id": "r4",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false,
+          "root": "non-snapshot"
+        },
+        {
+          "id": "r5",
+          "version": 2,
+          "snapshot": true,
+          "reversible": false,
+          "root": "unmeasured"
+        }
+      ],
+      "existing_completion_value": false
+    },
+    {
+      "id": "C02_r5_true",
+      "rows": [
+        {
+          "id": "r2",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "new-success"
+        },
+        {
+          "id": "r4",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false,
+          "root": "non-snapshot"
+        },
+        {
+          "id": "r5",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "unmeasured"
+        }
+      ],
+      "existing_completion_value": true
+    }
+  ],
+  "evidence_state_carrier": [
+    {
+      "id": "C01_AVAILABLE_CONTEXT",
+      "rows": [
+        {
+          "id": "r2",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "new-success"
+        },
+        {
+          "id": "r4",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false,
+          "root": "non-snapshot"
+        },
+        {
+          "id": "r3",
+          "version": 2,
+          "snapshot": true,
+          "reversible": false,
+          "root": "current-failure"
+        },
+        {
+          "id": "r5",
+          "version": 2,
+          "snapshot": true,
+          "reversible": null,
+          "root": "unmeasured"
+        }
+      ]
+    },
+    {
+      "id": "C02_AVAILABLE_CONTEXT",
+      "rows": [
+        {
+          "id": "r2",
+          "version": 2,
+          "snapshot": true,
+          "reversible": true,
+          "root": "new-success"
+        },
+        {
+          "id": "r4",
+          "version": 2,
+          "snapshot": false,
+          "reversible": false,
+          "root": "non-snapshot"
+        },
+        {
+          "id": "r5",
+          "version": 2,
+          "snapshot": true,
+          "reversible": null,
+          "root": "unmeasured"
+        }
+      ]
+    }
+  ],
+  "boolean_completion_factorization": {
+    "rows": [
+      {
+        "state_id": "C02_r5_false",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "q": false
+      },
+      {
+        "state_id": "C02_r5_true",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "q": true
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 1,
+    "losses": [
+      {
+        "left": "C02_r5_false",
+        "right": "C02_r5_true",
+        "same_pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "left_q": false,
+        "right_q": true
+      }
+    ],
+    "factorizes": false,
+    "decoder_on_pi_H": null
+  },
+  "evidence_status_factorization": {
+    "rows": [
+      {
+        "state_id": "C01_AVAILABLE_CONTEXT",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "q": "FALSE"
+      },
+      {
+        "state_id": "C02_AVAILABLE_CONTEXT",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "q": "UNKNOWN"
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 1,
+    "losses": [
+      {
+        "left": "C01_AVAILABLE_CONTEXT",
+        "right": "C02_AVAILABLE_CONTEXT",
+        "same_pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "left_q": "FALSE",
+        "right_q": "UNKNOWN"
+      }
+    ],
+    "factorizes": false,
+    "decoder_on_pi_H": null
+  },
+  "actual_witness_status_refinement": {
+    "rows": [
+      {
+        "state_id": "C01_AVAILABLE_CONTEXT",
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "actual_available_counterexample_ids": [
+            "r3"
+          ]
+        },
+        "q": "FALSE"
+      },
+      {
+        "state_id": "C02_AVAILABLE_CONTEXT",
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "actual_available_counterexample_ids": []
+        },
+        "q": "UNKNOWN"
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 2,
+    "losses": [],
+    "factorizes": true,
+    "decoder_on_pi_H": [
+      {
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "actual_available_counterexample_ids": [
+            "r3"
+          ]
+        },
+        "q": "FALSE"
+      },
+      {
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "actual_available_counterexample_ids": []
+        },
+        "q": "UNKNOWN"
+      }
+    ]
+  },
+  "unavailable_r3_action_completion_test": {
+    "rows": [
+      {
+        "state_id": "C02_r5_false",
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "inspect_r3_packet": []
+        },
+        "q": false
+      },
+      {
+        "state_id": "C02_r5_true",
+        "pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "inspect_r3_packet": []
+        },
+        "q": true
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 1,
+    "losses": [
+      {
+        "left": "C02_r5_false",
+        "right": "C02_r5_true",
+        "same_pi": {
+          "selected_rows": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "inspect_r3_packet": []
+        },
+        "left_q": false,
+        "right_q": true
+      }
+    ],
+    "factorizes": false,
+    "decoder_on_pi_H": null
+  },
+  "full_completed_context_control": {
+    "rows": [
+      {
+        "state_id": "C02_r5_false",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          },
+          {
+            "id": "r5",
+            "version": 2,
+            "snapshot": true,
+            "reversible": false,
+            "root": "unmeasured"
+          }
+        ],
+        "q": false
+      },
+      {
+        "state_id": "C02_r5_true",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          },
+          {
+            "id": "r5",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "unmeasured"
+          }
+        ],
+        "q": true
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 2,
+    "losses": [],
+    "factorizes": true,
+    "decoder_on_pi_H": [
+      {
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          },
+          {
+            "id": "r5",
+            "version": 2,
+            "snapshot": true,
+            "reversible": false,
+            "root": "unmeasured"
+          }
+        ],
+        "q": false
+      },
+      {
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          },
+          {
+            "id": "r5",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "unmeasured"
+          }
+        ],
+        "q": true
+      }
+    ]
+  },
+  "late_filter_control": {
+    "rows": [
+      {
+        "state_id": "C02_r5_false",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          }
+        ],
+        "q": false
+      },
+      {
+        "state_id": "C02_r5_true",
+        "pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          }
+        ],
+        "q": true
+      }
+    ],
+    "nonempty_H": true,
+    "total_pi": true,
+    "total_q": true,
+    "fiber_count": 1,
+    "losses": [
+      {
+        "left": "C02_r5_false",
+        "right": "C02_r5_true",
+        "same_pi": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          }
+        ],
+        "left_q": false,
+        "right_q": true
+      }
+    ],
+    "factorizes": false,
+    "decoder_on_pi_H": null
+  },
+  "all_singleton_view_Boolean_decoders": [
+    {
+      "constant_answer": false,
+      "failed_states": [
+        "C02_r5_true"
+      ],
+      "exact_on_H": false
+    },
+    {
+      "constant_answer": true,
+      "failed_states": [
+        "C02_r5_false"
+      ],
+      "exact_on_H": false
+    }
+  ],
+  "forward_receiving": {
+    "A1:DB-07": {
+      "source_owned_role": "Actual version=2 compatibility predicate",
+      "CMP01_partial_port": "carrier/scope restriction",
+      "literal_source_operand": {
+        "current_ids": [
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ],
+        "excluded_historical_ids": [
+          "r1"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "H_boolean_row_ids": [
+          "r2",
+          "r4",
+          "r5"
+        ],
+        "pi_ids": [
+          "r2",
+          "r4"
+        ],
+        "factorizes": false
+      },
+      "changed_consequence": "The formal query and view operate on the same actual version-2 scope; compatible selected rows still lose the full implication distinction.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-02": {
+      "source_owned_role": "Actual fixed ranking and top-two selection",
+      "CMP01_partial_port": "representation ordering",
+      "literal_source_operand": {
+        "ranked_ids": [
+          "r1",
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ],
+        "top_two": [
+          "r1",
+          "r2"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "selected_full_rows": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "identical_pi_in_both_completions": true,
+        "factorizes": false
+      },
+      "changed_consequence": "The actual ranking places the decisive/unknown rows outside the retained view; no exact Boolean evaluator of that singleton view image exists on the two supplied completions.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-05": {
+      "source_owned_role": "Actual selected coverage gap and incomplete judgment boundary",
+      "CMP01_partial_port": "coverage/interpretation constraint",
+      "literal_source_operand": {
+        "C01_current": [
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ],
+        "selected": [
+          "r2",
+          "r4"
+        ],
+        "C02_available": [
+          "r2",
+          "r4",
+          "r5"
+        ],
+        "unknown_ids": [
+          "r5"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "admissible_question_answers": [
+          false,
+          true
+        ],
+        "epistemic_status": "UNKNOWN",
+        "selected_complete_scope_claim": false
+      },
+      "changed_consequence": "The selected view is not treated as the complete carrier or an exhaustive judgment set; both original completions remain live.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-07": {
+      "source_owned_role": "Actual signed evidence surviving truncation",
+      "CMP01_partial_port": "received representation",
+      "literal_source_operand": {
+        "selected_full_rows": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "omitted_current_ids": [
+          "r3",
+          "r5"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "received_view": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "lost_q_pair": {
+          "left": "C02_r5_false",
+          "right": "C02_r5_true",
+          "same_pi": [
+            {
+              "id": "r2",
+              "version": 2,
+              "snapshot": true,
+              "reversible": true,
+              "root": "new-success"
+            },
+            {
+              "id": "r4",
+              "version": 2,
+              "snapshot": false,
+              "reversible": false,
+              "root": "non-snapshot"
+            }
+          ],
+          "left_q": false,
+          "right_q": true
+        }
+      },
+      "changed_consequence": "The same actually received complete row content supports opposite full completion answers; omitted r5 stays unknown in the observed source.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-08": {
+      "source_owned_role": "Actual current applicability of version-2 rows",
+      "CMP01_partial_port": "current task scope",
+      "literal_source_operand": {
+        "task_version": 2,
+        "eligible_ids": [
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ],
+        "historical_r1_excluded": true
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "question_scope": "version-2 represented current rows",
+        "Boolean_completion_answers": [
+          false,
+          true
+        ],
+        "operational_authority": "NOT_ASSESSED"
+      },
+      "changed_consequence": "Current scope eligibility supplies a genuine argument but does not make the selected view sufficient for the task or establish authority.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:AR-08": {
+      "source_owned_role": "Preserved historical r1 versus the version-2 question",
+      "CMP01_partial_port": "historical/current interpretation distinction",
+      "literal_source_operand": {
+        "historical_record_preserved": {
+          "id": "r1",
+          "version": 1,
+          "snapshot": true,
+          "reversible": true,
+          "root": "old-success"
+        },
+        "current_question": "Every current represented snapshot is reversible?"
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "historical_record_retained": true,
+        "historical_record_enters_current_pi": false,
+        "q_statuses": [
+          "FALSE",
+          "UNKNOWN"
+        ]
+      },
+      "changed_consequence": "Historical identity is retained while the actual current scope is bound; FALSE/UNKNOWN concern evidence availability, not a fabricated historical event or changed world fact.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:CI-01": {
+      "source_owned_role": "Actual qualify-then-refill product",
+      "CMP01_partial_port": "selected view pi",
+      "literal_source_operand": {
+        "late_filter_ids": [
+          "r2"
+        ],
+        "qualify_refill_ids": [
+          "r2",
+          "r4"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "selected_view": [
+          {
+            "id": "r2",
+            "version": 2,
+            "snapshot": true,
+            "reversible": true,
+            "root": "new-success"
+          },
+          {
+            "id": "r4",
+            "version": 2,
+            "snapshot": false,
+            "reversible": false,
+            "root": "non-snapshot"
+          }
+        ],
+        "selected_rows": 2,
+        "late_filter_rows": 1,
+        "factorizes": false
+      },
+      "changed_consequence": "Refill retains its real 1-to-2 candidate-coverage improvement; the resulting view still fails the fixed full implication question.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:DB-05": {
+      "source_owned_role": "No known-negative witness without a closed-world completeness warrant",
+      "CMP01_partial_port": "truth/unknown interpretation constraint",
+      "literal_source_operand": {
+        "known_negative_ids": [],
+        "unknown_ids": [
+          "r5"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "q_evidence": "UNKNOWN",
+        "q_boolean_completions": [
+          false,
+          true
+        ],
+        "observed_negative_r5": false,
+        "q_is_total_on_declared_carrier": true
+      },
+      "changed_consequence": "An unknown observed cell is not replaced by false; the existing false/true completions instead supply distinct total Boolean evaluations, and UNKNOWN is a separate total evidence-status value.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-09": {
+      "source_owned_role": "Actual incomplete inquiry receipt",
+      "CMP01_partial_port": "evidence-status/reentry constraint",
+      "literal_source_operand": {
+        "source_question": "Same implication after the explicit refutation record is unavailable; r5 remains unknown",
+        "necessary": false,
+        "possible": true
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "received_status": "UNRESOLVED",
+        "mathematical_factorization_test_executable": true,
+        "Boolean_factorizes": false,
+        "global_STOP_claim": false
+      },
+      "changed_consequence": "An unresolved inquiry is a real input to the scoped status question, not absence of a question or refusal to test the view; no exhaustive or economic stopping claim follows.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:DB-13": {
+      "source_owned_role": "Actual single named implication workload",
+      "CMP01_partial_port": "required question q",
+      "literal_source_operand": {
+        "question": "Every current represented snapshot is reversible?",
+        "source_workload_current_ids": [
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ]
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "Boolean_q_values": [
+          false,
+          true
+        ],
+        "evidence_q_values": [
+          "FALSE",
+          "UNKNOWN"
+        ],
+        "complete_theory_required": false
+      },
+      "changed_consequence": "Question sufficiency is checked for this one task; requiring an entire theory or universal query equivalence would incorrectly exclude the actual workload contribution.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    },
+    "A1:IR-10": {
+      "source_owned_role": "Actual direct counterexample inspection action",
+      "CMP01_partial_port": "available refinement/discriminator",
+      "literal_source_operand": {
+        "C01_inspect_r3_packet": [
+          {
+            "id": "r3",
+            "version": 2,
+            "snapshot": true,
+            "reversible": false,
+            "root": "current-failure"
+          }
+        ],
+        "C02_inspect_r3_packet": []
+      },
+      "receiving_operation": "Bind this exact source-owned partial argument/interpretation constraint to the separately declared H/pi/q; execute the finite fiber test without requiring this source to supply the other arguments.",
+      "actual_output": {
+        "evidence_status_after_actual_witness_augmentation": {
+          "rows": [
+            {
+              "state_id": "C01_AVAILABLE_CONTEXT",
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "actual_available_counterexample_ids": [
+                  "r3"
+                ]
+              },
+              "q": "FALSE"
+            },
+            {
+              "state_id": "C02_AVAILABLE_CONTEXT",
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "actual_available_counterexample_ids": []
+              },
+              "q": "UNKNOWN"
+            }
+          ],
+          "nonempty_H": true,
+          "total_pi": true,
+          "total_q": true,
+          "fiber_count": 2,
+          "losses": [],
+          "factorizes": true,
+          "decoder_on_pi_H": [
+            {
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "actual_available_counterexample_ids": [
+                  "r3"
+                ]
+              },
+              "q": "FALSE"
+            },
+            {
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "actual_available_counterexample_ids": []
+              },
+              "q": "UNKNOWN"
+            }
+          ]
+        },
+        "Boolean_completion_truth_after_inspect_r3": {
+          "rows": [
+            {
+              "state_id": "C02_r5_false",
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "inspect_r3_packet": []
+              },
+              "q": false
+            },
+            {
+              "state_id": "C02_r5_true",
+              "pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "inspect_r3_packet": []
+              },
+              "q": true
+            }
+          ],
+          "nonempty_H": true,
+          "total_pi": true,
+          "total_q": true,
+          "fiber_count": 1,
+          "losses": [
+            {
+              "left": "C02_r5_false",
+              "right": "C02_r5_true",
+              "same_pi": {
+                "selected_rows": [
+                  {
+                    "id": "r2",
+                    "version": 2,
+                    "snapshot": true,
+                    "reversible": true,
+                    "root": "new-success"
+                  },
+                  {
+                    "id": "r4",
+                    "version": 2,
+                    "snapshot": false,
+                    "reversible": false,
+                    "root": "non-snapshot"
+                  }
+                ],
+                "inspect_r3_packet": []
+              },
+              "left_q": false,
+              "right_q": true
+            }
+          ],
+          "factorizes": false,
+          "decoder_on_pi_H": null
+        },
+        "forecast_or_cost_added": false
+      },
+      "changed_consequence": "The existing r3 packet distinguishes the two evidence states and supports a scoped status decoder; an unavailable r3 packet does not resolve the C02 r5 completion ambiguity. No new observation or acquisition forecast is invented.",
+      "shared_results": [
+        "/boolean_completion_factorization",
+        "/evidence_status_factorization"
+      ],
+      "source_is_complete_receiver": false
+    }
+  },
+  "reverse_receiving": {
+    "A1:IR-02": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Use CMP01 to evaluate the exact-answer coverage claim of the actual candidate ranking/selected view; enumerate every Boolean decoder on its actual singleton image.",
+      "actual_output": {
+        "decoder_candidates": [
+          {
+            "constant_answer": false,
+            "failed_states": [
+              "C02_r5_true"
+            ],
+            "exact_on_H": false
+          },
+          {
+            "constant_answer": true,
+            "failed_states": [
+              "C02_r5_false"
+            ],
+            "exact_on_H": false
+          }
+        ],
+        "exact_decoder_exists": false,
+        "ranking_unchanged": [
+          "r1",
+          "r2",
+          "r4",
+          "r3",
+          "r5"
+        ],
+        "score_calibration_or_method_superiority": "NOT_INFERRED"
+      },
+      "changed_consequence": "The ranking remains a candidate producer; its selected view cannot be advertised as an exact full-question answer source on the supplied carrier, regardless of downstream deterministic decoding."
+    },
+    "A1:IR-05": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Validate whether an exact full-question assessment may be certified from the supplied judged/selected rows; apply the independent fiber criterion as the coverage certificate, with metrics/method ordering unassessed.",
+      "actual_output": {
+        "coverage_certificate_for_exact_full_q": false,
+        "admissible_gold_answers": [
+          false,
+          true
+        ],
+        "certificate_counterexample": [
+          {
+            "left": "C02_r5_false",
+            "right": "C02_r5_true",
+            "same_pi": [
+              {
+                "id": "r2",
+                "version": 2,
+                "snapshot": true,
+                "reversible": true,
+                "root": "new-success"
+              },
+              {
+                "id": "r4",
+                "version": 2,
+                "snapshot": false,
+                "reversible": false,
+                "root": "non-snapshot"
+              }
+            ],
+            "left_q": false,
+            "right_q": true
+          }
+        ],
+        "metric_or_method_order": "NOT_EVALUATED"
+      },
+      "changed_consequence": "The assessment cannot receive an exact-answer coverage certificate from this judged view. This is a precise partial evaluation constraint, not a new AP score, comparison ranking or return of UNKNOWN as a new source product."
+    },
+    "A1:IR-07": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Check the reader support map for each categorical full-question answer against the independently supplied CMP01 exact-decoding condition.",
+      "actual_output": {
+        "reader_claim_checks": [
+          {
+            "proposed_full_implication_answer": false,
+            "selected_support_ids": [
+              "r2",
+              "r4"
+            ],
+            "entailed_on_H": false,
+            "countermodel_ids": [
+              "C02_r5_true"
+            ]
+          },
+          {
+            "proposed_full_implication_answer": true,
+            "selected_support_ids": [
+              "r2",
+              "r4"
+            ],
+            "entailed_on_H": false,
+            "countermodel_ids": [
+              "C02_r5_false"
+            ]
+          }
+        ],
+        "safe_received_status": "UNKNOWN",
+        "new_document_or_external_observation": false
+      },
+      "changed_consequence": "Both categorical answers from the selected support fail an explicit countermodel check; the receiving episode must retain uncertainty or receive a distinguishing actual source packet."
+    },
+    "A1:CI-01": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Apply the independent question-sufficiency feasibility criterion to both actual late-filter and qualify/refill candidate outputs.",
+      "actual_output": {
+        "late_filter_view_sufficient": false,
+        "qualify_refill_view_sufficient": false,
+        "coverage_improvement_preserved": {
+          "before": [
+            "r2"
+          ],
+          "after": [
+            "r2",
+            "r4"
+          ]
+        },
+        "refill_still_retained": true
+      },
+      "changed_consequence": "Retain the constructive refill improvement while refusing an unwarranted task-completion certificate for either view. This adds a receiving criterion without demanding that selection alone prove the whole task."
+    },
+    "A1:DB-05": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Validate the asserted negative-entailment warrant “no selected counterexample, therefore the full implication is true” using CMP01’s independently supplied exact-question condition.",
+      "actual_output": {
+        "negative_warrant_valid": false,
+        "warrant_countermodel_ids": [
+          "C02_r5_false"
+        ],
+        "world_proposition_status": "UNKNOWN",
+        "known_observed_negative_witnesses": []
+      },
+      "changed_consequence": "The warrant is false while the world-proposition truth remains unknown on the partial input; these are not relabelled as the same truth value."
+    },
+    "A1:IR-09": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Apply the independent exact-decoding criterion to the “adequately answered from current selected evidence” stopping premise.",
+      "actual_output": {
+        "adequately_answered_as_exact_Boolean": false,
+        "inquiry_disposition": "UNRESOLVED",
+        "selected_STOP_or_optimal_action": "NOT_SELECTED_WITHOUT_PROPORTIONALITY_AND_COST_PREMISES",
+        "reentry": "An actual packet distinguishing the live completion answers, changed task/coverage, or independent inquiry constraints."
+      },
+      "changed_consequence": "The exact-answer stopping premise fails by a finite source-bound argument; the receiver retains an unresolved question and reentry route without inferring that further inquiry is globally required or economically preferable."
+    },
+    "A1:DB-13": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Apply CMP01 as a semantic-feasibility screen before any cost ranking of the actual selected-view versus full-source access alternatives, keeping the two q contracts separate.",
+      "actual_output": {
+        "selected_only_exact_Boolean_plan_feasible": false,
+        "full_completed_context_exact_Boolean_plan_feasible_if_input_available": true,
+        "full_C02_completion_observed": false,
+        "full_partial_context_status_query_can_return_UNKNOWN": "UNKNOWN",
+        "cost_preference": "UNRESOLVED; no total cost model supplied"
+      },
+      "changed_consequence": "The selected-only exact Boolean plan is excluded on correctness; full completed-data availability and all setup/maintenance costs remain independent. A cheaper plan is not accepted by comparing different answer contracts."
+    },
+    "A1:IR-10": {
+      "independent_A2_product": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "source_product_kind": "Native question-sufficiency criterion predating this receiving, not the returned A1 source result",
+      "distinct_A1_receiving_operation": "Apply CMP01 to the information supplied by the existing inspect-r3 action on the actual C02 completion alternatives.",
+      "actual_output": {
+        "C01_actual_inspect_r3_packet": [
+          {
+            "id": "r3",
+            "version": 2,
+            "snapshot": true,
+            "reversible": false,
+            "root": "current-failure"
+          }
+        ],
+        "C02_action_packets": [
+          {
+            "state": "C02_r5_false",
+            "packet": []
+          },
+          {
+            "state": "C02_r5_true",
+            "packet": []
+          }
+        ],
+        "action_resolves_C02_Boolean_question": false,
+        "conditional_evidence_status_refinement_available": true,
+        "chosen_policy_or_expected_benefit": "NOT_INFERRED"
+      },
+      "changed_consequence": "The available C01 counterexample is preserved, but an unavailable r3 packet is not treated as a resolving C02 action. The criterion supplies this feasibility constraint without invented forecasts, costs or new evidence."
+    },
+    "A1:DB-07": {
+      "independent_A2_product_available": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "available_carriers_and_questions_acknowledged": true,
+      "status": "examined_unresolved",
+      "specific_missing_binding": "The actual H, pi and q and the native CMP01 criterion are present. This construction does not supply a separately interpreted joined-record relation, matching key or cross-scope join whose acceptance changes under that criterion. Returning the A1 version=2 compatibility predicate would be an echo; a binding from the loss criterion to a particular join duty is still needed.",
+      "actual_operation": "Check the available A2 criterion against the concrete A1 receiver input duty and preserve the missing duty-specific interpretation instead of inferring source absence.",
+      "actual_output": "NO_DISTINCT_CONSEQUENTIAL_REVERSE_RECEIVING_BOUND_IN_THIS_LANE"
+    },
+    "A1:IR-08": {
+      "independent_A2_product_available": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "available_carriers_and_questions_acknowledged": true,
+      "status": "examined_unresolved",
+      "specific_missing_binding": "The factorization criterion and actual selected view exist, but this lane binds no additional temporal/item-applicability operation supplied by CMP01. Both C02 completions have the same version-2 eligibility. Returning that A1 eligibility or calling a selected-view loss a changed temporal condition would not be independent reverse credit.",
+      "actual_operation": "Check the available A2 criterion against the concrete A1 receiver input duty and preserve the missing duty-specific interpretation instead of inferring source absence.",
+      "actual_output": "NO_DISTINCT_CONSEQUENTIAL_REVERSE_RECEIVING_BOUND_IN_THIS_LANE"
+    },
+    "A1:AR-08": {
+      "independent_A2_product_available": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "available_carriers_and_questions_acknowledged": true,
+      "status": "examined_unresolved",
+      "specific_missing_binding": "The FALSE/UNKNOWN evidence-state distinction is real and typed. It does not supply a new physical chronology, changed factual applicability or authority basis for an archival present-use assessment. In particular, unavailability of r3 is not evidence that the historical version-2 counterexample became false or inapplicable. A distinct archival receiving operation is not established by returning the A1 historical/current distinction.",
+      "actual_operation": "Check the available A2 criterion against the concrete A1 receiver input duty and preserve the missing duty-specific interpretation instead of inferring source absence.",
+      "actual_output": "NO_DISTINCT_CONSEQUENTIAL_REVERSE_RECEIVING_BOUND_IN_THIS_LANE"
+    }
+  },
+  "checks": {
+    "C01_actual_refill_reproduced": true,
+    "C01_actual_counterexample_preserved": true,
+    "C02_actual_negative_list_preserved": true,
+    "C02_existing_completion_answers_preserved": true,
+    "literal_unknown_retained": true,
+    "same_full_selected_rows_in_boolean_carrier": true,
+    "Boolean_q_distinction": true,
+    "warranted_FALSE_UNKNOWN_distinction": true,
+    "witness_refinement_has_scoped_status_decoder": true,
+    "unavailable_r3_does_not_resolve_r5_completion": true,
+    "complete_formal_input_can_answer_its_query": true,
+    "all_11_forward_roles_received": true,
+    "eight_independent_reverse_uses_three_stops": true
+  },
+  "evidence_ceiling": "Author finite calculation from the existing S rows and existing C02 completions. No newly observed source, new physical chronology, external completeness, authority, probability, cost forecast or general novelty is supplied. One shared construction serves several distinct partial source roles.",
+  "scientific_acceptance": false,
+  "input_sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796"
+}

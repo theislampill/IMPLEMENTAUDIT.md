@@ -1,0 +1,952 @@
+{
+  "candidate_history": [
+    {
+      "id": "H-DB-01",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Logical facts can be separated from their physical access representation.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-01"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-02",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "A consistent database provides trustworthy facts.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-03",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Normalize repeated data to preserve correctness and reduce redundancy.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-04",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Correct execution of a query produces the correct answer.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-05",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "If a query finds no supporting row, the proposition is false.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-05"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-06",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "A consistent snapshot or committed transaction preserves all relevant invariants.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-07",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Matching entity identifiers allow records to be combined.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-08",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "A successful format migration preserves the meaning of records.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-08"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-09",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Attach provenance and the output becomes justified.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-09"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-10",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "The positive provenance algebra composes through difference, aggregation and summarization.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-10"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-11",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Integrating individually valid sources yields one consistent answer.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-11"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-12",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Current answer provenance identifies everything that must be refreshed.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-12"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-13",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "The optimized or materialized plan is the best way to answer.",
+      "disposition": "ADMITTED_SCOPED",
+      "canonical_ids": [
+        "DB-13"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-14",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "An accuracy-guaranteed semantic operator provides a correct final factual answer.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-14"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-15",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Multiple derivations or sources increase support as independent evidence.",
+      "disposition": "ADMITTED_BOUNDARY",
+      "canonical_ids": [
+        "DB-15"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-16",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Every subplan of a Pareto-optimal plan is Pareto-optimal under independent operator metrics.",
+      "disposition": "ADMITTED_ADVERSARIAL_BOUNDARY",
+      "canonical_ids": [
+        "DB-16"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-17",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Every evidence workflow should use a persistent database, provenance graph or materialized view.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+      "canonical_ids": [
+        "DB-01",
+        "DB-09",
+        "DB-12",
+        "DB-13"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-18",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "Further normalization history beyond received Fagin theorem could materially sharpen the admitted property.",
+      "disposition": "UNRESOLVED_SOURCE_DETAIL_NONLOADBEARING",
+      "canonical_ids": [
+        "DB-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-DB-19",
+      "record_path": "research/database/candidate-history.json",
+      "original_statement": "October2026 run-to-run semantic-query variance research might change reliability conclusions.",
+      "disposition": "UNRESOLVED_PRIMARY_ACCESS",
+      "canonical_ids": [
+        "DB-14"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-01",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Query wording fully specifies need.",
+      "disposition": "REJECTED_AS_UNIVERSAL_NARROWED",
+      "canonical_ids": [
+        "IR-01"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-02",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Higher similarity means better warranted answer.",
+      "disposition": "SPLIT_REJECTED_STRONG_FORM",
+      "canonical_ids": [
+        "IR-01",
+        "IR-02",
+        "IR-06",
+        "IR-07",
+        "IR-08"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-03",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Lexical probabilistic ranking is obsolete after dense retrieval.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-04",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Rank score is calibrated probability of relevance or truth.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-05",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Top result feedback reliably improves every query.",
+      "disposition": "CONDITIONAL_NARROWED",
+      "canonical_ids": [
+        "IR-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-06",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "All search iteration is feedback toward an unchanged need.",
+      "disposition": "REJECTED_AS_EXHAUSTIVE",
+      "canonical_ids": [
+        "IR-01",
+        "IR-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-07",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Maximizing novelty is always better than redundancy.",
+      "disposition": "REJECTED_CONDITIONAL_ALTERNATIVE",
+      "canonical_ids": [
+        "IR-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-08",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Unjudged items are nonrelevant.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-05"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-09",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Bpref resolves incomplete judgments without conditions.",
+      "disposition": "REJECTED_NARROWED",
+      "canonical_ids": [
+        "IR-05"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-10",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Higher nDCG proves improved task reasoning.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-11",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Retrieval success guarantees faithful evidence use.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-12",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Long context always replaces retrieval, or retrieval always beats long context.",
+      "disposition": "REJECTED_BOTH_UNIVERSALS",
+      "canonical_ids": [
+        "IR-02",
+        "IR-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-13",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "A recent or semantically similar precedent is applicable.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-08"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-14",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "No search hit proves no finding exists.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-05",
+        "IR-09"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-15",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Reasoning-enhanced benchmark gains establish unaided reasoning competence.",
+      "disposition": "REJECTED_AS_INFERENCE_UNRESOLVED_EFFICACY",
+      "canonical_ids": [
+        "IR-03",
+        "IR-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-16",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Targeted counterevidence and next-question choice improve solution construction economically.",
+      "disposition": "RETAINED_SCOPED_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED",
+      "canonical_ids": [
+        "IR-10"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-17",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "All ten IR mechanisms are necessary for every useful retrieval episode.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "IR-10",
+        "IR-09",
+        "IR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-IR-18",
+      "record_path": "research/retrieval/candidate-history.json",
+      "original_statement": "Observed or simulated human stopping establishes when a scientific inquiry has enough evidence.",
+      "disposition": "REJECTED_AS_INFERENCE",
+      "canonical_ids": [
+        "IR-09",
+        "IR-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-01",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Record provenance/original order supplies evidential context",
+      "disposition": "RETAINED_NARROWED",
+      "canonical_ids": [
+        "AR-01"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-02",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Byte-identical objects are the same archival record",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-01"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-03",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "An authentic record is factually true",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-04",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "An authentic but unreliable record has no useful archival role",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-05",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Keeping everything maximizes future usable knowledge",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-06",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Only creator-oriented administrative selection preserves impartiality",
+      "disposition": "CONTESTED_HISTORICAL_SCOPE",
+      "canonical_ids": [
+        "AR-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-07",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "A universal appraisal score can identify the best permanent collection",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "canonical_ids": [
+        "AR-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-08",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Standardized description is neutral and complete",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-09",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "A richer contextual graph always improves archival use",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "canonical_ids": [
+        "AR-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-10",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Context can always be reconstructed at the final archival stage",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-05"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-11",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "The continuum is empirically superior to every lifecycle arrangement",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "canonical_ids": [
+        "AR-05"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-12",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Preserved bits guarantee future intelligibility",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-13",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Metadata can encode all tacit knowledge needed by every future receiver",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-06"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-14",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Any change of digital bits destroys archival authenticity",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-15",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "A readable converted copy preserves everything significant",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-16",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Historical approval or success gives present authority/applicability",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-08"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-17",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "A concise evidence summary can replace source context for all later questions",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-09"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-18",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "One minimum packet is sufficient for every future use",
+      "disposition": "EXAMINED_UNRESOLVED",
+      "canonical_ids": [
+        "AR-09"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-19",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Preservation requires central physical possession of every dependency",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-10"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-20",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Postcustodial archival thinking removes custody/stewardship duties",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-10"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-21",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Participation or majority representation guarantees factual correctness/completeness",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-11"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-22",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "An official archive gives a neutral complete account of a population",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-11"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-23",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Repeating a query string preserves the same dynamic record",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-12"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-24",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Changing presentation makes every dynamic object unrecordable",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-12"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "H-AR-25",
+      "record_path": "research/archives/CANDIDATE-HISTORY.json",
+      "original_statement": "Fluent machine-generated catalog descriptions establish accurate context",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-CI-01",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Combining relevant retrieval and preserved context guarantees a justified current decision.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-01"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-CI-02",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "A universally sufficient short memory can replace full histories for every later receiver.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-CI-03",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "An unchanged answer or its original positive witnesses suffice for safe reuse after any change.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-CI-04",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Adding retrieved/generated descriptions to memory automatically improves later discovery and adds corroboration.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-05",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Equal bytes establish equal meaning.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-01",
+        "DB-08",
+        "AR-06",
+        "AR-07"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-06",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Authenticity, correct query and relevant retrieval together establish external truth.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-02",
+        "IR-07",
+        "AR-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-07",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Pairwise-compatible contexts always admit a joint configuration.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-08",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Question-relative preservation is an original general theorem of this project.",
+      "disposition": "REJECTED_PRIORITY_CLAIM",
+      "canonical_ids": [
+        "AR-09",
+        "CI-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-09",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Every useful information episode needs all three disciplines and all four configurations.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-10",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "A local strict improvement always strictly improves a monotone composed metric.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-16"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-11",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Maintained dependencies necessarily save total work.",
+      "disposition": "UNRESOLVED_NET_BENEFIT",
+      "canonical_ids": [
+        "DB-13",
+        "CI-03"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-12",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Preserving more bytes necessarily improves later decisions.",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-03",
+        "AR-09",
+        "CI-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-13",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "A general inquiry planner is necessary to outperform isolated next-action scoring in the developed finite task.",
+      "disposition": "REJECTED_NECESSITY_RETAINED_SCOPED_ADAPTIVE_MECHANISM",
+      "canonical_ids": [
+        "IR-09",
+        "IR-10",
+        "CI-01",
+        "CI-04"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    },
+    {
+      "id": "CAND-INT-14",
+      "record_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "original_statement": "Omission of the author field proves that the scoped test projection loses authorship in the original three-history fixture.",
+      "disposition": "REJECTED_BY_RETAINED_EXACT_RESULT",
+      "canonical_ids": [
+        "AR-09",
+        "CI-02"
+      ],
+      "mapping_kind": "QUALIFIED_DEVELOPMENT_OR_RETAINED_BOUNDARY; not an exact alias of the rejected stronger claim",
+      "material_content_retained": true,
+      "exclusion": null
+    }
+  ],
+  "exact_aliases": [],
+  "substantive_exclusions": [],
+  "accounting": "Every actually recorded candidate maps to canonical consumable content; no exclusion solely for rejection, supersession, cost or unresolved benefit. Original full records preserve each reason and criticism."
+}

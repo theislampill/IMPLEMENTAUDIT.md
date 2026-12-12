@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Inspect current RDA normative text and edition/status; recover curation original and author follow-up",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://www.rd-alliance.org/wp-content/uploads/2025/04/RDA-DC-Recommendations_250404_2p.pdf"
+      },
+      {
+        "ref_id": "https://zenodo.org/records/16635573"
+      },
+      {
+        "ref_id": "https://era.ed.ac.uk/items/393927ca-442b-42c4-9bbd-ac9127754edd"
+      },
+      {
+        "ref_id": "https://bulletin.jcdl.org/Bulletin/v5n1/Higgins/higgins.html"
+      }
+    ],
+    "response_length": "long"
+  }
+}

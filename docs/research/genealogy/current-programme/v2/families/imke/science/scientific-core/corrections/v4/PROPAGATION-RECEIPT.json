@@ -1,0 +1,138 @@
+{
+  "schema": "IMKE-S-v4-bounded-scientific-propagation",
+  "finding": "IMKE-S-V3-QF01-R",
+  "direct_scientific_and_guide_changes": [
+    {
+      "path": "data/S-CANDIDATES.json",
+      "json_pointer": "/candidates/5/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825",
+      "after_semantic_sha256": "c68fd00fd26a32f03b5775aece7f8b1afe200bb2d52b3e34542b7c903e26ff40",
+      "scientific_reason": "Explicitly receive the already interpreted family without enlarging the accepted candidate claim."
+    },
+    {
+      "path": "data/S-CANDIDATES.json",
+      "json_pointer": "/candidates/9/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2",
+      "after_semantic_sha256": "565cb106f68c5c0a7726051889a5c4e5da1cc09b7c263e68138545edc6e8bce6",
+      "scientific_reason": "Explicitly receive the already interpreted family without enlarging the accepted candidate claim."
+    },
+    {
+      "path": "data/SEMANTIC-BRIDGE.json",
+      "json_pointer": "/bridges/3/final_scientific_continuation/scope",
+      "before_semantic_sha256": "df292b933441b978892671a17ac24499b5caeffd5ba0aa5d4467dee3a8e582e9",
+      "after_semantic_sha256": "803fe0a71ef46ad84694649c9493e13e4b31b4d49704690fad28939f0baa9d1e",
+      "scientific_reason": "Qualify the alternative-set boundary by the actual supplied epistemic interpretation and preserve distinct continuation/authority limits."
+    },
+    {
+      "path": "data/SEMANTIC-BRIDGE.json",
+      "json_pointer": "/bridges/6/final_scientific_continuation/scope",
+      "before_semantic_sha256": "55f39a89e3cf14fad79e762dea030459d10c30d9cd77a7ad8df671b127d138d1",
+      "after_semantic_sha256": "5d042957c94bab7598fa44764eb585f4b5a3c0d0cc2fdb3cb681f30be1c2c840",
+      "scientific_reason": "Qualify the alternative-set boundary by the actual supplied epistemic interpretation and preserve distinct continuation/authority limits."
+    },
+    {
+      "path": "data/CONFIGURATIONS.json",
+      "json_pointer": "/configurations/5/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "e72f97f6b02326440c37b107a9d8154946b547d3860dd0467661821c8d289590",
+      "after_semantic_sha256": "97076e59bb26c6b877477dda2d78b33af2469bf94d746e979cccb0db396b7b54",
+      "scientific_reason": "Propagate the same bounded family answer into the affected current-use configuration; no new configuration selected."
+    },
+    {
+      "path": "data/CONFIGURATIONS.json",
+      "json_pointer": "/configurations/6/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "ec490f6bd7eaab0212ce5eb8654661df12958b4882d3a869714337914d93db95",
+      "after_semantic_sha256": "2923a9a18fe2f9b1eecd28aa1682ce4d269c7a1209977f9237e099aadcd65249",
+      "scientific_reason": "Propagate the same bounded family answer into the affected current-use configuration; no new configuration selected."
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "json_pointer": "/inquiries/1/final_scientific_continuation/actual_consequences/1",
+      "before_semantic_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825",
+      "after_semantic_sha256": "c68fd00fd26a32f03b5775aece7f8b1afe200bb2d52b3e34542b7c903e26ff40",
+      "scientific_reason": "Mirror only the affected S-N06/S-N10 consequence at this existing inquiry."
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "json_pointer": "/inquiries/1/final_scientific_continuation/actual_consequences/2",
+      "before_semantic_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2",
+      "after_semantic_sha256": "565cb106f68c5c0a7726051889a5c4e5da1cc09b7c263e68138545edc6e8bce6",
+      "scientific_reason": "Mirror only the affected S-N06/S-N10 consequence at this existing inquiry."
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "json_pointer": "/inquiries/3/final_scientific_continuation/actual_consequences/2",
+      "before_semantic_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825",
+      "after_semantic_sha256": "c68fd00fd26a32f03b5775aece7f8b1afe200bb2d52b3e34542b7c903e26ff40",
+      "scientific_reason": "Mirror only the affected S-N06/S-N10 consequence at this existing inquiry."
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "json_pointer": "/inquiries/4/final_scientific_continuation/actual_consequences/3",
+      "before_semantic_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2",
+      "after_semantic_sha256": "565cb106f68c5c0a7726051889a5c4e5da1cc09b7c263e68138545edc6e8bce6",
+      "scientific_reason": "Mirror only the affected S-N06/S-N10 consequence at this existing inquiry."
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "json_pointer": "/inquiries/6/final_scientific_continuation/actual_consequences/0",
+      "before_semantic_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825",
+      "after_semantic_sha256": "c68fd00fd26a32f03b5775aece7f8b1afe200bb2d52b3e34542b7c903e26ff40",
+      "scientific_reason": "Mirror only the affected S-N06/S-N10 consequence at this existing inquiry."
+    },
+    {
+      "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+      "json_pointer": "/dispositions/1/final_scientific_continuation/disposition",
+      "before_semantic_sha256": "c8f30ef59505ff03a0b758b3b8976e211874664a0eae339d4a0c9b13567c824c",
+      "after_semantic_sha256": "50e69625f308d3bd319b2489f4ed70aa8b15106e1ee154db4e5b904be764a493",
+      "scientific_reason": "Affected source/capability/correction explanation only; existing DOC duty and publication authority unchanged."
+    },
+    {
+      "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+      "json_pointer": "/dispositions/2/final_scientific_continuation/disposition",
+      "before_semantic_sha256": "e11ec2f1ce75223df8c93eb28f1c0d184e069e12a1bfabb4650f2aa1baf36a49",
+      "after_semantic_sha256": "b99258659dbc27735c9378f3c0015388127e6c1c257b268221d0963c53259ef2",
+      "scientific_reason": "Affected source/capability/correction explanation only; existing DOC duty and publication authority unchanged."
+    },
+    {
+      "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+      "json_pointer": "/dispositions/4/final_scientific_continuation/disposition",
+      "before_semantic_sha256": "471e9fe124f35d5b7ed7d950bb58fe9ccb91ca7addb8ea9ff03068e67d54d882",
+      "after_semantic_sha256": "95d3adf0cf3d13c1b1ce425e0f3a760aa7a733e9dd0679f0d033a4dd2e7049f4",
+      "scientific_reason": "Affected source/capability/correction explanation only; existing DOC duty and publication authority unchanged."
+    },
+    {
+      "path": "data/NEUTRAL-INTAKE.json",
+      "json_pointer": "/S_opportunities/5/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "411f587e59d28745a415987f9362b07123259c3c59235eab6e09963afb31d825",
+      "after_semantic_sha256": "c68fd00fd26a32f03b5775aece7f8b1afe200bb2d52b3e34542b7c903e26ff40",
+      "scientific_reason": "Mirror the affected candidate into complete neutral B intake."
+    },
+    {
+      "path": "data/NEUTRAL-INTAKE.json",
+      "json_pointer": "/S_opportunities/9/final_scientific_continuation/assessment",
+      "before_semantic_sha256": "0eb41481e6bd5fa9c56282bf53e5efa3acdc7decbc88cc6230a4c35f8f2465d2",
+      "after_semantic_sha256": "565cb106f68c5c0a7726051889a5c4e5da1cc09b7c263e68138545edc6e8bce6",
+      "scientific_reason": "Mirror the affected candidate into complete neutral B intake."
+    },
+    {
+      "path": "receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "json_pointer": "/private_custody_only/1/path",
+      "before": "corrections/v3/preservation/check_preservation.py",
+      "after": "verification/preservation/check_preservation.py",
+      "scientific_reason": "Authorized nonblocking guide-path correction only."
+    }
+  ],
+  "preserved_populations": {
+    "candidates": 16,
+    "configurations": 11,
+    "inquiries": 8,
+    "bridges": 10,
+    "DOC": 8,
+    "inherited_intake": 128,
+    "S_opportunities": 16
+  },
+  "scope": "Affected prose and actual receiving links only. Shared current-subject metadata is updated separately without changing other scientific conclusions.",
+  "source_map_sha256": "9b7a09bed6809fed94c33c2441d942b2a9c43a77636b2d2b1860297a3d850006",
+  "new_experiments": 0,
+  "independent_terminal_acceptance": false
+}

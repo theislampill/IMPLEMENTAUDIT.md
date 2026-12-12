@@ -353,11 +353,28 @@ if groups.index("Research & Engineering Lineage") != groups.index("Repository") 
     raise SystemExit("lineage navigation must sit between Repository and References")
 lineage_group = next(group for group in site["nav"]
                      if group.get("group") == "Research & Engineering Lineage")
-if lineage_group.get("pages") != fixture.get("public_pages"):
+# Keep the original 35-page and 23-question fixture historical.  This
+# publication adds exactly the four separately qualified IMKE reading routes
+# between the existing SPR synthesis and S³E; it grants no other expansion.
+historical_pages = fixture.get("public_pages", [])
+imke_pages = [
+    "research-lineage-information-science-and-management",
+    "research-lineage-conceptual-and-model-based-engineering",
+    "research-lineage-knowledge-centered-design-and-evaluation",
+    "research-lineage-evolved-imke",
+]
+if len(historical_pages) != 35 or len(set(historical_pages)) != 35:
+    raise SystemExit("historical lineage page population must remain exactly thirty-five")
+if historical_pages[-2:] != ["research-lineage-evolved-spr", "research-lineage-s3e"]:
+    raise SystemExit("historical lineage insertion boundary drift")
+if set(historical_pages).intersection(imke_pages):
+    raise SystemExit("IMKE additions overlap the historical lineage population")
+current_public_pages = historical_pages[:-1] + imke_pages + historical_pages[-1:]
+if lineage_group.get("pages") != current_public_pages:
     raise SystemExit("lineage page order/denominator drift")
 
 page_text = {}
-for page_id in fixture["public_pages"]:
+for page_id in current_public_pages:
     page = site.get("pages", {}).get(page_id)
     if not page:
         raise SystemExit(f"lineage page missing from site owner: {page_id}")
@@ -412,13 +429,22 @@ for row in synthesis_pages:
     if any(position < 0 for position in positions) or positions != sorted(positions):
         raise SystemExit(f"{row['page']}: synthesis depth section population/order drift")
 
-def held_out_failures(candidate_site, candidate_text):
+def public_population_failures(candidate_site, candidate_text):
     failures = set()
     lineage_pages = next(
         (group.get("pages") for group in candidate_site.get("nav", [])
          if group.get("group") == "Research & Engineering Lineage"), None)
-    if lineage_pages != fixture["public_pages"]:
+    if lineage_pages != current_public_pages:
         failures.add("nav-population")
+    for page_id in current_public_pages:
+        if not candidate_site.get("pages", {}).get(page_id):
+            failures.add("page-owner-population")
+        if not candidate_text.get(page_id, "").strip():
+            failures.add("page-source-population")
+    return failures
+
+def held_out_failures(candidate_site, candidate_text):
+    failures = public_population_failures(candidate_site, candidate_text)
     for row in individual_pages:
         page = candidate_site.get("pages", {}).get(row["page"])
         if not page:
@@ -441,6 +467,34 @@ def held_out_failures(candidate_site, candidate_text):
     return failures
 
 import copy
+if held_out_failures(site, page_text):
+    raise SystemExit("current lineage positive control rejected")
+navigation_mutants = {
+    f"missing {page_id}": [page for page in current_public_pages if page != page_id]
+    for page_id in imke_pages
+}
+navigation_mutants.update({
+    "unqualified extra route": current_public_pages + ["research-lineage-unqualified-extra"],
+    "duplicate IMKE route": current_public_pages + [imke_pages[0]],
+    "reordered IMKE routes": historical_pages[:-1] + list(reversed(imke_pages)) + historical_pages[-1:],
+    "displaced IMKE block": historical_pages + imke_pages,
+})
+for mutation, pages in navigation_mutants.items():
+    mutant = copy.deepcopy(site)
+    next(group for group in mutant["nav"]
+         if group["group"] == "Research & Engineering Lineage")["pages"] = pages
+    if "nav-population" not in public_population_failures(mutant, page_text):
+        raise SystemExit(f"held-out {mutation} false-passed")
+for page_id in imke_pages:
+    owner_mutant = copy.deepcopy(site)
+    owner_mutant["pages"].pop(page_id)
+    if "page-owner-population" not in public_population_failures(owner_mutant, page_text):
+        raise SystemExit(f"held-out missing IMKE page owner false-passed: {page_id}")
+    source_mutant = dict(page_text)
+    source_mutant.pop(page_id)
+    if "page-source-population" not in public_population_failures(site, source_mutant):
+        raise SystemExit(f"held-out missing IMKE source false-passed: {page_id}")
+
 nav_mutant = copy.deepcopy(site)
 next(group for group in nav_mutant["nav"]
      if group["group"] == "Research & Engineering Lineage")["pages"].pop(5)

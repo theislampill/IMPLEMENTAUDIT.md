@@ -1,0 +1,99 @@
+{
+  "role": "CONTINUING_NONAUTHOR_PREPARATION_CRITIC_NOT_EITHER_D_TERMINAL_FUNCTION",
+  "fixed_at_utc": "2026-12-07T09:47:12.923719+00:00",
+  "finding": "IMKE-S-V3-QF01-R",
+  "scope": "Smallest v4 correction of existing GTS03→DB05 certainty/possibility receiving; preserve reverse,other17boundaries and all acceptedv3science.",
+  "first_v4_author_reasoning_exposure": null,
+  "v4_author_files_read_before_fixing": [],
+  "parent_assignment_exposure": "Owner directive and parent scope only: existing successor-family receiving, source roles and independent S premises, FALSE/UNKNOWN, separate reverse, current registry/membership/accounting/intake consistency. No v4 draft or replacement reasoning received.",
+  "prior_history": "Same preparation critic and its actual v3 authorship/exposure history; original map is not replaced. Both actual v3 D terminal judgments are now disclosed inputs. No newly blind terminal function is claimed.",
+  "original_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "v3_private_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+  "v3_result_identity": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+  "reads": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v3/qualification-s-v3/IMKE-S-v3-Focused-Continuation-Order.md",
+      "sha256": "28277d130bd430a841846a19c035749ff3b3db5bc0bb09ba6c134154ca466109",
+      "scope": "Full governing order, before any v4 author reasoning.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v3/handback-v3/IMKE-S-v3-First-Scientific-Judgment.md",
+      "sha256": "4ef3ed56d2672a432dea0cecd8a21ab2f65738519e45d1dfda251d16a25e1b80",
+      "scope": "Full actual first terminal judgment: visible initial output plus targeted66-125 recovery of truncated middle. No reviewer controls rerun.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v3/handback-v3/IMKE-S-v3-Adversarial-Scientific-Judgment.md",
+      "sha256": "e673e1d8410600aa688b6793b8be2ffc5d34e4dbc1491ac6c10a9df2b171ea24",
+      "scope": "Full actual second terminal judgment: visible initial output plus targeted45-66,65-123,124-164 recovery; original quantifier clarification and exposure history received.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/received-qualification-v3/handback-v3/IMKE-S-v3-QUALIFICATION-BINDING.json",
+      "sha256": "a9b1d9e814b6c7e077186861ef24b111f028bd21d2bda8eb206a1dfd9af0c062",
+      "scope": "Selected binding/status/role metadata and both judgment identities; not a new complete reading of all nested reviewer evidence.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/currentness/receiving-results.json",
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+      "scope": "Exact GTS03 result object and whole-file identity only; no computation executed.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/currentness_extension/RESULTS.json",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+      "scope": "Exact source_role_receipts/A2:GTS-03 entity/predicates/family and independent-input record; schema only elsewhere.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "scope": "Selected complete native-role fields for DB05 and GTS03: evolved statement, inputs/outputs, mechanism, assumptions, applicability and comparator. No broader native re-review.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/PREPARATION-ADVERSARIAL-MAP.md",
+      "sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+      "scope": "Hash continuity; original pre-v3 map retained from this continuing preparation context.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/PREMAP-EXPOSURE.json",
+      "sha256": "21fe5eccc1e41b694f0f75b476b710c72104aad02c20d62828ac52d70ecfbfb0",
+      "scope": "Hash continuity only.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/INTEGRATED-PREPARATION-CRITIQUE.md",
+      "sha256": "382a9801bbf28337de5cad8cbd2dfa2708133120fd7f4d244aee01e65b043b69",
+      "scope": "Hash continuity; same continuing critic authored this earlier report, not v4 author science.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/INTEGRATED-PREPARATION-CRITIQUE-RECEIPT.json",
+      "sha256": "ef148af46b59d73f7dc7e743b4b22ae26fe1f3109f5d7bd7bf4fe198cfd58902",
+      "scope": "Hash continuity only.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/OUTER-FROZEN-PUBLIC-READBACK.md",
+      "sha256": "ffdfc0f33b961e5d95b5c2fddae6be38c13281a9da306756b4ce48d965bb4187",
+      "scope": "Hash continuity only; earlier outer receipt remains unchanged.",
+      "timing": "Received before this fixing timestamp"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/OUTER-FROZEN-PUBLIC-READBACK.json",
+      "sha256": "fc465f718cd1c7801bef248a8e343799d18353f317ea2d8693add30fd5e39028",
+      "scope": "Hash continuity only; earlier outer receipt remains unchanged.",
+      "timing": "Received before this fixing timestamp"
+    }
+  ],
+  "tool_exposure_limits": [
+    "Initial filename inventory covered received-qualification-v3 only; attempted top-level handback-v3 was absent. The actual handback was then located at received-qualification-v3/handback-v3. No work-v4 author tree was inventoried or read.",
+    "Two initial terminal prints were truncated. Missing middle portions were recovered in bounded reads before this challenge was fixed.",
+    "The18-member boundary review is received from the actual terminal judgments with attribution; it has not been independently rerun by this preparation critic."
+  ],
+  "prohibitions": "No author/core edits, no native experiments, no broad population review, no terminal substitution, no external communication."
+}

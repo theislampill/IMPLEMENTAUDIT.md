@@ -1,0 +1,1436 @@
+{
+  "version": "VIS-KM-negative-rescreen-v2",
+  "date": "2026-12-06",
+  "status": "AUTHOR_CORRECTION_PENDING_ROOT_RECEIVING",
+  "governing_basis": "06-Scientific-Standards-and-Qualification.md §§4.1 and 5; §5 explicitly admits useful partial inputs and rejects arbitrary wiring.",
+  "original_population": 45,
+  "upgraded": 42,
+  "retained_negative": 3,
+  "unresolved_added": 0,
+  "original_input_receipts": [
+    {
+      "lineage": "VIS",
+      "source_path": "scientific/vis/properties.json",
+      "snapshot_path": "scientific/vis/cross-input-vis-properties.json",
+      "sha256": "7ae79f2be2b56591254ea9621fbe241709197d461d743cacd46719945a03d195",
+      "bytes": 48378,
+      "status": "Contributing-author snapshot; material later changes require affected-slot rescreen."
+    },
+    {
+      "lineage": "KM",
+      "source_path": "scientific/km/properties.json",
+      "snapshot_path": "scientific/vis/cross-input-km-properties.json",
+      "sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "bytes": 134393,
+      "status": "Contributing-author snapshot; material later changes require affected-slot rescreen."
+    }
+  ],
+  "records": [
+    {
+      "id": "VK-01-03",
+      "source": "VIS-P01",
+      "target": "KM-P03",
+      "old_code": "N",
+      "old_rationale": "An expressive mapping preserves a stated concept; it does not itself generate a new concept or discriminate conversion from construction.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can an inquiry construct or criticize a concept whose relations must be stated explicitly?",
+      "qualified_source_operand": "An interpretable structured relation display, or the identified semantic loss in one, supplies an existing concept/material.",
+      "actual_receiving_operation": "KM-P03 consumes existing concepts/materials and compares before/after content in ConstructedChange.",
+      "operative_consequence": "Participants can inspect, combine or revise a specified relation instead of treating a label change as new content.",
+      "guard": "The inquiry actually uses the displayed concept and preserves its relation meaning; the candidate is not merely decorative.",
+      "nontrigger": "An unrelated graphic or a display never used in the creation inquiry.",
+      "independent_premises_remaining": "Novelty, usefulness and the causal creation account remain unproved by expressiveness.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S01",
+          "VIS-S05"
+        ],
+        "target_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-01-03"
+    },
+    {
+      "id": "VK-01-05",
+      "source": "VIS-P01",
+      "target": "KM-P05",
+      "old_code": "N",
+      "old_rationale": "Semantic correctness of a presentation supplies neither an available expert address nor evidence of routing success.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How should an expertise directory distinguish topic, claimed competence and access status during routing?",
+      "qualified_source_operand": "A typed topic-to-bearer relation display with explicit semantic/status distinctions.",
+      "actual_receiving_operation": "KM-P05 reads the expertise/source directory to select a relevant contribution or contact.",
+      "operative_consequence": "The source supplies a usable directory representation and prevents a relation such as mentions-topic from being mistaken for demonstrated competence.",
+      "guard": "The source data actually contain bearer identifiers and relevant topic/status relations; mapping correctness is checked.",
+      "nontrigger": "A semantically correct presentation containing no expertise/source relation.",
+      "independent_premises_remaining": "Actual competence, availability, communication and downstream routing utility require independent evidence.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S01",
+          "VIS-S05"
+        ],
+        "target_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-01-05"
+    },
+    {
+      "id": "KV-01-05",
+      "source": "KM-P05",
+      "target": "VIS-P01",
+      "old_code": "N",
+      "old_rationale": "Locating an expert or artifact does not by itself validate the relation meanings encoded in a display.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Where can a designer obtain the meaning of a domain relation needed for a faithful display?",
+      "qualified_source_operand": "The selected contribution branch of KM-P05, such as a relevant definition, data dictionary or expert-supplied account.",
+      "actual_receiving_operation": "VIS-P01 consumes domain relation meaning and typed data when checking its mapping.",
+      "operative_consequence": "Received source content supplies a semantic operand for the mapping; an address alone is insufficient.",
+      "guard": "The located contribution is actually received and contains the needed definition, with scope and status retained.",
+      "nontrigger": "Bare contact information, unavailable expertise or a contribution without the required relation meaning.",
+      "independent_premises_remaining": "Truth of the definition, domain applicability and fidelity of the resulting mapping remain separately assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S01",
+          "VIS-S05"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-01-05"
+    },
+    {
+      "id": "VK-01-08",
+      "source": "VIS-P01",
+      "target": "KM-P08",
+      "old_code": "N",
+      "old_rationale": "Expressive accuracy of an existing representation supplies no additional substantive alternative or justified search horizon.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Are apparently different alternatives substantively distinct, or has the representation collapsed their premises?",
+      "qualified_source_operand": "An explicit distinction between candidate relations, or identified semantic loss between them.",
+      "actual_receiving_operation": "KM-P08 assesses candidate diversity and whether a meaningful alternative is removed before discrimination.",
+      "operative_consequence": "The mapping supplies a distinction needed to retain evaluable variation; new hypothesis generation is not required for this input role.",
+      "guard": "The alternatives share a stated decision/search question and their preserved or lost difference could affect that question.",
+      "nontrigger": "Renamed candidates with no material difference or distinctions irrelevant to the search.",
+      "independent_premises_remaining": "Option value, horizon, evaluation opportunities and retention cost remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S01",
+          "VIS-S05"
+        ],
+        "target_records": [
+          "KM-S15",
+          "KM-S12"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-01-08"
+    },
+    {
+      "id": "KV-01-11",
+      "source": "KM-P11",
+      "target": "VIS-P01",
+      "old_code": "N",
+      "old_rationale": "A selected technical memory unit need not be visually represented and does not establish an expressive graphic mapping.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How should a selected visual or structured agent experience be represented for reuse without changing its task/action meaning?",
+      "qualified_source_operand": "Selected guidance that includes a chart specification, annotated visual trajectory or explicit task/action/outcome relations.",
+      "actual_receiving_operation": "VIS-P01 uses those supplied typed relations and meanings in the receiving representation.",
+      "operative_consequence": "A selected experience can supply semantic content; selection does not validate the new rendering or imply current utility.",
+      "guard": "The actual selected unit carries the named visual/structured relation content and a receiving representation task is already specified.",
+      "nontrigger": "A generic memory policy, a content-free selection score or an experience with no relevant relation content.",
+      "independent_premises_remaining": "Source validity, current applicability, mapping fidelity and downstream performance remain open.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S01",
+          "VIS-S05"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-01-11"
+    },
+    {
+      "id": "VK-03-01",
+      "source": "VIS-P03",
+      "target": "KM-P01",
+      "old_code": "N",
+      "old_rationale": "Lower quantitative extraction error is not a retention mechanism or recovery route.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can a receiver accurately reread retained quantitative decision evidence?",
+      "qualified_source_operand": "A task/population-matched candidate lower-error encoding for the retained comparison.",
+      "actual_receiving_operation": "KM-P01 reconstructs and interprets the historical quantitative contribution as part of bounded recovery.",
+      "operative_consequence": "The encoding supplies a candidate interpretation aid within recovery; it need not implement storage or prove current usability.",
+      "guard": "The retained material already contains the quantitative comparison, and the receiver/display match the evidence scope.",
+      "nontrigger": "Nonquantitative retention, unavailable source data or a receiver outside the encoding evidence scope.",
+      "independent_premises_remaining": "Access-path availability, accurate retained content, actual recovery performance and current use remain independently required.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "target_records": [
+          "KM-S01",
+          "KM-S10",
+          "KM-S18"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-03-01"
+    },
+    {
+      "id": "KV-03-01",
+      "source": "KM-P01",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Historical recovery has no direct implication for an encoding's quantitative perceptual accuracy.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which comparison and population did a retained quantitative decision aid originally serve?",
+      "qualified_source_operand": "Recovered original quantities, scale, task context and reader/display conditions.",
+      "actual_receiving_operation": "VIS-P03 matches required comparison and reader/display characteristics to encoding evidence.",
+      "operative_consequence": "Recovery supplies the conditions needed to judge whether a perceptual result applies, rather than supplying a new accuracy result.",
+      "guard": "The recovered contribution contains these conditions and they are relevant to the contemplated encoding choice.",
+      "nontrigger": "A historical record with no quantitative or reader/display information.",
+      "independent_premises_remaining": "Current population fit and actual encoding performance remain to be assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S01",
+          "KM-S10",
+          "KM-S18"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-01"
+    },
+    {
+      "id": "VK-03-03",
+      "source": "VIS-P03",
+      "target": "KM-P03",
+      "old_code": "N",
+      "old_rationale": "An elementary perception result neither generates knowledge candidates nor distinguishes rival creation ontologies.",
+      "new_code": "M-E",
+      "shared_question_and_context": "What existing representational design knowledge can an inquiry use to construct an improved quantitative aid?",
+      "qualified_source_operand": "A candidate lower-error encoding and its task/population limits.",
+      "actual_receiving_operation": "KM-P03 uses existing concepts/materials to generate and compare candidate configurations.",
+      "operative_consequence": "The scoped encoding becomes a constructive input to inquiry, without proving that any new concept was generated or that a conversion account is correct.",
+      "guard": "The inquiry concerns the relevant quantitative comparison and actually uses this design alternative.",
+      "nontrigger": "A creation question unrelated to quantitative representation or merely citing a chart preference.",
+      "independent_premises_remaining": "Before/after change, broader usefulness, costs and causal process attribution require separate evidence.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "target_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-03-03"
+    },
+    {
+      "id": "KV-03-03",
+      "source": "KM-P03",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Producing a new concept does not establish a channel's extraction performance.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which quantitative comparison should a newly framed representational concept support?",
+      "qualified_source_operand": "A candidate concept/configuration that specifies a new required comparison or scale distinction.",
+      "actual_receiving_operation": "VIS-P03 receives that required comparison and considers suitable encodings.",
+      "operative_consequence": "Creation supplies a task operand for choosing an encoding; it does not supply psychophysical validation.",
+      "guard": "The candidate actually specifies quantitative roles or comparison requirements and has not silently changed the legitimate objective.",
+      "nontrigger": "An unspecified new idea or a purely nonquantitative concept.",
+      "independent_premises_remaining": "Semantic validity, reader compatibility and comparative accuracy remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-03"
+    },
+    {
+      "id": "KV-03-05",
+      "source": "KM-P05",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Expertise routing supplies no psychophysical comparison between encodings.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which evidence can inform an encoding choice for a specific quantitative reader task?",
+      "qualified_source_operand": "A selected relevant contribution containing a perceptual study, design rationale or precise task/reader description.",
+      "actual_receiving_operation": "VIS-P03 inspects the contribution and matches its comparison, population and display conditions.",
+      "operative_consequence": "Expertise routing supplies an evidential or task-description input, not the conclusion that the encoding works.",
+      "guard": "The contribution is received, inspected and relevant; reputation or address alone is not used as evidence.",
+      "nontrigger": "Unreceived contact details or advice without relevant empirical/semantic scope.",
+      "independent_premises_remaining": "Study quality, applicability and target performance remain separately assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-05"
+    },
+    {
+      "id": "KV-03-07",
+      "source": "KM-P07",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "A compelling practice narrative is not evidence about quantitative extraction error.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Which quantitative reading failure in actual practice needs a better encoding or a new test?",
+      "qualified_source_operand": "A joint diagnosis grounded in observed confusion about a particular quantitative comparison.",
+      "actual_receiving_operation": "VIS-P03 uses the diagnosed operation and reader conditions to select a candidate encoding or define a perceptual test.",
+      "operative_consequence": "The account narrows the task and error mechanism to investigate without estimating extraction accuracy from narrative coherence.",
+      "guard": "Observations identify the comparison and context; alternative causes such as wrong units or domain knowledge remain distinguishable.",
+      "nontrigger": "A compelling story that identifies no quantitative operation or observable failure.",
+      "independent_premises_remaining": "Causal attribution to encoding and measured accuracy must be tested independently.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S08",
+          "KM-S05"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-07"
+    },
+    {
+      "id": "VK-03-08",
+      "source": "VIS-P03",
+      "target": "KM-P08",
+      "old_code": "N",
+      "old_rationale": "Perceptual precision does not supply substantive hypothesis diversity or a justified exploration budget.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Should a quantitative decision-aid design retain another encoding for evaluation instead of converging immediately?",
+      "qualified_source_operand": "A scoped candidate lower-error encoding that differs materially from the current option.",
+      "actual_receiving_operation": "KM-P08 receives it as an alternative candidate and evaluates its possible value under the stated horizon.",
+      "operative_consequence": "The source supplies a substantive alternative; it need not create organizational diversity or set the entire exploration budget.",
+      "guard": "The ongoing search is actually for an encoding serving the matched quantitative task.",
+      "nontrigger": "Unrelated organizational search or multiple labels for the same encoding.",
+      "independent_premises_remaining": "Target benefit, adaptation/learning cost and stopping judgment remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "target_records": [
+          "KM-S15",
+          "KM-S12"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-03-08"
+    },
+    {
+      "id": "KV-03-08",
+      "source": "KM-P08",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Hypothesis diversity and convergence pressure do not determine a perceptual channel ranking.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which encoding alternatives and future task conditions should a quantitative comparison examine?",
+      "qualified_source_operand": "Substantive retained encoding alternatives and a stated task/change horizon.",
+      "actual_receiving_operation": "VIS-P03 compares the required operations and reader/display conditions across these alternatives.",
+      "operative_consequence": "The search arrangement supplies comparators and scope conditions, not a channel ranking.",
+      "guard": "The retained alternatives are encodings for the specified quantitative task, not unrelated hypotheses.",
+      "nontrigger": "Candidate diversity lacking a quantitative comparison or reader/display profile.",
+      "independent_premises_remaining": "Perceptual accuracy, semantic admissibility and economic value remain separately assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S15",
+          "KM-S12"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-08"
+    },
+    {
+      "id": "VK-03-10",
+      "source": "VIS-P03",
+      "target": "KM-P10",
+      "old_code": "N",
+      "old_rationale": "A perceptual channel ranking provides no evidence that a retained contribution is obsolete or should lose influence.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Should a retained graphical-design rule remain active for the quantitative task and population it claims to serve?",
+      "qualified_source_operand": "Task-matched perceptual evidence supporting a lower-error alternative to the retained rule.",
+      "actual_receiving_operation": "KM-P10 uses this as current evidence of utility/interference when considering narrowing active guidance.",
+      "operative_consequence": "The source supplies a reason to reassess an empirical design lesson, without deciding deletion or total value.",
+      "guard": "The retained guidance makes a relevant perceptual claim and the comparison matches its domain.",
+      "nontrigger": "Retirement of unrelated knowledge, or evidence from a mismatched population/task.",
+      "independent_premises_remaining": "Costs, rare useful cases, alternative objectives and preservation obligations remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "target_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-03-10"
+    },
+    {
+      "id": "KV-03-10",
+      "source": "KM-P10",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Deactivating guidance does not identify which visual channel reduces reading error.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Which retained encoding guidance is still applicable after a task or reader change?",
+      "qualified_source_operand": "A qualified current-versus-historical status and the changed condition that invalidated earlier guidance.",
+      "actual_receiving_operation": "VIS-P03 screens evidence and candidate encodings against present task/population conditions.",
+      "operative_consequence": "Renewal supplies a scope constraint that prevents unqualified reuse of an old ranking; it does not determine the replacement.",
+      "guard": "The renewed guidance concerns the encoding choice and records the relevant changed condition.",
+      "nontrigger": "Age-only removal, unrelated curation or unsupported deactivation.",
+      "independent_premises_remaining": "The new encoding still needs semantic, perceptual and cost assessment.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-10"
+    },
+    {
+      "id": "KV-03-11",
+      "source": "KM-P11",
+      "target": "VIS-P03",
+      "old_code": "N",
+      "old_rationale": "Technical experience selection is not evidence for a human graphical-perception effect.",
+      "new_code": "N",
+      "shared_question_and_context": "Can a generic agent-memory selection result supply a quantitative perceptual operand for VIS-P03?",
+      "qualified_source_operand": "The current KM-P11 output is selected guidance or aggregate/subset downstream utility under a technical memory configuration.",
+      "actual_receiving_operation": "VIS-P03 needs a specified quantitative comparison, scale and reader/display characteristics to use its encoding evidence.",
+      "operative_consequence": "No such visual comparison or localized perceptual observation is supplied by the generic memory-selection output; utility may change through retrieval or reasoning without visual extraction.",
+      "guard": "This N is limited to the current generic technical-memory output without an identified visual extraction task.",
+      "nontrigger": "Reopen if the actual selected experience specifies a quantitative chart and the receiving task/reader/display, or if errors are localized to the relevant visual operation.",
+      "independent_premises_remaining": "A separate matched visual-input study would be needed; the reason is missing operative content, not failure to prove the whole perception predicate.",
+      "disposition": "RETAINED_WITH_OPERAND_MISMATCH_RATIONALE",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-03-11"
+    },
+    {
+      "id": "VK-03-14",
+      "source": "VIS-P03",
+      "target": "KM-P14",
+      "old_code": "N",
+      "old_rationale": "A channel's extraction accuracy cannot decide whether a governing assumption or normative goal should change.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Is a governing empirical premise that readers can reliably extract a specified quantity supported?",
+      "qualified_source_operand": "Scoped perceptual evidence identifying an extraction limitation or a better matched encoding.",
+      "actual_receiving_operation": "KM-P14 compares the empirical governing account with observed/established task limitations before deciding whether premise inquiry is warranted.",
+      "operative_consequence": "The source can implicate a perceptual premise; it need not choose a normative objective or prove the whole revised account.",
+      "guard": "The governing account actually depends on that extraction claim and the evidence scope matches.",
+      "nontrigger": "A normative disagreement or a governing premise unrelated to quantitative perception.",
+      "independent_premises_remaining": "Execution faults, domain errors, broader outcome relevance and any authorized normative change remain separate.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S03",
+          "VIS-S10"
+        ],
+        "target_records": [
+          "KM-S16",
+          "KM-S15"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-03-14"
+    },
+    {
+      "id": "KV-04-05",
+      "source": "KM-P05",
+      "target": "VIS-P04",
+      "old_code": "N",
+      "old_rationale": "A selected expert address is not itself an external reasoning mechanism for the substantive task.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can an analyst obtain a relation or inference rule needed to reorganize a difficult problem?",
+      "qualified_source_operand": "A received selected contribution containing relevant facts, relations or inference rules.",
+      "actual_receiving_operation": "VIS-P04 combines the same facts with available inference rules and indexing/layout.",
+      "operative_consequence": "Routing supplies an operand of external inference; the located expert is not presumed to perform or validate the whole inference.",
+      "guard": "The contribution is received and its usable facts/rules are explicit enough for the representation.",
+      "nontrigger": "A bare expert address or content that supplies no relevant fact/rule.",
+      "independent_premises_remaining": "Truth, rule validity, receiver operators and inferential cost remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S04"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-04-05"
+    },
+    {
+      "id": "KV-05-05",
+      "source": "KM-P05",
+      "target": "VIS-P05",
+      "old_code": "N",
+      "old_rationale": "Selecting a contact does not establish a need for interactive visualization or a benefit from extra controls.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which data or analytic operations does an exploratory question require from specialized expertise?",
+      "qualified_source_operand": "A received selected contribution identifying relevant data, available operations or a domain-specific question.",
+      "actual_receiving_operation": "VIS-P05 uses those inputs to determine reachable alternative views and worthwhile exploration.",
+      "operative_consequence": "The routed contribution changes what can be explored or asked, without establishing the value of extra controls.",
+      "guard": "The contribution is actually used in the named exploration; its source/tool compatibility is checked.",
+      "nontrigger": "Selecting a contact without receiving usable data, operations or question content.",
+      "independent_premises_remaining": "Interaction usability, reader capability and total cost/benefit still require assessment.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S06",
+          "VIS-S11",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-05-05"
+    },
+    {
+      "id": "VK-05-10",
+      "source": "VIS-P05",
+      "target": "KM-P10",
+      "old_code": "N",
+      "old_rationale": "Filtering a view is not selective organizational forgetting or evidence that a contribution should be deactivated.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Does retained guidance behave differently across old and changed conditions visible in an exploratory analysis?",
+      "qualified_source_operand": "Reachable alternative views and a revised question exposing a possible scope or interference problem.",
+      "actual_receiving_operation": "KM-P10 investigates utility/interference and the conditions for narrowing active guidance.",
+      "operative_consequence": "Exploration supplies a diagnostic question or comparison opportunity; filtering is not itself forgetting.",
+      "guard": "The views concern the retained guidance and material context change, with source/selection scope preserved.",
+      "nontrigger": "A filter used solely to simplify presentation without evidence bearing on current guidance.",
+      "independent_premises_remaining": "Actual obsolescence, causality, cost and preservation of useful rare capability remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S06",
+          "VIS-S11",
+          "VIS-S26"
+        ],
+        "target_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-05-10"
+    },
+    {
+      "id": "KV-05-10",
+      "source": "KM-P10",
+      "target": "VIS-P05",
+      "old_code": "N",
+      "old_rationale": "Organizational forgetting is not an interface-control design rule; removing a control needs its own task/cost justification.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Which previously recommended exploration operations remain appropriate after their data/task conditions change?",
+      "qualified_source_operand": "Revised active guidance and explicit formerly valid conditions for the old operation.",
+      "actual_receiving_operation": "VIS-P05 uses the current operation/goal constraints when selecting or evaluating reachable views.",
+      "operative_consequence": "Renewal can constrain an interactive procedure without determining the full interface or proving a net gain.",
+      "guard": "The revised guidance concerns operations already used in the visual inquiry, such as an obsolete filter or grouping assumption.",
+      "nontrigger": "Unrelated organizational forgetting or deleting a control solely because it is old.",
+      "independent_premises_remaining": "Current operation validity, usability and total interaction cost still need assessment.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "target_records": [
+          "VIS-S06",
+          "VIS-S11",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-05-10"
+    },
+    {
+      "id": "KV-05-11",
+      "source": "KM-P11",
+      "target": "VIS-P05",
+      "old_code": "N",
+      "old_rationale": "A memory selection policy does not itself specify useful visual interaction operations.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Can a stored visual-analysis procedure supply an agent with candidate operations for a recurring exploration?",
+      "qualified_source_operand": "Selected guidance containing a versioned sequence of visual-analysis/tool operations.",
+      "actual_receiving_operation": "VIS-P05 uses that sequence as a candidate set/order of available operations and questions to compare.",
+      "operative_consequence": "The memory supplies an exploratory procedure operand, without proving that replay or additional interaction is useful.",
+      "guard": "The selected trajectory actually concerns visual exploration and matches the receiving tools/input mode sufficiently to attempt it.",
+      "nontrigger": "A generic memory policy or a trajectory without relevant interactive operations.",
+      "independent_premises_remaining": "Reachability, correctness, task shift, reader/model ability and full cost remain independently tested.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S06",
+          "VIS-S11",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-05-11"
+    },
+    {
+      "id": "VK-06-02",
+      "source": "VIS-P06",
+      "target": "KM-P02",
+      "old_code": "N",
+      "old_rationale": "A represented probability distribution does not by itself supply situated knowing or practice feedback.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can a learner practice distinguishing a warranted uncertainty-dependent decision from an unwarranted one?",
+      "qualified_source_operand": "A conditional probability/range/unknown interpretation tied to a stated distribution and threshold.",
+      "actual_receiving_operation": "KM-P02 uses it as an articulated account or worked discrimination example in practice.",
+      "operative_consequence": "The source supplies a concrete learning resource; it does not establish acquisition of situated skill.",
+      "guard": "The practice task genuinely depends on the displayed uncertainty distinction and the source model is identified.",
+      "nontrigger": "A probability display unrelated to the skill or an invented numerical interval for tacit competence.",
+      "independent_premises_remaining": "Practice opportunity, feedback validity, receiver capability and transfer under variation remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S15",
+          "VIS-S16",
+          "VIS-S19"
+        ],
+        "target_records": [
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "KM-S02"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-06-02"
+    },
+    {
+      "id": "KV-06-02",
+      "source": "KM-P02",
+      "target": "VIS-P06",
+      "old_code": "N",
+      "old_rationale": "Situated knowing is not a probability distribution, and its articulation gap cannot be assigned an invented interval.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Which uncertainty distinction does a receiver fail to enact in a specified decision task?",
+      "qualified_source_operand": "An identified learning gap, such as confusing marginal means with a joint threshold probability.",
+      "actual_receiving_operation": "VIS-P06 uses that required discrimination to decide which dependence, threshold or unknown status must remain represented.",
+      "operative_consequence": "The gap constrains the relevant uncertainty interpretation; it does not manufacture a probability model of skill.",
+      "guard": "The gap is tied to a stated decision model/criterion and its required distinction can be articulated.",
+      "nontrigger": "A generic assertion of tacitness with no identifiable uncertainty-dependent operation.",
+      "independent_premises_remaining": "The uncertainty model, estimation validity, interface effectiveness and eventual enactment remain separate.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "KM-S02"
+        ],
+        "target_records": [
+          "VIS-S15",
+          "VIS-S16",
+          "VIS-S19"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-06-02"
+    },
+    {
+      "id": "VK-08-02",
+      "source": "VIS-P08",
+      "target": "KM-P02",
+      "old_code": "N",
+      "old_rationale": "Diagnosing rhetorical framing does not supply the practice or feedback needed to acquire situated skill.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can a learner practice detecting an inference distorted by an accurate-looking representation?",
+      "qualified_source_operand": "An identified distortion or supported interpretation, with the source values and failed inference made explicit.",
+      "actual_receiving_operation": "KM-P02 uses the diagnosis as a counterexample or corrective feedback for the relevant situational discrimination.",
+      "operative_consequence": "The source supplies practice content or feedback, not proof of durable skill.",
+      "guard": "The diagnosis is grounded and the learner task concerns this inference rather than author intent.",
+      "nontrigger": "A merely disliked graphic or an unverified accusation of deception.",
+      "independent_premises_remaining": "Feedback quality, practice, receiver prior knowledge and transfer/retention remain independently assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S17",
+          "VIS-S18",
+          "VIS-S30"
+        ],
+        "target_records": [
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "KM-S02"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-08-02"
+    },
+    {
+      "id": "KV-09-03",
+      "source": "KM-P03",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "A new concept or creation account does not specify a nonvisual interaction or accessibility requirement.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which new concepts or operations should an accessible chart co-design inquiry make available to its reader?",
+      "qualified_source_operand": "Candidate concepts/configurations specifying desired nonvisual comparisons or navigation roles.",
+      "actual_receiving_operation": "VIS-P09 consumes required operations and data semantics to construct an accessible exploratory alternative.",
+      "operative_consequence": "Creation supplies a candidate design operand, while reader use and the creation-process explanation remain unproved.",
+      "guard": "The inquiry actually concerns the named accessibility task and candidate operations are grounded in that reader need.",
+      "nontrigger": "An unspecified new idea or a concept with no accessibility/analytic operation content.",
+      "independent_premises_remaining": "Modality compatibility, independent operation, spatial adequacy, learning cost and benefit remain open.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-03"
+    },
+    {
+      "id": "KV-09-05",
+      "source": "KM-P05",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "An expert location does not establish an accessible representation or operable navigation path.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can a team obtain the reader-specific expertise needed to specify an accessible analytical task?",
+      "qualified_source_operand": "A received selected contribution from a relevant practitioner or artifact identifying modality, interpretation or navigation requirements.",
+      "actual_receiving_operation": "VIS-P09 uses those requirements as reader-modality/expertise and required-operation inputs.",
+      "operative_consequence": "Routing supplies accessibility-relevant content; expert identification alone is not access.",
+      "guard": "The contribution is received and its relevance to the actual reader/task is checked.",
+      "nontrigger": "A contact list without received requirements or unsupported expert reputation.",
+      "independent_premises_remaining": "Population representativeness, technical accessibility and actual analytical use remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-05"
+    },
+    {
+      "id": "KV-09-07",
+      "source": "KM-P07",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "A revised community narrative does not by itself establish nonvisual access or exploratory operation.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Which accessibility failure becomes visible when readers compare their actual use of a chart or diagram?",
+      "qualified_source_operand": "A grounded joint diagnosis of a missing comparison, lost orientation or blocked navigation operation.",
+      "actual_receiving_operation": "VIS-P09 uses that diagnosis to revise the required accessible operations or qualified-understanding boundary.",
+      "operative_consequence": "Practice inquiry supplies a design requirement or counterexample, without itself implementing the alternative interface.",
+      "guard": "The accounts concern the intended nonvisual/alternative-modality use and are connected to observations or tests.",
+      "nontrigger": "A generic community narrative with no relevant reader operation or access limitation.",
+      "independent_premises_remaining": "Representational repair, receiver use, training and costs remain separately assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S08",
+          "KM-S05"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-07"
+    },
+    {
+      "id": "VK-09-08",
+      "source": "VIS-P09",
+      "target": "KM-P08",
+      "old_code": "N",
+      "old_rationale": "An accessibility affordance is not evidence of useful hypothesis diversity or an optimal exploration horizon.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Can an affected reader inspect a substantive alternative that is otherwise excluded by its presentation?",
+      "qualified_source_operand": "Accessible exploration of the same alternative and its consequential distinctions.",
+      "actual_receiving_operation": "KM-P08 receives an alternative that the named participant can now evaluate rather than discarding it before discrimination.",
+      "operative_consequence": "Access supplies an evaluability condition for retained variation; it does not establish useful diversity or an optimal search policy.",
+      "guard": "The alternative and decision already exist, the modality barrier is material, and the accessible version preserves its content.",
+      "nontrigger": "Added access with no substantive alternative or no relevant receiving operation.",
+      "independent_premises_remaining": "Alternative merit, option value, horizon, social influence and total cost remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "target_records": [
+          "KM-S15",
+          "KM-S12"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-09-08"
+    },
+    {
+      "id": "KV-09-08",
+      "source": "KM-P08",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "A retained alternative has no automatic implication for the accessibility of its representation.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Which alternatives must remain inspectable for the bounded exploratory decision of a named reader?",
+      "qualified_source_operand": "Substantive evaluable alternatives and the distinctions/horizon that make them worth retaining.",
+      "actual_receiving_operation": "VIS-P09 derives required comparison and return/navigation operations for those alternatives.",
+      "operative_consequence": "The search arrangement supplies operation requirements, not evidence that the resulting interface is accessible.",
+      "guard": "The alternatives are part of the actual task of a reader needing an alternative modality.",
+      "nontrigger": "Unrelated retained hypotheses or a decision needing only one unambiguous fact.",
+      "independent_premises_remaining": "Modality implementation, usability, independent agency and cost still need assessment.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S15",
+          "KM-S12"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-08"
+    },
+    {
+      "id": "KV-09-09",
+      "source": "KM-P09",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "A new analogical configuration does not itself provide accessible navigation or spatial orientation.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Can a known relational structure and a nonvisual traversal method be recombined for accessible exploration?",
+      "qualified_source_operand": "A candidate configuration with explicit mapping from semantic relations to nonvisual navigation operations and stated mismatches.",
+      "actual_receiving_operation": "VIS-P09 receives this as a proposed accessible exploration mechanism.",
+      "operative_consequence": "Mechanism-level recombination supplies a concrete design alternative; it does not prove equivalent spatial understanding.",
+      "guard": "The mapping targets actual reader operations and retains unresolved orientation/continuous-space mismatches.",
+      "nontrigger": "Surface analogy or a configuration unrelated to alternative-modality exploration.",
+      "independent_premises_remaining": "Accessibility, learnability, independent use and total cost remain empirically open; Benthic supplies relevant prior art, not novelty for this screen.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S17",
+          "KM-S05",
+          "KM-S12"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-09"
+    },
+    {
+      "id": "VK-09-10",
+      "source": "VIS-P09",
+      "target": "KM-P10",
+      "old_code": "N",
+      "old_rationale": "Accessibility establishes no reason to deactivate retained knowledge or delete history.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Can a useful historical analytical capability remain available when its visual-only form ceases to serve a receiver?",
+      "qualified_source_operand": "An accessible alternative permitting the required exploration and qualified understanding.",
+      "actual_receiving_operation": "KM-P10 assesses CapacityPreserved while deciding what form of guidance to deactivate or retain.",
+      "operative_consequence": "The alternative supplies a concrete way to preserve capability; access failure need not be mistaken for obsolete content.",
+      "guard": "The alternative demonstrably supports the required operation or remains explicitly a candidate to be tested.",
+      "nontrigger": "No retained capability is at issue, or the alternative changes rather than preserves the needed information.",
+      "independent_premises_remaining": "Actual current utility, maintenance burden, rare-case loss and retirement choice remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "target_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-09-10"
+    },
+    {
+      "id": "KV-09-10",
+      "source": "KM-P10",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "Selective forgetting provides no accessibility mechanism for a current chart.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Which analytical capabilities must survive replacement of an obsolete inaccessible representation?",
+      "qualified_source_operand": "A current guidance/preservation requirement identifying still-needed capability and changed receiver conditions.",
+      "actual_receiving_operation": "VIS-P09 takes those conditions and required operations as constraints on the accessible replacement.",
+      "operative_consequence": "Renewal supplies preservation requirements rather than a finished access mechanism.",
+      "guard": "The renewal concerns the actual visual aid and states which operations and reader needs must survive.",
+      "nontrigger": "Unrelated forgetting, age-only pruning or a change record without analytical requirements.",
+      "independent_premises_remaining": "Accessibility, independent operation and costs of the replacement still need assessment.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S18",
+          "KM-S19",
+          "KM-S21",
+          "KM-S22"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-10"
+    },
+    {
+      "id": "VK-09-11",
+      "source": "VIS-P09",
+      "target": "KM-P11",
+      "old_code": "N",
+      "old_rationale": "Human screen-reader usability is a different bearer from an agent's memory retrieval and context processing.",
+      "new_code": "N",
+      "shared_question_and_context": "Does human accessible exploration directly supply the agent-memory operands in KM-P11?",
+      "qualified_source_operand": "Human-facing accessible exploration and qualified understanding.",
+      "actual_receiving_operation": "KM-P11 consumes machine experience units, a retriever/evaluator configuration and agent task outcomes/costs.",
+      "operative_consequence": "The declared output is not a machine experience unit, selection rule or agent outcome; a human-curation/translation step would be an additional mechanism not supplied by this pair.",
+      "guard": "The current scope is direct human accessible use versus agent memory selection, with no specified translation pipeline.",
+      "nontrigger": "Reopen if a concrete human-to-memory production operation is specified, including what content is produced and how the agent receives it.",
+      "independent_premises_remaining": "Different bearer and missing output-to-input transformation justify this N; lack of an end-to-end gain alone would not.",
+      "disposition": "RETAINED_WITH_OPERAND_MISMATCH_RATIONALE",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "target_records": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-09-11"
+    },
+    {
+      "id": "KV-09-11",
+      "source": "KM-P11",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "Agent memory compatibility does not establish human screen-reader usability.",
+      "new_code": "N",
+      "shared_question_and_context": "Does an agent-memory selection output directly supply accessible human analytical agency?",
+      "qualified_source_operand": "Selected machine guidance or bounded agent utility/interference estimates.",
+      "actual_receiving_operation": "VIS-P09 consumes human reader modality/expertise and required accessible operations.",
+      "operative_consequence": "No human modality requirement or nonvisual operation is identified by the generic memory-selection output; generating one would require an additional specified receiving transformation.",
+      "guard": "The current KM-P11 scope is technical memory selection, without a human accessibility-producing task.",
+      "nontrigger": "Reopen for an actual accessibility assistant whose selected experience contains relevant human operation requirements or a tested accessible artifact.",
+      "independent_premises_remaining": "Human access and independent use remain separate; the missing native operand, not absence of proven usability, is the negative basis.",
+      "disposition": "RETAINED_WITH_OPERAND_MISMATCH_RATIONALE",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S21",
+          "KM-S22",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-11"
+    },
+    {
+      "id": "VK-09-14",
+      "source": "VIS-P09",
+      "target": "KM-P14",
+      "old_code": "N",
+      "old_rationale": "Accessibility alone neither implicates a governing premise nor authorizes replacement of a goal.",
+      "new_code": "M-F",
+      "shared_question_and_context": "Does the governing empirical assumption that affected readers can independently inspect a shared representation hold?",
+      "qualified_source_operand": "Qualified accessible understanding or a concrete boundary showing that alt text does not support a required analytical operation.",
+      "actual_receiving_operation": "KM-P14 uses this counterexample when assessing PremiseImplicated.",
+      "operative_consequence": "The accessibility result can implicate a representational-access premise without choosing a new normative goal.",
+      "guard": "Independent inspection is already part of the stipulated task or governing account and the affected reader/operation is identified.",
+      "nontrigger": "An unrelated policy disagreement or an accessibility preference with no bearing on the governing premise.",
+      "independent_premises_remaining": "Evidence distinguishing implementation failure from a bad premise, feasible alternatives and legitimate normative choice remain separate.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "target_records": [
+          "KM-S16",
+          "KM-S15"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-09-14"
+    },
+    {
+      "id": "KV-09-14",
+      "source": "KM-P14",
+      "target": "VIS-P09",
+      "old_code": "N",
+      "old_rationale": "A revised governing account does not itself create an accessible interface or demonstrate accessible use.",
+      "new_code": "M-C",
+      "shared_question_and_context": "What accessible analytical operation is required after a governing task assumption has been revised?",
+      "qualified_source_operand": "A grounded revised account specifying the reader role and required independent inspection or action.",
+      "actual_receiving_operation": "VIS-P09 receives the changed reader/operation requirement when designing or assessing accessibility.",
+      "operative_consequence": "Reframing supplies a requirement, not a finished accessible interface.",
+      "guard": "The revision is relevant to the actual task; any normative change has separate legitimate authorization.",
+      "nontrigger": "A revised slogan or a policy change that specifies no reader or analytical operation.",
+      "independent_premises_remaining": "Implementation, spatial/semantic adequacy, actual use and costs remain independently assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S16",
+          "KM-S15"
+        ],
+        "target_records": [
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-09-14"
+    },
+    {
+      "id": "VK-10-03",
+      "source": "VIS-P10",
+      "target": "KM-P03",
+      "old_code": "N",
+      "old_rationale": "A human/model benchmark distinction does not resolve rival ontologies of human knowledge creation.",
+      "new_code": "M-C",
+      "shared_question_and_context": "What can be claimed when a multimodal inquiry generates concepts from a shared representation using human and model participants?",
+      "qualified_source_operand": "A justified human/model/input-mode transfer bound or an identified need for new evidence.",
+      "actual_receiving_operation": "KM-P03 discriminates claims of articulation, new construction, transfer and their proposed mechanisms.",
+      "operative_consequence": "The bound constrains use of human creation evidence as an explanation of model behavior; resolving the human ontology dispute is not required.",
+      "guard": "The creation claim actually crosses the specified human/model or modality boundary.",
+      "nontrigger": "A wholly human creation inquiry making no such transfer claim.",
+      "independent_premises_remaining": "Candidate change, usefulness and process identification remain open; the constraint supplies no universal creation mechanism.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S04",
+          "VIS-S10",
+          "VIS-S22",
+          "VIS-S23",
+          "VIS-S24",
+          "VIS-S27",
+          "VIS-S28",
+          "VIS-S29"
+        ],
+        "target_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-10-03"
+    },
+    {
+      "id": "KV-10-03",
+      "source": "KM-P03",
+      "target": "VIS-P10",
+      "old_code": "N",
+      "old_rationale": "Competing human creation accounts do not resolve a particular machine visual-input benchmark.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Which outcome must a model visual-input test distinguish when it is claimed to create rather than repeat a concept?",
+      "qualified_source_operand": "An explicit candidate change and rival accounts such as relabeling, articulation or recombination.",
+      "actual_receiving_operation": "VIS-P10 specifies what receiving claim and evidence would test the proposed transfer to the model/input mode.",
+      "operative_consequence": "The creation distinctions constrain benchmark interpretation and evidence needs rather than resolving model competence.",
+      "guard": "The visual-input claim actually concerns the identified concept-generation operation and its alternatives.",
+      "nontrigger": "A generic ontology controversy with no corresponding model receiving task.",
+      "independent_premises_remaining": "Versioned input, task criterion, matched information and actual model performance remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S02",
+          "KM-S04",
+          "KM-S05",
+          "KM-S06",
+          "KM-S07"
+        ],
+        "target_records": [
+          "VIS-S04",
+          "VIS-S10",
+          "VIS-S22",
+          "VIS-S23",
+          "VIS-S24",
+          "VIS-S27",
+          "VIS-S28",
+          "VIS-S29"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-10-03"
+    },
+    {
+      "id": "VK-10-09",
+      "source": "VIS-P10",
+      "target": "KM-P09",
+      "old_code": "N",
+      "old_rationale": "A population distinction alone supplies no source-target mechanism mapping or constructive recombination.",
+      "new_code": "M-C",
+      "shared_question_and_context": "Can a human diagrammatic or visual reasoning mechanism be reused by a different model/modality?",
+      "qualified_source_operand": "A receiving-system transfer bound identifying which source assumptions or operations are unestablished.",
+      "actual_receiving_operation": "KM-P09 records source-target mechanism mappings and mismatches before constructing an analogy-based candidate.",
+      "operative_consequence": "The bound supplies a mismatch or feasibility condition for the analogy; it need not supply the full mapping or combination.",
+      "guard": "The proposed analogy actually crosses the human/model or modality boundary for a visual reasoning operation.",
+      "nontrigger": "A recombination with no such receiving-system change.",
+      "independent_premises_remaining": "Mechanism availability, feasibility, new interactions, usefulness and cost require separate tests.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S04",
+          "VIS-S10",
+          "VIS-S22",
+          "VIS-S23",
+          "VIS-S24",
+          "VIS-S27",
+          "VIS-S28",
+          "VIS-S29"
+        ],
+        "target_records": [
+          "KM-S17",
+          "KM-S05",
+          "KM-S12"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-10-09"
+    },
+    {
+      "id": "KV-10-09",
+      "source": "KM-P09",
+      "target": "VIS-P10",
+      "old_code": "N",
+      "old_rationale": "A human brokering case does not establish versioned model visual reasoning or benchmark validity.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which part of a visual mechanism is proposed to survive transfer to a different receiving system?",
+      "qualified_source_operand": "An explicit source-target role/operation mapping and its identified mismatches.",
+      "actual_receiving_operation": "VIS-P10 uses the mapping to define the new receiver specification, input mode and unresolved evidential bridge.",
+      "operative_consequence": "The analogy supplies a testable transfer proposal, not evidence that human brokering or visual effects already apply to models.",
+      "guard": "The mapping describes an actual visual-input or representational operation and preserves source scope.",
+      "nontrigger": "Surface resemblance or a generic human brokering case with no receiving-system mapping.",
+      "independent_premises_remaining": "Actual operator availability, versioned benchmark behavior and costs remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S17",
+          "KM-S05",
+          "KM-S12"
+        ],
+        "target_records": [
+          "VIS-S04",
+          "VIS-S10",
+          "VIS-S22",
+          "VIS-S23",
+          "VIS-S24",
+          "VIS-S27",
+          "VIS-S28",
+          "VIS-S29"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-10-09"
+    },
+    {
+      "id": "VK-11-05",
+      "source": "VIS-P11",
+      "target": "KM-P05",
+      "old_code": "N",
+      "old_rationale": "A statistical or representational discrepancy does not itself locate an available competent expert.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which expertise or source contribution is needed to investigate an anomaly exposed by an alternative view?",
+      "qualified_source_operand": "A candidate anomaly or improved abstraction that narrows the unresolved problem/topic.",
+      "actual_receiving_operation": "KM-P05 uses that problem/topic to route the inquiry to a relevant bearer or artifact.",
+      "operative_consequence": "The anomaly supplies the routing question; it need not supply the expert address or prove the diagnosis.",
+      "guard": "The anomaly is specified sufficiently to identify a knowledge need rather than only aesthetic dissatisfaction.",
+      "nontrigger": "An unlocalized surprise with no identifiable expertise/source requirement.",
+      "independent_premises_remaining": "Directory quality, availability, competence, communication and the eventual explanation remain separate.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S02",
+          "VIS-S07"
+        ],
+        "target_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-11-05"
+    },
+    {
+      "id": "KV-11-05",
+      "source": "KM-P05",
+      "target": "VIS-P11",
+      "old_code": "N",
+      "old_rationale": "An expert route is not itself a model discrepancy or an alternative representation of the substantive data.",
+      "new_code": "M-E",
+      "shared_question_and_context": "Which alternative model, evidence or representation can challenge a current summary?",
+      "qualified_source_operand": "A received selected contribution containing relevant observations, a rival model or a task-relevant alternative representation.",
+      "actual_receiving_operation": "VIS-P11 compares that supplied alternative with the current model/summary.",
+      "operative_consequence": "Expertise routing supplies an alternative operand for discrepancy detection, not a guaranteed anomaly or improved model.",
+      "guard": "The contribution is received and genuinely comparable on the stated question.",
+      "nontrigger": "A bare address or unrelated advice.",
+      "independent_premises_remaining": "Source truth, comparable information, domain interpretation and the significance of any discrepancy remain independently assessed.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S10",
+          "KM-S11",
+          "KM-S23"
+        ],
+        "target_records": [
+          "VIS-S02",
+          "VIS-S07"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-11-05"
+    },
+    {
+      "id": "VK-12-02",
+      "source": "VIS-P12",
+      "target": "KM-P02",
+      "old_code": "N",
+      "old_rationale": "Replaying a visual exploration does not demonstrate that a receiver acquired its author's situated skill.",
+      "new_code": "M-E",
+      "shared_question_and_context": "How can a receiver practice the distinction that mattered in a prior visual analysis?",
+      "qualified_source_operand": "A reconstructible evidence view with material filters, annotations and claim scope.",
+      "actual_receiving_operation": "KM-P02 uses the reconstructed view as an articulated worked example or practice material.",
+      "operative_consequence": "The record supplies an example with inspectable context; replay need not demonstrate acquired skill to be a useful input.",
+      "guard": "The reconstructed state actually exposes the target distinction and source/selection conditions are recoverable.",
+      "nontrigger": "An opaque screenshot, irrelevant replay or trace without the contextual distinction.",
+      "independent_premises_remaining": "Truth of the source, practice and feedback, receiver enactment and durable transfer remain independently required.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "VIS-S06",
+          "VIS-S11"
+        ],
+        "target_records": [
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "KM-S02"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "KV-12-02"
+    },
+    {
+      "id": "KV-12-02",
+      "source": "KM-P02",
+      "target": "VIS-P12",
+      "old_code": "N",
+      "old_rationale": "An articulated skill or enacted distinction does not imply that a visual exploration history exists or should be exhaustively retained.",
+      "new_code": "M-C",
+      "shared_question_and_context": "What state must be preserved so a later receiver can reconstruct a worked discrimination example?",
+      "qualified_source_operand": "An identified enacted distinction or learning gap, including the context/assistance condition on which it depends.",
+      "actual_receiving_operation": "VIS-P12 selects material view/filter state, annotation and claim scope for reconstruction.",
+      "operative_consequence": "The learning requirement identifies what is worth retaining; it does not assert that a history already exists or require exhaustive logging.",
+      "guard": "The distinction is tied to a specific visual analysis or example and the necessary context can be stated.",
+      "nontrigger": "A generic skill claim without a related view, filter or annotation requirement.",
+      "independent_premises_remaining": "Actual retention, reproducibility, source truth, later availability and learning efficacy remain independent.",
+      "disposition": "UPGRADED_PARTIAL_INPUT",
+      "reason_for_revision": "The former rationale denied sufficiency, which is not enough for a negative. The re-screen instead tests the named partial operand and shared receiving context.",
+      "evidence": {
+        "source_records": [
+          "KM-S03",
+          "KM-S04",
+          "KM-S05",
+          "KM-S02"
+        ],
+        "target_records": [
+          "VIS-S06",
+          "VIS-S11"
+        ],
+        "status": "Author analytical composition grounded in the exact scoped canonical records; not independent empirical corroboration."
+      },
+      "reverse_slot": "VK-12-02"
+    }
+  ],
+  "stopping_boundary": "The implicated sufficiency-negative rule was traced through all 45 original N slots and both directions within their pair contexts. Non-N slots remain conditional with their existing independent-premise/effect limits; this correction performs no new efficacy trial or unrelated literature expansion."
+}

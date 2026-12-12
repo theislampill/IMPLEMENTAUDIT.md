@@ -1,0 +1,144 @@
+{
+  "scope": "A3/L3 content dispositions under the controlling three-delivery amendment",
+  "state": "PREPARED_CONTENT; CURRENT_DESTINATION_AND_OWNER_RECEIVING_PENDING",
+  "effect_authority": "No production edits or publication authorized",
+  "historical_preservation": "Preserve existing editions, historical account counts, adverse findings and stronger results; do not silently redefine them as the new IMKE population",
+  "dispositions": [
+    {
+      "id": "DOC-01",
+      "topic": "Research genealogy and navigation",
+      "audience": "Researchers and readers seeking the developed lineage science",
+      "content": "Introduce Knowledge-Centered Design & Evaluation as the studied DSR, Information Visualization and Knowledge Management composite. Link to complete accounts, developed claims, evidence and limits, not only a summary or property count.",
+      "support": [
+        "C-P01",
+        "C-P02",
+        "C-P03"
+      ],
+      "current_status": "A3 author findings; proposed public edition unpublished; independent qualification pending",
+      "proposed_disposition": "ADD_VERSIONED_SCIENTIFIC_READING_ROUTE_AFTER_RECEIVING",
+      "destination_question": "B inspects the then-current genealogy edition and incremental-version policy; one authorized writer resolves overlapping indexes",
+      "verification": "Follow every public reading route to accessible substantive content and check historical edition preservation",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-02",
+      "topic": "Discipline descriptions and knowledge claims",
+      "audience": "Readers interpreting what DSR contributes",
+      "content": "Distinguish useful artifact, supported mechanism, method efficacy and reusable design knowledge. Explain construction, accountable reframing and contextual adaptation alongside evaluation. Separate a proposed visual evaluand, inherited source observation and current artifact outcome in the claim/evidence map.",
+      "support": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P03",
+        "DSR-P04",
+        "DSR-P08"
+      ],
+      "current_status": "Source-grounded conditional scientific mechanisms; no installed behavior inferred",
+      "proposed_disposition": "EXPLAIN_OR_CORRECT_IF_CURRENT_ACCOUNT_CONFLATES_THESE_BEARERS",
+      "destination_question": "B checks existing discipline and architecture explanations for actual omissions or contrary wording",
+      "verification": "Trace each explanatory claim to its scoped property; do not imply every construction requires a full DSR campaign Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-03",
+      "topic": "Representations, reasoning and accessibility",
+      "audience": "Readers choosing or interpreting scientific representations",
+      "content": "Explain semantic fidelity, task-relevant information, reader operations and consequence as separate requirements. Tables and direct text remain sufficient options. Human, screen-reader, specification-model, image-model and browser-action evidence differ. Distinguish an encoding/access-operation candidate from a source-observed comparison or limitation and from current intended-reader capability. Preserve the task, population, display/modality, uncertainty and applicability of every selected observation.",
+      "support": [
+        "VIS-P01",
+        "VIS-P02",
+        "VIS-P04",
+        "VIS-P07",
+        "VIS-P09",
+        "VIS-P10",
+        "VIS-P03"
+      ],
+      "current_status": "Established mechanisms and source-bounded empirical results; no target-format performance claim",
+      "proposed_disposition": "ADD_QUALIFIED_EXPLANATION_WHERE_AFFECTED",
+      "destination_question": "B checks relevant public explanatory surfaces and whether any actual diagram needs a maintained-source update",
+      "verification": "If a diagram changes, inspect its rendered meaning and accessible reading route; a semantic graph is not proof of the claim it depicts Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-04",
+      "topic": "Knowledge, memory and actual capability",
+      "audience": "Readers interpreting retained research or technical experience",
+      "content": "Separate persistence, recovery, contextual interpretation, appropriate action and durable capability. Explain situated knowing, expertise location and practice-mediated transfer without treating them as literal model mechanisms. A specific interpretation or worked-example operand can contribute without creating storage, current usability or durable skill; identify the actual missing operation for any unresolved bridge.",
+      "support": [
+        "KM-P01",
+        "KM-P02",
+        "KM-P04",
+        "KM-P05",
+        "KM-P06",
+        "KM-P12",
+        "VIS-P09"
+      ],
+      "current_status": "Human and technical evidence retain their original populations and mechanisms",
+      "proposed_disposition": "CORRECT_CAPABILITY_LANGUAGE_IF_IT_EQUATES_RECORDS_OR_RECALL_WITH_COMPETENCE",
+      "destination_question": "B inspects actual capability descriptions; this is a candidate correction, not a finding that current text is defective",
+      "verification": "Every delivered-capability assertion must cite operative evidence; research opportunities retain proposed or untested labels Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-05",
+      "topic": "Conditional interfaces and joint architecture",
+      "audience": "Readers of architectural explanations",
+      "content": "Describe optional feedback among construction, representation and knowledge use. A useful partial input does not certify the receiving claim, and pairwise compatibility does not establish a joint feasible configuration. Avoid implying one compulsory build–visualize–store sequence. State the actual operand type and claim level on each affected direction; generic use/benefit guards do not create an observation. Preserve independently reasoned reverse routes.",
+      "support": [
+        "C-P01",
+        "C-P02",
+        "C-P03",
+        "DSR-P03",
+        "VIS-P12",
+        "KM-P13",
+        "VIS-P03"
+      ],
+      "current_status": "A3 internal synthesis only; separate S synthesis and native implementation remain pending",
+      "proposed_disposition": "PREPARE_QUALIFIED_ARCHITECTURAL_ACCOUNT",
+      "destination_question": "B reconciles with actual qualified A1/A2/S findings before joint claims or shared diagrams are fixed",
+      "verification": "Check direction, guards, alternative configurations and that no role or edge implies authority or installed behavior Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-06",
+      "topic": "Developmental opportunities and economical nonadoption",
+      "audience": "Developers and maintainers evaluating future work",
+      "content": "Present conditional reuse, useful discovery, selective renewal and bounded generated design as opportunities with cheap alternatives and discriminators. Scientific promise and current adequacy each leave a comparative engineering question. A candidate can motivate a renewal comparison but does not establish observed interference or preserved capacity. Source findings need current applicability before engineering use.",
+      "support": [
+        "DSR-P10",
+        "DSR-P11",
+        "KM-P08",
+        "KM-P09",
+        "KM-P10",
+        "KM-P11",
+        "C-P03"
+      ],
+      "current_status": "Target-neutral intake; no current-consumer analysis or operative NO_CHANGE disposition completed",
+      "proposed_disposition": "LABEL_PROPOSED_DEVELOPMENT_AND_ACTUAL_DELIVERY_SEPARATELY",
+      "destination_question": "B examines existing owners and consumers and determines warranted requirements, conditional use or nonadoption",
+      "verification": "Do not describe an unperformed trial, conceptual mechanism or public publication as operative assimilation Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    },
+    {
+      "id": "DOC-07",
+      "topic": "Evidence, limits and status navigation",
+      "audience": "Independent reviewers and future researchers",
+      "content": "Provide direct routes to exact source versions, inspected passages, complete candidate histories, negative/unresolved edges and original computations. Explain UNKNOWN versus INAPPLICABLE and examined versus not yet examined. Route readers to the complete focused correction ledger and inherited-evidence registers, preserving before/after records and the difference between candidate, source observation, receiving occurrence and comparative benefit.",
+      "support": [
+        "DSR-P03",
+        "DSR-P09",
+        "VIS-P07",
+        "VIS-P10",
+        "VIS-P12",
+        "KM-P01",
+        "VIS-P03"
+      ],
+      "current_status": "Prepared original research records with explicit primary-access restrictions",
+      "proposed_disposition": "PROVIDE_COMPLETE_PUBLIC_EVIDENCE_ROUTES_WITH_LIMITS",
+      "destination_question": "B confirms the maintained scientific-data and reading contract for the selected edition",
+      "verification": "Execute permitted study and validator instructions from the delivered extraction; inspect that omitted private metadata does not remove scientific meaning Receive the affected v3 operation/evidence distinctions in scientific/continuation/report.md and record-changes.json.",
+      "focused_continuation_state": "D findings received; author correction returned for affected receiving; no terminal qualification or destination delivery"
+    }
+  ],
+  "no_change_policy": "No current documentation surface was inspected for this A3 disposition set; no blanket NO_CHANGE is asserted. B may substantiate a surface-specific no-update judgment without settling publication or operative duties.",
+  "continuation": "A3-F01/A3-F02 propagated at content level; seven dispositions retained. No current-owner or native-effect assertion added."
+}

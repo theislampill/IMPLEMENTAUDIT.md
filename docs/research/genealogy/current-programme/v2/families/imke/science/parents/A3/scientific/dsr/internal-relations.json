@@ -1,0 +1,446 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "coverage_scope": "Typed material internal directions selected through the actual mechanisms and tensions; no all-pairs within-discipline completeness claim. Unlisted internal pairs are unexamined, not negative."
+  },
+  "relations": [
+    {
+      "relation_id": "DSR-R01",
+      "from": "DSR-P01",
+      "to": "DSR-P02",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Unmet purpose constraint or stakeholder outcome",
+      "receiving_operation": "Use the failure to propose a better problem frame, retaining the old failure",
+      "guard": "The outcome reveals a missing or mistaken premise",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Unmet purpose constraint or stakeholder outcome",
+      "premises_still_required": "Evidence for the revised frame and affected stakeholder goals",
+      "support": [
+        "DSR-S02",
+        "DSR-S16",
+        "DSR-W02"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P02→P01 separately material via R02."
+    },
+    {
+      "relation_id": "DSR-R02",
+      "from": "DSR-P02",
+      "to": "DSR-P01",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Evidence-backed changed problem/constraint",
+      "receiving_operation": "Revise the scope and relevant fitness criterion; do not change the old result",
+      "guard": "New frame changes what use is for",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Evidence-backed changed problem/constraint",
+      "premises_still_required": "Observation of the artifact under revised conditions",
+      "support": [
+        "DSR-S03",
+        "DSR-S04",
+        "DSR-W06"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P01→P02 is R01; neither proves the other predicate."
+    },
+    {
+      "relation_id": "DSR-R03",
+      "from": "DSR-P02",
+      "to": "DSR-P08",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Previously hidden case partition or constraint",
+      "receiving_operation": "Generate a configuration excluded by the old problem representation",
+      "guard": "The new distinction changes feasible candidates",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Previously hidden case partition or constraint",
+      "premises_still_required": "Working component mechanisms and realization cost",
+      "support": [
+        "DSR-S04",
+        "DSR-W01"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P08→P02 is separately material via R04."
+    },
+    {
+      "relation_id": "DSR-R04",
+      "from": "DSR-P08",
+      "to": "DSR-P02",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Candidate consequence or failed combination",
+      "receiving_operation": "Use the concrete consequence to test the adequacy of the frame",
+      "guard": "Construction produces information unavailable from the old description",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Candidate consequence or failed combination",
+      "premises_still_required": "Interpretation and purpose legitimacy",
+      "support": [
+        "DSR-S03",
+        "DSR-S04"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "Reverse R03 changes search, not the truth of the frame."
+    },
+    {
+      "relation_id": "DSR-R05",
+      "from": "DSR-P03",
+      "to": "DSR-P05",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Typed claim and material rival explanation",
+      "receiving_operation": "Choose a study that can discriminate that claim rather than a weaker one",
+      "guard": "Rivals differ on an observable consequence",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Typed claim and material rival explanation",
+      "premises_still_required": "Valid instrument and comparison opportunity",
+      "support": [
+        "DSR-S05",
+        "DSR-S11",
+        "DSR-W03"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P05→P03 separately material via R06."
+    },
+    {
+      "relation_id": "DSR-R06",
+      "from": "DSR-P05",
+      "to": "DSR-P03",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Episode result plus method-specific limit",
+      "receiving_operation": "Narrow or strengthen the particular claim supported by evidence",
+      "guard": "A real analytical or empirical episode has occurred",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Episode result plus method-specific limit",
+      "premises_still_required": "Rival coverage and target correspondence",
+      "support": [
+        "DSR-S11",
+        "DSR-W03"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P03→P05 R05 supplies a question, not findings."
+    },
+    {
+      "relation_id": "DSR-R07",
+      "from": "DSR-P04",
+      "to": "DSR-P08",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Conditional component prescription and blocking condition",
+      "receiving_operation": "Recombine only compatible mechanisms or adapt the receiving configuration",
+      "guard": "The source rule supplies a usable partial design",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Conditional component prescription and blocking condition",
+      "premises_still_required": "Compatibility, contextual fit and total cost",
+      "support": [
+        "DSR-S17",
+        "DSR-W01"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P08→P04 separately material via R08."
+    },
+    {
+      "relation_id": "DSR-R08",
+      "from": "DSR-P08",
+      "to": "DSR-P04",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Evaluated successful/failed variant and context",
+      "receiving_operation": "Refine the conditional rule or identify its counterindication",
+      "guard": "Candidate results change the rule's scope",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Evaluated successful/failed variant and context",
+      "premises_still_required": "Evidence adequate for generalization beyond the variant",
+      "support": [
+        "DSR-S17",
+        "DSR-W07"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "Reverse R07 guides a candidate but does not validate it."
+    },
+    {
+      "relation_id": "DSR-R09",
+      "from": "DSR-P06",
+      "to": "DSR-P04",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Joint artifact/practice change and local lesson",
+      "receiving_operation": "Extract a scoped prescription preserving essential contextual contributions",
+      "guard": "A real intervention trace exists",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Joint artifact/practice change and local lesson",
+      "premises_still_required": "Transfer evidence and receiver capability",
+      "support": [
+        "DSR-S10"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P04→P06 can supply an initial intervention idea, but local practice response remains required."
+    },
+    {
+      "relation_id": "DSR-R10",
+      "from": "DSR-P06",
+      "to": "DSR-P03",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Observed cointerventions and contextual dependence",
+      "receiving_operation": "Prevent an isolated artifact-cause inference from a joint outcome",
+      "guard": "Multiple changes plausibly affect the same outcome",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Observed cointerventions and contextual dependence",
+      "premises_still_required": "Discriminating evidence if causal isolation is wanted",
+      "support": [
+        "DSR-S10",
+        "DSR-W03"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P03→P06 limits the reported claim; it does not cause reciprocal shaping."
+    },
+    {
+      "relation_id": "DSR-R11",
+      "from": "DSR-P07",
+      "to": "DSR-P08",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Known alternatives and the unresolved knowledge delta",
+      "receiving_operation": "Search for a materially different construction instead of renaming an existing one",
+      "guard": "Prior art changes the feasible or valuable search direction",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Known alternatives and the unresolved knowledge delta",
+      "premises_still_required": "Actual constructive mechanism and evaluation",
+      "support": [
+        "DSR-S12"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P08→P07 supplies a candidate difference but prior-art comparison remains."
+    },
+    {
+      "relation_id": "DSR-R12",
+      "from": "DSR-P09",
+      "to": "DSR-P04",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Recoverable rationale, source conditions and failed variants",
+      "receiving_operation": "Receiver checks what must be preserved or adapted",
+      "guard": "A real receiving use can access and understand the rationale",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Recoverable rationale, source conditions and failed variants",
+      "premises_still_required": "Skill, contextual correspondence and evidence of receiving use",
+      "support": [
+        "DSR-S18",
+        "DSR-S17"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P04→P09 specifies which context information matters; no need for exhaustive records."
+    },
+    {
+      "relation_id": "DSR-R13",
+      "from": "DSR-P10",
+      "to": "DSR-P05",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Prioritized decision-changing uncertainty and cost bounds",
+      "receiving_operation": "Select or narrow the next evaluation episode",
+      "guard": "The minimum evidence requirement is not removed by cost preference",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Prioritized decision-changing uncertainty and cost bounds",
+      "premises_still_required": "Instrument validity and actual discriminating result",
+      "support": [
+        "DSR-S11",
+        "DSR-S19",
+        "DSR-W05"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P05→P10 supplies residual uncertainty and episode costs; allocation still separate."
+    },
+    {
+      "relation_id": "DSR-R14",
+      "from": "DSR-P10",
+      "to": "DSR-P08",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Sufficiency/cost stopping rationale",
+      "receiving_operation": "Stop search or choose the cheaper adequate construction",
+      "guard": "Further expected gain is bounded below its burden",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Sufficiency/cost stopping rationale",
+      "premises_still_required": "Accuracy of cost/consequence bounds",
+      "support": [
+        "DSR-S01",
+        "DSR-W05"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P08→P10 supplies observed search costs and unresolved alternatives."
+    },
+    {
+      "relation_id": "DSR-R15",
+      "from": "DSR-P03",
+      "to": "DSR-P11",
+      "status": "MATERIAL_RELATION",
+      "type": "CONDITIONAL_INFORMATION_OR_CONSTRUCTION_TRANSFER",
+      "source_output": "Capability-versus-scaffold distinction and evaluator-dependence question",
+      "receiving_operation": "Specify what actual trial is needed before asserting AI improvement",
+      "guard": "An AI capability claim is made",
+      "nontrigger": "No change to the receiving question when the stated guard is absent.",
+      "premises_supplied": "Capability-versus-scaffold distinction and evaluator-dependence question",
+      "premises_still_required": "Implemented generator/evaluator and external trial evidence",
+      "support": [
+        "DSR-S20"
+      ],
+      "bearer_alignment": "The source contributes a typed partial input; the receiver's full predicate is evaluated separately.",
+      "consequence": "Receiver can alter a construction, comparison or claim boundary using this input.",
+      "cost": "Use only detail needed for this operation; acquisition and interpretation cost can defeat benefit.",
+      "authority_currentness": "Versioned scientific input; no operational authority conferred.",
+      "reverse_assessment": "P11→P03 supplies a concrete frontier case, not evidence that capability exists."
+    }
+  ],
+  "tensions": [
+    {
+      "issue": "Artifact-centered versus ensemble bearer",
+      "positions": [
+        "DSR-S06",
+        "DSR-S10"
+      ],
+      "resolution": "Specify which bearer is evaluated; do not pretend earlier artifact research ignored all context."
+    },
+    {
+      "issue": "Broad design theory versus precise knowledge products",
+      "positions": [
+        "DSR-S08",
+        "DSR-S12",
+        "DSR-S15"
+      ],
+      "resolution": "Preserve the terminology dispute and report actual constructs, mechanisms and evidence."
+    },
+    {
+      "issue": "Reflection versus accountability",
+      "positions": [
+        "DSR-S03",
+        "DSR-S04",
+        "DSR-S18"
+      ],
+      "resolution": "New learning can revise a frame while old failures remain true."
+    },
+    {
+      "issue": "Controlled versus situated evaluation",
+      "positions": [
+        "DSR-S10",
+        "DSR-S11"
+      ],
+      "resolution": "Choose by question; neither setting automatically supplies the other's validity."
+    },
+    {
+      "issue": "Legitimate retrospective scientific analysis versus retrospective overlay",
+      "positions": [
+        "DSR-S09",
+        "DSR-S18"
+      ],
+      "resolution": "Analysis after practice is possible; invented chronology, absent theoretical/evidential work and false method efficacy are not repaired by labels."
+    },
+    {
+      "issue": "Sufficient cheap work versus original research contribution",
+      "positions": [
+        "DSR-S01",
+        "DSR-S12"
+      ],
+      "resolution": "Usefulness and novelty have separate criteria; either may justify work under a different purpose."
+    }
+  ],
+  "configurations": [
+    {
+      "configuration_id": "DSR-K01",
+      "name": "Conditional routing from contextual design knowledge",
+      "parents": [
+        "DSR-P01",
+        "DSR-P02",
+        "DSR-P04",
+        "DSR-P08",
+        "DSR-P05"
+      ],
+      "scientific_status": "USEFUL_ANALYTICAL_CONFIGURATION; NO_NEW_CANONICAL_PROPERTY",
+      "joint_bearer": "Two procedures plus a type-sensitive selector and cost model.",
+      "claim": "Within W01's model the joint construction meets the delay and error constraints when uniform and enumerated type-blind policies do not.",
+      "operative_relationship": "Case distinction controls which procedure is applied; composition changes the attainable outcome vector.",
+      "witness": "DSR-W01",
+      "nontrigger": "DSR-W05",
+      "derivation": "90 fast routine actions +10 careful ambiguous actions + routing and setup costs produce time255 and expected misses1.1.",
+      "subsumption": "The result is an instance of P08 constrained recombination with P04 contextual prescriptions and P01 scoped fitness. No distinct field-level property or original scientific novelty is admitted.",
+      "removal_substitution": [
+        {
+          "element": "P02 framing",
+          "result": "Not universally necessary: the case distinction could be supplied directly rather than discovered by reframing."
+        },
+        {
+          "element": "P04 prior knowledge",
+          "result": "Not universally necessary: component properties could be freshly measured."
+        },
+        {
+          "element": "P08 search",
+          "result": "Not universally necessary: the final configuration could already be known."
+        },
+        {
+          "element": "case-sensitive selection",
+          "result": "Necessary for this witness's improvement over the specified type-blind family; an alternative unmodeled mechanism could also succeed."
+        },
+        {
+          "element": "perfect classifier",
+          "result": "Can be weakened to a bounded false-negative rate in the stated model; empirical recognition ability remains unestablished."
+        },
+        {
+          "element": "P05 enumeration",
+          "result": "Useful certificate, replaceable by an equivalent analytical proof."
+        }
+      ],
+      "arity": "Mechanistically joint, but no claim that three disciplines or all listed scientific properties are necessary.",
+      "rival_explanations": [
+        "Labels are explicitly available to all policies; no hidden-information advantage.",
+        "Uniform alternatives are deliberately mechanism ablations; no general method superiority is claimed.",
+        "Costs include setup; additional unmeasured real-world costs remain outside the model.",
+        "Expected outcomes do not guarantee every realization."
+      ],
+      "reopen": "Actual classification, changed prevalence, maintenance cost or a simpler successful mechanism."
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "status": "EXECUTED",
+  "date": "2026-12-06",
+  "scope": "Constructed finite analytical witnesses only",
+  "method": "Python standard library exact Fraction arithmetic and enumeration; no stochastic simulation or human/model measurement",
+  "baseline_fairness": "Information, truth labels and decision rules held fixed except where the case explicitly demonstrates omitted information. Representation-use performance is UNKNOWN.",
+  "cases": [
+    {
+      "id": "VIS-X01",
+      "kind": "EXECUTED_FINITE_ARITHMETIC",
+      "title": "Accurate values, changed geometric message",
+      "properties": [
+        "VIS-P01",
+        "VIS-P03",
+        "VIS-P08"
+      ],
+      "inputs": {
+        "values": [
+          98,
+          100
+        ],
+        "baselines": [
+          0,
+          97
+        ]
+      },
+      "question": "Does preserving numeric labels preserve the ratio represented by bar lengths?",
+      "comparator": "Same two values and labels; only baseline differs.",
+      "observed": {
+        "bar_length_ratios": {
+          "0": {
+            "exact": "50/49",
+            "decimal": 1.0204081632653061
+          },
+          "97": {
+            "exact": "3",
+            "decimal": 3.0
+          }
+        },
+        "numeric_ratio": {
+          "exact": "50/49",
+          "decimal": 1.0204081632653061
+        }
+      },
+      "warranted": "Numeric identity does not entail identical proportional length encoding.",
+      "not_warranted": "No reader deception, confidence change or decision harm was measured. Zoom may be appropriate for an absolute-difference task.",
+      "pass_condition": "For a proportional magnitude claim, the length mapping preserves the intended zero and ratio.",
+      "assessment": "COUNTEREXAMPLE to numeric-accuracy sufficiency; human effect UNKNOWN",
+      "cheaper_sufficient_alternative": "Text: value rose from 98 to 100, an increase of 2 (about 2.04%).",
+      "cost_observation": "No construction/reading/maintenance times measured."
+    },
+    {
+      "id": "VIS-X02",
+      "kind": "EXECUTED_EXHAUSTIVE_FINITE_ENUMERATION",
+      "title": "Same marginals, different joint decision",
+      "properties": [
+        "VIS-P02",
+        "VIS-P06",
+        "VIS-P07"
+      ],
+      "inputs": {
+        "equally_weighted_joint_worlds": {
+          "aligned": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "opposed": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "decision_threshold": "3/4"
+      },
+      "question": "Can marginal means or marginal intervals determine P(A>B)?",
+      "comparator": "Both worlds have the same marginal values and means; only dependence differs.",
+      "observed": {
+        "aligned": {
+          "A_marginal": [
+            1,
+            3
+          ],
+          "B_marginal": [
+            0,
+            2
+          ],
+          "A_mean": {
+            "exact": "2",
+            "decimal": 2.0
+          },
+          "B_mean": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "P_A_greater_B": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "choose_A_if_probability_at_least_three_quarters": true
+        },
+        "opposed": {
+          "A_marginal": [
+            1,
+            3
+          ],
+          "B_marginal": [
+            0,
+            2
+          ],
+          "A_mean": {
+            "exact": "2",
+            "decimal": 2.0
+          },
+          "B_mean": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "P_A_greater_B": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "choose_A_if_probability_at_least_three_quarters": false
+        }
+      },
+      "warranted": "No representation exposing only these marginals can identify the required joint probability in both worlds. Joint information is a necessary input for this decision.",
+      "not_warranted": "This proves information insufficiency, not that animation or any chart improves real choices. It is not a replication of HOP.",
+      "pass_condition": "The task-relevant joint relation is supplied or the answer is explicitly underdetermined.",
+      "assessment": "FAIL for universal marginal sufficiency; PASS for finite enumeration; receiver-use UNKNOWN",
+      "cheaper_sufficient_alternative": "Two-row joint table or explicit probabilities; synchronized outcome displays are candidates only.",
+      "cost_observation": "Extra uncertainty displays earn no value unless decision-relevant information is added and usable."
+    },
+    {
+      "id": "VIS-X03",
+      "kind": "EXECUTED_EXHAUSTIVE_TRUTH_TABLE",
+      "title": "Response change is not deception harm",
+      "properties": [
+        "VIS-P07",
+        "VIS-P10"
+      ],
+      "inputs": {
+        "response_alphabet": [
+          0,
+          1
+        ],
+        "true_answer": 1
+      },
+      "question": "Does an any-answer-change metric identify increased error?",
+      "comparator": "Same binary truth for both presentation conditions.",
+      "observed": [
+        {
+          "truth": 1,
+          "faithful_response": 0,
+          "distorted_response": 0,
+          "any_change_flag": 0,
+          "introduced_error": 0,
+          "corrected_error": 0,
+          "faithful_error": 1,
+          "distorted_error": 1
+        },
+        {
+          "truth": 1,
+          "faithful_response": 0,
+          "distorted_response": 1,
+          "any_change_flag": 1,
+          "introduced_error": 0,
+          "corrected_error": 1,
+          "faithful_error": 1,
+          "distorted_error": 0
+        },
+        {
+          "truth": 1,
+          "faithful_response": 1,
+          "distorted_response": 0,
+          "any_change_flag": 1,
+          "introduced_error": 1,
+          "corrected_error": 0,
+          "faithful_error": 0,
+          "distorted_error": 1
+        },
+        {
+          "truth": 1,
+          "faithful_response": 1,
+          "distorted_response": 1,
+          "any_change_flag": 0,
+          "introduced_error": 0,
+          "corrected_error": 0,
+          "faithful_error": 0,
+          "distorted_error": 0
+        }
+      ],
+      "warranted": "The any-change instrument flags both introduced error and corrected error. The instrument is insufficient to identify the direction of harm.",
+      "not_warranted": "No published result is recalculated. No claim that the 2025 study actually contains any specific number of false positives.",
+      "pass_condition": "Use truth-sensitive paired outcomes and report baseline error; for action claims evaluate action correctness.",
+      "assessment": "COUNTEREXAMPLE to metric sufficiency; observed VLM effect UNKNOWN",
+      "cheaper_sufficient_alternative": "Truth-sensitive scoring can be added without a larger visual interface.",
+      "cost_observation": "Ground-truth adjudication has a cost not measured here."
+    },
+    {
+      "id": "VIS-X04",
+      "kind": "EXECUTED_FINITE_RELATIONAL_JOIN",
+      "title": "Composed dependency and time exposes contradiction",
+      "properties": [
+        "VIS-P01",
+        "VIS-P02",
+        "VIS-P04",
+        "VIS-P11"
+      ],
+      "inputs": {
+        "relation": "must_complete_before",
+        "edges": [
+          [
+            "Foundations",
+            "Advanced"
+          ]
+        ],
+        "time": {
+          "Foundations": 2,
+          "Advanced": 1
+        }
+      },
+      "question": "Is a prerequisite scheduled before the dependent event?",
+      "comparator": "A graph with time-position encoding and a keyed two-column join expose the same complete facts and predicate.",
+      "observed": {
+        "violations": [
+          {
+            "prerequisite": "Foundations",
+            "dependent": "Advanced",
+            "prerequisite_time": 2,
+            "dependent_time": 1
+          }
+        ]
+      },
+      "warranted": "Combining these two relations creates a mechanically decidable inconsistency witness.",
+      "not_warranted": "No speed/noticeability benefit; no original scientific novelty. Mackinlay section7 already presents this constructive configuration.",
+      "pass_condition": "Semantics really require strict earlier completion; time indices and identities match.",
+      "adverse": "If edges merely mean useful_background or the course permits concurrent enrollment, the same topology/time is not a violation.",
+      "assessment": "FAIL for schedule consistency under strict semantics; INAPPLICABLE under useful-background semantics",
+      "cheaper_sufficient_alternative": "One joined table row or a direct source statement is sufficient at this scale.",
+      "cost_observation": "Table/graph authoring and search costs not measured."
+    },
+    {
+      "id": "VIS-X05",
+      "kind": "EXECUTED_FINITE_FILTER_RECONSTRUCTION",
+      "title": "A recoverable view can reveal selective evidence",
+      "properties": [
+        "VIS-P05",
+        "VIS-P08",
+        "VIS-P12"
+      ],
+      "inputs": {
+        "raw": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          },
+          {
+            "id": "c",
+            "runtime": 2.0,
+            "outcome": "failure"
+          }
+        ],
+        "filter": "runtime < 1"
+      },
+      "question": "Does an accurate selected view warrant a claim about all observations?",
+      "comparator": "Same underlying rows; selected-view summary versus source plus explicit filter state.",
+      "observed": {
+        "selected_ids": [
+          "a",
+          "b"
+        ],
+        "selected_failure_rate": {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        "all_failure_rate": {
+          "exact": "1/3",
+          "decimal": 0.3333333333333333
+        }
+      },
+      "warranted": "The selected view is correct for its selection but does not warrant the unrestricted claim. Source plus filter permits exact reconstruction.",
+      "not_warranted": "A reconstructible view may still use erroneous raw data or a bad question. No real successor trial or transfer gain occurred.",
+      "pass_condition": "Claim scope matches selection; receiver can see material filtering and missingness.",
+      "assessment": "FAIL for unrestricted zero-failure claim; PASS for reconstruction in this finite dataset",
+      "cheaper_sufficient_alternative": "Compact text stating the filter and counts, with source rows, may be sufficient; no clickstream archive required.",
+      "cost_observation": "No storage/access/training cost measured; retaining every action is not justified by this example."
+    },
+    {
+      "id": "VIS-X06",
+      "kind": "EXECUTED_SCALAR_COMPARISON",
+      "title": "Plain text is logically sufficient for a simple decision",
+      "properties": [
+        "VIS-P02",
+        "VIS-P03",
+        "VIS-P05",
+        "VIS-P07"
+      ],
+      "inputs": {
+        "value": 3,
+        "threshold": 5,
+        "rule": "value < threshold"
+      },
+      "question": "Is the value below the specified threshold?",
+      "comparator": "Text, table and chart expose identical exact value, unit and rule.",
+      "observed": {
+        "answer": true
+      },
+      "warranted": "A short literal statement contains all information required by this finite task. Extra representation is not logically necessary.",
+      "not_warranted": "No measured usability, preference or cost ranking among representations.",
+      "pass_condition": "No hidden distribution, missing data or other task-relevant dimension.",
+      "assessment": "NONTRIGGER for added exploration; baseline sufficiency PASS",
+      "cheaper_sufficient_alternative": "Value 3 is below threshold 5.",
+      "cost_observation": "If any new representation adds positive construction/maintenance cost without a measured benefit, net-benefit justification remains absent."
+    }
+  ],
+  "revision_trigger": "Reevaluate on changed semantics, payoff, missingness, reader operations, dataset or assessment instrument."
+}

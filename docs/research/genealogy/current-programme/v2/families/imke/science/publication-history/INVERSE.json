@@ -1,0 +1,300 @@
+{
+  "schema": "IMKE-public-original-inverse/1",
+  "edition_id": "IMKE-S-PUBLIC-RECOVERY-20261207-R1",
+  "original_manifest": {
+    "stored_path": "publication-history/original/PUBLIC-MANIFEST.json",
+    "sha256": "4ce8bd3689ca82f980369c6665655a845fc32d3410cffbd348dffe8108a10086"
+  },
+  "current_manifest": "PUBLIC-MANIFEST.json",
+  "original_files": 894,
+  "original_bytes": 407651157,
+  "operation_scope": "Restore complete original public bytes, including historical defects; private originals remain withheld",
+  "changed_original_members": [
+    {
+      "path": "PUBLIC-CORRESPONDENCE.json",
+      "kind": "original_copy",
+      "original_sha256": "318f5c2aa6bad786ccb48b1c9961514f45e95566f6a30fb30117548baf492838",
+      "current_sha256": "538c1f6da1796fc926be727745ec65481c5ef00f7b2e19dc3391953959a3f85b",
+      "stored_original": "publication-history/original/PUBLIC-CORRESPONDENCE.json"
+    },
+    {
+      "path": "PUBLIC-MANIFEST.json",
+      "kind": "original_copy",
+      "original_sha256": "4ce8bd3689ca82f980369c6665655a845fc32d3410cffbd348dffe8108a10086",
+      "identity_scope": "Current self-excluded manifest identity is supplied by the external current receipt; all declared current payloads are verified before inversion",
+      "stored_original": "publication-history/original/PUBLIC-MANIFEST.json"
+    },
+    {
+      "path": "PUBLIC-PROJECTION-VERIFICATION.json",
+      "kind": "original_copy",
+      "original_sha256": "76bfc8f643d78e862008df3538c7e457058548736b2e45a35e148b049dd3c3f3",
+      "current_sha256": "51168be02d7ce71ecb07b786599f7d6038d30d96c49cae21e9ff944be07b5bca",
+      "stored_original": "publication-history/original/PUBLIC-PROJECTION-VERIFICATION.json"
+    },
+    {
+      "path": "README.md",
+      "kind": "original_copy",
+      "original_sha256": "2a7990b31acac25cf98687fb75ad20465aaa2af26662098c74ae991460952de9",
+      "current_sha256": "dfb993c607b49cebe2951c46143f67d17191640e9c7151a31a419bb27db9c225",
+      "stored_original": "publication-history/original/README.md"
+    },
+    {
+      "path": "parents/A2/A2-Public-Scientific-Edition.md",
+      "kind": "text",
+      "original_sha256": "a0c2fd60783b7ffa17af3e785b87f34822f2939dc8ffddb21d16472462f06996",
+      "current_sha256": "7cf0008ebfd7073103fa646a716368a61b3c42ec4c03c20581c15220c6f49e29",
+      "operations": [
+        {
+          "before": "Finding-by-finding author dispositions are in `data/convergence-dispositions.json`. Exact private handback is `REVIEW-STATUS.md`; complete preservation is `ACCESS-LIMITS.md#prior-subject-and-review-evidence`. For the new calculation only, use `python reproduce.py --fca-actions-only`. The prior runners remain available for justified future use and were not run for this correction.",
+          "after": "Finding-by-finding author dispositions are in `data/convergence-dispositions.json`. Public receiving status is in `REVIEW-STATUS.md`; availability of the withheld exact private handback and preservation records is explained in `ACCESS-LIMITS.md#prior-subject-and-review-evidence`. For the new calculation only, use `python reproduce.py --fca-actions-only`. The prior runners remain available for justified future use and were not run for this correction.",
+          "count": 1
+        },
+        {
+          "before": "**Scientific claim status.** V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "**Scientific claim status at author freeze (6 December 2026).** V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06",
+          "count": 10
+        },
+        {
+          "before": "All records remain target-neutral preparation. Both v3 independent functions completed; both existing functions must receive affected v4 science on the same core. No maintained-documentation/native consumer assessment, adoption, implementation, publication or NO_CHANGE finding is asserted.",
+          "after": "The scientific-status field in each row records the v4 author freeze of 6 December 2026. At that freeze, both v3 judgments were complete and the two affected v4 terminal judgments were pending. The subsequently completed v4 qualification and current publication-receiving state are recorded separately in [A/RECEIVING.md](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/imke/v1/RECEIVING.md). These rows remain documentation intakes: scientific qualification does not establish that a maintained explanation was assessed, changed or delivered.\n\nThe original introduction and all other intake/delivery fields below are preserved as the 6 December 2026 author snapshot. They do not report the current delivery state.\n\n**Historical author introduction:** All records remain target-neutral preparation. Both v3 independent functions completed; both existing functions must receive affected v4 science on the same core. No maintained-documentation/native consumer assessment, adoption, implementation, publication or NO_CHANGE finding is asserted.",
+          "count": 1
+        },
+        {
+          "before": "",
+          "after": "# A2 editorial publication successor\n\n**Edition:** `IMKE-A2-PUBLIC-RECOVERY-20261207-ED01-ED02-R1`. **Prepared:** 7 December 2026. This new editorial edition preserves the qualified A2 v4 science. The original prelude and all author/review/delivery statements in preserved scientific chapters below describe their original dated subjects. Both v4 terminal scientific judgments subsequently completed on the unchanged qualified core. The corrected chapter-21 field states the 6 December author freeze; it is not a live publication-status field. [Current scientific/publication receiving](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/imke/v1/RECEIVING.md) separates qualification, editorial receiving, SCI, DOC and OPERATIVE. See [the complete historical scope and recovery account](../../PUBLICATION-HISTORY.md).\n\n## Preserved author prelude and scientific chapters\n\n",
+          "count": 1,
+          "position": "prefix"
+        }
+      ]
+    },
+    {
+      "path": "parents/A2/ACCESS-LIMITS.md",
+      "kind": "original_copy",
+      "original_sha256": "73f193359789b9831603e733a57719cbecc179b2b20fd831f7d080203dd244fe",
+      "current_sha256": "7f6a49da65ef6a853215052100de9f48bb2ac81406178a1d07e41a67b3a0a1c6",
+      "stored_original": "publication-history/original/parents/A2/ACCESS-LIMITS.md"
+    },
+    {
+      "path": "parents/A2/EDITION-STATUS.json",
+      "kind": "original_copy",
+      "original_sha256": "64b541fd01db8d5a38b2d5582ec475c253b3d5b70a7e142be78b83aa673903f7",
+      "current_sha256": "170e6c1eaf212bdade8818129ed7df6867d0cd31492cec372b7a35d81ef00c2c",
+      "stored_original": "publication-history/original/parents/A2/EDITION-STATUS.json"
+    },
+    {
+      "path": "parents/A2/PUBLIC-MANIFEST.json",
+      "kind": "original_copy",
+      "original_sha256": "b4d1501369a9ea952306a70974a34314d7bd971aef82707b3d3e88052e81dad8",
+      "current_sha256": "036745bb62fdced1a30fdb5e9e7cf0dc6a74e7ac6d6c5fac1efc9aa1218dfc79",
+      "stored_original": "publication-history/original/parents/A2/PUBLIC-MANIFEST.json"
+    },
+    {
+      "path": "parents/A2/README.md",
+      "kind": "original_copy",
+      "original_sha256": "6a69950d38ba6cdfa88e2d4a02423d3dcff157bd63b8a60df68871624825d617",
+      "current_sha256": "17f29b8c62e187f6cf3b3577ccb702b125cbc90151d8cd11df996202e8fa23a2",
+      "stored_original": "publication-history/original/parents/A2/README.md"
+    },
+    {
+      "path": "parents/A2/REVIEW-STATUS.md",
+      "kind": "original_copy",
+      "original_sha256": "b3c5507ea7837b568e133b937c3e515f3adeaa3b6ea59528d4028a89b0088dbb",
+      "current_sha256": "81c10b733409e5b40993592eee3fc9f20f490ad97b1f8bc4fbff3fe7c83152c6",
+      "stored_original": "publication-history/original/parents/A2/REVIEW-STATUS.md"
+    },
+    {
+      "path": "parents/A2/data/composition-model.json",
+      "kind": "json_fields",
+      "original_sha256": "874880aa4566608995d026159198c19350ec4ab8c8b574707a5238b6347e3904",
+      "current_sha256": "81ce1f6130b6252b2ce0d5602bbd49bb2e59f8f9b9d3f95d318356695386f6be",
+      "operations": [
+        {
+          "pointer": "/input_receipts/1/sha256",
+          "before": "0c169cd4e1e3227dd7238fcf2703d2ff233cec3f37201defc83074366c2dd32c",
+          "after": "0f675b4fd7c1f781723a2aa69b62abc66b456bb3fb936ddb190a05c70a2d4b44",
+          "meaning": "Current input-byte receipt only; all scientific operands, modeled values, results and historical receipts remain exact."
+        }
+      ]
+    },
+    {
+      "path": "parents/A2/data/documentation-dispositions.json",
+      "kind": "json_fields",
+      "original_sha256": "e2acc792d1d1e57f93ffed19df1992b931becc859be50ead691ca74f1feac497",
+      "current_sha256": "fade6c2c8e3d44516affc80dd46453eebc8eda72331d4d60e3d02c29d412acb6",
+      "operations": [
+        {
+          "pointer": "/dispositions/0/scientific_claim_status",
+          "stable_id": "DOC-A2-01",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/1/scientific_claim_status",
+          "stable_id": "DOC-A2-02",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/2/scientific_claim_status",
+          "stable_id": "DOC-A2-03",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/3/scientific_claim_status",
+          "stable_id": "DOC-A2-04",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/4/scientific_claim_status",
+          "stable_id": "DOC-A2-05",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/5/scientific_claim_status",
+          "stable_id": "DOC-A2-06",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/6/scientific_claim_status",
+          "stable_id": "DOC-A2-07",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/7/scientific_claim_status",
+          "stable_id": "DOC-A2-08",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/8/scientific_claim_status",
+          "stable_id": "DOC-A2-09",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        },
+        {
+          "pointer": "/dispositions/9/scientific_claim_status",
+          "stable_id": "DOC-A2-10",
+          "before": "V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06"
+        }
+      ]
+    },
+    {
+      "path": "parents/A2/data/relations.json",
+      "kind": "json_fields",
+      "original_sha256": "0c169cd4e1e3227dd7238fcf2703d2ff233cec3f37201defc83074366c2dd32c",
+      "current_sha256": "0f675b4fd7c1f781723a2aa69b62abc66b456bb3fb936ddb190a05c70a2d4b44",
+      "operations": [
+        {
+          "pointer": "/directions/63/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-01",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/64/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/65/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-03",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/66/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-04",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/67/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-05",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/68/assessment_history/0/scope",
+          "stable_id": "CMP-02=>FCA-06",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/700/assessment_history/0/scope",
+          "stable_id": "FCA-01=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/740/assessment_history/0/scope",
+          "stable_id": "FCA-02=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/780/assessment_history/0/scope",
+          "stable_id": "FCA-03=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/820/assessment_history/0/scope",
+          "stable_id": "FCA-04=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/860/assessment_history/0/scope",
+          "stable_id": "FCA-05=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        },
+        {
+          "pointer": "/directions/900/assessment_history/0/scope",
+          "stable_id": "FCA-06=>CMP-02",
+          "before": "Exact predecessor record and rationale preserved in ACCESS-LIMITS.md#prior-subject-and-review-evidence.",
+          "after": "Exact predecessor record and rationale are preserved privately; their availability is described in ACCESS-LIMITS.md#prior-subject-and-review-evidence."
+        }
+      ]
+    },
+    {
+      "path": "parents/A2/reports/16-Bounded-FCA-Action-Convergence.md",
+      "kind": "text",
+      "original_sha256": "b3fed91861f070e2b45bcc4faec2835f157c0c57af9899c8d52b560ae3e7156c",
+      "current_sha256": "dd1a1fc79c0a7a160880044f68da2c74524ec5da496ee55c71244062b50781d8",
+      "operations": [
+        {
+          "before": "Finding-by-finding author dispositions are in `data/convergence-dispositions.json`. Exact private handback is `REVIEW-STATUS.md`; complete preservation is `ACCESS-LIMITS.md#prior-subject-and-review-evidence`. For the new calculation only, use `python reproduce.py --fca-actions-only`. The prior runners remain available for justified future use and were not run for this correction.",
+          "after": "Finding-by-finding author dispositions are in `data/convergence-dispositions.json`. Public receiving status is in `REVIEW-STATUS.md`; availability of the withheld exact private handback and preservation records is explained in `ACCESS-LIMITS.md#prior-subject-and-review-evidence`. For the new calculation only, use `python reproduce.py --fca-actions-only`. The prior runners remain available for justified future use and were not run for this correction.",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "path": "parents/A2/reports/21-Documentation-Intake.md",
+      "kind": "text",
+      "original_sha256": "b7b4dfe5e8e557277689276da88b090e5460a89e0bf6f64b63e2c40c418cd846",
+      "current_sha256": "875248411c813a158f571ad8d69e84245151c982bdbf2c357e4dec577d050b94",
+      "operations": [
+        {
+          "before": "**Scientific claim status.** V3_AUTHOR_RECEIVING_COMPLETE_BOTH_AFFECTED_TERMINAL_JUDGMENTS_PENDING",
+          "after": "**Scientific claim status at author freeze (6 December 2026).** V3_JUDGMENTS_COMPLETED_V4_AFFECTED_RECEIVING_PENDING_AT_AUTHOR_FREEZE_2026_12_06",
+          "count": 10
+        },
+        {
+          "before": "All records remain target-neutral preparation. Both v3 independent functions completed; both existing functions must receive affected v4 science on the same core. No maintained-documentation/native consumer assessment, adoption, implementation, publication or NO_CHANGE finding is asserted.",
+          "after": "The scientific-status field in each row records the v4 author freeze of 6 December 2026. At that freeze, both v3 judgments were complete and the two affected v4 terminal judgments were pending. The subsequently completed v4 qualification and current publication-receiving state are recorded separately in [A/RECEIVING.md](https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/imke/v1/RECEIVING.md). These rows remain documentation intakes: scientific qualification does not establish that a maintained explanation was assessed, changed or delivered.\n\nThe original introduction and all other intake/delivery fields below are preserved as the 6 December 2026 author snapshot. They do not report the current delivery state.\n\n**Historical author introduction:** All records remain target-neutral preparation. Both v3 independent functions completed; both existing functions must receive affected v4 science on the same core. No maintained-documentation/native consumer assessment, adoption, implementation, publication or NO_CHANGE finding is asserted.",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "unchanged_members": "All original-manifest members absent from changed_original_members retain their exact current logical bytes"
+}

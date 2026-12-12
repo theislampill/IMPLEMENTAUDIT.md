@@ -1,0 +1,125 @@
+{
+  "schema": "IMKE-S-v2-current-branch-manifest",
+  "subject": "IMKE-S-AUTHOR-20261207-v2",
+  "branch": "information_knowledge",
+  "role": "INTEGRATED_S_AUTHOR_CORRECTION_NOT_INDEPENDENT_REVIEW",
+  "original_v1_manifest_sha256": "201b2a3adfad93d919a59108a9f2897a31dc80df0d3b613720fd21ab81f292fc",
+  "original_v1_manifest_route": "prior/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/information_knowledge/BRANCH-MANIFEST.json",
+  "files": [
+    {
+      "path": "IK-F01-before.json",
+      "bytes": 227267,
+      "sha256": "0338dfbf87810c168356d4535fe0682a8cf2290dc8993ea22f8c1bc022e17941"
+    },
+    {
+      "path": "IK-F01-correction.json",
+      "bytes": 103255,
+      "sha256": "d0b5e0aef09298f4516fe0ebed56d3a64698b152b9755027ffd5ffa0e00cab3a"
+    },
+    {
+      "path": "INITIAL-BRANCH-MAP.md",
+      "bytes": 3174,
+      "sha256": "1e3fd516c1861d9f76932cd2633a2fa3f438c64b610a1342eed1fef054444ec0"
+    },
+    {
+      "path": "INPUT-CUSTODY.json",
+      "bytes": 394457,
+      "sha256": "7b822029df1a62e599556e7aff3e7185106fd0bb86ab572c7729f27e4496ecaa"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 30828,
+      "sha256": "e469c3237fe866ebdb8bbd31704739b39d4a9948af4a9f6e87f12c0701dbda51"
+    },
+    {
+      "path": "SUCCESSOR.md",
+      "bytes": 3516,
+      "sha256": "3f144912020a0f2f62eb70393d9534f7b1c29c23946ed103d87cdf623fb5cd91"
+    },
+    {
+      "path": "blocks.json",
+      "bytes": 594841,
+      "sha256": "cb2b2e10414a3dfdf76321d11e91ea4972aa720f9519cab0770b2978d5dc5a0c"
+    },
+    {
+      "path": "build_pair_accounting.py",
+      "bytes": 82330,
+      "sha256": "d4c52055522fff877cc6d5cccf56cafe44384c12460ff6963e68f91399f760f6"
+    },
+    {
+      "path": "build_research_metadata.py",
+      "bytes": 17499,
+      "sha256": "e7ec761b083e6ea6f1538d64724044e5fa3e5b2cc2b6709b4dea348ebf9216e7"
+    },
+    {
+      "path": "contracts.json",
+      "bytes": 16505409,
+      "sha256": "584f88d12cbad5485d137bdf6e7be5f96a3e9c540464ecd3efacd781e6aaaa78"
+    },
+    {
+      "path": "db15_receiving.py",
+      "bytes": 16373,
+      "sha256": "8284eb7f7cec70eb50c35f63ff7dcd75ec2c5937f6b4febd0a2ccfcaeeabe860"
+    },
+    {
+      "path": "finite-results-before-identity-alternative.json",
+      "bytes": 5384,
+      "sha256": "b25deca42324e7bfd1d940a6b23f86c1c1b3608811517e235e8005014bb1f0dd"
+    },
+    {
+      "path": "finite-results.json",
+      "bytes": 5689,
+      "sha256": "f9bae34cd5d558d76006a290fcecdcf92dea5b52d8052dd34590931a20a58a03"
+    },
+    {
+      "path": "finite_cases.py",
+      "bytes": 6901,
+      "sha256": "be19432a2f4d6d74d0e5df4d6a3ecd9c7001c8e5b5a65ab433d996b93022f8db"
+    },
+    {
+      "path": "inquiry.json",
+      "bytes": 9544,
+      "sha256": "d4f9690b8f8f888845f2a1b881fa0e6c06c1e8f030cc8a15cdc017b4690d906a"
+    },
+    {
+      "path": "neutral-intake.json",
+      "bytes": 3982,
+      "sha256": "cd447921895b1f158bcfa94be300f1ddea5897849c4aeb28e312280fac7b33bc"
+    },
+    {
+      "path": "pair-accounting.json",
+      "bytes": 703099,
+      "sha256": "48dc3ea56019ada4a1a73cdb5796382b580258223f56819f7c8f8cd91f4ace9d"
+    },
+    {
+      "path": "pair-summary.json",
+      "bytes": 454,
+      "sha256": "5ef0fd8d31ed33df622cae143920e6ff3d0f521651db0c74bf341e7baf6761ec"
+    },
+    {
+      "path": "read-scope.json",
+      "bytes": 11661,
+      "sha256": "004558824155236b449f33018d2c15fcb5dd53a2b302bdc8159e7675a436012e"
+    },
+    {
+      "path": "receiving_cases.py",
+      "bytes": 55831,
+      "sha256": "b390907a496a4ef3e4026f6b3ba1c36e66fd597c0598b36bc0a43651c4ca17b9"
+    },
+    {
+      "path": "semantic-operands.json",
+      "bytes": 24164,
+      "sha256": "321615617b94f2dcadaa78656cbb4cfada04c52ff4e7a65f8ed2b2b8e7ff5264"
+    },
+    {
+      "path": "validate.py",
+      "bytes": 6269,
+      "sha256": "6eaa92fc0420ec15578c60ff0f1f1f2b609fa68957ddb26e2532851171cb90e4"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 1281,
+      "sha256": "1bcdf448fba52515c3f91306687f751cc21622fb759e76a573528238a65dd49e"
+    }
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "schema": "IMKE-A2-v3-diagnostic-receiving-inputs-1",
+  "subject": "IMKE-A2-AUTHOR-20261206-v2",
+  "core_manifest_sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812",
+  "source_receipts": [
+    {
+      "path": "CORE-MANIFEST.json",
+      "bytes": 42049,
+      "sha256": "57afab7ae35d3f3ed38a74e8e2e7cc69ca41fb885a6d24f1a39d2ebc38bd5812"
+    },
+    {
+      "path": "data/registry.json",
+      "bytes": 822208,
+      "sha256": "add847013cf4186a37287e6a8dbc58e6c4c81b4ee7082fc5fb8efc5f4d145fe9"
+    },
+    {
+      "path": "data/relations.json",
+      "bytes": 7631574,
+      "sha256": "2f97dd0fbbc1259592dbd3b6359f86c2355dcca4526c84d97d3a022c6ee2796b"
+    },
+    {
+      "path": "data/receiving-contracts.json",
+      "bytes": 104699,
+      "sha256": "80716d21422edac16ccbcfdc72ac8ea356ca876f7887b62fce77dadf65ef0934"
+    },
+    {
+      "path": "experiments/diagnosis/probes.py",
+      "bytes": 6222,
+      "sha256": "d2efc703d2b2cb0a53720915fe2264888c635596e095c045f97a667a94e3297b"
+    },
+    {
+      "path": "experiments/diagnosis/probe-results.json",
+      "bytes": 6434,
+      "sha256": "97bdb2101a059712c119cce5696a270e2d843c6bfaa12545250bc636f379561c"
+    },
+    {
+      "path": "experiments/composite/probe_inputs.json",
+      "bytes": 2328,
+      "sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65"
+    },
+    {
+      "path": "experiments/composite/run_probes.py",
+      "bytes": 16552,
+      "sha256": "78de371c224057f61804bb082a73eaab3d63f50b8fcd0d7d0593cf4528486538"
+    },
+    {
+      "path": "experiments/diagnosis_supplement/probe-results.json",
+      "bytes": 1328,
+      "sha256": "1e4da8bb30198ecdd714e9ffc3af50ef17367b4c5f067d9061041b0d5a24973b"
+    },
+    {
+      "path": "experiments/query_cost/results.json",
+      "bytes": 28892,
+      "sha256": "9aca9dce181229adc7cf2efa008188a54ee49324f565b6db8ac410a2c040a629"
+    },
+    {
+      "path": "reports/03-Model-Based-Diagnosis.md",
+      "bytes": 38760,
+      "sha256": "1d529af662ad002fe27941410491034e5d87aa77c3493245f3c966449cf28785"
+    },
+    {
+      "path": "reports/04-Diagnosis-Frontier-Supplement.md",
+      "bytes": 16108,
+      "sha256": "fe763c86e633505814a7b1054b8ee88920c8d4b82fcb3c0c0db42b88fcd0f739"
+    },
+    {
+      "path": "reports/12-Receiving-Operations.md",
+      "bytes": 33547,
+      "sha256": "b2de325bc02754df3367019256af82def7306f4a379e012ad9f5eea485936bfb"
+    }
+  ],
+  "composite_fixture": {
+    "kind": "Author-constructed finite mathematical fixtures; not field data",
+    "hypotheses": [
+      {
+        "id": "healthy",
+        "fault_A": false,
+        "fault_B": false
+      },
+      {
+        "id": "A_failed",
+        "fault_A": true,
+        "fault_B": false
+      },
+      {
+        "id": "B_failed",
+        "fault_A": false,
+        "fault_B": true
+      },
+      {
+        "id": "both_failed",
+        "fault_A": true,
+        "fault_B": true
+      }
+    ],
+    "diagnostic_queries": [
+      {
+        "id": "balanced_expensive",
+        "yes": [
+          "healthy",
+          "A_failed"
+        ],
+        "cost": 9
+      },
+      {
+        "id": "is_healthy",
+        "yes": [
+          "healthy"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_A",
+        "yes": [
+          "A_failed"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_B",
+        "yes": [
+          "B_failed"
+        ],
+        "cost": 1
+      },
+      {
+        "id": "is_both",
+        "yes": [
+          "both_failed"
+        ],
+        "cost": 1
+      }
+    ],
+    "query_assumptions": {
+      "prior": "uniform over the four declared hypotheses",
+      "oracle": "deterministic, total and correct",
+      "cost_units": "stipulated units, not measured time, money or tokens",
+      "objective": "identify the hypothesis exactly",
+      "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured"
+    },
+    "safe_actions": {
+      "A_failed": [
+        "pause",
+        "repair_A"
+      ],
+      "B_failed": [
+        "pause",
+        "repair_B"
+      ]
+    },
+    "design_space": {
+      "workers": [
+        1,
+        2
+      ],
+      "resource_mode": [
+        "shared",
+        "distinct"
+      ],
+      "monitor_mode": [
+        "aggregate",
+        "individual"
+      ],
+      "requirements": [
+        "two independently writable workers",
+        "identify all declared per-worker fault states"
+      ],
+      "model_class": "finite deployment sketches with named worker, resource and monitor nodes",
+      "effect_boundary": "JSON artifacts only; no real service or deployment"
+    },
+    "fca_cases": [
+      {
+        "id": "serial_observed",
+        "attributes": [
+          "isolated",
+          "observable"
+        ]
+      },
+      {
+        "id": "shared_parallel",
+        "attributes": [
+          "parallel"
+        ]
+      },
+      {
+        "id": "separate_parallel",
+        "attributes": [
+          "parallel",
+          "isolated"
+        ]
+      },
+      {
+        "id": "separate_parallel_observed",
+        "attributes": [
+          "parallel",
+          "isolated",
+          "observable"
+        ]
+      }
+    ],
+    "partial_context": [
+      {
+        "id": "known",
+        "A": true,
+        "B": true
+      },
+      {
+        "id": "unknown_A",
+        "A": null,
+        "B": false
+      }
+    ],
+    "trace_model": {
+      "initial": "s0",
+      "transitions": [
+        [
+          "s0",
+          "send",
+          "s1"
+        ],
+        [
+          "s0",
+          "send",
+          "dead"
+        ],
+        [
+          "s1",
+          "hidden_fault",
+          "s2"
+        ],
+        [
+          "s1",
+          "receive_ok",
+          "s3"
+        ],
+        [
+          "s2",
+          "receive_bad",
+          "s3"
+        ]
+      ],
+      "observable": [
+        "send",
+        "receive_ok",
+        "receive_bad"
+      ],
+      "observation": [
+        "send",
+        "receive_bad"
+      ]
+    }
+  },
+  "diagnosis_cases": [
+    {
+      "id": "DIA-CASE-WEAK-0",
+      "premises": {
+        "input": 0,
+        "observed_output": 0,
+        "nominal": "NOT",
+        "abnormal": "arbitrary_boolean",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        []
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-WEAK-1",
+      "premises": {
+        "input": 0,
+        "observed_output": 1,
+        "nominal": "NOT",
+        "abnormal": "arbitrary_boolean",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-STRONG-0",
+      "premises": {
+        "input": 0,
+        "observed_output": 0,
+        "nominal": "NOT",
+        "abnormal": "buffer",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        []
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-STRONG-1",
+      "premises": {
+        "input": 0,
+        "observed_output": 1,
+        "nominal": "NOT",
+        "abnormal": "buffer",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-PRUNING-ORACLE",
+      "conflicts": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "minimal_hitting_sets": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "conclusion": "Independent exhaustive oracle for the published family, not an implementation or reproduction of either HS-tree algorithm."
+    },
+    {
+      "id": "DIA-CASE-RANKING",
+      "model": "The observation is true iff (fault(A) or fault(B)) and (fault(B) or fault(C)). Faults independent with specified priors.",
+      "conflicts": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "minimal_diagnoses": [
+        [
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "priors": {
+        "A": "1/10",
+        "B": "1/1000",
+        "C": "1/10"
+      },
+      "evidence_probability": "1099/100000",
+      "all_assignments_posterior": [
+        {
+          "faults": [
+            "A",
+            "C"
+          ],
+          "unnormalized": "999/100000",
+          "posterior": "999/1099"
+        },
+        {
+          "faults": [
+            "B"
+          ],
+          "unnormalized": "81/100000",
+          "posterior": "81/1099"
+        },
+        {
+          "faults": [
+            "A",
+            "B"
+          ],
+          "unnormalized": "9/100000",
+          "posterior": "9/1099"
+        },
+        {
+          "faults": [
+            "B",
+            "C"
+          ],
+          "unnormalized": "9/100000",
+          "posterior": "9/1099"
+        },
+        {
+          "faults": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unnormalized": "1/100000",
+          "posterior": "1/1099"
+        }
+      ],
+      "minimum_cardinality": [
+        "B"
+      ],
+      "maximum_posterior": [
+        "A",
+        "C"
+      ],
+      "conclusion": "Minimum-cardinality {B} and most-probable {A,C} differ under this fully specified observation likelihood."
+    },
+    {
+      "id": "DIA-CASE-FAULTY-OBSERVATION",
+      "input": 0,
+      "reported_output": 1,
+      "actual_true_output": 0,
+      "actual_faults": [
+        "S"
+      ],
+      "trusted_sensor_minimal": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "revisable_sensor_minimal": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "S"
+        ]
+      ],
+      "conclusion": "When actual sensor fault S is omitted, all component-only candidates misidentify the actual discrepancy; adding S restores a supported alternative without proving S actual from this observation."
+    },
+    {
+      "id": "DIA-CASE-ABDUCTION",
+      "model": "not fault_A implies not symptom; no abnormal-behavior axiom",
+      "worlds": [
+        {
+          "fault_A": false,
+          "symptom": false
+        },
+        {
+          "fault_A": true,
+          "symptom": false
+        },
+        {
+          "fault_A": true,
+          "symptom": true
+        }
+      ],
+      "fault_A_consistent_with_symptom": true,
+      "fault_A_entails_symptom": false,
+      "strong_fault_axiom": "fault_A implies symptom",
+      "strong_fault_entails_symptom": true,
+      "conclusion": "Adding a fault prediction changes the knowledge, not only the inference procedure. Consistency alone does not entail a symptom."
+    },
+    {
+      "id": "DIA-CASE-EMPTY-CONFLICT",
+      "model": [
+        "y=0 (unconditional background)"
+      ],
+      "observation": [
+        "y=1"
+      ],
+      "fault_vocabulary": [
+        "A",
+        "B"
+      ],
+      "conflicts": [
+        []
+      ],
+      "minimal_hitting_sets": [],
+      "conclusion": "No retractable component normality assumption can resolve inconsistent fixed background and observation."
+    }
+  ],
+  "supplement_results": [
+    {
+      "id": "DIA-SCASE-01",
+      "kind": "executed_author_constructed",
+      "joint_posterior": [
+        {
+          "faults": [
+            "a"
+          ],
+          "probability": 0.6
+        },
+        {
+          "faults": [
+            "b"
+          ],
+          "probability": 0.4
+        }
+      ],
+      "component_marginals": {
+        "a": 0.6,
+        "b": 0.4
+      },
+      "top_two_components": [
+        "a",
+        "b"
+      ],
+      "probability_of_top_two_joint": 0,
+      "claim": "Positive component marginals do not imply their joint set is supported.",
+      "ceiling": "Stipulated finite distribution, not the IEEE estimator or its calibration."
+    },
+    {
+      "id": "DIA-SCASE-02",
+      "kind": "executed_author_constructed",
+      "observation": 1,
+      "models": {
+        "v1": {
+          "a": 1,
+          "b": 0
+        },
+        "v2": {
+          "a": 0,
+          "b": 1
+        }
+      },
+      "diagnoses_by_model": {
+        "v1": [
+          "a"
+        ],
+        "v2": [
+          "b"
+        ]
+      },
+      "observation_only_key_equal": true,
+      "results_equal": false,
+      "versioned_keys_equal": false,
+      "claim": "The observation alone is an insufficient cache key across this model change; model version distinguishes the cases.",
+      "ceiling": "Finite necessary-context witness, not validation of the published cache or a general sufficient cache schema."
+    }
+  ],
+  "received_modeled_query_trace": {
+    "case_id": "EX-V2-Q01",
+    "policy": "information_gain_per_cost",
+    "cost_regime": "original_costs",
+    "trace": {
+      "actual": "A_failed",
+      "retained": [
+        "A_failed"
+      ],
+      "stipulated_cost": "1",
+      "steps": [
+        {
+          "live_before": [
+            "A_failed",
+            "B_failed",
+            "both_failed",
+            "healthy"
+          ],
+          "query": "is_A",
+          "answer": true,
+          "live_after": [
+            "A_failed"
+          ],
+          "query_cost": "1"
+        }
+      ]
+    }
+  },
+  "evidence_limit": "Copied already available authored operands. No new external measurements, source algorithms or prior suites executed."
+}

@@ -1,0 +1,952 @@
+{
+  "schema": "IMKE-S-v3-input-receipt-1",
+  "role": "Author receiving; not independent qualification",
+  "predecessor": "IMKE-S-AUTHOR-20261207-v2",
+  "predecessor_core_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+  "verified_predecessor_payload_files": 200,
+  "judgments_and_order_sha256": {
+    "first/FIRST-FUNCTION-JUDGMENT.md": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+    "adversary/IMKE-S-v2-Adversarial-Scientific-Judgment.md": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917",
+    "IMKE-S-v2-Focused-Continuation-Order.md": "43905b9384def5f7a45c1b8b14c0a0ea22858434cc5fa7dce11709d1f6fdf12f"
+  },
+  "qualification_packet_sha256": "507d996dddbc73a9e22112c2b36e87fb1ac0dbde78fb4a81622b4925481f4d3b",
+  "qualification_packet_files": 185,
+  "qualification_inventory_scope": "Its inherited EVIDENCE-INVENTORY covers 110 v1 payloads; all match. New v2 bindings/judgments are separately verified; this is not misrepresented as an all-v2 inventory.",
+  "received_v2_files": [
+    {
+      "path": "EVIDENCE-INVENTORY.json",
+      "bytes": 21780,
+      "sha256": "a1c5d20f8ba7b967f93d3be91b2d022d19bad1044fa83640bfd2c68a7ff23894"
+    },
+    {
+      "path": "handback/IMKE-S-v2-Adversarial-Scientific-Judgment.md",
+      "bytes": 24986,
+      "sha256": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917"
+    },
+    {
+      "path": "handback/IMKE-S-v2-Consolidated-Qualification.md",
+      "bytes": 13993,
+      "sha256": "53e47dd6d5eaafcb0933e5097f19215418170c236063131b7b9b5f2de70faf3e"
+    },
+    {
+      "path": "handback/IMKE-S-v2-First-Scientific-Judgment.md",
+      "bytes": 27882,
+      "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df"
+    },
+    {
+      "path": "handback/IMKE-S-v2-Focused-Continuation-Order.md",
+      "bytes": 10123,
+      "sha256": "43905b9384def5f7a45c1b8b14c0a0ea22858434cc5fa7dce11709d1f6fdf12f"
+    },
+    {
+      "path": "handback/IMKE-S-v2-Planner-and-B-Receiving-Boundaries.md",
+      "bytes": 14281,
+      "sha256": "a7ebf55e50aa8eea00024af2fc24e92e4f55bf63de6de6cb7c7ba1b74e79a9fd"
+    },
+    {
+      "path": "handback/IMKE-S-v2-Public-and-Intake-Receiving.md",
+      "bytes": 19327,
+      "sha256": "344e598c96e91be63b614ac507f06ca049f1b4d98de358aeb927743be7d9f491"
+    },
+    {
+      "path": "handback/IMKE-S-v2-QF01-Receiving-Contribution.md",
+      "bytes": 17589,
+      "sha256": "4e4d6796e681ffd60c99afaeb5b5b06f20d389465d5626c52e819f064ed862fc"
+    },
+    {
+      "path": "handback/IMKE-S-v2-QF01-Reconsideration.md",
+      "bytes": 11002,
+      "sha256": "ccad7f69c74427064ceb73411713b718a64b8889e0a1b432bf0b3d37ef1d5128"
+    },
+    {
+      "path": "handback/IMKE-S-v2-QUALIFICATION-BINDING.json",
+      "bytes": 25443,
+      "sha256": "1a1a45c510b5edd7839929b598229044d1dcaccc6749986e14ea72cc3774763e"
+    },
+    {
+      "path": "handback/IMKE-S-v2-README.md",
+      "bytes": 2536,
+      "sha256": "adcbad7d8c25c0454d3112e214585ead6535ed4f08463c217d1ebdd67461b2ca"
+    },
+    {
+      "path": "launch-programme/ATTACHMENT-MANIFEST.json",
+      "bytes": 11861,
+      "sha256": "b181f95a1e00a70afed25cdb73011af5ec578ef4bed74075ce0660ff691742b9"
+    },
+    {
+      "path": "launch-programme/ATTACHMENT-MANIFEST.md",
+      "bytes": 8975,
+      "sha256": "fbd159e610e8c43e3bfe187240cca8c4a51ab1795d0950bb7e9fcde0d713c84d"
+    },
+    {
+      "path": "launch-programme/EDITORIAL-PUBLICATION-FOLLOWUP.md",
+      "bytes": 2984,
+      "sha256": "5ecdd378d0baf743d40ef61d362b352f6d69d9fc90e0f92cf068aac74684fb13"
+    },
+    {
+      "path": "launch-programme/OWNER-SYNTHESIS-DIRECTIVE.md",
+      "bytes": 2353,
+      "sha256": "08d5b06ea5e3b40944fde5de4d157236b397aed6cc81aebd40ca37ebe58fa4f2"
+    },
+    {
+      "path": "launch-programme/PREPARATION-READ-SCOPE.md",
+      "bytes": 4394,
+      "sha256": "017ca602593bc85db2d91090e004650db152bd2bd7abb009dde9171fdb8d60a8"
+    },
+    {
+      "path": "launch-programme/PROGRAMME-STATE.json",
+      "bytes": 2913,
+      "sha256": "4406b133e286bb10494009cbe920389ec20bb64c8c56ad2db9c552e52dd13152"
+    },
+    {
+      "path": "launch-programme/Programme-Execution-Sequence.md",
+      "bytes": 9958,
+      "sha256": "cc57f0aa7a99132ebb21f04dc44a2c678affec7d25f39505db7df0e0a9251ee2"
+    },
+    {
+      "path": "launch-programme/README.md",
+      "bytes": 4410,
+      "sha256": "de4326dac0895e137b27a2ae2bafcf1ef582f51114d708ae2735c5e5e19c8779"
+    },
+    {
+      "path": "launch-programme/S-ADMISSION-RECORD.json",
+      "bytes": 13237,
+      "sha256": "b31f0260dca6d1b049a5a40b13d93042708f2d8889c809347b0fe210f1bb4342"
+    },
+    {
+      "path": "launch-programme/S-Input-Guide.md",
+      "bytes": 18475,
+      "sha256": "a0200563065c01eb4e54e54a860c3e08f1b7693e2ef38671ea3d5b6cffab79cb"
+    },
+    {
+      "path": "launch-programme/S-Qualification-and-B-Receiving.md",
+      "bytes": 10084,
+      "sha256": "0ce5d4f3dea577912c8fe2eb748a12711105d9523b2a5d5cfd830609d0529206"
+    },
+    {
+      "path": "launch-programme/S-Scientific-Synthesis-Commission.md",
+      "bytes": 45993,
+      "sha256": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2"
+    },
+    {
+      "path": "launch-programme/SEND-TO-S.md",
+      "bytes": 4064,
+      "sha256": "2020282425ab074f81e98f79f26a7d7a58489ee01bb2be62ae2c09874feec032"
+    },
+    {
+      "path": "launch-programme/input-receipts/Final-Admission-Receiving-Receipt.json",
+      "bytes": 12532,
+      "sha256": "d6099a8296d9361f310604eff1ae1761857e55755930595ca5e0bc65c0821554"
+    },
+    {
+      "path": "launch-programme/input-receipts/Input-Archive-Receipt.json",
+      "bytes": 2909,
+      "sha256": "6c1e1725f13f7f50c3deb73183799f697fe4d81155f5e673eaeb6f97cb651348"
+    },
+    {
+      "path": "launch-programme/input-receipts/Manifest-and-Public-Identity-Receipt.json",
+      "bytes": 3259,
+      "sha256": "1f7e106daf0ec896045a8a1b55105b29f60ddf595c210e73156b00aaaf19c059"
+    },
+    {
+      "path": "launch-programme/preparation-notes/A2-v4-Terminal-Receiving.md",
+      "bytes": 12820,
+      "sha256": "59aabb04a445d724f7a823b3a48563a943dcc51dc3d26b15fa0f62222d274157"
+    },
+    {
+      "path": "launch-programme/preparation-notes/Final-Commission-Drafting-Check.md",
+      "bytes": 1079,
+      "sha256": "4b5039c97c0012377df08a1e99c9dd37a88f8691224330ebf3c62e9fb995910c"
+    },
+    {
+      "path": "launch-programme/preparation-notes/Final-S-Boundary-Delta.md",
+      "bytes": 10437,
+      "sha256": "a25324053d5fd3cd95f804a08a39dec7f88f87114fc99e7a04ce63790fb1c1c2"
+    },
+    {
+      "path": "launch-programme/preparation-notes/Parallel-Execution-Receiving.md",
+      "bytes": 12819,
+      "sha256": "76d01eefdad53f7ac54f23148104c9af89f0e0c374ee183763b012416b861188"
+    },
+    {
+      "path": "launch-programme/preparation-notes/READ-ME.md",
+      "bytes": 939,
+      "sha256": "2d77cfae26e63b1440ff465124e0a1ee34f10dcb61eb07187b55285a2da65f83"
+    },
+    {
+      "path": "qualification-s-v1/FINAL-IDENTITY-CONFIRMATION.json",
+      "bytes": 787,
+      "sha256": "b67ceabf0e7cf24dc54a222dca225930eed41f4c9b5363d8e4bb26655ca89ffc"
+    },
+    {
+      "path": "qualification-s-v1/IMKE-S-Consolidated-Qualification.md",
+      "bytes": 25732,
+      "sha256": "f9bec698dae2b06f6e684288f3eef76f9e35ccdea6e8485ba67028dc3b78b09a"
+    },
+    {
+      "path": "qualification-s-v1/QUALIFICATION-BINDING.json",
+      "bytes": 18595,
+      "sha256": "b36679f2c8f4511a2305f0b13449e0dd82efc1cc5fd6cab70d265319360cac89"
+    },
+    {
+      "path": "qualification-s-v1/README-HANDBACK.md",
+      "bytes": 2143,
+      "sha256": "f6e94e958a89a479eab7a9ca9be16b05066150704b20220b7145502deb2573b6"
+    },
+    {
+      "path": "qualification-s-v1/adversary/ADVERSARIAL-JUDGMENT.json",
+      "bytes": 3432,
+      "sha256": "756f936bfc2fbdd42b7b5b4631c9e95c9148ab39b8b004610114a44f5175bee8"
+    },
+    {
+      "path": "qualification-s-v1/adversary/CORE-IDENTITY-CHECK.json",
+      "bytes": 309,
+      "sha256": "4a7d5d1c7581a7981f91d4672359100b80390824592f67be20fc8c7bbd8af118"
+    },
+    {
+      "path": "qualification-s-v1/adversary/EVIDENCE-EXTRACTS.json",
+      "bytes": 42573,
+      "sha256": "4b90e29e9a26408ab63820afd90c3af4e88b4c990a7b9eb7f4f625e3786826b3"
+    },
+    {
+      "path": "qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+      "bytes": 18678,
+      "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1"
+    },
+    {
+      "path": "qualification-s-v1/adversary/INDEPENDENT-CONTROLS.json",
+      "bytes": 3368,
+      "sha256": "88353f60cd2435174df532fba2d0db6a2d0f9a9c53fd1e7de2682bb4a81e72e8"
+    },
+    {
+      "path": "qualification-s-v1/adversary/INITIAL-CHALLENGE-MAP.md",
+      "bytes": 6698,
+      "sha256": "80d12812e00fcd0923aea196e3c2c38acd792959de2d3708ff5d342678e1f841"
+    },
+    {
+      "path": "qualification-s-v1/adversary/POST-FIRST-RECEIVING.json",
+      "bytes": 39687,
+      "sha256": "b50f945e2be1203f569db603fd72275bdca04f9473dba328fe305b144f15a48e"
+    },
+    {
+      "path": "qualification-s-v1/adversary/PRETERMINAL-FINDINGS.md",
+      "bytes": 22421,
+      "sha256": "0b3097e26291ed84a7615fd55efef6ea0786c183e6f2d96674579db92c39a05e"
+    },
+    {
+      "path": "qualification-s-v1/adversary/PRETERMINAL-FIXING.json",
+      "bytes": 1305,
+      "sha256": "6f5a201b9db3c92593311c93c27fee98b694bd088a7f6801f13dc78558d988f5"
+    },
+    {
+      "path": "qualification-s-v1/adversary/SOURCE-ACCESS-LOG.json",
+      "bytes": 4551,
+      "sha256": "ca06d6605c32e5ab9ab4e87e8de5a95f9a98d6e0a1afec6559ec69d7b6a56286"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/01-Programme-Architecture-and-Governance.md",
+      "bytes": 38027,
+      "sha256": "3c02dd7e1809acf2fe2e9762236fff29f4e3a76eb077416b02bbd47b73b1ac6e"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/02-Scientific-Research-Specification.md",
+      "bytes": 42689,
+      "sha256": "8d1e512c317cf1913b0a362a236d183578cfc15ffaa2ba1795f64f88d6e118b1"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/05-Comparison-with-Established-Research-Standards.md",
+      "bytes": 28457,
+      "sha256": "478a0daab76b896ed9896a26a5daa0952bba87cea86887ec8bc579f4802f390e"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/06-Scientific-Standards-and-Qualification.md",
+      "bytes": 33804,
+      "sha256": "60b74c8e89f1accf61a4ebd2d6a848d2c6e311c171d75ea828942d82e9ad1b83"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/Historical-Deliberations-Receipt.md",
+      "bytes": 13799,
+      "sha256": "af9c8642684e7f8c8c7071bf5aa09a62258df06e6eaacc6865bf5e9c406c9a79"
+    },
+    {
+      "path": "qualification-s-v1/adversary/context/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "bytes": 21230,
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa"
+    },
+    {
+      "path": "qualification-s-v1/adversary/independent_controls.py",
+      "bytes": 11056,
+      "sha256": "5a7a76fa2bf6950da8b3fd99133620b050d5cb1c7b2eb4ed41b5db690f95fa09"
+    },
+    {
+      "path": "qualification-s-v1/assemble_handback.py",
+      "bytes": 19412,
+      "sha256": "79a602b247ee73067bbe80b1614671e5ef657aad1e9067d1e8062a1e977bc01f"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-author-handback.txt",
+      "bytes": 17011,
+      "sha256": "ff2d37c87f976ef46e056e6981591facaa857329dcd2558dda102905ca198883"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-author-subject.json",
+      "bytes": 2658,
+      "sha256": "bde0657c26595b549f958a9258adeff11359daf03e33fc7cee814d76bd47c42a"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-delivery-receipt.json",
+      "bytes": 20892,
+      "sha256": "0ebb32e4a72118e3610c4e8448122f9710568ba8a7235f109efed7a57a57974f"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-private-package-manifest.json",
+      "bytes": 152455,
+      "sha256": "cf1b13eb6d5e59bdf3fabcbe9aa2ec10850c21d8ebddbe129f8f0eedf77421c0"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-private-science-manifest.json",
+      "bytes": 19244,
+      "sha256": "6dc6b881996e27becc773914bc1460761970dedce6bf84a03484ff3f1fa8def4"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-public-correspondence.json",
+      "bytes": 174114,
+      "sha256": "240b50763334a37208a3226a10c15e911d1373b96a85f3b3e7d8a3475a7550e4"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-public-payload-manifest.json",
+      "bytes": 114303,
+      "sha256": "d840d7c44242244be016d16ed1796b9e9152e525f6150e0d3d356d214fe832ed"
+    },
+    {
+      "path": "qualification-s-v1/bindings/S-public-science-manifest.json",
+      "bytes": 18058,
+      "sha256": "5dd2799dd453c9358f0805e3f16cdd3bd8f30dc12465ba022bc74a0ed2d09928"
+    },
+    {
+      "path": "qualification-s-v1/directional/ARTIFACT-MANIFEST.json",
+      "bytes": 2212,
+      "sha256": "497f8174e58096798fef29db8e620c96f945a64163e4ac8ead5ce0ede2bcf8d0"
+    },
+    {
+      "path": "qualification-s-v1/directional/DIRECTIONAL-FIRST-FUNCTION-CONTRIBUTION.md",
+      "bytes": 25044,
+      "sha256": "9d1b3ee54e8a2995f1aaaccab56d4fd29d094f83b8d790ad8d5ed626ad1655b4"
+    },
+    {
+      "path": "qualification-s-v1/directional/IMKE-S-Focused-Continuation-Order.md",
+      "bytes": 13907,
+      "sha256": "11829b7958527d0407aded4853967561bc500e51428d8980ea66ede9809beaa9"
+    },
+    {
+      "path": "qualification-s-v1/directional/SOURCE-EXPOSURE.json",
+      "bytes": 17872,
+      "sha256": "c1ca119b52c6bab34a05542ef30430f097b29646ed3eedbc7dc483acb591b4ea"
+    },
+    {
+      "path": "qualification-s-v1/directional/all-directional-positions.csv",
+      "bytes": 1567538,
+      "sha256": "a49d713e327799a825ff9ed808f97a4a6ade0e93d4e48b25a8e0f04a07486a8d"
+    },
+    {
+      "path": "qualification-s-v1/directional/all-relation-blocks.csv",
+      "bytes": 301070,
+      "sha256": "97a5878dc42a895dd5b59386a0ce690d1a9240a1df5639ddf2695d54302d36d4"
+    },
+    {
+      "path": "qualification-s-v1/directional/assemble_review_evidence.py",
+      "bytes": 10639,
+      "sha256": "f76696dbee9114cf8764b7527c8c2d1a4fe4876b2f182f4f9cd0cd7c0ce53171"
+    },
+    {
+      "path": "qualification-s-v1/directional/canonical-selected-fields.json",
+      "bytes": 168022,
+      "sha256": "b02ac8ab545298fb02107adc9d8e473de2c6436ff8a83247f21dea3b92c627b1"
+    },
+    {
+      "path": "qualification-s-v1/directional/causal-populations.json",
+      "bytes": 192414,
+      "sha256": "cb488ead36558325baaa65f2dc1ef1320a09a2381f49c6a01f3cb891046b1783"
+    },
+    {
+      "path": "qualification-s-v1/directional/coverage-map.json",
+      "bytes": 1736,
+      "sha256": "8d6bfe8afed9f974566fc25f322ea7fab9b1d5165a023cfbc5895ae2d0d1e0eb"
+    },
+    {
+      "path": "qualification-s-v1/directional/family-coverage.csv",
+      "bytes": 8721,
+      "sha256": "e59e988ab08e198ed74c2c7ecf0737ce430f0a015ab07fbff2a7b2b831c9b68d"
+    },
+    {
+      "path": "qualification-s-v1/directional/independent-receiving-witnesses.json",
+      "bytes": 8890,
+      "sha256": "dab538aa756defddb0906516fd70d2f4c0273fba2840fceeb2ae696013d0da95"
+    },
+    {
+      "path": "qualification-s-v1/directional/independent_receiving_witnesses.py",
+      "bytes": 9612,
+      "sha256": "84a502622356f2deaa6a9694a969b5a1311208e4b1b7472a375ebc8451ccd601"
+    },
+    {
+      "path": "qualification-s-v1/directional/map_directional_population.py",
+      "bytes": 6070,
+      "sha256": "343a1c8354beea41bbcc9dc3610af3c0d7b6e6af8749b359d1300d7dcff8c993"
+    },
+    {
+      "path": "qualification-s-v1/directional/reviewed-directions.json",
+      "bytes": 344585,
+      "sha256": "31618b0f5f6c229031532370a6fb961ad2164f79edc68a404ab3674f66475102"
+    },
+    {
+      "path": "qualification-s-v1/first/FIRST-JUDGMENT-FIXING.json",
+      "bytes": 806,
+      "sha256": "2087b7b97f5cbdfbbb578a9dce28570bb6adcc254f65954cbee1bacb0d69815d"
+    },
+    {
+      "path": "qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+      "bytes": 32275,
+      "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542"
+    },
+    {
+      "path": "qualification-s-v1/first/SOURCE-ACCESS-AND-REVIEW-SCOPE.md",
+      "bytes": 8734,
+      "sha256": "8d0dda3a856a99ae75478827ef2b2342d5f1537b19dbcc2d68ffa8d227204250"
+    },
+    {
+      "path": "qualification-s-v1/first/finite-replay.json",
+      "bytes": 2935,
+      "sha256": "bdf7d495d5b555719c9f3cf99295fc2fef479701a0558564c09e5776a264393f"
+    },
+    {
+      "path": "qualification-s-v1/first/independent-scientific-checks.json",
+      "bytes": 3659,
+      "sha256": "f0ac42b4c8cfdffb22c3205ae7daf960fa4a0f86f1f34a469a48914fd614e6fb"
+    },
+    {
+      "path": "qualification-s-v1/first/independent_scientific_checks.py",
+      "bytes": 6340,
+      "sha256": "68cba3ea63b2d4d0420ccd3354b4dfdfde835b117934bbf5103a40de943f216a"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/05-Comparison-with-Established-Research-Standards.md",
+      "bytes": 28457,
+      "sha256": "478a0daab76b896ed9896a26a5daa0952bba87cea86887ec8bc579f4802f390e"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/06-Scientific-Standards-and-Qualification.md",
+      "bytes": 33804,
+      "sha256": "60b74c8e89f1accf61a4ebd2d6a848d2c6e311c171d75ea828942d82e9ad1b83"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/AMA-S-DISCUSSION.md",
+      "bytes": 19267,
+      "sha256": "cea7b76dfac7b2d94a53e5eab077ba0ad70e4f92a8d1c73a790c89d80c5efd8c"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/BWP-S.md",
+      "bytes": 19374,
+      "sha256": "3b95df804aed65d09ca999fe59bdd63bc2d55c8dddfed9cd56fb989fd90ffd8f"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/DIRECTIONAL_ARGUMENTS_B30.json",
+      "bytes": 18665,
+      "sha256": "2b9b708cb940b31349eb2c5b859bdfe73945778e7bc76c67a23145972b293adb"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/EPLT-C0003.json",
+      "bytes": 50768,
+      "sha256": "b81c5615c82005ef0e869b7f7820b348d654751247c4e6f618e4466fcb8e48b6"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/ERE-C0221.json",
+      "bytes": 35829,
+      "sha256": "2347f4ec7e675eb6f7905907e65f70c64b4fc398f7a909add61501cb79fd9ff3"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/ESI-RC-RT10.json",
+      "bytes": 71815,
+      "sha256": "16537841f8e68efbebc8ab96abc5c3ff4115db1022df478b84b3dccbcb78fc02"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "bytes": 21230,
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/QUALIFICATION-BINDING.json",
+      "bytes": 15702,
+      "sha256": "7c54b6d3a77779c5465c65eec59299dec09e4c91286d831206f418da43e6ea49"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/SOURCE-EXTRACTION.json",
+      "bytes": 2874,
+      "sha256": "2e91567b8bb61b684bfe7b09d966b1b13f38bf7b4c56c05557815ae0e875d83f"
+    },
+    {
+      "path": "qualification-s-v1/first/predecessors/SSS-S.md",
+      "bytes": 23186,
+      "sha256": "8813e820f83739f704893d3f29a384b93d523f76de2d683de6d8f1cb47f19948"
+    },
+    {
+      "path": "qualification-s-v1/first/structural-private.json",
+      "bytes": 794,
+      "sha256": "dc558da1d0448d5659a0f38830a5adce217985ba51f54ee9e2d2e5314d62c6a4"
+    },
+    {
+      "path": "qualification-s-v1/first/structural-public.json",
+      "bytes": 963,
+      "sha256": "5d19c9978569b6eaed5e7971cfe79612757d84884359137fd3a98822f7df7986"
+    },
+    {
+      "path": "qualification-s-v1/input-archive-identities.json",
+      "bytes": 886,
+      "sha256": "2fd73ae73204e28f4e6a3ddedfaec4724992012e625d139389799f7a2442c4f1"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/IMKE-A2-v4-Adversarial-Judgment.md",
+      "bytes": 27216,
+      "sha256": "838cd6636bb8155d9fabc5a633cd33be1ba0e7a40c47e8bfb6ad3496d3f2a6a1"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/IMKE-A2-v4-First-Scientific-Judgment.md",
+      "bytes": 18532,
+      "sha256": "e179657e89dc7b53fd441c8e96e18132fd747d24e8df919077444f83a98735f7"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "bytes": 21230,
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/PRESERVATION-RECEIPT.json",
+      "bytes": 4524,
+      "sha256": "c94c574dee6962095d9f4deffd33bb8d714b088ca161b9997f9fd908b954fcb1"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/QUALIFICATION-BINDING.json",
+      "bytes": 15702,
+      "sha256": "7c54b6d3a77779c5465c65eec59299dec09e4c91286d831206f418da43e6ea49"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A1-core_manifest.json",
+      "bytes": 71660,
+      "sha256": "c50b2fc75d8d42ddd68be0a76205396bdcad7bb1b370a89afe52a140fec08555"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A1-public_manifest.json",
+      "bytes": 42936,
+      "sha256": "1be552ed7d748c412b736329bbf91ab61b3d3524276d045dfa4b5d8178d399b1"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A2-core_manifest.json",
+      "bytes": 70068,
+      "sha256": "ef9befa6b741804b173705e4f82720e9eee201d0f8f491a5183d25ba4e5b1e02"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A2-public_manifest.json",
+      "bytes": 19430,
+      "sha256": "b4d1501369a9ea952306a70974a34314d7bd971aef82707b3d3e88052e81dad8"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A3-core_manifest.json",
+      "bytes": 30117,
+      "sha256": "ed7baeca52fbe6b63431bf7add2a7a24249360234257bc89fa1fd5bf9d430b42"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/bindings/A3-public_manifest.json",
+      "bytes": 26097,
+      "sha256": "7cf631eecbf27d0bb48d74b391470b6598352b3bda1e0deb5ca1885508574d63"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A1-Adversarial-Judgment.md",
+      "bytes": 25815,
+      "sha256": "0812ae5f9a8a715f34203d3b1d7a159150e38e6cd95cef648915a303ceab07f0"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A1-First-Scientific-Judgment.md",
+      "bytes": 13000,
+      "sha256": "673f9de659f46199edb190c521ef96f3be0379f92973a52d6287781609fee956"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A3-Adversarial-Judgment.md",
+      "bytes": 26527,
+      "sha256": "1b24f981f526519547692d93507535a9f507a489012fa4c50992813e82f65f5f"
+    },
+    {
+      "path": "qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A3-First-Scientific-Judgment.md",
+      "bytes": 11153,
+      "sha256": "d353eb4bc1596534c358e5791af493d4db06303dd3a03fd1beac800de54734c3"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/IMKE-S-Planner-and-B-Receiving-Boundaries.md",
+      "bytes": 16095,
+      "sha256": "2f7076cbf358b9bb8c63838e1fdc7b965bd65239bfb020bc004d0e307fd68a3d"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/PUBLIC-INTAKE-RECEIVING.md",
+      "bytes": 25526,
+      "sha256": "d30c1e27f43442c014d6d4b6fa6e0e59321170b744385f30330d5e23bb6a9002"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/READ-SCOPE.json",
+      "bytes": 8239,
+      "sha256": "28f9436f7ceecf819f974216eabf3ac751d0af707c494f7bc4c136def4d5c59b"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/SCIENCE-DEPENDENCY-RECEIPT.json",
+      "bytes": 3503,
+      "sha256": "c9eb419e5d87a0effd8fe7a3d58dc366b2a967f07aa4386e51a1b35bc310dc6e"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/check-run.txt",
+      "bytes": 5933,
+      "sha256": "9349f0064a84d796e366577f6955bfe8e198d6a6b625947feb5f997d802cce96"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/check_correspondence.py",
+      "bytes": 10367,
+      "sha256": "df9e94d6a17b123c8ed236bbf5276b303b92683bb5ee7d27825822135e7772a3"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/correspondence-check.json",
+      "bytes": 5933,
+      "sha256": "9349f0064a84d796e366577f6955bfe8e198d6a6b625947feb5f997d802cce96"
+    },
+    {
+      "path": "qualification-s-v1/public-intakes/projection-diffs.json",
+      "bytes": 557777,
+      "sha256": "99669018c3803b037707dee2878a06c739673b345c2e24d41a27cdbce443c324"
+    },
+    {
+      "path": "qualification-s-v2/FINAL-IDENTITY-CONFIRMATION.json",
+      "bytes": 886,
+      "sha256": "08d4d0cbb39b614c3062eb7df317167b79a59f0a96ffe4edb8248ec33ffb66f7"
+    },
+    {
+      "path": "qualification-s-v2/IMKE-S-v2-Consolidated-Qualification.md",
+      "bytes": 13993,
+      "sha256": "53e47dd6d5eaafcb0933e5097f19215418170c236063131b7b9b5f2de70faf3e"
+    },
+    {
+      "path": "qualification-s-v2/IMKE-S-v2-Focused-Continuation-Order.md",
+      "bytes": 10123,
+      "sha256": "43905b9384def5f7a45c1b8b14c0a0ea22858434cc5fa7dce11709d1f6fdf12f"
+    },
+    {
+      "path": "qualification-s-v2/IMKE-S-v2-Planner-and-B-Receiving-Boundaries.md",
+      "bytes": 14281,
+      "sha256": "a7ebf55e50aa8eea00024af2fc24e92e4f55bf63de6de6cb7c7ba1b74e79a9fd"
+    },
+    {
+      "path": "qualification-s-v2/IMKE-S-v2-QUALIFICATION-BINDING.json",
+      "bytes": 25443,
+      "sha256": "1a1a45c510b5edd7839929b598229044d1dcaccc6749986e14ea72cc3774763e"
+    },
+    {
+      "path": "qualification-s-v2/IMKE-S-v2-README.md",
+      "bytes": 2536,
+      "sha256": "adcbad7d8c25c0454d3112e214585ead6535ed4f08463c217d1ebdd67461b2ca"
+    },
+    {
+      "path": "qualification-s-v2/INPUT-RECEIPT.json",
+      "bytes": 1662,
+      "sha256": "e284e7c0871ce96f72d8d52a790241a915456d05304a951193e80b37dc48915e"
+    },
+    {
+      "path": "qualification-s-v2/adversary/ADVERSARIAL-JUDGMENT.json",
+      "bytes": 4827,
+      "sha256": "6f1cbcfe5e7834c666840a131c1c2518d77faf51d52230556c105d826e1e6b83"
+    },
+    {
+      "path": "qualification-s-v2/adversary/AFFECTED-CHALLENGE-SUPPLEMENT.md",
+      "bytes": 9375,
+      "sha256": "ca238ad984e850f40b94d2f756414624c3c7bdfd54969d30cc01b026e27a46cc"
+    },
+    {
+      "path": "qualification-s-v2/adversary/AFFECTED-CONTROLS.json",
+      "bytes": 50644,
+      "sha256": "8578cd9226d3dc9563c6ab650bae62186172466910119be8dc7a6d269375bcdc"
+    },
+    {
+      "path": "qualification-s-v2/adversary/CHALLENGE-SUPPLEMENT-FIXING.json",
+      "bytes": 413,
+      "sha256": "6135e98d84eed33959cfa6969d8931ad914e932864606f3c55b14dc86bbad256"
+    },
+    {
+      "path": "qualification-s-v2/adversary/IMKE-S-v2-Adversarial-Scientific-Judgment.md",
+      "bytes": 24986,
+      "sha256": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917"
+    },
+    {
+      "path": "qualification-s-v2/adversary/POST-FIRST-RECEIVING.json",
+      "bytes": 2834,
+      "sha256": "bf02bab99c6859f7a5ac019e3dec8711bfe467fc0ca6d18093e391be26eac0d8"
+    },
+    {
+      "path": "qualification-s-v2/adversary/PRETERMINAL-FINDINGS.md",
+      "bytes": 19398,
+      "sha256": "4b016a257a3902f17467466bc4693d8973a32f87127ee2fce9ab7757f1049d8a"
+    },
+    {
+      "path": "qualification-s-v2/adversary/PRETERMINAL-FIXING.json",
+      "bytes": 1941,
+      "sha256": "99b6dc1f4e57b7e7db9ae1b564b60ab538dbb9d31ae4c976b5cd7f2dcb389e30"
+    },
+    {
+      "path": "qualification-s-v2/adversary/READ-SCOPE.md",
+      "bytes": 5126,
+      "sha256": "71790691b5894a67ae5ba9de50c281735a6801c037407a9290017945047f78aa"
+    },
+    {
+      "path": "qualification-s-v2/adversary/REMAINING-CENSUS-EVIDENCE.json",
+      "bytes": 41173,
+      "sha256": "4d73c854639bb9a13b5ae34dda2692c5377cab8fdeeea2fde22718df2d7f65e0"
+    },
+    {
+      "path": "qualification-s-v2/adversary/TARGETED-PROPAGATION-RECEIPT.json",
+      "bytes": 617,
+      "sha256": "339f03581b49f2f0c846dd2e8e11a48102b576ba29700f9a43356a4e9690441d"
+    },
+    {
+      "path": "qualification-s-v2/adversary/TERMINAL-IDENTITY-CHECK.json",
+      "bytes": 569,
+      "sha256": "9cc77fb0a95135af9e0b340a0ba4489302a1e2b0402ef6a0195080c39f9c2fcb"
+    },
+    {
+      "path": "qualification-s-v2/adversary/TERMINAL-RECEIPT.json",
+      "bytes": 2811,
+      "sha256": "513a3da8e6d854a49245610f7492503e88cb0b18133c3285ad457dc50418d76a"
+    },
+    {
+      "path": "qualification-s-v2/adversary/affected_controls.py",
+      "bytes": 13785,
+      "sha256": "36ba777c44cdb6a15084f0a6ddf0880e5234db6d82e2edf2c7bc5826e125d341"
+    },
+    {
+      "path": "qualification-s-v2/assemble_handback.py",
+      "bytes": 17950,
+      "sha256": "4aba4f5d3f72c56a820c05b39de396c6e9f9460ceb720c3f656f4bc6d48fd39b"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-author-delivery-verification.json",
+      "bytes": 12632,
+      "sha256": "0c50daad767dfd6d4d264c17b142de884b97a854eb5e0336aa34de6d975e7708"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-author-handback.txt",
+      "bytes": 15985,
+      "sha256": "ff48f1b91849ecb3340144f2c4b01fab73a9c1d556b1d7e3b9efc36ca418736a"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-author-subject.json",
+      "bytes": 1565,
+      "sha256": "ae5e68ea3b2bc2e32016a643f811b86ef888c8e8a3df8110a829c34801636eef"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-private-package-manifest.json",
+      "bytes": 191849,
+      "sha256": "bceb1d566802b79cc1dc48f6d37ff6e53bf888c49a04aab153b9bb6209b60501"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-private-science-manifest.json",
+      "bytes": 35419,
+      "sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-public-correspondence.json",
+      "bytes": 221440,
+      "sha256": "f7a2cb18786cafbb7746b55eae7b870774921f16ee847504d392366fec912f80"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-public-payload-manifest.json",
+      "bytes": 132221,
+      "sha256": "a005edae0ac171bc653f684164bb670d59db8fff91f8503e5dfa22c65d934130"
+    },
+    {
+      "path": "qualification-s-v2/bindings/S-public-science-manifest.json",
+      "bytes": 34476,
+      "sha256": "85c0f392490fa63cb2c3bec095e128736e5a30ede6d465947dd53056a2a99148"
+    },
+    {
+      "path": "qualification-s-v2/bindings/SOURCE-IDENTITY-COPIES.json",
+      "bytes": 2307,
+      "sha256": "3e1e30f6a7f1db3330f22c5569692c65d518dee62df2be9a946a815f850b316d"
+    },
+    {
+      "path": "qualification-s-v2/directional/ARTIFACT-MANIFEST.json",
+      "bytes": 1654,
+      "sha256": "28b54df5f28b5b8126085e3fc7f0a8b2fff401d6d7e02fb507d6af27078e294c"
+    },
+    {
+      "path": "qualification-s-v2/directional/POST-PRETERMINAL-RECEIPT.json",
+      "bytes": 5018,
+      "sha256": "7fb3aff0f53ae28ed780676a16cf678fc4063d76fd0de0781ed06586f61dd1a4"
+    },
+    {
+      "path": "qualification-s-v2/directional/POST-PRETERMINAL-RECONSIDERATION.md",
+      "bytes": 11002,
+      "sha256": "ccad7f69c74427064ceb73411713b718a64b8889e0a1b432bf0b3d37ef1d5128"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-AR08-PRODUCER-FRONTIER.json",
+      "bytes": 239845,
+      "sha256": "1c8c1c594d3a07ed5cc03f1afa14565afa9cde769842732b604f372a32848f95"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-COVERAGE-AND-RECEIPTS.json",
+      "bytes": 39781,
+      "sha256": "1ac246a0dfc00623fc73a76dfecd38649af7e714be27b283d8b69a1a673fa448"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-FIRST-FUNCTION-CONTRIBUTION.md",
+      "bytes": 17589,
+      "sha256": "4e4d6796e681ffd60c99afaeb5b5b06f20d389465d5626c52e819f064ed862fc"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-INDEPENDENT-FINITE-RECEIVING.json",
+      "bytes": 120809,
+      "sha256": "2a81d2696ebb75cd27aa17bb47420b783f8c0e1baf4bb60497204749df683e21"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-RESIDUAL-ASSESSMENT.json",
+      "bytes": 282445,
+      "sha256": "25c3d40d6ebf5f0f681f9e23bd474752edf62a2be74f41e44d8c057e026f76f8"
+    },
+    {
+      "path": "qualification-s-v2/directional/QF01-REVIEWED-DIRECTIONS.json",
+      "bytes": 774612,
+      "sha256": "53bb4223cd0480e00e159141aa5b31dbee91906cf4354fec2917c4fbf13bdd0d"
+    },
+    {
+      "path": "qualification-s-v2/directional/READ-INPUT-HASHES.json",
+      "bytes": 6435,
+      "sha256": "b1e220e554e82325fbc6d51cbae091e57335f7c2c1adc58b7fb9228774a7fbdd"
+    },
+    {
+      "path": "qualification-s-v2/directional/SOURCE-EXPOSURE.json",
+      "bytes": 7000,
+      "sha256": "51deb50e22200c5494f57330b7ba6177219dafac4422094f98b6fdef9765c298"
+    },
+    {
+      "path": "qualification-s-v2/directional/receive_qf01.py",
+      "bytes": 12172,
+      "sha256": "7e67acce75a1374ae53ef3b49029466013b8c325de4844e133202a218d755898"
+    },
+    {
+      "path": "qualification-s-v2/first/FIRST-FUNCTION-JUDGMENT.md",
+      "bytes": 27882,
+      "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df"
+    },
+    {
+      "path": "qualification-s-v2/first/FIRST-FUNCTION-RECEIPT.json",
+      "bytes": 1912,
+      "sha256": "f06820433d35519da764fd1cd290877dc57353fecc43dbf396a916e5c53e2b78"
+    },
+    {
+      "path": "qualification-s-v2/first/INDEPENDENT-AFFECTED-CHECKS.json",
+      "bytes": 8666,
+      "sha256": "d1d52257cd1df1f00a72ad81d98fdb3a3f400f5adde5b4963f7c56362d4f0a61"
+    },
+    {
+      "path": "qualification-s-v2/first/MATERIAL-FINDING-EVIDENCE.json",
+      "bytes": 62082,
+      "sha256": "7668e43dd5b07933842ad951db14d7aa8ab3eca641ab78d481125d6b5a182bdc"
+    },
+    {
+      "path": "qualification-s-v2/first/PRIVATE-AFFECTED-REPLAY.json",
+      "bytes": 4497,
+      "sha256": "dd5c4afd15240926422f7b992a57f6a9a3f760723746f86ff64bdbf638b53099"
+    },
+    {
+      "path": "qualification-s-v2/first/PRIVATE-REPLAY-EXECUTION.json",
+      "bytes": 428,
+      "sha256": "776f3ff0134a306f63968d1cc1ff67b82dcd71a6a16f68208e522512b455e2e0"
+    },
+    {
+      "path": "qualification-s-v2/first/PUBLIC-AFFECTED-REPLAY.json",
+      "bytes": 4497,
+      "sha256": "44893a21838d70f1656c80c3f7d3e7850698fa468c34429afb316eabd4f32360"
+    },
+    {
+      "path": "qualification-s-v2/first/PUBLIC-REPLAY-EXECUTION.json",
+      "bytes": 436,
+      "sha256": "0e900045d4816be38aae217db79451eaddcaf0aa5a8eb61fe335653f06b93b85"
+    },
+    {
+      "path": "qualification-s-v2/first/READ-SCOPE.json",
+      "bytes": 4013,
+      "sha256": "b6e375d889dcdb6cb528c73c75cbe6e824f8d57c12ff385a1c091ffbce800649"
+    },
+    {
+      "path": "qualification-s-v2/first/REPLAY-LOCAL-PERMISSION-RECEIPT.json",
+      "bytes": 877,
+      "sha256": "23fce0eac93794c3df9b4169f80a0439ad8a61b991a82f09bceec1319853e1f0"
+    },
+    {
+      "path": "qualification-s-v2/first/REVIEWER-CHECK-PROJECTION-RECEIPT.json",
+      "bytes": 1134,
+      "sha256": "10b140df09c5ba5473d6d0519beb5f45915211e99d82e20c43fcd13caffbefb2"
+    },
+    {
+      "path": "qualification-s-v2/first/STANDALONE-ATTACHMENT-CORRESPONDENCE.json",
+      "bytes": 1147,
+      "sha256": "404e36f6e1be19eea76be0dfb099b2457d12cd47f1e85869a6504c6e72a0f5b8"
+    },
+    {
+      "path": "qualification-s-v2/first/independent_affected_checks.py",
+      "bytes": 9498,
+      "sha256": "195e1667e4575068af1ea415118ada1bfd47e221d032798a3564667d8877e7f5"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/EDITORIAL-INTAKE-NAVIGATION.json",
+      "bytes": 5397,
+      "sha256": "aa2292f75a2ef9fe839cce511148ca2fd6d055c431be0ef87788568a184e32a1"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/PUBLIC-INTAKE-RECEIVING.md",
+      "bytes": 19327,
+      "sha256": "344e598c96e91be63b614ac507f06ca049f1b4d98de358aeb927743be7d9f491"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/READ-SCOPE.json",
+      "bytes": 9167,
+      "sha256": "de5d5223ebd56c5748fc47d517325c318d425accdb2cef49e304919cc85d5a66"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/SCIENCE-DEPENDENCY-RECEIPT.json",
+      "bytes": 1114,
+      "sha256": "f7c12a06c36e9ee8081ed4aae338d5ff1753ba43bccb3a517aa39393686708b7"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/check_correspondence.py",
+      "bytes": 26650,
+      "sha256": "40be17d956ae970a3c4ca26656bb29c1ee71e8b94ef429835c5979587f3d1c22"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/correspondence-check.json",
+      "bytes": 39929,
+      "sha256": "5eefe9cdd99f7399f70964832dcc0f00d009d6b02dfcf74ac58711696b8ec2ce"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/projection-diffs.json",
+      "bytes": 558943,
+      "sha256": "692d6b59897302860ec49175aa6e37b381d3571a83f672b6e29e7c23c62bf1d2"
+    },
+    {
+      "path": "qualification-s-v2/public-intakes/register-propagation-diffs.json",
+      "bytes": 191344,
+      "sha256": "68f7bdeb69fee46f200c530c51c4c06ca7e2d491aabb172680e8dbc51dd43c5a"
+    }
+  ],
+  "preserve": [
+    "Qualified A1 v2/A2 v4/A3 v3 and six terminal judgments",
+    "All 200 v2 core payloads as exact nested predecessor",
+    "Resolved QF02/QF03",
+    "74 QF01 gains and nine supplements",
+    "Historical v1/v2 adverse findings and exposure histories"
+  ],
+  "active_finding": "IMKE-S-V2-QF01-R",
+  "navigation_followup": "S-V2-INTAKE-ED01",
+  "authority": "Private scientific correction and bounded construction only; no publication, native implementation, RLGWO mutation, requirements release or engineering acceptance."
+}

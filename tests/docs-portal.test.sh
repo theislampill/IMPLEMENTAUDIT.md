@@ -144,6 +144,10 @@ assert groups["Research & Engineering Lineage"] == [
     "research-lineage-programming-language-theory",
     "research-lineage-requirements-engineering",
     "research-lineage-evolved-spr",
+    "research-lineage-information-science-and-management",
+    "research-lineage-conceptual-and-model-based-engineering",
+    "research-lineage-knowledge-centered-design-and-evaluation",
+    "research-lineage-evolved-imke",
     "research-lineage-s3e",
 ]
 assert groups["References"] == ["terminology", "reference-index"]

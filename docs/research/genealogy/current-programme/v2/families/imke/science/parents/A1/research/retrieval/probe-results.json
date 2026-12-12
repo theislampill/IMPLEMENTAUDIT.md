@@ -1,0 +1,106 @@
+{
+  "status": "EXECUTED_CONSTRUCTED_ANALYTICAL_PROBE",
+  "date": "2026-12-06",
+  "input_sha256": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f",
+  "evidence_ceiling": "Exact arithmetic and implemented behavior on stipulated finite examples; no empirical generalization, corpus realism, human or model competence, causal benefit, or production suitability.",
+  "observations": {
+    "incomplete_judgments": {
+      "A": {
+        "full_AP": 0.7000000000000001,
+        "incomplete_AP_unjudged_as_zero": 1.0,
+        "incomplete_bpref": 1.0,
+        "judged_fraction_at_2": 1.0
+      },
+      "B": {
+        "full_AP": 0.8666666666666667,
+        "incomplete_AP_unjudged_as_zero": 0.2,
+        "incomplete_bpref": 0.0,
+        "judged_fraction_at_2": 0.0
+      }
+    },
+    "ranking_vs_task": {
+      "topical": {
+        "linear_nDCG_at_2": 1.0,
+        "material_evidence_found": false,
+        "missed_material_fact_count": 1,
+        "justified_decision_possible_under_stipulated_rule": false,
+        "documents_read": 2
+      },
+      "task_aware": {
+        "linear_nDCG_at_2": 0.5912352048230277,
+        "material_evidence_found": true,
+        "missed_material_fact_count": 0,
+        "justified_decision_possible_under_stipulated_rule": true,
+        "documents_read": 2
+      }
+    },
+    "reformulation": {
+      "literal": {
+        "ranking": [
+          "attractive",
+          "decisive",
+          "pricing"
+        ],
+        "scores": {
+          "attractive": 1.6285466842458853,
+          "decisive": 0.0,
+          "pricing": 0.0
+        },
+        "query": "network lag",
+        "relevant_rank": 2,
+        "material_evidence_found_at_1": false,
+        "candidate_documents_scored": 3,
+        "query_terms": 2
+      },
+      "blind_feedback": {
+        "ranking": [
+          "attractive",
+          "pricing",
+          "decisive"
+        ],
+        "scores": {
+          "attractive": 3.2524200192778503,
+          "decisive": 0.0,
+          "pricing": 1.570645039504737
+        },
+        "query": "network lag pricing fee tariff",
+        "relevant_rank": 3,
+        "material_evidence_found_at_1": false,
+        "candidate_documents_scored": 3,
+        "query_terms": 5
+      },
+      "explicit_reformulation": {
+        "ranking": [
+          "decisive",
+          "attractive",
+          "pricing"
+        ],
+        "scores": {
+          "attractive": 1.6285466842458853,
+          "decisive": 3.2777078834822246,
+          "pricing": 0.0
+        },
+        "query": "network lag packet latency congestion",
+        "relevant_rank": 1,
+        "material_evidence_found_at_1": true,
+        "candidate_documents_scored": 3,
+        "query_terms": 5
+      }
+    },
+    "rank_does_not_calibrate_probability": {
+      "original": [
+        0.1,
+        0.2,
+        0.7
+      ],
+      "transformed": [
+        27.0,
+        37.0,
+        87.0
+      ],
+      "same_order": true,
+      "transformed_outside_probability_range": true,
+      "meaning": "Ranking alone cannot distinguish these score scales and therefore does not identify a probability calibration."
+    }
+  }
+}

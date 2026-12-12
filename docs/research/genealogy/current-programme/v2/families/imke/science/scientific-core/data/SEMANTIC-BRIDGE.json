@@ -1,0 +1,270 @@
+{
+  "schema": "IMKE-S-semantic-bridge-v1",
+  "natural_forms": "These typed receiving descriptions are not one universal Boolean schema or production runtime.",
+  "status_domains": {
+    "epistemic": [
+      "observed",
+      "derived",
+      "stipulated",
+      "inferred",
+      "unknown",
+      "not_assessed"
+    ],
+    "sets": [
+      "known_nonempty",
+      "known_empty",
+      "missing",
+      "unknown_membership"
+    ],
+    "applicability": [
+      "triggered",
+      "not_triggered",
+      "unknown"
+    ],
+    "scientific": [
+      "inherited_qualified",
+      "author_result_pending_independent_review",
+      "examined_unresolved"
+    ],
+    "authority": [
+      "private_research_authorized",
+      "external_effect_not_granted",
+      "native_adoption_unassigned"
+    ]
+  },
+  "bridges": [
+    {
+      "id": "SB01",
+      "signature": "RecordOccurrence → InterpretedAssertion",
+      "parents": [
+        "A1:AR-01",
+        "A1:AR-02",
+        "A1:DB-09",
+        "A2:ONT-01",
+        "A2:DIA-P05"
+      ],
+      "operation": "Bind occurrence identity, activity/role, source version, interpretation and assertion root. Several descriptions may share one root.",
+      "independent_premises_and_forbidden_transfer": "A retained authentic record is not thereby a true proposition or an independent observation. Current-use withdrawal preserves historical occurrence.",
+      "evidence": "S12-C03/C04/C07; S-R01",
+      "quantifiers_units": "context/role/value distinctions; timestamps not automatically interval-scale quantities",
+      "focused_continuation": {
+        "receiving_correction": "QF02 requires an actual event/source relation; purpose, authority and cost do not establish it.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "Distinct occurrence identity and fixed role meanings are received as actual inputs; editing a role still does not establish a new event.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB02",
+      "signature": "ReturnedRecordSet → FormalContext",
+      "parents": [
+        "A1:IR-05",
+        "A1:IR-08",
+        "A1:CI-01",
+        "A2:FCA-01",
+        "A2:FCA-03"
+      ],
+      "operation": "Map warranted object identities and signed attributes to finite incidence; retain retrieval truncation, omitted population and unknown cells.",
+      "independent_premises_and_forbidden_transfer": "Context-valid implication does not become universe-valid. No hit is not a negative cell; unknown incidence is not false.",
+      "evidence": "S12-C01/C02",
+      "quantifiers_units": "finite set membership; no calibrated probability supplied",
+      "focused_continuation": {
+        "receiving_correction": "QF01 binds draft-event/approval-event and Approved incidence; QF03 binds the literal policy objects and defined threshold attributes. These are modeled contexts with independently specified dictionaries.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "Actual interpreted complete rows, known-cell restrictions and explicitly partial rows are admitted at their own native ports. C05 closure-compatible preimages do not make added reconstructed observations into original witnesses; the protected original query still fails under the rejoin. Shared genealogy does not remove a useful context, scale or row contribution.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB03",
+      "signature": "Implication/CompetencyQuestion → RetrievalPredicate",
+      "parents": [
+        "A2:FCA-02",
+        "A2:ONT-03",
+        "A1:IR-03",
+        "A1:IR-10"
+      ],
+      "operation": "Compile a named X⇒Y challenge to X and not-Y under independently interpreted predicates; return a counterexample or an honest access/coverage limit.",
+      "independent_premises_and_forbidden_transfer": "A natural-language term is not automatically a measured attribute. Failed open-corpus search cannot establish a complete oracle.",
+      "evidence": "S12-C01/C02",
+      "quantifiers_units": "one valid counterexample can refute; exhaustive confirmation needs stronger scope",
+      "focused_continuation": {
+        "receiving_correction": "A newly defined finite question can guide inquiry; no-hit remains distinct from a proved negative or complete oracle.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "The actual unaccepted implication and admissible counterexample pattern can constrain receiving; direct scans and unknown results remain valid cheap alternatives.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB04",
+      "signature": "EvidenceAssumptions → CompatiblePopulation",
+      "parents": [
+        "A1:DB-05",
+        "A1:DB-12",
+        "A1:AR-08",
+        "A2:DIA-P01",
+        "A2:CMP-02"
+      ],
+      "operation": "Intersect explicitly warranted compatibility sets on a fixed world carrier; evidence withdrawal enlarges the population, unlike deleting a world.",
+      "independent_premises_and_forbidden_transfer": "Empty population is refused; model adequacy, interpretation and actual-state incidence remain separate. A valid internal result needs no unasserted external premise.",
+      "evidence": "S-R01",
+      "quantifiers_units": "set inclusion; no unearned degree of belief",
+      "focused_continuation": {
+        "receiving_correction": "QF01 receives actual A2 uncertain candidate populations and joint support, retaining missing menus/unknown distinctions. Independence is not manufactured from labels.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "Only interpreted compatible alternatives support certain/possible or common-action reasoning. This GTS03 family already has the independent S possible-current-state interpretation, fixed entity/predicates and no selected branch. DB05 receives its certain HostX negative and mixed HostY UNKNOWN. Design options, other graph sets, scores and evidence roots do not acquire that interpretation automatically.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SB05",
+      "signature": "FormalLegalMenu → TaskAcceptableMenu",
+      "parents": [
+        "A2:GTS-01",
+        "A2:GTS-06",
+        "A2:CMP-02",
+        "A3:DSR-P01",
+        "A3:C-P01"
+      ],
+      "operation": "Preserve full ground action identity; apply a separately declared loss/hard-constraint criterion over the same carrier and versions.",
+      "independent_premises_and_forbidden_transfer": "Legality, nonworsening, optimality, authorization and realized outcome differ. Known-empty menu, missing menu and empty H differ.",
+      "evidence": "action-cover received_A2_nonworsening and legal_priority",
+      "quantifiers_units": "forall worlds exists action differs from exists common action forall worlds",
+      "focused_continuation": {
+        "receiving_correction": "QF03 receives A3 policy criteria on their actual policy carrier. No policy-to-graph rule/match mapping is supplied for the eight unresolved reverse ports.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "QF03 actual policy returns and all independent forwards remain unchanged; no graph/lens semantics or physical authority is supplied by a policy label.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB06",
+      "signature": "Representation → Answer/ActionDecoder",
+      "parents": [
+        "A1:DB-01",
+        "A1:AR-06",
+        "A1:AR-09",
+        "A2:CMP-01",
+        "A3:VIS-P01",
+        "A3:C-P02"
+      ],
+      "operation": "Preserve the receiving question on fibers or one common acceptable action per observed cell; supply an available interpreted decoder separately.",
+      "independent_premises_and_forbidden_transfer": "Existence, efficient computation, available decoding and actual receiver use are different. Encoder cannot split an unobserved state fiber.",
+      "evidence": "S12-C04/C08; action-cover",
+      "quantifiers_units": "exact-answer equality versus acceptable-action set intersection",
+      "focused_continuation": {
+        "receiving_correction": "QF01 actual OP05 and OP09 yield available decoder and failure witnesses. S-V2-R02 makes domain availability of a partial decoder explicit.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "Actual v2 S decoder resources are distinguished from native H/pi/q and from mathematical decoder existence. The executed bounded interpreter is not a human or native deployment trial.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB07",
+      "signature": "Transformation → ContinuedReuse",
+      "parents": [
+        "A1:DB-08",
+        "A1:DB-12",
+        "A2:MDE-02",
+        "A2:MDE-03",
+        "A3:KM-P04",
+        "A3:C-P03"
+      ],
+      "operation": "Check current-question factorization and closure of admitted deterministic updates on the retained representation; reopen the particular lost distinction when closure fails.",
+      "independent_premises_and_forbidden_transfer": "Lens laws do not create historical events; one-edit checks do not prove arbitrary sequences. Partial/stochastic operations need additional semantics.",
+      "evidence": "S-R03; S-IK-X02; S12-C04",
+      "quantifiers_units": "deterministic maps and finite sequences; no human/LLM transfer theorem",
+      "focused_continuation": {
+        "receiving_correction": "S-V2-R02 distinguishes changed answer, unavailable old decoder and changed cost optimum. The actual affected-dependency receipt remains conditional on completeness.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "The existing family-level currentness result and DB05 certainty/possibility route agree: historical GX truth remains historical; HostX is false throughout the received successor family and HostY remains UNKNOWN. This scoped interpretation does not select a physical branch or establish total deterministic continuation closure, complete dependencies, operational authority or general native execution.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+        "v4_evidence": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0"
+      }
+    },
+    {
+      "id": "SB08",
+      "signature": "Episode/SourceIdentity → EvaluationPopulation",
+      "parents": [
+        "A1:DB-04",
+        "A1:DB-15",
+        "A1:AR-03",
+        "A3:DSR-P05",
+        "A3:VIS-P07"
+      ],
+      "operation": "Bind each counted outcome to its actual experimental/analytical unit and selection scope; group known duplicated descriptions without merging distinct equal-valued episodes.",
+      "independent_premises_and_forbidden_transfer": "Known missing count does not impute outcomes. A constructed rate is not a causal effect or an independent empirical sample.",
+      "evidence": "S-IK-X01; S12-C07",
+      "quantifiers_units": "unit and population preserved; no pooling heterogeneous A studies",
+      "focused_continuation": {
+        "receiving_correction": "QF02 keeps response/event identity, common roots, paired logical events and the chosen statistic distinct. S-V2-R01 expected-count arithmetic survives missing joint calibration; its changed any-error question does not.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "QF02 corrections, source units and all evaluation ceilings remain unchanged; no criterion count becomes an independent trial.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB09",
+      "signature": "InquiryModel → NextQuestion/Stop",
+      "parents": [
+        "A1:IR-09",
+        "A1:IR-10",
+        "A2:DIA-P07",
+        "A3:DSR-P10"
+      ],
+      "operation": "Use explicitly supplied query outcomes, prior/loss where relevant, action consequences and full modeled cost to compare direct read, query and stop.",
+      "independent_premises_and_forbidden_transfer": "Entropy, exact identification and decision value are different objectives. Forecast acquisition and calibration are not free or observed.",
+      "evidence": "S-R02",
+      "quantifiers_units": "stipulated loss/cost units; Bayesian expectation kept distinct from robust acceptability",
+      "focused_continuation": {
+        "receiving_correction": "QF03 workload query changes cost-optimal choice but not the existence of common feasibility; the independent retained H,p,c and observation premises bound the4p-c comparison against fixed routing. A degenerate prior can change the no-query baseline.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "Actual typed query meanings, output coverage and source comparison costs can contribute partially; absent total economic estimates do not erase those source products.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    },
+    {
+      "id": "SB10",
+      "signature": "Presentation → Interpretation → Consequence",
+      "parents": [
+        "A1:AR-06",
+        "A2:MDE-01",
+        "A3:VIS-P03",
+        "A3:VIS-P09",
+        "A3:VIS-P10",
+        "A3:KM-P12"
+      ],
+      "operation": "Preserve data-to-view semantics and the named task; choose textual/tabular/visual candidates with an explicit actual receiver; investigate use separately.",
+      "independent_premises_and_forbidden_transfer": "Human perception, accessibility, LLM response and durable learning need different evidence. Source observations retain their populations and units.",
+      "evidence": "Inherited A3 C-W05/C-W06; S makes no fresh receiver efficacy claim",
+      "quantifiers_units": "analytic encoding adequacy distinct from observed task outcome",
+      "focused_continuation": {
+        "receiving_correction": "QF02 uses actual native visual/workplace/response units for qualitative restrictions, preserving original observation scope and receiver-specific evidence ceilings.",
+        "evidence": "corrections/root/DEVELOPMENTAL-RECONSIDERATION.md"
+      },
+      "final_scientific_continuation": {
+        "scope": "A literal known dictionary/decoder may work for the declared finite symbolic receiver; no best display or universal community comprehension follows.",
+        "evidence": "corrections/v3/SCIENTIFIC-RECONCILIATION.md"
+      }
+    }
+  ]
+}

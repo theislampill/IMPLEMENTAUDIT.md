@@ -1,0 +1,15 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T07:08:28.049852+00:00",
+  "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/ADDITIONAL-PORT-CRITIQUE.md",
+  "sha256": "8424ae55520eab6e9617edf8156ef084c93dde196503ea7606f26640688fb464",
+  "examined_directed_dossiers": "V3R-D164 through V3R-D180 only",
+  "new_specific_defects_found": [],
+  "material_limits": [
+    "FCA03 known-cell/singleton boundary; no uncertainty-reduction or modal-method adoption claim.",
+    "CMP04 root equation already holds on all3 plans; semantic criterion does the filtering."
+  ],
+  "no_author_core_mutation": true,
+  "no_terminal_qualification": true,
+  "frozen_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92"
+}

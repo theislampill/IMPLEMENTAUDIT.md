@@ -1,0 +1,191 @@
+[
+  {
+    "id": "SEARCH-IR-01",
+    "date": "2026-12-06",
+    "queries": [
+      "Robertson Zaragoza 2009 Probabilistic Relevance Framework BM25 Beyond pdf",
+      "Bates 1989 design browsing berrypicking techniques online search interface pdf",
+      "Cleverdon 1966 Cranfield investigation design evaluation information retrieval systems report pdf",
+      "Belkin Oddy Brooks 1982 ASK information retrieval anomalous states knowledge pdf"
+    ],
+    "engine": "system2",
+    "domain": "Public web primary scholarly source discovery",
+    "selection": "Prefer author, institution, publisher, proceedings; third-party indexes used only to locate originals",
+    "access": "Search-result discovery; inspected originals recorded separately in source register"
+  },
+  {
+    "id": "SEARCH-IR-02",
+    "date": "2026-12-06",
+    "queries": [
+      "Robertson Zaragoza probabilistic relevance framework pdf site:staff.city.ac.uk",
+      "Salton Wong Yang 1975 vector space model automatic indexing pdf",
+      "Saracevic 1996 relevance conceived system information science pdf",
+      "Buckley Voorhees 2004 retrieval evaluation incomplete information bpref pdf"
+    ],
+    "engine": "system1",
+    "domain": "Public web primary scholarly source discovery",
+    "selection": "Prefer author, institution, publisher, proceedings; third-party indexes used only to locate originals",
+    "access": "Search-result discovery; inspected originals recorded separately in source register"
+  },
+  {
+    "id": "SEARCH-IR-03",
+    "date": "2026-12-06",
+    "queries": [
+      "BEIR 2021 heterogeneous benchmark zero shot information retrieval paper pdf",
+      "Lost in the Middle How Language Models Use Long Contexts TACL 2024 acl",
+      "BRIGHT realistic challenging benchmark reasoning intensive retrieval ICLR 2025 arxiv",
+      "information retrieval benchmark 2026 reasoning retrieval domain shift 2025 2026"
+    ],
+    "engine": "system1",
+    "domain": "Public web primary scholarly source discovery",
+    "selection": "Prefer author, institution, publisher, proceedings; third-party indexes used only to locate originals",
+    "access": "Search-result discovery; inspected originals recorded separately in source register"
+  },
+  {
+    "id": "SEARCH-IR-04",
+    "date": "2026-12-06",
+    "queries": [
+      "site:dspace.lib.cranfield.ac.uk \"Factors determining\" \"1966\"",
+      "site:comminfo.rutgers.edu \"Saracevic\" \"relevance\" \"2007\"",
+      "Carbonell Goldstein 1998 MMR diversity reranking pdf",
+      "Järvelin Kekäläinen 2002 cumulated gain evaluation IR pdf"
+    ],
+    "engine": "system2",
+    "domain": "Public web primary scholarly source discovery",
+    "selection": "Prefer author, institution, publisher, proceedings; third-party indexes used only to locate originals",
+    "access": "Search-result discovery; inspected originals recorded separately in source register"
+  },
+  {
+    "id": "SEARCH-IR-05",
+    "date": "2026-12-06",
+    "queries": [
+      "Cleverdon Mills Keen 1966 Factors determining performance indexing systems Cranfield pdf",
+      "Saracevic relevance manifestations 2007 pdf Rutgers",
+      "Furnas Landauer Gomez Dumais 1987 vocabulary problem human system communication pdf",
+      "Cooper 1968 expected search length measure retrieval effectiveness pdf"
+    ],
+    "engine": "system1",
+    "domain": "Public web primary scholarly source discovery",
+    "selection": "Prefer author, institution, publisher, proceedings; third-party indexes used only to locate originals",
+    "access": "Search-result discovery; inspected originals recorded separately in source register"
+  },
+  {
+    "id": "SEARCH-IR-06",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Turpin Hersh 2001 Why batch and user evaluations do not give same results pdf",
+      "Ponte Croft 1998 language modeling approach information retrieval pdf",
+      "Cormack Clarke Buettcher 2009 reciprocal rank fusion pdf",
+      "Furnas Landauer Gomez Dumais vocabulary problem 1987 site:microsoft.com"
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Selected primary original papers followed to methods/results or bounded access.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-07",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Rocchio 1971 relevance feedback information retrieval original pdf",
+      "Dense Passage Retrieval Open Domain Question Answering 2020 aclanthology",
+      "Retrieval Augmented Generation knowledge intensive NLP tasks 2020 paper NeurIPS",
+      "Long Context vs RAG 2024 comparison self route aclanthology"
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Selected primary original papers followed to methods/results or bounded access.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-08",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Saracevic\" \"stratified\" \"pdf\"",
+      "\"Kuhlthau\" \"1991\" \"Inside the search process\" pdf",
+      "\"Ponte\" \"Croft\" \"1998\" \"ir-144\"",
+      "\"vocabulary problem\" \"Furnas\" \"pdf\""
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Selected primary original papers followed to methods/results or bounded access.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-09",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "\"A Language Modeling Approach\" \"Ponte\" \"pdf\" -site:ciir.cs.umass.edu -site:academia.edu",
+      "\"Saracevic\" \"Relevance\" \"2007\" \"filetype:pdf\"",
+      "\"Inside the search process\" \"filetype:pdf\" -site:ils.unc.edu",
+      "\"Furnas\" \"vocab.paper.pdf\""
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Alternative-host recovery largely unsuccessful; no full-paper access inferred.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-10",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Long Context vs. RAG for LLMs: An Evaluation and Revisits\" 2501.01880",
+      "\"Ponte\" \"Croft\" \"Language Modeling\" \"ponte-croft.pdf\"",
+      "\"Saracevic\" \"2007\" \"Nature and manifestations\" pdf"
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Recovered primary RAG/LC contrary experiment; language-model original remained inaccessible.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-11",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "Zhai Lafferty 2001 study smoothing methods language models applied ad hoc information retrieval pdf site:cs.cmu.edu",
+      "Zhai Lafferty smoothing language models SIGIR 2001 pdf site:cs.illinois.edu"
+    ],
+    "selection_rule": "Primary original or author/institution source for a material branch; secondary results discovery only.",
+    "result_disposition": "Recovered language-model original indexed passages and author publication metadata; PDF glyph extraction corrupted.",
+    "actual_access": "See source register for precise sections and access ceilings."
+  },
+  {
+    "id": "SEARCH-IR-12",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "site:ir.canterbury.ac.nz information search stopping rules information retrieval Berryman 2008",
+      "site:dl.acm.org \"stopping\" \"information retrieval\" \"rule\"",
+      "site:glasgow.ac.uk \"search\" \"stopping\" \"Azzopardi\" pdf"
+    ],
+    "selection_rule": "Author review identified substantive stopping-model gap; retrieve primary query/page stopping methods and simple-baseline criticism.",
+    "result_disposition": "Read Maxwell etal2015 and Maxwell/Azzopardi2018 original methods and limitations; publisher abstracts for older models used as discovery genealogy only.",
+    "actual_access": "SRC-IR-26 and27 selected full text; no claim of optimal scientific stopping."
+  },
+  {
+    "id": "SEARCH-IR-13",
+    "date": "2026-12-06",
+    "engine": "direct primary-source opens and passage receiving",
+    "queries": [],
+    "urls": [
+      "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+      "https://eprints.gla.ac.uk/149219/1/149219.pdf"
+    ],
+    "selection_rule": "D supplied directly relevant leads; receive load-bearing action models, assumptions, comparators and estimation limits.",
+    "result_disposition": "Selected original text received; exact passage requests and screenshot in research/continuation/INQUIRY-SEARCH-AND-ACCESS.json.",
+    "actual_access": "SRC-IR-28 and29 selected full text; original empirical observations not reproduced."
+  },
+  {
+    "id": "SEARCH-IR-14",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "Fuhr 2008 probability ranking principle interactive information retrieval pdf uni duisburg",
+      "Azzopardi Zuccon 2015 analysis theories search behavior information foraging interactive probability ranking principle paper"
+    ],
+    "selection_rule": "Check strongest material rival/ancestry routes; no mandatory paper quota or reliance on an unread theorem.",
+    "result_disposition": "Fuhr institutional mirror open failed; 2015 Glasgow landing says no full text. Metadata/abstracts only, not theorem premises.",
+    "actual_access": "SRC-IR-30 and31; sufficient received action-comparison route retained through SRC-IR-28."
+  }
+]

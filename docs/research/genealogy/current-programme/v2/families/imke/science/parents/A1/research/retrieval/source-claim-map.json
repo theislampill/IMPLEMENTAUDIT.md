@@ -1,0 +1,321 @@
+[
+  {
+    "source_id": "SRC-IR-01",
+    "property_ids": [
+      "IR-01",
+      "IR-02",
+      "IR-03",
+      "IR-08"
+    ],
+    "support_scope": "Primary theoretical exposition and synthesis by model originator; query/need distinction, conditional independence, term weighting, feedback, score versus probability.",
+    "limit": "Not an exhaustive empirical survey; no universal corpus claim. Publisher landing volume conflict resolved from original PDF header as 3(4).",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-02",
+    "property_ids": [
+      "IR-02"
+    ],
+    "support_scope": "Primary vector representation and indexing experiment; representation geometry as an explicit assumption.",
+    "limit": "Small historical aerodynamics corpus; not modern embeddings. Cornell TR74-218 (1974) is an earlier variant, not identical edition.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-03",
+    "property_ids": [
+      "IR-01",
+      "IR-03",
+      "IR-09",
+      "IR-10"
+    ],
+    "support_scope": "Primary conceptual account of evolving need, information assembled through interaction and source navigation.",
+    "limit": "Design synthesis of human search studies; not a randomized test of agents or a universal stage theory.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-04",
+    "property_ids": [
+      "IR-05",
+      "IR-09"
+    ],
+    "support_scope": "Primary incomplete-judgment experiment and metric proposal.",
+    "limit": "Random downsampling of fair pools does not establish immunity to systematically biased pooling; few judged positives increase uncertainty.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-05",
+    "property_ids": [
+      "IR-04",
+      "IR-10"
+    ],
+    "support_scope": "Primary marginal-relevance method trading query relevance against redundancy.",
+    "limit": "Five-user pilot; summary-length confounding acknowledged; relevance threshold and candidate availability matter.",
+    "access_ceiling": "FULL_SHORT_ARTICLE_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-06",
+    "property_ids": [
+      "IR-04",
+      "IR-05"
+    ],
+    "support_scope": "Primary graded relevance/gain-discount evaluation framework.",
+    "limit": "Metric encodes grades and discount assumptions; this report's probe explicitly uses linear gain, not a claim every nDCG implementation is identical.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-07",
+    "property_ids": [
+      "IR-06",
+      "IR-10"
+    ],
+    "support_scope": "Primary user experiment comparing batch rankings and interactive instance finding.",
+    "limit": "24 experienced users and six interactive topics; nonsignificant system effect is not proof of equivalence. Same-topic batch gain smaller than initial training-topic gain.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-08",
+    "property_ids": [
+      "IR-02"
+    ],
+    "support_scope": "Primary rank-fusion method; avoids direct comparison of heterogeneous raw scores.",
+    "limit": "Pilot-chosen k=60; historical experiments, not a universal superiority theorem; constituent rank errors may be correlated.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-09",
+    "property_ids": [
+      "IR-02"
+    ],
+    "support_scope": "Primary dual-encoder retrieval and QA experiments; training negatives and retrieval/QA endpoints distinguished.",
+    "limit": "Wikipedia and selected QA datasets; SQuAD counterexample to uniform dense dominance; indexing/training costs differ from query costs.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-10",
+    "property_ids": [
+      "IR-07"
+    ],
+    "support_scope": "Primary architecture combining parametric generation and nonparametric retrieved text.",
+    "limit": "Top-k approximation, trained components and Wikipedia scope; retrieval does not confer truth or faithful use automatically.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-11",
+    "property_ids": [
+      "IR-02",
+      "IR-05"
+    ],
+    "support_scope": "Primary cross-domain benchmark and direct rejudgment of pool holes.",
+    "limit": "Historical systems and collection mix; rejudging TREC-COVID changed a dense-versus-BM25 comparison. Does not establish a permanent ranking.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-12",
+    "property_ids": [
+      "IR-07"
+    ],
+    "support_scope": "Primary controlled position/length experiment for evidence use.",
+    "limit": "Older named models, NaturalQuestions-derived QA and key-value tasks; position sensitivity is not a universal present-model law.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-13",
+    "property_ids": [
+      "IR-06",
+      "IR-07"
+    ],
+    "support_scope": "Primary RAG/long-context comparison and conditional routing method.",
+    "limit": "Full-context and selected-context arms intentionally differ in information. Token cost is not full maintenance cost. Prompting 'context only' cannot guarantee no pretraining contribution.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-14",
+    "property_ids": [
+      "IR-03",
+      "IR-10"
+    ],
+    "support_scope": "Primary reasoning-intensive retrieval benchmark; query reasoning/rewriting interventions.",
+    "limit": "PDF states1384 queries while landing abstract states1398; fixed PDF chosen, no silent merge. Generated reasoning and synthetic subsets require leakage/information-access checking.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-15",
+    "property_ids": [
+      "IR-03",
+      "IR-06"
+    ],
+    "support_scope": "Primary 2026 conversational retrieval benchmark; history/reasoning variants and downstream answer endpoints.",
+    "limit": "Gold-conditioned synthetic conversation construction, correlated turns, LLM-assisted validation; augmented inputs differ. No confirmed deployment-label leakage allegation; evaluation reasoning independence remains a receiving question.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-16",
+    "property_ids": [
+      "IR-06",
+      "IR-07",
+      "IR-08",
+      "IR-10"
+    ],
+    "support_scope": "Primary temporal retrieval benchmark, retrieval/generation comparison and no-retrieval/oracle baselines.",
+    "limit": "English StackExchange, sparse and LLM-assisted relevance labels/judging, no train/dev; temporal mechanism explanation is a hypothesis. DOI transcribed exactly from landing (without v1), stable PDF URL preferred.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-17",
+    "property_ids": [
+      "IR-06",
+      "IR-07"
+    ],
+    "support_scope": "Primary comparative experiment revisiting benchmark selection and retrieval strategy.",
+    "limit": "No-context exact-match filtering does not prove later success causally depends on evidence; version says further model experiments in progress. Own model-spec prose is not relied on.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-18",
+    "property_ids": [
+      "IR-02"
+    ],
+    "support_scope": "Primary query-likelihood mechanism and smoothing rationale; author institutional bibliography verifies edition.",
+    "limit": "No claim of full methods/results read or replication; only accessible passages support mechanism-level conclusion.",
+    "access_ceiling": "PRIMARY_INDEXED_PASSAGES_PDF_EXTRACTION_CORRUPTED",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-19",
+    "property_ids": [],
+    "support_scope": "Primary historical identification only; no detailed causal claims about original Cranfield experiment.",
+    "limit": "Scanned chapter pages yielded no readable body; later primary test-collection experiments support operational evaluation claims.",
+    "access_ceiling": "METADATA_TOC_ONLY_SCANNED_PAGES_UNREADABLE",
+    "metadata_only_not_premise": true
+  },
+  {
+    "source_id": "SRC-IR-20",
+    "property_ids": [],
+    "support_scope": "Genealogy identification only; primary author's2009 exposition carries mechanism claims.",
+    "limit": "No original-page reading claimed; do not supply an unverified verbatim theorem.",
+    "access_ceiling": "METADATA_SCANNED_ORIGINAL_UNREADABLE",
+    "metadata_only_not_premise": true
+  },
+  {
+    "source_id": "SRC-IR-21",
+    "property_ids": [],
+    "support_scope": "Genealogy identification; received original indexed Zhai/Lafferty source supports later language-model mechanism.",
+    "limit": "Ponte dissertation IR-148 is a different document and also unreadable here; no silently substituted original reading.",
+    "access_ceiling": "METADATA_AND_CORRUPTED_ORIGINAL",
+    "metadata_only_not_premise": true
+  },
+  {
+    "source_id": "SRC-IR-22",
+    "property_ids": [
+      "IR-01"
+    ],
+    "support_scope": "Primary abstract supports user inability to fully specify need as a historical research question.",
+    "limit": "No detailed ASK design efficacy or experiment findings inferred; 1980 scanned ASK antecedent unreadable.",
+    "access_ceiling": "PRIMARY_ABSTRACT_ONLY",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-23",
+    "property_ids": [
+      "IR-01"
+    ],
+    "support_scope": "Historical framework identification; relevance has multiple manifestations.",
+    "limit": "Exact stratified taxonomy is not claimed read. This report's contextual dimensions are an explicitly analytical decomposition.",
+    "access_ceiling": "PRIMARY_ABSTRACT_ONLY",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-24",
+    "property_ids": [
+      "IR-01"
+    ],
+    "support_scope": "Primary first-page account of cognitive/affective uncertainty and five human studies underlying model.",
+    "limit": "No full-method reading or universal six-stage process claimed; human affect is not an attributed agent mental state.",
+    "access_ceiling": "PRIMARY_INDEXED_FIRST_PAGE_ONLY",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-25",
+    "property_ids": [],
+    "support_scope": "Historical lead for vocabulary problem; no numerical word-agreement claim used.",
+    "limit": "Constructed mismatch probe independently exhibits possibility only, not original empirical findings.",
+    "access_ceiling": "METADATA_FAILED_AUTHOR_COPY",
+    "metadata_only_not_premise": true
+  },
+  {
+    "source_id": "SRC-IR-26",
+    "property_ids": [
+      "IR-09"
+    ],
+    "support_scope": "Primary simulated stopping-strategy analysis grounded in a prior48-user/two-topic study; query-level versus session stopping.",
+    "limit": "Fitted fixed-depth comparator competitive; same data inform calibration and replay. Limited tasks/interaction parameters; descriptive fit does not establish normative optimality.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-27",
+    "property_ids": [
+      "IR-07",
+      "IR-09"
+    ],
+    "support_scope": "Primary model distinguishes page abandonment from examining individual results.",
+    "limit": "Simulation grounded in a prior53-user study, selected interface and six-minute window; good abandonment excluded. Corpus relevance used to operationalize scent, not direct cognition measurement.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-28",
+    "property_ids": [
+      "IR-09",
+      "IR-10"
+    ],
+    "support_scope": "Conditional action comparison and explicit parameter burden; see INQUIRY-SOURCE-ANALYSIS.md.",
+    "limit": "No IMKE parameter estimates or measured efficacy imported.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-29",
+    "property_ids": [
+      "IR-09",
+      "IR-10"
+    ],
+    "support_scope": "Concrete estimation-data burden and transfer limits; not a current action policy.",
+    "limit": "No task-benefit or action-specific forecasts for this inquiry.",
+    "access_ceiling": "SELECTED_FULL_TEXT",
+    "metadata_only_not_premise": false
+  },
+  {
+    "source_id": "SRC-IR-30",
+    "property_ids": [],
+    "support_scope": "No theorem or proof used.",
+    "limit": "Original full-text model/proof remains unreceived through attempted route.",
+    "access_ceiling": "DISCOVERED_PRIMARY_SEARCH_EXCERPT_FULL_TEXT_BLOCKED",
+    "metadata_only_not_premise": true
+  },
+  {
+    "source_id": "SRC-IR-31",
+    "property_ids": [],
+    "support_scope": "No equivalence theorem imported.",
+    "limit": "Full original models and conditions not received.",
+    "access_ceiling": "ABSTRACT_AND_METADATA_ONLY",
+    "metadata_only_not_premise": true
+  }
+]

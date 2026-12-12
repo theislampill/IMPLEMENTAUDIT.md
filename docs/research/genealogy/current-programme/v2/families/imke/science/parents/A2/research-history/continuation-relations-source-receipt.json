@@ -1,0 +1,49 @@
+{
+  "schema": "IMKE.W03.source-receipt.v1",
+  "access_date": "2026-12-06",
+  "method": "Selected primary-text receiving; prior whole-source access ceilings preserved",
+  "sources": [
+    {
+      "id": "SRC-DIA-01",
+      "url": "https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf",
+      "read_scope": "Definition4.1, Proposition4.2, Theorem4.4/Corollary4.5, surrounding partial-conflict search discussion; no source algorithm replication",
+      "new_use": "Support conflict/diagnosis distinction; the partial subset constraint is separately proved in REPORT.md",
+      "retrieval_refs": [
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]"
+      ]
+    },
+    {
+      "id": "SRC-ONT-14",
+      "url": "https://www.iris.unina.it/retrieve/b2028f30-0371-46c2-820e-0dc738ee230e/1-s2.0-S0004370225000645-main-1.pdf",
+      "read_scope": "Example2, consistent admitted logic/module conditions and anchored-query Theorem4; original selected-source receipt preserved",
+      "new_use": "Bound the module theorem and avoid falsely presenting the finite counterexample as an extractor refutation",
+      "retrieval_refs": [
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]"
+      ]
+    },
+    {
+      "id": "SRC-MDE-02",
+      "url": "https://www.cis.upenn.edu/~bcpierce/papers/lenses-full.pdf",
+      "read_scope": "Section3 definitions, GetPut/PutGet, optional stronger PutPut and version-counter example, selected pp6–7",
+      "new_use": "Separate source law conditions from the original product-lens construction and external chronology",
+      "retrieval_refs": [
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]",
+        "[internal retrieval reference omitted; primary locator retained]"
+      ]
+    }
+  ],
+  "not_newly_received": [
+    "Full P11 estimator/calibration/approximation proof",
+    "Full P12 activation/model details",
+    "Full P13 learned representation or actual cache-key implementation",
+    "Unreceived extended TGG proofs"
+  ],
+  "no_new_external_performance_claim": true
+}

@@ -1,0 +1,603 @@
+[
+  {
+    "id": "DSR-PROFILE-P01",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P01",
+    "record_locator": "scientific/dsr/properties.json#/properties/0",
+    "assumptions": [
+      "Affected outcomes can be meaningfully specified or their contestation made explicit.",
+      "Evidence refers to the relevant use configuration.",
+      "Comparator and candidate have comparable opportunities and constraints."
+    ],
+    "activation": [
+      "Changed task, user, resource constraint or outcome.",
+      "Component improvement claimed as practical improvement."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P02",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P02",
+    "record_locator": "scientific/dsr/properties.json#/properties/1",
+    "assumptions": [
+      "Some initial problem knowledge is incomplete.",
+      "Constructive consequences are observable enough to constrain reframing.",
+      "A changed goal does not silently erase an existing obligation."
+    ],
+    "activation": [
+      "A prototype reveals a previously hidden dependency.",
+      "Stakeholders disagree about whose task the proposed solution actually serves."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P03",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P03",
+    "record_locator": "scientific/dsr/properties.json#/properties/2",
+    "assumptions": [
+      "Claims can be separated semantically.",
+      "Observations and their collection process are identifiable.",
+      "A rival must be compatible with the actual data, not merely imaginable."
+    ],
+    "activation": [
+      "A demonstration is promoted to method efficacy or causal theory.",
+      "The same outcome is compatible with multiple mechanisms."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P04",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P04",
+    "record_locator": "scientific/dsr/properties.json#/properties/3",
+    "assumptions": [
+      "The proposed mechanism is meaningful at the chosen abstraction.",
+      "Receiver differences relevant to operation can be identified.",
+      "Required capability and control over the intervention are available or explicitly missing."
+    ],
+    "activation": [
+      "Reuse across tasks, organizations, technologies or actors.",
+      "A successful local result is offered as a principle for a class of cases."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P05",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P05",
+    "record_locator": "scientific/dsr/properties.json#/properties/4",
+    "assumptions": [
+      "The criterion operationalizes the intended claim.",
+      "Comparison conditions and uncertainty are declared.",
+      "Human-use claims require relevant participants/settings, not an invented user study."
+    ],
+    "activation": [
+      "A material uncertainty can change a construction or conclusion.",
+      "Technical failure and human-use failure require different discriminators."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P06",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P06",
+    "record_locator": "scientific/dsr/properties.json#/properties/5",
+    "assumptions": [
+      "Participants can shape actual use.",
+      "Intervention access and a sufficient time horizon exist.",
+      "Different stakeholders and researcher influence are observable enough to inspect."
+    ],
+    "activation": [
+      "Artifact behavior depends on adoption, roles or organizational routines.",
+      "The intervention changes the context it purports to study."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P07",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P07",
+    "record_locator": "scientific/dsr/properties.json#/properties/6",
+    "assumptions": [
+      "Relevant prior art can be searched proportionately.",
+      "A material delta can be stated independently of branding.",
+      "Contribution and utility criteria are not conflated."
+    ],
+    "activation": [
+      "Known principles are recombined or moved to a materially changed use.",
+      "A research novelty or new design-knowledge claim is proposed."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P08",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P08",
+    "record_locator": "scientific/dsr/properties.json#/properties/7",
+    "assumptions": [
+      "Partial mechanisms have compatible interfaces or can be adapted.",
+      "Evaluation feedback distinguishes relevant alternatives.",
+      "Search and realization costs are included."
+    ],
+    "activation": [
+      "The existing solution is inadequate or there is a plausible gain worth its total cost.",
+      "A changed constraint permits a new configuration."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P09",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P09",
+    "record_locator": "scientific/dsr/properties.json#/properties/8",
+    "assumptions": [
+      "The recorded history is accurate.",
+      "Receiver can understand the represented distinctions.",
+      "Confidentiality, access and intellectual effort limits are not falsely represented as full transparency."
+    ],
+    "activation": [
+      "Another person must reassess or reuse a design claim.",
+      "A revised premise could invalidate a downstream conclusion."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P10",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P10",
+    "record_locator": "scientific/dsr/properties.json#/properties/9",
+    "assumptions": [
+      "The decision and minimum evidential need are explicit.",
+      "Relative study cost and consequence can be at least bounded.",
+      "Deferring a question does not silently assert its favorable answer."
+    ],
+    "activation": [
+      "Multiple possible studies compete for limited effort.",
+      "A cheaper study can resolve the decisive uncertainty."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "DSR-PROFILE-P11",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "DSR-P11",
+    "record_locator": "scientific/dsr/properties.json#/properties/10",
+    "assumptions": [
+      "External task success can be observed.",
+      "Evaluation is not defined by the generated answer.",
+      "Constraints and permitted actions remain fixed enough for comparison."
+    ],
+    "activation": [
+      "A concrete AI-generated design change can be compared with a sufficient baseline.",
+      "A self-improvement or independent ethical-reasoning claim is made."
+    ],
+    "assessment_contract": "scientific/dsr/properties.json#/semantic_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "VIS-PROFILE-SEMANTICS",
+    "record_locator": "scientific/vis/profiles.json#/VIS-PROFILE-SEMANTICS",
+    "definition": {
+      "bearer": "data-to-view specification",
+      "dimensions": [
+        "entity and relation meaning",
+        "measurement scale/unit",
+        "aggregation denominator",
+        "missingness and selection",
+        "asserted/proposed/rejected state",
+        "graphical channel mapping"
+      ],
+      "unknown": "Missing type/denominator remains UNKNOWN; no numeric zero substituted.",
+      "change": "Any data transformation or semantic mapping change invalidates applicable interpretation checks."
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "VIS-PROFILE-READER",
+    "record_locator": "scientific/vis/profiles.json#/VIS-PROFILE-READER",
+    "definition": {
+      "bearer": "reader-task interaction",
+      "dimensions": [
+        "human expertise and visual abilities, or exact model/version",
+        "input modality actually supplied",
+        "training and permitted tools",
+        "goal and available actions",
+        "time/inference budget"
+      ],
+      "unknown": "Unobserved population performance remains UNKNOWN; another population is not a substitute.",
+      "change": "Model version, reader population, modality, instruction, or task change reopens efficacy."
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "VIS-PROFILE-EVIDENCE",
+    "record_locator": "scientific/vis/profiles.json#/VIS-PROFILE-EVIDENCE",
+    "definition": {
+      "bearer": "evaluation design and result",
+      "dimensions": [
+        "question",
+        "construct and outcome measure",
+        "comparator information equality",
+        "randomization/selection",
+        "measurement error",
+        "uncertainty",
+        "cost accounting",
+        "inference boundary"
+      ],
+      "unknown": "Unrun comparison is UNKNOWN; a nontrigger is INAPPLICABLE.",
+      "change": "Changed outcome, data source, cutoff or comparison scope requires re-evaluation."
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "VIS-PROFILE-UNCERTAINTY",
+    "record_locator": "scientific/vis/profiles.json#/VIS-PROFILE-UNCERTAINTY",
+    "definition": {
+      "bearer": "uncertain quantity/relation",
+      "dimensions": [
+        "aleatory/epistemic/source/measurement uncertainty",
+        "joint versus marginal distribution",
+        "calibration/model assumptions",
+        "finite-sample error",
+        "unknown versus absent",
+        "decision consequence"
+      ],
+      "unknown": "Unknown uncertainty magnitude cannot be encoded as zero.",
+      "change": "New data, dependence structure or modeling premise reopens intervals and distribution-based conclusions."
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "VIS-PROFILE-STATE",
+    "record_locator": "scientific/vis/profiles.json#/VIS-PROFILE-STATE",
+    "definition": {
+      "bearer": "interactive analytical session",
+      "dimensions": [
+        "data/version",
+        "filter and transformation state",
+        "view specification",
+        "annotation author/time",
+        "derived claim and status",
+        "restoration route"
+      ],
+      "unknown": "Absent history permits only reconstruction hypotheses.",
+      "change": "Replay with changed data does not reproduce the original observation unless explicitly rebound."
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "KM-PROFILE-P01",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0",
+    "assumptions": [
+      "Profile names intended receiver, task, time and continuity conditions.",
+      "A recovery route has to exist at the moment of need; past access does not guarantee current availability.",
+      "Historical truth, evidence strength, current applicability and authority to act are distinct attributes."
+    ],
+    "activation": {
+      "trigger": "Recurring decisions, personnel/model changes, delayed reuse or an observed recovery failure make distributed retention consequential.",
+      "nontrigger": "A disposable result can be recomputed cheaply and there is no expected reuse or learning value.",
+      "cheaper_alternative": "Keep a short conditional note and source route, or recompute, rather than a comprehensive archive."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P02",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1",
+    "assumptions": [
+      "Human skill claims retain their human epistemic setting.",
+      "Articulation can help even when it is not exhaustive.",
+      "The receiving task must have an outcome criterion independent of the wording of the explanation."
+    ],
+    "activation": {
+      "trigger": "Task success depends on contextual judgment, coordinated action or difficult-to-articulate skill.",
+      "nontrigger": "A stable fully specified symbolic operation already has an adequate executable procedure and no missing contextual judgment is being claimed.",
+      "cheaper_alternative": "Supply one worked example, demonstration or direct expert consultation; do not attempt exhaustive capture."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P03",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2",
+    "assumptions": [
+      "An initial/final representation and relevant actions can be compared.",
+      "A successful product does not uniquely identify the process that caused success.",
+      "Theoretical accounts may remain rivals while agreeing on useful operations."
+    ],
+    "activation": {
+      "trigger": "A new problem, inadequate concept or useful analogy calls for generation beyond recalling an established answer.",
+      "nontrigger": "A known routine already meets the goal and the additional creation cycle offers no expected benefit.",
+      "cheaper_alternative": "Run a focused conceptual comparison or small practical experiment rather than labeling every activity a four-stage cycle."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P04",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3",
+    "assumptions": [
+      "Reuser role is a profile, not a permanent ranking of persons.",
+      "Receiver and source goals may differ.",
+      "The expected benefits include avoided rework and new construction, not only lookup speed."
+    ],
+    "activation": {
+      "trigger": "Repeated cross-person reuse, context gaps, high adaptation stakes or novice dependency.",
+      "nontrigger": "The same worker is finishing an immediate simple task, or the answer is cheaper to recreate.",
+      "cheaper_alternative": "Use a short conditional note, source pointer and named contact; increase packaging only for demonstrated receiving need."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P05",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4",
+    "assumptions": [
+      "Expertise/topic/source attribution can be stale or mistaken.",
+      "Routing and actual problem-solving outcomes are distinct.",
+      "Agent trajectory sharing is a technical construction inspired by the theory, not evidence for identical human social processes."
+    ],
+    "activation": {
+      "trigger": "Knowledge is specialized, costly to duplicate, or distributed across independently capable producers.",
+      "nontrigger": "A tiny stable common fact is already cheaply known by all relevant participants.",
+      "cheaper_alternative": "Use a simple contact index or source list; validate only the consequential routing conditions."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P06",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5",
+    "assumptions": [
+      "The source practice has a defined purpose and consequence.",
+      "Local resources and constraints can differ even when task names match.",
+      "Capacity is not a Boolean possession inferred from confidence or vocabulary."
+    ],
+    "activation": {
+      "trigger": "A cross-unit/person/domain transfer or repeated mismatch between source success and recipient failure.",
+      "nontrigger": "Stable exact copying of a fully specified operation with verified identical preconditions and negligible adaptation need.",
+      "cheaper_alternative": "Test one locally representative case or consult the source on the critical assumption instead of transferring the entire practice."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P07",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6",
+    "assumptions": [
+      "Participants have access to relevant observations and feedback.",
+      "Differences between accounts are informative rather than automatically errors to erase.",
+      "Dissent, power and access can affect whose experience is represented."
+    ],
+    "activation": {
+      "trigger": "Novel failures, discrepancies between written guidance and competent work, or opportunities for joint reinterpretation.",
+      "nontrigger": "A well-specified routine works and no consequential missing condition or learning opportunity is present.",
+      "cheaper_alternative": "Record one anomaly and testable explanation; do not establish a permanent story-sharing process for a trivial issue."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P08",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7",
+    "assumptions": [
+      "A relevant horizon and cost basis are explicit.",
+      "Variation is useful only if it can be evaluated and applied.",
+      "March's stylized code/reality assumptions are not universal laws of organizations."
+    ],
+    "activation": {
+      "trigger": "Changing tasks, uncertain causal accounts, costly lock-in or a credible route to improving an adequate baseline.",
+      "nontrigger": "A stable fully characterized operation with expensive error and no plausible benefit from further search.",
+      "cheaper_alternative": "Retain one meaningful rival or run one bounded probe instead of broadly expanding exploration."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P09",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8",
+    "assumptions": [
+      "A source–target mapping can be stated beyond shared labels.",
+      "Component interactions and new constraints must be assessed.",
+      "The resulting design may require fresh invention and tests, not literal copying."
+    ],
+    "activation": {
+      "trigger": "A current design is inadequate or a plausible cross-domain component offers an improvement opportunity.",
+      "nontrigger": "A known inexpensive design already meets all meaningful criteria and no plausible alternative has value.",
+      "cheaper_alternative": "Compare a single mechanism-level analogy against the baseline rather than constructing a large innovation repository."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P10",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9",
+    "assumptions": [
+      "A current use/value assessment exists or is explicitly uncertain.",
+      "Dormancy, deactivation, deletion and loss of ability are different operations.",
+      "An old result can remain true for its original context while becoming inappropriate guidance."
+    ],
+    "activation": {
+      "trigger": "Changed premises, recurrent interference, obsolete practice or costly unmaintained accumulation.",
+      "nontrigger": "Stable useful knowledge with no demonstrated burden or harmful influence.",
+      "cheaper_alternative": "Mark a contribution conditional/dormant and add the new condition; do not delete the historical record by default."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P11",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10",
+    "assumptions": [
+      "Model/version, tools and task distribution are specified.",
+      "Evaluation feedback has independently assessed reliability.",
+      "Success-only corpora, mixed-outcome corpora and raw trajectories are different experimental regimes."
+    ],
+    "activation": {
+      "trigger": "Repeated agent tasks, memory growth, distribution shift, retrieval mismatch or a credible opportunity to save interaction cost.",
+      "nontrigger": "A single cheap task, no external-memory need or an adequate tiny verified context.",
+      "cheaper_alternative": "Use no memory, a fixed small conditional example or recomputation; compare before adding adaptive curation."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P12",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11",
+    "assumptions": [
+      "A particular system/training corpus, decision discretion and deployment context are identified.",
+      "Worker skill/experience and quality outcomes may moderate effects.",
+      "Durable learning requires evidence beyond contemporaneous assisted performance."
+    ],
+    "activation": {
+      "trigger": "Workplace assistance or training claims, heterogeneous receivers, or proposed reuse of experienced workers' traces.",
+      "nontrigger": "A simple informational lookup where nobody is claiming acquired skill or durable learning.",
+      "cheaper_alternative": "Evaluate immediate aid on the actual task; postpone learning claims until a suitable unsupported probe is available."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P13",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12",
+    "assumptions": [
+      "Participants' relevant ends, constraints and stakes are elicited.",
+      "A proposed transformation can be checked against both local and joint criteria.",
+      "Representation can expose disagreement without deciding whose objective should govern."
+    ],
+    "activation": {
+      "trigger": "Specialized groups, models or receivers must coordinate interdependent designs and their local success criteria diverge.",
+      "nontrigger": "A common unambiguous fact needs simple transmission and no consequential difference or dependency exists.",
+      "cheaper_alternative": "Use a small comparison table or one shared sketch that expresses the active dependency, instead of a comprehensive integrated model."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "KM-PROFILE-P14",
+    "kind": "PROPERTY_SPECIFIC_ASSUMPTION_PROFILE",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13",
+    "assumptions": [
+      "Current governing assumptions can be articulated or inferred with uncertainty from observed action.",
+      "Evidence can distinguish an execution error from an invalid governing premise.",
+      "Changing a normative goal requires legitimate choice, not a factual inference alone."
+    ],
+    "activation": {
+      "trigger": "Persistent unexplained failure, changed premises or an opportunity blocked by the current framing.",
+      "nontrigger": "A small error has a sufficient correction within sound existing assumptions.",
+      "cheaper_alternative": "Apply the local correction and record the condition that would justify reopening the governing account."
+    },
+    "assessment_contract": "scientific/km/properties.json#/assessment_profile_contract",
+    "unknown_rule": "Missing relevant premises remain unknown; inapplicability is separate; definitions are not observations"
+  },
+  {
+    "id": "C-PROFILE-EPISODE",
+    "record_locator": "scientific/composite/profiles.json#/0",
+    "definition": {
+      "id": "C-PROFILE-EPISODE",
+      "domain": "Versioned design-and-use episode",
+      "activation": "A concrete claim of construction, interpretation, reuse or renewal is made",
+      "assumptions": [
+        "Task, intended consequence and affected receiver are stated",
+        "Artifact, evidence and context identities are distinguishable",
+        "Useful partial inputs do not certify the whole receiving claim"
+      ],
+      "failure": "Missing context or evidence yields UNKNOWN for the dependent inference; an irrelevant operation is INAPPLICABLE",
+      "currentness": "Reassess on a material change to purpose, population, tools, environment or criterion"
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "C-PROFILE-REUSE",
+    "record_locator": "scientific/composite/profiles.json#/1",
+    "definition": {
+      "id": "C-PROFILE-REUSE",
+      "domain": "Reuse of conditional design knowledge",
+      "activation": "An earlier result is proposed as input to a new construction or decision",
+      "assumptions": [
+        "Earlier result has an identifiable scope and evidence",
+        "Receiver can access the needed distinctions and operations",
+        "Changed conditions are checked or explicitly left unknown",
+        "Rejection of an overgeneralization does not erase a valid source result"
+      ],
+      "failure": "A missing applicability test blocks the dependent guarantee, not every possible use of the source",
+      "currentness": "Re-enter when assumptions, source evidence or receiving conditions change"
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "C-PROFILE-REPRESENTATION",
+    "record_locator": "scientific/composite/profiles.json#/2",
+    "definition": {
+      "id": "C-PROFILE-REPRESENTATION",
+      "domain": "Representation-assisted problem solving",
+      "activation": "Changing a representation is proposed to change a receiver's inference or construction",
+      "assumptions": [
+        "Information content, task, modality and operations are identified",
+        "Abstraction preserves the distinctions relevant to the intended decision",
+        "Discovery is separated from confirmation",
+        "An equal-information sufficient alternative is retained"
+      ],
+      "failure": "Lossy representation can fail analytically; comparative human/model benefit requires actual observations",
+      "currentness": "Reassess under changed objective, data distribution, reader or display"
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  },
+  {
+    "id": "C-PROFILE-ECONOMY",
+    "record_locator": "scientific/composite/profiles.json#/3",
+    "definition": {
+      "id": "C-PROFILE-ECONOMY",
+      "domain": "Creation, use and renewal over a declared horizon",
+      "activation": "A claim of worthwhile retention, representation or evaluation is made",
+      "assumptions": [
+        "Relevant costs and benefits have compatible units or remain a vector",
+        "Horizon and uncertainty are explicit",
+        "A sufficient cheap alternative is compared",
+        "Mandatory constraints are not traded away by an arbitrary score"
+      ],
+      "failure": "If a missing cost or benefit can reverse the decision, worthwhileness is UNKNOWN",
+      "currentness": "Re-enter at new reuse frequency, drift, maintenance burden or error evidence"
+    },
+    "kind": "DISCIPLINE_SPECIFIC_ASSUMPTION_PROFILE"
+  }
+]

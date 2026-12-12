@@ -1,0 +1,39 @@
+{
+  "pair_count": 1932,
+  "direction_count": 3864,
+  "statuses": {
+    "examined_unresolved": 3564,
+    "material": 300
+  },
+  "material_contract_count": 26,
+  "block_count": 530,
+  "independence": "S author-support interface examination, not independent acceptance",
+  "claim_count_rule": "Direction/block/contract counts are not discovery counts or independent evidence counts.",
+  "residual_scope": "examined_unresolved means a source-specific native-interface challenge was performed; it is not a completed composition, blanket missing-map negative or a claim of no future relationship.",
+  "not_examined": 0,
+  "bounded_no_material": 0,
+  "overclaim_rejections": "Narrow actual nonentailments are retained in material contracts and REPORT.md; no whole-pair absence theorem is inferred from them.",
+  "focused_v2_counts": {
+    "material": 405,
+    "examined_unresolved": 3459
+  },
+  "focused_v2_correction": "corrections/qf01/REPORT.md",
+  "baseline_counts_are_historical": true,
+  "final_v3_counts": {
+    "material": 950,
+    "examined_unresolved": 2914
+  },
+  "final_v3_scientific_basis": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+  "earlier_counts_are_historical": true,
+  "final_v4_counts": {
+    "material": 951,
+    "examined_unresolved": 2913
+  },
+  "final_v4_scientific_basis": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+  "v3_counts_are_historical": true,
+  "v4_scientific_change": {
+    "direction": "A2:GTS-03>A1:DB-05",
+    "material_increment": 1,
+    "accepted_v3_increment_unchanged": 545
+  }
+}

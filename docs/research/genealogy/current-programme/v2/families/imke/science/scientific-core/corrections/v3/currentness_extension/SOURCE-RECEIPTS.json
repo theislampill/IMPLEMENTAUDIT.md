@@ -1,0 +1,1207 @@
+{
+  "native_receipts": [
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/6",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "DB-07",
+        "title": "Temporal and context compatibility govern evidence joins",
+        "disciplines": [
+          "Database Systems"
+        ],
+        "original_statement": "Matching entity identifiers allow records to be combined.",
+        "evolved_statement": "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+        "admission_reason": "Individually accurate records can be inapplicable to each other.",
+        "retention_status": "ADMITTED_SCOPED",
+        "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+        "runtime_evaluation_status": "NOT_EVALUATED",
+        "evidence_strength": "formal primary support plus analytical transfer",
+        "bearer": "joined records and their entity/context/time dimensions",
+        "problem": "Individually accurate records can be inapplicable to each other.",
+        "failure_mechanism": "An old test is joined to a new requirement by name; time of recording is treated as time of validity; nonoverlapping valid intervals yield a fabricated combined state.",
+        "constructive_mechanism": "Carry sufficient context and time dimensions; join on compatible scope or use explicit temporal overlap/cross-version rules; distinguish prior recorded belief from current reconstructed history.",
+        "applicability": {
+          "trigger": "cross-version, cross-time, cross-role or cross-scope evidence composition",
+          "nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE"
+        },
+        "assumptions": [
+          "context identifiers have meaningful semantics",
+          "valid and recorded time are not conflated",
+          "cross-context transforms are justified"
+        ],
+        "inputs": [
+          "entity/role key",
+          "valid interval",
+          "recorded time",
+          "context/version",
+          "join predicate"
+        ],
+        "outputs": [
+          "applicable joined evidence or absence of applicable evidence"
+        ],
+        "consumer": "claim composer and historical reader",
+        "cheap_alternative": "Attach the relevant version/context to the one observation and read it directly.",
+        "benefit": "Avoids unsupported composed verdicts; preserves multiple legitimate historical questions.",
+        "costs": [
+          "additional context fields",
+          "temporal joins",
+          "uncertain validity intervals"
+        ],
+        "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+        "criticism_or_contrary_evidence": "Requiring exact version equality can be overly strict if a justified compatibility relation exists. A timestamp is not itself proof of currentness.",
+        "source_ids": [
+          "SRC-DB-01",
+          "SRC-DB-10"
+        ],
+        "attribute_ids": [
+          "ATTR-DB-01",
+          "ATTR-DB-02",
+          "ATTR-DB-08",
+          "ATTR-DB-09"
+        ],
+        "predicate_ids": [
+          "PRED-DB-07"
+        ],
+        "profile_ids": [
+          "PROFILE-DB-EXACT-READ",
+          "PROFILE-DB-MAINTAINED-VIEW",
+          "PROFILE-DB-TEMPORAL-RECORD",
+          "PROFILE-DB-FEDERATED-ANSWER",
+          "PROFILE-DB-SEMANTIC-PIPELINE"
+        ],
+        "cases": [
+          "DB-CASE-01"
+        ],
+        "qualification": "Current applicability is a semantic obligation, not a universal maximum-age rule.",
+        "change_and_reentry": "Reopen on context changes, retroactive corrections, identity remapping or new validity evidence.",
+        "open_questions": [
+          "Which context dimensions actually affect this claim?"
+        ],
+        "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample",
+        "record_path": "research/database/properties.json"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/11",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "DB-12",
+        "title": "Maintenance requires update-sensitive dependencies, including absence",
+        "disciplines": [
+          "Database Systems"
+        ],
+        "original_statement": "Current answer provenance identifies everything that must be refreshed.",
+        "evolved_statement": "A maintained view can remain correct through complete delta/dependency semantics for its operators and update domain. Existing positive witnesses alone can miss future insertions, negation and interpretation changes; equal result values can hide changed support.",
+        "admission_reason": "Selective refresh silently leaves a view or its warrant stale.",
+        "retention_status": "ADMITTED_BOUNDARY",
+        "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+        "runtime_evaluation_status": "NOT_EVALUATED",
+        "evidence_strength": "formal primary support plus analytical transfer",
+        "bearer": "materialized view, dependency description and update stream",
+        "problem": "Selective refresh silently leaves a view or its warrant stale.",
+        "failure_mechanism": "An anti-join result has no existing blocker tuple to track; changes to schema/context affect meaning; cancelling updates preserve output bytes while changing its derivation.",
+        "constructive_mechanism": "Track relation/predicate and contextual dependencies adequate for admitted updates; apply validated delta rules; compare with full recomputation on discriminating cases; refresh the particular consumer's result or warrant.",
+        "applicability": {
+          "trigger": "reused derived views over changing data or interpretation",
+          "nontrigger": "a one-time direct read has no maintained derived state"
+        },
+        "assumptions": [
+          "updates are completely observed",
+          "query and dependency language cover the needed nonmonotone behavior",
+          "view version and base version are aligned"
+        ],
+        "inputs": [
+          "view definition",
+          "base snapshot",
+          "delta stream",
+          "semantic dependencies"
+        ],
+        "outputs": [
+          "new view/warrant",
+          "invalidation set and version linkage"
+        ],
+        "consumer": "maintainer and recurring answer consumer",
+        "cheap_alternative": "Recompute the small view directly or reread the exact primary source.",
+        "benefit": "Potentially avoids revisiting unrelated inputs; toy operation counts demonstrate a mechanism only.",
+        "costs": [
+          "dependency and auxiliary state",
+          "change-stream maintenance",
+          "overinvalidation",
+          "missed-change risk"
+        ],
+        "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+        "criticism_or_contrary_evidence": "A universal provenance-to-refresh equivalence is rejected. DBToaster provides powerful fragments but auxiliary materialization/search has cost and not every query/update mix is favorable.",
+        "source_ids": [
+          "SRC-DB-12",
+          "SRC-DB-19"
+        ],
+        "attribute_ids": [
+          "ATTR-DB-02",
+          "ATTR-DB-10",
+          "ATTR-DB-11",
+          "ATTR-DB-12",
+          "ATTR-DB-15",
+          "ATTR-DB-16"
+        ],
+        "predicate_ids": [
+          "PRED-DB-12"
+        ],
+        "profile_ids": [
+          "PROFILE-DB-MAINTAINED-VIEW",
+          "PROFILE-DB-PROVENANCE"
+        ],
+        "cases": [
+          "DB-CASE-08",
+          "DB-CASE-09",
+          "DB-CASE-12"
+        ],
+        "qualification": "Constructed positive/negative controls support the boundary; no actual IMKE dependency completeness or savings evaluated.",
+        "change_and_reentry": "Reopen on query/operator, update domain, schema/context, dependency source or frequency changes.",
+        "open_questions": [
+          "Is direct recomputation cheaper at the actual reuse rate?"
+        ],
+        "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample",
+        "record_path": "research/database/properties.json"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/40",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "CI-03",
+        "title": "Change-sensitive reuse of evidence and its interpretation",
+        "disciplines": [
+          "Database Systems",
+          "Information Retrieval",
+          "Archival Science"
+        ],
+        "membership_basis": "Database maintenance supplies query/delta obligations; archival preservation supplies interpretation and historical-status dependencies; retrieval supplies changed questions and newly found evidence that can require reselection. DB-12 already covers interpretation changes and changed support under equal values. This is a workflow-level specialization joining that complete maintenance obligation to changed information needs, new discovery and a named receiving outcome; it does not strengthen the parent theorem.",
+        "original_statement": "An unchanged answer or its original positive witnesses suffice for safe reuse after any change.",
+        "evolved_statement": "A previously derived evidential answer can be reused or selectively rederived when the update observation and dependence account cover changes that can affect its value, support or applicability. Completeness is relative to query, interpretation and edit domain; new evidence and changed questions are additional inputs, not mere byte edits.",
+        "bearer": "Versioned derived evidence answer together with a receiving question and change screen",
+        "problem": "A reused answer may have changed value, support or applicability after edits outside its old positive witnesses.",
+        "failure_mechanism": "Positive witnesses miss new humid candidate, withdrawal insertion and a record newly entering scope; equal sum can conceal changed support.",
+        "constructive_mechanism": "Database maintenance supplies query/delta obligations; archival preservation supplies interpretation and historical-status dependencies; retrieval supplies changed questions and newly found evidence that can require reselection. DB-12 already covers interpretation changes and changed support under equal values. This is a workflow-level specialization joining that complete maintenance obligation to changed information needs, new discovery and a named receiving outcome; it does not strengthen the parent theorem.",
+        "inputs": [
+          "old answer and support",
+          "query and interpretation versions",
+          "observed edits including negative/predicate context",
+          "scope and permitted edit domain",
+          "new receiving need or source discovery"
+        ],
+        "outputs": [
+          "qualified reuse or recomputation decision",
+          "new answer and support version",
+          "unknown/missed-dependency escalation"
+        ],
+        "consumer": "Receiver reuses the eligible-method result after one declared edit; both evidence value and support questions have explicit, potentially different equivalence tests.",
+        "assumptions": [
+          "Relevant updates are observed or uncertainty triggers rederivation",
+          "Dependencies cover the declared operators and permitted edits, including absence when used",
+          "Base, view, support and interpretation versions are aligned",
+          "Saved recomputations do not imply net savings after maintenance"
+        ],
+        "applicability": {
+          "trigger": "A derived result is reused after observed source, context, interpretation or question changes.",
+          "nontrigger": "One small current query can simply be recomputed or its primary source reread."
+        },
+        "cheap_alternative": "Full recomputation or exact current-source read; preserve only the context material to this consumer.",
+        "costs": "Change observation, indexing, old/new state retention, dependency maintenance, checking, recomputation and receiver revalidation; only declared operation counts measured.",
+        "source_ids": [
+          "SRC-INT-03",
+          "SRC-INT-05",
+          "SRC-INT-06",
+          "SRC-INT-07"
+        ],
+        "parent_property_ids": [
+          "DB-05",
+          "DB-07",
+          "DB-08",
+          "DB-09",
+          "DB-10",
+          "DB-12",
+          "IR-01",
+          "IR-03",
+          "IR-08",
+          "IR-09",
+          "AR-04",
+          "AR-06",
+          "AR-08",
+          "AR-12"
+        ],
+        "attribute_ids": [
+          "ATTR-CI-03"
+        ],
+        "predicate_ids": [
+          "PRED-CI-03"
+        ],
+        "profile_ids": [
+          "PROFILE-CI-03"
+        ],
+        "positive_witness": "The scoped root screen matches full recomputation for all nine declared cases while recomputing five times.",
+        "adverse_witness": "Positive witnesses miss new humid candidate, withdrawal insertion and a record newly entering scope; equal sum can conceal changed support.",
+        "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+        "open_questions": [
+          "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+          "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+          "Which newly received evidence or changed context would invalidate the present scope?"
+        ],
+        "case_ids": [
+          "ROOT-REFRESH"
+        ],
+        "change_reentry": "New operator/edit class, unobserved change, query/context/schema change, changed equivalence criterion or incomplete stream.",
+        "evidence_ceiling": "Analytical transfer of established maintenance and preservation mechanisms plus finite oracle agreement; not a production-safe invalidation system or cost-benefit demonstration.",
+        "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+        "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+        "empirical_deployment_status": "NOT_EVALUATED",
+        "independent_review": "PENDING",
+        "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+        "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+        "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+        "record_path": "research/integration/COMPOSITE-CLAIMS.json"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/37",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "AR-12",
+        "title": "Bounded variability and dynamic-record identity",
+        "original_statement": "A dynamic system output is preserved if the same query can be run again.",
+        "evolved_statement": "For interactive or dynamic environments, identify whether the record is a captured manifestation, fixed data plus generating rules, or a bounded variable object. Repeating a query string without preserving its relevant data state, rules and interpretation does not by itself identify or reproduce the earlier evidential subject.",
+        "bearer": "Dynamic record candidate, generating environment and observed manifestation",
+        "problem": "A living database or software service changes while old outputs are treated as reproducible records.",
+        "failure_mechanism": "Query text stands in for data state and rule semantics; screenshots preserve appearance but omit behavior needed for the objective.",
+        "constructive_mechanism": "Declare the record boundary and allowed variability; capture necessary data/rules or an appropriate fixed manifestation with provenance, matched to the question.",
+        "inputs": [
+          "Data state/version",
+          "Rules/software",
+          "Query or event sequence",
+          "Observation time",
+          "Required behavior/context"
+        ],
+        "outputs": [
+          "Identifiable dynamic subject and scoped recreation/preservation basis"
+        ],
+        "consumer": "Research reuse receiver and archive steward",
+        "assumptions": [
+          "Bounded variability and objective are explicit",
+          "External states or nondeterminism are accounted for where consequential"
+        ],
+        "dependencies": [
+          "Representation information",
+          "Record identity and transformations",
+          "Responsibilities for changing dependencies"
+        ],
+        "cheap_alternative": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+        "benefit": "Supports meaningful preservation of computational evidence while avoiding unnecessary service duplication.",
+        "costs": "Capturing data/rules/environments and managing versions; some interactive experience cannot be reproduced fully.",
+        "authority_boundary": "Recreation of an output does not establish original truth, completeness or permission for new use.",
+        "criticism": "InterPARES conceptual results have exploratory case limitations; its studied cases did not validate a universal deployed recordkeeping design. Query reproducibility and archival identity overlap but are not identical.",
+        "source_ids": [
+          "SRC-AR-13",
+          "SRC-AR-14",
+          "SRC-AR-16"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-01",
+          "ATTR-AR-11",
+          "ATTR-AR-13",
+          "ATTR-AR-14",
+          "ATTR-AR-19"
+        ],
+        "predicate_ids": [
+          "PRED-AR-01",
+          "PRED-AR-07",
+          "PRED-AR-12"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-03",
+          "PROFILE-AR-06"
+        ],
+        "cases": [
+          "CASE-AR-05",
+          "CASE-AR-09"
+        ],
+        "open_questions": [
+          "Which source states/rules are necessary for the precise historic claim, and what nondeterminism can only be documented rather than replayed?"
+        ],
+        "change_reentry": "New data/rules, interpretation or behavior objective reopens identity and fidelity assessment.",
+        "evidence_strength": "Primary conceptual/standard support; no universal dynamic system replay guarantee.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+          "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+          "adequate_low_burden_realization": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/23",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "IR-08",
+        "name": "Temporal and contextual applicability in discovery",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "Retrieve a similar successful precedent for the present problem.",
+        "evolved_statement": "Use semantic similarity to discover candidates, then condition use on relevant time, version and preconditions; temporal questions may require a sequence of complementary evidence rather than one recent document.",
+        "admission_reason": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+        "evidence_strength": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+        "applicability": {
+          "trigger": "Time, environment or preconditions can change whether evidence applies",
+          "nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability."
+        },
+        "bearer": "Prior evidence proposed for current or temporal task",
+        "problem": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+        "failure_mechanism": "Topical retrieval collapses valid time and record time, version changes, populations or exceptional conditions.",
+        "constructive_mechanism": "Represent task-sensitive context and retain unknown applicability; search temporal gaps and conflicting periods when they matter.",
+        "inputs": "Task context, item context, source basis and unknown fields",
+        "outputs": "Conditional precedent or temporally adequate evidence set",
+        "consumer": "Evidence user, with provenance/currentness inputs from Database/Archival constituents",
+        "assumptions_dependencies": "Metadata/context trustworthy enough; temporal similarity alone insufficient; retrieval does not adjudicate authenticity",
+        "cheap_alternative": "Open the current authoritative record or explicit versioned statement",
+        "benefit": "Useful experience transfer and temporal explanation without false analogy",
+        "costs": "Context receipt/maintenance and temporal search can be costly; avoid maximal checks on stable trivial facts",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "TEMPO sparse labels and LLM judgments limit benchmark claims; more recent is not always more applicable.",
+        "source_ids": [
+          "SRC-IR-01",
+          "SRC-IR-16"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-APPLICABILITY",
+          "ATTR-IR-NEED",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RELEVANCE"
+        ],
+        "predicate_ids": [
+          "PRED-IR-APPLY"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-USE",
+          "PROFILE-IR-NEED"
+        ],
+        "qualification": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "Version-specific precedent explains matching conditions.",
+          "adverse": "Older exception omitted because latest document ranks higher.",
+          "cheap": "Explicit current-version lookup resolves issue."
+        },
+        "open_questions": "Which context fields are decision-relevant and what provenance level is sufficient for the use?",
+        "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "record_path": "research/retrieval/properties.json",
+        "title": "Temporal and contextual applicability in discovery"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "json_pointer": "/claims/27",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "value": {
+        "id": "AR-02",
+        "title": "Separate authenticity, reliability, integrity, usability and factual truth",
+        "original_statement": "An authentic preserved record is trustworthy evidence.",
+        "evolved_statement": "Authenticity, creation reliability, integrity, present usability and correctness of expressed propositions answer different questions. They require separate evidence and can diverge. An authentic record containing an error can be valuable evidence of the error, belief or action.",
+        "bearer": "Record, its creation/preservation history, an expressed proposition and a specified use",
+        "problem": "A signature, checksum or archive label is promoted into proof of content truth or adequate understanding.",
+        "failure_mechanism": "One successful observation silently substitutes for unrelated quality criteria; copied mistakes become certified facts.",
+        "constructive_mechanism": "Preserve distinct assessment bases and contrary evidence; evaluate the proposition separately when the receiving use requires factual correctness.",
+        "inputs": [
+          "Identity/integrity evidence",
+          "Creation procedures and exceptions",
+          "Independent factual evidence",
+          "Receiver task and interpretation dependencies"
+        ],
+        "outputs": [
+          "Separate defeasible quality assessments and warranted use limits"
+        ],
+        "consumer": "Historian, scientist, archival reviewer",
+        "assumptions": [
+          "Quality terms are operationalized within a profile",
+          "Independent factual evidence may be unavailable"
+        ],
+        "dependencies": [
+          "Creation and preservation provenance",
+          "Receiver objective"
+        ],
+        "cheap_alternative": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+        "benefit": "Supports useful diagnostic history and prevents inappropriate credibility transfer.",
+        "costs": "Additional distinctions and factual verification where required; no mandatory universal battery of checks.",
+        "authority_boundary": "No quality assessment alone authorizes an action or establishes correctness outside its referent/time.",
+        "criticism": "Duranti1995's blanket dismissal of authentic unreliable records is too broad for error/history uses. Jenkinson's own p.12 footnote warns that apparent receipts can be inaccurate/incomplete.",
+        "source_ids": [
+          "SRC-AR-01",
+          "SRC-AR-03",
+          "SRC-AR-05",
+          "SRC-AR-13"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-04",
+          "ATTR-AR-05",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-11",
+          "ATTR-AR-12",
+          "ATTR-AR-13"
+        ],
+        "predicate_ids": [
+          "PRED-AR-02",
+          "PRED-AR-03",
+          "PRED-AR-06"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-01",
+          "PROFILE-AR-02",
+          "PROFILE-AR-03"
+        ],
+        "cases": [
+          "CASE-AR-02",
+          "CASE-AR-04"
+        ],
+        "open_questions": [
+          "How should uncertain authenticity/reliability be communicated for a given user without overloading ordinary use?"
+        ],
+        "change_reentry": "New contrary evidence or changed referent, identity, essential properties or use reopens the corresponding assessment only.",
+        "evidence_strength": "Primary theoretical distinctions plus analytical counterexample; not a universal quantitative trust model.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "At least one authenticity, creation-reliability, integrity, semantic-usability or factual-correctness judgment is made or relied upon; select the relevant facets explicitly.",
+          "nontrigger": "Determine applicability facet by facet. External factual verification is untriggered when the sole question is what the record says and no truth claim about its referent is made. That does not deactivate authenticity, integrity or interpretation facets used to answer the historical question. Each other facet is untriggered only when its quality claim is neither made nor relied upon; the whole property is untriggered only when none is assessed.",
+          "adequate_low_burden_realization": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "json_pointer": "/cases/0",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "value": {
+        "id": "DB-CASE-01",
+        "kind": "adverse",
+        "claim_tested": "Entity identity alone suffices for evidence joins",
+        "inputs": {
+          "observations": [
+            {
+              "subject": "component-A",
+              "context": "release-1",
+              "result": "PASS"
+            }
+          ],
+          "requirements": [
+            {
+              "subject": "component-A",
+              "context": "release-2",
+              "criterion": "test-passes"
+            }
+          ]
+        },
+        "observed": {
+          "unqualified_join_rows": 1,
+          "qualified_join_rows": 0,
+          "requested_release_verdict": "UNKNOWN"
+        },
+        "interpretation": "The stored PASS remains true as an observation about release-1. No applicable observation was supplied for release-2.",
+        "evidence_ceiling": "Finite relational counterexample; does not establish any native join is wrong."
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "json_pointer": "/cases/7",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "value": {
+        "id": "DB-CASE-08",
+        "kind": "adverse_and_constructive",
+        "claim_tested": "Current output tuple witnesses suffice for all future view maintenance",
+        "inputs": {
+          "R": [
+            "a"
+          ],
+          "S": [],
+          "query": "R EXCEPT S",
+          "existing_witnesses": "R:a",
+          "update": "insert a into S"
+        },
+        "observed": {
+          "before": [
+            "a"
+          ],
+          "after": [],
+          "witness_only_invalidation": false,
+          "predicate_relation_dependency_invalidates": true
+        },
+        "interpretation": "The output depended on the absence of an S row; predicate/relation dependencies or equivalent delta semantics can detect the insertion.",
+        "evidence_ceiling": "Finite anti-join counterexample; not a claim against every provenance system."
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "json_pointer": "/cases/8",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "value": {
+        "id": "DB-CASE-09",
+        "kind": "constructive_and_cheap_control",
+        "claim_tested": "Complete local delta information can preserve exact view results",
+        "inputs": {
+          "base": [
+            [
+              "a",
+              10
+            ],
+            [
+              "a",
+              20
+            ],
+            [
+              "b",
+              40
+            ],
+            [
+              "b",
+              60
+            ],
+            [
+              "c",
+              3
+            ],
+            [
+              "c",
+              7
+            ]
+          ],
+          "update": {
+            "row": 0,
+            "old": 10,
+            "new": 15
+          },
+          "query": "SUM(value) GROUP BY group"
+        },
+        "observed": {
+          "incremental": {
+            "c": 10,
+            "b": 100,
+            "a": 35
+          },
+          "direct": {
+            "c": 10,
+            "b": 100,
+            "a": 35
+          },
+          "identical": true,
+          "incremental_group_updates": 1,
+          "direct_row_visits": 6,
+          "maintained_groups": 3
+        },
+        "interpretation": "A supplied delta and current group map avoid revisiting unrelated groups. The retained map and update protocol have real costs; one direct query needs no maintained map.",
+        "evidence_ceiling": "Operation counts in this declared toy model; no measured time, token, monetary, production benefit, or universal complexity claim."
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "json_pointer": "/cases/11",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "value": {
+        "id": "DB-CASE-12",
+        "kind": "adverse",
+        "claim_tested": "Unchanged derived result implies unchanged support",
+        "inputs": {
+          "before_values": [
+            10,
+            20
+          ],
+          "after_values": [
+            15,
+            15
+          ],
+          "query": "SUM"
+        },
+        "observed": {
+          "before_sum": 30,
+          "after_sum": 30,
+          "support_changed": true
+        },
+        "interpretation": "Refreshing a warrant/provenance record can be necessary even when the answer value is unchanged; this depends on the consumer question.",
+        "evidence_ceiling": "Finite distinction between value and support equality; no automatic demand to refresh every historical object."
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/archives/CASES-AND-OBSERVATIONS.json",
+      "json_pointer": "/cases/4",
+      "sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "value": {
+        "id": "CASE-AR-05",
+        "kind": "ANALYTICAL_CONSTRUCTED",
+        "title": "Transformation preserves symbols but loses associations",
+        "property_ids": [
+          "AR-07",
+          "AR-12"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-03"
+        ],
+        "premises": [
+          "A source table relatesA→2 andB→9.",
+          "An extraction retains symbolsA,B,2,9 but omits row/column association.",
+          "The preservation question either asks which symbols occur, or which limit belongs toA."
+        ],
+        "derivation": "For symbol membership the extraction is sufficient. For associations, A→9/B→2 is also compatible with the flattened output; the same extraction cannot settle the latter question.",
+        "outcome": "Fidelity is objective-relative; changed representation need not fail every objective, and legibility does not satisfy every objective.",
+        "cheap_variant": "Text-only access copy suffices for the declared symbol-search task.",
+        "adverse_variant": "Declaring associations 'insignificant' after seeing the loss merely weakens the objective to force a pass.",
+        "evaluator": "A1 author logical analysis",
+        "empirical_observation": "NOT_EVALUATED; no migration tool executed"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/archives/CASES-AND-OBSERVATIONS.json",
+      "json_pointer": "/cases/8",
+      "sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "value": {
+        "id": "CASE-AR-09",
+        "kind": "ANALYTICAL_CONSTRUCTED",
+        "title": "Same query, changed dynamic subject",
+        "property_ids": [
+          "AR-01",
+          "AR-05",
+          "AR-07",
+          "AR-12"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-06"
+        ],
+        "premises": [
+          "Queryq is unchanged between times t1 andt2.",
+          "Underlying records or generating rules change.",
+          "The question concerns the issued answer att1."
+        ],
+        "derivation": "Runningq att2 can yield a different answer. Preservingq alone does not identify thet1 output. A captured issued result may answer the historical display question, while validating the generating computation can require data/rules/state.",
+        "outcome": "Record boundary and objective determine preservation inputs.",
+        "cheap_variant": "For a question about the issued text alone, preserve that fixed artifact and its issue context.",
+        "adverse_variant": "Preserving a screenshot may omit interactive behavior or provenance needed for a different question.",
+        "evaluator": "A1 author logical analysis",
+        "empirical_observation": "NOT_EVALUATED; no live database replay performed"
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/probes/inputs.json",
+      "json_pointer": "",
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "value": {
+        "classification": "AUTHOR_CONSTRUCTED_FINITE_DISCRIMINATORS",
+        "assumptions": [
+          "All ranking arms receive the same corpus, context fields and fixed ranking; scores are stipulated to isolate order, not measured from a search engine.",
+          "A record outcome supports a decision only at its stated scope. PASS does not imply external correctness or future success.",
+          "Dependency experiment compares a complete finite recomputation oracle with two screening rules on the exact declared edits.",
+          "No human study, independent model replication, provider token saving or native engineering benefit is asserted."
+        ],
+        "retrieval": {
+          "question": "Which prior evidence and candidate method should be examined for a humid trial?",
+          "scope": "humid",
+          "k": 2,
+          "documents": [
+            {
+              "id": "r1",
+              "score": 10,
+              "method": "A",
+              "scope": "dry",
+              "outcome": "PASS",
+              "text": "Method A approved: strong and robust dry-room operation."
+            },
+            {
+              "id": "r2",
+              "score": 9,
+              "method": "A",
+              "scope": "dry",
+              "outcome": "PASS",
+              "text": "Robust method A release summary; repeats r1 without a new trial."
+            },
+            {
+              "id": "r3",
+              "score": 7,
+              "method": "A",
+              "scope": "humid",
+              "outcome": "FAIL",
+              "text": "Condensation ended the previous trial; contact resistance rose."
+            },
+            {
+              "id": "r4",
+              "score": 6,
+              "method": "B",
+              "scope": "humid",
+              "outcome": "PASS",
+              "text": "A sealed contact assembly completed the humid trial."
+            },
+            {
+              "id": "r5",
+              "score": 2,
+              "method": "C",
+              "scope": "cold",
+              "outcome": "PASS",
+              "text": "Low-temperature enclosure experiment."
+            }
+          ],
+          "unknown_variant": {
+            "id": "r3",
+            "scope": null
+          }
+        },
+        "histories": [
+          {
+            "id": "h1",
+            "method": "A",
+            "tests": {
+              "dry": "PASS",
+              "humid": "UNKNOWN"
+            },
+            "author": "investigator-1"
+          },
+          {
+            "id": "h2",
+            "method": "A",
+            "tests": {
+              "dry": "PASS",
+              "humid": "PASS"
+            },
+            "author": "investigator-2"
+          },
+          {
+            "id": "h3",
+            "method": "A",
+            "tests": {
+              "dry": "PASS",
+              "humid": "FAIL"
+            },
+            "author": "investigator-3"
+          }
+        ],
+        "state": {
+          "scope": "humid",
+          "threshold": 0.05,
+          "records": [
+            {
+              "id": "t1",
+              "method": "A",
+              "scope": "dry",
+              "rate": 0.02
+            },
+            {
+              "id": "t2",
+              "method": "B",
+              "scope": "humid",
+              "rate": 0.03
+            }
+          ],
+          "withdrawals": []
+        },
+        "edits": [
+          {
+            "id": "e1",
+            "operation": "append_record",
+            "value": {
+              "id": "t3",
+              "method": "C",
+              "scope": "dry",
+              "rate": 0.01
+            }
+          },
+          {
+            "id": "e2",
+            "operation": "append_record",
+            "value": {
+              "id": "t4",
+              "method": "C",
+              "scope": "humid",
+              "rate": 0.01
+            }
+          },
+          {
+            "id": "e3",
+            "operation": "append_withdrawal",
+            "value": "B"
+          },
+          {
+            "id": "e4",
+            "operation": "append_withdrawal",
+            "value": "Z"
+          },
+          {
+            "id": "e5",
+            "operation": "set_threshold",
+            "value": 0.02
+          },
+          {
+            "id": "e6",
+            "operation": "update_record",
+            "id_target": "t1",
+            "value": {
+              "rate": 0.01
+            }
+          },
+          {
+            "id": "e7",
+            "operation": "update_record",
+            "id_target": "t2",
+            "value": {
+              "rate": 0.09
+            }
+          },
+          {
+            "id": "e8",
+            "operation": "update_record",
+            "id_target": "t1",
+            "value": {
+              "scope": "humid"
+            }
+          },
+          {
+            "id": "e9",
+            "operation": "no_change",
+            "value": null
+          }
+        ],
+        "interpretation": {
+          "unchanged_bytes": "32",
+          "unit_ms_v1": 1,
+          "unit_ms_v2": 2,
+          "limit_ms": 50
+        },
+        "joint_contexts": {
+          "DB": [
+            1,
+            2
+          ],
+          "IR": [
+            2,
+            3
+          ],
+          "AR": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/probes/RESULTS.json",
+      "json_pointer": "/refresh",
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "value": [
+        {
+          "edit_id": "e1",
+          "full_recompute": [
+            "B"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": false,
+          "scoped_dependency_result": [
+            "B"
+          ],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e2",
+          "full_recompute": [
+            "B",
+            "C"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": false,
+          "scoped_dependency_trigger": true,
+          "scoped_dependency_result": [
+            "B",
+            "C"
+          ],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e3",
+          "full_recompute": [],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": false,
+          "scoped_dependency_trigger": true,
+          "scoped_dependency_result": [],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e4",
+          "full_recompute": [
+            "B"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": false,
+          "scoped_dependency_result": [
+            "B"
+          ],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e5",
+          "full_recompute": [],
+          "positive_only_trigger": true,
+          "positive_only_result": [],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": true,
+          "scoped_dependency_result": [],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e6",
+          "full_recompute": [
+            "B"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": false,
+          "scoped_dependency_result": [
+            "B"
+          ],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e7",
+          "full_recompute": [],
+          "positive_only_trigger": true,
+          "positive_only_result": [],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": true,
+          "scoped_dependency_result": [],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e8",
+          "full_recompute": [
+            "A",
+            "B"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": false,
+          "scoped_dependency_trigger": true,
+          "scoped_dependency_result": [
+            "A",
+            "B"
+          ],
+          "scoped_dependency_agrees": true
+        },
+        {
+          "edit_id": "e9",
+          "full_recompute": [
+            "B"
+          ],
+          "positive_only_trigger": false,
+          "positive_only_result": [
+            "B"
+          ],
+          "positive_only_agrees": true,
+          "scoped_dependency_trigger": false,
+          "scoped_dependency_result": [
+            "B"
+          ],
+          "scoped_dependency_agrees": true
+        }
+      ]
+    },
+    {
+      "path": "proposed-public-edition/parents/A1/research/probes/RESULTS.json",
+      "json_pointer": "/refresh_equivalence_scope",
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "value": {
+        "answer_value": "set equality of eligible-method outputs; EXECUTED",
+        "support_identity": "NOT_EVALUATED as paired old/new support equality",
+        "applicability_observation": "NOT_EVALUATED as a separate paired assertion; current scope enters the answer query",
+        "full_workflow_guarantee": "NOT established for receivers requiring support/history equivalence"
+      }
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "json_pointer": "/C05",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "value": {
+        "relation": [
+          [
+            "method-A",
+            "dry",
+            "PASS"
+          ],
+          [
+            "method-A",
+            "humid",
+            "FAIL"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "json_pointer": "/cases/S12-C05",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "value": {
+        "claim": "Dropping the condition–outcome association creates a spurious model witness. FCA incidence, ontology facts and diagnosis observations derived from that witness inherit the error. Retaining the original two-row relation is a sufficient cheap repair; a dependency theorem needs a warranted dependency, not one favored sample.",
+        "decomposed_mc": [
+          [
+            "method-A",
+            "dry"
+          ],
+          [
+            "method-A",
+            "humid"
+          ]
+        ],
+        "decomposed_mo": [
+          [
+            "method-A",
+            "FAIL"
+          ],
+          [
+            "method-A",
+            "PASS"
+          ]
+        ],
+        "dry_outcome_closure_original": [
+          "PASS"
+        ],
+        "dry_outcome_closure_rejoin": [],
+        "humid_diagnosis_observations_original": [
+          "FAIL"
+        ],
+        "humid_diagnosis_observations_rejoin": [
+          "FAIL",
+          "PASS"
+        ],
+        "humid_pass_original": false,
+        "humid_pass_rejoin": true,
+        "original": [
+          [
+            "method-A",
+            "dry",
+            "PASS"
+          ],
+          [
+            "method-A",
+            "humid",
+            "FAIL"
+          ]
+        ],
+        "rejoin": [
+          [
+            "method-A",
+            "dry",
+            "FAIL"
+          ],
+          [
+            "method-A",
+            "dry",
+            "PASS"
+          ],
+          [
+            "method-A",
+            "humid",
+            "FAIL"
+          ],
+          [
+            "method-A",
+            "humid",
+            "PASS"
+          ]
+        ],
+        "spurious": [
+          [
+            "method-A",
+            "dry",
+            "FAIL"
+          ],
+          [
+            "method-A",
+            "humid",
+            "PASS"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "json_pointer": "/cases/S12-C02",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "value": {
+        "claim": "No known-negative witness does not establish the implication. Missing incidence and missing source have different origins and both remain explicit. Completion enumeration is a cheap sufficient comparison here.",
+        "completion_results": [
+          {
+            "implication": false,
+            "unknown_reversible": false
+          },
+          {
+            "implication": true,
+            "unknown_reversible": true
+          }
+        ],
+        "explicit_negative_witnesses": [],
+        "necessary": false,
+        "possible": true,
+        "question": "Same implication after the explicit refutation record is unavailable; r5 remains unknown"
+      }
+    }
+  ],
+  "unchanged_prior_currentness_sources": {
+    "source_receipts_path": "corrections/qf01_residual/currentness/source-receipts.json",
+    "working_path": "work-v3/currentness/source-receipts.json",
+    "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622"
+  },
+  "source_access_ceiling": "Actual admitted local records and already performed S receiving only; no new paper/empirical campaign."
+}

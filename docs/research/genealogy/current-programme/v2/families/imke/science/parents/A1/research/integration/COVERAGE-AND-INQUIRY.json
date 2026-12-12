@@ -1,0 +1,245 @@
+{
+  "cutoff": "2026-12-06",
+  "method": "Adaptive primary-source inquiry, constituent critical reconstruction, explicit finite discriminators and actual bounded receiving; no paper/property/novelty quotas.",
+  "branch_records": [
+    {
+      "id": "BR-INT-01",
+      "question": "How does contextual applicability interact with finite retrieval selection?",
+      "actual_inquiry_routes": [
+        "SEARCH-01",
+        "SEARCH-12"
+      ],
+      "property_ids": [
+        "DB-04",
+        "DB-07",
+        "IR-04",
+        "IR-08",
+        "AR-08",
+        "CI-01"
+      ],
+      "source_ids": [
+        "SRC-INT-03"
+      ],
+      "finding": "Fixed-order truncation and qualification do not commute; refill is an adequate cheaper alternative in the finite case. The exact D k=0 adverse case is corrected while preserving original positive-budget results.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "Actual extraction, ranking and source completeness remain unmeasured.",
+      "stopping_reason": "Mechanism, counterexample, unknown condition, supportive alternative and direct/refill controls examined.",
+      "reopen_trigger": "An actual workload, new ranking dependence on filtering, or material corpus/condition gap changes the claim."
+    },
+    {
+      "id": "BR-INT-02",
+      "question": "What distinctions must survive a compact handoff?",
+      "actual_inquiry_routes": [
+        "SEARCH-02",
+        "SEARCH-05",
+        "SEARCH-06",
+        "SEARCH-07",
+        "SEARCH-08"
+      ],
+      "property_ids": [
+        "DB-08",
+        "AR-06",
+        "AR-09",
+        "CI-02"
+      ],
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-08",
+        "SRC-INT-09"
+      ],
+      "finding": "Question-relative preservation has established view-determinacy and curation ancestry. Formal determination differs from effective decoding and actual receiving. Scoped projection is injective in the original three-history domain and therefore also determines authorship; v1 prose is corrected without changing observations.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No universal minimal package, all-future-use adequacy or population receiver benefit.",
+      "stopping_reason": "Three-history collisions, narrower successful question, source-reopening alternative and three actual cold contexts give discriminating evidence at declared scope.",
+      "reopen_trigger": "New question family, receiver, inaccessible dependency or priority claim requires affected inquiry."
+    },
+    {
+      "id": "BR-INT-03",
+      "question": "Which changes must reopen a derived evidential answer?",
+      "actual_inquiry_routes": [
+        "SEARCH-01",
+        "SEARCH-03",
+        "SEARCH-04"
+      ],
+      "property_ids": [
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "AR-06",
+        "AR-12",
+        "CI-03"
+      ],
+      "source_ids": [
+        "SRC-INT-03",
+        "SRC-INT-05",
+        "SRC-INT-06",
+        "SRC-INT-07"
+      ],
+      "finding": "Positive output witnesses omit possible new blockers/candidates. Query/state/time/interpretation must be distinguished.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "Nine single-edit cases test answer-value equality only; general change completeness, support equality, final RDA text and total cost remain outside evidence.",
+      "stopping_reason": "Received primary maintenance/provenance content, explicit anti-join/interpretation cases and direct oracle comparison resolve present conditional mechanism.",
+      "reopen_trigger": "Need for exact final recommendation wording, new operator/edit class, unseen change channel or stronger maintained-warrant claim."
+    },
+    {
+      "id": "BR-INT-04",
+      "question": "Can discovery feedback improve descriptions without laundering authority?",
+      "actual_inquiry_routes": [
+        "SEARCH-01",
+        "SEARCH-02",
+        "SEARCH-07",
+        "SEARCH-09"
+      ],
+      "property_ids": [
+        "DB-09",
+        "DB-15",
+        "IR-03",
+        "AR-04",
+        "AR-11",
+        "CI-04"
+      ],
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-03",
+        "SRC-INT-09",
+        "SRC-INT-10"
+      ],
+      "finding": "Attributed feedback can create an additional finding route; shared-root descriptions do not become independent witnesses. W02 now carries current pointer/outcome/version records into an actual finite D/T/stop branch, without turning descriptions into truth observations.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No real description-update intervention or causal discovery gain measured; Duff/Johnson abstract only.",
+      "stopping_reason": "Known curation/description/feedback ancestry, dependence counterexample and cheap corrective-note alternative dispositioned. The finite action-choice construction, cheap equivalent and changed-assumption/unknown regions complete the affected inquiry mechanism.",
+      "reopen_trigger": "A concrete feedback system, claim of empirical benefit or detailed historian-study method requires further primary receiving."
+    },
+    {
+      "id": "BR-INT-05",
+      "question": "Do local guarantees or pairwise compatibility establish a joint justified decision?",
+      "actual_inquiry_routes": [
+        "SEARCH-01",
+        "SEARCH-10",
+        "SEARCH-12"
+      ],
+      "property_ids": [
+        "DB-02",
+        "DB-16",
+        "IR-06",
+        "AR-02",
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "source_ids": [
+        "SRC-INT-03",
+        "SRC-INT-04"
+      ],
+      "finding": "They do not: externally false authentic record; nonempty pairwise but empty joint context; local strict latency improvement absorbed by max.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "Counterexamples concern declared models, not failure prevalence or actual optimizer performance.",
+      "stopping_reason": "Concrete models preserve the local assumptions while refuting the unrestricted implication; weaker guarantees and alternatives retained.",
+      "reopen_trigger": "A restricted common-context model, different dominance definition or empirical prevalence/benefit claim."
+    },
+    {
+      "id": "BR-INT-06",
+      "question": "What useful composition, novelty and lower-complexity alternatives survive?",
+      "actual_inquiry_routes": [
+        "SEARCH-02",
+        "SEARCH-06",
+        "SEARCH-07",
+        "SEARCH-08",
+        "SEARCH-09",
+        "SEARCH-11",
+        "SEARCH-12"
+      ],
+      "property_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-05",
+        "SRC-INT-06",
+        "SRC-INT-08",
+        "SRC-INT-09"
+      ],
+      "finding": "Four distinct workflow contracts are useful compositions; familiar mechanisms and direct alternatives defeat original-general-novelty and universal-necessity claims.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No native novelty, general efficacy, total-cost superiority or historical priority established.",
+      "stopping_reason": "Prior-art search changed the preservation novelty classification; parent scopes, cheaper controls, counterexamples and source dependence checked.",
+      "reopen_trigger": "A new mechanism/outcome, material prior art, or exact application workload may change classification."
+    },
+    {
+      "id": "BR-INT-07",
+      "question": "What must L2, L3, S and engineering receive without contaminating their independent science?",
+      "actual_inquiry_routes": [
+        "supplied-method-and-commission",
+        "author-interface-analysis"
+      ],
+      "property_ids": [
+        "DB-01",
+        "DB-05",
+        "DB-09",
+        "IR-06",
+        "AR-06",
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "source_ids": [],
+      "finding": "Export exact identities, interpretation/dependence/uncertainty distinctions, receiving outcomes and costs; ask interface questions rather than assert sibling conclusions.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No complete qualified A2/A3 subjects were received. Their scientific content described in D's review is received as review evidence, not a replacement for original author inputs or an S synthesis.",
+      "stopping_reason": "Typed interface questions and full-data routes specify the handoff without prescribing sibling findings.",
+      "reopen_trigger": "Qualified frozen sibling inputs and finalized S commission, or actual B consumer evidence."
+    },
+    {
+      "id": "BR-INT-08",
+      "question": "How do the controlling delivery amendment and relay affect existing work?",
+      "actual_inquiry_routes": [
+        "owner-attached-amendment-and-relay"
+      ],
+      "property_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "source_ids": [],
+      "finding": "Add full unpublished public edition/correspondence, documentation dispositions and separate operative intake; reuse completed scientific bodies.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No external publication, production or acceptance authority received; current source destinations remain B preparation duty.",
+      "stopping_reason": "Both attachments received in full; baseline hash checked; affected preparation added without repeating science.",
+      "reopen_trigger": "Exact reviewed public subject and later destination/authority/receipts; scientific changes propagate only to affected obligations."
+    },
+    {
+      "id": "BR-INT-09",
+      "question": "Which available inquiry or stopping action is economical under explicit information and cost assumptions?",
+      "actual_inquiry_routes": [
+        "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+        "research/continuation/inquiry/run_inquiry.py"
+      ],
+      "property_ids": [
+        "IR-09",
+        "IR-10",
+        "CI-01",
+        "CI-04"
+      ],
+      "source_ids": [
+        "SRC-IR-28",
+        "SRC-IR-29"
+      ],
+      "finding": "Exact posterior-aware two-step table equals finite policy evaluation; direct read, T, stop and model uncertainty have explicit regions. Actual serialized outcomes alter the next branch.",
+      "status": "EXAMINED_AND_DISPOSITIONED_AT_DECLARED_SCOPE",
+      "remaining_burden": "No measured action/estimate costs, calibrated probability, autonomous search discovery or general workflow benefit; Fuhr original full text unreceived.",
+      "stopping_reason": "Primary action model and estimation limits received; concrete decision mechanism, competent cheap equivalent, informative-null and cost/prior discriminators and uncertainty boundary examined. No further mandatory engineering or experiment follows.",
+      "reopen_trigger": "A materially different available action, outcome model, task/consequence, currentness assumption, forecast basis or adoption claim."
+    }
+  ],
+  "search_log_note": "SEARCH-01..12 preserve actual requests/purposes. These outcome records are retrospective synthesis, not invented preregistered queries. Selected source opens/finds and root verification of contemporary papers are disclosed in receiving/source records.",
+  "global_stop": "Completed bounded author continuation with concrete W01 receiving maps/causal reach, W02 decision mechanism and adequate cheap comparator, W03 instrument correction and propagated evidence limits. Independent affected check is separate from still-pending terminal qualification of the corrected subject. Optional broader science remains optional."
+}

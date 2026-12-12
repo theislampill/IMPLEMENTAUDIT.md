@@ -1,0 +1,215 @@
+[
+  {
+    "id": "VIS-B01",
+    "branch": "Statistical graphics and visual grammar",
+    "question": "What relations can be represented, and does a visual variable preserve their type?",
+    "initial_routes": "Bertin; Cleveland-McGill; competing holistic/context-sensitive accounts",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S01",
+      "VIS-S02",
+      "VIS-S03",
+      "VIS-S05",
+      "VIS-S10",
+      "VIS-S30"
+    ],
+    "properties": [
+      "VIS-P01",
+      "VIS-P03",
+      "VIS-P11"
+    ],
+    "finding": "Foundational languages, statistical diagnosis and perceptual experiments yield distinct constraints; recovered Bertin excerpt removes earlier access gap.",
+    "remaining_uncertainty": "Original French full-text history could refine philology but no present mechanism requires it.",
+    "stopping_judgment": "Semantics, extraction and statistical diagnosis recovered with selected primary texts and a later relational-attention counterweight. Full Bertin philology and exhaustive channel taxonomy would not change admitted scope; reopen for a particular unrepresented channel/task."
+  },
+  {
+    "id": "VIS-B02",
+    "branch": "External cognition and graphical inference",
+    "question": "When does a diagram change search and inference rather than merely display facts?",
+    "initial_routes": "Larkin-Simon; distributed representations; no assumed superiority over text",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S04",
+      "VIS-S07",
+      "VIS-S26",
+      "VIS-S30"
+    ],
+    "properties": [
+      "VIS-P04",
+      "VIS-P11"
+    ],
+    "finding": "Informational equivalence plus useful operators, not more facts, explains an analytical mechanism.",
+    "remaining_uncertainty": "Human zero-cost perceptual operators and current-model effects are not established; target trials required for efficacy.",
+    "stopping_judgment": "Computational mechanism and human cognitive assumption recovered; accessible adaptation and relational limits tested against claims. Actual receiver benefit remains empirical; do not continue citation accumulation as a substitute."
+  },
+  {
+    "id": "VIS-B03",
+    "branch": "Task/data abstraction and nested validity",
+    "question": "Which upstream abstraction failures survive a perfect rendering?",
+    "initial_routes": "Munzner nested model; Brehmer-Munzner task typology",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S08",
+      "VIS-S09"
+    ],
+    "properties": [
+      "VIS-P01",
+      "VIS-P02"
+    ],
+    "finding": "Correct rendering cannot validate wrong domain abstraction; task sequences do not exhaust sensemaking.",
+    "remaining_uncertainty": "Actual domain characterization is a later receiving requirement.",
+    "stopping_judgment": "Nested and corrected task sources read with explicit reductionist limits. No native domain is supplied; task validity remains receiving-specific, not an omitted literature step."
+  },
+  {
+    "id": "VIS-B04",
+    "branch": "Interaction and sensemaking",
+    "question": "When do filtering, linking, overview/detail and history support discovery?",
+    "initial_routes": "Shneiderman; Heer-Shneiderman; Pirolli-Card; interaction cost and provenance",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S06",
+      "VIS-S07",
+      "VIS-S11",
+      "VIS-S12",
+      "VIS-S26"
+    ],
+    "properties": [
+      "VIS-P05",
+      "VIS-P12"
+    ],
+    "finding": "Interactive capabilities and costs are both substantive; histories preserve state but not truth.",
+    "remaining_uncertainty": "No general optimal interaction count or maintenance benefit established.",
+    "stopping_judgment": "Capabilities, sensemaking, costs and provenance inspected; added current accessible study. No general interaction optimum claimed; reopen on a specified exploration task or tool trial."
+  },
+  {
+    "id": "VIS-B05",
+    "branch": "Insight versus decision evaluation",
+    "question": "Which outcome warrants a claim of improved judgment?",
+    "initial_routes": "North insight; Lam evaluation taxonomy; rational-agent benchmark",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S13",
+      "VIS-S14",
+      "VIS-S19",
+      "VIS-S27",
+      "VIS-S28",
+      "VIS-S29"
+    ],
+    "properties": [
+      "VIS-P07"
+    ],
+    "finding": "Insight, perception, work practice and payoff require different instruments; value of information bounds an experiment.",
+    "remaining_uncertainty": "The open-ended insight/payoff reconciliation is conditional, not a universal metric.",
+    "stopping_judgment": "Perception, insight, evaluation scenarios, payoff and agent-action instruments compared. Remaining issue is incompatible outcome purposes, not a source count gap; no universal metric admitted."
+  },
+  {
+    "id": "VIS-B06",
+    "branch": "Uncertainty and distribution communication",
+    "question": "Which uncertainty representations improve relevant inference under a specified payoff?",
+    "initial_routes": "Hullman HOP; uncertainty omission; correlation and multivariate limits",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S15",
+      "VIS-S16",
+      "VIS-S19"
+    ],
+    "properties": [
+      "VIS-P06"
+    ],
+    "finding": "Task-specific uncertainty formats and communication incentives qualify a generic show-uncertainty rule.",
+    "remaining_uncertainty": "No universal best display; source uncertainty must be estimated independently.",
+    "stopping_judgment": "HOP empirical scope, omission practice and value-of-information benchmark inspected; finite joint-distribution witness supplied. No estimates of actual uncertainty invented; new decision/model would reopen branch."
+  },
+  {
+    "id": "VIS-B07",
+    "branch": "Misleading truth, salience and semantics",
+    "question": "Can factually correct charts promote unwarranted conclusions?",
+    "initial_routes": "Scale/aggregation/casual semantics; rhetorical effects; concrete adverse witnesses",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S17",
+      "VIS-S18",
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S25",
+      "VIS-S30",
+      "VIS-S29"
+    ],
+    "properties": [
+      "VIS-P08",
+      "VIS-P10"
+    ],
+    "finding": "Accurate values can support misleading messages; changing responses is not necessarily increasing error.",
+    "remaining_uncertainty": "Caption-specific current model study is abstract-only; no effect claim rests on it.",
+    "stopping_judgment": "Primary human effects, rhetoric, relational attention and model instruments materially criticized. Caption frontier remains an abstract-only lead, so detailed caption conclusions blocked rather than inferred."
+  },
+  {
+    "id": "VIS-B08",
+    "branch": "Accessibility and expertise",
+    "question": "Which readers can access and use which representation?",
+    "initial_routes": "Screen readers, nonvisual access, chart literacy; affordance preservation",
+    "state": "EXAMINED_WITH_BOUNDED_EVIDENCE_GAP",
+    "sources": [
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "properties": [
+      "VIS-P09"
+    ],
+    "finding": "Alternative semantic content, accessible exploratory operation and spatial orientation are different; 2025 Benthic extends structural access but reveals global-layout and onboarding limitations.",
+    "remaining_uncertainty": "Actual intended-reader performance unmeasured here.",
+    "stopping_judgment": "2025 recency check materially extended earlier branch; methods and adverse findings read. Evidence sufficient for scoped analytical-agency property, insufficient for target-population superiority or universal modality equivalence."
+  },
+  {
+    "id": "VIS-B09",
+    "branch": "Human versus model visual reasoning",
+    "question": "How must transfer of human graphical results to VLMs be bounded?",
+    "initial_routes": "ChartQA/CharXiv and newer primary benchmarks, versions",
+    "state": "EXAMINED_WITH_BOUNDED_EVIDENCE_GAP",
+    "sources": [
+      "VIS-S22",
+      "VIS-S23",
+      "VIS-S24",
+      "VIS-S25",
+      "VIS-S27",
+      "VIS-S28",
+      "VIS-S29"
+    ],
+    "properties": [
+      "VIS-P10"
+    ],
+    "finding": "Primary frontier now includes static chart QA, missing/contradictory questions, specification checking/repair and executable browser actions; all retain version/data/instrument dependencies.",
+    "remaining_uncertainty": "CharXiv and 2026 caption paper full text unavailable. Later ChartHal and MisVisAgentBench full text recovered. No present model or receiving deployment was tested.",
+    "stopping_judgment": "Recency search through 2026-12-06 recovered November and October primary publications and changed conclusion beyond QA. Stop at scoped task distinctions; current model ranking requires specified versions and fresh matched trial. Access gaps explicitly retained."
+  },
+  {
+    "id": "VIS-B10",
+    "branch": "Within-field composition and alternatives",
+    "question": "Which jointly applicable configuration supports useful discovery, at what cost?",
+    "initial_routes": "Constructive composition; text/table/graphic/interaction alternatives; nontrigger",
+    "state": "SUFFICIENTLY_DISPOSITIONED_AT_DECLARED_SCOPE",
+    "sources": [
+      "VIS-S01",
+      "VIS-S04",
+      "VIS-S08",
+      "VIS-S11",
+      "VIS-S19",
+      "VIS-S21",
+      "VIS-S05",
+      "VIS-S26"
+    ],
+    "properties": [
+      "VIS-P01",
+      "VIS-P02",
+      "VIS-P04",
+      "VIS-P05",
+      "VIS-P07",
+      "VIS-P09",
+      "VIS-P12"
+    ],
+    "finding": "Semantic/task/operator/evaluation configurations are constructive. Mackinlay already composes prerequisites and time to reveal schedule impossibility; Benthic composes structures for accessible exploration. No new field-level composite property admitted.",
+    "remaining_uncertainty": "Cross-discipline A3 composition belongs to parent; S beyond A3 not authored.",
+    "stopping_judgment": "Known constructive configurations and substitutions recovered plus finite discriminators. Emergence remains a scoped analytical composition claim, with no novelty assertion; A3 cross-discipline synthesis remains parent responsibility."
+  }
+]

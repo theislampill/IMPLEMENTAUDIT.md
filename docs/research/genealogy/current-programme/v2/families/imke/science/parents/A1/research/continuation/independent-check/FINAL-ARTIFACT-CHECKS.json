@@ -1,0 +1,3553 @@
+{
+  "recorded_utc": "2026-12-06T19:10:47.219132+00:00",
+  "role": "Bounded affected artifact consistency only; no new experiment or population scientific qualification",
+  "packet_path": "deliverables/A1-Author-Subject-v2",
+  "prior_read_file_identity": [
+    {
+      "path": "scientific-core/research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "previous_sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "current_sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "previous_sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "current_sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/probes/run_discriminators.py",
+      "previous_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "current_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/probes/inputs.json",
+      "previous_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "current_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/probes/RESULTS.json",
+      "previous_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "current_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "previous_sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "current_sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "previous_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "current_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/inquiry/run_inquiry.py",
+      "previous_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "current_sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/inquiry/inputs.json",
+      "previous_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "current_sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/inquiry/RESULTS.json",
+      "previous_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "current_sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/inquiry/receiving-inputs.json",
+      "previous_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "current_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/inquiry/receiving-results.json",
+      "previous_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "current_sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/CI-FORMAL-RECEIVING.md",
+      "previous_sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "current_sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/CI-RELATION-CORRECTIONS.json",
+      "previous_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "current_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/CI-CROSS-BLOCKS.json",
+      "previous_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "current_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/COMPOSITE-CLAIMS.json",
+      "previous_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "current_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/probes/METHOD-AND-FINDINGS.md",
+      "previous_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "current_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/INTERNAL-SYNTHESIS.md",
+      "previous_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "current_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/CONFIGURATIONS.json",
+      "previous_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "current_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "previous_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "current_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/OPERATIVE-INTAKE.json",
+      "previous_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "current_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/S-HANDOFF.json",
+      "previous_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "current_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/properties.json",
+      "previous_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "current_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/predicates.json",
+      "previous_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "current_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/profiles.json",
+      "previous_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "current_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/attributes.json",
+      "previous_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "current_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/IR-STATUS.md",
+      "previous_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "current_sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/retrieval/IR-REPORT.md",
+      "previous_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "current_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/OPTIMIZER-RECEIVING.json",
+      "previous_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "current_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/OPTIMIZER-RECEIVING.md",
+      "previous_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "current_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "previous_sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "current_sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/integration/DB-CROSS-BLOCKS.json",
+      "previous_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "current_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "previous_sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "current_sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/STATUS-CORRECTION.json",
+      "previous_sha256": "101fb19a6b216720af4c4083f7e3b0c81ff5e5c51c9e331cfde8c8315f2aef29",
+      "current_sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "same": false
+    },
+    {
+      "path": "scientific-core/research/continuation/FINDING-DISPOSITIONS.md",
+      "previous_sha256": "b9fc456652fbaa627a522ab1e7fa138bb9af83505dd45cb031a33ffa126e02a8",
+      "current_sha256": "b9fc456652fbaa627a522ab1e7fa138bb9af83505dd45cb031a33ffa126e02a8",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/FINDING-DISPOSITIONS.json",
+      "previous_sha256": "f1ef343359942e9a9bfcd5f4b1f5724693c0015b17e85dedc167f3178cd4b051",
+      "current_sha256": "f1ef343359942e9a9bfcd5f4b1f5724693c0015b17e85dedc167f3178cd4b051",
+      "same": true
+    },
+    {
+      "path": "scientific-core/research/continuation/W01-RELATION-DISPOSITION.json",
+      "previous_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "current_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "same": true
+    },
+    {
+      "path": "scientific-core/SUBJECT-STATE.json",
+      "previous_sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "current_sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "same": true
+    },
+    {
+      "path": "proposed-public-edition/SUBJECT-STATE.json",
+      "previous_sha256": "f71586980286e96ed8f31f8e6220982f3a0222e3ca54835f1e55a20282096954",
+      "current_sha256": "f71586980286e96ed8f31f8e6220982f3a0222e3ca54835f1e55a20282096954",
+      "same": true
+    },
+    {
+      "path": "proposed-public-edition/PUBLIC-SOURCE-LIMITS.md",
+      "previous_sha256": "c37344da65814ce3030d0afd7f2f2a005582213e0053051144dddf7afcd25728",
+      "current_sha256": "c37344da65814ce3030d0afd7f2f2a005582213e0053051144dddf7afcd25728",
+      "same": true
+    },
+    {
+      "path": "proposed-public-edition/README.md",
+      "previous_sha256": "cef5a7b78c460a0a740a895e867ddca6a55154765d5976fb6988f206951e4315",
+      "current_sha256": "cef5a7b78c460a0a740a895e867ddca6a55154765d5976fb6988f206951e4315",
+      "same": true
+    },
+    {
+      "path": "PUBLIC-CORRESPONDENCE.json",
+      "previous_sha256": "b61f6dcd37401ba347a225e4b1ced65647d1229b5d1721bef635af07ea28ee5d",
+      "current_sha256": "e83d0657b7e323f48e16244ee71cd9f87e3ea4d7cbdaaacd5fbab5d6561faed9",
+      "same": false
+    },
+    {
+      "path": "THREE-DELIVERY-HANDBACK.json",
+      "previous_sha256": "16975e97d04eef06ac7ce54901f7bd4acae98e952100e24df387147571ee971f",
+      "current_sha256": "02deac1265b50d6626ce0cc53c32420bcf3dc466974121ab305730bf3aba5050",
+      "same": false
+    }
+  ],
+  "changed_since_snapshot_05": [
+    {
+      "path": "scientific-core/research/continuation/STATUS-CORRECTION.json",
+      "previous_sha256": "101fb19a6b216720af4c4083f7e3b0c81ff5e5c51c9e331cfde8c8315f2aef29",
+      "current_sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "same": false
+    },
+    {
+      "path": "PUBLIC-CORRESPONDENCE.json",
+      "previous_sha256": "b61f6dcd37401ba347a225e4b1ced65647d1229b5d1721bef635af07ea28ee5d",
+      "current_sha256": "e83d0657b7e323f48e16244ee71cd9f87e3ea4d7cbdaaacd5fbab5d6561faed9",
+      "same": false
+    },
+    {
+      "path": "THREE-DELIVERY-HANDBACK.json",
+      "previous_sha256": "16975e97d04eef06ac7ce54901f7bd4acae98e952100e24df387147571ee971f",
+      "current_sha256": "02deac1265b50d6626ce0cc53c32420bcf3dc466974121ab305730bf3aba5050",
+      "same": false
+    }
+  ],
+  "affected_derived_copy_checks": [
+    {
+      "source_path": "research/retrieval/properties.json",
+      "id": "IR-09",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/properties.json",
+      "id": "IR-10",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "CI-01",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "CI-02",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "CI-03",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "CI-04",
+      "index": "CANONICAL-CLAIMS",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-NEED",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-CORPUS",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-RELEVANCE",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-OUTCOME",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-COST",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-FEEDBACK",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/attributes.json",
+      "id": "ATTR-IR-STOP",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "ATTR-CI-01",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "ATTR-CI-02",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "ATTR-CI-03",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "ATTR-CI-04",
+      "index": "SEMANTICS-INDEX/attributes",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/predicates.json",
+      "id": "PRED-IR-TASK",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/predicates.json",
+      "id": "PRED-IR-STOP",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/predicates.json",
+      "id": "PRED-IR-NEXT",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PRED-CI-01",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PRED-CI-02",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PRED-CI-03",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PRED-CI-04",
+      "index": "SEMANTICS-INDEX/predicates",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/profiles.json",
+      "id": "PROFILE-IR-COVERAGE",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/profiles.json",
+      "id": "PROFILE-IR-INTERACTION",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/profiles.json",
+      "id": "PROFILE-IR-STOP",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/retrieval/profiles.json",
+      "id": "PROFILE-IR-TASK",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PROFILE-CI-01",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PROFILE-CI-02",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PROFILE-CI-03",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    },
+    {
+      "source_path": "research/integration/COMPOSITE-CLAIMS.json",
+      "id": "PROFILE-CI-04",
+      "index": "SEMANTICS-INDEX/profiles",
+      "all_source_fields_equal": true
+    }
+  ],
+  "w01_final_binding": {
+    "before_file_sha_matches": true,
+    "current_file_sha_matches": true,
+    "changed_block_count": 96,
+    "changed_block_ids_equal": true,
+    "all_96_before_after_records_equal": true,
+    "w01_directions": 46,
+    "w02_directions": 64,
+    "actual_union_directions": 106,
+    "direction_union_matches_receipt": true,
+    "preserved_control_records": [
+      {
+        "id": "DBX-163-R04",
+        "equal_before_after_and_receipt": true
+      },
+      {
+        "id": "DBX-113-R01",
+        "equal_before_after_and_receipt": true
+      }
+    ]
+  },
+  "arir_receipt_bindings": {
+    "file_sha_matches": true,
+    "current_input_hashes_match": [
+      {
+        "path": "research/retrieval/properties.json",
+        "match": true
+      },
+      {
+        "path": "research/retrieval/predicates.json",
+        "match": true
+      },
+      {
+        "path": "research/retrieval/attributes.json",
+        "match": true
+      },
+      {
+        "path": "research/retrieval/profiles.json",
+        "match": true
+      },
+      {
+        "path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "match": true
+      },
+      {
+        "path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+        "match": true
+      }
+    ],
+    "48_members": [
+      {
+        "source_id": "AR-01",
+        "target_id": "IR-09",
+        "pointer": "/blocks/0/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-01",
+        "target_id": "IR-10",
+        "pointer": "/blocks/0/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-01",
+        "pointer": "/blocks/1/member_specific_interfaces/7",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-01",
+        "pointer": "/blocks/2/member_specific_interfaces/1",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-02",
+        "target_id": "IR-09",
+        "pointer": "/blocks/3/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-02",
+        "target_id": "IR-10",
+        "pointer": "/blocks/3/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-02",
+        "pointer": "/blocks/4/member_specific_interfaces/7",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-02",
+        "pointer": "/blocks/4/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-03",
+        "target_id": "IR-09",
+        "pointer": "/blocks/6/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-03",
+        "target_id": "IR-10",
+        "pointer": "/blocks/6/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-03",
+        "pointer": "/blocks/7/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-03",
+        "pointer": "/blocks/7/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-04",
+        "target_id": "IR-09",
+        "pointer": "/blocks/8/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-04",
+        "target_id": "IR-10",
+        "pointer": "/blocks/8/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-04",
+        "pointer": "/blocks/9/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-04",
+        "pointer": "/blocks/9/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-05",
+        "target_id": "IR-09",
+        "pointer": "/blocks/10/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-05",
+        "target_id": "IR-10",
+        "pointer": "/blocks/10/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-05",
+        "pointer": "/blocks/11/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-05",
+        "pointer": "/blocks/11/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-06",
+        "target_id": "IR-09",
+        "pointer": "/blocks/12/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-06",
+        "target_id": "IR-10",
+        "pointer": "/blocks/12/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-06",
+        "pointer": "/blocks/13/member_specific_interfaces/7",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-06",
+        "pointer": "/blocks/13/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-07",
+        "target_id": "IR-09",
+        "pointer": "/blocks/15/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-07",
+        "target_id": "IR-10",
+        "pointer": "/blocks/15/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-07",
+        "pointer": "/blocks/16/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-07",
+        "pointer": "/blocks/17/member_specific_interfaces/0",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-08",
+        "target_id": "IR-09",
+        "pointer": "/blocks/18/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-08",
+        "target_id": "IR-10",
+        "pointer": "/blocks/18/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-08",
+        "pointer": "/blocks/19/member_specific_interfaces/7",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-08",
+        "pointer": "/blocks/19/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-09",
+        "target_id": "IR-09",
+        "pointer": "/blocks/21/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-09",
+        "target_id": "IR-10",
+        "pointer": "/blocks/21/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-09",
+        "pointer": "/blocks/22/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-09",
+        "pointer": "/blocks/22/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-10",
+        "target_id": "IR-09",
+        "pointer": "/blocks/23/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-10",
+        "target_id": "IR-10",
+        "pointer": "/blocks/23/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-10",
+        "pointer": "/blocks/24/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-10",
+        "pointer": "/blocks/24/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-11",
+        "target_id": "IR-09",
+        "pointer": "/blocks/25/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-11",
+        "target_id": "IR-10",
+        "pointer": "/blocks/25/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-11",
+        "pointer": "/blocks/26/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-11",
+        "pointer": "/blocks/26/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-12",
+        "target_id": "IR-09",
+        "pointer": "/blocks/27/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "AR-12",
+        "target_id": "IR-10",
+        "pointer": "/blocks/27/member_specific_interfaces/9",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-12",
+        "pointer": "/blocks/28/member_specific_interfaces/8",
+        "contract_and_status_match": true
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-12",
+        "pointer": "/blocks/29/member_specific_interfaces/0",
+        "contract_and_status_match": true
+      }
+    ]
+  },
+  "public_correspondence_identity": {
+    "correspondence_sha256": "e83d0657b7e323f48e16244ee71cd9f87e3ea4d7cbdaaacd5fbab5d6561faed9",
+    "included_count": 222,
+    "included": [
+      {
+        "author_path": "A1-Information-Science-Research-Report.md",
+        "public_path": "A1-Information-Science-Research-Report.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+        ]
+      },
+      {
+        "author_path": "README.md",
+        "public_path": "README.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+        ]
+      },
+      {
+        "author_path": "SUBJECT-STATE.json",
+        "public_path": "SUBJECT-STATE.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+        ]
+      },
+      {
+        "author_path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+        "public_path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/CANDIDATE-HISTORY.json",
+        "public_path": "research/archives/CANDIDATE-HISTORY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/CASES-AND-OBSERVATIONS.json",
+        "public_path": "research/archives/CASES-AND-OBSERVATIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/CROSS-VALIDATION.json",
+        "public_path": "research/archives/CROSS-VALIDATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/DIA-03-DISPOSITION.json",
+        "public_path": "research/archives/DIA-03-DISPOSITION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+        "public_path": "research/archives/GENEALOGY-COVERAGE-LIMITS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/HANDOFF.json",
+        "public_path": "research/archives/HANDOFF.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/PROPERTY-REGISTER.json",
+        "public_path": "research/archives/PROPERTY-REGISTER.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+        "public_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+        "public_path": "research/archives/RECEIVING-IR-APPLY-CLARIFICATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+        "public_path": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+        "public_path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/SEARCH-LOG.json",
+        "public_path": "research/archives/SEARCH-LOG.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/SOURCE-REGISTER.json",
+        "public_path": "research/archives/SOURCE-REGISTER.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+        "public_path": "research/archives/STATUS-INTERFACE-CORRECTION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/TYPED-SEMANTICS.json",
+        "public_path": "research/archives/TYPED-SEMANTICS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/VALIDATION.json",
+        "public_path": "research/archives/VALIDATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/validate_archival.py",
+        "public_path": "research/archives/validate_archival.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/archives/validate_archival_ir.py",
+        "public_path": "research/archives/validate_archival_ir.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+        "public_path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/CI-FORMAL-RECEIVING.md",
+        "public_path": "research/continuation/CI-FORMAL-RECEIVING.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+        "public_path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/FINDING-DISPOSITIONS.json",
+        "public_path": "research/continuation/FINDING-DISPOSITIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/FINDING-DISPOSITIONS.md",
+        "public_path": "research/continuation/FINDING-DISPOSITIONS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "public_path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+        "public_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+        "public_path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-CONTINUATION-CHECK-before-fresh-corrections.json",
+        "public_path": "research/continuation/IR-CONTINUATION-CHECK-before-fresh-corrections.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-CONTINUATION-CHECK.json",
+        "public_path": "research/continuation/IR-CONTINUATION-CHECK.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-FRESH-CORRECTION-RECORD.json",
+        "public_path": "research/continuation/IR-FRESH-CORRECTION-RECORD.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-FRESH-CORRECTIONS.patch",
+        "public_path": "research/continuation/IR-FRESH-CORRECTIONS.patch",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-REPORT-REVISION.patch",
+        "public_path": "research/continuation/IR-REPORT-REVISION.patch",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-REVISION-RECORD.json",
+        "public_path": "research/continuation/IR-REVISION-RECORD.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/continuation/OPTIMIZER-RECEIVING.json",
+        "public_path": "research/continuation/OPTIMIZER-RECEIVING.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/OPTIMIZER-RECEIVING.md",
+        "public_path": "research/continuation/OPTIMIZER-RECEIVING.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+        "public_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/ROOT-PROPAGATION-RECEIPT.json",
+        "public_path": "research/continuation/ROOT-PROPAGATION-RECEIPT.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/STATUS-CORRECTION.json",
+        "public_path": "research/continuation/STATUS-CORRECTION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/W01-RELATION-DISPOSITION.json",
+        "public_path": "research/continuation/W01-RELATION-DISPOSITION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "public_path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+        "public_path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/CHALLENGE-MAP.md",
+        "public_path": "research/continuation/independent-check/CHALLENGE-MAP.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/EXPOSURE-DISCLOSURE.md",
+        "public_path": "research/continuation/independent-check/EXPOSURE-DISCLOSURE.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/IR-STATUS-COUNT-CHECK.json",
+        "public_path": "research/continuation/independent-check/IR-STATUS-COUNT-CHECK.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+        "public_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/PRELIMINARY-FINDINGS.md",
+        "public_path": "research/continuation/independent-check/PRELIMINARY-FINDINGS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+        "public_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-results.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/receiving-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-exact/run_inquiry.py",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-exact/run_inquiry.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/receiving-inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/receiving-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py",
+        "public_path": "research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection_prefix.py",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/current/selection_prefix.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection_prefix.py",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/original_k2/v1/selection_prefix.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection_prefix.py",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/current/selection_prefix.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection.json",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection_prefix.py",
+        "public_path": "research/continuation/independent-check/execution-01/selection-prefix/zero_budget_first_applicable/v1/selection_prefix.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-02/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/exact/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-02/exact/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/exact/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-02/exact/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/exact/receiving-inputs.json",
+        "public_path": "research/continuation/independent-check/execution-02/exact/receiving-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/exact/receiving-results.json",
+        "public_path": "research/continuation/independent-check/execution-02/exact/receiving-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/exact/run_inquiry.py",
+        "public_path": "research/continuation/independent-check/execution-02/exact/run_inquiry.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/missing-prior/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-02/missing-prior/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/missing-prior/inputs.json",
+        "public_path": "research/continuation/independent-check/execution-02/missing-prior/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/missing-prior/receiving-inputs.json",
+        "public_path": "research/continuation/independent-check/execution-02/missing-prior/receiving-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-02/missing-prior/run_inquiry.py",
+        "public_path": "research/continuation/independent-check/execution-02/missing-prior/run_inquiry.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/recheck_inquiry_correction.py",
+        "public_path": "research/continuation/independent-check/recheck_inquiry_correction.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/inquiry/RESULTS.json",
+        "public_path": "research/continuation/inquiry/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/inquiry/inputs.json",
+        "public_path": "research/continuation/inquiry/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/inquiry/receiving-inputs.json",
+        "public_path": "research/continuation/inquiry/receiving-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/inquiry/receiving-results.json",
+        "public_path": "research/continuation/inquiry/receiving-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/inquiry/run_inquiry.py",
+        "public_path": "research/continuation/inquiry/run_inquiry.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+        "public_path": "research/continuation/w01-evidence/ANALYTICAL-CHECKS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+        "public_path": "research/continuation/w01-evidence/DB-CROSS-BLOCKS-before-W01.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json",
+        "public_path": "research/continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+        "public_path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+        "public_path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/w01-evidence/W01-HANDOFF-MANIFEST.json",
+        "public_path": "research/continuation/w01-evidence/W01-HANDOFF-MANIFEST.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/author-v1/RESULTS.json",
+        "public_path": "research/continuation/zero-budget/author-v1/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/author-v1/inputs.json",
+        "public_path": "research/continuation/zero-budget/author-v1/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/author-v1/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/author-v1/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/after/inputs.json",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/after/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/after/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/after/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/before/inputs.json",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/before/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/original_k2/before/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/cases/original_k2/before/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/after/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/cases/zero_budget_first_applicable/before/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/execution-records.json",
+        "public_path": "research/continuation/zero-budget/execution-records.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/instrument-change.diff",
+        "public_path": "research/continuation/zero-budget/instrument-change.diff",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/inputs.json",
+        "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/observed.json",
+        "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/observed.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/frozen_fixture/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/review-received/frozen_fixture/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/selection-summary.json",
+        "public_path": "research/continuation/zero-budget/review-received/selection-summary.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/inputs.json",
+        "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/observed.json",
+        "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/observed.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/run_discriminators.py",
+        "public_path": "research/continuation/zero-budget/review-received/zero_budget_first_applicable/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/00-Provisional-Questions.md",
+        "public_path": "research/database/00-Provisional-Questions.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+        "public_path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/DIA-02-DISPOSITION.json",
+        "public_path": "research/database/DIA-02-DISPOSITION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/Database-Systems-Research.md",
+        "public_path": "research/database/Database-Systems-Research.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+        ]
+      },
+      {
+        "author_path": "research/database/author-corrections.json",
+        "public_path": "research/database/author-corrections.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/candidate-history.json",
+        "public_path": "research/database/candidate-history.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/coverage.json",
+        "public_path": "research/database/coverage.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/genealogy.json",
+        "public_path": "research/database/genealogy.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/probe-results.json",
+        "public_path": "research/database/probe-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/probes.py",
+        "public_path": "research/database/probes.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/properties.json",
+        "public_path": "research/database/properties.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/record-integrity.json",
+        "public_path": "research/database/record-integrity.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-001.json",
+        "public_path": "research/database/search-001.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-002.json",
+        "public_path": "research/database/search-002.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-003.json",
+        "public_path": "research/database/search-003.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-004.json",
+        "public_path": "research/database/search-004.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-005.json",
+        "public_path": "research/database/search-005.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-006.json",
+        "public_path": "research/database/search-006.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-007.json",
+        "public_path": "research/database/search-007.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-008.json",
+        "public_path": "research/database/search-008.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-009.json",
+        "public_path": "research/database/search-009.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-010.json",
+        "public_path": "research/database/search-010.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/search-log.json",
+        "public_path": "research/database/search-log.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/database/semantics.json",
+        "public_path": "research/database/semantics.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/sources.json",
+        "public_path": "research/database/sources.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/database/validate_records.py",
+        "public_path": "research/database/validate_records.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/database/within-field-synthesis.json",
+        "public_path": "research/database/within-field-synthesis.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+        "public_path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/AUTHOR-DISPOSITIONS.json",
+        "public_path": "research/integration/AUTHOR-DISPOSITIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/CANDIDATE-INDEX.json",
+        "public_path": "research/integration/CANDIDATE-INDEX.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/CANONICAL-CLAIMS.json",
+        "public_path": "research/integration/CANONICAL-CLAIMS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/CI-CROSS-BLOCKS.json",
+        "public_path": "research/integration/CI-CROSS-BLOCKS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/COMMISSION-COVERAGE.md",
+        "public_path": "research/integration/COMMISSION-COVERAGE.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/COMPOSITE-CLAIMS.json",
+        "public_path": "research/integration/COMPOSITE-CLAIMS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/CONFIGURATIONS.json",
+        "public_path": "research/integration/CONFIGURATIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/COVERAGE-AND-INQUIRY.json",
+        "public_path": "research/integration/COVERAGE-AND-INQUIRY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/DB-CROSS-BLOCKS.json",
+        "public_path": "research/integration/DB-CROSS-BLOCKS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+        "public_path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/INTERNAL-SYNTHESIS.md",
+        "public_path": "research/integration/INTERNAL-SYNTHESIS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+        "public_path": "research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/OPERATIVE-INTAKE.json",
+        "public_path": "research/integration/OPERATIVE-INTAKE.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PAIR-BLOCKS.json",
+        "public_path": "research/integration/PAIR-BLOCKS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PAIR-COVERAGE.md",
+        "public_path": "research/integration/PAIR-COVERAGE.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PAIR-INDEX.csv",
+        "public_path": "research/integration/PAIR-INDEX.csv",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PAIR-LEDGER.json",
+        "public_path": "research/integration/PAIR-LEDGER.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/POPULATION-SUMMARY.json",
+        "public_path": "research/integration/POPULATION-SUMMARY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PRIMARY-SOURCE-ACCESS.md",
+        "public_path": "research/integration/PRIMARY-SOURCE-ACCESS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/PROVISIONAL-BRANCH-MAP.json",
+        "public_path": "research/integration/PROVISIONAL-BRANCH-MAP.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/S-HANDOFF.json",
+        "public_path": "research/integration/S-HANDOFF.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-01.json",
+        "public_path": "research/integration/SEARCH-01.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-02.json",
+        "public_path": "research/integration/SEARCH-02.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-03.json",
+        "public_path": "research/integration/SEARCH-03.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-04.json",
+        "public_path": "research/integration/SEARCH-04.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-05.json",
+        "public_path": "research/integration/SEARCH-05.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-06.json",
+        "public_path": "research/integration/SEARCH-06.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-07.json",
+        "public_path": "research/integration/SEARCH-07.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-08.json",
+        "public_path": "research/integration/SEARCH-08.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-09.json",
+        "public_path": "research/integration/SEARCH-09.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-10.json",
+        "public_path": "research/integration/SEARCH-10.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-11.json",
+        "public_path": "research/integration/SEARCH-11.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-12.json",
+        "public_path": "research/integration/SEARCH-12.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEMANTICS-INDEX.json",
+        "public_path": "research/integration/SEMANTICS-INDEX.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SHARED-SEMANTICS.md",
+        "public_path": "research/integration/SHARED-SEMANTICS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/integration/SOURCE-INDEX.json",
+        "public_path": "research/integration/SOURCE-INDEX.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/integration/SOURCES.json",
+        "public_path": "research/integration/SOURCES.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/integration/lookup_pair.py",
+        "public_path": "research/integration/lookup_pair.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/COLD-INPUT-IDENTITIES.json",
+        "public_path": "research/probes/COLD-INPUT-IDENTITIES.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/COLD-OBSERVATIONS.json",
+        "public_path": "research/probes/COLD-OBSERVATIONS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/COLD-RECEIVER-PROTOCOL.md",
+        "public_path": "research/probes/COLD-RECEIVER-PROTOCOL.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/METHOD-AND-FINDINGS.md",
+        "public_path": "research/probes/METHOD-AND-FINDINGS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/ORACLE-SCOPE-CLARIFICATION.json",
+        "public_path": "research/probes/ORACLE-SCOPE-CLARIFICATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/RESULTS.json",
+        "public_path": "research/probes/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/cold-retained.txt",
+        "public_path": "research/probes/cold-retained.txt",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/cold-sufficient.txt",
+        "public_path": "research/probes/cold-sufficient.txt",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/cold-under.txt",
+        "public_path": "research/probes/cold-under.txt",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/inputs.json",
+        "public_path": "research/probes/inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/probes/run_discriminators.py",
+        "public_path": "research/probes/run_discriminators.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/IR-REPORT.md",
+        "public_path": "research/retrieval/IR-REPORT.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/IR-STATUS.md",
+        "public_path": "research/retrieval/IR-STATUS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/PROBE-ACCOUNT.md",
+        "public_path": "research/retrieval/PROBE-ACCOUNT.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+        "public_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/attributes.json",
+        "public_path": "research/retrieval/attributes.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/candidate-history.json",
+        "public_path": "research/retrieval/candidate-history.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/canonical-map.json",
+        "public_path": "research/retrieval/canonical-map.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/coverage.json",
+        "public_path": "research/retrieval/coverage.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/internal-composition.json",
+        "public_path": "research/retrieval/internal-composition.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/predicates.json",
+        "public_path": "research/retrieval/predicates.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/probe-inputs.json",
+        "public_path": "research/retrieval/probe-inputs.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/probe-results.json",
+        "public_path": "research/retrieval/probe-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/probe_ir.py",
+        "public_path": "research/retrieval/probe_ir.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/profiles.json",
+        "public_path": "research/retrieval/profiles.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/properties.json",
+        "public_path": "research/retrieval/properties.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/search-log.json",
+        "public_path": "research/retrieval/search-log.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/source-claim-map.json",
+        "public_path": "research/retrieval/source-claim-map.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/sources.json",
+        "public_path": "research/retrieval/sources.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/validate_ir.py",
+        "public_path": "research/retrieval/validate_ir.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/validation-results.json",
+        "public_path": "research/retrieval/validation-results.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/reviews/IR-COAUTHOR-INTEGRATION-CHECK.md",
+        "public_path": "research/reviews/IR-COAUTHOR-INTEGRATION-CHECK.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/reviews/IR-STATUS-CLARIFICATION.json",
+        "public_path": "research/reviews/IR-STATUS-CLARIFICATION.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-01.md",
+        "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-01.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+        "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+        "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/validate_packet.py",
+        "public_path": "research/validate_packet.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "validate_packet.py",
+        "public_path": "validate_packet.py",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      },
+      {
+        "author_path": "PUBLIC-SOURCE-LIMITS.md",
+        "public_path": "PUBLIC-SOURCE-LIMITS.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": true,
+        "declared_transformation": [
+          "IDENTICAL_BYTES"
+        ]
+      }
+    ],
+    "omitted_count": 130,
+    "omitted_hashes_match": true,
+    "nonidentical_included_files": [
+      {
+        "author_path": "A1-Information-Science-Research-Report.md",
+        "public_path": "A1-Information-Science-Research-Report.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+        ]
+      },
+      {
+        "author_path": "README.md",
+        "public_path": "README.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+        ]
+      },
+      {
+        "author_path": "SUBJECT-STATE.json",
+        "public_path": "SUBJECT-STATE.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EDITION_STATUS_AND_PUBLIC_BOUNDARY_WORDING"
+        ]
+      },
+      {
+        "author_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+        "public_path": "research/archives/PROVISIONAL-BRANCH-MAP.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/archives/SOURCE-REGISTER.json",
+        "public_path": "research/archives/SOURCE-REGISTER.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+        "public_path": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/IR-REVISION-RECORD.json",
+        "public_path": "research/continuation/IR-REVISION-RECORD.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+        "public_path": "research/continuation/PRESERVATION-AND-CHANGE-RECEIPT.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+        "public_path": "research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+        "public_path": "research/continuation/independent-check/PRIMARY-SOURCE-CHECK.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+        "public_path": "research/continuation/independent-check/execution-01/RESULTS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/database/Database-Systems-Research.md",
+        "public_path": "research/database/Database-Systems-Research.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "AUTHORING_UTILITY_NAVIGATION_CLARIFICATION"
+        ]
+      },
+      {
+        "author_path": "research/database/search-log.json",
+        "public_path": "research/database/search-log.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/database/sources.json",
+        "public_path": "research/database/sources.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/integration/CANONICAL-CLAIMS.json",
+        "public_path": "research/integration/CANONICAL-CLAIMS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/COMPOSITE-CLAIMS.json",
+        "public_path": "research/integration/COMPOSITE-CLAIMS.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-03.json",
+        "public_path": "research/integration/SEARCH-03.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-06.json",
+        "public_path": "research/integration/SEARCH-06.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-09.json",
+        "public_path": "research/integration/SEARCH-09.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-10.json",
+        "public_path": "research/integration/SEARCH-10.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEARCH-11.json",
+        "public_path": "research/integration/SEARCH-11.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SEMANTICS-INDEX.json",
+        "public_path": "research/integration/SEMANTICS-INDEX.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/integration/SOURCE-INDEX.json",
+        "public_path": "research/integration/SOURCE-INDEX.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/integration/SOURCES.json",
+        "public_path": "research/integration/SOURCES.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+        "public_path": "research/retrieval/PROVISIONAL-BRANCH-MAP.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/retrieval/sources.json",
+        "public_path": "research/retrieval/sources.json",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "EPHEMERAL_RETRIEVAL_HANDLE_REMOVAL"
+        ]
+      },
+      {
+        "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+        "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-02.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      },
+      {
+        "author_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+        "public_path": "research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md",
+        "author_hash_matches": true,
+        "public_hash_matches": true,
+        "bytes_equal": false,
+        "declared_transformation": [
+          "ADMINISTRATIVE_LOCATOR_OR_EVIDENCE_ROUTE_PROJECTION"
+        ]
+      }
+    ]
+  },
+  "report_author_public_difference": "--- \n+++ \n@@ -405,5 +405,5 @@\n - `coverage.json` and `search-log.json`: branch closure/reentry, actual searches and source-access recovery.\n - `probes.py` and `probe-results.json`: reproducible original finite discriminators and outputs.\n-- `build_records.py`: reproducible generation of the original research registers.\n+- Authoring utilities are retained privately; the complete scientific registers and finite probe code are included in this edition.\n \n ## 13. W01 scientific continuation: actual optimizer inputs and admission-rule reach\n",
+  "report_read_scope": "Full file byte difference inspected; scientific content read only in the affected source sections, not all 55,961 words or original studies anew.",
+  "current_author_file_identity": [
+    {
+      "path": "SUBJECT-STATE.json",
+      "sha256": "cda5c6896bdcdedd759b313a47714b68f655a7d94bb65113e0fcf2a5185f7294",
+      "same_as_worktree": false
+    },
+    {
+      "path": "research/continuation/ARIR-INQUIRY-RECEIVING.json",
+      "sha256": "99cffb268c0a5cec97607e6f9ebbc61d1b42c53d75942f889107a2592584a9b8",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/CI-FORMAL-RECEIVING.md",
+      "sha256": "12c5449b2c2a014553780a28f95c26b55337ce5155990d353e8f6f244c80535c",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+      "sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/FINDING-DISPOSITIONS.json",
+      "sha256": "f1ef343359942e9a9bfcd5f4b1f5724693c0015b17e85dedc167f3178cd4b051",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/FINDING-DISPOSITIONS.md",
+      "sha256": "b9fc456652fbaa627a522ab1e7fa138bb9af83505dd45cb031a33ffa126e02a8",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "sha256": "c1f844a5cc0af7ec615b2d4911f4c7254c12d1870fbe1348cff30176688f46a0",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/STATUS-CORRECTION.json",
+      "sha256": "6f946f746f7e2ece8527d60dab16f30342215a34da083f0d8e4adcbdfbcf63f0",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/W01-RELATION-DISPOSITION.json",
+      "sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/ZERO-BUDGET-CORRECTION.json",
+      "sha256": "afed6efd6bd5c19de3af533930e903efcdebe3cfee0c801c4fef740001db6b43",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/ZERO-BUDGET-CORRECTION.md",
+      "sha256": "389eb8f8e189c632e5639d4621d6a1564e66034a07c9f621fa64e77318070e52",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/RESULTS.json",
+      "sha256": "118c4d713ee5c0af7b84e60d4f13ee8f24e8ae2b5ba9819467fde21b7cba30f5",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/inputs.json",
+      "sha256": "a6b4a9c24949852ccfa7063528c962dc4f6679d6a485ae3249c5c79c2be9dc76",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/receiving-inputs.json",
+      "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/receiving-results.json",
+      "sha256": "97058ccb3bddab7ce04d58c6b720048e19fd044d71e6d892a426f32d622e18d6",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/inquiry/run_inquiry.py",
+      "sha256": "b72247d25dc5bdf19e0751123a89bc539966a7554b73dc8695ce7f94171b7385",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json",
+      "sha256": "f5bb43bb8c83c456223def73f1f67b6673b1f6992fc5f1f7ec05eb3c70a2b1cd",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/AR-IR-CROSS-BLOCKS.json",
+      "sha256": "7367788059dd41c6668e3d3fc3306beed4a0cc9abd9109a014a165efba824b03",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/CI-CROSS-BLOCKS.json",
+      "sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/COMMISSION-COVERAGE.md",
+      "sha256": "980f0c94fca43cb067b6112bb0780c59243f2dde4dad189849894a49f0efb3ea",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/COMPOSITE-CLAIMS.json",
+      "sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/CONFIGURATIONS.json",
+      "sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/DB-CROSS-BLOCKS.json",
+      "sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/INTERNAL-SYNTHESIS.md",
+      "sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/OPERATIVE-INTAKE.json",
+      "sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/PAIR-COVERAGE.md",
+      "sha256": "10df0efe846b6d0d2c495dccbd5e3cd5f256be492d4b1d79a21af9f74b0f982f",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/S-HANDOFF.json",
+      "sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/SEMANTICS-INDEX.json",
+      "sha256": "b8b006f93236a2d0806614e66d5f4131aa4f920e45302478da29022ecbdf947f",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/integration/SHARED-SEMANTICS.md",
+      "sha256": "5c08b23c84d00866a530659ad4209056a3eed39eefe817a77d24ff5ba3b4172d",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/probes/METHOD-AND-FINDINGS.md",
+      "sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/probes/RESULTS.json",
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/probes/inputs.json",
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/probes/run_discriminators.py",
+      "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/IR-REPORT.md",
+      "sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/IR-STATUS.md",
+      "sha256": "327c63115e5f4450ca38ceff312ce83b22243a7e6a800cdc8417233b11f4a5f7",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/attributes.json",
+      "sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/predicates.json",
+      "sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/profiles.json",
+      "sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "same_as_worktree": true
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "same_as_worktree": true
+    }
+  ]
+}

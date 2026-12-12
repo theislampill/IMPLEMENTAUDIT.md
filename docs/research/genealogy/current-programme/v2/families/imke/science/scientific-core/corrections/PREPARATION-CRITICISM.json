@@ -1,0 +1,41 @@
+{
+  "role": "S_AUTHOR_PREPARATION_NOT_TERMINAL_REVIEW",
+  "items": [
+    {
+      "id": "PREP01",
+      "issue": "Mathematical factorizing answer map was phrased as an available actual decoder.",
+      "correction": "Separate the mathematical theorem from the extra availability/interpretation required for actual receiving.",
+      "evidence": "corrections/qf01/preparation-critique.md",
+      "status": "APPLIED"
+    },
+    {
+      "id": "PREP02",
+      "issue": "4p-c needed an explicit no-query comparator and degenerate-prior boundary.",
+      "correction": "Use fixed common-feasible routing on retained H; optimal no-query reading requires0<p<1 and robust feasibility. Trusted degenerate prior permits best policy without inquiry.",
+      "evidence": "corrections/qf03/preparation-critique.md",
+      "status": "APPLIED"
+    },
+    {
+      "id": "PREP03",
+      "issue": "Root instrument hardcoded threshold numbers agreeing with current inputs.",
+      "correction": "Read both declared criteria from the input file; preserve the exact finite-case outputs and conditional fixed-case control.",
+      "evidence": "corrections/qf02/preparation-critique.md",
+      "status": "APPLIED"
+    },
+    {
+      "id": "PREP04",
+      "issue": "Current material-member selection and a regenerated unresolved sibling could retain the old nineteen-member reverse set.",
+      "correction": "Use eleven current material members and remove the other eight from their old block before exact new U receiving; all46 reverse members partition once.",
+      "evidence": "corrections/qf03/verification.json",
+      "status": "APPLIED"
+    },
+    {
+      "id": "PREP05",
+      "issue": "Four original archives were first sought as redundant standalone current-package files.",
+      "correction": "Verify exact nested v1→launch→source archive bytes and restore through the supplied receiver. No input is missing.",
+      "evidence": "../verification/AFFECTED-CONSISTENCY.json",
+      "status": "RESOLVED_EXACT_SOURCE_ROUTE"
+    }
+  ],
+  "scope": "Bounded criticism, actual corrections and affected consistency only; no new scientific admission gate."
+}

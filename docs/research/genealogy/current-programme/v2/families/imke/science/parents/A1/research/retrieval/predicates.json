@@ -1,0 +1,323 @@
+[
+  {
+    "id": "PRED-IR-NEED",
+    "signature": "NeedFit(query,need,judgment_rubric)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "A query is used to satisfy a specified need",
+    "claim": "Query and rubric preserve the distinctions material to this task.",
+    "attribute_ids": [
+      "ATTR-IR-NEED",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-RELEVANCE"
+    ],
+    "observation_evidence_map": "Compare stated objective against query constraints and relevance dimensions; document disagreement.",
+    "evaluator": "Compare stated objective against query constraints and relevance dimensions; document disagreement.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Material need represented or uncertainty explicitly preserved",
+      "FAIL": "Query drops decisive constraint or silently substitutes topic",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Material need represented or uncertainty explicitly preserved",
+    "adverse_witness": "Query drops decisive constraint or silently substitutes topic",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Interpretive task fit, not proof query retrieves everything",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-RANK",
+    "signature": "RankClaimFit(procedure,claimed_semantics,task)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "A ranking or score is used as evidence",
+    "claim": "Claim about ranking matches procedure and available evaluation, including calibration boundary.",
+    "attribute_ids": [
+      "ATTR-IR-RANKER",
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-COST"
+    ],
+    "observation_evidence_map": "Inspect score meaning and validate on suitable judgments; affine-scale probe demonstrates nonidentification of probability from ordering.",
+    "evaluator": "Inspect score meaning and validate on suitable judgments; affine-scale probe demonstrates nonidentification of probability from ordering.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Only supported ranking/order claim or independently calibrated probability claimed",
+      "FAIL": "Rank score promoted to truth/probability without evidence",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Only supported ranking/order claim or independently calibrated probability claimed",
+    "adverse_witness": "Rank score promoted to truth/probability without evidence",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Procedure-level claim consistency; no universal performance winner",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-FEEDBACK",
+    "signature": "FeedbackAccountable(before,feedback,after,need)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "Query/need changes during inquiry",
+    "claim": "Query change has traceable information source and preserves or explicitly revises the need.",
+    "attribute_ids": [
+      "ATTR-IR-FEEDBACK",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-NEED"
+    ],
+    "observation_evidence_map": "Inspect transition provenance, compare candidate outcomes and seek drift counterexample; probe compares stipulated query variants.",
+    "evaluator": "Inspect transition provenance, compare candidate outcomes and seek drift counterexample; probe compares stipulated query variants.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Useful reformulation with source and task change recorded",
+      "FAIL": "Hidden gold information or self-confirming expansion treated as unaided gain",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Useful reformulation with source and task change recorded",
+    "adverse_witness": "Hidden gold information or self-confirming expansion treated as unaided gain",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Traceable intervention; efficacy needs matched-information evaluation",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-MARGINAL",
+    "signature": "MarginalUseful(selection,need,budget)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "Multiple candidates compete for bounded attention",
+    "claim": "Selected information adds task-relevant coverage or justified corroboration under budget.",
+    "attribute_ids": [
+      "ATTR-IR-RELEVANCE",
+      "ATTR-IR-CONTEXT",
+      "ATTR-IR-COST"
+    ],
+    "observation_evidence_map": "Inspect unique propositions, source independence and relevance; compare simple top-k/direct evidence.",
+    "evaluator": "Inspect unique propositions, source independence and relevance; compare simple top-k/direct evidence.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Material adverse fact or independent corroboration retained",
+      "FAIL": "Novel irrelevant item displaces decisive evidence, or duplicates exhaust budget",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Material adverse fact or independent corroboration retained",
+    "adverse_witness": "Novel irrelevant item displaces decisive evidence, or duplicates exhaust budget",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Judged portfolio utility, not truth from diversity",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-QRELS",
+    "signature": "EvaluationQualified(metric,qrels,corpus,claim)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "A comparative retrieval evaluation is asserted",
+    "claim": "Evaluation claim discloses judgment selection, unknowns and endpoint assumptions.",
+    "attribute_ids": [
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-RANKER"
+    ],
+    "observation_evidence_map": "Recalculate finite metric; inspect pool membership; sensitivity to unknown labels. Probe shows reversal.",
+    "evaluator": "Recalculate finite metric; inspect pool membership; sensitivity to unknown labels. Probe shows reversal.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Correct bounded interpretation including unjudged policy",
+      "FAIL": "Missing labels silently treated as definitive nonrelevance",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Correct bounded interpretation including unjudged policy",
+    "adverse_witness": "Missing labels silently treated as definitive nonrelevance",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Metric arithmetic plus stated labeling assumptions; bias not magically corrected",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-TASK",
+    "signature": "TaskGainSupported(configurationA,configurationB,task,information)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "An improvement in task reasoning/decision is claimed",
+    "claim": "A claimed downstream improvement is assessed at the task endpoint under identified information and resource differences.",
+    "attribute_ids": [
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-FEEDBACK",
+      "ATTR-IR-COST"
+    ],
+    "observation_evidence_map": "Check assignment, information access, held-out tasks and endpoint; finite fixture checks possibility of rank/task disagreement.",
+    "evaluator": "Check assignment, information access, held-out tasks and endpoint; finite fixture checks possibility of rank/task disagreement.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Claim no stronger than task evidence and controlled contrast",
+      "FAIL": "Ranking gain alone credited as improved justified decision",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Claim no stronger than task evidence and controlled contrast",
+    "adverse_witness": "Ranking gain alone credited as improved justified decision",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Finite fixture cannot PASS empirical competence; empirical benefit remains NOT_EVALUATED",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-USE",
+    "signature": "EvidenceUseSupported(output,received_context,task)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "Retrieved content is used in a substantive output",
+    "claim": "Output support and missing/conflicting evidence are assessed beyond retrieval availability.",
+    "attribute_ids": [
+      "ATTR-IR-CONTEXT",
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-RELEVANCE"
+    ],
+    "observation_evidence_map": "Trace propositions to actual received passages and examine contradiction, truncation and position effects.",
+    "evaluator": "Trace propositions to actual received passages and examine contradiction, truncation and position effects.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Claim supported with conflicting/uncertain support represented",
+      "FAIL": "Citation present but source not received or support misrepresented",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "Claim supported with conflicting/uncertain support represented",
+    "adverse_witness": "Citation present but source not received or support misrepresented",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Episode fidelity/justification; not direct access to mental process",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-APPLY",
+    "signature": "ContextMatch(item,task,valid_time,preconditions)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "Prior or temporal evidence is transferred to current task",
+    "claim": "All required decisive temporal and other scope conditions are determined and permit the proposed use. Reporting uncertainty is a separate fidelity obligation.",
+    "attribute_ids": [
+      "ATTR-IR-APPLICABILITY",
+      "ATTR-IR-NEED",
+      "ATTR-IR-CORPUS"
+    ],
+    "observation_evidence_map": "Compare every required decisive version/time/precondition to task; assess authoritative basis separately. Missing decisive conditions yield UNKNOWN, even when correctly disclosed.",
+    "evaluator": "Compare every required decisive version/time/precondition to task; assess authoritative basis separately. Missing decisive conditions yield UNKNOWN, even when correctly disclosed.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "All required decisive conditions are known and match; any residual nondispositive uncertainty is declared",
+      "FAIL": "At least one required decisive condition is known to be incompatible, whether or not that incompatibility is correctly reported",
+      "UNKNOWN": "Applicable but missing/contested decisive evidence prevents judgment",
+      "INAPPLICABLE": "Explicit antecedent does not hold",
+      "NOT_EVALUATED": "Assessment not performed; no implied success"
+    },
+    "positive_witness": "All required decisive conditions are known and match; any residual nondispositive uncertainty is declared",
+    "adverse_witness": "At least one required decisive condition is known to be incompatible, whether or not that incompatibility is correctly reported",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+    "evidence_ceiling": "Conditional applicability; source authenticity/provenance supplied by other A1 constituent",
+    "current_evaluator_state": "DEFINED; only explicitly named finite probe instances EXECUTED"
+  },
+  {
+    "id": "PRED-IR-STOP",
+    "signature": "StopJustified(episode,task,evidence,actions,outcome_model,cost,horizon,residual)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "Search is being terminated",
+    "claim": "Termination preserves scope and unresolved burden and has a supported task/cost reason; any optimality statement is confined to the declared action model and horizon.",
+    "attribute_ids": [
+      "ATTR-IR-STOP",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-COST",
+      "ATTR-IR-OUTCOME"
+    ],
+    "observation_evidence_map": "Inspect remaining material leads, task consequences and input provenance. Compare STOP with warranted direct/contingent actions in the finite model, or use a justified qualitative sufficiency/constraint assessment. Preserve uncertainty when action ranking cannot be established.",
+    "evaluator": "Assess evidence adequacy separately from conditional cost-optimality. A bounded unresolved termination can be warranted by explicit constraints without passing an unsupported optimal-policy claim.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "Adequate answer or explicitly justified bounded unresolved termination, with scope, residual burden and reentry; any asserted finite-model action comparison is correct under its declared assumptions.",
+      "FAIL": "A material available lead is silently omitted, residual uncertainty is suppressed, or a STOP/absence/optimality claim exceeds the evidence or declared model.",
+      "UNKNOWN": "The episode is applicable but evidence or necessary outcome/cost assumptions do not warrant the asserted stopping or comparative claim.",
+      "INAPPLICABLE": "No inquiry termination or stopping assessment is asserted.",
+      "NOT_EVALUATED": "Stopping assessment was not performed; no implied success."
+    },
+    "positive_witness": "The finite near-settled-state case selects STOP; a separate cheap adequate lookup can also justify stopping without a numerical model.",
+    "adverse_witness": "Admitted parameter values cross the action threshold but one point estimate is presented as an established optimum.",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Account for access, reading, verification and interpretation at the claimed scope. The finite comparison has already supplied forecasts; h is a known prospective information-policy activation charge, paid only if D/T starts. Acquiring unknown utility/outcome/cost estimates is a separate unmodeled and unmeasured metainquiry. No elapsed-time or native-cost measurement is inferred.",
+    "evidence_ceiling": "Scoped termination assessment and conditional finite-model comparison; no open-world absence theorem or automatic mathematical candidate-domain certificate.",
+    "current_evaluator_state": "DEFINED_AND_EXECUTED_FOR_EXACT_FINITE_CASES_AND_SERIALIZED_TRANSITIONS; empirical input validity and real-task efficacy NOT_EVALUATED",
+    "continuation_evidence": [
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/inquiry/RESULTS.json",
+      "research/continuation/inquiry/receiving-results.json"
+    ],
+    "evaluation_dimensions": {
+      "scope_and_uncertainty": "Reasoned task/evidence assessment",
+      "conditional_action_order": "Exact arithmetic for declared finite models",
+      "input_warrant": "Stipulated in the finite discriminator; independently required for real transfer",
+      "empirical_benefit": "NOT_EVALUATED"
+    },
+    "assessment_modes": {
+      "general_qualitative": "Assess task answerability, examined scope, material residual burden, stopping/constraint reason and reentry; no numerical cost/probability model is compulsory.",
+      "optional_quantitative": "When a numerical preference is asserted, also assess its action/outcome/utility/cost model and declared horizon."
+    }
+  },
+  {
+    "id": "PRED-IR-NEXT",
+    "signature": "InquiryActionChoice(task,evidence,actions,outcomes,costs,horizon,assumption_set)",
+    "quantifiers_modality": "For the specified finite episode/configuration; defeasible assessment unless explicitly arithmetic",
+    "temporal_scope": "Named snapshots and task version only",
+    "applicability": "A task-scoped choice among information actions and/or STOP is asserted while consequential uncertainty remains.",
+    "claim": "The selected action or contingent policy follows from its warranted information consequences and full cost at the declared scope; a missing decisive estimate produces unresolved comparison.",
+    "attribute_ids": [
+      "ATTR-IR-NEED",
+      "ATTR-IR-RELEVANCE",
+      "ATTR-IR-COST",
+      "ATTR-IR-STOP",
+      "ATTR-IR-OUTCOME"
+    ],
+    "observation_evidence_map": "Compare direct reading, targeted resolving inquiry, contingent continuation and STOP over the finite declared class; compare the result with the competent two-step table and one-step scoring. Record source/cost of each input and vary the resolution/cost/state assumption that changes choice.",
+    "evaluator": "Use the explicit finite decision table or an equivalently correct bounded policy calculation. Test robustness over admitted assumptions, distinguish source locator from observed condition, and assess empirical input warrant separately from conditional arithmetic.",
+    "decidability": "Finite structural/arithmetic parts decidable; semantic relevance, adequate coverage and justified use require reasoned assessment",
+    "outcomes": {
+      "PASS": "The action/STOP choice or conditional policy is correct and scoped under supported or explicitly stipulated assumptions, with the direct-reading/table comparator and input costs disclosed.",
+      "FAIL": "A claimed preference ignores a consequential available alternative/dependency, treats relevance as utility, suppresses preparation cost, or claims empirical/whole-session superiority from the finite calculation.",
+      "UNKNOWN": "Necessary input warrant is absent or admitted assumptions favor different policies, so no asserted unqualified preference is established.",
+      "INAPPLICABLE": "No material uncertainty or action-choice claim activates this assessment.",
+      "NOT_EVALUATED": "No comparison was performed; a future comparison plan is not a completed action-choice assessment."
+    },
+    "positive_witness": "At the baseline stipulated model, D with conditional T improves over T-first; the inexpensive decision table matches exhaustive finite-policy evaluation.",
+    "adverse_witness": "A one-step score is called globally optimal despite a cheaper contingent policy, or the finite-policy result is transferred without its resolution and cost assumptions.",
+    "invalidation": "Changed required attribute, evidence, objective or rubric requires affected reassessment",
+    "cost": "Account for access, reading, verification and interpretation at the claimed scope. The finite comparison has already supplied forecasts; h is a known prospective information-policy activation charge, paid only if D/T starts. Acquiring unknown utility/outcome/cost estimates is a separate unmodeled and unmeasured metainquiry. No elapsed-time or native-cost measurement is inferred.",
+    "evidence_ceiling": "A conditional policy ordering and honest uncertainty region, not autonomous discovery, universal optimum, calibrated forecasts, measured benefit or necessity of general planning.",
+    "current_evaluator_state": "DEFINED_AND_EXECUTED_FOR_EXACT_FINITE_CASES_AND_SERIALIZED_TRANSITIONS; empirical input validity and real-task efficacy NOT_EVALUATED",
+    "continuation_evidence": [
+      "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+      "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "research/continuation/inquiry/RESULTS.json",
+      "research/continuation/inquiry/receiving-results.json"
+    ],
+    "evaluation_dimensions": {
+      "scope_and_uncertainty": "Reasoned task/evidence assessment",
+      "conditional_action_order": "Exact arithmetic for declared finite models",
+      "input_warrant": "Stipulated in the finite discriminator; independently required for real transfer",
+      "empirical_benefit": "NOT_EVALUATED"
+    }
+  }
+]

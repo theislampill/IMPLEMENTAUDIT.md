@@ -1,0 +1,110 @@
+{
+  "id": "F-IC-06",
+  "origin": "Fresh bounded nonauthor consistency checker",
+  "observed_utc": "2026-12-06T19:12:01.171050+00:00",
+  "author_original_sha256": "a2c0b0d091f8ef49bfb5cee88391dace815688da5f2cd5228c16a8dbfb2bdb05",
+  "public_subject_path": "proposed-public-edition/research/continuation/independent-check/ORIGINAL-EVIDENCE-IDENTITY.json",
+  "public_subject_sha256": "411975990dc9691fe14eee529456b11ffad77eca6cb77597c5935d168d4db165",
+  "original_public_content": {
+    "recorded_utc": "2026-12-06T19:00:00.744099+00:00",
+    "scope": "Preservation of original experimental instruments/inputs/outputs and original cold records; root instrument correction checked separately",
+    "files": [
+      {
+        "path": "research/database/probes.py",
+        "v1_sha256": "f84ea8a9a279ba9b495c894b48a6ecf8bbef404429edf14336d5ac69e4287499",
+        "current_sha256": "f84ea8a9a279ba9b495c894b48a6ecf8bbef404429edf14336d5ac69e4287499",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/database/probe-results.json",
+        "v1_sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+        "current_sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/retrieval/probe_ir.py",
+        "v1_sha256": "92c83159846b6c707b004695aec0f261c3f47e4fe8970b2329a7bc568a601aee",
+        "current_sha256": "92c83159846b6c707b004695aec0f261c3f47e4fe8970b2329a7bc568a601aee",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/retrieval/probe-inputs.json",
+        "v1_sha256": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f",
+        "current_sha256": "417c4a98e6a8aafcbcc76361e26925dcef4d4f9ab938397c8e2a37fb0161e74f",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/retrieval/probe-results.json",
+        "v1_sha256": "c8c491c43640c61624ec512dc9ea64f3e913e25c59bbc2c52e98e1f4135c2356",
+        "current_sha256": "c8c491c43640c61624ec512dc9ea64f3e913e25c59bbc2c52e98e1f4135c2356",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/inputs.json",
+        "v1_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "current_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/RESULTS.json",
+        "v1_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "current_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/COLD-OBSERVATIONS.json",
+        "v1_sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+        "current_sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/COLD-OBSERVATIONS.json",
+        "v1_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+        "current_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/COLD-INPUT-IDENTITIES.json",
+        "v1_sha256": "44947496606b3da0f99968cdec7586ccfb8cc09514bc6cf4f4d53611f5aebc79",
+        "current_sha256": "44947496606b3da0f99968cdec7586ccfb8cc09514bc6cf4f4d53611f5aebc79",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/cold-under.txt",
+        "v1_sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909",
+        "current_sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/cold-sufficient.txt",
+        "v1_sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb",
+        "current_sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      },
+      {
+        "path": "research/probes/cold-retained.txt",
+        "v1_sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c",
+        "current_sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c",
+        "bytes_equal": true,
+        "operation": "Byte identity only; no execution or independent substantive requalification"
+      }
+    ],
+    "all_equal": true
+  },
+  "finding": "Historical private COLD-RESULTS path rewritten to public COLD-OBSERVATIONS while preserving a different historical hash; the public receipt now has two equal paths with different asserted hashes.",
+  "actual_public_observations_sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+  "author_receipt_correct": true,
+  "scope": "Public correspondence/hash semantics only. No cold response rerun, substantive requalification or unpublished private-message content inspection."
+}

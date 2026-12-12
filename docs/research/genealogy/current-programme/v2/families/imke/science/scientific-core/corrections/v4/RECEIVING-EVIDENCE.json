@@ -1,0 +1,263 @@
+{
+  "schema": "IMKE-S-v4-one-native-receiving",
+  "subject": "IMKE-S-AUTHOR-20261207-v4",
+  "finding": "IMKE-S-V3-QF01-R",
+  "directions": [
+    {
+      "id": "V4-F0001",
+      "finding": "IMKE-S-V3-QF01-R",
+      "source": "A2:GTS-03",
+      "target": "A1:DB-05",
+      "old_status": "examined_unresolved",
+      "new_status": "material",
+      "before_cell": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-GTS-R",
+        "contract_ids": []
+      },
+      "source_native": {
+        "native_locator": "A2:data/registry.json#/properties/22",
+        "native_scientific_record_sha256": "82bee5e589a5ca2e0f349dc237254b63d2c9b759750a776841eae7b7215b4ca7",
+        "complete_native_record": "data/CANONICAL-POPULATION.json#/claims/64",
+        "inputs": [
+          "Rules",
+          "Profile",
+          "Critical pairs",
+          "Join witnesses"
+        ],
+        "outputs": [
+          "Conditional local certificate or unresolved/adverse status"
+        ],
+        "mechanism": "Retain strong joins, relevance and theorem prerequisites",
+        "evolved_statement": "For the selected DPO profile, strong joinability of all relevant critical pairs is a sufficient local-confluence certificate; ordinary joins and failed sufficient checks have weaker implications.",
+        "independent_assumptions": [
+          "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+        ]
+      },
+      "receiver_native": {
+        "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+        "native_scientific_record_sha256": "ea43c56f5b676654fe24228a49ca0f6d8386dc449c17df86ae6bd13e4c331074",
+        "complete_native_record": "data/CANONICAL-POPULATION.json#/claims/4",
+        "inputs": [
+          "partial instance",
+          "query",
+          "allowed worlds/mappings",
+          "completeness claim"
+        ],
+        "outputs": [
+          "certain/possible answers",
+          "world-proposition epistemic status",
+          "separate validity status of an asserted negative-entailment warrant"
+        ],
+        "mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+        "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+        "independent_assumptions": [
+          "possible-world or completeness semantics is stated",
+          "scope and access ceiling are visible"
+        ]
+      },
+      "actual_source_product": {
+        "source_id": "A2:GTS-03",
+        "construction_ids": [
+          "GR-CMP-V3-03"
+        ],
+        "source_owned_value": {
+          "source": "GX",
+          "endpoints": [
+            "GY",
+            "GZ"
+          ],
+          "identity_role": "The supplied typed endpoint identities and their existing host-edge interpretation.",
+          "nonjoinability_scope": "The declared two ground rules; endpoints are irreducible and have differently typed host endpoints."
+        },
+        "source_role": "GTS03 supplies the fork endpoint population and typed identities. The epistemic current-state interpretation, entity/query task and quantifier semantics remain independent S receiving premises.",
+        "actual_binding_receipts": [
+          {
+            "path": "corrections/v3/residual_audit/SOURCE-ROLE-INDEX.json",
+            "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1",
+            "json_pointer": "/sources/A2:GTS-03"
+          }
+        ],
+        "complete_native_product": "corrections/v3/SOURCE-PRODUCT-INDEX.json#/sources/69/actual_admitted_producer"
+      },
+      "source_role": "Endpoint-family operand for native DB05 certainty/possibility receiving; no whole-receiver authorship attributed to GTS03.",
+      "carrier": {
+        "family": [
+          "GY",
+          "GZ"
+        ],
+        "entity": "m",
+        "partial_information": "Current branch unknown",
+        "nonempty": true,
+        "scope": "Declared two-rule successor family"
+      },
+      "interpretation_map": {
+        "endpoint_identity": "Identity on the received GY/GZ graphs and same entity m.",
+        "independent_S_interpretation": "PARTIAL_CURRENT_STATE_FAMILY",
+        "HostX": {
+          "GY": false,
+          "GZ": false
+        },
+        "HostY": {
+          "GY": true,
+          "GZ": false
+        },
+        "chosen_branch": null
+      },
+      "receiving_operation": "Consume the existing predicate rows on nonempty H. Certain true means every row is true; possible true means at least one is true; certain false means every row is false; possible false means at least one is false. Return FALSE for universal falsity and UNKNOWN for the mixed family. Retain scope and negative-warrant limits.",
+      "receiver_output": {
+        "evidence_mode": "RECEIVING_OF_UNCHANGED_V3_RESULT; NO_NEW_EXPERIMENT",
+        "existing_result_ref": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-03",
+        "existing_result_sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+        "family": [
+          "GY",
+          "GZ"
+        ],
+        "entity": "m",
+        "chosen_branch": null,
+        "queries": {
+          "HostX": {
+            "values": {
+              "GY": false,
+              "GZ": false
+            },
+            "possible_true": false,
+            "certain_true": false,
+            "possible_false": true,
+            "certain_false": true,
+            "status": "FALSE",
+            "negative_entailment_warrant": "Supported only relative to the declared complete family and fixed predicate."
+          },
+          "HostY": {
+            "values": {
+              "GY": true,
+              "GZ": false
+            },
+            "possible_true": true,
+            "certain_true": false,
+            "possible_false": true,
+            "certain_false": false,
+            "status": "UNKNOWN",
+            "negative_entailment_warrant": "Not supported: GY is a supplied countermodel to a certain-negative claim."
+          }
+        },
+        "existing_currentness_consequence": "Reject old HostX reuse under every received endpoint, while preserving uncertainty about HostY. No branch is invented.",
+        "DB05_consequence": "Receive HostX as certainly false within H. Preserve HostY as UNKNOWN: true and false are each possible, neither certain. Do not coerce uncertainty into a negative or select a branch.",
+        "historical_GX_erased": false,
+        "scope": "The existing two-row modeled current-state family; no larger possible-world completeness is claimed."
+      },
+      "changed_consequence": "Receive HostX as certainly false within H. Preserve HostY as UNKNOWN: true and false are each possible, neither certain. Do not coerce uncertainty into a negative or select a branch.",
+      "assessment_category": "ACTUAL_DB05_CERTAINTY_POSSIBILITY_PARTIAL_RECEIVING",
+      "independent_premises": [
+        "The nonempty allowed family is exactly H={GY,GZ} for this modeled current-state question. Its coverage is declared for the two-rule fork, not asserted for every external state.",
+        "S independently supplies the PARTIAL_CURRENT_STATE_FAMILY interpretation; a graph fork alone does not establish epistemic alternatives.",
+        "Both rows refer to the same supplied entity m, with the existing fixed HostX and HostY predicate meanings and typed endpoint identities.",
+        "No branch has been selected or observed. Historical GX truth remains scoped to GX.",
+        "Universal/existential tests range over this received family with total Boolean predicate values. A false universal-true test does not mean a universally false predicate."
+      ],
+      "sufficient_cheap_alternative": "Read the existing two-row endpoint/predicate table directly, retaining its family, entity, question and no-selected-branch labels. No new graph exploration, possible-world engine or data acquisition is needed.",
+      "resource_consequences": [
+        "Reuse the existing result; no new scientific experiment or empirical acquisition.",
+        "A direct scan performs four supplied Boolean predicate inspections across two endpoints; this is an encoding/receiving description, not a new measured benchmark.",
+        "Retain family coverage, typed identities and predicate meanings; changes require scoped revalidation.",
+        "No total lifecycle saving, quota consumption, production latency or universal dependency completeness is claimed."
+      ],
+      "evidence_ceiling": [
+        "Model-relative certainty/possibility only; no observed physical branch, external-world completeness, probability model, native execution authority or empirical truth is established.",
+        "The same source result serves currentness and DB05 duties on one genealogy. No duplicate experiment, observation, independent corroboration or new general theorem is credited.",
+        "The reverse supplies no new strong join, relevant critical-pair witness, typed rule or confluence certificate and remains independently unresolved.",
+        "Other seventeen incoming DB05 boundaries and all accepted v3 scientific developments remain at their qualified scopes."
+      ],
+      "primary_assessment": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+      "additional_assessments": [],
+      "source_and_result_receipts": [
+        {
+          "path": "corrections/v3/currentness/receiving-results.json",
+          "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+          "json_pointer": "/directions/A2:GTS-03"
+        },
+        {
+          "path": "corrections/v3/currentness_extension/RESULTS.json",
+          "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+          "json_pointer": "/incoming_operations/A2:GTS-03>A1:CI-03"
+        },
+        {
+          "path": "corrections/v3/currentness_extension/RESULTS.json",
+          "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+          "json_pointer": "/incoming_operations/A2:GTS-03>A1:DB-07"
+        }
+      ],
+      "result_pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-03",
+      "receiving_result_refs": [
+        "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-03",
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:CI-03",
+        "corrections/v3/currentness_extension/RESULTS.json#/incoming_operations/A2:GTS-03>A1:DB-07"
+      ],
+      "genealogy": "One existing GTS03/currentness construction received at an additional native DB05 facet. Independent S premises are disclosed; reuse does not multiply evidence roots.",
+      "scientific_novelty": "Correction of an omitted native receiving route. No new experiment, observation, theorem, broader novelty claim or additional constructive-development count.",
+      "correction_relevant": true,
+      "accepted_predecessor_contracts": [],
+      "preserved_scientific_contract_bodies": [],
+      "disposition_role": "AUTHOR_V4_CORRECTION_FOR_SAME_EXISTING_TERMINAL_FUNCTIONS",
+      "opposite_assessment": {
+        "source": "A1:DB-05",
+        "target": "A2:GTS-03",
+        "status": "examined_unresolved",
+        "receiving_id": null,
+        "independent_product": {
+          "native_outputs": [
+            "certain/possible answers",
+            "world-proposition epistemic status",
+            "separate validity status of an asserted negative-entailment warrant"
+          ],
+          "actual_product_index": "corrections/v3/SOURCE-PRODUCT-INDEX.json#/sources/20",
+          "inspected_acknowledgment": {
+            "native_outputs": [
+              "certain/possible answers",
+              "world-proposition epistemic status",
+              "separate validity status of an asserted negative-entailment warrant"
+            ],
+            "native_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+            "actual_inventory_bindings": [
+              {
+                "inventory_id": "QF01_INVENTORY_S12-C02",
+                "source": "A1:DB-05",
+                "binding": "Export absence of a known-negative witness without a closed-world completeness warrant.",
+                "contract": "S12-K09"
+              }
+            ]
+          }
+        },
+        "consequential_operation": "Assess the supplied DB05 certainty/possibility criterion against GTS03 strong-joinability, relevant-critical-pair and profile requirements.",
+        "changed_consequence": null,
+        "scientific_stopping_ground": "Returning the certainty result supplies no additional strong join, relevant critical pair, typed rule or confluence certificate. The original native role boundary remains unchanged.",
+        "evidence": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/947",
+        "complete_current_record": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json#/directions/947",
+        "current_scientific_basis": "EXPLICIT_SCIENTIFIC_BOUNDARY",
+        "rule": "Independently unresolved; no reverse credit follows from the material incoming contribution."
+      },
+      "active_cell": {
+        "status": "material",
+        "block_id": "V4-M0001",
+        "contract_ids": [
+          "V4-K0001"
+        ]
+      }
+    }
+  ],
+  "source_result_identity": {
+    "path": "corrections/v3/currentness/receiving-results.json",
+    "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+    "json_pointer": "/directions/A2:GTS-03"
+  },
+  "independent_S_premise_receipt": {
+    "path": "corrections/v3/currentness_extension/RESULTS.json",
+    "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+    "json_pointer": "/incoming_operations/A2:GTS-03>A1:CI-03"
+  },
+  "quantifier_rule": "For a nonempty interpreted allowed family: C+(q)=forall q; P+(q)=exists q; C-(q)=forall not q; P-(q)=exists not q. FALSE follows C-; mixed truth values warrant UNKNOWN.",
+  "derivation": "HostX has values [false,false], so P+=C+=false and P-=C-=true. HostY has [true,false], so P+=P-=true and C+=C-=false. These are the already supplied FALSE/UNKNOWN consequences made explicit for DB05 receiving.",
+  "new_experiments": 0,
+  "population_reassessment": false,
+  "independent_terminal_acceptance": false
+}

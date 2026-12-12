@@ -1,0 +1,5 @@
+# Independent preparation criticism, not terminal qualification
+
+The fresh preparation critic is a genuine nonauthor context for the scoped v3 author preparation. Its initial map was fixed before its first exposure to v3 author reasoning; the exact map, receipts and exposure history are retained here. It is not either of D's existing terminal functions and does not alter their original independence or exposure histories.
+
+The draft CMP05 dispatcher criticism identified a real attribution error. The author corrected the operation to receive only the actual premise DAG; the original criticism, correction receipt and readback remain evidence. Additional-port and currentness-extension findings preserve their specified limits. The final residual/integrated criticism records whatever it actually examined; no unexamined portion is described as independently qualified. Successful mechanical checks, source matching and author repairs do not replace the two terminal judgments on the exact final frozen core.

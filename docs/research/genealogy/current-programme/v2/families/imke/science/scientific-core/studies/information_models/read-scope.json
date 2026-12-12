@@ -1,0 +1,208 @@
+{
+  "role": "S author-support A1↔A2, not an independent S reviewer",
+  "reader": "/root/information_models",
+  "date": "2026-12-06",
+  "complete_or_full_narrative_reads": [
+    {
+      "path": "received/programme/S-Scientific-Synthesis-Commission.md",
+      "sha256": "872f036c869078eb1c108b3c316e6d4f89938b67fd3e031d36ce9a128add22e2",
+      "bytes": 45993,
+      "read_scope": "Full governing commission; source routes and scientific/author/reviewer/delivery boundaries."
+    },
+    {
+      "path": "received/programme/S-Input-Guide.md",
+      "sha256": "a0200563065c01eb4e54e54a860c3e08f1b7693e2ef38671ea3d5b6cffab79cb",
+      "bytes": 18475,
+      "read_scope": "Full receiving/source-route guide."
+    },
+    {
+      "path": "inputs/governing-strengthened/06-Scientific-Standards-and-Qualification.md",
+      "sha256": "60b74c8e89f1accf61a4ebd2d6a848d2c6e311c171d75ea828942d82e9ad1b83",
+      "bytes": 33804,
+      "read_scope": "Full strengthened scientific standard."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-S-Admission-and-Receiving-Boundaries.md",
+      "sha256": "f49938d74b04ae90d4ea5c71121769a1d32dc61842056388a04875f6932f59aa",
+      "bytes": 21230,
+      "read_scope": "Full definitive D boundaries."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A1-First-Scientific-Judgment.md",
+      "sha256": "673f9de659f46199edb190c521ef96f3be0379f92973a52d6287781609fee956",
+      "bytes": 13000,
+      "read_scope": "Full actual terminal judgment, including finding/correction scope and limits."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/preserved/qualified/IMKE-A1-Adversarial-Judgment.md",
+      "sha256": "0812ae5f9a8a715f34203d3b1d7a159150e38e6cd95cef648915a303ceab07f0",
+      "bytes": 25815,
+      "read_scope": "Full actual terminal judgment, including partial-input admission corrections and currentness/inquiry limits."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-A2-v4-First-Scientific-Judgment.md",
+      "sha256": "e179657e89dc7b53fd441c8e96e18132fd747d24e8df919077444f83a98735f7",
+      "bytes": 18532,
+      "read_scope": "Full actual terminal judgment; accepted v3 scope, bounded v4 receiving and editorial residue distinctions."
+    },
+    {
+      "path": "inputs/IMKE-Qualified-S-Inputs-Evidence-20261206/IMKE-A2-v4-Adversarial-Judgment.md",
+      "sha256": "838cd6636bb8155d9fabc5a633cd33be1ba0e7a40c47e8bfb6ad3496d3f2a6a1",
+      "bytes": 27216,
+      "read_scope": "Full actual terminal judgment; actual menu/graph receiving and independent-reverse boundaries."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/database/Database-Systems-Research.md",
+      "sha256": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+      "bytes": 48031,
+      "read_scope": "Full disciplinary narrative including final W01/W02 sections; truncated tail was reread."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/retrieval/IR-REPORT.md",
+      "sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+      "bytes": 48261,
+      "read_scope": "Full disciplinary narrative in chunks, with initial truncated section reread."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "sha256": "d675ae7bed4cf2d5e635af9f419b62900a81b15d6642c11c6261704e1e4804a3",
+      "bytes": 43105,
+      "read_scope": "Full disciplinary narrative in chunks."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/INTERNAL-SYNTHESIS.md",
+      "sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a",
+      "bytes": 27604,
+      "read_scope": "Full composite narrative in chunks; opening segment reread after output truncation."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+      "sha256": "f3feeb7ce8cd713f370ec13f7b5f2a4fbfe1dcb081eae79a9628a2c949fdcd76",
+      "bytes": 7992,
+      "read_scope": "Full four composite novelty investigations, DB-16 criticism and inquiry continuation bounds."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/01-FCA-and-Ontology.md",
+      "sha256": "9ba37a1f86ba3feed3b88dae3c005ba370338f944a37e07d203bac274ff9e930",
+      "bytes": 33806,
+      "read_scope": "Full disciplinary narrative in chunks."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/02-MDE-and-Graph-Transformation.md",
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9",
+      "bytes": 33905,
+      "read_scope": "Full disciplinary narrative in chunks; MDE transformation/lens/migration gap reread."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/03-Model-Based-Diagnosis.md",
+      "sha256": "1d529af662ad002fe27941410491034e5d87aa77c3493245f3c966449cf28785",
+      "bytes": 38760,
+      "read_scope": "Full disciplinary narrative in chunks."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/04-Diagnosis-Frontier-Supplement.md",
+      "sha256": "fe763c86e633505814a7b1054b8ee88920c8d4b82fcb3c0c0db42b88fcd0f739",
+      "bytes": 16108,
+      "read_scope": "Full frontier supplement; distinct P11/P12/P13 output and primary-access ceilings."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/05-Composite-Synthesis.md",
+      "sha256": "0556ccca10f3b62e55fe9d69215a9670a2e0ac932f2e92b5d32986bf5312c300",
+      "bytes": 43340,
+      "read_scope": "Full composite narrative in chunks."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/10-FCA-Bases-and-Exploration.md",
+      "sha256": "110d81d25ea378924d018dfd1bf13f8577075a695852f433cc3358ae5d7fcd26",
+      "bytes": 27973,
+      "read_scope": "Full continuation in two chunks, including bases/evaluators, exact exploration, unknown, changed context and graph port."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/11-Graph-Repair-Continuation.md",
+      "sha256": "6405bdaa338c9fcf9229e8b8844aaae4423d2ba6590920c3e5497c4dd52819c3",
+      "bytes": 20546,
+      "read_scope": "Full continuation in two chunks, including exact local/global comparison and changed-context controls."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/12-Receiving-Operations.md",
+      "sha256": "80197ae5e811da894f980785b4a50ab6a61c225be6a7e349a916fdcbade58448",
+      "bytes": 34836,
+      "read_scope": "Full continuation in two chunks, including partial module conflicts, source-specific maps, reverses and retained gaps."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/13-Cost-Aware-Query-Control.md",
+      "sha256": "9f9083b62346a70ba8158f704ca2753de15d4d37c9acd3dd55cadccd8cb84358",
+      "bytes": 4871,
+      "read_scope": "Full cost-aware continuation received; cheap adaptive comparator tie and boundaries."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/14-Continuation-Dispositions.md",
+      "sha256": "4e1c3022a79321c50dca39d2c3c907b315524ba7ba51a451b4f4ecdf1ad538bf",
+      "bytes": 3030,
+      "read_scope": "Full continuation dispositions received."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/15-Final-Scientific-Convergence.md",
+      "sha256": "b73500c7dc89c3bb25f96f9f70b77925ceb3fe5e82bbe056a7858c3824e4c117",
+      "bytes": 82122,
+      "read_scope": "Full 608-line convergence narrative in five chunks; all 118 scoped receiving rationale families, no original-suite replay."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/reports/16-Bounded-FCA-Action-Convergence.md",
+      "sha256": "15591f1a5d40eca223fe399657b5f5748fd87fb0f9c9de7fd6e556fc1f040ff7",
+      "bytes": 24741,
+      "read_scope": "Full 240-line bounded v4 report in two chunks; twelve operations, distinct carriers, inverse maps and optional weak-menu bound."
+    }
+  ],
+  "selected_semantic_reads": [
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "bytes": 207603,
+      "read_scope": "All 42 canonical entries: identities, evolved statements, bearer/inputs/outputs, assumptions, costs, source/profile/predicate routes and limits. Original candidate/history context received through narratives and terminal corrections; no claim every archived candidate JSON was read in full."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json",
+      "sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "bytes": 1030346,
+      "read_scope": "All 46 canonical properties: original/evolved statements, bearer/inputs/outputs, assumptions, cheap alternatives/costs, profiles/predicates/source IDs, evidence ceilings and received correction fields. Not a claim that every source/candidate/attribute/history entry in this large registry was read line-by-line."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CONFIGURATIONS.json",
+      "sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6",
+      "bytes": 11217,
+      "read_scope": "All seven configuration records received; cycles and other separate top-level fields not claimed fully reread."
+    },
+    {
+      "path": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/OPERATIVE-INTAKE.json",
+      "sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346",
+      "bytes": 16319,
+      "read_scope": "All six candidates: exact current-consumer questions, alternatives, discriminators, limits and reopening conditions; common neutral authority and three-delivery conditions received."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/novelty-ledger.json",
+      "sha256": "ce76c0d5783ba8270b9c5abaff22e02fd9f1bc0b8f718a41c53e2aee79bc8c02",
+      "bytes": 56946,
+      "read_scope": "All ten entries: original claim, canonical IDs, status, argument, adverse result, novelty/external-benefit boundaries; initial whole-entry output was truncated, followed by complete selected-field read. Not all detailed nested histories re-read."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/composition-model.json",
+      "sha256": "197812c80ad94559b2736470d1643201eb2afbfac508857b2d3c59753a47e7e6",
+      "bytes": 1350298,
+      "read_scope": "All nine configuration objectives, selected semantic prerequisites, information effect, cheap controls and whole-configuration boundaries. Not every link/status record re-read."
+    },
+    {
+      "path": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/engineering-intake.json",
+      "sha256": "b5c69c87b763d0596314231b45958b6a004ddad23f06a402a099c3926e8e0bdb",
+      "bytes": 93137,
+      "read_scope": "All nine opportunity titles, triggers, sufficient controls, nonadoption conditions, evidence ceilings and neutral implementation disposition. Not every expanded continuation field re-read."
+    }
+  ],
+  "frozen_subjects": {
+    "A1": "A1-L1-AUTHOR-20261206-v2 / A1-FREEZE-20261206-v2-c50b2fc75d8d",
+    "A2": "IMKE-A2-AUTHOR-20261206-v4"
+  },
+  "aggregate_report_boundary": "The large assembled complete reports duplicate canonical records/narratives; this receipt claims the source routes listed, not line-by-line reading of all duplicate aggregate report bytes. Root separately receives full composite/governing/delivery routes.",
+  "unread_not_promoted": "No missing full primary algorithm, source proof, publication source, native consumer or external observation is claimed received by writing an S adapter.",
+  "input_mutation": "None by this branch; writes restricted to work/information_models."
+}

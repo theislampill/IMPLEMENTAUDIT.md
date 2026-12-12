@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "kind": "mechanical integrity check, not independent scientific review",
+  "source_records": 26,
+  "canonical_properties": 14,
+  "candidate_records": 32,
+  "branches": 9,
+  "cross_dsr_pairs": 154,
+  "cross_dsr_directional_slots": 308,
+  "cross_dsr_named_rules": 298,
+  "cross_dsr_counts": {
+    "E": 233,
+    "C": 61,
+    "T": 4,
+    "N": 0,
+    "U": 10
+  },
+  "report_word_count": 3259,
+  "issues": [],
+  "limits": "This verifies parseability, identity/reference coverage and input hashes. It does not certify truth, completeness of the literature, correctness of every semantic judgment or independent qualification."
+}

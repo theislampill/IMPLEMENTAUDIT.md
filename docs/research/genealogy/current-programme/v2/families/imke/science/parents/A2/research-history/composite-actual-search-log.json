@@ -1,0 +1,124 @@
+[
+  {
+    "id": "SEARCH-C01",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      {
+        "q": "\"model based diagnosis\" abstraction \"preserving\" diagnosis"
+      },
+      {
+        "q": "\"formal concept analysis\" \"ontology\" \"attribute exploration\" Rudolph"
+      },
+      {
+        "q": "\"graph transformation\" \"diagnosis\" model abstraction"
+      },
+      {
+        "q": "\"diagnosis\" \"abstraction refinement\" model based"
+      }
+    ],
+    "selection": "Primary model/diagnosis and graph/diagnosis bridges; source receiving recorded separately."
+  },
+  {
+    "id": "SEARCH-C02",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      {
+        "q": "\"Structural abstraction for model-based diagnosis with a strong fault model\" pdf"
+      },
+      {
+        "q": "\"Hierarchical model-based diagnosis based on structural abstraction\" Chittaro Ranon pdf"
+      },
+      {
+        "q": "\"Model Abstractions for Diagnosing Hybrid Systems\" Provan"
+      }
+    ],
+    "selection": "Primary model/diagnosis and graph/diagnosis bridges; source receiving recorded separately."
+  },
+  {
+    "id": "SEARCH-C03",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      {
+        "q": "\"Unfolding-based diagnosis\" Baldan Haar König full pdf"
+      },
+      {
+        "q": "\"Elimelech\" \"Stern\" \"abstraction\" pdf knosys"
+      },
+      {
+        "q": "\"Chittaro\" \"Ranon\" \"Hierarchical\" artificial intelligence 2004 pdf"
+      }
+    ],
+    "selection": "Primary model/diagnosis and graph/diagnosis bridges; source receiving recorded separately."
+  },
+  {
+    "id": "SEARCH-C04",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      {
+        "q": "\"Structural abstraction\" \"Elimelech\" site:ise.bgu.ac.il"
+      },
+      {
+        "q": "\"Hierarchical Model-Based Diagnosis\" filetype:pdf site:uniud.it"
+      },
+      {
+        "q": "\"diagnosis-gts\" 2010 doi"
+      }
+    ],
+    "selection": "Exact author/paper recovery. The third query returned irrelevant GTS uses; no scientific negative inferred. Author publication route recovered the final graph-diagnosis preprint."
+  },
+  {
+    "id": "SEARCH-C05",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      {
+        "q": "\"Interactive ontology debugging\" Shchekotykhin Rodler 2012 pdf"
+      },
+      {
+        "q": "\"Non-standard reasoning services for the debugging of description logic terminologies\" pdf"
+      },
+      {
+        "q": "\"formal concept analysis\" \"model-based diagnosis\""
+      }
+    ],
+    "selection": "Received author-hosted ontology-debugging paper and official IJCAI extracted text. The FCA/diagnosis query did not establish a direct source bridge; analytical transfer remains separately labeled."
+  },
+  {
+    "id": "SEARCH-C06",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      {
+        "q": "\"10.1109/TSMC.2025.3649682\""
+      },
+      {
+        "q": "\"10.1007/s11704-025-50555-1\""
+      },
+      {
+        "q": "\"10.1016/j.neunet.2025.107185\""
+      }
+    ],
+    "selection": "Supporting challenge reopened excluded methods. Root received primary abstracts; bounded coauthor supplement traced full methods and observed access limits. Three canonical mechanisms retained."
+  },
+  {
+    "id": "READ-C07",
+    "date": "2026-12-06",
+    "route": "Exact primary source opens and within-document finds",
+    "received": [
+      "Final Campbell–Plump published PDF; Corollary4.9 and Theorem2.5 scope",
+      "Reiter1987 definitions/Theorem4.4 and corollary",
+      "Rodler2023 online AppendixF conjecture/algorithm distinction",
+      "W3C2017 SHACL and4December2026WorkingDraft status",
+      "Bonatti etal2025 module PDF opening; full theorem-specific prior contributor receiving retained"
+    ],
+    "access_limits": [
+      "Root direct arXiv2609.00054 PDF/abstract opens failed; contributor had received selected text through private retrieval",
+      "No new full source-paper experiment replication"
+    ],
+    "effect": "Final receiving confirms exact normative/version and theorem boundaries; does not replace the source-by-source inspected-page records."
+  }
+]

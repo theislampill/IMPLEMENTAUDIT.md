@@ -1,0 +1,1151 @@
+{
+  "schema": "IMKE-S-v4-public-native-semantic-binding-1",
+  "role": "Current v4 source correspondence retaining unchanged complete 128 native scientific bodies; not qualification",
+  "private_population_sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+  "public_population_sha256": "cdc62253694be3d2bca8c6c20c7fe2f2791463978c41715464a0276f482bcd72",
+  "canonical_science_sha256": "ba9336e144d9ccb32d2d739f751d09b10bd25cdcaecbd51cd9b5b5d002c31700",
+  "algorithm": "sha256(json.dumps([{'id':x['id'],'native_locator':x['native_locator'],'full_native_record':x['full_native_record']} for x in sorted(claims,key=lambda r:r['id'])],sort_keys=True,ensure_ascii=False,separators=(',',':')).encode('utf-8'))",
+  "claims": 128,
+  "lineage_counts": {
+    "A1": 42,
+    "A2": 46,
+    "A3": 40
+  },
+  "identical_full_native_records": 128,
+  "different_enclosing_native_file_digest_fields": 88,
+  "native_source_files": [
+    {
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json",
+      "private_original_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart": "parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "public_counterpart_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "byte_equal": false
+    },
+    {
+      "alias": "A2:data/registry.json",
+      "private_original_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart": "parents/A2/data/registry.json",
+      "public_counterpart_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "byte_equal": false
+    },
+    {
+      "alias": "A3:scientific/composite/properties.json",
+      "private_original_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "public_counterpart": "parents/A3/scientific/composite/properties.json",
+      "public_counterpart_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "byte_equal": true
+    },
+    {
+      "alias": "A3:scientific/dsr/properties.json",
+      "private_original_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart": "parents/A3/scientific/dsr/properties.json",
+      "public_counterpart_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "byte_equal": true
+    },
+    {
+      "alias": "A3:scientific/km/properties.json",
+      "private_original_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart": "parents/A3/scientific/km/properties.json",
+      "public_counterpart_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "byte_equal": true
+    },
+    {
+      "alias": "A3:scientific/vis/properties.json",
+      "private_original_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart": "parents/A3/scientific/vis/properties.json",
+      "public_counterpart_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "byte_equal": true
+    }
+  ],
+  "records": [
+    {
+      "id": "A1:AR-01",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/26",
+      "full_native_record_semantic_sha256": "c84c5b99506aa182f0cb13a87df2982e1d56df1c4d7f95173b3e416706605a8a",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-02",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/27",
+      "full_native_record_semantic_sha256": "257675af9a44b5dd025cefb896d6e242239daf4f5e4a5bd2fd162752d9250741",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-03",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/28",
+      "full_native_record_semantic_sha256": "605a2fd80455b09b59940a77d66bf5e608f728cff53312969d34e481acfb0a69",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-04",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/29",
+      "full_native_record_semantic_sha256": "18e744b34ac120c50623107850754cc325e90761b40ecd1ab2a11f419b2f4b97",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-05",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/30",
+      "full_native_record_semantic_sha256": "8479e45655a37daf62cc24f383a8f6777e3dbb8fae8c4ff52c8fb1c105f88768",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-06",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/31",
+      "full_native_record_semantic_sha256": "a5ed4e811c81d552fd0a66df0d7ffecba0116d1697444f4fa6b79f6d35fdee31",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-07",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/32",
+      "full_native_record_semantic_sha256": "dd8798f4a33d33b488b473a5a46afce4c158c75001a773744cfbb39d150b4650",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-08",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+      "full_native_record_semantic_sha256": "609885546dbcdf0f6301eeb420f8d02d96c22fdf93297eef59a81c673cc62de3",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-09",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/34",
+      "full_native_record_semantic_sha256": "25222ac4b1754f601882cab21748d7faa0f24481edc1f80d1ef7194f72ea1a48",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-10",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/35",
+      "full_native_record_semantic_sha256": "8bf25acec20c67d76a1f6514a49114de65f0dd5b457e8e76a1e19b7abf0e8214",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-11",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/36",
+      "full_native_record_semantic_sha256": "0edf50e272b5dcc57bcef47973e9db766a2de3c81af1948a25b448bafda6522e",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:AR-12",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/37",
+      "full_native_record_semantic_sha256": "6baaeb6f9dc5da7cb99afab99f286c67d9fda0cdead32e42a284a2dce86746a3",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:CI-01",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/38",
+      "full_native_record_semantic_sha256": "32ffaa91b3d33d8eaa24e7e078f5725b66fc420403ee92fe9af71c402db99b3f",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:CI-02",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/39",
+      "full_native_record_semantic_sha256": "e82bedae69f7b17a65bec9569f61ca7dde22b7594baba9a28307c087f3f809d7",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:CI-03",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+      "full_native_record_semantic_sha256": "cd69d951ad3dcffa0756e35aeab335e62251a6e13812a320956c6de69de74b67",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:CI-04",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/41",
+      "full_native_record_semantic_sha256": "4a03e9df5492de225b12740539bafd081c631b5771cd55917dcf4f8bac489bba",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-01",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/0",
+      "full_native_record_semantic_sha256": "476804405823bb4408726a6f263bb1f0adaeb40308774c7429887fad68d94db1",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-02",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/1",
+      "full_native_record_semantic_sha256": "3ac51790b2403a6b7dbdaa04eee38a4f8ff9eaf80df1ebfa95ec983931cc8388",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-03",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/2",
+      "full_native_record_semantic_sha256": "35489a4ec8a4237c292bb2f2dcecea060f6e670a52780d01c9b1b2f890d4874e",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-04",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/3",
+      "full_native_record_semantic_sha256": "de15ee52efeaedeadbbb43ccf9049a3e1691aedcba162eafe9f0c28f22c0c6ff",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-05",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+      "full_native_record_semantic_sha256": "ea43c56f5b676654fe24228a49ca0f6d8386dc449c17df86ae6bd13e4c331074",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-06",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/5",
+      "full_native_record_semantic_sha256": "e2dbfce70b3e5473a12718a4fa2560854eef9c52bf24c5dc734875b663d7804b",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-07",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/6",
+      "full_native_record_semantic_sha256": "0b590830008e7332e9ec375c9b97fcbc72416aae0a4aafadc2d4273fc8cb3212",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-08",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/7",
+      "full_native_record_semantic_sha256": "e91cc5b92e3eb6d9b6aa894ee5996042fd4a7b5a531de7c358fd2df79b3fb155",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-09",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/8",
+      "full_native_record_semantic_sha256": "45f764a2d37e6f1e39164034dbcfb8acab84e99694d2b0f0a6c6bb4983459c4f",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-10",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/9",
+      "full_native_record_semantic_sha256": "6d084c0eaa2122ba879fa2b871d7b2e1644965bf00e4a31c997159684d153a85",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-11",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/10",
+      "full_native_record_semantic_sha256": "d4b488e67284ee6e61253636a742810152a6806c36ceec2155a03eef574ba37a",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-12",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+      "full_native_record_semantic_sha256": "719fe8d8ff926c7cda7b7f963be5c4ce0cbad282b333c10531c682a78d73c0be",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-13",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/12",
+      "full_native_record_semantic_sha256": "9974d8d26855bdbd3fe1b324dde28565cfc488276e9026ef535b9b67a70a8629",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-14",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/13",
+      "full_native_record_semantic_sha256": "0711553d8b27ec6b2ddb68d94ce685ce3c887e0808952fbfa4677540a78103b9",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-15",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/14",
+      "full_native_record_semantic_sha256": "6456e357bc97969805616d2008b3f17a843ac91974edc0ce2c7b7251f22ba856",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:DB-16",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/15",
+      "full_native_record_semantic_sha256": "eaf49cc81735e25bca179dd24a459e8aeaf4848991c62dda3b13f30e973636bb",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-01",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/16",
+      "full_native_record_semantic_sha256": "cb23825f1672ceabc1799e6ce00c6c547665337473087d89b4fb3922a13bb0e9",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-02",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/17",
+      "full_native_record_semantic_sha256": "270f516323021b1ac970f18674256eeb49f28ce8a6b203dd144b8760e6a2ef92",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-03",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/18",
+      "full_native_record_semantic_sha256": "eda764231a060c5b0ae594f3f379ea0df71572ae4272076550772471c914bc25",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-04",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/19",
+      "full_native_record_semantic_sha256": "80e7d5968b045765290013dd69beef84abe4696b3604c4e6b70c7fb97482e5a8",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-05",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/20",
+      "full_native_record_semantic_sha256": "91f40bf478948d3bfeca9d854dabf6939767571028575038904ec8f713b286d4",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-06",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/21",
+      "full_native_record_semantic_sha256": "5a5403e3a134a91f87ef8e8d997d84b800016b6c4137b9256fac751e44fe582b",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-07",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/22",
+      "full_native_record_semantic_sha256": "abc3174da026964bd63cb7cec2c140129e273ac8e436e0ae2b6cd353b3ceb360",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-08",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/23",
+      "full_native_record_semantic_sha256": "d79888b746d479145f61a50781689bf53428a49a3939ed4224f1824926cda74d",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-09",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+      "full_native_record_semantic_sha256": "671b756b2890e562e583ff43101f8f6a3da40f9fe0eeadfaa12f536bfb6c9c84",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A1:IR-10",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+      "full_native_record_semantic_sha256": "a077257f03c5971faad5e56eaa0526f1152ac6eca9773610f981ba04705f7daf",
+      "private_original_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_counterpart_file_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-01",
+      "native_locator": "A2:data/registry.json#/properties/40",
+      "full_native_record_semantic_sha256": "7be87ae8025a6b9b93838ac8901c3eeaf612832f7d2e5d0493007f88db58322b",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-02",
+      "native_locator": "A2:data/registry.json#/properties/41",
+      "full_native_record_semantic_sha256": "56e802bf0a7e8ddbab2ee0c2dbd0a031ac6524e1d9d5d948a1ca73df11e786fc",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-03",
+      "native_locator": "A2:data/registry.json#/properties/42",
+      "full_native_record_semantic_sha256": "3fdd9e1a7d41363d1eb5b6f2eca60bc46e3dbaf101b6a99c21750811b8ba46dd",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-04",
+      "native_locator": "A2:data/registry.json#/properties/43",
+      "full_native_record_semantic_sha256": "75985e6dfce6e8d3cab3e84268f1ecdc9a459671c81ee683d34f04a4b2159558",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-05",
+      "native_locator": "A2:data/registry.json#/properties/44",
+      "full_native_record_semantic_sha256": "049084e83c4033292427c751a88ad2439d9f73087ed57726bf58de02057e1288",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:CMP-06",
+      "native_locator": "A2:data/registry.json#/properties/45",
+      "full_native_record_semantic_sha256": "b2ee03cbc1b17a102f6fe6461dfd8efccae7166ff1522eb43ff120e99d2268fd",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P01",
+      "native_locator": "A2:data/registry.json#/properties/27",
+      "full_native_record_semantic_sha256": "3668c7543a0409fe526c42346bb8cdb46dd4998cb6619a17eec3d48c3697221f",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P02",
+      "native_locator": "A2:data/registry.json#/properties/28",
+      "full_native_record_semantic_sha256": "c3bfb2612657f1395e5a0cfaee763a6822ca1021e0c4d51d936c1574bc18fadc",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P03",
+      "native_locator": "A2:data/registry.json#/properties/29",
+      "full_native_record_semantic_sha256": "a76ff1aef0b2c69aa3ca574b19509e89754c6f758db89c6904b75f96fa3aa099",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P04",
+      "native_locator": "A2:data/registry.json#/properties/30",
+      "full_native_record_semantic_sha256": "babf938a6d9891f196129ca14ef398acb61b103e19318e7b13ca39c5a48ed26f",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P05",
+      "native_locator": "A2:data/registry.json#/properties/31",
+      "full_native_record_semantic_sha256": "a534e9cfb6fd60da9c90e84d875a63c4f7c1cf590512031b2ec58dfb4a8c212e",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P06",
+      "native_locator": "A2:data/registry.json#/properties/32",
+      "full_native_record_semantic_sha256": "5dfbf660b009bda6b8ce41c3c7944d367a7e13771e731c52af7244f890d53689",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P07",
+      "native_locator": "A2:data/registry.json#/properties/33",
+      "full_native_record_semantic_sha256": "ae19a250e2fa1755e55384e333431e4f4f86bb2908b35bd72e733a11172c3d98",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P08",
+      "native_locator": "A2:data/registry.json#/properties/34",
+      "full_native_record_semantic_sha256": "387890d10bee79b596873022e21e3380ac7d936b9aa980a86126d0065d9c6745",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P09",
+      "native_locator": "A2:data/registry.json#/properties/35",
+      "full_native_record_semantic_sha256": "9cf0256ddc3b1e30864f3b95f2fcb42c06ac8a70a9bcc38cf7bf150a5f6bfec3",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P10",
+      "native_locator": "A2:data/registry.json#/properties/36",
+      "full_native_record_semantic_sha256": "ac3f717351a5910fdb03be30ed3cf4ec181a2de95fcf40cf37ec745eab1312a6",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P11",
+      "native_locator": "A2:data/registry.json#/properties/37",
+      "full_native_record_semantic_sha256": "e5bb4480d281b2658448d89b6eeb59141777780e4a41035077d3362568a5b68b",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P12",
+      "native_locator": "A2:data/registry.json#/properties/38",
+      "full_native_record_semantic_sha256": "70f71d6eaed365e8a46bdaf8f69ca02b1ea2dd3f7babc942e560618b1f21b1df",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:DIA-P13",
+      "native_locator": "A2:data/registry.json#/properties/39",
+      "full_native_record_semantic_sha256": "b9579a794e46eb32b1907761bc061b0ce88d7dc91620862b7ffb6ab9e9781006",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-01",
+      "native_locator": "A2:data/registry.json#/properties/0",
+      "full_native_record_semantic_sha256": "c9ba9fa80adf58ba5e29f6b4481a200ff264b12db6180580829373f9411e6c48",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-02",
+      "native_locator": "A2:data/registry.json#/properties/1",
+      "full_native_record_semantic_sha256": "6655fbe4819835fbf3b413d937a4835cbb65444b642aa8aa0490c1789bdb3045",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-03",
+      "native_locator": "A2:data/registry.json#/properties/2",
+      "full_native_record_semantic_sha256": "d8998756071b85dfea88c94d8501ad7ec3fb408cb98bc260e6ade1c9dec3de63",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-04",
+      "native_locator": "A2:data/registry.json#/properties/3",
+      "full_native_record_semantic_sha256": "18ddc59d8e42b1487fc539469b1c95a093495aff9e51e852238cf71ed2ded15b",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-05",
+      "native_locator": "A2:data/registry.json#/properties/4",
+      "full_native_record_semantic_sha256": "edfd096b41d7a7a13b88ef4474b4567e11dbb13515f6fe64c6a88730e9383fb1",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:FCA-06",
+      "native_locator": "A2:data/registry.json#/properties/5",
+      "full_native_record_semantic_sha256": "b8c19d212953968d5ebabefad3db3bd358e64de0b90e92b83e08368c0729c8f9",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-01",
+      "native_locator": "A2:data/registry.json#/properties/20",
+      "full_native_record_semantic_sha256": "4d7e9caa22fe7ccb3223344c866baa380fee8c35ad0cf766091717b7802da60a",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-02",
+      "native_locator": "A2:data/registry.json#/properties/21",
+      "full_native_record_semantic_sha256": "6dff4cd8d6c4950e1a8a1e135551a7d826ba3134a950de9b44f355c5d88e3bf3",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-03",
+      "native_locator": "A2:data/registry.json#/properties/22",
+      "full_native_record_semantic_sha256": "82bee5e589a5ca2e0f349dc237254b63d2c9b759750a776841eae7b7215b4ca7",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-04",
+      "native_locator": "A2:data/registry.json#/properties/23",
+      "full_native_record_semantic_sha256": "49d3b0aeafc240209bd06dbbfccc3a0010620dd5976f48bffa6c347e86d85b74",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-05",
+      "native_locator": "A2:data/registry.json#/properties/24",
+      "full_native_record_semantic_sha256": "14a01641afb15a1b0aaa4573d76a84af90c15ba55a62c71e0ca4c2f17d56f619",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-06",
+      "native_locator": "A2:data/registry.json#/properties/25",
+      "full_native_record_semantic_sha256": "62fb80b3c525fb3371c2bc6b629d9621c39acd3a83226d365673a7e05ddb0ac5",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:GTS-07",
+      "native_locator": "A2:data/registry.json#/properties/26",
+      "full_native_record_semantic_sha256": "f2e2170ccf70bf4edd0249a7d9de8490b2697f93869d16c73b3204757ac419fd",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-01",
+      "native_locator": "A2:data/registry.json#/properties/13",
+      "full_native_record_semantic_sha256": "183af1ec933deb2bd96d7de648f5d113a57e7b390fd0772987268b852c83f617",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-02",
+      "native_locator": "A2:data/registry.json#/properties/14",
+      "full_native_record_semantic_sha256": "11ad94f595b2e15bad4872eae7afeee264569e702f385252fb014229c626e0ed",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-03",
+      "native_locator": "A2:data/registry.json#/properties/15",
+      "full_native_record_semantic_sha256": "69891002beaf3f1045b1f2ccdfaed93dd59489ee72acd470cab8997e82e3cb09",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-04",
+      "native_locator": "A2:data/registry.json#/properties/16",
+      "full_native_record_semantic_sha256": "5477e34cf32790920eb7fe15083552e9a203814464b426ea699d41fa8af1cc7e",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-05",
+      "native_locator": "A2:data/registry.json#/properties/17",
+      "full_native_record_semantic_sha256": "d28b646ce6983b072c6afb2c7aa0738af57a350cddde91400729e4bb5ca1a8bf",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-06",
+      "native_locator": "A2:data/registry.json#/properties/18",
+      "full_native_record_semantic_sha256": "6cdd51a3028262c2007232ec6332237721aeaac985215a97bdf4776788dbe802",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:MDE-07",
+      "native_locator": "A2:data/registry.json#/properties/19",
+      "full_native_record_semantic_sha256": "1309d0973709deb1401b003ea742f331ae588c77084a13433e2f50242992f2f2",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-01",
+      "native_locator": "A2:data/registry.json#/properties/6",
+      "full_native_record_semantic_sha256": "af605e1b04e960aad90c64c516abee49bf000679ab5800faf09f9e294f928ae7",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-02",
+      "native_locator": "A2:data/registry.json#/properties/7",
+      "full_native_record_semantic_sha256": "bf6d5238fa683c59a6ebb156c832deb8da007fee163032816fc5f2ed59e64597",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-03",
+      "native_locator": "A2:data/registry.json#/properties/8",
+      "full_native_record_semantic_sha256": "55789c9fbc09b7ffb5989fbe2639bfe917a4b8fad1d325bdc21cc3ae8cc753ff",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-04",
+      "native_locator": "A2:data/registry.json#/properties/9",
+      "full_native_record_semantic_sha256": "dc57931519ec1ff1709190a387b02422c538e40bf2f63b2e21ebfe97352631a3",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-05",
+      "native_locator": "A2:data/registry.json#/properties/10",
+      "full_native_record_semantic_sha256": "a1539c55201fa0712a0c4346269671f8037326cdcb32e458e6ae65f95b1552d5",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-06",
+      "native_locator": "A2:data/registry.json#/properties/11",
+      "full_native_record_semantic_sha256": "1d38c3dbd69f47d9b28e09d7f106cf1c4f67f67ce0332d4a81c126473e153fb9",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A2:ONT-07",
+      "native_locator": "A2:data/registry.json#/properties/12",
+      "full_native_record_semantic_sha256": "6b4820d6350a081ca649ce15e525ac179a7359eacc7c8e4e460b62e632786594",
+      "private_original_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_counterpart_file_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:C-P01",
+      "native_locator": "A3:scientific/composite/properties.json#/0",
+      "full_native_record_semantic_sha256": "739744336fe5a299f77b1a8e53a9364b84aaa7f7bb1a15da7b9c06f0efc08108",
+      "private_original_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "public_counterpart_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:C-P02",
+      "native_locator": "A3:scientific/composite/properties.json#/1",
+      "full_native_record_semantic_sha256": "817c70d72f1904dfa3c67d291f36473a74fd0c9f51ab34e5914abcd6fd8a53f3",
+      "private_original_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "public_counterpart_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:C-P03",
+      "native_locator": "A3:scientific/composite/properties.json#/2",
+      "full_native_record_semantic_sha256": "1653bda6d9554ecd1ce2ddb77a8211e0f7ac5e96dd7e87493ee9fe0bcbbbfa15",
+      "private_original_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "public_counterpart_file_sha256": "97919eef66ae464c2f52cd7c37ef8e2c47bf1b4df540d403bca577613ece8573",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P01",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/0",
+      "full_native_record_semantic_sha256": "71d00a90b27f1be3ce3498fd7412e502e9fe9f647637fc13f77b2972a41ed00f",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P02",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/1",
+      "full_native_record_semantic_sha256": "01a455242730b5f63b5380f7588d3bc27c10926506ddde8d6f34bc02ff3ed928",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P03",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/2",
+      "full_native_record_semantic_sha256": "9141ac47ff1f618b150170e14b4219b2728a130c42f6eedabe73c86fdb473c11",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P04",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/3",
+      "full_native_record_semantic_sha256": "71226ea8723501b07c1e359ea6f6969466407ea8dad6ddba6598369fda9041b0",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P05",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/4",
+      "full_native_record_semantic_sha256": "fefad847889ea3a2f06f6e1c4a89b82f4a6b870e2d4a1dfec6532984b717c430",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P06",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/5",
+      "full_native_record_semantic_sha256": "d7c08ad8c13d9d3cc24d46d5a7ede318fc6f01ef9f6d89e462b8bf35bbd005d9",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P07",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/6",
+      "full_native_record_semantic_sha256": "64b6f1a57fb7fb20484e9f4fd5f709e0402f75c87805503b46fcc933c3a4773e",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P08",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/7",
+      "full_native_record_semantic_sha256": "b7ff05fe9fb0f2a5a2dcb35bf5d8c90b986773fcf9e7f80b10e27030a0767f18",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P09",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/8",
+      "full_native_record_semantic_sha256": "00b0b2d873365dc09a0c2601fcdc3268c8119ef8ab298c80cbe0334961dd914a",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P10",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/9",
+      "full_native_record_semantic_sha256": "cab25a11763e6cd3151bbad5a3dbd2443198c58cbd284ed25647f4aeec31c38c",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:DSR-P11",
+      "native_locator": "A3:scientific/dsr/properties.json#/properties/10",
+      "full_native_record_semantic_sha256": "8c4256d61badf9b745f3672d307a5b19c730f9412cc37a8765867a26b7ba43b4",
+      "private_original_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "public_counterpart_file_sha256": "af3c37d62c1b3f28e12a53c421cc1ecee8ca3a3a635b1cb0e7ef69de9fb9533c",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P01",
+      "native_locator": "A3:scientific/km/properties.json#/properties/0",
+      "full_native_record_semantic_sha256": "ee54dcc93c1a912b89f24d9a1452e714343a64b5ce0ffeacf0fca1bf78bd553a",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P02",
+      "native_locator": "A3:scientific/km/properties.json#/properties/1",
+      "full_native_record_semantic_sha256": "db12fdfb0e7cf2ceb51d08b0f2850aa81c75954d8fbd53c7cc770bc75593e8a3",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P03",
+      "native_locator": "A3:scientific/km/properties.json#/properties/2",
+      "full_native_record_semantic_sha256": "7774d05f8e1ff4b72383c50e9f7493617aea8a5e34ddb6187fbe2c3376c12ca2",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P04",
+      "native_locator": "A3:scientific/km/properties.json#/properties/3",
+      "full_native_record_semantic_sha256": "53b7ccbb197a9fcd7d4b2d03708bd794a89c281fcf7b24b12fb27c7c694b2d64",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P05",
+      "native_locator": "A3:scientific/km/properties.json#/properties/4",
+      "full_native_record_semantic_sha256": "ee79c75d40a2f3f13d7adc4bfb8f3e00f92340b372cf08baa83ab356388525ec",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P06",
+      "native_locator": "A3:scientific/km/properties.json#/properties/5",
+      "full_native_record_semantic_sha256": "da98a4a3ac46ee7a885bd86c29259d41fd18ee96b998bba8c9d9efd5bd477b04",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P07",
+      "native_locator": "A3:scientific/km/properties.json#/properties/6",
+      "full_native_record_semantic_sha256": "901fde786da7403041fb769c0e089390a30c7eca7edff3d9749f7bd7bfc296f7",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P08",
+      "native_locator": "A3:scientific/km/properties.json#/properties/7",
+      "full_native_record_semantic_sha256": "bd47658fdfa439b93acacd6a63647dcd61eed5ac6fcc7ab4173dd513b0312fa8",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P09",
+      "native_locator": "A3:scientific/km/properties.json#/properties/8",
+      "full_native_record_semantic_sha256": "1e86f2eaf5b09814f902df5257afedad9eeba249a6ac7e75aa467568b3253e4d",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P10",
+      "native_locator": "A3:scientific/km/properties.json#/properties/9",
+      "full_native_record_semantic_sha256": "ed8549278d49ed1e5594bb484bbf0db8c838a6e386eb272f181c33f70fd94a6a",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P11",
+      "native_locator": "A3:scientific/km/properties.json#/properties/10",
+      "full_native_record_semantic_sha256": "307a3d9c507fc1d18fe64c144609a06b17e6f092a0790633ae49d39dc8935c45",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P12",
+      "native_locator": "A3:scientific/km/properties.json#/properties/11",
+      "full_native_record_semantic_sha256": "f0d6a5c122e37c30281f57027d3985089c9ce2f737ccc693c5f96549d5f806fc",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P13",
+      "native_locator": "A3:scientific/km/properties.json#/properties/12",
+      "full_native_record_semantic_sha256": "4c376f413cfb1d18b06d910e48b6114f824e4427beeea5d0c6a74f1530be4903",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:KM-P14",
+      "native_locator": "A3:scientific/km/properties.json#/properties/13",
+      "full_native_record_semantic_sha256": "656776d0fb672e4fff38ec4877096a620be20b20d3c0fb7688f52d3762b54fe6",
+      "private_original_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "public_counterpart_file_sha256": "e71f3a7afe50c417a452c4e5aeec01e6f37738cef5b73eb2a2725985dee5de52",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P01",
+      "native_locator": "A3:scientific/vis/properties.json#/0",
+      "full_native_record_semantic_sha256": "76cdb0120d2893d0ce063a5eb5f4df5916cf33b9cdf636de8886397655801498",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P02",
+      "native_locator": "A3:scientific/vis/properties.json#/1",
+      "full_native_record_semantic_sha256": "25a8d4f407baf529087a691ac79e89cbd9106531df08e8bb81b2969a8d966920",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P03",
+      "native_locator": "A3:scientific/vis/properties.json#/2",
+      "full_native_record_semantic_sha256": "7514b90ee495e9321e2bbda68509e8260df4499b6445bd5c82c4316c8300f82f",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P04",
+      "native_locator": "A3:scientific/vis/properties.json#/3",
+      "full_native_record_semantic_sha256": "4ba9169500d4f8aae8097af2273c1d26f5e7b5a0852843c08cdbb013766858ef",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P05",
+      "native_locator": "A3:scientific/vis/properties.json#/4",
+      "full_native_record_semantic_sha256": "5705250eaeb138b6de8ee1778b69a252a7a9aa4148bd4c90408bdb6ca97c22a4",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P06",
+      "native_locator": "A3:scientific/vis/properties.json#/5",
+      "full_native_record_semantic_sha256": "e4b11a59b484b8d406ec0820b0047b6b373cadc61c543b7e6782c0f0f9f1a3af",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P07",
+      "native_locator": "A3:scientific/vis/properties.json#/6",
+      "full_native_record_semantic_sha256": "22fcb3cc9d1947eaed76d1c822e6ed4c532dbfefe9a0eca820a3a883cbc8c318",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P08",
+      "native_locator": "A3:scientific/vis/properties.json#/7",
+      "full_native_record_semantic_sha256": "021483caf6e5bf362d670255c783e02b561b5075dbbb5bbc289052beb1675fad",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P09",
+      "native_locator": "A3:scientific/vis/properties.json#/8",
+      "full_native_record_semantic_sha256": "e22eae53ec6db43777a0c26bfe00961b733ebb431ddf5cc79d6a04e47ce61b51",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P10",
+      "native_locator": "A3:scientific/vis/properties.json#/9",
+      "full_native_record_semantic_sha256": "0e89485fd6ca8bb1fab14e326a817359cf9e3f86f5cc3ee90444dd982416a226",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P11",
+      "native_locator": "A3:scientific/vis/properties.json#/10",
+      "full_native_record_semantic_sha256": "a62344d89d83baf4cdee0e9fa4af5fa8f9769d98edc4086f0227e92ddb1ba11a",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    },
+    {
+      "id": "A3:VIS-P12",
+      "native_locator": "A3:scientific/vis/properties.json#/11",
+      "full_native_record_semantic_sha256": "b54483a0547e23aaf7be7d2cfa901528143aa5246f31b9bf06abb9e5be3ca021",
+      "private_original_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "public_counterpart_file_sha256": "4d07081117ec3d7012f5b81cfac0f0e8d72588c2ab99525bf2e74dbc8ba41611",
+      "complete_native_record_equal": true
+    }
+  ],
+  "interpretation": "The actual complete native scientific records and locators are equal across editions. The whole enclosing source file need not be byte-equal; original private digests stay historical private identities, with their public counterparts bound separately.",
+  "runtime_use": "receiving_registry.canonical_science computes this digest on whichever actual edition is being received. This digest does not replace raw input/result hashes for files unchanged between editions.",
+  "A2_scientific_array_equality": [
+    {
+      "key": "candidates",
+      "members": 84,
+      "equal": true
+    },
+    {
+      "key": "properties",
+      "members": 46,
+      "equal": true
+    },
+    {
+      "key": "attributes",
+      "members": 58,
+      "equal": true
+    },
+    {
+      "key": "predicates",
+      "members": 51,
+      "equal": true
+    },
+    {
+      "key": "profiles",
+      "members": 47,
+      "equal": true
+    },
+    {
+      "key": "branches",
+      "members": 45,
+      "equal": true
+    },
+    {
+      "key": "cases",
+      "members": 45,
+      "equal": true
+    },
+    {
+      "key": "open_questions",
+      "members": 35,
+      "equal": true
+    },
+    {
+      "key": "historical_relations",
+      "members": 34,
+      "equal": true
+    },
+    {
+      "key": "within_discipline_relations",
+      "members": 104,
+      "equal": true
+    }
+  ],
+  "A1_canonical_wrapper_difference_only": true,
+  "inherited_binding": {
+    "path": "receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v3.json",
+    "sha256": "fb02b5efd78bdb128c5e2c017ccc973b1048ab1459791f74e3f09e14dee8efbd",
+    "scope": "Exact inherited v3 native bodies, source locators and edition-wrapper distinctions; historical v3 correspondence remains delivered."
+  },
+  "current_check": {
+    "path": "methods/check_v4_receiving.py",
+    "scope": "Narrow received-v3 operand binding, encoding and current-record consistency; zero new scientific experiment."
+  },
+  "v4_change_scope": "One existing GTS03 possible-current-state construction is received at DB05; no qualified native scientific record, parent edition or source-access boundary is changed."
+}

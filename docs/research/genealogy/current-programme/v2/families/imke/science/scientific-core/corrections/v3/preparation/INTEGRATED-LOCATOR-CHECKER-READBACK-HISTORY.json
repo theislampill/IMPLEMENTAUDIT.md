@@ -1,0 +1,340 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY_NOT_TERMINAL_QUALIFICATION",
+  "checked_at_utc": "2026-12-07T08:42:22.728639+00:00",
+  "snapshot_sha256": "0ebcb6e1fa84efb4aeb8f3e718218a5d97d0558432cb3b6206ca5bf162018f91",
+  "final_dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+  "repair_receipt_sha256": "45ee3838864e86e35b3c9a38bd6dc38c037c97014132715628ef9ac2b28c2b62",
+  "checks": {
+    "latest11_snapshot_files_exact": true,
+    "I01_16_currentness_inline_results_and_routes": true,
+    "I01_15_incoming_consequences_are_literal_result_output": true,
+    "all369_explicit_canonical_result_routes_resolve": true,
+    "all83_reported_nested_native_result_routes_exactly_relocated": false,
+    "I02_all16_active_V3_exact_inherited_V2": true,
+    "I02_actual_history_eventual_V3_and_original_rule_preserved": true,
+    "14_local_noncredits_survive_deduplication_and_contract_routes": true,
+    "all873_opposites_match_their_own_current_direction": true,
+    "previous_scientific_inputs_results_fixed_GAP_and_incoming_ownership_exact": true,
+    "all20_C05_corrected_source_owned_products_retained_at_their_actual_assessment": true,
+    "public_guidance_stale_task_note_resolved": true,
+    "no_scientific_status_or_finite_data_change_in_metadata_repairs": true
+  },
+  "all_checks_pass": false,
+  "details": {
+    "canonical_result_route_count": 369,
+    "author_broader_location_repair": {
+      "nested_result_location_before": 155,
+      "bare_result_json_pointers_before": 194,
+      "nested_result_location_after": 155,
+      "bare_result_json_pointers_after": 194,
+      "result_route_resolution_rule": "Every actual local result-file/JSON-pointer pair is resolved and checked at its original primary lane, then moved to a core-relative location; bare JSON pointers are bound to their actual lane RESULTS.json. No result or status is inferred from a missing path; missing actual files/pointers raise an assembly error."
+    },
+    "local_noncredits": [
+      {
+        "id": "V3-F0002",
+        "direction": "A1:AR-01>A2:CMP-03",
+        "pass": true
+      },
+      {
+        "id": "V3-F0013",
+        "direction": "A1:AR-01>A2:MDE-06",
+        "pass": true
+      },
+      {
+        "id": "V3-F0368",
+        "direction": "A2:CMP-04>A1:DB-04",
+        "pass": true
+      },
+      {
+        "id": "V3-F0399",
+        "direction": "A2:CMP-06>A1:DB-04",
+        "pass": true
+      },
+      {
+        "id": "V3-F0401",
+        "direction": "A2:CMP-06>A1:DB-07",
+        "pass": true
+      },
+      {
+        "id": "V3-F0602",
+        "direction": "A2:FCA-05>A1:DB-04",
+        "pass": true
+      },
+      {
+        "id": "V3-F0604",
+        "direction": "A2:FCA-05>A1:DB-07",
+        "pass": true
+      },
+      {
+        "id": "V3-F0706",
+        "direction": "A2:MDE-01>A1:AR-08",
+        "pass": true
+      },
+      {
+        "id": "V3-F0714",
+        "direction": "A2:MDE-01>A1:DB-07",
+        "pass": true
+      },
+      {
+        "id": "V3-F0729",
+        "direction": "A2:MDE-02>A1:AR-08",
+        "pass": true
+      },
+      {
+        "id": "V3-F0737",
+        "direction": "A2:MDE-02>A1:DB-07",
+        "pass": true
+      },
+      {
+        "id": "V3-F0793",
+        "direction": "A2:MDE-07>A1:AR-08",
+        "pass": true
+      },
+      {
+        "id": "V3-F0802",
+        "direction": "A2:MDE-07>A1:DB-04",
+        "pass": true
+      },
+      {
+        "id": "V3-F0804",
+        "direction": "A2:MDE-07>A1:DB-07",
+        "pass": true
+      }
+    ],
+    "previous_scientific_readback_receipts": [
+      {
+        "path": "corrections/v3/residual_audit/INPUTS.json",
+        "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+        "expected": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+        "exact": true,
+        "actual_final": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/RESULTS.json",
+        "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+        "expected": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+        "exact": true,
+        "actual_final": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+        "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+        "expected": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+        "exact": true,
+        "actual_final": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+        "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+        "expected": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+        "exact": true,
+        "actual_final": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+        "expected": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+        "exact": true,
+        "actual_final": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/currentness_extension/RESULTS.json",
+        "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+        "expected": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+        "exact": true,
+        "actual_final": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/context_view/RESULTS.json",
+        "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+        "expected": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+        "exact": true,
+        "actual_final": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+        "final_exact": true
+      },
+      {
+        "path": "corrections/v3/root/qualitative-packet-results.json",
+        "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+        "expected": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+        "exact": true,
+        "actual_final": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+        "final_exact": true
+      }
+    ],
+    "C05_ownership_routes": [
+      {
+        "original_id": "V3A-D125",
+        "current_id": "V3-F0178",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/124"
+      },
+      {
+        "original_id": "V3A-D126",
+        "current_id": "V3-F0174",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/125"
+      },
+      {
+        "original_id": "V3A-D127",
+        "current_id": "V3-F0173",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/126"
+      },
+      {
+        "original_id": "V3A-D128",
+        "current_id": "V3-F0185",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/127"
+      },
+      {
+        "original_id": "V3A-D129",
+        "current_id": "V3-F0181",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/128"
+      },
+      {
+        "original_id": "V3A-D130",
+        "current_id": "V3-F0179",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/129"
+      },
+      {
+        "original_id": "V3A-D131",
+        "current_id": "V3-F0230",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": false,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/130"
+      },
+      {
+        "original_id": "V3A-D132",
+        "current_id": "V3-F0214",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": false,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/131"
+      },
+      {
+        "original_id": "V3A-D133",
+        "current_id": "V3-F0212",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/132"
+      },
+      {
+        "original_id": "V3A-D134",
+        "current_id": "V3-F0282",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/133"
+      },
+      {
+        "original_id": "V3A-D135",
+        "current_id": "V3-F0274",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/134"
+      },
+      {
+        "original_id": "V3A-D136",
+        "current_id": "V3-F0273",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/135"
+      },
+      {
+        "original_id": "V3A-D169",
+        "current_id": "V3-F0177",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/168"
+      },
+      {
+        "original_id": "V3A-D170",
+        "current_id": "V3-F0176",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/169"
+      },
+      {
+        "original_id": "V3A-D171",
+        "current_id": "V3-F0184",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/170"
+      },
+      {
+        "original_id": "V3A-D172",
+        "current_id": "V3-F0183",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/171"
+      },
+      {
+        "original_id": "V3A-D173",
+        "current_id": "V3-F0219",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": false,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/172"
+      },
+      {
+        "original_id": "V3A-D174",
+        "current_id": "V3-F0218",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/173"
+      },
+      {
+        "original_id": "V3A-D175",
+        "current_id": "V3-F0278",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/174"
+      },
+      {
+        "original_id": "V3A-D176",
+        "current_id": "V3-F0277",
+        "source_role_product_exact": true,
+        "explicit_route_present": true,
+        "canonical_primary_is_this_construction": true,
+        "route": "corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json#/directions/175"
+      }
+    ],
+    "C05_primary_and_additional_counts": {
+      "primary": 17,
+      "additional": 3
+    },
+    "alternate_primary_explanation": "17 are primary exact;three DB07 directions instead have distinct source-pair primary assessments and the corrected residual construction as an explicit additional assessment. Two preserve S12-K08; V3N-D078 supplies condition-indexed compatible reference observations with raw tuples independently stipulated."
+  },
+  "first_check_scope_correction": "Earlier too-strong comparison expected every source-pair primary to be the same C05 construction. The corrected check verifies the exact actual primary or explicit additional assessment. The original attempted check is preserved in INTEGRATED-READBACK-FIRST-ATTEMPT.json.",
+  "scope": "Bounded normalization/source-role/intake readback. Native receiving science was not rerun; author status/no-finite-change receipt is distinguished from independent exact-value/hash and route checks."
+}

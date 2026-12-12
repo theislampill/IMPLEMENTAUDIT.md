@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system2_search_query",
+  "queries": [
+    {
+      "q": "Fagin Kolaitis Miller Popa 2005 Data exchange semantics query answering pdf universal solutions"
+    },
+    {
+      "q": "Lenzerini 2002 Data Integration A Theoretical Perspective pdf"
+    },
+    {
+      "q": "Arenas Bertossi Chomicki 1999 consistent query answers inconsistent databases pdf"
+    },
+    {
+      "q": "Snodgrass Ahn 1986 temporal databases valid time transaction time pdf"
+    }
+  ],
+  "branch": "integration, inconsistency and temporal data",
+  "purpose": "Receive exact semantics and boundary of virtual/derived answers"
+}

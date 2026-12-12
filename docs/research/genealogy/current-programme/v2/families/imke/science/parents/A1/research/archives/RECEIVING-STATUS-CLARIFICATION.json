@@ -1,0 +1,453 @@
+{
+  "id": "RECEIVE-ARIR-STATUS-02",
+  "date": "2026-12-06",
+  "role": "A1 author bounded status-interface receiving/correction; not independent qualification",
+  "source_correction": "research/archives/STATUS-INTERFACE-CORRECTION.json#AR-STATUS-CLARIFICATION-01",
+  "received_ir_status_correction": {
+    "path": "research/reviews/IR-STATUS-CLARIFICATION.json",
+    "sha256": "ec973f24e24e5538970d75e04b9e4de02dcd2285c30c70422802eaf93d6147ec",
+    "id": "ROOT-IR-STATUS-CLARIFICATION-01",
+    "received_fields": [
+      {
+        "property_id": "IR-01",
+        "old_nontrigger": "A fully specified identifier lookup with verified target may need no elaborate relevance rubric",
+        "new_nontrigger": "No need/query/relevance judgment is used or asserted in the assessed operation. A verified simple lookup may instead satisfy this obligation cheaply when it is assessed.",
+        "reason": "Separate cheap adequate realization from absence of scientific obligation."
+      },
+      {
+        "property_id": "IR-02",
+        "old_nontrigger": "Tiny known target accessible by exact lookup",
+        "new_nontrigger": "No ranking, comparative method-fit or score-interpretation claim is used or assessed. An exact lookup is a valid cheap method when method fit is assessed.",
+        "reason": "Separate cheap adequate realization from absence of scientific obligation."
+      },
+      {
+        "property_id": "IR-05",
+        "old_nontrigger": "A verified fully enumerated fixture has no unknown labels, though relevance still stipulated",
+        "new_nontrigger": "No retrieval-evaluation or absence claim depends on judgments or corpus coverage in the assessed operation. Complete known judgments can satisfy this obligation; they do not make it inapplicable.",
+        "reason": "Separate cheap adequate realization from absence of scientific obligation."
+      },
+      {
+        "property_id": "IR-08",
+        "old_nontrigger": "Stable definition or direct historical lookup whose date is the explicit target",
+        "new_nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability.",
+        "reason": "Separate cheap adequate realization from absence of scientific obligation."
+      },
+      {
+        "property_id": "IR-09",
+        "old_nontrigger": "One explicit item has already been found and verified for simple lookup",
+        "new_nontrigger": "The operation is not an inquiry/search episode and no stopping decision is asserted. A simple verified lookup can justify stopping with a cheap PASS, not automatic INAPPLICABLE.",
+        "reason": "Separate cheap adequate realization from absence of scientific obligation."
+      }
+    ],
+    "received_properties_file_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6"
+  },
+  "received_ci_contract": {
+    "path": "research/integration/CI-CROSS-BLOCKS.json",
+    "file_sha256": "2981776fedcac212e9987d1fe3d8c45db71336c67084c1e8091dcebb4b167055",
+    "block_sha256": "713b24a01d438d0d9f7ec00281aea2a0b13cacc8a8a9fbad08c6bc5fdce202ab",
+    "block": {
+      "id": "BLOCK-CI-107",
+      "source_ids": [
+        "CI-04"
+      ],
+      "target_ids": [
+        "AR-10"
+      ],
+      "status": "MATERIAL_RELATION",
+      "relation_type": "STEWARDSHIP_OBJECT_AND_ACCESS_REQUIREMENT",
+      "source_contribution": "The finding route and source/basis dependencies identify what must remain reachable for the later receiving use.",
+      "target_receiving_operation": "Receive those access objects and dependency requirements when specifying appropriate stewardship.",
+      "activation": "A descriptive route or evidential basis depends on continued external availability.",
+      "independent_premises": "Receiver-specific assumptions in the target record remain independently required.",
+      "failure_or_boundary": "Holder, access horizon, agreement and failure contingency remain separately required; no actual long-term access or custody arrangement is demonstrated.",
+      "rationale": "The stated contribution supplies or qualifies an actual input, criterion, boundary or cost of the receiving operation; it is not a claim to establish the entire target.",
+      "evidence_refs": [
+        "AR-10",
+        "CI-04"
+      ],
+      "assessment": "A1 root author semantic examination; not empirical replication or independent qualification."
+    },
+    "receiving_result": "MATERIAL partial stewardship-object/access requirement accepted; continued availability activates AR-10 while actual duties/evidence remain independently required."
+  },
+  "input_subject_updates": [
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "previous_sha256": "c1f3261ce81e656fc4c792dad71dee4ad244192bda3689647c88b678a4e576ad",
+      "received_sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82"
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "previous_sha256": "3e38dad79926c89c4098e5742674dac2585476eb84bc58d1ae6cf2544b044895",
+      "received_sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996"
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "previous_sha256": "1ae6fadf4ed62f4cfab5045e72821ea9a31d3f6baa54c09c18808f2b27071efc",
+      "received_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6"
+    }
+  ],
+  "status_receiving_rule": "Cheap adequate realization is not an absent trigger. Applicable facets can be satisfied with existing information; compound claims are assessed facet by facet. Relation materiality is independent of predicate PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED.",
+  "nontrigger_exclusion_check": "The five received IR changes and all AR applicability changes were checked against existing block activation/negative reasons. No negative was justified by the existence of a cheap adequate path. One material-interface sentence used nontrigger ambiguously and was clarified. The separate received CI partial-input correction exposed four AR-10 full-target false negatives, corrected below.",
+  "interface_wording_changes": [
+    {
+      "source_id": "AR-06",
+      "target_id": "IR-09",
+      "before": "A material unresolved dependency justifies a bounded unknown or targeted reopening; if current knowledge already suffices, extra representation work is a nontrigger.",
+      "after": "A material unresolved interpretation dependency justifies a bounded unknown or targeted reopening. When current knowledge and available context satisfy the objective, the applicable understanding requirement can be met without extra representation work; scoped stopping can then be justified cheaply rather than marked INAPPLICABLE.",
+      "status_unchanged": true
+    }
+  ],
+  "relation_classification_changes": [
+    {
+      "source_id": "IR-03",
+      "target_id": "AR-10",
+      "before": {
+        "source_id": "IR-03",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-FEEDBACK",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-NEED",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Traceable query reformulation does not identify a responsible custodian or make an external dependency persist; its source-discovery usefulness is generic without a stewardship contract.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-03",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-FEEDBACK",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-NEED",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Traceable reformulation identifies feedback-source records and added-information dependencies that must remain reachable if the query trajectory is to be reconstructable later. Those objects/access needs are partial stewardship inputs; holder, horizon, agreement and actual continuing availability remain independently required.",
+        "status": "MATERIAL_RELATION",
+        "activation": "The source output identifies concrete evidence/context objects or an access/reopening route, and the declared later use/horizon depends on continued availability. A merely generic discovery capability or an immediate task with no ongoing dependency is outside this route.",
+        "independent_premises": "Appropriate holder, access horizon, authority/agreement, maintenance resources and failure contingency must be supplied separately. Their absence can leave stewardship coverage UNKNOWN; it does not erase the useful partial relation or turn correct reporting into PASS."
+      },
+      "reason": "The prior negative wrongly demanded an actual custodian/agreement from a mechanism that can supply a concrete stewardship object/access requirement. This is the same whole-target error exposed by the received CI-04→AR-10 correction. Generic discovery alone remains excluded."
+    },
+    {
+      "source_id": "IR-04",
+      "target_id": "AR-10",
+      "before": {
+        "source_id": "IR-04",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Marginal reading-portfolio choice does not establish who maintains a record or access path; selecting a useful source is not a stewardship arrangement.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-04",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "An identified evidence portfolio and its source-dependence account specify which records/context must remain accessible for a later receiving use. This supplies stewardship objects and access requirements, without establishing who maintains them or proving a durable custody arrangement.",
+        "status": "MATERIAL_RELATION",
+        "activation": "The source output identifies concrete evidence/context objects or an access/reopening route, and the declared later use/horizon depends on continued availability. A merely generic discovery capability or an immediate task with no ongoing dependency is outside this route.",
+        "independent_premises": "Appropriate holder, access horizon, authority/agreement, maintenance resources and failure contingency must be supplied separately. Their absence can leave stewardship coverage UNKNOWN; it does not erase the useful partial relation or turn correct reporting into PASS."
+      },
+      "reason": "The prior negative wrongly demanded an actual custodian/agreement from a mechanism that can supply a concrete stewardship object/access requirement. This is the same whole-target error exposed by the received CI-04→AR-10 correction. Generic discovery alone remains excluded."
+    },
+    {
+      "source_id": "IR-09",
+      "target_id": "AR-10",
+      "before": {
+        "source_id": "IR-09",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Search termination cannot create continuing maintenance duties or discharge a custodian; reporting an access gap is distinct from assigning and fulfilling responsibility.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-09",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "A scoped stopping disposition with a concrete reopening route identifies sources and dependencies that must remain reachable for that future inquiry. The route supplies partial stewardship requirements; terminating the present search neither creates nor discharges custody duties.",
+        "status": "MATERIAL_RELATION",
+        "activation": "The source output identifies concrete evidence/context objects or an access/reopening route, and the declared later use/horizon depends on continued availability. A merely generic discovery capability or an immediate task with no ongoing dependency is outside this route.",
+        "independent_premises": "Appropriate holder, access horizon, authority/agreement, maintenance resources and failure contingency must be supplied separately. Their absence can leave stewardship coverage UNKNOWN; it does not erase the useful partial relation or turn correct reporting into PASS."
+      },
+      "reason": "The prior negative wrongly demanded an actual custodian/agreement from a mechanism that can supply a concrete stewardship object/access requirement. This is the same whole-target error exposed by the received CI-04→AR-10 correction. Generic discovery alone remains excluded."
+    },
+    {
+      "source_id": "IR-10",
+      "target_id": "AR-10",
+      "before": {
+        "source_id": "IR-10",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-NEED",
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-COST",
+          "ATTR-IR-STOP",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-FEEDBACK"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "A general next-source inquiry can locate a holder but does not itself create an agreement or demonstrate durable stewardship; such independent responsibility evidence would be a new input.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "after": {
+        "source_id": "IR-10",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-NEED",
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-COST",
+          "ATTR-IR-STOP",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-FEEDBACK"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "A discriminating next inquiry can identify a concrete material dependency or a known adverse-source route required by a later receiving use. Where that identified basis must remain available, it supplies a partial stewardship object/access requirement; generic question selection without such a concrete dependency supplies no such input.",
+        "status": "MATERIAL_RELATION",
+        "activation": "The source output identifies concrete evidence/context objects or an access/reopening route, and the declared later use/horizon depends on continued availability. A merely generic discovery capability or an immediate task with no ongoing dependency is outside this route.",
+        "independent_premises": "Appropriate holder, access horizon, authority/agreement, maintenance resources and failure contingency must be supplied separately. Their absence can leave stewardship coverage UNKNOWN; it does not erase the useful partial relation or turn correct reporting into PASS."
+      },
+      "reason": "The prior negative wrongly demanded an actual custodian/agreement from a mechanism that can supply a concrete stewardship object/access requirement. This is the same whole-target error exposed by the received CI-04→AR-10 correction. Generic discovery alone remains excluded."
+    }
+  ],
+  "prior_ar10_negative_block": {
+    "id": "X-ARIR-AR-10-REVERSE-NEGATIVE",
+    "source_ids": [
+      "IR-03",
+      "IR-04",
+      "IR-09",
+      "IR-10"
+    ],
+    "target_ids": [
+      "AR-10"
+    ],
+    "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+    "relation_type": "NO_TYPED_CONTRIBUTION_WITHOUT_NEW_SUBSTANTIVE_PREMISE",
+    "source_contribution": "The listed IR mechanisms remain valid in their own retrieval/inquiry scope, but the exact output they provide is not the archival observation or responsibility required here.",
+    "target_receiving_operation": "Distributed custody with explicit stewardship responsibility; receiver: Creator, archive, collaborating repository and receiving user. Specify who maintains which record, representation information and access path; preserve handoff evidence and alternatives appropriate to the objective.",
+    "activation": "Assessed at the existing scoped archival criterion, without silently adding a new source observation, special-purpose label instrument, authority or preservation/custody operation.",
+    "independent_premises": "Direct archival evidence remains necessary for the criterion. Generic capability to search for such evidence is not itself a scientific relation under the declared scope.",
+    "failure_or_boundary": "A search or portfolio can discover a holder, and logs can be records themselves, but continuing responsibilities require an agreement, maintained access evidence or other stewardship basis. Finding the holder or ending the inquiry is not that basis. Reopen when a concrete duty/access contract is added.",
+    "rationale": "The negative is about the specified source output and receiving operation, not a claim that the disciplines never interact. Member-specific reasons distinguish different bearers/criteria; the plausible contrary use and exact re-entry premise are explicit.",
+    "plausible_contrary_use_challenge": "A search or portfolio can discover a holder, and logs can be records themselves, but continuing responsibilities require an agreement, maintained access evidence or other stewardship basis. Finding the holder or ending the inquiry is not that basis. Reopen when a concrete duty/access contract is added.",
+    "evidence_refs": [
+      "research/archives/PROPERTY-REGISTER.json#AR-10",
+      "SRC-AR-05",
+      "SRC-AR-06",
+      "SRC-AR-07",
+      "SRC-AR-10",
+      "SRC-AR-13",
+      "SRC-AR-19",
+      "research/retrieval/properties.json#IR-03",
+      "research/retrieval/properties.json#IR-04",
+      "research/retrieval/properties.json#IR-09",
+      "research/retrieval/properties.json#IR-10",
+      "SRC-IR-01",
+      "SRC-IR-03",
+      "SRC-IR-14",
+      "SRC-IR-15",
+      "SRC-IR-05",
+      "SRC-IR-06",
+      "SRC-IR-04",
+      "SRC-IR-26",
+      "SRC-IR-27",
+      "SRC-IR-07",
+      "SRC-IR-16"
+    ],
+    "member_specific_interfaces": [
+      {
+        "source_id": "IR-03",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-FEEDBACK",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-NEED",
+          "ATTR-IR-COST"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Traceable query reformulation does not identify a responsible custodian or make an external dependency persist; its source-discovery usefulness is generic without a stewardship contract.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      {
+        "source_id": "IR-04",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-COST",
+          "ATTR-IR-CORPUS"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Marginal reading-portfolio choice does not establish who maintains a record or access path; selecting a useful source is not a stewardship arrangement.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      {
+        "source_id": "IR-09",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "Search termination cannot create continuing maintenance duties or discharge a custodian; reporting an access gap is distinct from assigning and fulfilling responsibility.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      {
+        "source_id": "IR-10",
+        "target_id": "AR-10",
+        "source_ports": [
+          "ATTR-IR-NEED",
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-COST",
+          "ATTR-IR-STOP",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-FEEDBACK"
+        ],
+        "target_ports": [
+          "ATTR-AR-13",
+          "ATTR-AR-16",
+          "ATTR-AR-17",
+          "ATTR-AR-20"
+        ],
+        "target_predicates": [
+          "PRED-AR-10"
+        ],
+        "contract": "A general next-source inquiry can locate a holder but does not itself create an agreement or demonstrate durable stewardship; such independent responsibility evidence would be a new input.",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      }
+    ],
+    "costs_and_currentness": "Compare against the target's cheap sufficient alternative. Extra search, review, context or documentation cost can outweigh benefit. Changed claim scope, criterion, artifact, receiver or new substantive input reopens the exact affected slot.",
+    "reverse_assessment": "The corresponding AR-to-IR direction is independently recorded in the FORWARD block; materiality is not assumed symmetric.",
+    "evidence_ceiling": "A1 author analytical receiving-contract judgment, not empirical benefit or independent qualification."
+  },
+  "member_records_otherwise_unchanged": 235,
+  "scope": "No new primary inquiry or broad matrix re-examination. Reconsideration limited to applicability status inheritance and four AR-10 reverse directions exposed by the received partial-input diagnostic.",
+  "prior_census": {
+    "material": 222,
+    "scoped_negative": 18,
+    "directed_slots": 240
+  },
+  "successor_census": {
+    "material": 226,
+    "scoped_negative": 14,
+    "directed_slots": 240
+  },
+  "cross_predecessor_sha256": "5c455698a553c9b040ba356bab1cb5ee627140bfd7b9fcd22f061b38c7d44854",
+  "independent_qualification": "PENDING; root/adviser owns final disposition",
+  "cross_successor_sha256": "19ddcab203f71d5b7f0d8f137a2314feda34a64e960c5bf76cdd420cccbc6cc7"
+}

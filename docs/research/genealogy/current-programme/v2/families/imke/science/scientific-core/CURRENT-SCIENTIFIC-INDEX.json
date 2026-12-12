@@ -1,0 +1,61 @@
+{
+  "subject": "IMKE-S-AUTHOR-20261207-v4",
+  "role": "AUTHOR_CORRECTED_FOR_SAME_EXISTING_TWO_TERMINAL_FUNCTIONS",
+  "finding": "IMKE-S-V3-QF01-R",
+  "current_routes": [
+    {
+      "path": "S-SCIENTIFIC-SYNTHESIS.md",
+      "sha256": "f01764bd0ae53d43f1f16534d61058f3a6caea0d057cc662285bb70579417eb3"
+    },
+    {
+      "path": "FOCUSED-CONTINUATION-HANDBACK.md",
+      "sha256": "21603484d5b44553dcb1aad42b31d2ebbe9d66fed13154c8085b81e9a1d2bfee"
+    },
+    {
+      "path": "SCI-DOC-OPERATIVE.md",
+      "sha256": "b1174e66fef12a1602c4c72970708d9f42bf4497230067f5932a0e8ca598deb8"
+    },
+    {
+      "path": "PLANNER-B1-B3-INTAKE.md",
+      "sha256": "7c5dfa108afb992e1b9119ce16d86ae3ccd9b98dd3fde7d3eabb60f95d107ced"
+    },
+    {
+      "path": "corrections/v4/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "cd21e4766b1a856a074de652eb8bac1a7d12c114cee52b9d8c69c70fdd1ed2f1"
+    },
+    {
+      "path": "corrections/v4/RECEIVING-EVIDENCE.json",
+      "sha256": "de8047d7fa832f749801ddfc4bf845d23476fc35c40b793eeba021b64ceccbad"
+    },
+    {
+      "path": "corrections/v4/BEFORE-AFTER.json",
+      "sha256": "cecd355340c363b949270fa1163b300ffcdf01ae49953b4cb11ae710cfb38172"
+    },
+    {
+      "path": "corrections/v4/PROPAGATION-RECEIPT.json",
+      "sha256": "22c5bb2bd77f453c724dd863cd56ef20cfd91c70b392648bf4390c015e80c0e7"
+    },
+    {
+      "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "79f134c7dcfa5f26ad192a683d868d06d7232ce5a005b912bac8e2382867cd8b"
+    },
+    {
+      "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "0951e7b57474bf4e66ce0797c84a5c8946e0426e795bbb6afbb484a820d66dd6"
+    },
+    {
+      "path": "data/PAIR-ACCOUNTING.json",
+      "sha256": "51b2975e017600fffa51d9a586f1f5dd5830e7588fa5a8596517b67d818c66e6"
+    },
+    {
+      "path": "data/NEUTRAL-INTAKE.json",
+      "sha256": "bdcd6d53b185f499a7d9136a578d64aa917ee7718945cc84f31161b8b14e578b"
+    }
+  ],
+  "history": "Exact v3 private dependency plus full v3 qualification; complete v2/v1/launch chain and all earlier maps/judgments remain. Versioned v3 collections with current subject fields serve current v4 receiving; unchanged lane results and before/after receipts retain their historical subject identities.",
+  "accepted_v3_increment": 545,
+  "v4_material_increment": 1,
+  "current_check": "methods/check_v4_receiving.py",
+  "experiments_required_or_performed": 0,
+  "terminal_status": "Both actual v3 judgments received; v4 remains for the same two existing independent functions. No v4 terminal acceptance claimed."
+}

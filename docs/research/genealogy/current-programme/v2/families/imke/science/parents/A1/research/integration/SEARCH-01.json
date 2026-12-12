@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "purpose": "INT-02/03/06 primary prior art for preservation, derivation, citation and curation",
+  "request": {
+    "system1_search_query": [
+      {
+        "q": "site.dcc.ac.uk curation lifecycle model Higgins 2008 appraisal conceptualise representation information"
+      },
+      {
+        "q": "site.w3.org TR prov-dm provenance influence derivation entity activity validity truth 2013"
+      },
+      {
+        "q": "site.force11.org data citation principles specificity verifiability persistence 2014"
+      },
+      {
+        "q": "site.rd-alliance.org data citation dynamic data query timestamp 2015 recommendations"
+      }
+    ],
+    "response_length": "long"
+  }
+}
