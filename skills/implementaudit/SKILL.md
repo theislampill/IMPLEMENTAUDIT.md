@@ -358,6 +358,7 @@ contract phrase: AUDIT_COMPLETE before IMPLEMENTAUDIT_RUN_COMPLETE. Never print
 completion markers when a handoff marker remains active.
 
 Repeat nonterminal audit markers per round; emit final audit closure once.
+Do not replay a completion marker in a later summary or final response.
 In later summaries or final responses, describe the result without reprinting
 its already-emitted completion marker.
 
@@ -395,6 +396,6 @@ Capability Ledger:
 Quality bar before final:
 
 - Verify terminal items and explicit deferrals/owner decisions; owner/source edits
-  respecting generated-source policy; recorded Smoke A/B and final audit; whole-tree deliverable
-  and cleanliness; stated Graphify/ActiveGraph limits. Keep proof, release, install,
-  marketplace, issue, license and provenance claims within evidence and authorization.
+  under generated-source policy; recorded Smoke A/B and final audit; whole-tree
+  deliverable/cleanliness; stated Graphify/ActiveGraph limits. Keep all claims
+  within evidence and authorization.
