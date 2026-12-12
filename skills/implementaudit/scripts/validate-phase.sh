@@ -586,14 +586,13 @@ for item, fields in covered:
             die('preserve producer exit authority: enable `set -o pipefail` before the first pipe or immediately preserve `${PIPESTATUS[0]}` as the exit verdict: ' + item)
     if not has_one_verification_producer(command):
         die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
-    # A filter cannot own the producer's capture. Require its exact
-    # redirection, or the first tee fed directly by both streams.
+    # Bind the producer, before any filter. The run-root placeholder is data.
     capture = whole_capture_matches[0]
-    if capture.re is TEE_CAPTURE:
-        if command[:capture.start()].count("|") != 1 or command.count(">") != 1:
-            die('full capture requires the first tee without competing redirections')
-    elif "|" in command[:capture.start()] or command.count(">") != (1 if capture["operator"] == "&>" else 2):
-        die('full capture requires direct producer redirection without competing redirections')
+    tee = capture.re is TEE_CAPTURE
+    redirects = 1 if tee or capture["operator"] == "&>" else 2
+    if (command[:capture.start()].count("|") != int(tee) or
+            command.replace("<run-root>/", "").count(">") != redirects):
+        die('full capture requires direct redirection or the first tee without competing redirections')
     if window and not pipes:
         die('mandatory command captures only a tail/head window instead of whole output: ' + item)
     if value == "partial":

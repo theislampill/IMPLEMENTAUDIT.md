@@ -123,6 +123,11 @@ else
   not_ok "late-pipefail failure did not name producer-authority ordering"
 fi
 
+make_coverage_phase "$tmp/root.md"
+sed -i 's|evidence/build.log|<run-root>/evidence/build.log|g' "$tmp/root.md"
+if bash "$phase_validator" "$tmp/root.md" >"$out" 2>&1; then ok
+else not_ok "run-root placeholder mistaken for stream redirection"; fi
+
 # Status fidelity cannot restore lines discarded before the named capture.
 for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
            'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
