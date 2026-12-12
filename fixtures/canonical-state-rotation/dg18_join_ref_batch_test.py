@@ -20,8 +20,8 @@ PARSER.add_argument('--isolated-child',action='store_true')
 OPTIONS,UNIT_ARGS=PARSER.parse_known_args()
 ROOT=OPTIONS.repo_root.resolve(strict=True)
 METHODS=(
- 'test_first_marker_cannot_substitute_an_earlier_receipt',
  'test_actual_complete_joins_use_fresh_closed_censuses',
+ 'test_first_marker_cannot_substitute_an_earlier_receipt',
  'test_anchor_removed_after_opening_batch_refuses_before_return',
  'test_loaded_custody_before_and_during_plain_join_refuses',
  'test_selected_scope_identity_nested_reset_and_exception_close',
