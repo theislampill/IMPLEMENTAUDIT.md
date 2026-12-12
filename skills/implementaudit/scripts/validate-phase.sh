@@ -494,7 +494,7 @@ WHOLE_CAPTURE = re.compile(
     re.IGNORECASE,
 )
 TEE_CAPTURE = re.compile(
-    r"(?<!\S)tee[ \t]+(?P<target>[^;|\s]+)", re.IGNORECASE)
+    r"(?<!\S)tee[ \t]+(?P<target>[^;|\s]+)")
 PIPELINE = re.compile(r"(?<!\|)\|(?!\|)")
 WINDOW_EXCERPT = re.compile(
     r"\|\s*(?:tail|head)\b|\|\s*Select-Object\b|"
@@ -528,6 +528,8 @@ def has_one_verification_producer(command, pipes):
     start = setup.end() if setup else 0
     end = status.start() if status else None
     working = command[start:end]
+    if re.match(r"(?:time\s+(?:-p\s+)?(?:--\s+)?)*!(?=\s|$)", working):
+        die("negation inverts the producer exit authority")
     background = re.search(r"(?<![>&])&(?![>&])", working)
     return not background and all(
         token not in working for token in (";", "&&", "||"))

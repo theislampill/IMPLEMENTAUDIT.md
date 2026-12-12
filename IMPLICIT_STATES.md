@@ -1142,6 +1142,22 @@ limit. It cannot determine why an author edited packaged text.
 - Step conclusion, process exit, structured observation, current source binding
   and prerequisite qualification are independent dimensions. `continue-on-error`
   can leave a successful step conclusion after the receiving program exits one.
+- For mandatory full capture, validate-phase.sh checks the declared shape
+  and rejects status inversion (tests/lossless-evidence-capture.test.sh).
+  A preserved producer exit alone can mask recorder failure. Require
+  observed recording success and a fresh, complete capture before use.
+  check-closure-surface.sh can refuse missing or visibly truncated evidence
+  but cannot establish freshness or completeness from file presence.
+- The C5 observer can also exit zero while its structured source result
+  refuses admission. Check the expected checkout, source result, overall
+  admission and native flags separately. On PR351 the 7,536 tracked files
+  alone exceed the 4,096-entry profile. Preserve its original limits and
+  no-native-credit disposition. See scripts/work-graph-c5-inputs.py,
+  scripts/qualify-work-graph-prefix.py and run 49007041548.
+- A successful unittest subprocess may report a skipped case. The fresh
+  process summaries report exit status, with case outcomes retained in
+  the individual streams. See the typed publication, claim transaction and
+  C02 publication wrappers in fixtures/canonical-state-rotation.
 - CI680 did that when the selected current loader was absent from the held-source
   pin table. The step label did not qualify the prerequisite; the refusal and
   subsequent composite test failures remain evidence.
