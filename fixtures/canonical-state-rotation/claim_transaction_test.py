@@ -811,6 +811,50 @@ class RealHelperIntegration(unittest.TestCase):
         self.assertEqual(joined["pointer"]["continuity_epoch"], "G0003")
         self.assertIsNone(self.owner.read_ref(self.fixture.repo, self.owner.receipt_ref(self.context, "G0002")))
 
+        # The recovery epoch still depends on the failed allocation even
+        # though that allocation never acquired a receipt.
+        self.check_recovery_closure(joined)
+
+    def check_recovery_closure(self, joined):
+        owner, context = self.owner, self.context
+        epoch = owner.epoch_ref(context, "G0002")
+        receipt = owner.receipt_ref(context, "G0002")
+        failed_oid = owner.read_ref(self.fixture.repo, epoch)
+        failed_anchor = owner.anchor_ref(context, failed_oid)
+        pointer_anchor = owner.anchor_ref(context, joined["pointer_oid"])
+        original_match = owner.refs_match
+        targets = [failed_anchor, epoch, receipt]
+        failed_receipt = owner.read_ref(self.fixture.repo, receipt)
+        if failed_receipt:
+            data = owner.read_receipt(context, receipt + "@" + failed_receipt)
+            targets.extend(owner.anchor_ref(context, oid) for oid in (failed_receipt, data["pointer_oid"]))
+        for target in targets:
+            old = owner.read_ref(self.fixture.repo, target)
+            observed = []
+
+            def drop_after_selection(repo, refs):
+                match = original_match(repo, refs)
+                if pointer_anchor in refs:
+                    observed.append((target in refs, match))
+                    if len(observed) == 1 and match:
+                        if old:
+                            self.fixture.git("update-ref", "-d", target, old)
+                        else:
+                            self.fixture.git("update-ref", target, failed_oid, "0" * 40)
+                return match
+
+            with self.subTest(target=target), mock.patch.object(owner, "refs_match", drop_after_selection):
+                with self.assertRaisesRegex(owner.RotationError, "currentness authorities changed"):
+                    owner.require_current_generation_join_v1(context)
+                self.assertEqual(observed, [(False, True), (True, False)])
+            if old:
+                self.assertIsNone(owner.read_ref(self.fixture.repo, target))
+                self.fixture.git("update-ref", target, old, "0" * 40)
+            else:
+                self.assertEqual(target, receipt)
+                self.fixture.git("update-ref", "-d", target, failed_oid)
+        self.assertEqual(owner.require_current_generation_join_v1(context), joined)
+
     def test_real_helper_retains_actual_failed_receipt_and_pair_on_marker_failure(self):
         original = self.owner.update_refs
         armed = True
@@ -827,6 +871,7 @@ class RealHelperIntegration(unittest.TestCase):
         failed_ref = self.owner.receipt_ref(self.context, "G0002")
         failed_oid = self.owner.read_ref(self.fixture.repo, failed_ref)
         self.assertEqual(joined["pointer"]["predecessor_receipt_ref_oid"], failed_ref + "@" + failed_oid)
+        self.check_recovery_closure(joined)
         self.fixture.git("reflog", "expire", "--expire=now", "--all")
         self.fixture.git("gc", "--prune=now")
         again = self.owner.require_current_generation_join_v1(self.context)

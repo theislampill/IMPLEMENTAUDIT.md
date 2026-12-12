@@ -1211,6 +1211,11 @@ def anchor_ref(context, oid):
     return f"refs/implementaudit/state-archives/{context['controller']}/objects/{oid}"
 
 
+def _retain_ref(guards, ref, oid):
+    if guards.setdefault(ref, oid) != oid:
+        raise RotationError('HISTORY_REF_CHANGED: one retained ref acquired two identities')
+
+
 def require_anchor(context, oid, closing=None):
     ref = anchor_ref(context, oid)
     if read_ref(context['repo'], ref) != oid:
@@ -1226,7 +1231,7 @@ def epoch_material(record):
     return material
 
 
-def validate_epoch(context, record, expected_epoch):
+def validate_epoch(context, record, expected_epoch, *, closing=None):
     keys = {"schema", "transition", "prepared", "controller_oid", "expected_pointer_oid",
             "expected_marker_oid", "failed_epoch_oid", "failed_pointer_oid"}
     progress = type(record) is dict and record.get('schema') == 'implementaudit.ordinary-progress-epoch.v1'
@@ -1283,7 +1288,7 @@ def validate_epoch(context, record, expected_epoch):
                     failed_epoch, failed_generation, record['failed_epoch_oid'], record['failed_pointer_oid'])
         if not isinstance(record['failed_epoch_oid'], str) or not OID.fullmatch(record['failed_epoch_oid']):
             raise RotationError("recovery lacks the retained failed allocation")
-        failed, failed_oid = read_epoch(context, failed_epoch, require_rotation=True)
+        failed, failed_oid = read_epoch(context, failed_epoch, require_rotation=True, closing=closing)
         if (failed_oid != record['failed_epoch_oid'] or failed['transition']['transition_kind'] != "rotation"
                 or failed['prepared'] != prepared):
             raise RotationError("recovery replaced the exact failed allocation or archived preimage")
@@ -1344,7 +1349,19 @@ def read_epoch(context, epoch, *, require_rotation=False, closing=None):
     if require_rotation and (type(record) is not dict or type(record.get("transition")) is not dict
                              or record['transition'].get("transition_kind") != "rotation"):
         raise RotationError("the declared failed allocation must be one original rotation")
-    validated = validate_epoch(context, record, epoch)
+    validated = validate_epoch(context, record, epoch, closing=closing)
+    if closing is not None:
+        _retain_ref(closing, epoch_ref(context, epoch), oid)
+        source = record['prepared']['predecessor']
+        _retain_ref(closing, source['receipt_ref'], source['receipt_oid'])
+        transition = record['transition']
+        if transition['transition_kind'] == 'recovery':
+            token = transition['failed_transition_receipt_ref_oid']
+            receipt = split_receipt_token(context, token)[1] if token else None
+            _retain_ref(closing, receipt_ref(context, transition['failed_transition_epoch']), receipt)
+            for retained in (receipt, record['failed_pointer_oid']):
+                if retained:
+                    require_anchor(context, retained, closing)
     if 'progress_review' in record:
         for retained in _progress_evidence(record['progress_review']):
             require_anchor(context, retained, closing)
@@ -1515,9 +1532,12 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
     closing.update(anchors)
     closing[anchor_ref(context, intent_oid)] = intent_oid
     closing.update(history_guards)
+    closing['HEAD'] = transition['head']
+    closing[publication_ref(context, pointer['continuity_epoch'])] = intent_oid
+    _retain_ref(closing, marker[7], marker[8])
+    _retain_ref(closing, ref, oid)
     verify_custody(context)
-    if (authorities(context) != observed or read_ref(context['repo'], ref) != oid
-            or not refs_match(context['repo'], closing)):
+    if authorities(context) != observed or not refs_match(context['repo'], closing):
         raise RotationError("currentness authorities changed during readback")
     result = dict(pair, pointer=pointer, pointer_oid=observed['pointer'], marker_oid=observed['marker'],
                   receipt_token=ref + "@" + oid, epoch_oid=epoch_oid)
@@ -1525,7 +1545,7 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
         # Output from this completed owner JOIN, never supplied evidence. The
         # private witness is admitted by require_current_generation_join_v1.
         _current_read._capture_join_v1(_CURRENT_GENERATION_ISSUER_V1, context, result,
-            observed, record, epoch_oid, intent_oid, closing, marker)
+            observed, record, closing)
     return result
 
 
@@ -2138,12 +2158,11 @@ class _CurrentGenerationReadV1:
             raise RotationError('current generation observation has no retained exact source and pair')
         self._retained.verify()
 
-    def _capture_join_v1(self, issuer, context, joined, observed, record, epoch_oid,
-                         intent_oid, history_guards, marker):
+    def _capture_join_v1(self, issuer, context, joined, observed, record, history_guards):
         if issuer is not _CURRENT_GENERATION_ISSUER_V1:
             raise RotationError('foreign current generation observation issuer')
         _check_current_generation_mint_v1(self, context)
-        pointer, transition, prepared = joined['pointer'], record['transition'], record['prepared']
+        pointer, transition = joined['pointer'], record['transition']
         if self._generation != context['run_root'] / 'state-generations' / pointer['projection_generation_id']:
             raise RotationError('current generation changed before retained owner observation')
         receipt = read_receipt(context, joined['receipt_token'])
@@ -2153,15 +2172,6 @@ class _CurrentGenerationReadV1:
             raise RotationError('current generation observation requires an original14 current boundary')
         guards = dict(history_guards)
         guards.update(owner_guards(context, observed))
-        guards.update({'HEAD':transition['head'], epoch_ref(context, pointer['continuity_epoch']):epoch_oid,
-            publication_ref(context, pointer['continuity_epoch']):intent_oid,
-            prepared['archive_ref']:prepared['archive_manifest_oid'],
-            prepared['predecessor']['receipt_ref']:prepared['predecessor']['receipt_oid'],
-            marker[7]:marker[8]})
-        ref, oid = split_receipt_token(context, joined['receipt_token'])
-        guards[ref] = oid
-        pred_ref, pred_oid = split_receipt_token(context, pointer['predecessor_receipt_ref_oid'])
-        guards[pred_ref] = pred_oid
         current = {'controller_id':context['controller'], 'repository_identity':str(context['repo']),
             'explicit_run_root':str(context['run_root']), 'claim_id':context['claim_id'],
             'continuity_receipt':joined['receipt_token'], 'continuity_generation':pointer['continuity_epoch'],
@@ -5489,9 +5499,7 @@ def resolve_retained_predecessor_v1(context, receipt_token, expected_current):
         held_generations = set()
 
         def guard(ref, oid):
-            if ref in guards and guards[ref] != oid:
-                raise RotationError('HISTORY_REF_CHANGED: one retained ref acquired two identities')
-            guards[ref] = oid
+            _retain_ref(guards, ref, oid)
 
         def anchor(oid):
             if oid is not None:

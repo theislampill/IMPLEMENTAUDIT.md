@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
-      "bytes": 416006,
-      "sha256": "58daa7acd343d431b86a05212c1896dff80b38ab36baf77f1d3b08ce5b444e8b",
+      "bytes": 416247,
+      "sha256": "7e2537256b9a822dd31f2ccff999bd2ce56cf040971e7c082a3d490ac2c8acd9",
       "semantic_owner": "R0033",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/route-transaction.py",
@@ -176,6 +176,10 @@
       "dg18_owner_heap_preimage": {
         "bytes": 415765,
         "sha256": "fceece21593503e853adcdee80e39e00c80377e8748e2c2b60bd1edfdfb46a51"
+      },
+      "dg18_recovery_fence_preimage": {
+        "bytes": 416006,
+        "sha256": "58daa7acd343d431b86a05212c1896dff80b38ab36baf77f1d3b08ce5b444e8b"
       }
     },
     {
@@ -189,8 +193,8 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 259122,
-      "sha256": "178b806c509b64f9d6e9dac67fe7e4fbbd74cde0872d0d7956f009cd97823146",
+      "bytes": 259266,
+      "sha256": "979ab6e28cf6d198c019bd35a4ea6b4e60ea55b851a748b0b0c344915c939082",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
@@ -374,6 +378,10 @@
       "dg18_owner_heap_preimage": {
         "bytes": 258978,
         "sha256": "051142d68532cbcb9b4f2835e13db341dd02166b9974bf7bcecb5212102a5b28"
+      },
+      "dg18_recovery_fence_preimage": {
+        "bytes": 259122,
+        "sha256": "178b806c509b64f9d6e9dac67fe7e4fbbd74cde0872d0d7956f009cd97823146"
       }
     }
   ],

@@ -780,6 +780,11 @@ limit. It cannot determine why an author edited packaged text.
   The JOIN checks the retained anchor population and opens each distinct object.
   The closing reference check also covers the batched identities, original
   marker and epoch evidence, retained publication intent and archive guards.
+  Plain and retained reads close the selected HEAD, epoch and publication
+  names and predecessor and marker receipt names. Recovery also carries the
+  failed allocation and the presence or absence of its receipt. Divergent
+  selections for one name refuse. See claim_transaction_test.py and
+  dg18_join_ref_batch_test.py for late loss and absent-receipt substitution.
   A missing anchor at that observation withholds the result even when its
   immutable object still reads correctly. This does not detect an unobserved
   change restored between observations. The enclosing owner retains its own

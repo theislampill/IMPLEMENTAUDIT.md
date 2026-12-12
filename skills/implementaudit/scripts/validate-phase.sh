@@ -430,11 +430,8 @@ if not items:
 if missing_expected:
     die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
 
-# Evidence property tags (#3): every command declares which property class
-# it exercises (structural / behavioral / provenance). Newly authored specs
-# (any tagged item present) REQUIRE tags on every item; a fully untagged
-# spec is treated as legacy and warned, not failed. Authorization is not an
-# evidence property and is not accepted as one.
+# #3: tag every new command with its tested property and scope. Authorization
+# is separate. A completely untagged legacy bank receives a warning.
 import shlex
 
 CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
@@ -465,9 +462,7 @@ if badly:
 if tagged and len(tagged) != len(items):
     untagged = [i for i in items if i not in tagged]
     die('## Mandatory commands mixes tagged and untagged items — every command in a newly authored spec declares `property: structural|behavioral|provenance`; untagged: ' + '; '.join(untagged[:3]))
-# A property tag without a scope is the mis-scoped-validator hazard the
-# tag exists to prevent: the class says WHAT KIND of evidence, the scope
-# says what the check actually tests (and implicitly what it does not).
+# Scope distinguishes the actual check from a broader claim of the same class.
 noscope = [i for i in tagged if not usable(rows[i][1].get("scope"))]
 if noscope:
     die('property-tagged command lacks `scope:` (the plain-language statement of what this check actually tests): ' + '; '.join(noscope[:3]))
@@ -592,10 +587,8 @@ for item, fields in covered:
     if value == "partial":
         die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
 
-# Census discipline (#79) shares the parser and coverage diagnostics above.
-# A complete claim needs both a faithful capture and a reconciled mechanical
-# denominator. An honest M-of-N sample may carry the same full field group
-# without being promoted to a whole-population claim.
+# #79: complete claims need lossless capture and a mechanical denominator.
+# Supplying those fields for a sample does not make it a census.
 CENSUS_FIELDS = (
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
@@ -739,10 +732,8 @@ PY
   [ "$python_errors" -eq 0 ] || err "## Mandatory commands needs non-placeholder list items with expected success shape"
   python_errors=0
 
-  # Check (#50): executor reconstructibility — vague language always fails;
-  # ordered implementation steps with per-step verification, scope boundaries,
-  # and plan-specific STOP conditions are required on newly authored specs;
-  # specs without an Implementation steps section pass as legacy with warning.
+  # #50: reject vague work even on legacy specs. When steps are present,
+  # require ordering, per-step verification, scope and plan-specific stops.
   "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
 import re, sys
 from pathlib import Path

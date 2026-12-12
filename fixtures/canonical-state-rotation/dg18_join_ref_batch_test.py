@@ -154,8 +154,10 @@ class CurrentJoinRefBatch(unittest.TestCase):
   ref=C.anchor_ref(context,pointer)
   publication=C.publication_ref(context,first['pointer']['continuity_epoch'])
   intent=C.read_ref(context['repo'],publication)
-  for oid in (pointer,intent):
-   target=C.anchor_ref(context,oid)
+  epoch=C.epoch_ref(context,first['pointer']['continuity_epoch'])
+  pred,prior=C.split_receipt_token(context,first['pointer']['predecessor_receipt_ref_oid'])
+  for target,oid in ((ref,pointer),(C.anchor_ref(context,intent),intent),
+                     (epoch,first['epoch_oid']),(publication,intent),(pred,prior)):
    observed=[]
    actual=C.refs_match
    def intervene(repo,expected):
