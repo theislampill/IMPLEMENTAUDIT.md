@@ -205,6 +205,27 @@ fi
 printf 'work verified\n' > "$tmp/smoke-b-result/evidence/smoke-b.log"
 bash "$helper" "$tmp/smoke-b-result"
 
+(
+  root="$tmp/smoke-b-result"
+  spec="$root/phases/phase-1.md"
+  log="$root/evidence/smoke-b.log"
+  cp "$spec" "$tmp/literal"
+  for form in wrapped last quoted; do
+    case $form in
+      wrapped) sed 's/; expected:/;\n  expected:/' "$tmp/literal" ;;
+      last) sed -E 's/; capture: ([^;]+); (expected: .*)/; \2; capture: \1/' "$tmp/literal" ;;
+      quoted) sed "s/true >/true --label 'note; expected: output line missing; text' >/" "$tmp/literal" ;;
+    esac > "$spec"
+    printf 'missing\n' > "$log"
+    if output=$(bash "$helper" "$root" 2>&1) ||
+       [[ $output != *"lacks its expected output line"* ]]; then
+      printf 'literal field lost in %s row\n' "$form" >&2; exit 1
+    fi
+    printf 'work verified\n' > "$log"
+    bash "$helper" "$root"
+  done
+)
+
 mkdir -p "$tmp/done-capture-missing"
 cp -r "$tmp/good/." "$tmp/done-capture-missing/"
 write_capture_phase "$tmp/done-capture-missing/phases/phase-1.md" done \

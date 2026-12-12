@@ -230,13 +230,10 @@ else
   py_cmd=()
 fi
 
-PLACEHOLDER_TERMS='{{|tbd|todo|n/a|placeholder|criterion 1|criterion 2|work bullet|command 1|evidence 1|why one sentence|one line task'
-
 if [ "${#py_cmd[@]}" -gt 0 ]; then
-  python_errors=0
-
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
+  # Validate one phase image. Keep legacy list and continuation rules distinct.
+  "${py_cmd[@]}" - "$phase_file" <<'PY' || err "phase content validation failed"
+import re, shlex, sys
 from pathlib import Path
 
 text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
@@ -251,99 +248,11 @@ def field(name):
         die(f"duplicate field: {name}")
     return found[0].strip() if found else None
 
-def section(name):
+def section_text(name):
     found = re.search(
         rf"(?ms)^##\s+{name}\b(.*?)(?=^##\s+|^---\s*$|\Z)", text)
     return found.group(1) if found else ""
 
-independence = field("unit_independence")
-change_class = field("change_class")
-new_format = bool(re.search(r"(?mi)^##\s+Implementation steps", text))
-
-unit_count = len(re.findall(
-    r"(?mi)^\s*-\s+Unit\s+\d+\s*:", section("Work")))
-
-if bool(independence) != bool(change_class):
-    die("unit_independence and change_class must be declared together")
-
-if unit_count >= 3 and not independence:
-    if new_format:
-        die("3+ declared units require unit_independence and change_class")
-    sys.stderr.write(
-        "validate-phase: WARNING legacy spec — 3+ unit declarations lack "
-        "unit_independence and change_class; newly authored specs require both\n")
-    raise SystemExit(0)
-
-if not independence:
-    raise SystemExit(0)
-
-if not (independence == "independent"
-        or re.fullmatch(r"ordered\([^()\r\n]+\)", independence)):
-    die("unit_independence must be independent or ordered(<reason>)")
-
-approved = set("reversible-local reversible-local-multi reversible-deployed "
-               "irreversible-local irreversible-external unknown".split())
-if change_class not in approved:
-    die("invalid change_class")
-
-external_command = re.compile(
-    r"(?i)\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b")
-if change_class in {"reversible-local", "reversible-local-multi"} \
-        and external_command.search(section("Mandatory commands")):
-    die("reversible-local cannot authorize external mutation commands")
-
-if change_class in {"irreversible-external", "unknown"} and re.search(
-        r"(?i)\b(per\s+batch|one\s+review\s+per\s+batch|amortiz\w*)\b", text):
-    die("irreversible-external keeps full ceremony per unit")
-PY
-
-  # Check: acceptance criteria section has at least 1 non-placeholder item
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|criterion [0-9]|work bullet|"
-    r"command [0-9]|evidence [0-9]|why one sentence|one.?line.?task",
-    re.IGNORECASE,
-)
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
-items = []
-in_ac = False
-for line in lines:
-    stripped = line.strip()
-    if re.match(r"^##\s+Acceptance criteria", stripped, re.IGNORECASE):
-        in_ac = True
-        continue
-    if in_ac and re.match(r"^##\s+", stripped):
-        break
-    if not in_ac:
-        continue
-    if stripped.startswith("-"):
-        item = stripped[1:].strip()
-        if item and not PLACEHOLDER.search(item):
-            items.append(item)
-
-if not items:
-    sys.stderr.write("validate-phase: ## Acceptance criteria needs at least one non-placeholder `- [ ] criterion` list item\n")
-    raise SystemExit(1)
-PY
-  [ "$python_errors" -eq 0 ] || err "## Acceptance criteria needs at least one non-placeholder list item (- [ ] ...)"
-  python_errors=0
-
-  # Check: mandatory commands section has at least 1 non-placeholder item and
-  # each command item states an expected success shape.
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|command [0-9]",
-    re.IGNORECASE,
-)
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
 SHARED_FIELD_NAMES = {
     "claim", "coverage", "capture", "range", "omission", "acceptance",
     "population_definition", "population_size", "examined_count",
@@ -351,607 +260,506 @@ SHARED_FIELD_NAMES = {
 }
 
 
-def die(message):
-    sys.stderr.write("validate-phase: " + message + "\n")
-    raise SystemExit(1)
 
+lines = text.splitlines()
+new_format = bool(re.search(r"(?mi)^##\s+Implementation steps", text))
+PLACEHOLDERS = r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|"
 
-def section_items(name):
-    result = []
-    in_section = False
+def section_items(name, continuation=True, free=False):
+    items = []
+    active = False
+    boundary = r"\b" if name == "Work" or continuation and not free else ""
     for line in lines:
-        stripped = line.strip()
-        if re.match(rf"^##\s+{name}\b", stripped, re.I):
-            in_section = True
-            continue
-        if in_section and re.match(r"^##\s+|^---\s*$", stripped):
-            break
-        if in_section and stripped.startswith("-"):
-            result.append(stripped[1:].strip())
-        elif in_section and result and line[:1].isspace() and stripped:
-            result[-1] += " " + stripped
-    return result
+        value = line.strip()
+        if re.match(r"^##\s+" + name + boundary, value, re.I):
+            active = True
+        elif active:
+            if re.match(r"^##\s+", value) or (
+                    (continuation or name == "Maintenance notes") and value == "---"):
+                break
+            if value.startswith("-"):
+                items.append(value[1:].strip())
+            elif items and value and continuation and (free or line[:1].isspace()):
+                items[-1] += " " + value
+    return [item for item in items if item] if free else items
+
+def check_units():
+    independence = field("unit_independence")
+    change_class = field("change_class")
 
 
-def shared_fields(item, names=SHARED_FIELD_NAMES):
-    """Parse the #74/#79 evidence-row fields once and reject near misses."""
-    result = {}
-    for raw_segment in item.split(";"):
-        segment = raw_segment.strip()
-        match = re.match(
-            r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", segment)
+    unit_count = len(re.findall(
+        r"(?mi)^\s*-\s+Unit\s+\d+\s*:", section_text("Work")))
+
+    if bool(independence) != bool(change_class):
+        die("unit_independence and change_class must be declared together")
+
+    if unit_count >= 3 and not independence:
+        if new_format:
+            die("3+ declared units require unit_independence and change_class")
+        sys.stderr.write(
+            "validate-phase: WARNING legacy spec — 3+ unit declarations lack "
+            "unit_independence and change_class; newly authored specs require both\n")
+        return
+
+    if not independence:
+        return
+
+    if not (independence == "independent"
+            or re.fullmatch(r"ordered\([^()\r\n]+\)", independence)):
+        die("unit_independence must be independent or ordered(<reason>)")
+
+    approved = set("reversible-local reversible-local-multi reversible-deployed "
+                   "irreversible-local irreversible-external unknown".split())
+    if change_class not in approved:
+        die("invalid change_class")
+
+    external_command = re.compile(
+        r"(?i)\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b")
+    if change_class in {"reversible-local", "reversible-local-multi"} \
+            and external_command.search(section_text("Mandatory commands")):
+        die("reversible-local cannot authorize external mutation commands")
+
+    if change_class in {"irreversible-external", "unknown"} and re.search(
+            r"(?i)\b(per\s+batch|one\s+review\s+per\s+batch|amortiz\w*)\b", text):
+        die("irreversible-external keeps full ceremony per unit")
+
+def check_commands():
+    PLACEHOLDER = re.compile(
+        PLACEHOLDERS + r"command [0-9]",
+        re.IGNORECASE,
+    )
+    def shared_fields(item, names=SHARED_FIELD_NAMES):
+        """Parse the #74/#79 evidence-row fields once and reject near misses."""
+        result = {}
+        for raw_segment in item.split(";"):
+            segment = raw_segment.strip()
+            match = re.match(
+                r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", segment)
+            if not match:
+                continue
+            raw_name, separator, raw_value = match.groups()
+            normalized = re.sub(r"[-\s]+", "_", raw_name.casefold())
+            if normalized not in names:
+                continue
+            raw_prefix = segment[:match.start(2)]
+            if separator != ":" or raw_prefix != raw_prefix.rstrip() or \
+                    raw_name.casefold() != normalized:
+                die(f"malformed evidence field `{raw_name}{separator}`; "
+                    f"use `{normalized}: <value>`")
+            if normalized in result:
+                die(f"duplicate evidence field `{normalized}:` in row: {item}")
+            result[normalized] = raw_value.strip()
+        return result
+
+
+    def usable(raw):
+        return bool(raw) and not raw.startswith("{{") and raw.casefold() not in {
+            "tbd", "todo", "n/a", "placeholder"}
+
+
+    def require_coverage_shape(item, fields):
+        coverage = fields.get("coverage", "").casefold()
+        if "coverage" in fields and coverage not in {"full", "partial"}:
+            die("invalid coverage tag (allowed: full / partial): " + item)
+        if coverage == "partial":
+            missing = [name for name in ("range", "omission")
+                       if not usable(fields.get(name, ""))]
+            if missing:
+                die("`coverage: partial` requires explicit `range:` and "
+                    "`omission:`: " + item)
+        if coverage == "full" and re.search(
+                r"warning:\s*truncated output", item, re.I):
+            die("truncation marker contradicts `coverage: full`: " + item)
+
+    missing_expected = []
+    items = [item for item in section_items("Mandatory commands")
+             if item and not PLACEHOLDER.search(item)]
+    for item in items:
+        if not re.search(
+                r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|"
+                r"last ~?10 lines)\b", item, re.I):
+            missing_expected.append(item)
+
+    if not items:
+        die('## Mandatory commands needs at least one non-placeholder `- <command>` list item (bare lines are not counted)')
+    if missing_expected:
+        die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
+
+    # #3: tag every new command with its tested property and scope. Authorization
+    # is separate. A completely untagged legacy bank receives a warning.
+
+    CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
+    COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope"})
+
+
+    def command_row(item):
+        # Split outside quoted arguments. The old mini-loop uses an ASCII dash.
+        for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage)\s*[:=])", item, re.I):
+            command = item[:boundary.start()]
+            try:
+                shlex.split(command)
+            except ValueError:
+                continue
+            return command, shared_fields(item[boundary.end():], COMMAND_FIELDS)
+        if re.search(r"\s[\u2014-]\s+property:", item, re.I):
+            die("unresolved command quoting before evidence tags")
+        return item, {}
+
+
+    rows = {item: command_row(item) for item in items}
+    mandatory_rows = [(item, rows[item][1]) for item in items]
+    def bank(key, label, warning, required):
+        tagged = [row for row in mandatory_rows if key in row[1]]
+        if not tagged:
+            print(f"validate-phase: WARNING legacy {warning} - new commands require {required}", file=sys.stderr)
+        elif len(tagged) != len(items):
+            missing = [i for i, fields in mandatory_rows if key not in fields]
+            die(f"## Mandatory commands mixes {label} and untagged items; require {required}: " + "; ".join(missing[:3]))
+        return tagged
+
+    for item, fields in bank("property", "tagged", "spec", "property and scope"):
+        if fields["property"].casefold() not in {"structural", "behavioral", "provenance"}:
+            die("invalid evidence property tag (allowed: structural / behavioral / provenance; authorization is a separate gate, not a property): " + item)
+        if not usable(fields.get("scope")):
+            die("property-tagged command lacks `scope:` (what this check tests): " + item)
+
+    for item, fields in mandatory_rows:
+        require_coverage_shape(item, fields)
+    covered = bank("coverage", "coverage-tagged", "coverage bank", "coverage: full|partial and a capture file")
+
+    WHOLE_CAPTURE = re.compile(
+        r"(?<!\S)(?P<operator>1?>|&>)[ \t]*"
+        r"(?!&[0-9])(?P<target>[^;\s]+)",
+        re.IGNORECASE,
+    )
+    TEE_CAPTURE = re.compile(
+        r"(?<!\S)tee[ \t]+(?P<target>[^;|\s]+)")
+    PIPELINE = re.compile(r"(?<!\|)\|(?!\|)")
+    WINDOW_EXCERPT = re.compile(
+        r"\|\s*(?:tail|head)\b|\|\s*Select-Object\b|"
+        r"(?:^|[;&]\s*)(?:tail|head)\b|(?:^|\s)-Tail\s+\d+\b|"
+        r"Select-Object\s+-Last\b",
+        re.IGNORECASE,
+    )
+    PIPEFAIL = re.compile(r"^set\s+-[eu]*o\s+pipefail\s*;\s*")
+    # Only an immediate expansion can carry the producer status. Single
+    # quotes would pass a literal to exit, and blanks around = are not assignment.
+    STATUS = re.compile(
+        r';\s*(?:(?P<var>[a-zA-Z_]\w*)=(?P<q>"?)\$\{PIPESTATUS\[0\]\}(?P=q)\s*;\s*)?'
+        r'exit\s+(?P<quote>"?)\$(?(var)(?:\{(?P=var)\}|(?P=var))|\{PIPESTATUS\[0\]\})(?P=quote)\s*$')
+
+
+    def captures_all_streams(match, command):
+        if match.re is WHOLE_CAPTURE:
+            if match.group("operator") == "&>":
+                return True
+            return bool(re.match(
+                r"\s+2>&1(?=\s|;|\||$)", command[match.end():]))
+        prefix = command[:match.start()]
+        return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
+
+
+    def has_one_verification_producer(command, pipes):
+        setup = PIPEFAIL.match(command)
+        status = STATUS.search(command)
+        if pipes and not (setup or status and status.start() >= pipes[-1].end()):
+            die('preserve producer exit authority: enable set -o pipefail before the first pipe or immediately preserve ${PIPESTATUS[0]} as the exit verdict: ' + command)
+        start = setup.end() if setup else 0
+        end = status.start() if status else None
+        working = command[start:end]
+        background = re.search(r"(?<![>&])&(?![>&])", working)
+        return not background and all(
+            token not in working for token in (";", "&&", "||"))
+
+
+    captures = set()
+    for item, fields in covered:
+        value = fields["coverage"].casefold()
+        command = rows[item][0]
+        # Mask literal punctuation for operator checks only. Always match
+        # the capture target against the original bytes at the same offsets.
+        syntax = re.sub(r"""(?<!\S)(?:'[^']*'|"[^"$\\\x60]*")(?=\s|$)""",
+                         lambda m: re.sub(r"[|;>&]", "_", m[0]), command)
+        capture_value = fields.get("capture", "")
+        if not usable(capture_value):
+            die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
+        if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
+            die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
+        target = capture_value.strip("'\"")
+        key = re.sub(r"^(?:<run-root>/)?(?:\./)?", "", target)
+        if key in captures:
+            die("mandatory commands must not share a capture file")
+        captures.add(key)
+        matches = [m for pattern in (WHOLE_CAPTURE, TEE_CAPTURE)
+                   for m in pattern.finditer(command)
+                   if m["target"].strip("'\"") == target]
+        if not matches:
+            die("coverage: full requires whole capture; add whole-output capture redirection to the declared file: " + item)
+        pipes = list(PIPELINE.finditer(syntax))
+        window = WINDOW_EXCERPT.search(syntax)
+        if window and pipes and not any(m.start() < window.start() for m in matches):
+            die("whole capture must write the declared file before the truncating stage: " + item)
+        capture = next((m for m in matches if captures_all_streams(m, command)), None)
+        if not capture:
+            die("whole capture must preserve both stdout and stderr in the declared file: " + item)
+        if not has_one_verification_producer(syntax, pipes):
+            die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
+        # Bind the producer, before any filter. The run-root placeholder is data.
+        tee = capture.re is TEE_CAPTURE
+        redirects = 1 if tee or capture["operator"] == "&>" else 2
+        prefix = command[:capture.start()]
+        try:
+            producer = PIPEFAIL.sub("", prefix)
+            if tee:
+                producer = re.sub(r"2>&1\s*\|\s*$", "", producer)
+            producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
+            if re.match(r"!(?=\s|$)", producer):
+                die("negation inverts the producer exit authority")
+            words = shlex.split(producer)
+            if not any(word and not re.match(r"[a-zA-Z_]\w*=", word) for word in words):
+                die("full capture requires a verification producer")
+            commented = shlex.split(command, comments=True) != shlex.split(command)
+        except ValueError:
+            die('full capture requires an unquoted operator')
+        if (commented or syntax[:capture.start()].count("|") != int(tee) or
+                (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
+                syntax.replace("<run-root>/", "").count(">") != redirects):
+            die('full capture requires direct redirection or the first tee without competing redirections')
+        if window and not pipes:
+            die('mandatory command captures only a tail/head window instead of whole output: ' + item)
+        if value == "partial":
+            die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
+
+    # #79: complete claims need lossless capture and a mechanical denominator.
+    # Supplying those fields for a sample does not make it a census.
+    CENSUS_FIELDS = (
+        "population_definition", "population_size", "examined_count",
+        "enumeration_source",
+    )
+    CENSUS_WORD = re.compile(
+        r"\b(?:all|every|complete|no\s+remaining|none\s+remaining)\b", re.I)
+    # Only a terminal residual clause is exempt; later assertions remain visible.
+    RESIDUAL_CLAUSE = re.compile(
+        r"(?:^|(?<=[,;.!?]))\s*(?:with\s+)?all\s+"
+        r"(?:other|remaining)\s+"
+        r"(?:mappings|members|records|items|cases|rows|files|inputs|results)\s+"
+        r"(?:(?:are|remain)\s+)?(?:unresolved|unexamined|unknown)"
+        r"(?=\s*[.!?]?\s*$)", re.I)
+    N_OF_N = re.compile(r"\b(\d+)\s+of\s+\1\b|\b(\d+)\s*/\s*\2\b", re.I)
+    MECHANICAL = re.compile(
+        r"^(?:git\s+(?:ls-tree|ls-files)\b|"
+        r"rg\s+--files\b|find\b|fd\b|os\.walk\s*\(|"
+        r"(?:pathlib\.)?path\s*\(.+\)\.(?:glob|rglob)\s*\(|"
+        r"glob(?:\.glob)?\s*\(|gh\s+\S+\s+list\b|get-childitem\b)", re.I)
+    TRUNCATING_ENUMERATOR = re.compile(
+        r"(?<!\|)\|(?!\|)|(?:^|\s)-Tail\s+\d+\b|"
+        r"Select-Object\s+-Last\b",
+        re.I,
+    )
+    NATIVE_ENUMERATOR_LIMIT = re.compile(
+        r"(?:^|\s)(?:--max-results|--max-count|-m)(?:=|\s)|"
+        r"(?:^|\s)-quit(?:\s|$)",
+        re.I,
+    )
+
+
+    def explicit_members(source):
+        match = re.fullmatch(
+            r"explicit[- ]list\s*(?:\((.*)\)|\[(.*)\]|:\s*(.+))", source,
+            re.I)
         if not match:
+            return None
+        payload = next(group for group in match.groups() if group is not None)
+        members = [member.strip() for member in payload.split(",")]
+        if not members or any(not member for member in members):
+            die("census explicit list contains an empty member")
+        if len(members) != len(set(members)):
+            die("census explicit list contains duplicate members")
+        return members
+
+    for item in section_items("Evidence required"):
+        fields = shared_fields(item)
+        require_coverage_shape(item, fields)
+        claim = fields.get("claim", "")
+        census_claim = bool(claim and (
+            CENSUS_WORD.search(RESIDUAL_CLAUSE.sub("", claim)) or N_OF_N.search(claim)))
+        census_present = [name for name in CENSUS_FIELDS if name in fields]
+
+        if census_present and len(census_present) != len(CENSUS_FIELDS):
+            missing = [name for name in CENSUS_FIELDS if not usable(
+                fields.get(name, ""))]
+            die("census field group is incomplete; missing: " + ", ".join(missing))
+
+        if census_claim and not census_present:
+            die("census claim requires non-placeholder `population_definition:`, "
+                "`population_size:`, `examined_count:`, and "
+                "`enumeration_source:` on the same evidence row")
+
+        if not census_present:
             continue
-        raw_name, separator, raw_value = match.groups()
-        normalized = re.sub(r"[-\s]+", "_", raw_name.casefold())
-        if normalized not in names:
-            continue
-        raw_prefix = segment[:match.start(2)]
-        if separator != ":" or raw_prefix != raw_prefix.rstrip() or \
-                raw_name.casefold() != normalized:
-            die(f"malformed evidence field `{raw_name}{separator}`; "
-                f"use `{normalized}: <value>`")
-        if normalized in result:
-            die(f"duplicate evidence field `{normalized}:` in row: {item}")
-        result[normalized] = raw_value.strip()
-    return result
 
-
-def usable(raw):
-    return bool(raw) and not raw.startswith("{{") and raw.casefold() not in {
-        "tbd", "todo", "n/a", "placeholder"}
-
-
-def require_coverage_shape(item, fields):
-    coverage = fields.get("coverage", "").casefold()
-    if "coverage" in fields and coverage not in {"full", "partial"}:
-        die("invalid coverage tag (allowed: full / partial): " + item)
-    if coverage == "partial":
-        missing = [name for name in ("range", "omission")
+        missing = [name for name in CENSUS_FIELDS
                    if not usable(fields.get(name, ""))]
         if missing:
-            die("`coverage: partial` requires explicit `range:` and "
-                "`omission:`: " + item)
-    if coverage == "full" and re.search(
-            r"warning:\s*truncated output", item, re.I):
-        die("truncation marker contradicts `coverage: full`: " + item)
+            die("census field group is incomplete; missing: " + ", ".join(missing))
 
-missing_expected = []
-items = [item for item in section_items("Mandatory commands")
-         if item and not PLACEHOLDER.search(item)]
-for item in items:
-    if not re.search(
-            r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|"
-            r"last ~?10 lines)\b", item, re.I):
-        missing_expected.append(item)
+        coverage = fields.get("coverage", "").casefold()
+        if not usable(fields.get("capture", "")) or not coverage:
+            if census_claim:
+                die("census claim requires `coverage: full` and a concrete "
+                    "`capture:`")
+            die("census field group requires `coverage: full|partial` and a "
+                "concrete `capture:`")
+        if census_claim and coverage != "full":
+            die("census claim requires `coverage: full`; partial capture cannot "
+                "establish a complete denominator")
 
-if not items:
-    die('## Mandatory commands needs at least one non-placeholder `- <command>` list item (bare lines are not counted)')
-if missing_expected:
-    die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
+        if not fields["population_size"].isdigit() or \
+                not fields["examined_count"].isdigit():
+            die("census `population_size:` and `examined_count:` must be integers")
+        population_size = int(fields["population_size"])
+        examined_count = int(fields["examined_count"])
+        if population_size < 1 or examined_count < 0:
+            die("census counts must use population_size >= 1 and "
+                "examined_count >= 0")
+        if examined_count > population_size:
+            die("census claim is invalid when examined_count > population_size")
+        if census_claim and examined_count < population_size:
+            die("census claim is invalid when examined_count < population_size; "
+                "rewrite it as an honest M-of-N claim")
 
-# #3: tag every new command with its tested property and scope. Authorization
-# is separate. A completely untagged legacy bank receives a warning.
-import shlex
+        if any(int(m[1] or m[2]) != population_size for m in N_OF_N.finditer(claim)):
+            die("census claim count differs from population_size")
+        source = fields["enumeration_source"].strip()
+        if source.casefold().startswith("command(") and source.endswith(")"):
+            source = source[len("command("):-1].strip()
+        if source.startswith("`") and source.endswith("`"):
+            source = source[1:-1].strip()
+        if TRUNCATING_ENUMERATOR.search(source):
+            die("census enumeration_source cannot truncate or pipe the enumerated set")
+        if NATIVE_ENUMERATOR_LIMIT.search(source):
+            die("census enumeration_source contains a native result limit")
+        if re.match(r"^gh\s+\S+\s+list\b", source, re.I):
+            limit = re.search(r"(?:^|\s)--limit(?:=|\s+)(\d+)\b", source, re.I)
+            if not limit:
+                die("gh list census requires an explicit --limit above the "
+                    "declared population")
+            if int(limit.group(1)) <= population_size:
+                die("gh list --limit must be strictly greater than population_size")
+        members = explicit_members(source)
+        if members is not None and len(members) != population_size:
+            die("census enumerated member count does not match population_size")
+        if members is None and not MECHANICAL.search(source):
+            die("census `enumeration_source:` must name a mechanical command or "
+                "explicit list")
 
-CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
-COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope"})
-
-
-def command_row(item):
-    # Split outside quoted arguments. The old mini-loop uses an ASCII dash.
-    for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage)\s*[:=])", item, re.I):
-        command = item[:boundary.start()]
-        try:
-            shlex.split(command)
-        except ValueError:
+    free_text = []
+    for item, fields in mandatory_rows:
+        if fields.get("property", "").casefold() != "behavioral":
             continue
-        return command, shared_fields(item[boundary.end():], COMMAND_FIELDS)
-    if re.search(r"\s[\u2014-]\s+property:", item, re.I):
-        die("unresolved command quoting before evidence tags")
-    return item, {}
+        acceptance = fields.get("acceptance", "").casefold()
+        if not acceptance:
+            die('missing `acceptance:`: ' + item)
+        if acceptance not in {"free-text", "non-textual"}:
+            die('bad `acceptance:`: ' + item)
+        if acceptance == "free-text":
+            free_text.append((item, fields))
+    for field in CONTROL_FIELDS:
+        missing = [item for item, fields in free_text if not usable(fields.get(field))]
+        if missing:
+            sys.stderr.write(
+                f"validate-phase: missing `{field}:`: "
+                + "; ".join(missing[:3]) + "\n")
+            raise SystemExit(1)
 
+def check_steps():
+    VAGUE = re.compile(
+        r"update the relevant files?|make it work|fix things|as needed\b|"
+        r"handle (it )?appropriately|the relevant modules?\b",
+        re.IGNORECASE,
+    )
+    PLACEHOLDER = re.compile(
+        PLACEHOLDERS + r"step [0-9]+ title|stop_condition",
+        re.IGNORECASE,
+    )
 
-rows = {item: command_row(item) for item in items}
-mandatory_rows = [(item, rows[item][1]) for item in items]
-tagged = [i for i, fields in mandatory_rows if "property" in fields]
-badly = [i for i in tagged if rows[i][1]["property"].casefold() not in
-         {"structural", "behavioral", "provenance"}]
-if badly:
-    die('invalid evidence property tag (allowed: structural / behavioral / provenance; authorization is a separate gate, not a property): ' + '; '.join(badly[:3]))
-if tagged and len(tagged) != len(items):
-    untagged = [i for i in items if i not in tagged]
-    die('## Mandatory commands mixes tagged and untagged items — every command in a newly authored spec declares `property: structural|behavioral|provenance`; untagged: ' + '; '.join(untagged[:3]))
-# Scope distinguishes the actual check from a broader claim of the same class.
-noscope = [i for i in tagged if not usable(rows[i][1].get("scope"))]
-if noscope:
-    die('property-tagged command lacks `scope:` (the plain-language statement of what this check actually tests): ' + '; '.join(noscope[:3]))
-if not tagged:
-    sys.stderr.write(
-        "validate-phase: WARNING legacy spec — mandatory commands carry no "
-        "`property:` evidence tags (structural / behavioral / provenance); "
-        "newly authored specs must tag every command\n")
+    work_items = section_items("Work", free=True)
+    step_items_raw = section_items("Implementation steps", free=True)
+    vague_hits = [i for i in work_items + step_items_raw if VAGUE.search(i)]
+    if vague_hits:
+        die("vague step language is not executable by a fresh executor; name exact files/symbols and the precise change: "
+            + "; ".join(vague_hits[:3]))
 
-# Lossless verification capture (#74). Parse mandatory-command rows with the
-# same field grammar used below for claim-capable evidence rows.
-covered = [(item, fields) for item, fields in mandatory_rows
-           if "coverage" in fields]
-for item, fields in mandatory_rows:
-    require_coverage_shape(item, fields)
-if covered and len(covered) != len(mandatory_rows):
-    missing = [item for item, fields in mandatory_rows
-               if "coverage" not in fields]
-    die('## Mandatory commands mixes coverage-tagged and untagged items — every newly authored row declares `coverage: full|partial`; untagged: ' + '; '.join(missing[:3]))
-if not covered:
-    sys.stderr.write(
-        "validate-phase: WARNING legacy coverage bank — mandatory commands "
-        "carry no `coverage: full|partial`; newly authored rows declare "
-        "coverage and a capture file\n")
-
-WHOLE_CAPTURE = re.compile(
-    r"(?<!\S)(?P<operator>1?>|&>)[ \t]*"
-    r"(?!&[0-9])(?P<target>[^;\s]+)",
-    re.IGNORECASE,
-)
-TEE_CAPTURE = re.compile(
-    r"(?<!\S)tee[ \t]+(?P<target>[^;|\s]+)")
-PIPELINE = re.compile(r"(?<!\|)\|(?!\|)")
-WINDOW_EXCERPT = re.compile(
-    r"\|\s*(?:tail|head)\b|\|\s*Select-Object\b|"
-    r"(?:^|[;&]\s*)(?:tail|head)\b|(?:^|\s)-Tail\s+\d+\b|"
-    r"Select-Object\s+-Last\b",
-    re.IGNORECASE,
-)
-PIPEFAIL = re.compile(r"^set\s+-[eu]*o\s+pipefail\s*;\s*")
-# Only an immediate expansion can carry the producer status. Single
-# quotes would pass a literal to exit, and blanks around = are not assignment.
-STATUS = re.compile(
-    r';\s*(?:(?P<var>[a-zA-Z_]\w*)=(?P<q>"?)\$\{PIPESTATUS\[0\]\}(?P=q)\s*;\s*)?'
-    r'exit\s+(?P<quote>"?)\$(?(var)(?:\{(?P=var)\}|(?P=var))|\{PIPESTATUS\[0\]\})(?P=quote)\s*$')
-
-
-def captures_all_streams(match, command):
-    if match.re is WHOLE_CAPTURE:
-        if match.group("operator") == "&>":
-            return True
-        return bool(re.match(
-            r"\s+2>&1(?=\s|;|\||$)", command[match.end():]))
-    prefix = command[:match.start()]
-    return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
-
-
-def has_one_verification_producer(command, pipes):
-    setup = PIPEFAIL.match(command)
-    status = STATUS.search(command)
-    if pipes and not (setup or status and status.start() >= pipes[-1].end()):
-        die('preserve producer exit authority: enable set -o pipefail before the first pipe or immediately preserve ${PIPESTATUS[0]} as the exit verdict: ' + command)
-    start = setup.end() if setup else 0
-    end = status.start() if status else None
-    working = command[start:end]
-    if re.match(r"(?:time\s+(?:-p\s+)?(?:--\s+)?)*!(?=\s|$)", working):
-        die("negation inverts the producer exit authority")
-    background = re.search(r"(?<![>&])&(?![>&])", working)
-    return not background and all(
-        token not in working for token in (";", "&&", "||"))
-
-
-for item, fields in covered:
-    value = fields["coverage"].casefold()
-    command = rows[item][0]
-    # Mask literal punctuation for operator checks only. Always match
-    # the capture target against the original bytes at the same offsets.
-    syntax = re.sub(r"""(?<!\S)(?:'[^']*'|"[^"$\\\x60]*")(?=\s|$)""",
-                     lambda m: re.sub(r"[|;>&]", "_", m[0]), command)
-    capture_value = fields.get("capture", "")
-    if not usable(capture_value):
-        die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
-    if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
-        die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
-    capture_matches = list(WHOLE_CAPTURE.finditer(command))
-    capture_matches.extend(TEE_CAPTURE.finditer(command))
-    targets = [match.group("target").strip("'\"")
-               for match in capture_matches]
-    if capture_value.strip("'\"") not in targets:
-        die('`coverage: full` requires whole capture; add whole-output capture redirection to the declared `capture:` file: ' + item)
-    pipes = list(PIPELINE.finditer(syntax))
-    window = WINDOW_EXCERPT.search(syntax)
-    if window and pipes:
-        matching_capture_before_window = any(
-            match.group("target").strip("'\"") ==
-            capture_value.strip("'\"") and match.start() < window.start()
-            for match in capture_matches)
-        if not matching_capture_before_window:
-            die('whole capture must write the declared file before the truncating stage: ' + item)
-    whole_capture_matches = [
-        match for match in capture_matches
-        if match.group("target").strip("'\"") ==
-        capture_value.strip("'\"") and captures_all_streams(match, command)]
-    if not whole_capture_matches:
-        die('whole capture must preserve both stdout and stderr in the declared file: ' + item)
-    if not has_one_verification_producer(syntax, pipes):
-        die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
-    # Bind the producer, before any filter. The run-root placeholder is data.
-    capture = whole_capture_matches[0]
-    tee = capture.re is TEE_CAPTURE
-    redirects = 1 if tee or capture["operator"] == "&>" else 2
-    prefix = command[:capture.start()]
-    try:
-        words = shlex.split(prefix)
-        commented = shlex.split(command, comments=True) != shlex.split(command)
-    except ValueError:
-        die('full capture requires an unquoted operator')
-    if (not words or commented or syntax[:capture.start()].count("|") != int(tee) or
-            (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
-            syntax.replace("<run-root>/", "").count(">") != redirects):
-        die('full capture requires direct redirection or the first tee without competing redirections')
-    if window and not pipes:
-        die('mandatory command captures only a tail/head window instead of whole output: ' + item)
-    if value == "partial":
-        die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
-
-# #79: complete claims need lossless capture and a mechanical denominator.
-# Supplying those fields for a sample does not make it a census.
-CENSUS_FIELDS = (
-    "population_definition", "population_size", "examined_count",
-    "enumeration_source",
-)
-CENSUS_WORD = re.compile(
-    r"\b(?:all|every|complete|no\s+remaining|none\s+remaining)\b", re.I)
-# Only a terminal residual clause is exempt; later assertions remain visible.
-RESIDUAL_CLAUSE = re.compile(
-    r"(?:^|(?<=[,;.!?]))\s*(?:with\s+)?all\s+"
-    r"(?:other|remaining)\s+"
-    r"(?:mappings|members|records|items|cases|rows|files|inputs|results)\s+"
-    r"(?:(?:are|remain)\s+)?(?:unresolved|unexamined|unknown)"
-    r"(?=\s*[.!?]?\s*$)", re.I)
-N_OF_N = re.compile(r"\b(\d+)\s+of\s+\1\b|\b(\d+)\s*/\s*\2\b", re.I)
-MECHANICAL = re.compile(
-    r"^(?:git\s+(?:ls-tree|ls-files)\b|"
-    r"rg\s+--files\b|find\b|fd\b|os\.walk\s*\(|"
-    r"(?:pathlib\.)?path\s*\(.+\)\.(?:glob|rglob)\s*\(|"
-    r"glob(?:\.glob)?\s*\(|gh\s+\S+\s+list\b|get-childitem\b)", re.I)
-TRUNCATING_ENUMERATOR = re.compile(
-    r"(?<!\|)\|(?!\|)|(?:^|\s)-Tail\s+\d+\b|"
-    r"Select-Object\s+-Last\b",
-    re.I,
-)
-NATIVE_ENUMERATOR_LIMIT = re.compile(
-    r"(?:^|\s)(?:--max-results|--max-count|-m)(?:=|\s)|"
-    r"(?:^|\s)-quit(?:\s|$)",
-    re.I,
-)
-
-
-def explicit_members(source):
-    match = re.fullmatch(
-        r"explicit[- ]list\s*(?:\((.*)\)|\[(.*)\]|:\s*(.+))", source,
-        re.I)
-    if not match:
-        return None
-    payload = next(group for group in match.groups() if group is not None)
-    members = [member.strip() for member in payload.split(",")]
-    if not members or any(not member for member in members):
-        die("census explicit list contains an empty member")
-    if len(members) != len(set(members)):
-        die("census explicit list contains duplicate members")
-    return members
-
-for item in section_items("Evidence required"):
-    fields = shared_fields(item)
-    require_coverage_shape(item, fields)
-    claim = fields.get("claim", "")
-    census_claim = bool(claim and (
-        CENSUS_WORD.search(RESIDUAL_CLAUSE.sub("", claim)) or N_OF_N.search(claim)))
-    census_present = [name for name in CENSUS_FIELDS if name in fields]
-
-    if census_present and len(census_present) != len(CENSUS_FIELDS):
-        missing = [name for name in CENSUS_FIELDS if not usable(
-            fields.get(name, ""))]
-        die("census field group is incomplete; missing: " + ", ".join(missing))
-
-    if census_claim and not census_present:
-        die("census claim requires non-placeholder `population_definition:`, "
-            "`population_size:`, `examined_count:`, and "
-            "`enumeration_source:` on the same evidence row")
-
-    if not census_present:
-        continue
-
-    missing = [name for name in CENSUS_FIELDS
-               if not usable(fields.get(name, ""))]
-    if missing:
-        die("census field group is incomplete; missing: " + ", ".join(missing))
-
-    coverage = fields.get("coverage", "").casefold()
-    if not usable(fields.get("capture", "")) or not coverage:
-        if census_claim:
-            die("census claim requires `coverage: full` and a concrete "
-                "`capture:`")
-        die("census field group requires `coverage: full|partial` and a "
-            "concrete `capture:`")
-    if census_claim and coverage != "full":
-        die("census claim requires `coverage: full`; partial capture cannot "
-            "establish a complete denominator")
-
-    if not fields["population_size"].isdigit() or \
-            not fields["examined_count"].isdigit():
-        die("census `population_size:` and `examined_count:` must be integers")
-    population_size = int(fields["population_size"])
-    examined_count = int(fields["examined_count"])
-    if population_size < 1 or examined_count < 0:
-        die("census counts must use population_size >= 1 and "
-            "examined_count >= 0")
-    if examined_count > population_size:
-        die("census claim is invalid when examined_count > population_size")
-    if census_claim and examined_count < population_size:
-        die("census claim is invalid when examined_count < population_size; "
-            "rewrite it as an honest M-of-N claim")
-
-    if any(int(m[1] or m[2]) != population_size for m in N_OF_N.finditer(claim)):
-        die("census claim count differs from population_size")
-    source = fields["enumeration_source"].strip()
-    if source.casefold().startswith("command(") and source.endswith(")"):
-        source = source[len("command("):-1].strip()
-    if source.startswith("`") and source.endswith("`"):
-        source = source[1:-1].strip()
-    if TRUNCATING_ENUMERATOR.search(source):
-        die("census enumeration_source cannot truncate or pipe the enumerated set")
-    if NATIVE_ENUMERATOR_LIMIT.search(source):
-        die("census enumeration_source contains a native result limit")
-    if re.match(r"^gh\s+\S+\s+list\b", source, re.I):
-        limit = re.search(r"(?:^|\s)--limit(?:=|\s+)(\d+)\b", source, re.I)
-        if not limit:
-            die("gh list census requires an explicit --limit above the "
-                "declared population")
-        if int(limit.group(1)) <= population_size:
-            die("gh list --limit must be strictly greater than population_size")
-    members = explicit_members(source)
-    if members is not None and len(members) != population_size:
-        die("census enumerated member count does not match population_size")
-    if members is None and not MECHANICAL.search(source):
-        die("census `enumeration_source:` must name a mechanical command or "
-            "explicit list")
-
-free_text = []
-for item, fields in mandatory_rows:
-    if fields.get("property", "").casefold() != "behavioral":
-        continue
-    acceptance = fields.get("acceptance", "").casefold()
-    if not acceptance:
-        die('missing `acceptance:`: ' + item)
-    if acceptance not in {"free-text", "non-textual"}:
-        die('bad `acceptance:`: ' + item)
-    if acceptance == "free-text":
-        free_text.append((item, fields))
-for field in CONTROL_FIELDS:
-    missing = [item for item, fields in free_text if not usable(fields.get(field))]
-    if missing:
+    if not new_format:
         sys.stderr.write(
-            f"validate-phase: missing `{field}:`: "
-            + "; ".join(missing[:3]) + "\n")
-        raise SystemExit(1)
+            "validate-phase: WARNING legacy spec — no ordered `## Implementation "
+            "steps` section; newly authored specs carry ordered steps with "
+            "per-step verification (see templates/phase-goal.txt)\n")
+        return
+
+    steps = [i for i in step_items_raw if not PLACEHOLDER.search(i)]
+    if not steps:
+        die("## Implementation steps needs at least one non-placeholder step item")
+
+    PATHISH = re.compile(r"[\w-]+[./][\w./\\-]+")
+    bad_target = [s for s in steps
+                  if not (re.search(r"target:\s*\S", s, re.IGNORECASE)
+                          and PATHISH.search(s))]
+    if bad_target:
+        die("each implementation step names its exact target (file path, plus symbol when symbol precision is material): "
+            + "; ".join(bad_target[:3]))
+
+    EXPECTED = re.compile(
+        r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?)\b",
+        re.IGNORECASE,
+    )
+    no_verify = [s for s in steps
+                 if not (re.search(r"verify:\s*\S", s, re.IGNORECASE)
+                         and EXPECTED.search(s))]
+    if no_verify:
+        die("each implementation step carries its own verify: command with expected success shape — commands only at the end of the phase do not reconstruct multi-step work: "
+            + "; ".join(no_verify[:3]))
+
+    if (not re.search(r"(?mi)^##\s+Scope boundaries", text)
+            or not re.search(r"(?mi)^Out of scope:", text)):
+        die("new-format spec requires ## Scope boundaries with an `Out of scope:` line")
+
+    stop_items = [i for i in section_items("STOP conditions", free=True)
+                  if not PLACEHOLDER.search(i)]
+    if not stop_items:
+        die("new-format spec requires ## STOP conditions with at least one non-placeholder item")
+    GENERIC_STOP = re.compile(
+        r"^(stop )?(if )?(something|anything) (goes wrong|fails|breaks)\.?$"
+        r"|^(stop )?(if )?(an )?unexpected errors? occurs?\.?$"
+        r"|^stop (if|when) (there is|you see) (a problem|an error)\.?$",
+        re.IGNORECASE,
+    )
+    ANCHORED = re.compile(r"`[^`]+`|[\w-]+[./][\w./\\-]+")
+    if (all(GENERIC_STOP.match(i) for i in stop_items)
+            or not any(ANCHORED.search(i) for i in stop_items)):
+        die("boilerplate STOP conditions do not reflect this phase's actual risks; tie at least one STOP to a concrete file, command, marker, or assumption of this phase")
+
+failed = False
+for section, placeholders in (
+    ("Acceptance criteria", r"criterion [0-9]|work bullet|command [0-9]|evidence [0-9]|why one sentence|one.?line.?task"),
+    ("Current state excerpts", "current state"),
+    ("Evidence required", "evidence [0-9]"),
+    ("Maintenance notes", "maintenance note"),
+):
+    if not any(item and not re.search(PLACEHOLDERS + placeholders, item, re.I)
+               for item in section_items(section, continuation=False)):
+        print(f"validate-phase: ## {section} needs at least one non-placeholder list item", file=sys.stderr)
+        failed = True
+for check in (check_units, check_commands, check_steps):
+    try:
+        check()
+    except SystemExit as exc:
+        if exc.code:
+            failed = True
+sys.exit(failed)
 PY
-  [ "$python_errors" -eq 0 ] || err "## Mandatory commands needs non-placeholder list items with expected success shape"
-  python_errors=0
 
-  # #50: reject vague work even on legacy specs. When steps are present,
-  # require ordering, per-step verification, scope and plan-specific stops.
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
-lines = text.splitlines()
-
-VAGUE = re.compile(
-    r"update the relevant files?|make it work|fix things|as needed\b|"
-    r"handle (it )?appropriately|the relevant modules?\b",
-    re.IGNORECASE,
-)
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|step [0-9]+ title|stop_condition",
-    re.IGNORECASE,
-)
-
-def section_items(heading_re):
-    items, in_s = [], False
-    for line in lines:
-        s = line.strip()
-        if re.match(heading_re, s, re.IGNORECASE):
-            in_s = True
-            continue
-        if in_s and re.match(r"^##\s+|^---\s*$", s):
-            break
-        if not in_s:
-            continue
-        if s.startswith("-"):
-            items.append(s[1:].strip())
-        elif s and items:
-            items[-1] += " " + s
-    return [i for i in items if i]
-
-work_items = section_items(r"^##\s+Work\b")
-step_items_raw = section_items(r"^##\s+Implementation steps")
-vague_hits = [i for i in work_items + step_items_raw if VAGUE.search(i)]
-if vague_hits:
-    sys.stderr.write(
-        "validate-phase: vague step language is not executable by a fresh "
-        "executor; name exact files/symbols and the precise change: "
-        + "; ".join(vague_hits[:3]) + "\n")
-    raise SystemExit(1)
-
-if not re.search(r"(?mi)^##\s+Implementation steps", text):
-    sys.stderr.write(
-        "validate-phase: WARNING legacy spec — no ordered `## Implementation "
-        "steps` section; newly authored specs carry ordered steps with "
-        "per-step verification (see templates/phase-goal.txt)\n")
-    raise SystemExit(0)
-
-steps = [i for i in step_items_raw if not PLACEHOLDER.search(i)]
-if not steps:
-    sys.stderr.write(
-        "validate-phase: ## Implementation steps needs at least one "
-        "non-placeholder step item\n")
-    raise SystemExit(1)
-
-PATHISH = re.compile(r"[\w-]+[./][\w./\\-]+")
-bad_target = [s for s in steps
-              if not (re.search(r"target:\s*\S", s, re.IGNORECASE)
-                      and PATHISH.search(s))]
-if bad_target:
-    sys.stderr.write(
-        "validate-phase: each implementation step names its exact target "
-        "(file path, plus symbol when symbol precision is material): "
-        + "; ".join(bad_target[:3]) + "\n")
-    raise SystemExit(1)
-
-EXPECTED = re.compile(
-    r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?)\b",
-    re.IGNORECASE,
-)
-no_verify = [s for s in steps
-             if not (re.search(r"verify:\s*\S", s, re.IGNORECASE)
-                     and EXPECTED.search(s))]
-if no_verify:
-    sys.stderr.write(
-        "validate-phase: each implementation step carries its own verify: "
-        "command with expected success shape — commands only at the end of "
-        "the phase do not reconstruct multi-step work: "
-        + "; ".join(no_verify[:3]) + "\n")
-    raise SystemExit(1)
-
-if (not re.search(r"(?mi)^##\s+Scope boundaries", text)
-        or not re.search(r"(?mi)^Out of scope:", text)):
-    sys.stderr.write(
-        "validate-phase: new-format spec requires ## Scope boundaries with "
-        "an `Out of scope:` line\n")
-    raise SystemExit(1)
-
-stop_items = [i for i in section_items(r"^##\s+STOP conditions")
-              if not PLACEHOLDER.search(i)]
-if not stop_items:
-    sys.stderr.write(
-        "validate-phase: new-format spec requires ## STOP conditions with at "
-        "least one non-placeholder item\n")
-    raise SystemExit(1)
-GENERIC_STOP = re.compile(
-    r"^(stop )?(if )?(something|anything) (goes wrong|fails|breaks)\.?$"
-    r"|^(stop )?(if )?(an )?unexpected errors? occurs?\.?$"
-    r"|^stop (if|when) (there is|you see) (a problem|an error)\.?$",
-    re.IGNORECASE,
-)
-ANCHORED = re.compile(r"`[^`]+`|[\w-]+[./][\w./\\-]+")
-if (all(GENERIC_STOP.match(i) for i in stop_items)
-        or not any(ANCHORED.search(i) for i in stop_items)):
-    sys.stderr.write(
-        "validate-phase: boilerplate STOP conditions do not reflect this "
-        "phase's actual risks; tie at least one STOP to a concrete file, "
-        "command, marker, or assumption of this phase\n")
-    raise SystemExit(1)
-PY
-  [ "$python_errors" -eq 0 ] || err "reconstructibility checks failed: ordered steps / scope boundaries / plan-specific STOP conditions (see --explain)"
-  python_errors=0
-
-  # Check: current-state excerpts section has at least one non-placeholder item.
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|current state",
-    re.IGNORECASE,
-)
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
-items = []
-in_section = False
-for line in lines:
-    stripped = line.strip()
-    if re.match(r"^##\s+Current state excerpts", stripped, re.IGNORECASE):
-        in_section = True
-        continue
-    if in_section and re.match(r"^##\s+", stripped):
-        break
-    if not in_section:
-        continue
-    if stripped.startswith("-"):
-        item = stripped[1:].strip()
-        if item and not PLACEHOLDER.search(item):
-            items.append(item)
-
-if not items:
-    sys.stderr.write("validate-phase: ## Current state excerpts needs at least one non-placeholder list item\n")
-    raise SystemExit(1)
-PY
-  [ "$python_errors" -eq 0 ] || err "## Current state excerpts needs at least one non-placeholder list item"
-  python_errors=0
-
-  # Check: evidence required section has at least 1 non-placeholder item
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|evidence [0-9]",
-    re.IGNORECASE,
-)
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
-items = []
-in_ev = False
-for line in lines:
-    stripped = line.strip()
-    if re.match(r"^##\s+Evidence required", stripped, re.IGNORECASE):
-        in_ev = True
-        continue
-    if in_ev and re.match(r"^##\s+", stripped):
-        break
-    if not in_ev:
-        continue
-    if stripped.startswith("-"):
-        item = stripped[1:].strip()
-        if item and not PLACEHOLDER.search(item):
-            items.append(item)
-
-if not items:
-    sys.stderr.write("validate-phase: ## Evidence required needs at least one non-placeholder `- <evidence>` list item\n")
-    raise SystemExit(1)
-PY
-  [ "$python_errors" -eq 0 ] || err "## Evidence required needs at least one non-placeholder list item (- <evidence>)"
-  python_errors=0
-
-  # Check: maintenance notes section has at least one non-placeholder item.
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || python_errors=$((python_errors + 1))
-import re, sys
-from pathlib import Path
-
-PLACEHOLDER = re.compile(
-    r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|maintenance note",
-    re.IGNORECASE,
-)
-
-lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
-items = []
-in_section = False
-for line in lines:
-    stripped = line.strip()
-    if re.match(r"^##\s+Maintenance notes", stripped, re.IGNORECASE):
-        in_section = True
-        continue
-    if in_section and re.match(r"^---\s*$|^##\s+", stripped):
-        break
-    if not in_section:
-        continue
-    if stripped.startswith("-"):
-        item = stripped[1:].strip()
-        if item and not PLACEHOLDER.search(item):
-            items.append(item)
-
-if not items:
-    sys.stderr.write("validate-phase: ## Maintenance notes needs at least one non-placeholder list item\n")
-    raise SystemExit(1)
-PY
-  [ "$python_errors" -eq 0 ] || err "## Maintenance notes needs at least one non-placeholder list item"
 fi
 
 # ---------------------------------------------------------------------------

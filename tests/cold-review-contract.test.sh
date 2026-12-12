@@ -85,6 +85,22 @@ second="$(sed -n 's/^successor-review: attempt: 1 /successor-review: attempt: 2 
 printf '%s\n' "$second" >> "$packet"
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1 ||
   fail "#86 rejected a second complete attempt"
+# The attempt group must remain coherent even without a runtime lane row.
+cp "$packet" "$successor_root/baseline.txt"
+for mode in absent executed; do
+  sed '/^lane-status:/d' "$successor_root/baseline.txt" > "$packet"
+  if [[ $mode == executed ]]; then echo 'lane-status: executed' >> "$packet"; fi
+  bash scripts/check-cold-review-contract.sh --run-root "$successor_root" ||
+    fail "matching attempts with $mode lane"
+  cp "$packet" "$successor_root/matching.txt"
+  for change in 'provisional_findings_carried: none' 'origin_detail: unrelated'; do
+    field=${change%%:*}
+    sed "/^successor-review: attempt: 2 /s/$field: [^|]*/$change /" "$successor_root/matching.txt" > "$packet"
+    if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+       [[ $out != *"cannot change $field"* ]]; then fail "$mode failed to discriminate $field"; fi
+  done
+done
+cp "$successor_root/baseline.txt" "$packet"
 sed -i '/^successor-review: attempt: 2 /s/provisional_findings_carried: .*/provisional_findings_carried: none/' "$packet"
 if bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1; then
   fail "#86 first attempt hid dropped findings in the second"

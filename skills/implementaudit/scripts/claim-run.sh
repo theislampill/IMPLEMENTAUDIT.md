@@ -356,7 +356,7 @@ import types
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
 expected_bytes = 417109
-expected_sha256 = "5b130040dc56a54e94a5fc6730ded5dc5febc112c5486f694dbb7845e5f1166b"
+expected_sha256 = "a30e9d28b3474e73282cd6d3d4a618f48dbecaab2e2ded6b475335070cba9784"
 nodes = []
 descriptor = None
 def identity(info):

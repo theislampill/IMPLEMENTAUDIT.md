@@ -324,6 +324,9 @@ for key, group in successor_groups.items():
     determinism = {row["failure_determinism"] for row in group}
     if len(determinism) != 1:
         die("one predecessor occurrence cannot change failure_determinism")
+    for field in ("origin_detail", "provisional_findings_carried"):
+        if len({row[field] for row in group}) != 1:
+            die("one predecessor occurrence cannot change " + field)
     predecessor_packets = {
         (row["predecessor_packet_scope_file"], row["predecessor_packet_scope_sha256"])
         for row in group

@@ -1500,6 +1500,11 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+- Phase admission and DONE receiving follow indented continuations and
+  separate command arguments from evidence tags. M03 previously accepted
+  the wrong line after a wrap and refused a valid final capture field.
+  See tests/run-root-validation.test.sh for both directions.
+
 - Scope: a governing proposed DONE record with an explicit literal-output
   requirement in a mandatory command. [Phase protocol](skills/implementaudit/templates/PROTOCOL.md)
   defines the expected line and capture. The existing full run-root validator
@@ -2386,6 +2391,18 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+The declaration needs an actual producer before the redirect or first tee.
+Setup and assignments alone cannot establish it. Each mandatory command
+needs distinct capture storage. Intake still requires a fresh, complete
+recording and actual exit evidence. A multi-role check can stop after
+writing streams but before storing exits. Keep inferred statuses distinct
+from observed ones and compare the complete role inventory, whose root
+differs between plugin and standalone layouts.
+
+Replacement attempts under one occurrence must agree on origin and prior
+findings even if the non-verdict row is absent. This does not reconstruct
+missing history. See tests/cold-review-contract.test.sh.
 
 The phase author records the producer, capture and population. validate-phase.sh
 requires the declared direct capture or first joined tee and consistent counts.

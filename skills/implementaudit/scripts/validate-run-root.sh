@@ -10,14 +10,18 @@ err() {
 warn() { printf 'validate-run-root: WARNING: %s\n' "$*" >&2; }
 has_non_whitespace() { LC_ALL=C grep -q '[^[:space:]]' "$1" 2>/dev/null; }
 
+require_python() {
+  if command -v python >/dev/null 2>&1; then python_cmd=(python)
+  elif command -v python3 >/dev/null 2>&1; then python_cmd=(python3)
+  elif command -v py >/dev/null 2>&1; then python_cmd=(py -3)
+  else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
+}
+
 # Portable record-owner composition. No host, authority or lifecycle control.
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
-  if command -v python >/dev/null 2>&1; then disposition_py=(python -B)
-  elif command -v python3 >/dev/null 2>&1; then disposition_py=(python3 -B)
-  elif command -v py >/dev/null 2>&1; then disposition_py=(py -3 -B)
-  else printf 'validate-run-root: Python required for disposition records\n' >&2; exit 2; fi
-  "${disposition_py[@]}" - "${BASH_SOURCE[0]}" "$@" <<'PYDISPOSITION'
+  require_python "disposition records"
+  "${python_cmd[@]}" -B - "${BASH_SOURCE[0]}" "$@" <<'PYDISPOSITION'
 import argparse,concurrent.futures,hashlib,json,os,re,shutil,signal,stat,subprocess,sys,tempfile,threading,time
 from pathlib import Path
 
@@ -460,11 +464,8 @@ if [ "${1:-}" = "--claim-only" ] || [ "${1:-}" = "--claim-custody-only" ]; then
   claim_scope="$1"
   run_arg="${2:-}"; [ "${3:-}" = "--repo-root" ] && repo_arg="${4:-}" || repo_arg=""
   [ -n "$run_arg" ] && [ -n "$repo_arg" ] && [ "$#" -eq 4 ] || { printf 'usage: validate-run-root.sh --claim-only <run-root> --repo-root <repo-root>\n' >&2; exit 2; }
-  if command -v python >/dev/null 2>&1; then claim_py=(python)
-  elif command -v python3 >/dev/null 2>&1; then claim_py=(python3)
-  elif command -v py >/dev/null 2>&1; then claim_py=(py -3)
-  else printf 'validate-run-root: Python is required for strict claim validation\n' >&2; exit 2; fi
-  exec "${claim_py[@]}" -I -B - "$run_arg" "$repo_arg" "$claim_scope" <<'PY'
+  require_python "strict claim validation"
+  exec "${python_cmd[@]}" -I -B - "$run_arg" "$repo_arg" "$claim_scope" <<'PY'
 import datetime,os,re,stat,subprocess,sys
 from pathlib import Path
 run_arg,repo_arg,claim_scope=sys.argv[1:]
@@ -530,20 +531,8 @@ PY
   exit $?
 fi
 
-graph_python=()
 case "${1:-}" in
-  --graph-freshness|--graph-scope|--graph-parent)
-    if command -v python >/dev/null 2>&1; then
-      graph_python=(python)
-    elif command -v python3 >/dev/null 2>&1; then
-      graph_python=(python3)
-    elif command -v py >/dev/null 2>&1; then
-      graph_python=(py -3)
-    else
-      printf 'validate-run-root: python, python3, or py -3 is required for graph checks\n' >&2
-      exit 2
-    fi
-    ;;
+  --graph-freshness|--graph-scope|--graph-parent) require_python "graph checks" ;;
 esac
 
 if [ "${1:-}" = "--graph-scope" ] || [ "${1:-}" = "--graph-parent" ]; then
@@ -555,7 +544,7 @@ if [ "${1:-}" = "--graph-scope" ] || [ "${1:-}" = "--graph-parent" ]; then
     exit 2
   fi
   shift
-  "${graph_python[@]}" - "$graph_mode" "$@" <<'PY'
+  "${python_cmd[@]}" - "$graph_mode" "$@" <<'PY'
 import fnmatch, hashlib, json, os, re, subprocess, sys
 from pathlib import Path, PurePosixPath
 
@@ -841,7 +830,7 @@ if [ "${1:-}" = "--graph-freshness" ]; then
     exit 2
   }
 
-  built_at_commit="$("${graph_python[@]}" - "$graph_path" <<'PY'
+  built_at_commit="$("${python_cmd[@]}" - "$graph_path" <<'PY'
 import json
 import sys
 
@@ -950,12 +939,7 @@ duration_seconds() {
   printf '%s\n' "$((BASH_REMATCH[1] * m))"
 }
 process_identity_matches() {
-  local py
-  if command -v python >/dev/null 2>&1; then py=(python)
-  elif command -v python3 >/dev/null 2>&1; then py=(python3)
-  elif command -v py >/dev/null 2>&1; then py=(py -3)
-  else return 2; fi
-  "${py[@]}" - "$@" <<'PY'
+  "${python_cmd[@]}" - "$@" <<'PY'
 import json,sys
 p,l,i,b,c=sys.argv[1:]
 try:
@@ -1087,7 +1071,7 @@ is_nonterminal_phase_status() {
 
 check_done_phase_captures() {
   local phase="$1" status phase_n row capture target repo_prefix expected_line snapshot
-  local capture_field=';[[:space:]]*capture:[[:space:]]*([^;]*);'
+  local capture_field=';[[:space:]]*capture:[[:space:]]*([^;]*)(;|$)'
   local line_field=';[[:space:]]*expected:[[:space:]]*output[[:space:]]+line([[:space:]]+([^;]*))?(;|$)'
   status="$(awk '
     /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { done=1; next }
@@ -1126,6 +1110,34 @@ check_done_phase_captures() {
     */.IMPLEMENTAUDIT/*) repo_prefix="${run_root%%/.IMPLEMENTAUDIT/*}" ;;
     .IMPLEMENTAUDIT/*) repo_prefix="." ;;
   esac
+  # Join the same mandatory list items as validate-phase before matching
+  # evidence. A quoted command argument is not an evidence declaration.
+  local declarations
+  declarations="$("${reader_py[@]}" - "$phase" <<'PY'
+import re,shlex,sys
+from pathlib import Path
+rows=[]
+active=False
+for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
+    text=line.strip()
+    if re.match(r"^##\s+Mandatory commands\b",text,re.I):
+        active=True
+    elif active and re.match(r"^##\s+|^---\s*$",text):
+        active=False
+    elif active and text.startswith("-"):
+        rows.append(text[1:].strip())
+    elif active and rows and line[:1].isspace() and text:
+        rows[-1]+=" "+text
+for row in rows:
+    for m in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",row,re.I):
+        try:
+            shlex.split(row[:m.start()])
+        except ValueError:
+            continue
+        print("; "+row[m.end():])
+        break
+PY
+)" || { err "invalid phase evidence: $phase"; return; }
   while IFS= read -r row; do
     expected_line=""
     if [[ "$row" =~ $line_field ]]; then
@@ -1182,7 +1194,7 @@ check_done_phase_captures() {
     elif ! has_non_whitespace "$target"; then
       err "DONE phase $(basename "$phase") declared capture is blank: $capture"
     fi
-  done < <(sed -n '/^## Mandatory commands/,/^## /p' "$phase")
+  done <<< "$declarations"
 }
 
 mode=full
@@ -1233,15 +1245,10 @@ canonical_snapshots=()
 reader="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/read-canonical-pair.py"
 validation_snapshots="$(mktemp -d)" || exit 1
 trap 'wait 2>/dev/null; rm -rf "$validation_snapshots"' EXIT
-reader_py=()
+require_python "canonical selection"
+reader_py=("${python_cmd[@]}" -B)
 canonical_selection() {
   local selected_root="$1" output="$2"
-  if [ "${#reader_py[@]}" -eq 0 ]; then
-    if command -v python >/dev/null 2>&1; then reader_py=(python -B)
-    elif command -v python3 >/dev/null 2>&1; then reader_py=(python3 -B)
-    elif command -v py >/dev/null 2>&1; then reader_py=(py -3 -B)
-    else printf 'validate-run-root: Python is required for canonical selection\n' >&2; return 1; fi
-  fi
   PYTHONDONTWRITEBYTECODE=1 "${reader_py[@]}" "$reader" --run-root "$selected_root" --output "$output" --native-guards
 }
 mkdir "$validation_snapshots/pair" || exit 1
@@ -1408,7 +1415,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='26fc132e68ef85009aaf77fd5d6286519f0e948a02cd87f15e2eb6e9cdd1a39a':
+            if records[str(path.absolute())][1]!='a27993615759ac389854a359df1c2c656723410bf5dd9d35572b25a04f620e00':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1854,21 +1861,14 @@ fi
 # an authoring-context report is retained as self-critique but cannot satisfy
 # the independent cold-review gate.
 if [ -f "$state" ] && grep -qi '^[[:space:]]*cold-review[[:space:]]*:' "$state"; then
-  cold_py=()
-  if command -v python >/dev/null 2>&1; then cold_py=(python)
-  elif command -v python3 >/dev/null 2>&1; then cold_py=(python3)
-  elif command -v py >/dev/null 2>&1; then cold_py=(py -3)
-  else
-    err "python, python3, or py -3 is required for cold-review attestation validation"
-  fi
-  if [ "${#cold_py[@]}" -gt 0 ]; then
+  {
     if [ "$nonterminal_yield" = yes ]; then
       while IFS= read -r attestation; do
         yield_track_dependency --capture "$canonical_record_root/$attestation" || err "yield read-set cold-review capture failed"
       done < <(sed -nE 's/^cold-review:.*\| attestation: ([A-Za-z0-9._/-]+) \|.*/\1/p' "$state")
     fi
     cold_error=""
-    if ! cold_error="$("${cold_py[@]}" - "$run_root" "$state" "$canonical_record_root" <<'PY'
+    if ! cold_error="$("${python_cmd[@]}" - "$run_root" "$state" "$canonical_record_root" <<'PY'
 import pathlib
 import re
 import subprocess
@@ -2020,7 +2020,7 @@ PY
       [ -n "$cold_error" ] || cold_error="cold-review attestation validation failed"
       err "$cold_error"
     fi
-  fi
+  }
 fi
 
 # The repository-side #86 successor/non-verdict parser is mandatory whenever a

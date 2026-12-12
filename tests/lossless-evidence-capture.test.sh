@@ -105,6 +105,11 @@ free = s.replace("acceptance: non-textual", "acceptance: free-text", 1)
 cases = {
     "literal-path": s.replace(before, "producer > 'evidence/build|log' 2>&1").replace("capture: evidence/build.log", "capture: evidence/build_log"),
     "comment-status": s.replace(before, "producer 2>&1 | tee evidence/build.log | cat # ; exit ${PIPESTATUS[0]}"),
+    "no-command": s.replace(before, "set -o pipefail; > evidence/build.log 2>&1"),
+    "no-first-stage": s.replace(before, "2>&1 | tee evidence/build.log; exit ${PIPESTATUS[0]}"),
+    "assignment-only": s.replace(before, "X=1 > evidence/build.log 2>&1"),
+    "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
+    "valid-assignment": s.replace(before, "X=1 " + before),
     "negated": s.replace(before, "! " + before),
     "timed-negation": s.replace(before, "time -p ! " + before),
     "time-end-options": s.replace(before, "time -- ! " + before),
@@ -124,11 +129,11 @@ cases = {
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
-  elif grep -Eq 'producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' "$out"; then ok
+  elif grep -Eq 'must not share a capture file|producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' "$out"; then ok
   else not_ok "unexpected refusal for $name"; fi
 done
 
