@@ -1,0 +1,160 @@
+{
+  "schema": "S-IK-focused-inquiry-v1",
+  "initial_map": "INITIAL-BRANCH-MAP.md saved before branch findings",
+  "questions": [
+    "Can selected/repeated descriptions change a later reusable lesson without new independent events?",
+    "Does a changed receiving question require targeted reopening while old historical adequacy remains?",
+    "Does known curation/reuse scholarship already subsume broad feedback/context novelty?"
+  ],
+  "actual_searches": [
+    {
+      "engine": "system2",
+      "query": "site.dcc.ac.uk curation lifecycle model reuse feedback appraisal preservation objectives"
+    },
+    {
+      "engine": "system2",
+      "query": "\"Markus\" \"Toward a Theory of Knowledge Reuse\" 2001"
+    },
+    {
+      "engine": "system1",
+      "query": "\"The DCC Curation Lifecycle Model\" Higgins 2008 site.ijdc.net"
+    }
+  ],
+  "actual_sources_and_limits": [
+    {
+      "id": "S-IK-S01",
+      "title": "DCC Curation Lifecycle Model",
+      "url": "https://www.dcc.ac.uk/node/64613",
+      "kind": "Official primary professional guidance",
+      "access": "Full main webpage received; not a new measured-effect study",
+      "tool_reference": "turn352561736view0",
+      "effect": "Already integrates contextual creation, description, appraisal, access/reuse and transformation; defeats broad novelty for reuse-driven curation. Stage application is adaptable."
+    },
+    {
+      "id": "S-IK-S02",
+      "title": "M. Lynne Markus (2001), Toward a Theory of Knowledge Reuse: Types of Knowledge Reuse Situations and Factors in Reuse Success",
+      "url": "https://www.jmis-web.org/articles/667",
+      "doi": "10.1080/07421222.2001.11045671",
+      "kind": "Original publisher abstract",
+      "access": "Abstract only through this new route. Full-text access not claimed; inherited A3 selected reading remains separate.",
+      "tool_reference": "turn352561736view1",
+      "effect": "Reuser types and contextual rework/resource constraints already established as a research topic; no broad new receiver-specific-reuse claim."
+    },
+    {
+      "id": "S-IK-S03",
+      "title": "Sarah Higgins (2008), The DCC Curation Lifecycle Model",
+      "doi": "10.2218/ijdc.v3i1.48",
+      "kind": "Primary publication identified",
+      "access": "Search metadata and bounded retrieved first-page/abstract information; full paper not received",
+      "effect": "Bibliographic ancestry confirmation only, not additional evidence for empirical outcomes"
+    }
+  ],
+  "candidate_register": [
+    {
+      "id": "S-IK-X01",
+      "kind": "NEW_NUMERIC_EXAMPLE_AND_SCOPED_CONFIGURATION",
+      "bearer": "Twelve stipulated episodes and their selected/duplicated descriptions",
+      "criterion": "Interpret the A/B descriptive rates using the intended common episode measure",
+      "parents": [
+        "A1:DB-04",
+        "A1:DB-15",
+        "A1:IR-04",
+        "A1:IR-05",
+        "A1:AR-01",
+        "A1:AR-03",
+        "A1:CI-04",
+        "A3:DSR-P01",
+        "A3:DSR-P05",
+        "A3:VIS-P05",
+        "A3:VIS-P12",
+        "A3:KM-P10",
+        "A3:KM-P11",
+        "A3:C-P03"
+      ],
+      "actual_bridge": "Description → episode identity or independently warranted inverse multiplicity weights; selected corpus → evaluated population; exact resulting rate/order → conditional lesson",
+      "execution": "finite-results.json#/cases/0",
+      "disposition": "Retain scoped configuration; no new general property or empirical benefit",
+      "novelty_judgments": {
+        "inherited_foundation": "Established selection/multiplicity/dependence or question-relative preservation/conditional reuse. Not newly discovered by S.",
+        "useful_scoped_composition": "Retained at executed finite construction and explicit partial receiving scope.",
+        "new_relative_to_IMPLEMENTAUDIT": "General new property not established; BWP, EPM084, AMA/SPR and admitted A1/A3 contain close operations. New numeric illustration and IMKE receiving configuration are distinct from new general mechanism.",
+        "wider_novelty": "Not claimed; focused search identifies prior curation/reuse context and is not an exhaustive priority search."
+      },
+      "removal_or_substitution": [
+        "Remove adverse three episodes: ranking reverses in the actual carrier",
+        "Count duplicate descriptions: ranking reverses",
+        "Deduplicate by outcome value: spurious tie",
+        "Known inverse multiplicity weights: adequate alternative to explicit episode-ID grouping",
+        "Only missing count, no outcomes: 64 completions include each ordering",
+        "Direct complete 12-row relation: sufficient without all disciplinary components"
+      ],
+      "minimum_arity_limit": "Displayed scientific receiving spans A1/A3; descriptive arithmetic and suitable table do not need two lineages. No indispensable discipline or globally minimal construction proved.",
+      "cost": "3 new episode visits versus 12 full visits only; total construction, retrieval, completeness, checking and maintenance costs unmeasured."
+    },
+    {
+      "id": "S-IK-X02",
+      "kind": "TARGETED_FINITE_REFINEMENT_AND_CONDITIONAL_REOPENING",
+      "bearer": "Eight stipulated binary histories and two different receiving questions",
+      "criterion": "Determine Q1 = historical AND NOT exception while preserving the Q0 answer and historical account",
+      "parents": [
+        "A1:AR-05",
+        "A1:AR-06",
+        "A1:AR-09",
+        "A1:CI-02",
+        "A1:CI-03",
+        "A3:DSR-P02",
+        "A3:KM-P04",
+        "A3:C-P01",
+        "A3:C-P02",
+        "A3:C-P03"
+      ],
+      "actual_bridge": "New receiver question → archival preservation test; exception-field reopening → refined projection → conditional record-supported answer",
+      "execution": "finite-results.json#/cases/1",
+      "disposition": "Retain targeted example; no new general preservation or selective-reopening property",
+      "novelty_judgments": {
+        "inherited_foundation": "Established selection/multiplicity/dependence or question-relative preservation/conditional reuse. Not newly discovered by S.",
+        "useful_scoped_composition": "Retained at executed finite construction and explicit partial receiving scope.",
+        "new_relative_to_IMPLEMENTAUDIT": "General new property not established; BWP, EPM084, AMA/SPR and admitted A1/A3 contain close operations. New numeric illustration and IMKE receiving configuration are distinct from new general mechanism.",
+        "wider_novelty": "Not claimed; focused search identifies prior curation/reuse context and is not an exhaustive priority search."
+      },
+      "removal_or_substitution": [
+        "Original projection preserves Q0 but not Q1",
+        "Adding exception preserves Q1 without exact state recovery",
+        "Adding catalog instead fails",
+        "historical=0 fiber needs no exception reopening",
+        "Full source or original exception retention is sufficient",
+        "Unavailable never-captured exception cannot be generated as faithful recovery"
+      ],
+      "minimum_arity_limit": "Literal mathematical projection requires no all-lineage architecture. Cross-lineage value is the explicit changed-question interface; no global indispensability claim.",
+      "cost": "Eight stipulated histories checked with a quadratic pairwise equality predicate; no decoder, receiver or lifecycle efficiency measurement."
+    }
+  ],
+  "changes": [
+    "Root receiving of BWP/AMA ancestry narrowed programme-relative novelty; this branch subsequently inspected exact BWP passages and selected EPM084/AMA records.",
+    "Source-specific adapter self-challenge narrowed 91 material directions before IK-F01 baseline.",
+    "IK-F01 challenged all 2699 remaining generic material outputs; explicit source-case/receiver products added, 24 directions further narrowed.",
+    "A necessity challenge added the adequate inverse-multiplicity weighting control; explicit episode keys are not globally necessary."
+  ],
+  "saturation_stop_basis": "Current finite constructions discriminate their proposed claims and cheap alternatives. Broader worldwide novelty and native/human efficacy are not claimed. Unresolved adapters and future access/observational questions remain explicit; no extra constituent campaign or new field study is warranted by these narrower claims.",
+  "performed_commands": [
+    "python work/information_knowledge/finite_cases.py (initial finite construction run)",
+    "python work/information_knowledge/finite_cases.py (meaningful added identity-substitution control; earlier result preserved)",
+    "python work/information_knowledge/build_pair_accounting.py (semantic selections rendered; no discovery algorithm)",
+    "python work/information_knowledge/validate.py (structural checks and five corrupted-copy controls)"
+  ],
+  "unperformed": [
+    "New human or LLM receiving experiment",
+    "New workplace-data analysis",
+    "Native implementation or qualification",
+    "Independent S scientific review by this child",
+    "Worldwide-priority campaign",
+    "Blanket reruns of admitted constituent studies"
+  ],
+  "focused_v2_receiving": {
+    "finding": "QF02",
+    "current_science": "corrections/qf02/REPORT.md",
+    "current_counts": "2,672 material /681 unresolved /7 bounded no-material",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

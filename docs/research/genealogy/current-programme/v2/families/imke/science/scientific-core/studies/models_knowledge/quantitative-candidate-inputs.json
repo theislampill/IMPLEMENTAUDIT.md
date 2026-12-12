@@ -1,0 +1,65 @@
+{
+  "role": "S constructed candidate comparison input; no actual perceptual effect",
+  "sources": "Exact admitted A2 cases/results, received without rerunning qualified suites",
+  "candidates": {
+    "FCA-02": {
+      "measure": "modeled oracle questions",
+      "values": {
+        "complete_exploration": 7,
+        "competent_cheap_controller": 7
+      },
+      "comparison": "equal observed modeled query count, not equal total human effort"
+    },
+    "MDE-05": {
+      "measures": [
+        "cross-processor dependency count",
+        "maximum processor load"
+      ],
+      "values": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "comparison": "incomparable Pareto vectors; no scalar best without a preference rule"
+    },
+    "GTS-06": {
+      "measure": "stipulated graph soft score",
+      "values": {
+        "XX": 2,
+        "XY": 3,
+        "YX": 3,
+        "YY": 0
+      },
+      "comparison": "endpoint optimum differs from strict-descent attainability"
+    },
+    "DIA-P04": {
+      "measure": "complete-assignment posterior under stipulated model",
+      "values": {
+        "A_C_notB": "999/1099",
+        "B_notA_notC": "81/1099"
+      },
+      "comparison": "two named assignments; cardinality ordering differs; not a complete list of all compatible assignments"
+    },
+    "DIA-P07": {
+      "measure": "stipulated mean identification cost",
+      "values": {
+        "original_prices": {
+          "ratio": 2.25,
+          "exact": 2.25,
+          "entropy_only": 10
+        },
+        "unit_prices": {
+          "ratio": 2,
+          "exact": 2,
+          "entropy_only": 2
+        }
+      },
+      "comparison": "same-information competent cheaper control ties exact search in both regimes"
+    }
+  }
+}

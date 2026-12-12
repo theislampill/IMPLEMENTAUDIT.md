@@ -1,0 +1,42 @@
+[
+  {
+    "id": "C-G01",
+    "from": "DSR/action design research",
+    "to": "visualization design study",
+    "relation": "DOCUMENTED_EXPLICIT_BORROWING",
+    "source": "C-S03",
+    "limit": "Retrospective interpretation of one design study does not establish prospective methodological efficacy"
+  },
+  {
+    "id": "C-G02",
+    "from": "knowledge representation and communication",
+    "to": "knowledge visualization",
+    "relation": "DOCUMENTED_CONCEPTUAL_INTEGRATION",
+    "source": "C-S04",
+    "limit": "Preliminary framework and cases, not universal superiority"
+  },
+  {
+    "id": "C-G03",
+    "from": "situated and interpretive research",
+    "to": "visualization design-study rigor",
+    "relation": "DOCUMENTED_METHODOLOGICAL_POSITION",
+    "source": "C-S02",
+    "limit": "Does not abolish causal or computational criteria for different claims"
+  },
+  {
+    "id": "C-G04",
+    "from": "codified and situated design-knowledge traditions",
+    "to": "visualization epistemic landscape",
+    "relation": "DOCUMENTED_CURRENT_SYNTHESIS",
+    "source": "C-S05",
+    "limit": "Accepted conceptual manuscript; not measured agent expertise"
+  },
+  {
+    "id": "C-G05",
+    "from": "conditional design adaptation and knowledge reuse",
+    "to": "C-P01–C-P03",
+    "relation": "AUTHOR_RECONSTRUCTION_OF_USEFUL_CONFIGURATIONS",
+    "source": "C-S01,C-S03,C-S04,C-S05",
+    "limit": "No original historical influence or wider novelty inferred from our arrangement"
+  }
+]

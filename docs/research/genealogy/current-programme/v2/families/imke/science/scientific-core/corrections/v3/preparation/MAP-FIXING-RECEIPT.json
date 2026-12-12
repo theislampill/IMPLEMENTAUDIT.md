@@ -1,0 +1,14 @@
+{
+  "role": "PREPARATION_ONLY_NONAUTHOR_NOT_TERMINAL_QUALIFICATION",
+  "fixed_at_utc": "2026-12-07T06:46:00.140587+00:00",
+  "v3_author_reasoning_read_before_fixing": false,
+  "map_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/PREPARATION-ADVERSARIAL-MAP.md",
+  "map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "exposure_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/PREMAP-EXPOSURE.json",
+  "exposure_sha256": "21fe5eccc1e41b694f0f75b476b710c72104aad02c20d62828ac52d70ecfbfb0",
+  "files_preserved_readonly": [
+    "PREPARATION-ADVERSARIAL-MAP.md",
+    "PREMAP-EXPOSURE.json"
+  ],
+  "next_action": "Await parent-supplied v3 draft; new exposures go to a separate post-map log."
+}

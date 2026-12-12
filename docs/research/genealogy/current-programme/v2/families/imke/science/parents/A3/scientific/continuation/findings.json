@@ -1,0 +1,64 @@
+{
+  "subject_id": "A3-L3-author-v3",
+  "predecessor_subject": "A3-L3-author-v2",
+  "predecessor_core_manifest_sha256": "f2eba09d3db13d1e11227d06f840dbe40059f39e32cc10c11ec1196f393d6032",
+  "state": "AUTHOR_CORRECTED_RETURN_FOR_AFFECTED_D_RECEIVING",
+  "records": [
+    {
+      "id": "A3-F01",
+      "title": "Candidate encoding promoted into empirical evidence",
+      "author_disposition": "ACCEPTED_AND_CORRECTED_AT_OPERAND_AND_CLAIM_LEVEL",
+      "decision": "Retain candidate alternatives; select actual inherited comparisons by source and scope; candidate existence never establishes observed utility/interference, premise mismatch or benefit.",
+      "principal_anchor": "VIS-P03__TO__KM-P10; v2 normalized879/raw74",
+      "affected_scope": "All28 outward VIS-P03; direct repairs DSR-P03/P10, KM-P10/P14, internalVIS-RL07/sharedV03; cause-linked accessible-operation distinctions.",
+      "status_changes": "All28 outward VIS-P03 statuses retained",
+      "evidence_routes": [
+        "scientific/vis/transport-evidence.json",
+        "scientific/continuation/transport-audit.json",
+        "scientific/continuation/record-changes.json",
+        "scientific/continuation/discriminators.json"
+      ],
+      "remaining": "Current applicability, receiving occurrence and benefit require separate evidence; unrun/mismatched comparisons remain UNKNOWN.",
+      "D_closure": "PENDING_INDEPENDENT_AFFECTED_RECEIVING"
+    },
+    {
+      "id": "A3-F02",
+      "title": "Partial recovery contribution and realized outcome inconsistently distinguished",
+      "author_disposition": "ACCEPTED_AND_RESOLVED_WITH_SPECIFIC_PARTIAL_OPERATIONS_AND_RETAINED_UNKNOWNS",
+      "decision": "Preserve870 candidate interpretation input; admit1038 for specified partial reconstruction with source-grounded operation, independent access/truth/current-use and unknown current performance. Independently assess reverse and neighborhood.",
+      "principal_anchors": [
+        "VIS-P03__TO__KM-P01; v2 normalized870/raw56",
+        "VIS-P09__TO__KM-P01; v2 normalized1038/raw224"
+      ],
+      "status_changes": "Seven U\u2192M partial-input corrections result from specified operands; no positive quota",
+      "evidence_routes": [
+        "scientific/vis/accessible-operation-evidence.json",
+        "scientific/continuation/recovery-audit.json",
+        "scientific/continuation/recovery-extension-audit.json",
+        "scientific/continuation/scope-ledger.json",
+        "scientific/continuation/record-changes.json"
+      ],
+      "remaining": "Current AccessibleTask, recovery/use, skill and comparative outcomes are not certified by partial admission. Missing common objects remain unresolved.",
+      "D_closure": "PENDING_INDEPENDENT_AFFECTED_RECEIVING"
+    },
+    {
+      "id": "WO-A3-03",
+      "title": "Propagate, preserve, freeze and return",
+      "author_disposition": "CORRECTIONS_PROPAGATED_ACROSS_ALL_THREE_PREPARED_DELIVERY_OBLIGATIONS",
+      "decision": "Complete successor science/public edition, documentation and operative intake; original studies and predecessor archives preserved. Exact freeze and external verification bind final outputs.",
+      "required_next": "D affected first-function receiving, then distinct fresh adversarial function on same final core. S/publication/native roles remain separate."
+    }
+  ],
+  "optional_branches": {
+    "C_K_CIMO_general_literature": "NOT_REQUIRED_BY_SURVIVING_CLAIMS",
+    "routing_frontier": "PRESERVED_REVIEW_LEAD_NOT_GATE",
+    "participant_campaign": "NOT_REQUIRED_OR_PERFORMED"
+  },
+  "challenge_to_D": "No decisive evidence refutes the two finally refined findings. Existing observations and useful partial inputs support narrowed relations; D adopted order permits this.",
+  "authority": {
+    "S_authored": false,
+    "publicly_published": false,
+    "native_implementation": false,
+    "terminal_qualification": false
+  }
+}

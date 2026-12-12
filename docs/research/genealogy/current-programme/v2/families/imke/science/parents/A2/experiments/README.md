@@ -1,0 +1,7 @@
+# Reproducing the constructed investigations
+
+Run `python reproduce.py` from the packet root. Python 3 standard library is sufficient; no network, external solver, model API or third-party runtime is used. The runner copies each suite to a temporary directory, executes it and compares parsed results with the frozen expected outputs. It leaves the packet unchanged. Only the diagnosis output's `runtime` interpreter-version field is excluded from scientific-result equivalence; full parsed equality and both byte hashes are also reported. Inputs are the explicit fixtures in the scripts, plus `composite/probe_inputs.json`. The resulting deployment sketch is `composite/results/generated_solution.json`.
+
+Five suites cover FCA/ontology finite interpretations; MDE/graph finite cases; diagnosis model variants; the composite factorization/query/action/design/joint-constraint/context/trace examples; and two restored-frontier output/cache counterexamples. Case records also include two analytical constructed examples and one received source counterexample; those are not falsely counted as executed algorithms. Source-paper experiments and production algorithms were not reproduced.
+
+The expected results are authored model calculations. Reproduction establishes repeatability of those calculations, not correctness of every source theorem, empirical generalization, usefulness to a human receiver or native implementation behavior. Cost units are stipulated where stated. No runtime timing is presented as a productivity result.

@@ -1,0 +1,126 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/REVIEWED-GAP-CLASSES.json",
+  "logical_schema": "IMKE-S-v3-complete-gap-class-audit-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "REVIEWED-GAP-CLASSES.json.gz",
+    "bytes": 1170326,
+    "sha256": "995a10cc3a5266683062efae4dbb59c070e9ec12f493aad2489b59a21cb31827",
+    "git_blob_sha1": "f95417326011abbbcecf8394c457a79cc4daf737",
+    "uncompressed": {
+      "bytes": 14228933,
+      "sha256": "f14a68cd2d7c88c0b159aaa75f1d53cca584fa0e022295870a2faf6256006a9e",
+      "git_blob_sha1": "3b52e49fcb8c71c8c495c46b5dca6a8331b3979a"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-complete-gap-class-audit-v1",
+    "role": "Author scientific causal-stop assessment; independent preparation and terminal qualification remain separate",
+    "scope": "42 A1 target classes and six A2 native target families over every current A1/A2 direction; all80 inventoried actual products/constructions and all88 native property records are acknowledged. This is bounded to these received products and already performed/explicitly corrected operations, not all conceivable future mappings.",
+    "class_count": 48,
+    "directed_population": 3864,
+    "native_input_sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+    "source_role_index_sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1",
+    "explicit_reviewed_negative_receipt": {
+      "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "bfa77bce9c3539351374850427b80212a794494b203b06521bb5771758620a15",
+      "members": 2913
+    },
+    "disposition_receipts": [
+      {
+        "lane": "native",
+        "author_path": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+      },
+      {
+        "lane": "currentness",
+        "author_path": "currentness/directional-deltas.json",
+        "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+      },
+      {
+        "lane": "currentness_extension",
+        "author_path": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+      },
+      {
+        "lane": "root",
+        "author_path": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01"
+      },
+      {
+        "lane": "semantic_usability",
+        "author_path": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+        "sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac"
+      },
+      {
+        "lane": "residual",
+        "author_path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+      },
+      {
+        "lane": "context_view",
+        "author_path": "context_view/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+      },
+      {
+        "lane": "qualitative_dag",
+        "author_path": "root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+        "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df"
+      }
+    ],
+    "counts": {
+      "material": 951,
+      "unresolved": 2913,
+      "explicit_pending": 0
+    },
+    "critical_negative_controls": [
+      "Design/repair options are not automatically completions of one partially known database instance.",
+      "Formal context implication does not silently become ontology entailment without a received theory/query contract.",
+      "A source root graph is not a probability calibration or OP02 numerical answer table; its actual root/entity queries and interpreted packets are separately received.",
+      "A graph rewrite is not a database transaction/visibility schedule.",
+      "Transient view selection is not archival appraisal without a record-population mandate/retention decision.",
+      "Finite operator/decoder validation can support its actual partial facet without empirical, authority or whole-receiver proof.",
+      "Existing interpreted rows, original/reference outputs and shared genealogy are not denied because another receiver uses them."
+    ],
+    "generator_contract": "The final active decision register must contain an explicit dossier or this explicit member review for every direction. A missing source, member, hash or receipt must fail closed as a review error, not create an unresolved no-binding claim.",
+    "receipt_resolution": {
+      "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+      "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+      "predecessor_path_prefixes": [
+        "scientific-core/",
+        "proposed-public-edition/"
+      ],
+      "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+      "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+    },
+    "v4_continuation": {
+      "finding": "IMKE-S-V3-QF01-R",
+      "changed_direction": "A2:GTS-03>A1:DB-05",
+      "receiving": "corrections/v4/RECEIVING-EVIDENCE.json#/directions/0",
+      "new_experiments": 0,
+      "other_class_science": "Unchanged. Negative-receipt hashes and shifted class-member locators are custody/navigation consequences only."
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/classes",
+    "count": 48
+  },
+  "record_arrays": [
+    {
+      "array": "/disposition_receipts",
+      "count": 8
+    },
+    {
+      "array": "/classes",
+      "count": 48
+    },
+    {
+      "array": "/critical_negative_controls",
+      "count": 7
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/REVIEWED-GAP-CLASSES.json",
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md"
+}

@@ -1,0 +1,43 @@
+{
+  "status": "ADOPTED_AUTHOR_SOURCE_RECEIVING; TERMINAL_INDEPENDENT_RECEIVING_PENDING",
+  "records": [
+    {
+      "id": "VIS-P09-E01",
+      "locator": "Benthic §6.4.1, PDF page 14 (zero-based index 13); task and procedure §§6.1–6.2.2, PDF pages 10–13 (indices 9–12)",
+      "fact": "The paper reports P4 switching the child/age grouping to check a height anomaly. This is a published operation occurrence, not an A3 recovery observation.",
+      "derived_use": "For a retained record with the same labels/associations and required comparison, that operation is a concrete partial reconstruction mechanism. This application to KM is author analysis.",
+      "source_id": "VIS-S26",
+      "source_url": "https://vis.csail.mit.edu/pubs/benthic.pdf",
+      "current_applicability": "NOT_ASSESSED for any new reader/tools/task",
+      "current_receiving_occurrence": "NONE_CLAIMED",
+      "evidence_ceiling": "Source operation/task/limitation at the stated scope; analytical application is not a local or comparative outcome.",
+      "operand_type": "INHERITED_OPERATION_OBSERVATION"
+    },
+    {
+      "id": "VIS-P09-E02",
+      "locator": "Benthic §6.2.1, PDF page 11 (zero-based index 10)",
+      "fact": "The pulley task supplies rope-support and equal-tension rules, a known box weight, and a second-weight question.",
+      "derived_use": "The accessible relation structure can be received as a worked-example/practice operand. It does not prove skill under new variation.",
+      "source_id": "VIS-S26",
+      "source_url": "https://vis.csail.mit.edu/pubs/benthic.pdf",
+      "current_applicability": "NOT_ASSESSED for any new reader/tools/task",
+      "current_receiving_occurrence": "NONE_CLAIMED",
+      "evidence_ceiling": "Source operation/task/limitation at the stated scope; analytical application is not a local or comparative outcome.",
+      "operand_type": "PUBLISHED_TASK_AND_OPERATION"
+    },
+    {
+      "id": "VIS-P09-E03",
+      "locator": "Benthic §§6.4.3–4, PDF pages 14–15 (zero-based indices 13–14); §7.2, PDF page 16 (index 15)",
+      "fact": "Participants could describe local connections while several lacked the overall spatial layout.",
+      "derived_use": "This scoped observation can test a claim that structural navigation suffices for spatial understanding; transfer beyond the reported conditions remains a hypothesis.",
+      "source_id": "VIS-S26",
+      "source_url": "https://vis.csail.mit.edu/pubs/benthic.pdf",
+      "current_applicability": "NOT_ASSESSED for any new reader/tools/task",
+      "current_receiving_occurrence": "NONE_CLAIMED",
+      "evidence_ceiling": "Source operation/task/limitation at the stated scope; analytical application is not a local or comparative outcome.",
+      "operand_type": "INHERITED_OPERATION_LIMITATION"
+    }
+  ],
+  "source_limits": "Benthic is a guided exploratory study with 15 blind participants, not an end-to-end recovery or accuracy-superiority trial. Global spatial understanding, independent onboarding and authoring remain limited. A table/text route remains a legitimate substitute.",
+  "root_read_scope": "Selected primary §§5.2.4,6.1,6.2.1–2,6.4.1–5,7.1–2; no full reread, participant replay or raw-data reanalysis."
+}

@@ -1,0 +1,69 @@
+{
+  "kind": "A1_ROOT_AUTHOR_CORRECTION",
+  "base_manifest_sha256": "a8d840979d4a0fed931b94a48de9d91281565885992cdb8cc65bed23c9481172",
+  "changes": [
+    {
+      "path": "research/integration/COMPOSITE-CLAIMS.json",
+      "before_sha256": "6ad6063caa1689d8df486204e6b0254f85e517877afdd3d0a6d975d2fbebfb83",
+      "after_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127"
+    },
+    {
+      "path": "research/integration/CI-CROSS-BLOCKS.json",
+      "before_sha256": "2981776fedcac212e9987d1fe3d8c45db71336c67084c1e8091dcebb4b167055",
+      "after_sha256": "cd8a8500fe65caabdda5b5c8c48b24db2b7916ace749935131a060fe304662f7"
+    },
+    {
+      "path": "research/continuation/CI-RELATION-CORRECTIONS.json",
+      "before_sha256": null,
+      "after_sha256": "a779b55441a1f6d1c9f079cfd455409b7e79438bacc731beaee976cbb7b7ca48"
+    },
+    {
+      "path": "research/probes/METHOD-AND-FINDINGS.md",
+      "before_sha256": "d65231c0f59e9e00adc245dba6d0973a732268acac1acf3d95ac30344c920309",
+      "after_sha256": "cdae3b1ebeb732e7797070222adc822a9739b6bd389eecbee2cfc5d145ca84df"
+    },
+    {
+      "path": "research/integration/INTERNAL-SYNTHESIS.md",
+      "before_sha256": "8e4a6a7e15f05d3f7c51f69e29fde7e1950e3d1173abc77d4e0b1c029767ac75",
+      "after_sha256": "c65fec0fbc719247cd89e871126cc2a8a801041678f4be0dd3ca0921dec9aa2a"
+    },
+    {
+      "path": "research/integration/DOCUMENTATION-DISPOSITIONS.json",
+      "before_sha256": "42c98880ffefedb0e34d03bb17f1ae4125e89c58dc817d3f2c8cbe915301c33a",
+      "after_sha256": "7e96da54319d818dc9338df35a3577b40111bdac08fd58558078926f8c488d7e"
+    },
+    {
+      "path": "research/integration/OPERATIVE-INTAKE.json",
+      "before_sha256": "a2fb87b48b6513b090d357af67f932f54bc38d668a00a7576443060c7129ba78",
+      "after_sha256": "c22dbceb08656b26f073218d879169650b269e984c3d951bbe467e19931c9346"
+    },
+    {
+      "path": "research/integration/CONFIGURATIONS.json",
+      "before_sha256": "50e063420e6630dcdf471ee3892973c0583eff5e8bf9e820b55ab80654bcd90c",
+      "after_sha256": "762a713a21523066d2709eb4e8890f771065330ddfa8b456afe3e7fe3491ebb6"
+    },
+    {
+      "path": "research/integration/COVERAGE-AND-INQUIRY.json",
+      "before_sha256": "808e64ab6a8d79011c05f5773e9fc1be3180cd3f35b482919f9534aa70268e87",
+      "after_sha256": "0783b1eea096ad5f958d6c1dc3231e4fb1b9425b41be54e1e6286d2d109ad57a"
+    },
+    {
+      "path": "research/integration/NOVELTY-AND-FAILED-HYPOTHESES.json",
+      "before_sha256": "e9175c642287c15e79268458e6726d540f290a6efe9dc0571ead77fa1d747735",
+      "after_sha256": "f3feeb7ce8cd713f370ec13f7b5f2a4fbfe1dcb081eae79a9628a2c949fdcd76"
+    },
+    {
+      "path": "research/integration/S-HANDOFF.json",
+      "before_sha256": "43c5716b4eddfecd573787fac2a8224fee7c8e0b971059544ac87964121f5dbb",
+      "after_sha256": "853bd3c4d7c70d970e415a8576dc2bce46efc6265827ae390616ee4b4c6a66b9"
+    }
+  ],
+  "additional_projection_finding": {
+    "id": "A1-SELF-F04",
+    "origin": "Root comparison of original results to prose during CI receiving audit",
+    "fact": "scoped projection is injective on three histories and determines historical_author; original RESULTS.json already records true.",
+    "disposition": "CORRECTED_PROSE_AND_CI02_WITH_UNCHANGED_INPUTS_RESULTS",
+    "scope": "No changed fixture, new observation or extended-domain empirical claim."
+  },
+  "authority": "No publication, native implementation, terminal qualification or S synthesis."
+}

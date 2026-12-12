@@ -1,0 +1,34 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+  "logical_schema": "IMKE-S-native-contracts-v3",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "DIRECTIONAL-CONTRACTS.json.gz",
+    "bytes": 2064334,
+    "sha256": "61d80f2d02e1f6eca486457b9e052645d4aa26b79866e64d98ff26b1933b7017",
+    "git_blob_sha1": "bac9cfcf929435dfb7152174db5d55943b0f9cb9",
+    "uncompressed": {
+      "bytes": 24962599,
+      "sha256": "0488d4f0bbe48ea2de6b13a4a980946142ddd2d35c12c2879273dc9870b122fc",
+      "git_blob_sha1": "e759a60d109b60a994a8c0e5957662c746aecaf0"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-native-contracts-v3",
+    "natural_form": "Branch-specific scientific forms retained; no one uniform truth/effect schema."
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/contracts",
+    "count": 4059
+  },
+  "record_arrays": [
+    {
+      "array": "/contracts",
+      "count": 4059
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+  "restoration_guide": "../../SCIENTIFIC_DATA.md"
+}

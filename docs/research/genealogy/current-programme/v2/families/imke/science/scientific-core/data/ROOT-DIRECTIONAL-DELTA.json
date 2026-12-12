@@ -1,0 +1,564 @@
+{
+  "schema": "IMKE-S-root-author-delta-v1",
+  "directions": [
+    {
+      "id": "S12-ROOT-E001",
+      "pair": "A1:DB-05|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E001",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E001"
+        ]
+      },
+      "reason": "Use the actual compatible population H={A,B} as CMP-02 denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result."
+    },
+    {
+      "id": "S12-ROOT-E002",
+      "pair": "A1:DB-07|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E002",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E002"
+        ]
+      },
+      "reason": "Pass the current evidence set E=empty through the separately supplied compatibility interpretation, then receive H={A,B}. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result."
+    },
+    {
+      "id": "S12-ROOT-E003",
+      "pair": "A1:DB-12|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E003",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E003"
+        ]
+      },
+      "reason": "Consume the new H and recompute common action for the same fixed menus. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result."
+    },
+    {
+      "id": "S12-ROOT-E004",
+      "pair": "A1:AR-08|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E004",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E004"
+        ]
+      },
+      "reason": "Use that assessment to select the current constraint set and hence the action denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result."
+    },
+    {
+      "id": "S12-ROOT-E005",
+      "pair": "A1:CI-03|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E005",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E005"
+        ]
+      },
+      "reason": "Consume the updated candidate population instead of reusing the old {A} denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result."
+    },
+    {
+      "id": "S12-ROOT-E006",
+      "pair": "A1:DB-05|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E006",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E006"
+        ]
+      },
+      "reason": "Assess the certain-answer question q_repair_A(w)=[repair_A in K_active(w)] across the supplied possible worlds. repair_A is possible but not certain after withdrawal; the result does not assert that B is actual or that repair_A is never appropriate."
+    },
+    {
+      "id": "S12-ROOT-E007",
+      "pair": "A1:DB-12|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E007",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E007"
+        ]
+      },
+      "reason": "Invalidate/recompute the maintained view asserting that repair_A is justified uniformly under the current compatible population. The receiving invalidation set includes the old active-repair justification despite unchanged historical payload."
+    },
+    {
+      "id": "S12-ROOT-E008",
+      "pair": "A1:AR-08|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E008",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E008"
+        ]
+      },
+      "reason": "Give the old derived repair-justification receipt a distinct historical-valid/current-use assessment. Preserve the historical modeled conclusion while refusing its unqualified current reuse. This does not derive obs_A’s withdrawal from the action output."
+    },
+    {
+      "id": "S12-ROOT-E009",
+      "pair": "A1:CI-03|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E009",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E009"
+        ]
+      },
+      "reason": "Change the reuse/recomputation disposition for the previously justified active repair and retain the different pause-objective result. The old active-repair answer must reopen; the receiver need not erase historical evidence or replay unrelated questions."
+    },
+    {
+      "id": "S12-ROOT-E010",
+      "pair": "A1:IR-10|A2:DIA-P06",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-DIA-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E010",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E010"
+        ]
+      },
+      "reason": "Use the selected query in the total truthful finite-query profile to construct its candidate partition. The receiver gets two actual conditional candidate sets. No answer is observed and no world is silently selected."
+    },
+    {
+      "id": "S12-ROOT-E011",
+      "pair": "A1:IR-10|A2:DIA-P07",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-DIA-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E011",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E011"
+        ]
+      },
+      "reason": "Receive this as a concrete available information action in the independently supplied world/loss problem and compare its expected residual risk plus cost. The action contributes a total1 option. With only the supplied diagonal/identity single-query controls and STOP, the best total is2; adding this exact query changes that attainable optimum to1."
+    },
+    {
+      "id": "S12-ROOT-E012",
+      "pair": "A1:IR-10|A2:CMP-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E012",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E012"
+        ]
+      },
+      "reason": "For each conditional response packet, consume its world set as H and intersect the independently supplied complete acceptable-action menus. Common(left)={a}, Common(right)={b}; every possible reply resolves the robust action task."
+    },
+    {
+      "id": "S12-ROOT-E013",
+      "pair": "A1:IR-10|A2:DIA-P06",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-DIA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E013",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E013"
+        ]
+      },
+      "reason": "Evaluate the actual possible inquiry consequences relative to the terminal action objective rather than rank questions by state entropy alone. action_class has entropy≈0.469 and residual Bayes risk0; diagonal has entropy1 and residual risk2. The lower-entropy query can be the useful information action."
+    },
+    {
+      "id": "S12-ROOT-E014",
+      "pair": "A1:IR-10|A2:DIA-P07",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-DIA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E014",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E014"
+        ]
+      },
+      "reason": "Receive the actual selected information action and its explicit finite economic/coverage justification in the same task. Select action_class at this scope; do not infer a general optimizer increment or transfer the totals to another task."
+    },
+    {
+      "id": "S12-ROOT-E015",
+      "pair": "A1:IR-09|A2:DIA-P07",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-09-DIA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E015",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E015"
+        ]
+      },
+      "reason": "Compare the existing STOP alternative with this exact continuation; define the post-answer terminal stop for the stated action task. Continue with action_class rather than immediate STOP in the finite Bayesian comparison, then stop when its answer has been received under the modeled truthful-oracle premise."
+    },
+    {
+      "id": "S12-ROOT-E016",
+      "pair": "A1:IR-10|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E016",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E016"
+        ]
+      },
+      "reason": "Value the candidate inquiries by their specific action-resolution consequence; costs and prior/loss are supplied separately. action_class resolves the task in every cell at cost1; the more entropic diagonal does not; identity resolves it at cost2."
+    },
+    {
+      "id": "S12-ROOT-E017",
+      "pair": "A1:IR-09|A2:CMP-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-09-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E017",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E017"
+        ]
+      },
+      "reason": "Assess whether the named robust action question is adequately answered after a modeled query reply. A received action_class reply permits task-level stopping while leaving two worlds unidentified. A diagonal reply does not satisfy that robust stop criterion."
+    },
+    {
+      "id": "S12-ROOT-E018",
+      "pair": "A1:DB-12|A2:CMP-01",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E018",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E018"
+        ]
+      },
+      "reason": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied. The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question."
+    },
+    {
+      "id": "S12-ROOT-E019",
+      "pair": "A1:DB-12|A2:MDE-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-MDE-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E019",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E019"
+        ]
+      },
+      "reason": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone. Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation."
+    },
+    {
+      "id": "S12-ROOT-E020",
+      "pair": "A1:CI-03|A2:CMP-01",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-CMP-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E020",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E020"
+        ]
+      },
+      "reason": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied. The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question."
+    },
+    {
+      "id": "S12-ROOT-E021",
+      "pair": "A1:CI-03|A2:MDE-02",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-MDE-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E021",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E021"
+        ]
+      },
+      "reason": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone. Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation."
+    },
+    {
+      "id": "S12-ROOT-E022",
+      "pair": "A1:DB-12|A2:CMP-01",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E022",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E022"
+        ]
+      },
+      "reason": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second. Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied."
+    },
+    {
+      "id": "S12-ROOT-E023",
+      "pair": "A1:DB-12|A2:MDE-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-MDE-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E023",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E023"
+        ]
+      },
+      "reason": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second. Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied."
+    },
+    {
+      "id": "S12-ROOT-E024",
+      "pair": "A1:CI-03|A2:CMP-01",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-CMP-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E024",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E024"
+        ]
+      },
+      "reason": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation. Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer."
+    },
+    {
+      "id": "S12-ROOT-E025",
+      "pair": "A1:CI-03|A2:MDE-02",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-MDE-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E025",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E025"
+        ]
+      },
+      "reason": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation. Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer."
+    },
+    {
+      "id": "S12-ROOT-E026",
+      "pair": "A1:DB-05|A2:FCA-01",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-FCA-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E026",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E026"
+        ]
+      },
+      "reason": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect."
+    },
+    {
+      "id": "S12-ROOT-E027",
+      "pair": "A1:DB-12|A2:FCA-01",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-FCA-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E027",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E027"
+        ]
+      },
+      "reason": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect."
+    },
+    {
+      "id": "S12-ROOT-E028",
+      "pair": "A1:CI-03|A2:FCA-01",
+      "orientation": "forward",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-FCA-F",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E028",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E028"
+        ]
+      },
+      "reason": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect."
+    },
+    {
+      "id": "S12-ROOT-E029",
+      "pair": "A1:DB-05|A2:FCA-01",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-FCA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E029",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E029"
+        ]
+      },
+      "reason": "Receive the missing repair_A intent membership and actual B counterobject as a not-certain answer to whether repair_A is acceptable at every compatible world. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual."
+    },
+    {
+      "id": "S12-ROOT-E030",
+      "pair": "A1:DB-12|A2:FCA-01",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-12-FCA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E030",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E030"
+        ]
+      },
+      "reason": "Receive the exact changed intent as an affected answer/warrant and invalidate the old active-repair summary at the new evidence version. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual."
+    },
+    {
+      "id": "S12-ROOT-E031",
+      "pair": "A1:CI-03|A2:FCA-01",
+      "orientation": "reverse",
+      "previous": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-03-FCA-R",
+        "contract_ids": []
+      },
+      "final": {
+        "status": "material",
+        "block_id": "ROOT-B-S12-ROOT-E031",
+        "contract_ids": [
+          "ROOT-C-S12-ROOT-E031"
+        ]
+      },
+      "reason": "Receive the old/new intent difference as the qualified currentness result: the old active-repair answer cannot be reused without resolving the reopened exclusion. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual."
+    }
+  ],
+  "independent_acceptance": false
+}

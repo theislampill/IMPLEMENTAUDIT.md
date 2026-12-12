@@ -1,0 +1,189 @@
+{
+  "schema": "IMKE-S-v2-currentness-inputs",
+  "native_operands": {
+    "diagnosis": {
+      "id": "DIA-SCASE-02",
+      "kind": "executed_author_constructed",
+      "observation": 1,
+      "models": {
+        "v1": {
+          "a": 1,
+          "b": 0
+        },
+        "v2": {
+          "a": 0,
+          "b": 1
+        }
+      },
+      "diagnoses_by_model": {
+        "v1": [
+          "a"
+        ],
+        "v2": [
+          "b"
+        ]
+      },
+      "observation_only_key_equal": true,
+      "results_equal": false,
+      "versioned_keys_equal": false,
+      "claim": "The observation alone is an insufficient cache key across this model change; model version distinguishes the cases.",
+      "ceiling": "Finite necessary-context witness, not validation of the published cache or a general sufficient cache schema."
+    },
+    "migration": {
+      "name": "Migration output received with its actual answer decoder",
+      "receiving": {
+        "domain": [
+          "p1",
+          "p2"
+        ],
+        "pi": {
+          "p1": {
+            "id": "p1",
+            "display_name": "Ada"
+          },
+          "p2": {
+            "id": "p2",
+            "display_name": "Lin"
+          }
+        },
+        "q": {
+          "p1": "ADA",
+          "p2": "LIN"
+        },
+        "fibers": [
+          [
+            "p1"
+          ],
+          [
+            "p2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "id": "p1",
+              "display_name": "Ada"
+            },
+            "answer": "ADA"
+          },
+          {
+            "representation": {
+              "id": "p2",
+              "display_name": "Lin"
+            },
+            "answer": "LIN"
+          }
+        ]
+      },
+      "new_decoder_values": {
+        "p1": "ADA",
+        "p2": "LIN"
+      },
+      "old_renderer_on_new_objects": {
+        "p1": "UNDEFINED: missing name",
+        "p2": "UNDEFINED: missing name"
+      },
+      "affected_dependencies": [
+        "models",
+        "renderer",
+        "snapshot"
+      ],
+      "conditional_unaffected_dependencies": [
+        "billing"
+      ],
+      "consequence": "The migrated representation admits the exact uppercase-name decoder, yielding ADA/LIN. The old renderer is undefined on both new rows; existence of a decoder does not make the old consumer valid.",
+      "limit": "Undefined old expressions are not passed to the total-map theorem. This is actual field/renderer semantics, not merely distinct ID preservation. Dependency completeness remains stipulated."
+    },
+    "W01": {
+      "conclusion": "Typed composition is feasible in this model; both uniform policies and enumerated type-blind expected mixtures are infeasible.",
+      "feasible_type_blind_mixtures": [],
+      "max_ambiguous_false_negative_rate_for_error_constraint": 0.23684210526315788,
+      "policies": [
+        {
+          "expected_misses": 4.9,
+          "feasible": false,
+          "meets_misses_le_2": false,
+          "meets_time_le_300": true,
+          "name": "uniform_fast",
+          "total_time_units": 100.0
+        },
+        {
+          "expected_misses": 0.29000000000000004,
+          "feasible": false,
+          "meets_misses_le_2": true,
+          "meets_time_le_300": false,
+          "name": "uniform_careful",
+          "total_time_units": 800.0
+        },
+        {
+          "expected_misses": 1.1,
+          "feasible": true,
+          "meets_misses_le_2": true,
+          "meets_time_le_300": true,
+          "name": "typed_routing",
+          "total_time_units": 255.0
+        }
+      ],
+      "premises": {
+        "ambiguous": 10,
+        "classification": "perfect type recognition in primary witness; labels available to all policies, but uniform/type-blind policies do not use them",
+        "constraints": {
+          "maximum_expected_misses": 2,
+          "maximum_total_time": 300
+        },
+        "error_rates": "stipulated expected errors, not measured probabilities",
+        "per_item_routing_cost": 0.2,
+        "routine": 90,
+        "setup_cost": 65.0,
+        "task_count": 100,
+        "time_units": "arbitrary comparable processing-resource units"
+      },
+      "type_blind_mixture_count": 101
+    },
+    "W05": {
+      "break_even_task_count": 10.655737704918034,
+      "careful_cost": 80.0,
+      "careful_expected_misses": 0.029,
+      "conclusion": "For this small workload and the same 2-percent expected-error ceiling, careful processing is cheaper and more accurate than routing; both are feasible, while uniform fast exceeds the error limit.",
+      "fast_expected_misses": 0.49,
+      "maximum_expected_misses": 0.2,
+      "maximum_total_time": 300,
+      "routed_cost": 84.0,
+      "routed_expected_misses": 0.11,
+      "task_count": 10
+    }
+  },
+  "source_receipts": {
+    "diagnosis": {
+      "locator": "A2:experiments/diagnosis_supplement/probe-results.json#/1",
+      "file_sha256": "1e4da8bb30198ecdd714e9ffc3af50ef17367b4c5f067d9061041b0d5a24973b",
+      "selected_value_sha256": "632de3e507361ad59e5a143e5dd0b36ad29f78a9f63d96c11e437a09a0091b1f"
+    },
+    "migration": {
+      "locator": "A2:experiments/composite_receiving/other_ports/results.json#/constructions/OP09",
+      "file_sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "selected_value_sha256": "bca33e5d4d5e9472bcec0c8012545c5051f81aace2eed3c0dba405a39c7069d9"
+    },
+    "W01": {
+      "locator": "A3:scientific/dsr/analytical-observations.json#/W01_routing",
+      "file_sha256": "89d91487e646e9babb4503067eb96121e9edd4bd065661525380aaaa7a98b2d6",
+      "selected_value_sha256": "6423f962e12647b315403d87452b65fe888b1fc4a9d3c331f625464ff9cdaa86"
+    },
+    "W05": {
+      "locator": "A3:scientific/dsr/analytical-observations.json#/W05_cost_nontrigger",
+      "file_sha256": "89d91487e646e9babb4503067eb96121e9edd4bd065661525380aaaa7a98b2d6",
+      "selected_value_sha256": "efcc98f91b39047f6327cc08bfa481f44edac53908e08269ce9eadafab64132e"
+    }
+  },
+  "new_S_choice": "Compare distinct currentness predicates on these exact finite native operands; keep their carriers, criteria and source epistemic statuses separate. The ten-task uniform-fast cost10 follows W05 native premises of one unit per task; no scientific source code rerun.",
+  "independent_premises": [
+    "The diagnosis model and supplied observation retain their literal finite meanings.",
+    "The migrated display_name field has the retained name meaning stipulated in A2.",
+    "The A3 costs, task mix, perfect type labels and expected-error rates are stipulated values, not observed efficacy.",
+    "W01 uses expected misses<=2; W05 expected misses<=0.2, both equivalent to the stated expected-error rate<=0.02 at their respective counts.",
+    "Cost comparison is among the three supplied policies under total_time<=300; no global policy optimum is claimed."
+  ]
+}

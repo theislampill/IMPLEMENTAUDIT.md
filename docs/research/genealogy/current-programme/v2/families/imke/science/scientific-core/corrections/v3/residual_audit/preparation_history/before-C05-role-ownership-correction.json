@@ -1,0 +1,51 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/preparation_history/before-C05-role-ownership-correction.json",
+  "logical_schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "before-C05-role-ownership-correction.json.gz",
+    "bytes": 683480,
+    "sha256": "b1b63368f51c62a088b89380fc910e164a651b5575643580adb95f332fbacc49",
+    "git_blob_sha1": "3bdf5342c63ba7dc7ab0a856bbed628cf21c3979",
+    "uncompressed": {
+      "bytes": 5568419,
+      "sha256": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275",
+      "git_blob_sha1": "aa80e63f2f071d4376f54631dda15cda24378d2b"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+    "role": "Author correction and explicit reverse assessment; not terminal scientific qualification",
+    "counts": {
+      "directions": 328,
+      "new_material": 178,
+      "preserved_material": 36,
+      "retained_unresolved": 114
+    },
+    "stopping": "All specifically bound native products in the residual class audit receive explicit operations or explicit source-role boundaries. No unknown pair is silently assigned by the positive specifications.",
+    "receipt_resolution": {
+      "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+      "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+      "predecessor_path_prefixes": [
+        "scientific-core/",
+        "proposed-public-edition/"
+      ],
+      "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+      "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 328
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 328
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/preparation_history/before-C05-role-ownership-correction.json",
+  "restoration_guide": "../../../../../SCIENTIFIC_DATA.md"
+}

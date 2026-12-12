@@ -1,0 +1,3151 @@
+{
+  "schema": "IMKE-S-v3-native-overlay-1",
+  "predecessor_subject": "IMKE-S-AUTHOR-20261207-v2",
+  "pair_cell_updates": [
+    {
+      "direction": "A1:AR-01>A2:CMP-03",
+      "source": "A1:AR-01",
+      "target": "A2:CMP-03",
+      "pair_id": "A1:AR-01|A2:CMP-03",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B001",
+        "contract_ids": [
+          "V3N-K001"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/0"
+    },
+    {
+      "direction": "A1:AR-01>A2:CMP-06",
+      "source": "A1:AR-01",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:AR-01|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B002",
+        "contract_ids": [
+          "V3N-K002"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/1"
+    },
+    {
+      "direction": "A1:AR-01>A2:FCA-02",
+      "source": "A1:AR-01",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:AR-01|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B003",
+        "contract_ids": [
+          "V3N-K003"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/2"
+    },
+    {
+      "direction": "A1:AR-01>A2:MDE-06",
+      "source": "A1:AR-01",
+      "target": "A2:MDE-06",
+      "pair_id": "A1:AR-01|A2:MDE-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B004",
+        "contract_ids": [
+          "V3N-K004"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/3"
+    },
+    {
+      "direction": "A1:AR-01>A2:MDE-07",
+      "source": "A1:AR-01",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:AR-01|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B005",
+        "contract_ids": [
+          "V3N-K005"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/4"
+    },
+    {
+      "direction": "A1:AR-06>A2:CMP-06",
+      "source": "A1:AR-06",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:AR-06|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B006",
+        "contract_ids": [
+          "V3N-K006"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/5"
+    },
+    {
+      "direction": "A1:AR-06>A2:FCA-02",
+      "source": "A1:AR-06",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:AR-06|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B008",
+        "contract_ids": [
+          "V3N-K008"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/7"
+    },
+    {
+      "direction": "A1:AR-06>A2:FCA-05",
+      "source": "A1:AR-06",
+      "target": "A2:FCA-05",
+      "pair_id": "A1:AR-06|A2:FCA-05",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B009",
+        "contract_ids": [
+          "V3N-K009"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/8"
+    },
+    {
+      "direction": "A1:AR-06>A2:MDE-07",
+      "source": "A1:AR-06",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:AR-06|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B010",
+        "contract_ids": [
+          "V3N-K010"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/9"
+    },
+    {
+      "direction": "A1:AR-07>A2:CMP-03",
+      "source": "A1:AR-07",
+      "target": "A2:CMP-03",
+      "pair_id": "A1:AR-07|A2:CMP-03",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B011",
+        "contract_ids": [
+          "V3N-K011"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/10"
+    },
+    {
+      "direction": "A1:AR-07>A2:CMP-06",
+      "source": "A1:AR-07",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:AR-07|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B012",
+        "contract_ids": [
+          "V3N-K012"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/11"
+    },
+    {
+      "direction": "A1:AR-07>A2:FCA-02",
+      "source": "A1:AR-07",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:AR-07|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B013",
+        "contract_ids": [
+          "V3N-K013"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/12"
+    },
+    {
+      "direction": "A1:AR-07>A2:MDE-06",
+      "source": "A1:AR-07",
+      "target": "A2:MDE-06",
+      "pair_id": "A1:AR-07|A2:MDE-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B014",
+        "contract_ids": [
+          "V3N-K014"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/13"
+    },
+    {
+      "direction": "A1:AR-07>A2:MDE-07",
+      "source": "A1:AR-07",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:AR-07|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B015",
+        "contract_ids": [
+          "V3N-K015"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/14"
+    },
+    {
+      "direction": "A1:AR-09>A2:CMP-03",
+      "source": "A1:AR-09",
+      "target": "A2:CMP-03",
+      "pair_id": "A1:AR-09|A2:CMP-03",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B016",
+        "contract_ids": [
+          "V3N-K016"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/15"
+    },
+    {
+      "direction": "A1:AR-09>A2:CMP-06",
+      "source": "A1:AR-09",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:AR-09|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B017",
+        "contract_ids": [
+          "V3N-K017"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/16"
+    },
+    {
+      "direction": "A1:AR-09>A2:FCA-02",
+      "source": "A1:AR-09",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:AR-09|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B018",
+        "contract_ids": [
+          "V3N-K018"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/17"
+    },
+    {
+      "direction": "A1:AR-09>A2:MDE-06",
+      "source": "A1:AR-09",
+      "target": "A2:MDE-06",
+      "pair_id": "A1:AR-09|A2:MDE-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B019",
+        "contract_ids": [
+          "V3N-K019"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/18"
+    },
+    {
+      "direction": "A1:AR-09>A2:MDE-07",
+      "source": "A1:AR-09",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:AR-09|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-09-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B020",
+        "contract_ids": [
+          "V3N-K020"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/19"
+    },
+    {
+      "direction": "A1:CI-02>A2:CMP-03",
+      "source": "A1:CI-02",
+      "target": "A2:CMP-03",
+      "pair_id": "A1:CI-02|A2:CMP-03",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B021",
+        "contract_ids": [
+          "V3N-K021"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/20"
+    },
+    {
+      "direction": "A1:CI-02>A2:CMP-06",
+      "source": "A1:CI-02",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:CI-02|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B022",
+        "contract_ids": [
+          "V3N-K022"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/21"
+    },
+    {
+      "direction": "A1:CI-02>A2:FCA-02",
+      "source": "A1:CI-02",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:CI-02|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B023",
+        "contract_ids": [
+          "V3N-K023"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/22"
+    },
+    {
+      "direction": "A1:CI-02>A2:MDE-06",
+      "source": "A1:CI-02",
+      "target": "A2:MDE-06",
+      "pair_id": "A1:CI-02|A2:MDE-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B024",
+        "contract_ids": [
+          "V3N-K024"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/23"
+    },
+    {
+      "direction": "A1:CI-02>A2:MDE-07",
+      "source": "A1:CI-02",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:CI-02|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B025",
+        "contract_ids": [
+          "V3N-K025"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/24"
+    },
+    {
+      "direction": "A1:DB-01>A2:CMP-03",
+      "source": "A1:DB-01",
+      "target": "A2:CMP-03",
+      "pair_id": "A1:DB-01|A2:CMP-03",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B028",
+        "contract_ids": [
+          "V3N-K028"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/27"
+    },
+    {
+      "direction": "A1:DB-01>A2:CMP-06",
+      "source": "A1:DB-01",
+      "target": "A2:CMP-06",
+      "pair_id": "A1:DB-01|A2:CMP-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B031",
+        "contract_ids": [
+          "V3N-K031"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/30"
+    },
+    {
+      "direction": "A1:DB-01>A2:FCA-02",
+      "source": "A1:DB-01",
+      "target": "A2:FCA-02",
+      "pair_id": "A1:DB-01|A2:FCA-02",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B046",
+        "contract_ids": [
+          "V3N-K046"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/45"
+    },
+    {
+      "direction": "A1:DB-01>A2:MDE-06",
+      "source": "A1:DB-01",
+      "target": "A2:MDE-06",
+      "pair_id": "A1:DB-01|A2:MDE-06",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B063",
+        "contract_ids": [
+          "V3N-K063"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/62"
+    },
+    {
+      "direction": "A1:DB-01>A2:MDE-07",
+      "source": "A1:DB-01",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:DB-01|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B064",
+        "contract_ids": [
+          "V3N-K064"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/63"
+    },
+    {
+      "direction": "A1:DB-07>A2:MDE-07",
+      "source": "A1:DB-07",
+      "target": "A2:MDE-07",
+      "pair_id": "A1:DB-07|A2:MDE-07",
+      "orientation": "forward",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-MDE-F",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B078",
+        "contract_ids": [
+          "V3N-K078"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/77"
+    },
+    {
+      "direction": "A2:CMP-02>A1:DB-01",
+      "source": "A2:CMP-02",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:CMP-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B080",
+        "contract_ids": [
+          "V3N-K080"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/79"
+    },
+    {
+      "direction": "A2:CMP-03>A1:DB-01",
+      "source": "A2:CMP-03",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:CMP-03",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B083",
+        "contract_ids": [
+          "V3N-K083"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/82"
+    },
+    {
+      "direction": "A2:CMP-04>A1:DB-01",
+      "source": "A2:CMP-04",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:CMP-04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B084",
+        "contract_ids": [
+          "V3N-K084"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/83"
+    },
+    {
+      "direction": "A2:CMP-05>A1:DB-01",
+      "source": "A2:CMP-05",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:CMP-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B085",
+        "contract_ids": [
+          "V3N-K085"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/84"
+    },
+    {
+      "direction": "A2:CMP-06>A1:DB-01",
+      "source": "A2:CMP-06",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:CMP-06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B091",
+        "contract_ids": [
+          "V3N-K091"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/90"
+    },
+    {
+      "direction": "A2:CMP-06>A1:DB-07",
+      "source": "A2:CMP-06",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:CMP-06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-CMP-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B092",
+        "contract_ids": [
+          "V3N-K092"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/91"
+    },
+    {
+      "direction": "A2:DIA-P01>A1:DB-01",
+      "source": "A2:DIA-P01",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P01",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B093",
+        "contract_ids": [
+          "V3N-K093"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/92"
+    },
+    {
+      "direction": "A2:DIA-P02>A1:DB-01",
+      "source": "A2:DIA-P02",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B094",
+        "contract_ids": [
+          "V3N-K094"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/93"
+    },
+    {
+      "direction": "A2:DIA-P03>A1:DB-01",
+      "source": "A2:DIA-P03",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P03",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B095",
+        "contract_ids": [
+          "V3N-K095"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/94"
+    },
+    {
+      "direction": "A2:DIA-P04>A1:DB-01",
+      "source": "A2:DIA-P04",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B096",
+        "contract_ids": [
+          "V3N-K096"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/95"
+    },
+    {
+      "direction": "A2:DIA-P05>A1:DB-01",
+      "source": "A2:DIA-P05",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B097",
+        "contract_ids": [
+          "V3N-K097"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/96"
+    },
+    {
+      "direction": "A2:DIA-P06>A1:DB-01",
+      "source": "A2:DIA-P06",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B098",
+        "contract_ids": [
+          "V3N-K098"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/97"
+    },
+    {
+      "direction": "A2:DIA-P07>A1:DB-01",
+      "source": "A2:DIA-P07",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P07",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B099",
+        "contract_ids": [
+          "V3N-K099"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/98"
+    },
+    {
+      "direction": "A2:DIA-P08>A1:DB-01",
+      "source": "A2:DIA-P08",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P08",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B100",
+        "contract_ids": [
+          "V3N-K100"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/99"
+    },
+    {
+      "direction": "A2:DIA-P09>A1:DB-01",
+      "source": "A2:DIA-P09",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P09",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B101",
+        "contract_ids": [
+          "V3N-K101"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/100"
+    },
+    {
+      "direction": "A2:DIA-P10>A1:DB-01",
+      "source": "A2:DIA-P10",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P10",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B102",
+        "contract_ids": [
+          "V3N-K102"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/101"
+    },
+    {
+      "direction": "A2:DIA-P11>A1:DB-01",
+      "source": "A2:DIA-P11",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P11",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B103",
+        "contract_ids": [
+          "V3N-K103"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/102"
+    },
+    {
+      "direction": "A2:DIA-P12>A1:DB-01",
+      "source": "A2:DIA-P12",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P12",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B104",
+        "contract_ids": [
+          "V3N-K104"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/103"
+    },
+    {
+      "direction": "A2:DIA-P13>A1:AR-06",
+      "source": "A2:DIA-P13",
+      "target": "A1:AR-06",
+      "pair_id": "A1:AR-06|A2:DIA-P13",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B105",
+        "contract_ids": [
+          "V3N-K105"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/104"
+    },
+    {
+      "direction": "A2:DIA-P13>A1:DB-01",
+      "source": "A2:DIA-P13",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:DIA-P13",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B106",
+        "contract_ids": [
+          "V3N-K106"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/105"
+    },
+    {
+      "direction": "A2:FCA-01>A1:DB-01",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:FCA-01",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B107",
+        "contract_ids": [
+          "V3N-K107"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/106"
+    },
+    {
+      "direction": "A2:FCA-01>A1:DB-07",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:FCA-01",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B108",
+        "contract_ids": [
+          "V3N-K108"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/107"
+    },
+    {
+      "direction": "A2:FCA-02>A1:DB-01",
+      "source": "A2:FCA-02",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:FCA-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B114",
+        "contract_ids": [
+          "V3N-K114"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/113"
+    },
+    {
+      "direction": "A2:FCA-02>A1:DB-07",
+      "source": "A2:FCA-02",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:FCA-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B115",
+        "contract_ids": [
+          "V3N-K115"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/114"
+    },
+    {
+      "direction": "A2:FCA-03>A1:DB-01",
+      "source": "A2:FCA-03",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:FCA-03",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B116",
+        "contract_ids": [
+          "V3N-K116"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/115"
+    },
+    {
+      "direction": "A2:FCA-05>A1:AR-06",
+      "source": "A2:FCA-05",
+      "target": "A1:AR-06",
+      "pair_id": "A1:AR-06|A2:FCA-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B118",
+        "contract_ids": [
+          "V3N-K118"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/117"
+    },
+    {
+      "direction": "A2:FCA-05>A1:DB-07",
+      "source": "A2:FCA-05",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:FCA-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B120",
+        "contract_ids": [
+          "V3N-K120"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/119"
+    },
+    {
+      "direction": "A2:FCA-06>A1:DB-01",
+      "source": "A2:FCA-06",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:FCA-06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B121",
+        "contract_ids": [
+          "V3N-K121"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/120"
+    },
+    {
+      "direction": "A2:GTS-01>A1:DB-01",
+      "source": "A2:GTS-01",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-01",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B122",
+        "contract_ids": [
+          "V3N-K122"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/121"
+    },
+    {
+      "direction": "A2:GTS-02>A1:DB-01",
+      "source": "A2:GTS-02",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B123",
+        "contract_ids": [
+          "V3N-K123"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/122"
+    },
+    {
+      "direction": "A2:GTS-03>A1:DB-01",
+      "source": "A2:GTS-03",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-03",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B124",
+        "contract_ids": [
+          "V3N-K124"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/123"
+    },
+    {
+      "direction": "A2:GTS-04>A1:DB-01",
+      "source": "A2:GTS-04",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B125",
+        "contract_ids": [
+          "V3N-K125"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/124"
+    },
+    {
+      "direction": "A2:GTS-05>A1:DB-01",
+      "source": "A2:GTS-05",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B126",
+        "contract_ids": [
+          "V3N-K126"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/125"
+    },
+    {
+      "direction": "A2:GTS-06>A1:DB-01",
+      "source": "A2:GTS-06",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B127",
+        "contract_ids": [
+          "V3N-K127"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/126"
+    },
+    {
+      "direction": "A2:GTS-07>A1:DB-01",
+      "source": "A2:GTS-07",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:GTS-07",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B128",
+        "contract_ids": [
+          "V3N-K128"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/127"
+    },
+    {
+      "direction": "A2:MDE-02>A1:DB-07",
+      "source": "A2:MDE-02",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:MDE-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B131",
+        "contract_ids": [
+          "V3N-K131"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/130"
+    },
+    {
+      "direction": "A2:MDE-03>A1:DB-01",
+      "source": "A2:MDE-03",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:MDE-03",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B132",
+        "contract_ids": [
+          "V3N-K132"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/131"
+    },
+    {
+      "direction": "A2:MDE-04>A1:DB-01",
+      "source": "A2:MDE-04",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:MDE-04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B133",
+        "contract_ids": [
+          "V3N-K133"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/132"
+    },
+    {
+      "direction": "A2:MDE-04>A1:DB-07",
+      "source": "A2:MDE-04",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:MDE-04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B134",
+        "contract_ids": [
+          "V3N-K134"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/133"
+    },
+    {
+      "direction": "A2:MDE-05>A1:DB-01",
+      "source": "A2:MDE-05",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:MDE-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B135",
+        "contract_ids": [
+          "V3N-K135"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/134"
+    },
+    {
+      "direction": "A2:MDE-06>A1:DB-01",
+      "source": "A2:MDE-06",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:MDE-06",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B138",
+        "contract_ids": [
+          "V3N-K138"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/137"
+    },
+    {
+      "direction": "A2:MDE-07>A1:AR-06",
+      "source": "A2:MDE-07",
+      "target": "A1:AR-06",
+      "pair_id": "A1:AR-06|A2:MDE-07",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B140",
+        "contract_ids": [
+          "V3N-K140"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/139"
+    },
+    {
+      "direction": "A2:MDE-07>A1:DB-01",
+      "source": "A2:MDE-07",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:MDE-07",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B144",
+        "contract_ids": [
+          "V3N-K144"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/143"
+    },
+    {
+      "direction": "A2:MDE-07>A1:DB-07",
+      "source": "A2:MDE-07",
+      "target": "A1:DB-07",
+      "pair_id": "A1:DB-07|A2:MDE-07",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-MDE-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B145",
+        "contract_ids": [
+          "V3N-K145"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/144"
+    },
+    {
+      "direction": "A2:ONT-02>A1:DB-01",
+      "source": "A2:ONT-02",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:ONT-02",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B147",
+        "contract_ids": [
+          "V3N-K147"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/146"
+    },
+    {
+      "direction": "A2:ONT-04>A1:DB-01",
+      "source": "A2:ONT-04",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:ONT-04",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B149",
+        "contract_ids": [
+          "V3N-K149"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/148"
+    },
+    {
+      "direction": "A2:ONT-05>A1:DB-01",
+      "source": "A2:ONT-05",
+      "target": "A1:DB-01",
+      "pair_id": "A1:DB-01|A2:ONT-05",
+      "orientation": "reverse",
+      "expected_old": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-R",
+        "contract_ids": []
+      },
+      "new": {
+        "status": "material",
+        "block_id": "V3N-B150",
+        "contract_ids": [
+          "V3N-K150"
+        ]
+      },
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/149"
+    }
+  ],
+  "explicit_residual_member_replacements": [
+    {
+      "source": "A1:AR-06",
+      "target": "A2:DIA-P13",
+      "old_cell": {
+        "pair_id": "A1:AR-06|A2:DIA-P13",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-06-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A1:AR-06",
+        "related_forward_dossier": "A2:DIA-P13>A1:AR-06"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Generator/training/validation context",
+          "Observation-to-symbol map",
+          "Diagnostic model and task",
+          "Cache key/version/invalidation policy"
+        ],
+        "operation": "Use an explicit observation-to-symbol model and compare against an equal-information discretization; memoize only within a declared result-equivalence context and recompute misses/invalidations.",
+        "statement": "Multiple generated observations can change a learned diagnostic representation, and a dictionary can reuse computed results. Their contracts are distinct: held-out diagnostic distinctions and simulator dependence govern learning; sufficient context in keys or invalidation governs reuse. The published preview establishes the mechanisms, not general accuracy, independent evidence or cross-context cache soundness."
+      },
+      "scientific_stopping_ground": "AR06’s actual codebook maps occurrence codes to draft/approved roles. The diagnostic receiver uses model versions and symbolic fault IDs a/b. No interpretation identifies the occurrence roles with diagnostic symbols or supplies an additional diagnostic-version condition; the existing A2 lookup is not an independently supplied AR06 output.",
+      "result": {
+        "specific_unestablished_binding": "AR06’s actual codebook maps occurrence codes to draft/approved roles. The diagnostic receiver uses model versions and symbolic fault IDs a/b. No interpretation identifies the occurrence roles with diagnostic symbols or supplies an additional diagnostic-version condition; the existing A2 lookup is not an independently supplied AR06 output."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/6",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:CMP-02",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:CMP-02",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Nonempty H",
+          "Safe(h)",
+          "Task-allowed action class"
+        ],
+        "operation": "Receive the exact nonempty candidate denominator under its declared coverage and action profile. With a supplied complete action menu for every candidate, intersect identical ground actions with the required class. Receive context extents, compatible graph completions and finite relational-attribute extents on their existing graph identities. A known empty menu yields an exact empty intersection; a missing menu leaves the exact answer incomplete. Independently supplied enabling/transition meanings can return a scoped necessity bound, modeled successor row or relation input to a source receiver.",
+        "statement": "For a nonempty live candidate set H and modeled acceptable-action sets Safe(h), an action valid for every candidate exists iff their intersection is nonempty; unique identification is unnecessary for that action, but can remain necessary for a more selective objective."
+      },
+      "scientific_stopping_ground": "The two occurrence identities and Approved query are present, but no acceptable-action sets, same-action identities or live action-task denominator are supplied on those occurrences. An Approved flag does not by itself authorize an action.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The two occurrence identities and Approved query are present, but no acceptable-action sets, same-action identities or live action-task denominator are supplied on those occurrences. An Approved flag does not by itself authorize an action."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/26",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:CMP-04",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:CMP-04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Common variables and meanings",
+          "All requirements",
+          "Admissible configuration space"
+        ],
+        "operation": "Construct a joint assignment, or retain a contradictory subset and revise the objective/assumptions explicitly.",
+        "statement": "A common composed configuration needs a witness satisfying all participating requirements under the same variable meanings and versions. Pairwise witnesses do not imply such a common witness."
+      },
+      "scientific_stopping_ground": "The actual C04 semantic predicate and C06 cost table are present, but no separately specified conjunction of multiple constraints and common-assignment witness task on this carrier is performed. The native A2 x/y/z inconsistency witness does not provide that A1 interpretation.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The actual C04 semantic predicate and C06 cost table are present, but no separately specified conjunction of multiple constraints and common-assignment witness task on this carrier is performed. The native A2 x/y/z inconsistency witness does not provide that A1 interpretation."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/28",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:CMP-05",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:CMP-05",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-CMP-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Source/observation identities",
+          "Transform and inference dependencies",
+          "Proposed confirmation"
+        ],
+        "operation": "Trace premise use; label model predictions separately; ask for a discriminating observation or independently warranted constraint.",
+        "statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded."
+      },
+      "scientific_stopping_ground": "The actual C04 identity/query criterion does not supply an additional premise/derivation genealogy for the A2 K1 basis/evaluator outputs. The one construction’s own source label is not an independently informative dependency product for that receiver.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The actual C04 identity/query criterion does not supply an additional premise/derivation genealogy for the A2 K1 basis/evaluator outputs. The one construction’s own source label is not an independently informative dependency product for that receiver."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/29",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P01",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P01",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "SD",
+          "component/mode vocabulary",
+          "OBS",
+          "logic/solver contract"
+        ],
+        "operation": "Keep the interpretation map from components/modes/observations to formulas and label the inferential result with its version and evidence class.",
+        "statement": "Preserve the explicit model, fault vocabulary, evidence version and inference contract when interpreting a diagnosis; admissibility is model-relative."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/31",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P02",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P02",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Behavioral knowledge",
+          "target observations",
+          "normality/mode meaning"
+        ],
+        "operation": "Define satisfaction/explanation formula and full mode assignments; restrict simplifications to the model class whose theorem supports them.",
+        "statement": "Choose consistency versus explanatory entailment and weak/strong/mode semantics explicitly; do not generalize upward closure of all diagnoses from minimal-diagnosis duality."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/32",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P03",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P03",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Versioned problem",
+          "conflict oracle",
+          "enumeration policy"
+        ],
+        "operation": "Check conflict definition, minimal-hitting-set condition, algorithm version and coverage certificate separately.",
+        "statement": "Use minimal-conflict/hitting-set duality for subset-minimal diagnoses with exact conflict semantics, valid reasoning and an enumeration algorithm whose pruning conditions hold."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/33",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P04",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Candidate assignments",
+          "preference criterion",
+          "optional prior/likelihood",
+          "normalization universe"
+        ],
+        "operation": "Name the comparator and event; calculate under explicit assumptions; expose omitted mass and sensitivity or retain an unordered set.",
+        "statement": "Keep subset minimality, cardinality, probability and decision loss distinct; probability needs a declared joint/likelihood model and normalization scope."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/34",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P05",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P05",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Reported/latent observations",
+          "error/dependence model",
+          "revision policy",
+          "operating envelope"
+        ],
+        "operation": "Represent error mechanisms or distributions with provenance, obtain independent checks where valuable, and recompute all dependent results when evidence changes.",
+        "statement": "Treat sensor/report uncertainty and model inadequacy as distinct revisable hypotheses when evidence warrants them, preserving their identity and uncertainty rather than silently editing observations."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/35",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P06",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P06",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Query language",
+          "leading candidate set with coverage",
+          "oracle contract",
+          "answer/uncertainty"
+        ],
+        "operation": "Construct and validate the candidate partition; receive answer with its intended reference and reliability; update only licensed exclusions.",
+        "statement": "Define exact query/answer meanings, represented candidates and oracle behavior; claim elimination only under that contract, with canonical query-space completeness separately scoped."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/36",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P07",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P07",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Candidate uncertainty",
+          "available actions",
+          "loss/cost model",
+          "query consequences"
+        ],
+        "operation": "Compare expected/ordinal decision consequences before and after available queries; stop when no justified improvement exceeds cost or a common acceptable action exists.",
+        "statement": "Acquire and stop inquiry according to the action or justified epistemic objective it changes and the full cost of learning; unique diagnosis is not universally required."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/37",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P08",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P08",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Required answer class",
+          "algorithm version",
+          "conflict/output counts",
+          "reasoner",
+          "resource limits"
+        ],
+        "operation": "Match theorem premises to parameters; expose retained structures and coverage; select a solver/baseline for the needed guarantee.",
+        "statement": "Receive resource and completeness guarantees for the actual requested outputs, conflict cache, search representation and reasoner; use a partial answer only where its consumer permits it."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/38",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P09",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P09",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Input/observation traces",
+          "fault process",
+          "measurement effects",
+          "state and dependence assumptions"
+        ],
+        "operation": "Index faults/observations by run and interval; represent manifestation/state where material; select activating or intermediate observations.",
+        "statement": "Separate lasting component condition, per-event manifestation, input activation and observation over time; combine repeated evidence only under a stated dependence/dynamics model."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/39",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P10",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P10",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Candidate explanations",
+          "repair alternatives",
+          "intended requirements",
+          "costs",
+          "postrepair evidence"
+        ],
+        "operation": "Map each available action to predicted outcomes under relevant alternatives; retain requirements; verify postrepair observations and reopen model if outcomes disagree.",
+        "statement": "Use diagnostic alternatives to design repairs and new representations, then evaluate the intended formal and operational outcomes separately from candidate generation."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/40",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P11",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P11",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Versioned conflicts",
+          "Probability/approximation profile",
+          "Component-ranking objective"
+        ],
+        "operation": "Request a component-level output and process conflict structure directly; validate the chosen fidelity rather than assume all-diagnosis enumeration.",
+        "statement": "Conflict-based approximate component ranking is a reported alternative output mechanism when inspection order is sufficient. Marginals or scores do not by themselves supply a joint diagnosis; estimator, normalization, calibration and conflict-completeness guarantees remain unreceived for the inspected IEEE method."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/41",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P12",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P12",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "System and activation/fault model",
+          "Actual/expected observation cases",
+          "Virtual perturbation/key-node procedure",
+          "Traversal/worklist contract"
+        ],
+        "operation": "Compare virtual key-node flips with expected modeled observations, separately manage traversal with an explicit iterative structure; receive each mechanism’s conditions.",
+        "statement": "A reported key-node virtual-perturbation method extracts information from multiple pseudo-normal observations, while a separate iterative traversal mitigates recursive-stack failure. Model calculations are not new measurements; observation-scoped functional normality, safe suspect exclusion, total memory and completeness have different conditions, not all received here."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/42",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:DIA-P13",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:DIA-P13",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-DIA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Generator/training/validation context",
+          "Observation-to-symbol map",
+          "Diagnostic model and task",
+          "Cache key/version/invalidation policy"
+        ],
+        "operation": "Use an explicit observation-to-symbol model and compare against an equal-information discretization; memoize only within a declared result-equivalence context and recompute misses/invalidations.",
+        "statement": "Multiple generated observations can change a learned diagnostic representation, and a dictionary can reuse computed results. Their contracts are distinct: held-out diagnostic distinctions and simulator dependence govern learning; sufficient context in keys or invalidation governs reuse. The published preview establishes the mechanisms, not general accuracy, independent evidence or cross-context cache soundness."
+      },
+      "scientific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies actual role/occurrence meanings and Approved observations. It supplies no interpretation of those roles as the receiver’s named component faults, diagnostic observations, probability/event model, query outcomes or cache key. The native A2 diagnosis products used in the opposite direction do not manufacture that missing A1-to-diagnosis map."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/43",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:FCA-03",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:FCA-03",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Signed/unknown incidence",
+          "Constraints on admissible completions",
+          "Proposed implication"
+        ],
+        "operation": "Retain partial evidence; construct compatible completions or equivalent symbolic bounds; distinguish all-completion from some-completion claims.",
+        "statement": "Keep known presence, known absence and unknown incidence distinct; label implication validity over admissible completions as necessary, possible or unresolved without assigning unearned probability."
+      },
+      "scientific_stopping_ground": "The complete two-row Approved context is available. No unknown-cell completion/background task on those rows is actually supplied or performed; calling the existing complete rows a newly uncertain context would add a different task. Their actual complete-context contribution is retained at FCA01/FCA02.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The complete two-row Approved context is available. No unknown-cell completion/background task on those rows is actually supplied or performed; calling the existing complete rows a newly uncertain context would add a different task. Their actual complete-context contribution is retained at FCA01/FCA02."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/46",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:FCA-06",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:FCA-06",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-FCA-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Finite sorted contexts and relations",
+          "Scaling operator",
+          "Retention/update rule"
+        ],
+        "operation": "Define existential/strict-universal scaling and concept identity by extent; either use a justified convergent setting or retain accumulated relational attributes and their interpretation; detect cycles.",
+        "statement": "RCA can construct relational abstractions across object sorts, but termination and interpretability depend on scaling, retained information and reduction semantics; finite inputs alone do not guarantee convergence of every reduced variant."
+      },
+      "scientific_stopping_ground": "The two occurrence roles and unary Approved incidence are available. They are not a supplied binary relation between the receiver’s stated object sorts; no existing relational-attribute construction links these occurrences to a typed target extent.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The two occurrence roles and unary Approved incidence are available. They are not a supplied binary relation between the receiver’s stated object sorts; no existing relational-attribute construction links these occurrences to a typed target extent."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/49",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-01",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-01",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "L,K,R",
+          "Match",
+          "Host graph",
+          "Semantic profile"
+        ],
+        "operation": "Explicit interface plus profile-correct application conditions",
+        "statement": "Application existence depends on the graph category, typing, matching, deletion and guard semantics; the finite injective DPO case requires dangling admissibility."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/50",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-02",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-02",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Two steps",
+          "Context",
+          "Guard/data semantics"
+        ],
+        "operation": "Check residual applicability and common-result witness",
+        "statement": "Independence must include deletion/use, data reads/writes and forbidden-context effects under the exact rewriting semantics."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/51",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-03",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-03",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Rules",
+          "Profile",
+          "Critical pairs",
+          "Join witnesses"
+        ],
+        "operation": "Retain strong joins, relevance and theorem prerequisites",
+        "statement": "For the selected DPO profile, strong joinability of all relevant critical pairs is a sufficient local-confluence certificate; ordinary joins and failed sufficient checks have weaker implications."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/52",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-04",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "D",
+          "Rules",
+          "Closure and termination evidence",
+          "Relevant pairs"
+        ],
+        "operation": "Theorem-qualified closure/termination/strong-join analysis",
+        "statement": "Confluence from a restricted domain requires the stated closure and relevant conflict conditions; termination, convergence, progress and usefulness remain distinct."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/53",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-05",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-05",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Rule",
+          "Hard constraints",
+          "Mode",
+          "Task progress condition"
+        ],
+        "operation": "Construct or check application conditions and explicit existence obligation",
+        "statement": "Constraint-preserving/guaranteeing construction can prune invalid moves; applicability and progress must be separately established for the intended task."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/54",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-06",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-06",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Typed graph and stable node/edge identities",
+          "Candidate rules, matches and hard application conditions",
+          "Exact occurrence predicates and fixed weights",
+          "Explicit allowed moves and endpoint restrictions",
+          "Specified strategy and search/resource envelope"
+        ],
+        "operation": "Count local repairs and impairments; choose an explicitly specified descent, initial-worsening or global assignment strategy; verify a legal realizing path and distinguish attained score from certified optimum.",
+        "statement": "Exact occurrence-based local deltas support match ranking; an explicit search policy or complete global endpoint argument determines the reached repair. Hard move constraints, objective versions and computational resources bound the resulting claim."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/55",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:GTS-07",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:GTS-07",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-GTS-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Source/target models",
+          "Correspondence graph",
+          "Updates",
+          "TGG",
+          "Policies"
+        ],
+        "operation": "Generate operations from triple language and check law-specific prerequisites",
+        "statement": "Typed triples can define consistency and generated synchronization, with determinism and stronger purity/tightness/policy assumptions required for the respective laws."
+      },
+      "scientific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04/C06 contain actual occurrence/plan identity and answer constraints. They do not supply an independently interpreted typed graph, rule/match, graph constraint, source/correspondence/target map or graph-result predicate for this native receiver. Returning its own graph/query distinctions is not an additional A1 product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/56",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:MDE-04",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:MDE-04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-MDE-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Old/new language",
+          "Changes",
+          "Instances",
+          "Dependencies"
+        ],
+        "operation": "Couple language edit, instance migration and consumer repair",
+        "statement": "Versioned migration and dependency accounting can preserve selected observations while repairing only justified affected artifacts."
+      },
+      "scientific_stopping_ground": "The C04 lawful role edit has no observed approval event and is not an actual language/schema migration transaction with affected dependency receipt. The concrete OP09 migration was supplied independently by A2, not produced by DB01.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The C04 lawful role edit has no observed approval event and is not an actual language/schema migration transaction with affected dependency receipt. The concrete OP09 migration was supplied independently by A2, not produced by DB01."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/60",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:ONT-02",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-02",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Axioms/query or graph/shapes",
+          "Logic and entailment regime",
+          "Identity/completeness assumptions"
+        ],
+        "operation": "Type the result by its semantics; verify premises and version; preserve unknown/failed execution status; require an external correspondence for claims about the world.",
+        "statement": "Distinguish entailment over interpretations, consistency, graph conformance and intended-world adequacy. Fix the exact language, identity assumptions, data scope, processor and version before transferring a result."
+      },
+      "scientific_stopping_ground": "The actual role dictionary and expected Approved answers exist, but no theory/entailment regime and axiom/query map for this source occurrence carrier is supplied. The independent native Sensor/Device countermodels in the opposite direction do not supply it.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The actual role dictionary and expected Approved answers exist, but no theory/entailment regime and axiom/query map for this source occurrence carrier is supplied. The independent native Sensor/Device countermodels in the opposite direction do not supply it."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/65",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:ONT-04",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Versioned source/target ontologies",
+          "Mapping candidates with provenance",
+          "Task questions and constraints"
+        ],
+        "operation": "Specify mapping type/direction; check formal consequences and preserved task answers; record unsupported target expressions and contextual conditions; repair only against an explicit objective.",
+        "statement": "Treat every mapping as a directed semantic claim with stated relation, scope and lost distinctions. Incoherence repair and confidence filtering can improve a chosen formal objective but cannot establish intended equivalence or full task preservation."
+      },
+      "scientific_stopping_ground": "C04 provides one interpreted occurrence schema. A second interpreted ontology vocabulary and directed correspondence on those occurrences are not supplied; equality of names would not establish one.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 provides one interpreted occurrence schema. A second interpreted ontology vocabulary and directed correspondence on those occurrences are not supplied; equality of names would not establish one."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/67",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:ONT-05",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-05",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Versioned ontology/signature",
+          "Required queries",
+          "Extractor assumptions"
+        ],
+        "operation": "Specify observable consequence class; use a proved conservative/locality or conditional extraction criterion under its hypotheses; compare extraction plus downstream cost.",
+        "statement": "Choose a module notion for an explicit signature and observation/query class. Formal preservation and net cost depend on the extraction method's language, consistency and query assumptions; different module notions are not interchangeable."
+      },
+      "scientific_stopping_ground": "C04 supplies a protected query, but no full ontology/module pair and protected module-query class on this occurrence schema. The native A2 T/M counterexample is a different supplied source role, not an A1 module product.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "C04 supplies a protected query, but no full ontology/module pair and protected module-query class on this occurrence schema. The native A2 T/M counterexample is a different supplied source role, not an A1 module product."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/68",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:ONT-06",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-06",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Old/new ontology",
+          "Change purpose",
+          "Preserved/changed observables",
+          "Dependency map"
+        ],
+        "operation": "Classify domain/conceptualization/specification change; specify intended deltas and invariants; trace dependencies; retest affected observations and consciously invalidate obsolete ones.",
+        "statement": "State which observable must survive each change—instances, query answers, consequences, consistency or intended meaning—and revalidate affected mappings/modules/questions when that observable or its premises change."
+      },
+      "scientific_stopping_ground": "The occurrence distinction and C06 plans are available, but no actual old/new ontology axiom or vocabulary transaction with a preserved query is supplied for this receiver. A formal role edit is not automatically ontology evolution.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The occurrence distinction and C06 plans are available, but no actual old/new ontology axiom or vocabulary transaction with a preserved query is supplied for this receiver. A formal role edit is not automatically ontology evolution."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/69",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-01",
+      "target": "A2:ONT-07",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-07",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "C04_source_role": "Declare content equality distinct from occurrence/role identity; export the question Approved(occurrence) and the two-occurrence representation choice.",
+        "C06_feasibility": [
+          "original-tagged",
+          "faster-tagged"
+        ]
+      },
+      "native_source_operation": "Return the actual C04 identity/query criterion and linked C06 feasibility distinction.",
+      "actual_source_interpretation": "No cross-domain interpretation inferred from labels or from an opposite-direction success.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Text or existing ontology",
+          "Model/prompt/version",
+          "Evaluation reference provenance",
+          "Task-specific review criteria"
+        ],
+        "operation": "Generate alternative candidates with sources; compare to simple extraction/reuse; validate factual and conceptual claims separately; measure total correction and downstream error on held-out tasks.",
+        "statement": "Use learned terms/types/relations as evidence-bearing candidates; evaluate them by task, ontology provenance and correction effort. Component benchmark scores do not establish autonomous domain-faithful ontology construction or a net engineering gain."
+      },
+      "scientific_stopping_ground": "The actual hand-authored role/schema criterion is not a learned candidate and is not mapped to any inspected learned proposal. A learning validation operation on this carrier is unperformed.",
+      "result": {
+        "preserved_contract_ids": [],
+        "specific_stopping_ground": "The actual hand-authored role/schema criterion is not a learned candidate and is not mapped to any inspected learned proposal. A learning validation operation on this carrier is unperformed."
+      },
+      "scope": "All 46 independent DB01 opposites; only actual existing/added receiving is credited.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/70",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A1:DB-07",
+      "target": "A2:MDE-04",
+      "old_cell": {
+        "pair_id": "A1:DB-07|A2:MDE-04",
+        "orientation": "forward",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-MDE-F",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A1:DB-07",
+        "related_forward_dossier": "A2:MDE-04>A1:DB-07"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Old/new language",
+          "Changes",
+          "Instances",
+          "Dependencies"
+        ],
+        "operation": "Couple language edit, instance migration and consumer repair",
+        "statement": "Versioned migration and dependency accounting can preserve selected observations while repairing only justified affected artifacts."
+      },
+      "scientific_stopping_ground": "The actual C05 condition-compatibility witness is available, but no supplied old/new metamodel/schema transaction or dependency revision on that carrier is performed. OP09 originates in A2 and is not a separate A1 source transaction.",
+      "result": {
+        "specific_unestablished_binding": "The actual C05 condition-compatibility witness is available, but no supplied old/new metamodel/schema transaction or dependency revision on that carrier is performed. OP09 originates in A2 and is not a separate A1 source transaction."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/76",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:CMP-03",
+      "target": "A1:AR-01",
+      "old_cell": {
+        "pair_id": "A1:AR-01|A2:CMP-03",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-CMP-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A2:CMP-03",
+        "related_forward_dossier": "A1:AR-01>A2:CMP-03"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Record content/instantiation",
+          "Creation or receipt activity",
+          "Agent/role evidence",
+          "Aggregation and relation evidence"
+        ],
+        "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+        "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+      },
+      "scientific_stopping_ground": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+      "result": {
+        "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/80",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:CMP-06",
+      "target": "A1:AR-01",
+      "old_cell": {
+        "pair_id": "A1:AR-01|A2:CMP-06",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-CMP-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A2:CMP-06",
+        "related_forward_dossier": "A1:AR-01>A2:CMP-06"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Record content/instantiation",
+          "Creation or receipt activity",
+          "Agent/role evidence",
+          "Aggregation and relation evidence"
+        ],
+        "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+        "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+      },
+      "scientific_stopping_ground": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+      "result": {
+        "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/85",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:FCA-02",
+      "target": "A1:AR-01",
+      "old_cell": {
+        "pair_id": "A1:AR-01|A2:FCA-02",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-FCA-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A2:FCA-02",
+        "related_forward_dossier": "A1:AR-01>A2:FCA-02"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Record content/instantiation",
+          "Creation or receipt activity",
+          "Agent/role evidence",
+          "Aggregation and relation evidence"
+        ],
+        "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+        "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+      },
+      "scientific_stopping_ground": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+      "result": {
+        "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/108",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:MDE-06",
+      "target": "A1:AR-01",
+      "old_cell": {
+        "pair_id": "A1:AR-01|A2:MDE-06",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-MDE-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A2:MDE-06",
+        "related_forward_dossier": "A1:AR-01>A2:MDE-06"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Record content/instantiation",
+          "Creation or receipt activity",
+          "Agent/role evidence",
+          "Aggregation and relation evidence"
+        ],
+        "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+        "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+      },
+      "scientific_stopping_ground": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+      "result": {
+        "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/135",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:MDE-07",
+      "target": "A1:AR-01",
+      "old_cell": {
+        "pair_id": "A1:AR-01|A2:MDE-07",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-01-MDE-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "available_source": "A2:MDE-07",
+        "related_forward_dossier": "A1:AR-01>A2:MDE-07"
+      },
+      "native_source_operation": "Receive the actual available source product at its inherited scope.",
+      "actual_source_interpretation": "No new map is inferred by symmetry.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "Record content/instantiation",
+          "Creation or receipt activity",
+          "Agent/role evidence",
+          "Aggregation and relation evidence"
+        ],
+        "operation": "Retain stable identity, activity/agent roles and links to related records; permit additional contextual relations with their own evidence.",
+        "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds."
+      },
+      "scientific_stopping_ground": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product.",
+      "result": {
+        "specific_unestablished_binding": "The source model/counterexample/validation/cost result is available, but it does not supply additional evidence of the creating/receiving activity, agents or attributable record relations for the two stipulated occurrences. Returning their original names/roles unchanged adds no separate archival-identity product."
+      },
+      "scope": "Independent opposite boundary.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/138",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:ONT-06",
+      "target": "A1:DB-01",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-06",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "description": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+        "source_native_branch": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+        "construction_ids": [],
+        "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+      },
+      "native_source_operation": "Return the explicit old/new axiom or vocabulary edit and the named protected queries whose answers may change.",
+      "actual_source_interpretation": "No achieved map is asserted. K1->K2 is an FCA context update; CASE-ONT-03 is a module/query comparison. Neither is silently relabeled as an already performed ontology evolution transaction.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "data",
+          "identity/role schema",
+          "query language",
+          "candidate physical plans"
+        ],
+        "operation": "Declare keys, roles and identity; interpret stored data through an explicit schema and language; optimize physical access within answer-preserving transformations.",
+        "statement": "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations."
+      },
+      "scientific_stopping_ground": "The specific native source product needed for a consequential DB01 query-relative receiving is not supplied here. This is a native-operand/meaning boundary, not absence from a selected positive dictionary.",
+      "result": {
+        "kind": "EXAMINED_UNRESOLVED",
+        "available_product": {
+          "description": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+          "source_native_branch": "The preserved ontology-evolution framework names old/new theory, change purpose and protected observables, but this packet does not supply an ONT-06 version transaction with its intended invariant on the selected CMP-01 cases.",
+          "construction_ids": [],
+          "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+        },
+        "actual_missing_binding": "No achieved map is asserted. K1->K2 is an FCA context update; CASE-ONT-03 is a module/query comparison. Neither is silently relabeled as an already performed ontology evolution transaction.",
+        "not_a_positive_dictionary_test": true
+      },
+      "scope": "Every A2→DB01 direction exposed to the v2 DB01-family extra-result clause; exactly 46 native endpoints, including prior material controls.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/150",
+      "positive_dictionary_absence_is_not_evidence": true
+    },
+    {
+      "source": "A2:ONT-07",
+      "target": "A1:DB-01",
+      "old_cell": {
+        "pair_id": "A1:DB-01|A2:ONT-07",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-01-ONT-R",
+        "contract_ids": []
+      },
+      "available_source_product": {
+        "description": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+        "source_native_branch": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+        "construction_ids": [],
+        "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+      },
+      "native_source_operation": "Return candidate predicates/formulas and their source labels as proposals awaiting validation, not as true axioms or an authoritative oracle.",
+      "actual_source_interpretation": "No achieved learned-output interpretation map is asserted. Hand-authored Incident, witnessedStep, a Boolean ontology fragment, and field migration are not reported as learned candidates.",
+      "native_receiver_requirement": {
+        "inputs": [
+          "data",
+          "identity/role schema",
+          "query language",
+          "candidate physical plans"
+        ],
+        "operation": "Declare keys, roles and identity; interpret stored data through an explicit schema and language; optimize physical access within answer-preserving transformations.",
+        "statement": "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations."
+      },
+      "scientific_stopping_ground": "The specific native source product needed for a consequential DB01 query-relative receiving is not supplied here. This is a native-operand/meaning boundary, not absence from a selected positive dictionary.",
+      "result": {
+        "kind": "EXAMINED_UNRESOLVED",
+        "available_product": {
+          "description": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+          "source_native_branch": "The learning literature and provenance/correction limits are retained, but no inspected learned candidate in this packet is bound to the actual f/o, attribute-seed, graph-state, or model-row questions used here.",
+          "construction_ids": [],
+          "classification": "MISSING_NATIVE_OPERAND_OR_INTERPRETATION"
+        },
+        "actual_missing_binding": "No achieved learned-output interpretation map is asserted. Hand-authored Incident, witnessedStep, a Boolean ontology fragment, and field migration are not reported as learned candidates.",
+        "not_a_positive_dictionary_test": true
+      },
+      "scope": "Every A2→DB01 direction exposed to the v2 DB01-family extra-result clause; exactly 46 native endpoints, including prior material controls.",
+      "evidence": "corrections/v3/native/DIRECTIONAL-DISPOSITIONS.json#/directions/151",
+      "positive_dictionary_absence_is_not_evidence": true
+    }
+  ],
+  "existing_material_controls": "Preserve all old material cells and contracts; received additional native roles are linked in the full directional dossier.",
+  "root_owned_independent_opposites": [
+    {
+      "source": "A2:MDE-06",
+      "target": "A1:AR-07",
+      "prior_cell": {
+        "pair_id": "A1:AR-07|A2:MDE-06",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-MDE-R",
+        "contract_ids": []
+      },
+      "new_status": "material",
+      "root_dossier_id": "V3R-D136",
+      "root_dossier_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/135",
+      "local_receiving_receipt": "ROOT-OPPOSITE-RECEIPTS.json",
+      "reason": "The old gap can call a concrete supplied pi merely an abstract carrier restriction. Here the source object identities, produced representations and protected questions already have explicit meaning. Native AR-07 allows a proposed or assessed transformation; it requires neither physical archival migration nor byte identity. Shared AR-09 evidence is retained as one genealogy. Native source operation: Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits. Native received consequence: The same-information assessment supplies the required q and its comparator outcome scope. Fiber calculation shows that two objective vectors do not preserve the actual feasible-allocation output; a communication-count representation suffices only for the narrower score-vector question.",
+      "independently_supplied_source_product": {
+        "description": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+        "source_native_branch": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+        "construction_ids": [
+          "OP10"
+        ],
+        "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+      },
+      "receiving_operation": "Take the actual source objects in H, the supplied pi transformation and the independently fixed native question q. Receive the source-specific domain, question, transformation or adverse witness, and assess whether the transformed object retains q. Return the exact preserved result or explicit lost pair.",
+      "integration_requirement": "Install and retain the separately authored root dossier and its actual receiving; do not create a second native-lane credit for the same direction."
+    },
+    {
+      "source": "A2:CMP-03",
+      "target": "A1:AR-07",
+      "prior_cell": {
+        "pair_id": "A1:AR-07|A2:CMP-03",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-07-CMP-R",
+        "contract_ids": []
+      },
+      "new_status": "material",
+      "root_dossier_id": "V3R-D006",
+      "root_dossier_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/5",
+      "local_receiving_receipt": "ROOT-OPPOSITE-RECEIPTS.json",
+      "reason": "The old gap can call a concrete supplied pi merely an abstract carrier restriction. Here the source object identities, produced representations and protected questions already have explicit meaning. Native AR-07 allows a proposed or assessed transformation; it requires neither physical archival migration nor byte identity. Shared AR-09 evidence is retained as one genealogy. Native source operation: Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit. Native received consequence: Receive the actual cheaper adequate representation and its task outcome. Full-model and compact-table maps factor q; omitting monitor mode merges the distinct-resource/two-worker alternatives with different task answers.",
+      "independently_supplied_source_product": {
+        "description": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+        "source_native_branch": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+        "construction_ids": [
+          "OP12"
+        ],
+        "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+      },
+      "receiving_operation": "Take the actual source objects in H, the supplied pi transformation and the independently fixed native question q. Receive the source-specific domain, question, transformation or adverse witness, and assess whether the transformed object retains q. Return the exact preserved result or explicit lost pair.",
+      "integration_requirement": "Install and retain the separately authored root dossier and its actual receiving; do not create a second native-lane credit for the same direction."
+    },
+    {
+      "source": "A2:MDE-06",
+      "target": "A1:CI-02",
+      "prior_cell": {
+        "pair_id": "A1:CI-02|A2:MDE-06",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-MDE-R",
+        "contract_ids": []
+      },
+      "new_status": "material",
+      "root_dossier_id": "V3R-D138",
+      "root_dossier_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/137",
+      "local_receiving_receipt": "ROOT-OPPOSITE-RECEIPTS.json",
+      "reason": "Native CI-02 includes both a collision witness and an actually received answer at a stated observation scope. These finite packet operations now provide the consuming route rather than equating mathematical determinacy with practical recovery. They use the actual source meanings and v2 available table, not a newly invented semantic mapping. Native source operation: Construct a same-information comparison record with the required output, measured/stipulated/unknown cost dimensions and the actual cheap comparator; do not fill unknown costs with benefits. Native received consequence: The same-information assessment supplies the required q and its comparator outcome scope. Fiber calculation shows that two objective vectors do not preserve the actual feasible-allocation output; a communication-count representation suffices only for the narrower score-vector question.",
+      "independently_supplied_source_product": {
+        "description": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+        "source_native_branch": "The CASE-MDE-02 comparison record already says plain table enumeration under identical inputs returns the same four feasible allocations, with required outcomes/objective definitions supplied and actual lifecycle cost dimensions unknown.",
+        "construction_ids": [
+          "OP10"
+        ],
+        "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+      },
+      "receiving_operation": "Supply the finite interpreter with the actual pi(x) packet and available literal decoder only. Receive the source-specific native domain/question/criterion and compare returned answers with the independently fixed q. A witnessed collision rejects the compact proposal for that question; an available lookup produces the named answer on the declared image.",
+      "integration_requirement": "Install and retain the separately authored root dossier and its actual receiving; do not create a second native-lane credit for the same direction."
+    },
+    {
+      "source": "A2:CMP-03",
+      "target": "A1:CI-02",
+      "prior_cell": {
+        "pair_id": "A1:CI-02|A2:CMP-03",
+        "orientation": "reverse",
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-02-CMP-R",
+        "contract_ids": []
+      },
+      "new_status": "material",
+      "root_dossier_id": "V3R-D008",
+      "root_dossier_locator": "corrections/v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json#/directions/7",
+      "local_receiving_receipt": "ROOT-OPPOSITE-RECEIPTS.json",
+      "reason": "Native CI-02 includes both a collision witness and an actually received answer at a stated observation scope. These finite packet operations now provide the consuming route rather than equating mathematical determinacy with practical recovery. They use the actual source meanings and v2 available table, not a newly invented semantic mapping. Native source operation: Compare the actual rich and cheap configurations under the same information and q; EX-C04 supplies a finite sufficiency counterexample, not general benefit. Native received consequence: Receive the actual cheaper adequate representation and its task outcome. Full-model and compact-table maps factor q; omitting monitor mode merges the distinct-resource/two-worker alternatives with different task answers.",
+      "independently_supplied_source_product": {
+        "description": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+        "source_native_branch": "EX-C04's full models, compact choice tuples, eight supplied task assessments, and exact same-information table solution (2,distinct,individual).",
+        "construction_ids": [
+          "OP12"
+        ],
+        "classification": "ACTUAL_SCOPED_PARTIAL_OPERATION"
+      },
+      "receiving_operation": "Supply the finite interpreter with the actual pi(x) packet and available literal decoder only. Receive the source-specific native domain/question/criterion and compare returned answers with the independently fixed q. A witnessed collision rejects the compact proposal for that question; an available lookup produces the named answer on the declared image.",
+      "integration_requirement": "Install and retain the separately authored root dossier and its actual receiving; do not create a second native-lane credit for the same direction."
+    }
+  ]
+}

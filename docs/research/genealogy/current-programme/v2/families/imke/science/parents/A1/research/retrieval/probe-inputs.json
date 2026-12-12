@@ -1,0 +1,35 @@
+{
+  "provenance": "Author-constructed finite examples, created 2026-12-06; no external or human data; labels deliberately encode the scientific discriminator.",
+  "qrels": {
+    "universe": ["a", "b", "c", "n1", "n2"],
+    "truth": {"a": 1, "b": 1, "c": 1, "n1": 0, "n2": 0},
+    "observed": {"a": 1, "n1": 0, "n2": 0},
+    "rankings": {"A": ["a", "n1", "n2", "b", "c"], "B": ["b", "c", "n1", "n2", "a"]}
+  },
+  "task_utility": {
+    "task": "Choose a setting only if all stipulated preconditions are met; evidence must include the obscure disabling condition.",
+    "corpus": [
+      {"id": "general1", "topic_grade": 3, "facts": ["ordinary_success"]},
+      {"id": "general2", "topic_grade": 3, "facts": ["ordinary_success"]},
+      {"id": "adverse", "topic_grade": 1, "facts": ["disabling_condition"]}
+    ],
+    "rankings": {"topical": ["general1", "general2", "adverse"], "task_aware": ["adverse", "general1", "general2"]},
+    "budget_documents": 2,
+    "required_fact": "disabling_condition"
+  },
+  "reformulation": {
+    "query": "network lag",
+    "relevant_document": "decisive",
+    "corpus": [
+      {"id": "attractive", "text": "network lag pricing pricing pricing fee fee tariff"},
+      {"id": "decisive", "text": "packet latency congestion queue"},
+      {"id": "pricing", "text": "pricing fee tariff contract"}
+    ],
+    "explicit_expansion": "packet latency congestion",
+    "blind_expansion": "pricing fee tariff",
+    "expansion_weight": 1.0,
+    "bm25_k1": 1.2,
+    "bm25_b": 0.75
+  },
+  "score_calibration": {"scores": [0.1, 0.2, 0.7], "affine_scale": 100, "affine_shift": 17}
+}

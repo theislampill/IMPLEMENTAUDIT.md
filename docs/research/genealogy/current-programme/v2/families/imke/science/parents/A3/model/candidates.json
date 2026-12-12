@@ -1,0 +1,794 @@
+[
+  {
+    "id": "DSR-C01",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/0",
+    "canonical_representative": "DSR-P01",
+    "disposition": "QUALIFIED",
+    "original": "Artifact performance should be assessed relative to intended purpose.",
+    "rationale": "Preserved with context, stakeholder and comparator semantics.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C02",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/1",
+    "canonical_representative": "DSR-P01",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "An improved surrogate necessarily makes the artifact useful.",
+    "rationale": "DSR-W02 refutes implication; broader outcome boundary remains relationally eligible.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C03",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/2",
+    "canonical_representative": "DSR-P02",
+    "disposition": "QUALIFIED",
+    "original": "Problem and solution development may inform one another.",
+    "rationale": "Retained as constructive mechanism, not universal fixed sequence.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C04",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/3",
+    "canonical_representative": "DSR-P02",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "All problem framing must be fixed before any construction.",
+    "rationale": "Primary design episodes and DSR-W01 motivate conditional frame revision.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C05",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/4",
+    "canonical_representative": "DSR-P02",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Reframing permits calling the original failed objective a success.",
+    "rationale": "DSR-W06 preserves original failure and distinct new goal.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C06",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/5",
+    "canonical_representative": "DSR-P03",
+    "disposition": "QUALIFIED",
+    "original": "A successful artifact can be a useful scientific result.",
+    "rationale": "Specify type and scope; knowledge communication still needed.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C07",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/6",
+    "canonical_representative": "DSR-P03",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Artifact utility proves the favored causal explanation or design method.",
+    "rationale": "DSR-W03 supplies observationally equivalent rivals.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C08",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/7",
+    "canonical_representative": "DSR-P03",
+    "disposition": "REJECTED_UNIVERSAL; TERMINOLOGY_CONTESTED",
+    "original": "Every worthwhile DSR result must be an original theory.",
+    "rationale": "Preserve Iivari versus broad-theory positions; no forced field-wide definition.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C09",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/8",
+    "canonical_representative": "DSR-P04",
+    "disposition": "QUALIFIED",
+    "original": "Conditional design knowledge can guide another construction.",
+    "rationale": "Retained with receiver adaptation and evidence.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C10",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/9",
+    "canonical_representative": "DSR-P04",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "A successful design principle transfers as an unchanged recipe.",
+    "rationale": "Changed-premise case DSR-W07 limits it.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C11",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/10",
+    "canonical_representative": "DSR-P05",
+    "disposition": "QUALIFIED",
+    "original": "Evaluation can be chosen to fit a particular question and risk.",
+    "rationale": "Purpose, setting, timing and inference separated.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C12",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/11",
+    "canonical_representative": "DSR-P05",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Ex-post evaluation is necessarily summative.",
+    "rationale": "An implemented prototype can be evaluated to improve it.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C13",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/12",
+    "canonical_representative": "DSR-P05",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Following six named stages guarantees valid DSR.",
+    "rationale": "Method sequence cannot repair an invalid instrument or comparator.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C14",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/13",
+    "canonical_representative": "DSR-P06",
+    "disposition": "QUALIFIED",
+    "original": "Artifact and practice can reciprocally change during use.",
+    "rationale": "Ensemble bearer retained.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C15",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/14",
+    "canonical_representative": "DSR-P06",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "A successful organizational intervention identifies the software effect.",
+    "rationale": "Coincident role/training changes can explain the outcome.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C16",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/15",
+    "canonical_representative": "DSR-P07",
+    "disposition": "QUALIFIED",
+    "original": "Known solutions can yield research contribution in a new context.",
+    "rationale": "Nontrivial delta and prior knowledge comparison required.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C17",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/16",
+    "canonical_representative": "DSR-P07",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Every new context makes a known technique novel research.",
+    "rationale": "Cosmetic changes supply no demonstrated knowledge delta.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C18",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/17",
+    "canonical_representative": "DSR-P08",
+    "disposition": "QUALIFIED",
+    "original": "Recombining known mechanisms can improve feasible constructions.",
+    "rationale": "DSR-W01 gives a model witness, not universal gain.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C19",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/18",
+    "canonical_representative": "DSR-P08",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "More search or an optimum claim is always superior to sufficiency.",
+    "rationale": "DSR-W05 cost threshold and Simon's bounded-search argument limit it.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C20",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/19",
+    "canonical_representative": "DSR-P09",
+    "disposition": "QUALIFIED",
+    "original": "Inspectable rationale supports later reassessment.",
+    "rationale": "Receiving operation, not record counts.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C21",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/20",
+    "canonical_representative": "DSR-P09",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Transparent documentation guarantees correctness and transfer.",
+    "rationale": "Confounded reasoning can be fully documented.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C22",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/21",
+    "canonical_representative": "DSR-P10",
+    "disposition": "QUALIFIED_ANALYTICAL",
+    "original": "Prioritize consequential uncertainty and economical discriminators.",
+    "rationale": "Distinct from P05 episode validity: allocation and stopping across options.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C23",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/22",
+    "canonical_representative": "DSR-P10",
+    "disposition": "UNRESOLVED; NOT_ADMITTED_AS_FACT",
+    "original": "MEDS has established generally superior evaluation efficiency.",
+    "rationale": "Full methods/results inaccessible; no effect claim received.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C24",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/23",
+    "canonical_representative": "DSR-P11",
+    "disposition": "REJECTED_INFERENCE_RETAINED",
+    "original": "Stage-organized AI self-design guarantees autonomous ethical improvement.",
+    "rationale": "Conceptual framework cannot supply the empirical premises it calls for.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "DSR-C25",
+    "record_locator": "scientific/dsr/properties.json#/candidate_history/24",
+    "canonical_representative": "DSR-P11",
+    "disposition": "UNRESOLVED_AFTER_EXAMINATION",
+    "original": "Bounded AI-generated construction with independent criteria might improve design.",
+    "rationale": "Specific comparative trial and evaluator-independence evidence missing.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C01",
+    "record_locator": "scientific/vis/candidate-history.json#/0",
+    "canonical_representative": "VIS-P01",
+    "disposition": "REFINED",
+    "original": "A graphical language should express the intended relational information and exploit available perceptual channels.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C02",
+    "record_locator": "scientific/vis/candidate-history.json#/1",
+    "canonical_representative": "VIS-P02",
+    "disposition": "REFINED",
+    "original": "Nested visualization design distinguishes domain characterization, task/data abstraction, encoding/interaction and algorithm realization.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C03",
+    "record_locator": "scientific/vis/candidate-history.json#/2",
+    "canonical_representative": "VIS-P03",
+    "disposition": "REFINED",
+    "original": "Elementary graphical tasks have different accuracy characteristics; common-scale position often supports precise quantitative comparison.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C04",
+    "record_locator": "scientific/vis/candidate-history.json#/3",
+    "canonical_representative": "VIS-P04",
+    "disposition": "REFINED",
+    "original": "Informationally equivalent diagrams and sentences may differ in computational efficiency through locality and explicitness.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C05",
+    "record_locator": "scientific/vis/candidate-history.json#/4",
+    "canonical_representative": "VIS-P05",
+    "disposition": "REFINED",
+    "original": "Overview/filter/detail and iterative view manipulation support exploration.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C06",
+    "record_locator": "scientific/vis/candidate-history.json#/5",
+    "canonical_representative": "VIS-P06",
+    "disposition": "REFINED",
+    "original": "Showing hypothetical outcomes or distributions can support probabilistic reasoning better than some summary graphics.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C07",
+    "record_locator": "scientific/vis/candidate-history.json#/6",
+    "canonical_representative": "VIS-P07",
+    "disposition": "REFINED",
+    "original": "Visualization evaluation can measure perception, insight, experience, reasoning or decision payoff.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C08",
+    "record_locator": "scientific/vis/candidate-history.json#/7",
+    "canonical_representative": "VIS-P08",
+    "disposition": "REFINED",
+    "original": "Graphical distortion and rhetorical selection can change interpretation while numbers remain accurate.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C09",
+    "record_locator": "scientific/vis/candidate-history.json#/8",
+    "canonical_representative": "VIS-P09",
+    "disposition": "REFINED",
+    "original": "Text descriptions and screen-reader structures can make visualization content accessible.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C10",
+    "record_locator": "scientific/vis/candidate-history.json#/9",
+    "canonical_representative": "VIS-P10",
+    "disposition": "REJECTED_UNIVERSAL_RETAINED_BOUNDARY",
+    "original": "A visualization that helps human perception should also help an agent reading images.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C11",
+    "record_locator": "scientific/vis/candidate-history.json#/10",
+    "canonical_representative": "VIS-P11",
+    "disposition": "REFINED",
+    "original": "Graphical examination complements numerical statistical summaries.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C12",
+    "record_locator": "scientific/vis/candidate-history.json#/11",
+    "canonical_representative": "VIS-P12",
+    "disposition": "REFINED",
+    "original": "Interactive analytics should preserve history, states and annotations.",
+    "rationale": null,
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C13",
+    "record_locator": "scientific/vis/candidate-history.json#/12",
+    "canonical_representative": "VIS-P02",
+    "disposition": "REJECTED",
+    "original": "Accurate rendering guarantees a useful decision.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C14",
+    "record_locator": "scientific/vis/candidate-history.json#/13",
+    "canonical_representative": "VIS-P04",
+    "disposition": "REJECTED",
+    "original": "A graphic is always superior to text.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C15",
+    "record_locator": "scientific/vis/candidate-history.json#/14",
+    "canonical_representative": "VIS-P05",
+    "disposition": "REJECTED",
+    "original": "More interactive operations necessarily improve discovery.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C16",
+    "record_locator": "scientific/vis/candidate-history.json#/15",
+    "canonical_representative": "VIS-P06",
+    "disposition": "REJECTED",
+    "original": "Displaying uncertainty guarantees calibrated decisions.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C17",
+    "record_locator": "scientific/vis/candidate-history.json#/16",
+    "canonical_representative": "VIS-P10",
+    "disposition": "REJECTED",
+    "original": "Response changes under visual perturbation prove deception.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C18",
+    "record_locator": "scientific/vis/candidate-history.json#/17",
+    "canonical_representative": "VIS-P09",
+    "disposition": "REJECTED",
+    "original": "Alternative text alone gives equivalent exploratory access.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "VIS-C19",
+    "record_locator": "scientific/vis/candidate-history.json#/18",
+    "canonical_representative": "VIS-P12",
+    "disposition": "REJECTED",
+    "original": "Reproducing the analytical view proves its conclusion.",
+    "rationale": "Not separately represented because the canonical property explicitly retains this exact scoped negation and its counterexample, not because rejected claims are excluded.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C01",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/0",
+    "canonical_representative": "KM-P01",
+    "disposition": "QUALIFIED",
+    "original": "Historical contributions require both retention and a recovery route.",
+    "rationale": "Source-derived reconstruction; retention does not itself establish current usability.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C02",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/1",
+    "canonical_representative": "KM-P01",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Preserving accurate records is sufficient to preserve useful organizational competence.",
+    "rationale": "Investigator sufficiency probe, not a claim attributed to Walsh–Ungson. A record can survive while interpretation or enactment fails.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C03",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/2",
+    "canonical_representative": "KM-P02",
+    "disposition": "CONTESTED_GENERALIZATION_NOT_ADMITTED",
+    "original": "An exhaustive explicit account can losslessly transmit any tacit skill.",
+    "rationale": "Investigator universalization probe. Polanyi/Tsoukas reject the underlying conception; Nonaka's account itself requires experience. Strong ontology dispute remains.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C04",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/3",
+    "canonical_representative": "KM-P02",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "If skill is not fully articulable, words and representations cannot improve it.",
+    "rationale": "Investigator contrary extreme. Tsoukas and Cook–Brown allow instructive talk and productive interaction without lossless conversion.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C05",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/4",
+    "canonical_representative": "KM-P03",
+    "disposition": "REJECTED_SUFFICIENCY_INFERENCE_RETAINED",
+    "original": "Every creation episode must instantiate a universal four-stage conversion cycle.",
+    "rationale": "No discriminating evidence received establishes universal necessity; source critique and response remain contested. Not a declaration that every SECI operation is useless.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C06",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/5",
+    "canonical_representative": "KM-P03",
+    "disposition": "QUALIFIED",
+    "original": "Experience, dialogue, concepts and action can jointly construct new candidates or distinctions.",
+    "rationale": "Preserved as constructive mechanism while separating transfer, articulation and newly generated content.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C07",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/6",
+    "canonical_representative": "KM-P04",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "One maximally detailed repository format is adequate for every reuser.",
+    "rationale": "Investigator universalization probe; task and knowledge distance change receiving requirements and cost.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C08",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/7",
+    "canonical_representative": "KM-P04",
+    "disposition": "QUALIFIED",
+    "original": "Reuser/task differences can justify repurposing or a different content/contact route.",
+    "rationale": "Received Markus abstract/introduction supports the difference, while detailed intervention effects remain unestablished.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C09",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/8",
+    "canonical_representative": "KM-P05",
+    "disposition": "QUALIFIED",
+    "original": "Knowing where complementary expertise resides can extend what a group can do.",
+    "rationale": "Requires reliable routing, availability and communication/compatibility.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C10",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/9",
+    "canonical_representative": "KM-P05",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Replacing implicit coordination with an assigned explicit division always improves group memory.",
+    "rationale": "Dating-pair experiment provides a narrow adverse interaction; not generalized to every explicit map.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C11",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/10",
+    "canonical_representative": "KM-P06",
+    "disposition": "REVISED_AND_SCOPED",
+    "original": "Transfer difficulty is mainly a lack of incentives or recipient motivation.",
+    "rationale": "Szulanski's sample challenges a motivation-only account; not evidence that incentives never matter.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C12",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/11",
+    "canonical_representative": "KM-P06",
+    "disposition": "QUALIFIED",
+    "original": "Receiving capability, causal understanding and source–recipient relations condition local application.",
+    "rationale": "Preserved with local criteria, missing capability states and correlational/organizational ceilings.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C13",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/12",
+    "canonical_representative": "KM-P07",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Canonical documentation exhaustively represents competent work.",
+    "rationale": "Investigator sufficiency probe contradicted by the received ethnographic examples; routine instructions can still suffice in other conditions.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C14",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/13",
+    "canonical_representative": "KM-P07",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "A coherent community narrative is itself adequate evidence for diagnosis.",
+    "rationale": "Investigator probe. Productive cases interleave stories, observations and tests; coherence alone cannot warrant truth.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C15",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/14",
+    "canonical_representative": "KM-P07",
+    "disposition": "QUALIFIED",
+    "original": "Collective interpretation can produce useful diagnostic possibilities and revised practice.",
+    "rationale": "Retained as inquiry mechanism, not blanket preference for informal work or empirical agent efficacy.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C16",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/15",
+    "canonical_representative": "KM-P08",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "More exploration or diversity always improves learning.",
+    "rationale": "Search and communication impose costs; March's benefits depend on horizon and model regime.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C17",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/16",
+    "canonical_representative": "KM-P08",
+    "disposition": "QUALIFIED_ANALYTICAL",
+    "original": "Premature convergence can eliminate alternatives needed under later change.",
+    "rationale": "Mechanism supported by stylized models, not an optimal allocation or personnel policy.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C18",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/17",
+    "canonical_representative": "KM-P09",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Recombining familiar components necessarily produces a better or globally novel solution.",
+    "rationale": "Investigator sufficiency probe. Mapping, interactions, feasibility and novelty scope are independent checks.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C19",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/18",
+    "canonical_representative": "KM-P09",
+    "disposition": "QUALIFIED",
+    "original": "Brokering can retrieve cross-domain mechanisms and construct new configurations.",
+    "rationale": "Local ethnographic support; A3 proposes explicit target mapping and mismatch evaluation.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C20",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/19",
+    "canonical_representative": "KM-P10",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "All forgetting is harmful loss.",
+    "rationale": "de Holan–Phillips's cases include harmful retained routines and useful relinquishment.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C21",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/20",
+    "canonical_representative": "KM-P10",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Deliberate removal of old knowledge always improves adaptation.",
+    "rationale": "Intent/age do not establish value; needed knowledge can be lost, and weak evaluators can delete better agent memories.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C22",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/21",
+    "canonical_representative": "KM-P10",
+    "disposition": "QUALIFIED_A3_RECONSTRUCTION",
+    "original": "Active guidance can be revised while historical knowledge and needed capacity remain recoverable.",
+    "rationale": "Operational distinction is our design reconstruction, informed by forgetting categories and interference evidence.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C23",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/22",
+    "canonical_representative": "KM-P11",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Adding more agent experiences monotonically improves execution.",
+    "rationale": "Xiong/Hu give adverse regimes. Kim gives positive growth under successful-trajectory selection, not a universal monotonicity result.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C24",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/23",
+    "canonical_representative": "KM-P11",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Past success or evaluator approval guarantees a useful future demonstration.",
+    "rationale": "Task mismatch and evaluator error remain; strong positive and adverse results are kept in one population.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C25",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/24",
+    "canonical_representative": "KM-P11",
+    "disposition": "QUALIFIED_BENCHMARK_SCOPE",
+    "original": "Task-relative representation and selection can improve experience reuse if evaluation is reliable and burden justified.",
+    "rationale": "A conditional policy family, not a fixed winner; contemporary regimes differ materially.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C26",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/25",
+    "canonical_representative": "KM-P12",
+    "disposition": "REJECTED_INFERENCE_RETAINED",
+    "original": "Average workplace AI productivity gain proves durable learning for every worker or an autonomous agent.",
+    "rationale": "Wrong bearer/outcome extrapolation; effect heterogeneity and noisy unsupported-performance evidence matter.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C27",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/26",
+    "canonical_representative": "KM-P12",
+    "disposition": "QUALIFIED",
+    "original": "Assistance effects and durable learning require distinct receiving evidence.",
+    "rationale": "Positive workplace evidence preserved at its actual system, workers and identification scope.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C28",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/27",
+    "canonical_representative": "KM-P13",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "A shared diagram or vocabulary is sufficient to resolve all knowledge boundaries.",
+    "rationale": "Carlile's case shows consequences and interests can remain unrepresented; a prior useful object can obstruct another setting.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C29",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/28",
+    "canonical_representative": "KM-P13",
+    "disposition": "QUALIFIED",
+    "original": "A manipulable shared object can support joint transformation of consequential dependencies.",
+    "rationale": "Requires actual local ends and independent joint-feasibility criteria; no visual-form universal.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C30",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/29",
+    "canonical_representative": "KM-P14",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Improving action under current assumptions is always enough to remedy a mismatch.",
+    "rationale": "Investigator sufficiency probe; a false governing premise can reproduce the error.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C31",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/30",
+    "canonical_representative": "KM-P14",
+    "disposition": "REJECTED_ORIGINAL_RETAINED",
+    "original": "Questioning governing goals is always superior to routine correction.",
+    "rationale": "Deeper inquiry has cost and may be unnecessary; normative changes require separate legitimate choice.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "KM-C32",
+    "record_locator": "scientific/km/candidate-history.json#/candidates/31",
+    "canonical_representative": "KM-P14",
+    "disposition": "QUALIFIED",
+    "original": "Inquiry can distinguish local correction from warranted governing-assumption revision.",
+    "rationale": "Preserved as diagnostic/constructive opportunity, not universal intervention efficacy.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H01",
+    "record_locator": "scientific/composite/candidate-history.json#/0",
+    "canonical_representative": "C-P01",
+    "disposition": "NARROWED",
+    "original": "A validated design can be stored and reapplied to any similar future problem.",
+    "rationale": "Similarity does not preserve the premise controlling the result; reliable contextual checking enables a useful narrower construction.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H02",
+    "record_locator": "scientific/composite/candidate-history.json#/1",
+    "canonical_representative": "C-P01",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "Changing the context invalidates all earlier design knowledge.",
+    "rationale": "The original immutable-case result remains valid and contributes to a checked mutable-case procedure.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H03",
+    "record_locator": "scientific/composite/candidate-history.json#/2",
+    "canonical_representative": "C-P02",
+    "disposition": "NARROWED",
+    "original": "A faithful visualization identifies the best design.",
+    "rationale": "Faithfulness to inadequate means does not preserve tail-sensitive action; reader performance is a separate empirical question.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H04",
+    "record_locator": "scientific/composite/candidate-history.json#/3",
+    "canonical_representative": "C-P02",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "Representation contributes only presentation, never a new construction.",
+    "rationale": "A changed available distinction can change framing and construction; historical primary arguments and finite witnesses support the conditional mechanism.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H05",
+    "record_locator": "scientific/composite/candidate-history.json#/4",
+    "canonical_representative": "C-P02",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "All three constituent disciplines are irreducibly necessary for every useful composite.",
+    "rationale": "The table substitution and direct-computation alternative defeat universal necessity; the qualified representative preserves contingent contribution and its removal limits.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H06",
+    "record_locator": "scientific/composite/candidate-history.json#/5",
+    "canonical_representative": "C-P03",
+    "disposition": "NARROWED",
+    "original": "More complete capture and continuing review always help.",
+    "rationale": "Fixed burden and evaluator errors can outweigh reuse benefit; selective retention has conditional value.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H07",
+    "record_locator": "scientific/composite/candidate-history.json#/6",
+    "canonical_representative": "C-P03",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "A stale current recommendation should erase the original experience.",
+    "rationale": "Its valid historical domain can remain useful even after the actionable recommendation is narrowed or retired.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H08",
+    "record_locator": "scientific/composite/candidate-history.json#/7",
+    "canonical_representative": "C-P02",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "Pairwise-compatible components guarantee a feasible joint configuration.",
+    "rationale": "C-W03 has all pair intersections nonempty and empty triple intersection. Joint configuration remains an explicit guard, not a new universal property.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H09",
+    "record_locator": "scientific/composite/candidate-history.json#/8",
+    "canonical_representative": "DSR-P07",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "original": "Any unfamiliar DSR–VIS–KM combination establishes wider scientific novelty.",
+    "rationale": "Established ADR–visualization and knowledge-visualization prior art defeats this inference. Useful local configuration remains possible; canonical C-P01–03 do not depend on novelty. The contribution/novelty boundary is already represented by DSR-P07.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H10",
+    "record_locator": "scientific/composite/candidate-history.json#/9",
+    "canonical_representative": "C-P02",
+    "disposition": "REJECTED_NOVELTY_ONLY",
+    "original": "The exact decision-sufficiency argument is an original new theorem.",
+    "rationale": "Elementary finite common-action reasoning reconstructs an established idea; retain the proof as a discriminator and the scientific mechanism in C-P02, exclude only the novelty assertion.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H11",
+    "record_locator": "scientific/composite/candidate-history.json#/10",
+    "canonical_representative": "C-P01",
+    "disposition": "REJECTED_CAUSAL_SUFFICIENCY",
+    "original": "A single cold model recipient proves the packet improves engineering intelligence.",
+    "rationale": "No randomized or paired equal-information counterfactual, replication or native outcome is available. An actual occurrence can establish only what that receiver did; this evidence ceiling is retained within C-P01.",
+    "rejected_statement_is_true_premise": false
+  },
+  {
+    "id": "C-H12",
+    "record_locator": "scientific/composite/candidate-history.json#/11",
+    "canonical_representative": "DSR-P11",
+    "disposition": "UNRESOLVED_AS_BROAD_EFFECT",
+    "original": "The proposed configurations yield economical general autonomous improvement.",
+    "rationale": "Native and sustained comparative evidence are absent; C-P01–03 are narrower. The unresolved generated-design mechanism is retained as DSR-P11. Re-entry requires a bounded task, adequate baseline, actual changed outcomes and total costs.",
+    "rejected_statement_is_true_premise": false
+  }
+]

@@ -1,0 +1,76 @@
+{
+  "judgments": [
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/IMKE-A2-v4-Adversarial-Judgment.md",
+      "bytes": 27216,
+      "sha256": "838cd6636bb8155d9fabc5a633cd33be1ba0e7a40c47e8bfb6ad3496d3f2a6a1",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/IMKE-A2-v4-First-Scientific-Judgment.md",
+      "bytes": 18532,
+      "sha256": "e179657e89dc7b53fd441c8e96e18132fd747d24e8df919077444f83a98735f7",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A1-Adversarial-Judgment.md",
+      "bytes": 25815,
+      "sha256": "0812ae5f9a8a715f34203d3b1d7a159150e38e6cd95cef648915a303ceab07f0",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A1-First-Scientific-Judgment.md",
+      "bytes": 13000,
+      "sha256": "673f9de659f46199edb190c521ef96f3be0379f92973a52d6287781609fee956",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A3-Adversarial-Judgment.md",
+      "bytes": 26527,
+      "sha256": "1b24f981f526519547692d93507535a9f507a489012fa4c50992813e82f65f5f",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/preserved/constituent-qualified/preserved/qualified/IMKE-A3-First-Scientific-Judgment.md",
+      "bytes": 11153,
+      "sha256": "d353eb4bc1596534c358e5791af493d4db06303dd3a03fd1beac800de54734c3",
+      "disposition": "UNCHANGED_QUALIFIED_CONSTITUENT_TERMINAL_JUDGMENT"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+      "bytes": 32275,
+      "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542",
+      "disposition": "UNCHANGED_V1_ADVERSE_S_TERMINAL_JUDGMENT; not a v2 judgment"
+    },
+    {
+      "path": "qualification-v1/qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+      "bytes": 18678,
+      "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1",
+      "disposition": "UNCHANGED_V1_ADVERSE_S_TERMINAL_JUDGMENT; not a v2 judgment"
+    }
+  ],
+  "available_through": "methods/receive_inputs.py restores exact qualification dependency",
+  "v2_terminal_judgments": {
+    "first": {
+      "path": "qualification-v2/qualification-s-v2/first/FIRST-FUNCTION-JUDGMENT.md",
+      "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+      "completed_at_utc": "2026-12-07T06:22:25.298402Z",
+      "judgment": "REVISE_ONE_RESIDUAL_MATERIAL_SCIENTIFIC_RECEIVING_CAUSE",
+      "subject": "IMKE-S-AUTHOR-20261207-v2"
+    },
+    "adversarial": {
+      "path": "qualification-v2/qualification-s-v2/adversary/IMKE-S-v2-Adversarial-Scientific-Judgment.md",
+      "sha256": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917",
+      "completed_at_utc": "2026-12-07T06:26:26.965440Z",
+      "judgment": "REVISE",
+      "subject": "IMKE-S-AUTHOR-20261207-v2"
+    },
+    "one_residual": "IMKE-S-V2-QF01-R",
+    "accepted_science": "QF02/QF03,74 QF01 gains,nine supplements and supported constructions retained"
+  },
+  "v3_terminal_judgments": {
+    "received": 0,
+    "status": "SAME_EXISTING_TWO_FUNCTIONS_PENDING_ON_EXACT_FINAL_V3_CORE",
+    "preparation_is_not_terminal": true
+  }
+}

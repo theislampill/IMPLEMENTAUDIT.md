@@ -1,0 +1,49 @@
+{
+  "schema": "IMKE-S-editorial-recovery-preparation/1",
+  "subject": "IMKE-S-PUBLIC-RECOVERY-20261207-R1",
+  "prepared_at": "2026-12-07T19:41:23.443046+00:00",
+  "scope": "Author structural/public-byte correspondence; not independent scientific or publication acceptance",
+  "original_projection_verification_at_original_subject": {
+    "schema": "IMKE-S-v4-public-projection-verification-1",
+    "status": "EXACT_PROPOSED_PUBLIC_PROJECTION_PREPARED",
+    "private_subject": "IMKE-S-AUTHOR-20261207-v4",
+    "public_subject": "IMKE-S-PUBLIC-PROPOSED-20261207-v4",
+    "private_core_manifest_sha256": "9ea37d1e6cc745dbfbc3919ba9cfe905117e0cbe81ca79bc651ac2cc8047606c",
+    "public_core_manifest_sha256": "a47e5a5bd798aad331d8e13c403b34e5e42fbf9d0d27d2c0e750d3078cc3d3ca",
+    "private_payload_files": 406,
+    "public_scientific_payload_files": 400,
+    "exact_scientific_copy_files": 394,
+    "established_transformation_routes": 6,
+    "withheld_files": 6,
+    "public_parent_files": 489,
+    "native_scientific_bodies_equal": 128,
+    "native_science_semantic_sha256": "ba9336e144d9ccb32d2d739f751d09b10bd25cdcaecbd51cd9b5b5d002c31700",
+    "new_or_changed_public_files_scanned": 55,
+    "new_raw_source_access_findings": [],
+    "public_registry_input_bindings_checked": 31,
+    "same_private_core_rechecked_at_end": true,
+    "scientific_experiments_executed": 0,
+    "historical_v3_instruments_preserved": 8,
+    "historical_v3_input_instrument_result_files_unchanged": 24,
+    "independent_scientific_acceptance": false,
+    "limitation": "This projection verifies custody, disclosure and source bindings. The narrow v4 receiving check is separate; neither projection nor that check reruns an accepted experiment or supplies either terminal judgment."
+  },
+  "original_public_manifest_sha256": "4ce8bd3689ca82f980369c6665655a845fc32d3410cffbd348dffe8108a10086",
+  "S_public_science_core_manifest_sha256": "a47e5a5bd798aad331d8e13c403b34e5e42fbf9d0d27d2c0e750d3078cc3d3ca",
+  "S_private_science_core_manifest_sha256": "9ea37d1e6cc745dbfbc3919ba9cfe905117e0cbe81ca79bc651ac2cc8047606c",
+  "unchanged_original_logical_populations": {
+    "S_scientific_core_files": 401,
+    "A1_files": 229,
+    "A3_files": 148
+  },
+  "A2_editorial_edition": "IMKE-A2-PUBLIC-RECOVERY-20261207-ED01-ED02-R1",
+  "A2_editorial_manifest_sha256": "036745bb62fdced1a30fdb5e9e7cf0dc6a74e7ac6d6c5fac1efc9aa1218dfc79",
+  "current_receiving_authorities": [
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/implementaudit/imke/v1/RECEIVING.md",
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/genealogy/current-programme/v2/SOURCE_STATUS.md",
+    "https://github.com/theislampill/IMPLEMENTAUDIT.md/blob/main/docs/research/genealogy/current-programme/v2/PUBLICATION_REVIEW.json"
+  ],
+  "original_recovery": "tools/recover_original_public.py",
+  "scientific_instruments_executed": 0,
+  "independent_acceptance_claimed": false
+}

@@ -1,0 +1,297 @@
+{
+  "evidence_class": "executed_constructed_finite_enumeration",
+  "runtime": "3.12.16",
+  "cases": [
+    {
+      "id": "DIA-CASE-WEAK-0",
+      "premises": {
+        "input": 0,
+        "observed_output": 0,
+        "nominal": "NOT",
+        "abnormal": "arbitrary_boolean",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        []
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-WEAK-1",
+      "premises": {
+        "input": 0,
+        "observed_output": 1,
+        "nominal": "NOT",
+        "abnormal": "arbitrary_boolean",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-STRONG-0",
+      "premises": {
+        "input": 0,
+        "observed_output": 0,
+        "nominal": "NOT",
+        "abnormal": "buffer",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        []
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-STRONG-1",
+      "premises": {
+        "input": 0,
+        "observed_output": 1,
+        "nominal": "NOT",
+        "abnormal": "buffer",
+        "observation_reliable": true
+      },
+      "all_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "subset_minimal_diagnoses": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "conclusion": "Minimal candidate sets do not certify actual faults; strong fault semantics can invalidate supersets."
+    },
+    {
+      "id": "DIA-CASE-PRUNING-ORACLE",
+      "conflicts": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "minimal_hitting_sets": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "conclusion": "Independent exhaustive oracle for the published family, not an implementation or reproduction of either HS-tree algorithm."
+    },
+    {
+      "id": "DIA-CASE-RANKING",
+      "model": "The observation is true iff (fault(A) or fault(B)) and (fault(B) or fault(C)). Faults independent with specified priors.",
+      "conflicts": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "minimal_diagnoses": [
+        [
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "priors": {
+        "A": "1/10",
+        "B": "1/1000",
+        "C": "1/10"
+      },
+      "evidence_probability": "1099/100000",
+      "all_assignments_posterior": [
+        {
+          "faults": [
+            "A",
+            "C"
+          ],
+          "unnormalized": "999/100000",
+          "posterior": "999/1099"
+        },
+        {
+          "faults": [
+            "B"
+          ],
+          "unnormalized": "81/100000",
+          "posterior": "81/1099"
+        },
+        {
+          "faults": [
+            "A",
+            "B"
+          ],
+          "unnormalized": "9/100000",
+          "posterior": "9/1099"
+        },
+        {
+          "faults": [
+            "B",
+            "C"
+          ],
+          "unnormalized": "9/100000",
+          "posterior": "9/1099"
+        },
+        {
+          "faults": [
+            "A",
+            "B",
+            "C"
+          ],
+          "unnormalized": "1/100000",
+          "posterior": "1/1099"
+        }
+      ],
+      "minimum_cardinality": [
+        "B"
+      ],
+      "maximum_posterior": [
+        "A",
+        "C"
+      ],
+      "conclusion": "Minimum-cardinality {B} and most-probable {A,C} differ under this fully specified observation likelihood."
+    },
+    {
+      "id": "DIA-CASE-FAULTY-OBSERVATION",
+      "input": 0,
+      "reported_output": 1,
+      "actual_true_output": 0,
+      "actual_faults": [
+        "S"
+      ],
+      "trusted_sensor_minimal": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "revisable_sensor_minimal": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ],
+        [
+          "S"
+        ]
+      ],
+      "conclusion": "When actual sensor fault S is omitted, all component-only candidates misidentify the actual discrepancy; adding S restores a supported alternative without proving S actual from this observation."
+    },
+    {
+      "id": "DIA-CASE-ABDUCTION",
+      "model": "not fault_A implies not symptom; no abnormal-behavior axiom",
+      "worlds": [
+        {
+          "fault_A": false,
+          "symptom": false
+        },
+        {
+          "fault_A": true,
+          "symptom": false
+        },
+        {
+          "fault_A": true,
+          "symptom": true
+        }
+      ],
+      "fault_A_consistent_with_symptom": true,
+      "fault_A_entails_symptom": false,
+      "strong_fault_axiom": "fault_A implies symptom",
+      "strong_fault_entails_symptom": true,
+      "conclusion": "Adding a fault prediction changes the knowledge, not only the inference procedure. Consistency alone does not entail a symptom."
+    },
+    {
+      "id": "DIA-CASE-EMPTY-CONFLICT",
+      "model": [
+        "y=0 (unconditional background)"
+      ],
+      "observation": [
+        "y=1"
+      ],
+      "fault_vocabulary": [
+        "A",
+        "B"
+      ],
+      "conflicts": [
+        []
+      ],
+      "minimal_hitting_sets": [],
+      "conclusion": "No retractable component normality assumption can resolve inconsistent fixed background and observation."
+    }
+  ],
+  "assertions_passed": 6
+}

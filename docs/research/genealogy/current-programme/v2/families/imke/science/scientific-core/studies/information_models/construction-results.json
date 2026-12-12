@@ -1,0 +1,314 @@
+{
+  "cases": {
+    "S12-C01": {
+      "claim": "A context-qualified top-k set can still miss a decisive counterexample. The named implication supplies the target predicate for one direct counterexample scan. A discovered counterexample refutes the universal at this declared modeled scope; a no-hit open-corpus search would not confirm it.",
+      "complete_known_current_implication": false,
+      "explicit_counterexample_query": [
+        "r3"
+      ],
+      "qualify_with_refill": [
+        "r2",
+        "r4"
+      ],
+      "question": "Every current represented snapshot is reversible?",
+      "ranked_ids": [
+        "r1",
+        "r2",
+        "r4",
+        "r3",
+        "r5"
+      ],
+      "refill_sample_implication": true,
+      "row_visits_direct_scan": 4,
+      "truncate_then_qualify": [
+        "r2"
+      ]
+    },
+    "S12-C02": {
+      "claim": "No known-negative witness does not establish the implication. Missing incidence and missing source have different origins and both remain explicit. Completion enumeration is a cheap sufficient comparison here.",
+      "completion_results": [
+        {
+          "implication": false,
+          "unknown_reversible": false
+        },
+        {
+          "implication": true,
+          "unknown_reversible": true
+        }
+      ],
+      "explicit_negative_witnesses": [],
+      "necessary": false,
+      "possible": true,
+      "question": "Same implication after the explicit refutation record is unavailable; r5 remains unknown"
+    },
+    "S12-C03": {
+      "claim": "A source-root map makes copied assertions one revisable evidential assumption. The conflict supplies a necessary hitting constraint; one conflict alone does not certify full repair. Disabling an assumption in a modeled current interpretation need not destroy the historical records. Formal repair does not identify the true external cause.",
+      "full_conflict_frequency": {
+        "a": 1,
+        "b": 2,
+        "c": 1
+      },
+      "one_conflict_necessary_only_counterexamples": [
+        [
+          "a"
+        ]
+      ],
+      "partial_conflict_frequency": {
+        "a": 1,
+        "b": 1,
+        "c": 0
+      },
+      "repair_views": [
+        {
+          "archival_record_ids_retained": [
+            "record-a",
+            "record-b",
+            "copied-description-b",
+            "record-c"
+          ],
+          "disabled_assertion_roots": [
+            "b"
+          ],
+          "usable_record_ids": [
+            "record-a",
+            "record-c"
+          ]
+        },
+        {
+          "archival_record_ids_retained": [
+            "record-a",
+            "record-b",
+            "copied-description-b",
+            "record-c"
+          ],
+          "disabled_assertion_roots": [
+            "a",
+            "c"
+          ],
+          "usable_record_ids": [
+            "record-b",
+            "copied-description-b"
+          ]
+        }
+      ],
+      "root_conflicts": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "c"
+        ]
+      ],
+      "root_formulas": {
+        "a": "P",
+        "b": "not P and not Q",
+        "c": "Q"
+      },
+      "subset_minimal_root_repairs": [
+        [
+          "b"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "valuations_examined": [
+        {
+          "P": false,
+          "Q": false
+        },
+        {
+          "P": false,
+          "Q": true
+        },
+        {
+          "P": true,
+          "Q": false
+        },
+        {
+          "P": true,
+          "Q": true
+        }
+      ]
+    },
+    "S12-C04": {
+      "claim": "An exact content projection loses record-role distinctions needed by the declared question. A role-preserving representation restores them on this domain. Lens laws govern information/update behavior but do not create the historical event described by a role value.",
+      "content_only_losses": [
+        [
+          "draft-event",
+          "approval-event"
+        ]
+      ],
+      "content_role_losses": [],
+      "lawful_but_historically_unwarranted_edit": {
+        "before": [
+          "same text",
+          "draft",
+          "note0"
+        ],
+        "formal_after": [
+          "same text",
+          "approved",
+          "note0"
+        ],
+        "new_approval_event_observed": false
+      },
+      "lens_laws": {
+        "get_put": true,
+        "put_get": true,
+        "put_put": true
+      }
+    },
+    "S12-C05": {
+      "claim": "Dropping the condition\u2013outcome association creates a spurious model witness. FCA incidence, ontology facts and diagnosis observations derived from that witness inherit the error. Retaining the original two-row relation is a sufficient cheap repair; a dependency theorem needs a warranted dependency, not one favored sample.",
+      "decomposed_mc": [
+        [
+          "method-A",
+          "dry"
+        ],
+        [
+          "method-A",
+          "humid"
+        ]
+      ],
+      "decomposed_mo": [
+        [
+          "method-A",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "PASS"
+        ]
+      ],
+      "dry_outcome_closure_original": [
+        "PASS"
+      ],
+      "dry_outcome_closure_rejoin": [],
+      "humid_diagnosis_observations_original": [
+        "FAIL"
+      ],
+      "humid_diagnosis_observations_rejoin": [
+        "FAIL",
+        "PASS"
+      ],
+      "humid_pass_original": false,
+      "humid_pass_rejoin": true,
+      "original": [
+        [
+          "method-A",
+          "dry",
+          "PASS"
+        ],
+        [
+          "method-A",
+          "humid",
+          "FAIL"
+        ]
+      ],
+      "rejoin": [
+        [
+          "method-A",
+          "dry",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "dry",
+          "PASS"
+        ],
+        [
+          "method-A",
+          "humid",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "humid",
+          "PASS"
+        ]
+      ],
+      "spurious": [
+        [
+          "method-A",
+          "dry",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "humid",
+          "PASS"
+        ]
+      ]
+    },
+    "S12-C06": {
+      "all_local_improvements_strict_at_root": false,
+      "claim": "A cheaper local representation can be either a valid equal-root substitute or an invalid answer-changing substitute. Semantic substitutability is a separate feasibility condition. The max-path plateau remains; no optimizer speed or quality benefit is measured.",
+      "feasible_ids": [
+        "original-tagged",
+        "faster-tagged"
+      ],
+      "plans": [
+        {
+          "id": "original-tagged",
+          "local_latency": 5,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        },
+        {
+          "id": "faster-tagged",
+          "local_latency": 4,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        },
+        {
+          "id": "faster-untagged",
+          "local_latency": 3,
+          "preserves_required_role_answer": false,
+          "root_latency": 11
+        }
+      ]
+    },
+    "S12-C07": {
+      "claim": "A provenance root changes a diagnostic likelihood combination: two copies of one observation are one event. The distinct independent-event result requires a separately warranted conditional-independence model. None of these stipulated numbers estimates real reliability.",
+      "likelihood_h0": "1/5",
+      "likelihood_h1": "4/5",
+      "one_root_posterior": "4/5",
+      "prior": "1/2",
+      "two_display_routes_same_root_posterior": "4/5",
+      "two_independent_equal_valued_observations_posterior": "16/17"
+    },
+    "S12-C08": {
+      "altered_decoded_approval_answers": {
+        "approval-event": false,
+        "draft-event": true
+      },
+      "altered_decoder": {
+        "0": "approved",
+        "1": "draft"
+      },
+      "claim": "The finite representation still determines the required question mathematically, but a different decoder reverses every approval answer. Determinacy, available interpretation and successful use are separate obligations; no loss theorem follows merely from omitting a field name.",
+      "codes": {
+        "approval-event": 1,
+        "draft-event": 0
+      },
+      "missing_decoder_status": "UNKNOWN; retained codes do not select their historical interpretation",
+      "original_decoded_approval_answers": {
+        "approval-event": true,
+        "draft-event": false
+      },
+      "original_decoder": {
+        "0": "draft",
+        "1": "approved"
+      },
+      "representation_fiber_losses": []
+    }
+  },
+  "evidence_class": "constructed finite calculations, not empirical observations or independent review",
+  "input_sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+  "instrument_sha256": "52f67d3061d3f1f6ffac841b8bca038e7f284c201eba0e1ed41362623ac43d1e",
+  "status": "EXECUTED_AUTHOR_FINITE_CONSTRUCTIONS"
+}

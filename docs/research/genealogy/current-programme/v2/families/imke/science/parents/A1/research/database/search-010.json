@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-06",
+  "tool": "system1_search_query",
+  "queries": [
+    {"q": "\"Abacus\" \"Pareto\" \"Theorem 3.1\" correction", "recency": 730},
+    {"q": "\"Abacus\" \"operator independence\" latency", "recency": 730},
+    {"q": "\"Sema\" \"Semantic Query Processing\" 2026", "recency": 730}
+  ],
+  "branch": "current semantic operator guarantees and adversarial assumption check",
+  "purpose": "Check for available discussion or correction of the strict local-to-global Pareto implication; receive current successor without asserting novelty or comparative superiority"
+}

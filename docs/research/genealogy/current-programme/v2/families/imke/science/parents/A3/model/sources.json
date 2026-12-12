@@ -1,0 +1,1240 @@
+[
+  {
+    "id": "DSR-S01",
+    "record_locator": "scientific/dsr/sources.json#/sources/0",
+    "title": "The Sciences of the Artificial",
+    "authors": "Simon, Herbert A.",
+    "version": "1996 (3rd edition; first edition 1969)",
+    "url": "https://arl.human.cornell.edu/linked%20docs/Simon_Sciences_of_the_Artificial.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Third-edition title/preface; chapter 1 printed pp.6–9; chapter 5 printed pp.116–120. Book available as 241-page PDF; not read cover to cover.",
+    "limitations": "Historical technical examples are not present-day performance claims. Functional success does not alone identify the generating mechanism."
+  },
+  {
+    "id": "DSR-S02",
+    "record_locator": "scientific/dsr/sources.json#/sources/1",
+    "title": "Dilemmas in a General Theory of Planning",
+    "authors": "Rittel, Horst W. J.; Webber, Melvin M.",
+    "version": "1973",
+    "url": "https://urbanpolicy.net/wp-content/uploads/2015/06/Rittel-Webber_1973_DilemmasInAGeneralTheoryOfPlanning.pdf",
+    "access": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+    "inspected": "Primary text reproduced by retyping: introduction and §§II–III, printed pp.155–162, especially problem formulation and stopping. Not a verified facsimile.",
+    "limitations": "The argument concerns open societal planning. It does not imply every bounded technical question lacks a determinate answer."
+  },
+  {
+    "id": "DSR-S03",
+    "record_locator": "scientific/dsr/sources.json#/sources/2",
+    "title": "Designing as Reflective Conversation with the Materials of a Design Situation",
+    "authors": "Schön, Donald A.",
+    "version": "1992",
+    "url": "https://creativetech.mat.ucsb.edu/readings/Schon1992_Article_DesigningAsReflectiveConversat.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.131–132 and 138–143: framing, design worlds, prototypes, games and functional/phenomenological equivalence.",
+    "limitations": "Interpretive examples do not estimate an instructional effect. Same-titled Knowledge-Based Systems version was not substituted for this version."
+  },
+  {
+    "id": "DSR-S04",
+    "record_locator": "scientific/dsr/sources.json#/sources/3",
+    "title": "Creativity in the Design Process: Co-evolution of Problem–Solution",
+    "authors": "Dorst, Kees; Cross, Nigel",
+    "version": "2001",
+    "url": "https://oro.open.ac.uk/3278/1/Creativity_-_coevolution.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Author manuscript pp.1–5,7–15: task/method, ratings, §2 framing, §§3–5 co-evolution and references.",
+    "limitations": "Small domain-specific protocol study with expert judgments; no randomized test that prescribing co-evolution improves design. Explicitly uses Maher et al.'s model and Schön 1983."
+  },
+  {
+    "id": "DSR-S05",
+    "record_locator": "scientific/dsr/sources.json#/sources/4",
+    "title": "Design and Natural Science Research on Information Technology",
+    "authors": "March, Salvatore T.; Smith, Gerald F.",
+    "version": "1995",
+    "url": "https://www.academia.edu/502914/Design_and_natural_science_research_on_information_technology",
+    "access": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+    "inspected": "Original article reproduced with noisy two-column extraction. Introduction and framework §§2–3.1, printed pp.251–256; artifact/activity distinction.",
+    "limitations": "A taxonomy organizes claims; it does not itself establish utility, causal explanation or completeness for all design traditions."
+  },
+  {
+    "id": "DSR-S06",
+    "record_locator": "scientific/dsr/sources.json#/sources/5",
+    "title": "Design Science in Information Systems Research",
+    "authors": "Hevner, Alan R.; March, Salvatore T.; Park, Jinsoo; Ram, Sudha",
+    "version": "2004",
+    "url": "https://ailab-ua.github.io/courses/MIS611D/hevner-2004-design_science_in_is_research.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.75–78,82–83,85–86,88–90: scope, artifact definition, evaluation table, knowledge contribution and search.",
+    "limitations": "Three exemplars illustrate the method; they do not independently prove that compliance causes better research. Iteration already occurs here, so a universal waterfall caricature is inaccurate."
+  },
+  {
+    "id": "DSR-S07",
+    "record_locator": "scientific/dsr/sources.json#/sources/6",
+    "title": "Building an Information System Design Theory for Vigilant EIS",
+    "authors": "Walls, Joseph G.; Widmeyer, George R.; El Sawy, Omar A.",
+    "version": "1992",
+    "url": "https://pubsonline.informs.org/doi/abs/10.1287/isre.3.1.36",
+    "access": "PRIMARY_ABSTRACT_ONLY",
+    "inspected": "Publisher abstract and metadata. Requested PDF/full text route returned abstract; detailed original components not directly inspected.",
+    "limitations": "Component-level reconstruction is attributed to Gregor–Jones and Iivari's inspected accounts, not claimed as a full reading of Walls et al."
+  },
+  {
+    "id": "DSR-S08",
+    "record_locator": "scientific/dsr/sources.json#/sources/7",
+    "title": "The Anatomy of a Design Theory",
+    "authors": "Gregor, Shirley; Jones, David",
+    "version": "2007",
+    "url": "https://www.academia.edu/4857261/The_Anatomy_of_a_Design_Theory",
+    "access": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+    "inspected": "Printed title, pp.312–313,317–322: traditions, critique of Walls structure, theory ontology, eight components/Table 2.",
+    "limitations": "Printed article establishes author order/date. AIS landing variants disagree on year/order/article numbering; printed May 2007 Gregor–Jones identity retained. A proposed anatomy is not empirical validation of every theory."
+  },
+  {
+    "id": "DSR-S09",
+    "record_locator": "scientific/dsr/sources.json#/sources/8",
+    "title": "A Design Science Research Methodology for Information Systems Research",
+    "authors": "Peffers, Ken; Tuunanen, Tuure; Rothenberger, Marcus A.; Chatterjee, Samir",
+    "version": "2007/2008",
+    "url": "https://wise.vub.ac.be/sites/default/files/thesis_info/Design_Science_Research_Methodology_2008.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Author manuscript title/intro and manuscript pp.11–15 (PDF pp.14–18): six activities, iterations and multiple entry points.",
+    "limitations": "Manuscript title gives 45–78; publisher gives 45–77, retained. Retrospective consistency across examples is not causal evidence for method efficacy."
+  },
+  {
+    "id": "DSR-S10",
+    "record_locator": "scientific/dsr/sources.json#/sources/9",
+    "title": "Action Design Research",
+    "authors": "Sein, Maung K.; Henfridsson, Ola; Purao, Sandeep; Rossi, Matti; Lindgren, Rikard",
+    "version": "2011",
+    "url": "https://phd.moodle.aau.dk/pluginfile.php/9122/mod_folder/content/0/SeinHenfridson-etal2011.pdf?forcedownload=1",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.37–42, selected formalization of learning and conclusion pp.44–45,51: ensemble, reciprocal shaping, BIE, generalized outcomes.",
+    "limitations": "Case/method evidence does not isolate artifact effects from cointerventions. A published p.41 figure erratum was discovered but inaccessible; no diagram arrows from the original figure are reproduced here."
+  },
+  {
+    "id": "DSR-S11",
+    "record_locator": "scientific/dsr/sources.json#/sources/10",
+    "title": "FEDS: A Framework for Evaluation in Design Science Research",
+    "authors": "Venable, John; Pries-Heje, Jan; Baskerville, Richard",
+    "version": "2016 (online 2014)",
+    "url": "https://link.springer.com/article/10.1057/ejis.2014.36",
+    "access": "SELECTED_PRIMARY_FULL_HTML",
+    "inspected": "Introduction, evaluation literature and framework dimensions, strategies/process; Site-Storming study; discussion/conclusion/limitations.",
+    "limitations": "Small evaluation base acknowledged by authors. Ex ante/ex post timing is not synonymous with formative/summative purpose; framework diagrams do not impose mandatory episode counts."
+  },
+  {
+    "id": "DSR-S12",
+    "record_locator": "scientific/dsr/sources.json#/sources/11",
+    "title": "Positioning and Presenting Design Science Research for Maximum Impact",
+    "authors": "Gregor, Shirley; Hevner, Alan R.",
+    "version": "2013",
+    "url": "https://ailab-ua.github.io/courses/MIS611D/gregor-2013-positioning-presenting-design-science-research.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.337–341,343–344,347: competing camps, abstraction, problem/solution maturity and contribution quadrants, exaptation and routine design.",
+    "limitations": "The categories do not establish novelty by label. Illustrated article classifications are interpretive, not an outcome experiment. Broad 'nascent theory' terminology is criticized by Iivari."
+  },
+  {
+    "id": "DSR-S13",
+    "record_locator": "scientific/dsr/sources.json#/sources/12",
+    "title": "A Paradigmatic Analysis of Information Systems As a Design Science",
+    "authors": "Iivari, Juhani",
+    "version": "2007",
+    "url": "https://aisel.aisnet.org/sjis/vol19/iss2/5/",
+    "access": "PRIMARY_ABSTRACT_ONLY",
+    "inspected": "Official abstract and metadata only; download unsuccessful.",
+    "limitations": "Detailed twelve-thesis reconstruction was not performed from an unavailable full text."
+  },
+  {
+    "id": "DSR-S14",
+    "record_locator": "scientific/dsr/sources.json#/sources/13",
+    "title": "A Three Cycle View of Design Science Research",
+    "authors": "Hevner, Alan R.",
+    "version": "2007",
+    "url": "https://info319.wiki.uib.no/images/f/f8/Hevner2007-ThreeCycleView-SJIS.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.87–89: reply to Iivari, relevance/rigor/design cycles and opportunity-driven work; later page request failed.",
+    "limitations": "Commentary organizes a research view; it is not a validated causal process model."
+  },
+  {
+    "id": "DSR-S15",
+    "record_locator": "scientific/dsr/sources.json#/sources/14",
+    "title": "Editorial: A Critical Look at Theories in Design Science Research",
+    "authors": "Iivari, Juhani",
+    "version": "2020",
+    "url": "https://oulurepo.oulu.fi/server/api/core/bitstreams/10ad930e-6160-4433-a703-92bdeaad663c/content",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Printed pp.502–506: purpose, theory fetish critique, specific design knowledge, competing theory formulations and interpretation of Walls/Gregor.",
+    "limitations": "Editorial argument is a substantive rival position, not empirical disproof of all design theories. It explicitly retains a role for strong theories."
+  },
+  {
+    "id": "DSR-S16",
+    "record_locator": "scientific/dsr/sources.json#/sources/15",
+    "title": "Engaged Problem Formulation in IS Research",
+    "authors": "Nielsen, Peter Axel; Persson, John Stouby",
+    "version": "2016",
+    "url": "https://people.cs.aau.dk/~john/papers/Nielsen_%26_Persson_2016_-_Engaged%20Problem%20Formulation%20in%20IS%20Research.pdf",
+    "access": "SELECTED_PRIMARY_TEXT",
+    "inspected": "Introduction and printed pp.728–731: municipal engagement, evolving scopes and boundary objects; authors' localized conclusion.",
+    "limitations": "Case-specific explanatory account, not a general treatment effect for engagement or visualization."
+  },
+  {
+    "id": "DSR-S17",
+    "record_locator": "scientific/dsr/sources.json#/sources/16",
+    "title": "Management Research Based on the Paradigm of the Design Sciences: The Quest for Field-Tested and Grounded Technological Rules",
+    "authors": "van Aken, Joan E.",
+    "version": "2004",
+    "url": "https://www.academia.edu/13079215/Management_Research_Based_on_the_Paradigm_of_the_Design_Sciences_The_Quest_for_Field_Tested_and_Grounded_Technological_Rules",
+    "access": "SELECTED_PRIMARY_TEXT_REPRODUCTION",
+    "inspected": "Publisher abstract first; original text later recovered, printed pp.219–222,225–230,232–239: prescriptions, heuristic exemplars, context, beta testing, mechanisms and objections.",
+    "limitations": "Analogy-driven methodological proposal, not general proof of management benefit. A favorable assumption about managerial and wider stakeholder interests needs scrutiny in contested settings."
+  },
+  {
+    "id": "DSR-S18",
+    "record_locator": "scientific/dsr/sources.json#/sources/17",
+    "title": "Transparency in Design Science Research",
+    "authors": "Hevner, Alan; Parsons, Jeffrey; Brendel, Alfred Benedikt; Lukyanenko, Roman; Tiefenbeck, Verena; Tremblay, Monica Chiarini; vom Brocke, Jan",
+    "version": "2024",
+    "url": "https://www.researchgate.net/publication/380220169_Transparency_in_design_science_research",
+    "access": "SELECTED_PRIMARY_TEXT_AUTHOR_UPLOAD",
+    "inspected": "Author-uploaded corrected proof: introduction, §3 framework, §4 risks/costs including retrospective overlay and unique instantiations, conclusion/future research. Publisher identity verified.",
+    "limitations": "Commentary explicitly calls for empirical study and regards detailed universal checklists as premature. Transparency does not entail validity or successful transfer."
+  },
+  {
+    "id": "DSR-S19",
+    "record_locator": "scientific/dsr/sources.json#/sources/18",
+    "title": "MEDS: Methodology for Evaluation in Design Science",
+    "authors": "Baskerville, Richard; Pries-Heje, Jan; Venable, John",
+    "version": "2026",
+    "url": "https://forskning.ruc.dk/en/publications/meds-methodology-for-evaluation-in-design-science/",
+    "access": "PRIMARY_ABSTRACT_AND_INDEXED_PASSAGES",
+    "inspected": "Institutional primary abstract/metadata; indexed publisher excerpts on criteria prioritization, short-scoping and early planning. Full repository PDF and publisher requests failed.",
+    "limitations": "Full methods/results inaccessible. No claim of demonstrated comparative savings. Indexed variants disagree on expansion of MuSCoW's W; no definitive expansion used."
+  },
+  {
+    "id": "DSR-S20",
+    "record_locator": "scientific/dsr/sources.json#/sources/19",
+    "title": "Toward an Artifact That Designs Itself: Generative Design Science Research Approach",
+    "authors": "Verma, Dhruv; Terziyan, Vagan; Tuunanen, Tuure; Shukla, Amit K.",
+    "version": "2026",
+    "url": "https://link.springer.com/article/10.1007/s43681-025-00965-5",
+    "access": "SELECTED_PRIMARY_FULL_HTML",
+    "inspected": "Abstract, §1 method scope, selected echelon walkthrough and §5/data availability. No datasets generated or analyzed per explicit statement.",
+    "limitations": "Conceptual walkthrough supplies no actual self-improvement trial. Broad assurances in discussion exceed what that demonstration can establish; no regulatory-compliance claim is imported."
+  },
+  {
+    "id": "VIS-S01",
+    "record_locator": "scientific/vis/sources.json#/0",
+    "title": "Semiology of Graphics: Diagrams, Networks, Maps",
+    "authors": [
+      "Jacques Bertin"
+    ],
+    "version": "English translation by William J. Berg, University of Wisconsin Press; selected excerpt, file name includes 2016",
+    "url": "https://digitalsocietyschool.org/wp/wp-content/uploads/2020/09/Bertin_Semiology_of_Graphics_Excerpt_2016.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Title/copyright; printed pp.42–43 (scope and eight variables), pp.64–65 (associativity), pp.71–75 (size/value), color and shape passages in excerpt",
+    "limitations": "Not a full reading of the 1967 French original or the complete English book; empirical universalization of its perceptual rules is not asserted."
+  },
+  {
+    "id": "VIS-S02",
+    "record_locator": "scientific/vis/sources.json#/1",
+    "title": "Graphs in Statistical Analysis",
+    "authors": [
+      "F. J. Anscombe"
+    ],
+    "version": "The American Statistician 27(1),17–21",
+    "url": "https://www.sjsu.edu/faculty/gerstman/StatPrimer/anscombe1973.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–3, including original four-dataset construction in section 3",
+    "limitations": "Constructed demonstration, not a universal superiority theorem for graphics; a table or diagnostic numerical statistic can reveal the same discrepancy."
+  },
+  {
+    "id": "VIS-S03",
+    "record_locator": "scientific/vis/sources.json#/2",
+    "title": "Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods",
+    "authors": [
+      "William S. Cleveland",
+      "Robert McGill"
+    ],
+    "version": "JASA 79(387),531–554",
+    "url": "https://faculty.washington.edu/aragon/classes/hcde511/s12/readings/cleveland84.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–3 (scope and task ordering); section 4 experiment discussion; section 5.4 overlap limitation",
+    "limitations": "Authors explicitly limit theory to part of graph comprehension; do not generalize task ordering to every goal, reader or display."
+  },
+  {
+    "id": "VIS-S04",
+    "record_locator": "scientific/vis/sources.json#/3",
+    "title": "Why a Diagram is (Sometimes) Worth Ten Thousand Words",
+    "authors": [
+      "Jill H. Larkin",
+      "Herbert A. Simon"
+    ],
+    "version": "Cognitive Science 11; inspected scan pp.65–99",
+    "url": "https://mechanism.ucsd.edu/bill/teaching/F12/cs200/Readings/larkin.whyadiagramissometimesworth.1987.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Opening definition and sections 1.1–1.2; geometry/free-body discussion; section 5 conclusion",
+    "limitations": "Computational account with illustrative problems; assumptions about easy human perceptual operators do not establish VLM capabilities. Some publisher metadata gives pp.65–100; scan ends at 99."
+  },
+  {
+    "id": "VIS-S05",
+    "record_locator": "scientific/vis/sources.json#/4",
+    "title": "Automating the Design of Graphical Presentations of Relational Information",
+    "authors": [
+      "Jock Mackinlay"
+    ],
+    "version": "TOG 5(2),110–141; inspected SIGGRAPH 1987 tutorial republication in PARC archive",
+    "url": "https://xeroxparcarchive.computerhistory.org/indigo/imaging/documentationgraphicscourse/.automatedIdesign.tioga!7.html",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 5 expressiveness, 6 conjectural effectiveness, and 7 composition including Figure 19 course prerequisite/schedule conflict",
+    "limitations": "Two-dimensional static relational presentations; some mathematical glyphs in archival HTML are corrupt, so no exact theorem/proof is reproduced."
+  },
+  {
+    "id": "VIS-S06",
+    "record_locator": "scientific/vis/sources.json#/5",
+    "title": "The Eyes Have It: A Task by Data Type Taxonomy for Information Visualizations",
+    "authors": [
+      "Ben Shneiderman"
+    ],
+    "version": "IEEE Symposium on Visual Languages,336–343",
+    "url": "https://www.cs.umd.edu/~ben/papers/Shneiderman1996eyes.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–2 and task taxonomy, especially history/extract and known-item counterexample",
+    "limitations": "The paper calls its mantra a starting point; a named city can be found more easily in an alphabetical list than a map."
+  },
+  {
+    "id": "VIS-S07",
+    "record_locator": "scientific/vis/sources.json#/6",
+    "title": "The Sensemaking Process and Leverage Points for Analyst Technology as Identified Through Cognitive Task Analysis",
+    "authors": [
+      "Peter Pirolli",
+      "Stuart Card"
+    ],
+    "version": "International Conference on Intelligence Analysis; inspected camera-ready paper",
+    "url": "https://andymatuschak.org/files/papers/Pirolli%2C%20Card%20-%202005%20-%20The%20sensemaking%20process%20and%20leverage%20points%20for%20analyst%20technology%20as.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 2.1–2.2 and foraging/sensemaking/disconfirming-evidence discussion",
+    "limitations": "Descriptive task-analysis model for human intelligence analysts; not a proven universal cognitive pipeline or autonomous-agent result."
+  },
+  {
+    "id": "VIS-S08",
+    "record_locator": "scientific/vis/sources.json#/7",
+    "title": "A Nested Model for Visualization Design and Validation",
+    "authors": [
+      "Tamara Munzner"
+    ],
+    "version": "IEEE TVCG 15(6),921–928; author PDF",
+    "url": "https://www.cs.ubc.ca/labs/imager/tr/2009/NestedModel/NestedModel.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–3, especially 2.2–2.5 and threats/validation distinction",
+    "limitations": "A methodological diagnostic model, not controlled evidence that following a prescribed sequence improves every project."
+  },
+  {
+    "id": "VIS-S09",
+    "record_locator": "scientific/vis/sources.json#/8",
+    "title": "A Multi-Level Typology of Abstract Visualization Tasks",
+    "authors": [
+      "Matthew Brehmer",
+      "Tamara Munzner"
+    ],
+    "version": "IEEE TVCG 19(12),2376–2385; corrected author copy, author page notes minor typo corrections 2014",
+    "url": "https://www.cs.ubc.ca/labs/imager/tr/2013/MultiLevelTaskTypology/brehmer_infovis13-corrections.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3.1–3.4, section 4 case-study description and section 6 discussion",
+    "limitations": "Authors acknowledge limits of reductionist task decomposition; the typology is not an exhaustive theory of sensemaking."
+  },
+  {
+    "id": "VIS-S10",
+    "record_locator": "scientific/vis/sources.json#/9",
+    "title": "Crowdsourcing Graphical Perception: Using Mechanical Turk to Assess Visualization Design",
+    "authors": [
+      "Jeffrey Heer",
+      "Michael Bostock"
+    ],
+    "version": "CHI,203–212; author PDF",
+    "url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Experiment descriptions, response-time limitations p.8, conclusion p.10",
+    "limitations": "Timing and environmental control are weak; no blanket validation of web studies, accessibility, or field performance."
+  },
+  {
+    "id": "VIS-S11",
+    "record_locator": "scientific/vis/sources.json#/10",
+    "title": "Interactive Dynamics for Visual Analysis",
+    "authors": [
+      "Jeffrey Heer",
+      "Ben Shneiderman"
+    ],
+    "version": "Communications of the ACM 55(4),45–54; printed DOI in author PDF",
+    "url": "https://idl.cs.washington.edu/files/2012-InteractiveDynamics-CACM.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Taxonomy and Process and Provenance section",
+    "limitations": "Taxonomy/guidance is not a causal efficacy trial. Author-site BibTeX instead gives 10.1145/2133416.2146416; retain printed CACM identity, likely related Queue record, but DOI endpoints were unavailable."
+  },
+  {
+    "id": "VIS-S12",
+    "record_locator": "scientific/vis/sources.json#/11",
+    "title": "A Framework of Interaction Costs in Information Visualization",
+    "authors": [
+      "Heidi Lam"
+    ],
+    "version": "IEEE TVCG 14(6),1149–1156",
+    "url": "https://citeseerx.ist.psu.edu/document?doi=43af1431a618792f2637e4b8009a488f39e01c8e&repid=rep1&type=pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3–5 and limitations/conclusion pp.1155–1156",
+    "limitations": "Qualitative analysis of reported difficulties; paper explicitly disclaims deriving prevalence/severity estimates. Its Norman import is acknowledged, not a new primary lineage."
+  },
+  {
+    "id": "VIS-S13",
+    "record_locator": "scientific/vis/sources.json#/12",
+    "title": "Toward Measuring Visualization Insight",
+    "authors": [
+      "Chris North"
+    ],
+    "version": "IEEE Computer Graphics and Applications 26(3),6–9",
+    "url": "https://www.ifs.tuwien.ac.at/~mlanzenberger/teaching/ps/ws08/stuff/cga06-insight.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Defining insight and evaluation discussion",
+    "limitations": "Methodological viewpoint; insight needs an explicit assessment protocol and is not automatically correctness or decision utility."
+  },
+  {
+    "id": "VIS-S14",
+    "record_locator": "scientific/vis/sources.json#/13",
+    "title": "Empirical Studies in Information Visualization: Seven Scenarios",
+    "authors": [
+      "Heidi Lam",
+      "Enrico Bertini",
+      "Petra Isenberg",
+      "Catherine Plaisant",
+      "Sheelagh Carpendale"
+    ],
+    "version": "IEEE TVCG 18(9),1520–1536; author manuscript labelled JOURNAL SUBMISSION",
+    "url": "https://petra.isenberg.cc/publications/papers/Lam_2012_ESI.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Introduction, section 5 derivation, section 6 scenario definitions, discussion",
+    "limitations": "Review-derived scenarios rather than experimental proof of any one evaluation method."
+  },
+  {
+    "id": "VIS-S15",
+    "record_locator": "scientific/vis/sources.json#/14",
+    "title": "Hypothetical Outcome Plots Outperform Error Bars and Violin Plots for Inferences about Reliability of Variable Ordering",
+    "authors": [
+      "Jessica Hullman",
+      "Paul Resnick",
+      "Eytan Adar"
+    ],
+    "version": "PLOS ONE 10(11),e0142444",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0142444",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 2,3 (methods and tasks),6 (sampling/limitations),7",
+    "limitations": "US MTurk sample, finite-view sampling and mental integration cost; most univariate questions did not show the same advantage."
+  },
+  {
+    "id": "VIS-S16",
+    "record_locator": "scientific/vis/sources.json#/15",
+    "title": "Why Authors Don't Visualize Uncertainty",
+    "authors": [
+      "Jessica Hullman"
+    ],
+    "version": "IEEE TVCG 26(1); author preprint with placeholder DOI, publication metadata also inspected",
+    "url": "https://mucollective.northwestern.edu/files/2019-Value%20of%20Uncertainty-VIS.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Introduction; section 3 survey/interview methods; rhetorical-model account",
+    "limitations": "Convenience sample of 90 authors and 13 selected influential designers; causal effects of particular uncertainty displays are not identified."
+  },
+  {
+    "id": "VIS-S17",
+    "record_locator": "scientific/vis/sources.json#/16",
+    "title": "Visualization Rhetoric: Framing Effects in Narrative Visualization",
+    "authors": [
+      "Jessica Hullman",
+      "Nicholas Diakopoulos"
+    ],
+    "version": "IEEE TVCG 17(12),2231 onward; inspected published PDF",
+    "url": "https://vis.csail.mit.edu/classes/6.859/readings/pdfs/Hullman-VisualizationRhetoric.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–3; data/representation/annotation/interactivity layers and contextual interpretation",
+    "limitations": "Qualitative rhetorical framework and case analyses; not a universal estimate of framing effect size."
+  },
+  {
+    "id": "VIS-S18",
+    "record_locator": "scientific/vis/sources.json#/17",
+    "title": "How Deceptive are Deceptive Visualizations?: An Empirical Analysis of Common Distortion Techniques",
+    "authors": [
+      "Anshul Vikram Pandey",
+      "Katharina Rall",
+      "Margaret L. Satterthwaite",
+      "Oded Nov",
+      "Enrico Bertini"
+    ],
+    "version": "CHI paper, inspected NYU working-paper cover + paper PDF",
+    "url": "https://cs.rpi.edu/~cutler/classes/visualization/S24/papers/2015_Pandey_Deceptive_Visualization.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Message-level distinctions; Study Rationale and Methods; final study and results",
+    "limitations": "330 recruited US MTurk participants, attention filtering, particular messages/chart types. Does not make every nonzero axis or aspect-ratio choice deceptive."
+  },
+  {
+    "id": "VIS-S19",
+    "record_locator": "scientific/vis/sources.json#/18",
+    "title": "The Rational Agent Benchmark for Data Visualization",
+    "authors": [
+      "Yifan Wu",
+      "Ziyang Guo",
+      "Michalis Mamakos",
+      "Jason Hartline",
+      "Jessica Hullman"
+    ],
+    "version": "arXiv:2304.03432v5 (17 Aug 2023); TVCG 30(1),338–347 DOI confirmed by IEEE VIS",
+    "url": "https://arxiv.org/html/2304.03432v5",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3.1–3.6 formal framework; section 4.2 bus example; section 5.1 limitations",
+    "limitations": "Requires specified state/prior/signal/action/payoff. Idealized full extraction (including unlimited HOP viewing) is not a bounded human or model performance guarantee. arXiv author metadata spells Michails; paper/IEEE spell Michalis."
+  },
+  {
+    "id": "VIS-S20",
+    "record_locator": "scientific/vis/sources.json#/19",
+    "title": "Accessible Visualization via Natural Language Descriptions: A Four-Level Model of Semantic Content",
+    "authors": [
+      "Alan Lundgard",
+      "Arvind Satyanarayan"
+    ],
+    "version": "IEEE TVCG 28(1),1073–1083; author HTML",
+    "url": "https://vis.csail.mit.edu/pubs/vis-text-model/",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 4–6, especially study questions/recruitment and semantic-content findings",
+    "limitations": "Preference/ranking evidence for 30 blind and 90 sighted readers, not performance equivalence. Curated descriptions and differing participant recruitment/exposure constrain transfer."
+  },
+  {
+    "id": "VIS-S21",
+    "record_locator": "scientific/vis/sources.json#/20",
+    "title": "Rich Screen Reader Experiences for Accessible Data Visualization",
+    "authors": [
+      "Jonathan Zong",
+      "Crystal Lee",
+      "Alan Lundgard",
+      "JiWoong Jang",
+      "Daniel Hajas",
+      "Arvind Satyanarayan"
+    ],
+    "version": "Computer Graphics Forum (EuroVis); author accessible HTML",
+    "url": "https://vis.csail.mit.edu/pubs/rich-screen-reader-vis-experiences/",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3,5,6; co-design, study procedure, quantitative/qualitative findings and limits",
+    "limitations": "13 participants, cooperative interpretation, fixed prototype order and different datasets; multi-view harder to use than table, no general superiority inferred."
+  },
+  {
+    "id": "VIS-S22",
+    "record_locator": "scientific/vis/sources.json#/21",
+    "title": "CharXiv: Charting Gaps in Realistic Chart Understanding in Multimodal LLMs",
+    "authors": [
+      "Zirui Wang",
+      "Mengzhou Xia",
+      "Luxi He",
+      "Howard Chen",
+      "Yitao Liu",
+      "Richard Zhu",
+      "Kaiqu Liang",
+      "Xindi Wu",
+      "Haotian Liu",
+      "Sadhika Malladi",
+      "Alexis Chevalier",
+      "Sanjeev Arora",
+      "Danqi Chen"
+    ],
+    "version": "arXiv:2406.18521v1; NeurIPS 2024 project page",
+    "url": "https://arxiv.org/abs/2406.18521",
+    "access": "PRIMARY_ABSTRACT",
+    "inspected": "Primary abstract and project-page benchmark description only; PDF and HTML attempts inaccessible",
+    "limitations": "No detailed method/score inference or current ranking supported from this access; reported 2024 model scores are not December 2026 frontier estimates."
+  },
+  {
+    "id": "VIS-S23",
+    "record_locator": "scientific/vis/sources.json#/22",
+    "title": "The Perils of Chart Deception: How Misleading Visualizations Affect Vision-Language Models",
+    "authors": [
+      "Ridwan Mahbub",
+      "Mohammed Saidul Islam",
+      "Md Tahmid Rahman Laskar",
+      "Mizanur Rahman",
+      "Mir Tafseer Nayeem",
+      "Enamul Hoque"
+    ],
+    "version": "arXiv:2508.09716; retrieved primary text",
+    "url": "https://arxiv.org/abs/2508.09716",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 2.1–2.4 methodology; results framing",
+    "limitations": "Original criterion counts response change as being misled; change alone does not identify deterioration relative to truth. Single-condition generations and ordinal response magnitude are not causal proof of universal error."
+  },
+  {
+    "id": "VIS-S24",
+    "record_locator": "scientific/vis/sources.json#/23",
+    "title": "Chart Deception in Vision-Language Models: From Vulnerability to Mitigation",
+    "authors": [
+      "Ridwan Mahbub",
+      "Mohammed Saidul Islam",
+      "Md Tahmid Rahman Laskar",
+      "Mizanur Rahman",
+      "Mir Tafseer Nayeem",
+      "Enamul Hoque"
+    ],
+    "version": "arXiv:2607.22600; retrieved text; search metadata anomalously says 12 June 2026",
+    "url": "https://arxiv.org/abs/2607.22600",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections III methodology/paired comparison; VI limitations; structured-extraction mitigation description",
+    "limitations": "Synthetic charts from real data, design deception only; extraction can propagate errors. Same team and ChartQA ancestry as 2025 work: not an independent replication. Date anomaly precludes a more precise chronology without reacquisition."
+  },
+  {
+    "id": "VIS-S25",
+    "record_locator": "scientific/vis/sources.json#/24",
+    "title": "When Visuals Aren't the Problem: Evaluating Vision-Language Models on Misleading Data Visualizations",
+    "authors": [
+      "Harsh Nishant Lalai",
+      "Raj Sanjay Shah",
+      "Hanspeter Pfister",
+      "Sashank Varma",
+      "Grace Guo"
+    ],
+    "version": "arXiv:2603.22368; primary abstract retrieved; full-text routes inaccessible",
+    "url": "https://arxiv.org/abs/2603.22368",
+    "access": "PRIMARY_ABSTRACT",
+    "inspected": "Primary abstract only",
+    "limitations": "No effect sizes, population-wide claims or method adequacy conclusions from abstract-only access. Full text needed before adopting its benchmark or results as strong premises."
+  },
+  {
+    "id": "VIS-S26",
+    "record_locator": "scientific/vis/sources.json#/25",
+    "title": "Benthic: Perceptually Congruent Structures for Accessible Charts and Diagrams",
+    "authors": [
+      "Catherine Mei",
+      "Josh Pollock",
+      "Daniel Hajas",
+      "Jonathan Zong",
+      "Arvind Satyanarayan"
+    ],
+    "version": "ASSETS 2025 author-hosted publication PDF, 17 pages",
+    "url": "https://vis.csail.mit.edu/pubs/benthic.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 1–2; 4–5 representation; 6.1 study procedure, 6.4.2–6.4.5 findings; 7.1–7.3 barriers/spatial limits; bibliography [4], [18]",
+    "limitations": "Exploratory guided cooperative study with 15 blind participants, not a controlled task-accuracy superiority test. Study uses selected diagram structures; onboarding and creation cost remain. Shares MIT authors/frameworks with earlier accessible studies."
+  },
+  {
+    "id": "VIS-S27",
+    "record_locator": "scientific/vis/sources.json#/26",
+    "title": "ChartHal: A Fine-grained Framework Evaluating Hallucination of Large Vision Language Models in Chart Understanding",
+    "authors": [
+      "Xingqi Wang",
+      "Yiming Cui",
+      "Xin Yao",
+      "Shijin Wang",
+      "Guoping Hu",
+      "Xiaoyu Qin"
+    ],
+    "version": "Findings of IJCNLP-AACL 2026, 1779–1796; publisher PDF",
+    "url": "https://aclanthology.org/2026.findings-aacl.88.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3.2–4.2; limitations; Appendix B.1–B.2 construction/scoring and C.1 inference/judge setup",
+    "limitations": "Scientific charts sampled from CharXiv; generated questions human-edited; GPT-4o judge and category-specific criteria. One response per question, heterogeneous decoding controls. Open-ended score includes uncertainty/plausibility, not factual correctness alone. No current-model leaderboard inference here."
+  },
+  {
+    "id": "VIS-S28",
+    "record_locator": "scientific/vis/sources.json#/27",
+    "title": "Do Large Language Models Understand Data Visualization Principles?",
+    "authors": [
+      "Martín Sinnona",
+      "Valentín Bonás",
+      "Viviana Siless",
+      "Emmanuel Iarussi"
+    ],
+    "version": "arXiv:2602.20084v1 primary HTML preprint",
+    "url": "https://arxiv.org/html/2602.20084v1",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3, 4 setup, 5.1–5.2 image+specification comparison, 6.1 repair metrics; Appendix 9.3 natural-language principles",
+    "limitations": "Ground truth is selected Draco ASP constraints; passing formal design rules does not establish a correct domain abstraction or useful human decision. Image condition also receives full specifications, so not image-only visual reasoning. Researcher critique: targeted repair is told the violated rule, unlike detection; apparent asymmetry is not equal-information proof of superior general capability."
+  },
+  {
+    "id": "VIS-S29",
+    "record_locator": "scientific/vis/sources.json#/28",
+    "title": "When Charts Deceive Web Agents: A Paired Benchmark for Misleading Visualization-Grounded Tasks",
+    "authors": [
+      "Yisheng Li",
+      "Dongming Han",
+      "Hongkun Pan",
+      "Bingcheng Mao",
+      "Zijian Wang",
+      "Yunlong Mao",
+      "Wei Tong",
+      "Sheng Zhong"
+    ],
+    "version": "Findings of EMNLP 2026, 42466–42484, publisher PDF; related arXiv:2610.12823",
+    "url": "https://aclanthology.org/2026.findings-emnlp.1993.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Sections 3.1–3.5 evidence/task construction; 4.1–4.2 paired metrics; 5.1–5.2 setup/results; 5 policy-system comparison; limitations/ethics",
+    "limitations": "Synthetic dashboard workflows, predetermined action branches and runner protocol limit transfer to live organizations. Evidence units reuse MisleadingChartQA and VisDeception. Trace instability is an instrument, not a measured mental confidence state. Metadata abstract says eleven models; PDF says thirteen; use exact PDF and do not silently conflate. arXiv abs/html were inaccessible; publisher route recovered primary full text."
+  },
+  {
+    "id": "VIS-S30",
+    "record_locator": "scientific/vis/sources.json#/29",
+    "title": "Reading a Graph Is Like Reading a Paragraph",
+    "authors": [
+      "Tal Boger",
+      "Steven Franconeri"
+    ],
+    "version": "Journal of Experimental Psychology: General 153(7),1699–1704; author-hosted publication PDF",
+    "url": "https://talboger.github.io/files/Boger_Franconeri_JEPG_2024.pdf#page=1",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "Introduction; method/participants/design, results and exploratory distinction, Constraints on Generality; selected six-page article text",
+    "limitations": "U.S. Prolific adults, 15-second viewing, selected familiar vignettes and attention exclusions; not a universal capacity constant or text-versus-chart performance test. Three preregistered vignettes and one exploratory vignette distinguished. Followed from Benthic reference [4]."
+  },
+  {
+    "id": "KM-S01",
+    "record_locator": "scientific/km/sources.json#/sources/0",
+    "title": "Organizational Memory",
+    "authors": [
+      "James P. Walsh",
+      "Gerardo Rivera Ungson"
+    ],
+    "version": "Version of record; university-hosted scan of the article",
+    "url": "https://journals.aom.org/doi/10.5465/AMR.1991.4278992",
+    "access": "Publisher abstract and indexed original p.61 inspected. Two scanned PDFs opened but OCR unusable; screenshot tool yielded text placeholders, not readable images. Parent separately recovered indexed original p81; reader identity retained.",
+    "inspected": [
+      "Abstract",
+      "p.61: definitions, retention structure/content, acquisition/retrieval and current decision relevance",
+      "p81: construct validity, process measurement and consequences, inspected by parent investigator via indexed original text"
+    ],
+    "limitations": "No claim that the whole article was read; no empirical demonstration of improved decisions. Specific retention-bin detail is not used as directly inspected evidence."
+  },
+  {
+    "id": "KM-S02",
+    "record_locator": "scientific/km/sources.json#/sources/1",
+    "title": "A Dynamic Theory of Organizational Knowledge Creation",
+    "authors": [
+      "Ikujiro Nonaka"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://www.uky.edu/~gmswan3/575/Nonaka_1994.pdf",
+    "access": "Full-text source received; selected substantive sections inspected.",
+    "inspected": [
+      "pp.14–19: introduction, §2.1–2.4, tacit/explicit and ontological dimensions, shared experience, conversion modes"
+    ],
+    "limitations": "Illustrative evidence does not isolate conversion from alternative explanations. The theory itself must not be reduced to document-only extraction."
+  },
+  {
+    "id": "KM-S03",
+    "record_locator": "scientific/km/sources.json#/sources/2",
+    "title": "Tacit Knowing: Its Bearing on Some Problems of Philosophy",
+    "authors": [
+      "Michael Polanyi"
+    ],
+    "version": "University-hosted transcription of original article",
+    "url": "https://faculty.uml.edu/rinnis/45.301%20Ways%20of%20Knowing/Tacit%20Knowing.htm",
+    "access": "Indexed primary text inspected; direct open failed.",
+    "inspected": [
+      "Part I: Recapitulation, subsidiary/focal integration and skilled performance",
+      "Selected later passages on incomplete formalization and the application of mathematical representations"
+    ],
+    "limitations": "Not an agent experiment or an empirical impossibility theorem about all computational representation. Exact journal page locations beyond the opening are not verified."
+  },
+  {
+    "id": "KM-S04",
+    "record_locator": "scientific/km/sources.json#/sources/3",
+    "title": "Do We Really Understand Tacit Knowledge?",
+    "authors": [
+      "Haridimos Tsoukas"
+    ],
+    "version": "Received manuscript: final draft presented at LSE, 14 June 2002, for forthcoming 2003 handbook; distinct from 2004 OUP reprint pp.141–161",
+    "url": "https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge",
+    "access": "Primary manuscript transcription inspected; publication identity cross-checked on author's publication list.",
+    "inspected": [
+      "Draft pp.1–5: map-reading/application and subsidiary knowing",
+      "Draft pp.9–11: Nonaka interpretation and bread-maker account",
+      "Draft conclusion pp.15–16: articulation, reminders and new action"
+    ],
+    "limitations": "Reproduction is a draft, not publisher page image. Treat opposition to conversion as an argued position, not a settled result against all forms of articulation."
+  },
+  {
+    "id": "KM-S05",
+    "record_locator": "scientific/km/sources.json#/sources/4",
+    "title": "Bridging Epistemologies: The Generative Dance Between Organizational Knowledge and Organizational Knowing",
+    "authors": [
+      "Scott D.N. Cook",
+      "John Seely Brown"
+    ],
+    "version": "Original article transcription; header/title checked against publisher abstract",
+    "url": "https://www.academia.edu/22157210/Bridging_Epistemologies_The_Generative_Dance_Between_Organizational_Knowledge_and_Organizational_Knowing",
+    "access": "Primary full-text transcription received; selected passages inspected. Publisher reprint PDF route returned 403.",
+    "inspected": [
+      "pp.381–384: possession/practice distinction, individual/group and tacit/explicit",
+      "pp.394–396: bread-machine reinterpretation and flute-making examples"
+    ],
+    "limitations": "Two-column OCR is interleaved; only clear passages used. Case illustrations are not comparative causal tests."
+  },
+  {
+    "id": "KM-S06",
+    "record_locator": "scientific/km/sources.json#/sources/5",
+    "title": "Conceptualizing Knowledge Creation: A Critique of Nonaka's Theory",
+    "authors": [
+      "Stephen Gourlay"
+    ],
+    "version": "Publisher version metadata/abstract; received manuscript labeled JMS D173 2 72 final",
+    "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x",
+    "access": "Publisher abstract and original manuscript transcription on Academia inspected; Kingston PDF deposit inaccessible.",
+    "inspected": [
+      "Manuscript pp.1–6: evidence/alternative explanations for SECI",
+      "pp.16–22: Deweyan behavior/experience reconstruction and conclusions"
+    ],
+    "limitations": "Publisher and received manuscript say three modes appear plausible; institutional repository abstract says two. Preserve discrepancy rather than treating metadata wording as definitive. Critic's proposed alternative is itself not established causal law."
+  },
+  {
+    "id": "KM-S07",
+    "record_locator": "scientific/km/sources.json#/sources/6",
+    "title": "Perspective—Tacit Knowledge and Knowledge Conversion: Controversy and Advancement in Organizational Knowledge Creation Theory",
+    "authors": [
+      "Ikujiro Nonaka",
+      "Georg von Krogh"
+    ],
+    "version": "Published version; online 22 January 2009, May–June issue",
+    "url": "https://pubsonline.informs.org/doi/10.1287/orsc.1080.0412",
+    "access": "Publisher abstract and ETH metadata received; full text not received.",
+    "inspected": [
+      "Abstract: continuum distinction, interaction and response to six controversy questions"
+    ],
+    "limitations": "Abstract-only ceiling. No claim to adjudicate the full response or dismiss its detailed arguments."
+  },
+  {
+    "id": "KM-S08",
+    "record_locator": "scientific/km/sources.json#/sources/7",
+    "title": "Organizational Learning and Communities-of-Practice: Toward a Unified View of Working, Learning, and Innovation",
+    "authors": [
+      "John Seely Brown",
+      "Paul Duguid"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://joelchan.me/INST801-FA22%20Readings/Brown_Duguid_1991_Organizational%20Learning%20and%20Communities-of-Practice.pdf",
+    "access": "Primary article selected substantive sections received.",
+    "inspected": [
+      "pp.40–47: canonical/noncanonical practice, narration, collaboration and social construction",
+      "pp.48–49: learning in communities"
+    ],
+    "limitations": "Orr's fieldwork is antecedent evidence as reported by these authors, not newly conducted Brown–Duguid experiment. No universal superiority of informal stories or automatic agent community."
+  },
+  {
+    "id": "KM-S09",
+    "record_locator": "scientific/km/sources.json#/sources/8",
+    "title": "What's Your Strategy for Managing Knowledge?",
+    "authors": [
+      "Morten T. Hansen",
+      "Nitin Nohria",
+      "Thomas J. Tierney"
+    ],
+    "version": "Published March–April 1999 article",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10387767/",
+    "access": "Original article abstract received through PubMed; HBS Working Knowledge route also inspected as editorial presentation. Full HBR text not used.",
+    "inspected": [
+      "Abstract: codification/personalization contingent strategy"
+    ],
+    "limitations": "Not a general optimal mixture, 80/20 law or causal test. HBR route has 25-word summarization cap and is not used for detailed claims."
+  },
+  {
+    "id": "KM-S10",
+    "record_locator": "scientific/km/sources.json#/sources/9",
+    "title": "Transactive Memory: A Contemporary Analysis of the Group Mind",
+    "authors": [
+      "Daniel M. Wegner"
+    ],
+    "version": "Original chapter; publisher copyright 1987; author's bibliography calls it 1986",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner%20Transactive%20Memory.pdf",
+    "access": "Author-hosted chapter text received; selected conceptual sections inspected. Publisher bibliographic date checked.",
+    "inspected": [
+      "pp.185–190: group memory, encoding/storage/retrieval and external-memory location",
+      "Author bibliography date discrepancy retained"
+    ],
+    "limitations": "Human theory. Location beliefs can be wrong; a directory alone does not establish expertise. Year discrepancy must not be erased."
+  },
+  {
+    "id": "KM-S11",
+    "record_locator": "scientific/km/sources.json#/sources/10",
+    "title": "Transactive Memory in Close Relationships",
+    "authors": [
+      "Daniel M. Wegner",
+      "Ralph Erber",
+      "Paula Raymond"
+    ],
+    "version": "Version-of-record author-hosted scan",
+    "url": "https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner%2CErber%2C%26Raymond1991.pdf",
+    "access": "Indexed original first-page abstract/introduction received; initial full-text route failed.",
+    "inspected": [
+      "p.923: design, 118 individuals, natural/impromptu pairs and assigned structure"
+    ],
+    "limitations": "Recall was individual after studying together without communication. Dating-pair task does not establish organization-wide or agent-system effects. Methods beyond p.923 are not claimed received."
+  },
+  {
+    "id": "KM-S12",
+    "record_locator": "scientific/km/sources.json#/sources/11",
+    "title": "Absorptive Capacity: A New Perspective on Learning and Innovation",
+    "authors": [
+      "Wesley M. Cohen",
+      "Daniel A. Levinthal"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf",
+    "access": "Selected primary theoretical passages, implications and conclusion inspected.",
+    "inspected": [
+      "pp.128–135: prior knowledge, individual/organizational distinction, communication/diversity",
+      "pp.147–149: investment, adoption and empirical-claim qualifications"
+    ],
+    "limitations": "No direct scalar capacity measurement or causal estimate is imported. Investment proxies and authors' empirical analysis do not prove a target agent possesses absorption."
+  },
+  {
+    "id": "KM-S13",
+    "record_locator": "scientific/km/sources.json#/sources/12",
+    "title": "Exploring Internal Stickiness: Impediments to the Transfer of Best Practice Within the Firm",
+    "authors": [
+      "Gabriel Szulanski"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf",
+    "access": "Primary introduction, transfer-process account, results/discussion and limitations inspected.",
+    "inspected": [
+      "pp.27–29: sample and process",
+      "pp.36–38: canonical weights, missing observations, interpretation and limitations"
+    ],
+    "limitations": "271 observations of 122 transfers in eight firms; canonical analysis used 87 complete observations, sensitivity analysis 142. Correlational design and survival selection limit causality and aborted-transfer inference."
+  },
+  {
+    "id": "KM-S14",
+    "record_locator": "scientific/km/sources.json#/sources/13",
+    "title": "Toward a Theory of Knowledge Reuse: Types of Knowledge Reuse Situations and Factors in Reuse Success",
+    "authors": [
+      "M. Lynne Markus"
+    ],
+    "version": "Original published 37-page article, Summer 2001; publisher identity cross-checked. Earlier received manuscript excerpt retained as discovery trail.",
+    "url": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf",
+    "access": "Root recovered a readable full original PDF; KM investigator personally inspected substantive selected passages on reuse, repurposing, costs and synthesis status.",
+    "inspected": [
+      "pp57–60: theory-building scope and background",
+      "Selected pp63–72: reuser types, contextualization and repository differences",
+      "Selected pp79–83: repurposing costs and incentive limits",
+      "pp87–88: conclusion and remaining design-theory work"
+    ],
+    "limitations": "Synthesis of published successful and unsuccessful cases, not a new controlled intervention. Typology and recommendations remain theory-building propositions."
+  },
+  {
+    "id": "KM-S15",
+    "record_locator": "scientific/km/sources.json#/sources/14",
+    "title": "Exploration and Exploitation in Organizational Learning",
+    "authors": [
+      "James G. March"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+    "access": "Selected primary introduction and model consequences inspected.",
+    "inspected": [
+      "pp.71–74: two models and simulation assumptions",
+      "pp.79–82: turbulence, convergence, turnover and relative competition"
+    ],
+    "limitations": "Outcomes depend on specified code-learning, recruitment and changing-reality assumptions. Not evidence for a universal exploration ratio or personnel policy."
+  },
+  {
+    "id": "KM-S16",
+    "record_locator": "scientific/km/sources.json#/sources/15",
+    "title": "Single-Loop and Double-Loop Models in Research on Decision Making",
+    "authors": [
+      "Chris Argyris"
+    ],
+    "version": "Version-of-record scan",
+    "url": "https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf",
+    "access": "Indexed original pp.368 and370 plus abstract received; full PDF route unavailable.",
+    "inspected": [
+      "p.368: governing values, espoused/theories-in-use, learning scope",
+      "p.370: inquiry, advocacy, valid information and proposed behavioral strategies"
+    ],
+    "limitations": "The received material is an explanatory/propositional argument, not a generic intervention effect. Argyris–Schön books are ancestry cited by this article, not fully received sources."
+  },
+  {
+    "id": "KM-S17",
+    "record_locator": "scientific/km/sources.json#/sources/16",
+    "title": "Technology Brokering and Innovation in a Product Development Firm",
+    "authors": [
+      "Andrew Hargadon",
+      "Robert I. Sutton"
+    ],
+    "version": "Original article; author-hosted PDF; third-party transcription matched against institutional abstract and bibliographic header",
+    "url": "https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf",
+    "access": "Author PDF available but no readable OCR/screenshot image. Primary transcription selected methods/model passages received through Studocu.",
+    "inspected": [
+      "pp.716–719: abstract, local theory and methods",
+      "pp.724–725: acquisition/storage/retrieval and nonlinearity qualification"
+    ],
+    "limitations": "Single firm; retrospective and observational evidence, no controlled novelty estimate. Linear stages are analytic simplification acknowledged by authors. Stanford metadata shortens title and omits Sutton; original header governs."
+  },
+  {
+    "id": "KM-S18",
+    "record_locator": "scientific/km/sources.json#/sources/17",
+    "title": "Remembrance of Things Past? The Dynamics of Organizational Forgetting",
+    "authors": [
+      "Pablo Martin de Holan",
+      "Nelson Phillips"
+    ],
+    "version": "Version-of-record transcription; distinct earlier OLK4 paper has different title",
+    "url": "https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting",
+    "access": "Primary original article text inspected. Earlier conference paper also received but is not silently substituted for final version.",
+    "inspected": [
+      "pp.1603–1606: definition and four-way typology",
+      "pp.1606–1611: seven hotel cases, interviews, maintenance and changed-context examples"
+    ],
+    "limitations": "Seven Cuban hotel cases/78 interviews; qualitative local theory. Not a universal forgetting-rate function or support for deleting all old material."
+  },
+  {
+    "id": "KM-S19",
+    "record_locator": "scientific/km/sources.json#/sources/18",
+    "title": "Organizational Unlearning",
+    "authors": [
+      "Eric W.K. Tsang",
+      "Shaker A. Zahra"
+    ],
+    "version": "Published October 2008 article",
+    "url": "https://experts.umn.edu/en/publications/organizational-unlearning/",
+    "access": "Author institutional abstract/metadata received; full text not received.",
+    "inspected": [
+      "Abstract: conceptual differentiation of unlearning and learning"
+    ],
+    "limitations": "Abstract-level support only. No detailed taxonomy or mandatory-unlearning-before-learning proposition imported."
+  },
+  {
+    "id": "KM-S20",
+    "record_locator": "scientific/km/sources.json#/sources/19",
+    "title": "Generative AI at Work",
+    "authors": [
+      "Erik Brynjolfsson",
+      "Danielle Li",
+      "Lindsey Raymond"
+    ],
+    "version": "Final article, online 4 February 2025, May 2025 issue",
+    "url": "https://academic.oup.com/qje/article/140/2/889/7990658",
+    "access": "Primary full article available; design, data, main results, learning/outage analysis inspected.",
+    "inspected": [
+      "§III.C: GPT-3-based assistance and worker discretion",
+      "§IV.A–C: deployment, 5,172 workers, observational staggered rollout and difference-in-differences",
+      "§V: heterogeneous productivity effects",
+      "§VI: outage evidence and cautions"
+    ],
+    "limitations": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference."
+  },
+  {
+    "id": "KM-S21",
+    "record_locator": "scientific/km/sources.json#/sources/20",
+    "title": "How Memory Management Impacts LLM Agents: An Empirical Study of Experience-Following Behavior",
+    "authors": [
+      "Zidi Xiong",
+      "Yuping Lin",
+      "Wenya Xie",
+      "Pengfei He",
+      "Zirui Liu",
+      "Jiliang Tang",
+      "Himabindu Lakkaraju",
+      "Zhen Xiang"
+    ],
+    "version": "Final ACL 2026 version, July 2–7; distinct from arXiv2505.16067 earlier version",
+    "url": "https://aclanthology.org/2026.acl-long.27.pdf",
+    "access": "Primary paper received; setup, evaluator comparisons, shift/capacity experiments and limitations inspected.",
+    "inspected": [
+      "§3.1: RegAgent, EHRAgent, AgentDriver, CIC-IoT and GPT-4o-mini",
+      "§4: history-dependent selection and evaluator dependence",
+      "§5, Appendix A.5: clustered task shift and capacity",
+      "Appendix B.7: retained/deleted quality reversal under weak evaluator"
+    ],
+    "limitations": "Benchmark-bound; synthetic RegAgent differs from application agents. Weak evaluator worsens AgentDriver and can retain lower-quality records. Final paper author list and claims differ from early preprint; do not import early 10% headline."
+  },
+  {
+    "id": "KM-S22",
+    "record_locator": "scientific/km/sources.json#/sources/21",
+    "title": "When Continual Learning Moves to Memory: A Study of Experience Reuse in LLM Agents",
+    "authors": [
+      "Qisheng Hu",
+      "Quanyu Long",
+      "Wenya Wang"
+    ],
+    "version": "Version 1, 29 April 2026; manuscript labels work in progress",
+    "url": "https://arxiv.org/html/2604.27003v1",
+    "access": "Primary HTML received; protocol, findings, limitations and hyperparameters inspected.",
+    "inspected": [
+      "§2: sequential tasks and forward/backward transfer",
+      "§3–4: representation and retrieval organization",
+      "Limitations; Appendix A.1.6–A.2"
+    ],
+    "limitations": "Qwen-Plus, two environments, one task pair each, two runs/condition; 200 training and100 test instances per phase. No success-only filter. No broad empirical optimum or reproducibility claim."
+  },
+  {
+    "id": "KM-S23",
+    "record_locator": "scientific/km/sources.json#/sources/22",
+    "title": "Multi-Agent Transactive Memory",
+    "authors": [
+      "To Eun Kim",
+      "Xuhong He",
+      "Dishank Jain",
+      "Ambuj Agrawal",
+      "Negar Arabzadeh",
+      "Fernando Diaz"
+    ],
+    "version": "Version3, 28 November 2026. arXiv comment: EACL 2027 Findings; no claim conference already occurred",
+    "url": "https://arxiv.org/html/2606.19911v3",
+    "access": "Primary current manuscript inspected: rationale, setup, results/limits and relevant appendices.",
+    "inspected": [
+      "§1 and references: explicit Wegner citation",
+      "§3–4: trajectory retrieval/indexing and training",
+      "§5.2–5.5: heterogeneous routing, scope and size",
+      "Limitations, Appendices L–P"
+    ],
+    "limitations": "Two benchmarks/34 consumers; successful trajectories only; reranker cross-benchmark generalization and producer welfare untested. Capability-gap correlations not significant; not every pairing benefits. Cross-task WebArena analysis retains47eligible tasks. No transfer of all human group-memory constructs."
+  },
+  {
+    "id": "KM-S24",
+    "record_locator": "scientific/km/sources.json#/sources/23",
+    "title": "A Pragmatic View of Knowledge and Boundaries: Boundary Objects in New Product Development",
+    "authors": [
+      "Paul R. Carlile"
+    ],
+    "version": "Version-of-record author-hosted PDF",
+    "url": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+    "access": "Primary article selected conceptual/method/case sections inspected.",
+    "inspected": [
+      "pp.442–447: localized/embedded/invested knowledge, methods",
+      "pp.451–452: represent differences/dependencies and transform stakes"
+    ],
+    "limitations": "One 300-person firm, 106 cross-functional events, 65+ object observations. Mechanism-oriented case evidence, not causal visual-format ranking. Roles and interests cannot be reduced to vocabulary."
+  },
+  {
+    "id": "KM-S25",
+    "record_locator": "scientific/km/sources.json#/sources/24",
+    "title": "Generative organizational learning: Affordances for new modes of knowledge search, creation, transfer, and forgetting with LLMs",
+    "authors": [
+      "Batia M. Wiesenfeld",
+      "Katherine C. Kellogg"
+    ],
+    "version": "Online 9 December 2025; 2026 volume. Pagination not verified",
+    "url": "https://journals.sagepub.com/doi/full/10.1177/14761270251408580",
+    "access": "Publisher abstract and reference list received; full text restricted.",
+    "inspected": [
+      "Abstract: Northeast Health case and proposed affordances"
+    ],
+    "limitations": "Abstract-only frontier lead, not independent support for detailed affordance efficacy or effects. Exact page range remains unresolved."
+  },
+  {
+    "id": "KM-S26",
+    "record_locator": "scientific/km/sources.json#/sources/25",
+    "title": "What have scholars retrieved from Walsh and Ungson (1991)? A citation context study",
+    "authors": [
+      "Marc H. Anderson",
+      "Peter Y.T. Sun"
+    ],
+    "version": "Published article; pagination not verified",
+    "url": "https://journals.sagepub.com/doi/10.1177/1350507609341091",
+    "access": "Publisher abstract received.",
+    "inspected": [
+      "Abstract: citation-context inquiry"
+    ],
+    "limitations": "No detailed results or universal misinterpretation claim. Not counted as direct theory evidence beyond abstract."
+  },
+  {
+    "id": "C-S01",
+    "record_locator": "scientific/composite/sources.json#/0",
+    "title": "Design Study Methodology: Reflections from the Trenches and the Stacks",
+    "authors": [
+      "Michael Sedlmair",
+      "Miriah Meyer",
+      "Tamara Munzner"
+    ],
+    "version": "IEEE TVCG 18(12), 2431–2440",
+    "url": "https://www.cs.ubc.ca/labs/imager/tr/2012/dsm/dsm.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§3.1–3.3; §4.2.4; §4.3.1–4.3.2; §5 opening; pp2432–2438",
+    "limitations": "Reflective methodology informed by 21 studies and literature; no randomized test of the method. Selected passages, not full reanalysis of 21 underlying projects."
+  },
+  {
+    "id": "C-S02",
+    "record_locator": "scientific/composite/sources.json#/1",
+    "title": "Criteria for Rigor in Visualization Design Study",
+    "authors": [
+      "Miriah Meyer",
+      "Jason Dykes"
+    ],
+    "version": "IEEE TVCG 26(1), 87–97; author PDF includes supplementary criteria",
+    "url": "https://sci.utah.edu/~vdl/papers/2019_infovis_criteria.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§4 introduction, §4.4 selected passages; §4.5–4.6; pp4,6–7 of PDF",
+    "limitations": "Conceptual/methodological position. Its opposition to reproducing situated interpretations does not forbid reproducible computational checks. No universal efficacy result."
+  },
+  {
+    "id": "C-S03",
+    "record_locator": "scientific/composite/sources.json#/2",
+    "title": "Action Design Research and Visualization Design",
+    "authors": [
+      "Nina McCurdy",
+      "Jason Dykes",
+      "Miriah Meyer"
+    ],
+    "version": "BELIV 2016, pp10–18; author manuscript",
+    "url": "https://visdesignlab.tugraz.at/papers/2016_beliv_adr4v.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§1–2.3; §5–6, especially PDF p7 qualification of retrospective Poemage application",
+    "limitations": "Retrospective case interpretation; authors explicitly cannot conclude utility as a prospective guiding methodology. Confirmation-bias risk preserved."
+  },
+  {
+    "id": "C-S04",
+    "record_locator": "scientific/composite/sources.json#/3",
+    "title": "Visual representations in knowledge management: framework and cases",
+    "authors": [
+      "Martin J. Eppler",
+      "Remo A. Burkhard"
+    ],
+    "version": "Journal of Knowledge Management 11(4), 112–122",
+    "url": "https://www.uky.edu/~gmswan3/575/Eppler_and_Burkhard_2007.PDF",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§§1–2; §§3.1–3.3; §§4–5, pp112–120",
+    "limitations": "Framework and illustrative cases; suitability matrix rests on experience/preliminary tests. Strong claims about images versus text are not adopted as universal perceptual findings."
+  },
+  {
+    "id": "C-S05",
+    "record_locator": "scientific/composite/sources.json#/4",
+    "title": "Design Knowledge in Data Visualization: Mapping the Epistemic Landscape",
+    "authors": [
+      "Paul C. Parsons",
+      "Colin M. Gray",
+      "Ali Baigelenov"
+    ],
+    "version": "Author-hosted final-authorversion PDF, retrieved 2026-12-06; DOI fields remain placeholders in PDF",
+    "url": "https://www.dvclab.net/wp-content/uploads/2026/08/VIS26_Design_Knowledge_final-authorversion.pdf",
+    "access": "PRIMARY_SELECTED_TEXT",
+    "inspected": "§1; §2 selected passage; §3 opening/3.1; §5.2–5.3; §6 opening",
+    "limitations": "Conceptual synthesis, not an empirical evaluation of autonomous knowledge accumulation. No finalized journal DOI asserted. arXiv route failed; author PDF recovered."
+  },
+  {
+    "id": "C-S06",
+    "record_locator": "scientific/composite/sources.json#/5",
+    "title": "Knowledge Graphs for Reusable Domain Knowledge in Visualization Design Studies",
+    "authors": [
+      "S. Surodina",
+      "R. Borgo"
+    ],
+    "version": "Eurographics publication record",
+    "url": "https://diglib.eg.org/items/9605cca5-360d-465d-afe6-a101477ffc5d",
+    "access": "PRIMARY_INDEXED_ABSTRACT",
+    "inspected": "Official indexed abstract and bibliographic record only; direct record/handle retrieval errors",
+    "limitations": "No full methods, evaluations or efficiency results received; cannot establish graph superiority, transfer success, or necessity. Reacquire full official paper for any such claim."
+  },
+  {
+    "id": "C-S07",
+    "record_locator": "scientific/composite/sources.json#/6",
+    "title": "Understanding the Research-Practice Gap in Visualization Design Guidelines",
+    "authors": [
+      "Nam Wook Kim",
+      "Grace Myers",
+      "Jinhan Choi",
+      "Yoonsuh Cho",
+      "Changhoon Oh",
+      "Yea Seul Kim"
+    ],
+    "version": "IEEE TVCG 32(3), 2467–2482; institutional record",
+    "url": "https://yonsei.elsevierpure.com/en/publications/understanding-the-research-practice-gap-in-visualization-design-g/",
+    "access": "PRIMARY_ABSTRACT_METADATA",
+    "inspected": "Institutional abstract and bibliographic fields; not full methods/results",
+    "limitations": "No effect magnitude, causal mechanism or population inference taken from unread methods. Historical mechanism does not depend on this study."
+  }
+]

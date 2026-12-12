@@ -1,0 +1,39 @@
+{
+  "schema": "scientific-text-storage-view/1",
+  "prepared_date": "2026-12-07",
+  "logical_path": "parents/A3/scientific/dsr/analytical_probe.py",
+  "logical": {
+    "bytes": 5236,
+    "sha256": "3de667e5642c20b25ba2e86e6c4c4cea2e4f8b588da42e776223756eae57cf0a",
+    "git_blob_sha1": "242d5d25cdce5f407ccd3f190e3281dbcf70ad17"
+  },
+  "payload": {
+    "href": "analytical_probe.py.gz",
+    "encoding": "gzip",
+    "uncompressed": {
+      "bytes": 5236,
+      "sha256": "3de667e5642c20b25ba2e86e6c4c4cea2e4f8b588da42e776223756eae57cf0a",
+      "git_blob_sha1": "242d5d25cdce5f407ccd3f190e3281dbcf70ad17"
+    },
+    "bytes": 1934,
+    "sha256": "6eef9b66c3e880c85300ed0499e1fccec86edf26515f65cee41afae7c4b66f31",
+    "git_blob_sha1": "df3363a11abb14a713e87836ffbc57befce35228"
+  },
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md",
+  "use_boundary": "Reading presentation only. Restore the complete logical tree before applying a patch, executing an instrument, using original schemas, or checking historical byte identities.",
+  "representation": "python-reading-view",
+  "body_start_marker": "# SCIENTIFIC_BODY_BEGIN_3de667e5642c20b2\n",
+  "body_end_marker": "\n# SCIENTIFIC_BODY_END_3de667e5642c20b2\n",
+  "body": {
+    "bytes": 5235,
+    "sha256": "f90f25a5d637b4365b908266c69683ce5d5e227848e04a8414db436070cb84cc",
+    "git_blob_sha1": "3450602a9b6690e2204d2927498d860437edeafb"
+  },
+  "removed_eof_lf_bytes": 1,
+  "proof": "Exact original == reading body + declared final LF bytes; Python AST equality also checked. No execution or new scientific result.",
+  "reading_view": {
+    "bytes": 5663,
+    "sha256": "a6678c26d26a3993d4ddccf52296b7a4d1968600d1853917132a9d19efb012b4",
+    "git_blob_sha1": "6733aaf361c9a1f5db8d94597d36c90be0e612b6"
+  }
+}

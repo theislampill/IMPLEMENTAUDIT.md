@@ -1,0 +1,1880 @@
+{
+  "metadata": {
+    "title": "A2 target-neutral scientific-to-engineering intake",
+    "date": "2026-12-06",
+    "authorship": "Bounded A2 coauthor integration, received by A2 root; not independent review.",
+    "status": "V4_BOUNDED_SCIENTIFIC_OPERATIVE_INTAKE_PREPARED",
+    "intended_final_path": "data/engineering-intake.json",
+    "final_identity": {
+      "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+      "edition_id": "IMKE-A2-PUBLIC-CANDIDATE-20261206-v4",
+      "locator": "EDITION-STATUS.json",
+      "manifest": "PUBLIC-MANIFEST.json"
+    },
+    "underlying_routes": {
+      "registry": "data/registry.json",
+      "relations": "data/relations.json",
+      "reports": "reports/",
+      "experiments": "experiments/",
+      "freeze": "EDITION-STATUS.json"
+    },
+    "controlling_delivery_amendment": "Owner three-delivery amendment and relay,6December2026; supplements v2 without research restart or external effect grant.",
+    "delivery_column": "Operative incorporation intake; scientific publication and documentation remain separately accountable.",
+    "three_delivery_routes": {
+      "science": "A2-Public-Scientific-Edition.md",
+      "documentation": "data/documentation-dispositions.json",
+      "delivery": "data/three-delivery-handback.json",
+      "review_state": "REVIEW-STATUS.md",
+      "limits": "ACCESS-LIMITS.md"
+    },
+    "research_only": true,
+    "native_owner_assignment": null,
+    "feature_mandate": null,
+    "implementation_authorization": "NONE"
+  },
+  "canon_property_ids_at_authoring": [
+    "CMP-01",
+    "CMP-02",
+    "CMP-03",
+    "CMP-04",
+    "CMP-05",
+    "CMP-06",
+    "DIA-P01",
+    "DIA-P02",
+    "DIA-P03",
+    "DIA-P04",
+    "DIA-P05",
+    "DIA-P06",
+    "DIA-P07",
+    "DIA-P08",
+    "DIA-P09",
+    "DIA-P10",
+    "DIA-P11",
+    "DIA-P12",
+    "DIA-P13",
+    "FCA-01",
+    "FCA-02",
+    "FCA-03",
+    "FCA-04",
+    "FCA-05",
+    "FCA-06",
+    "GTS-01",
+    "GTS-02",
+    "GTS-03",
+    "GTS-04",
+    "GTS-05",
+    "GTS-06",
+    "GTS-07",
+    "MDE-01",
+    "MDE-02",
+    "MDE-03",
+    "MDE-04",
+    "MDE-05",
+    "MDE-06",
+    "MDE-07",
+    "ONT-01",
+    "ONT-02",
+    "ONT-03",
+    "ONT-04",
+    "ONT-05",
+    "ONT-06",
+    "ONT-07"
+  ],
+  "coverage_rule": "Every canonical property is reachable from at least one opportunity or shared uncertainty record; this is semantic receiving coverage, not a mandatory implementation stack or acceptance count.",
+  "opportunities": [
+    {
+      "id": "INT-A2-01",
+      "title": "Preserve the question when simplifying a representation",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Construct a smaller context, model, ontology view or observation representation that still answers a named receiver question; refine it only when a consequential distinction is lost.",
+      "scope_and_trigger": "Useful when repeated analysis or handoff makes simplification valuable and the required question class can be named. Detection, localization, decision, entailment and display completeness are different targets.",
+      "property_ids": [
+        "FCA-01",
+        "FCA-04",
+        "FCA-05",
+        "ONT-01",
+        "ONT-03",
+        "ONT-05",
+        "MDE-01",
+        "MDE-02",
+        "DIA-P01",
+        "DIA-P02",
+        "CMP-01",
+        "CMP-03"
+      ],
+      "profile_ids": [
+        "DIA-PROF-01",
+        "DIA-PROF-07",
+        "DIA-PROF-08",
+        "PRO-MDE-01",
+        "PRO-MDE-02",
+        "PROF-CMP-01",
+        "PROF-CMP-03",
+        "PROF-FCA-01",
+        "PROF-FCA-04",
+        "PROF-FCA-05",
+        "PROF-ONT-01",
+        "PROF-ONT-03",
+        "PROF-ONT-05"
+      ],
+      "source_ids": [
+        "SRC-CMP-01",
+        "SRC-CMP-02",
+        "SRC-CMP-05",
+        "SRC-CMP-06",
+        "SRC-DIA-01",
+        "SRC-DIA-02",
+        "SRC-DIA-04",
+        "SRC-DIA-05",
+        "SRC-DIA-06",
+        "SRC-DIA-07",
+        "SRC-DIA-15",
+        "SRC-DIA-17",
+        "SRC-FCA-01",
+        "SRC-FCA-04",
+        "SRC-FCA-05",
+        "SRC-FCA-06",
+        "SRC-FCA-07",
+        "SRC-FCA-08",
+        "SRC-FCA-09",
+        "SRC-MDE-01",
+        "SRC-MDE-04",
+        "SRC-MDE-05",
+        "SRC-MDE-06",
+        "SRC-MDE-07",
+        "SRC-MDE-12",
+        "SRC-ONT-01",
+        "SRC-ONT-02",
+        "SRC-ONT-07",
+        "SRC-ONT-08",
+        "SRC-ONT-09",
+        "SRC-ONT-14",
+        "SRC-PREV-01",
+        "SRC-FCA-11"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "A small hypothesis/answer table, explicit threshold map or existing full representation with a short task-specific explanation. A complete lattice or module extractor is unnecessary if direct checking answers the question.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "For a stated family of questions and changes, does a reduced representation preserve correct answers while lowering the full cost of construction, use and revision compared with the explicit table or unchanged source?",
+        "adverse_and_boundary_cases": [
+          "Detection succeeds while localization fails.",
+          "A rare critical state disappears under support filtering.",
+          "A previously unasked query or new signature changes the required distinctions.",
+          "A validation result is mistaken for external truth."
+        ],
+        "primary_measures": [
+          "Correct answers and explicit unknowns by question class",
+          "Lost required distinctions and adverse decisions",
+          "Time/effort to produce and update a usable representation"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-04",
+        "COST-A2-07",
+        "COST-A2-09"
+      ],
+      "nonadoption_conditions": [
+        "The direct table already carries the needed distinctions at lower burden.",
+        "No independent meaning or answer criterion is available.",
+        "Queries change too often to justify maintaining an extracted view."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Repeated tasks make reuse measurable.",
+        "A changed question produces a concrete lost-distinction counterexample.",
+        "A justified smaller representation or new measurement becomes available."
+      ],
+      "uncertainty": [
+        "The modeled population may omit real states.",
+        "Exact factorization does not establish usefulness, ease of use or external correspondence.",
+        "A module theorem protects only its stated logic/signature/query class."
+      ],
+      "research_only_potential": "Discovering a smallest empirically adequate and economical representation remains a research question. The elementary factorization result does not supply its discovery algorithm.",
+      "existing_case_ids": [
+        "EX-C01",
+        "EX-C04",
+        "CASE-FCA-03",
+        "CASE-ONT-03",
+        "CASE-FCA-V2-01",
+        "CASE-FCA-V2-03",
+        "CASE-CMP-V3-01",
+        "CASE-CMP-V3-02",
+        "CASE-CMP-V3-03",
+        "CASE-FCA-CMP02-V4-01"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "fca",
+          "id": "INT-A2-01",
+          "add_scientific_opportunity": "A certified basis/evaluator or tiny lookup can preserve the entire fixed-vocabulary closure query class; the finite equal-information table and basis controls establish this without a full lattice.",
+          "add_case_ids": [
+            "CASE-FCA-V2-01",
+            "CASE-FCA-V2-03"
+          ],
+          "add_source_ids": [
+            "SRC-FCA-11"
+          ],
+          "preserve": "The proposed external time/effort study is still unperformed; operation counts are separate from external practical outcomes.",
+          "actual_next_input": "Vocabulary/version, closure query class, exact context/background, actual query/update workload and setup costs."
+        }
+      ],
+      "completed_final_receiving": {
+        "mechanism_and_result": "Question-sufficient representations now receive actual H, pi or q from diagnostic populations, graph outputs, certified closures, interpretations and model outputs. Exact identification exposes three lost faulty-state pairs; strong versus weak admission changes is_both factorization.",
+        "case_ids": [
+          "CASE-CMP-V3-01",
+          "CASE-CMP-V3-02",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      },
+      "bounded_v4_receiving": {
+        "mechanism_and_result": "The existing HasHost scale loses exact legal-menu distinctions GX/GY and GX/GZ. HostX preserves the modeled menu question; HostY loses GX/GZ. Each existing view fiber supplies its real denominator; choosing a view does not identify the current fiber.",
+        "evidence": "data/fca-action-receiving-audit.json",
+        "case_ids": [
+          "CASE-FCA-CMP02-V4-01"
+        ],
+        "limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent."
+      }
+    },
+    {
+      "id": "INT-A2-02",
+      "title": "Construct alternative designs under joint requirements",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Generate or inspect bounded structural alternatives, identify a common feasible configuration and retain meaningful alternatives when objectives conflict. A concrete typed-graph repair operation now supplies legal moves, an occurrence-based objective, exact local deltas, a bounded initial-worsening policy and a complete four-endpoint control, with changed dependencies and move restrictions explicitly examined.",
+      "scope_and_trigger": "Useful when several interacting edits or constraints make the next design unclear. Structural admissibility, invariants, reachability and practical desirability must remain separate.",
+      "property_ids": [
+        "MDE-05",
+        "MDE-06",
+        "GTS-01",
+        "GTS-02",
+        "GTS-05",
+        "GTS-06",
+        "DIA-P10",
+        "CMP-03",
+        "CMP-04"
+      ],
+      "profile_ids": [
+        "DIA-PROF-06",
+        "DIA-PROF-08",
+        "PRO-GTS-01",
+        "PRO-GTS-02",
+        "PRO-GTS-04",
+        "PRO-GTS-05",
+        "PRO-MDE-06",
+        "PRO-MDE-07",
+        "PROF-CMP-03",
+        "PROF-CMP-04"
+      ],
+      "source_ids": [
+        "SRC-CMP-02",
+        "SRC-DIA-02",
+        "SRC-DIA-13",
+        "SRC-DIA-15",
+        "SRC-DIA-16",
+        "SRC-GTS-01",
+        "SRC-GTS-02",
+        "SRC-GTS-03",
+        "SRC-GTS-04",
+        "SRC-GTS-05",
+        "SRC-GTS-06",
+        "SRC-GTS-07",
+        "SRC-GTS-08",
+        "SRC-MDE-09",
+        "SRC-MDE-10",
+        "SRC-MDE-11",
+        "SRC-PREV-01"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "Directly enumerate a small design table, use a familiar template, or make a direct edit with integrity and outcome checks under the same constraints. The four-endpoint graph-repair enumeration is complete under its declared allowed moves and matches the escape result without a general solver.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "Does explicit constrained generation reveal acceptable alternatives or prevent consequential incompatibilities that an equally informed direct construction misses, after accounting for setup and correction?",
+        "adverse_and_boundary_cases": [
+          "Every pair of requirements has a witness but their conjunction has none.",
+          "The only invariant-preserving enabled strategy makes no useful progress.",
+          "Greedy one-step score excludes a temporarily worse path to a better final state.",
+          "Resource separation alone does not preserve the diagnosis required by the task."
+        ],
+        "primary_measures": [
+          "Jointly valid and task-useful alternatives found",
+          "Missed feasible options and false acceptance",
+          "Correction effort and time to an acceptable result"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-03",
+        "COST-A2-04",
+        "COST-A2-06",
+        "COST-A2-08"
+      ],
+      "nonadoption_conditions": [
+        "The finite direct table finds the same satisfactory result with less work.",
+        "Constraint/objective meanings cannot be independently justified.",
+        "The graph engine or formal category does not match the proposed proof assumptions."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Interaction count or repeated changes defeats the current simple method.",
+        "A concrete counterexample exposes a missed feasible design.",
+        "A recurring validated constraint model can amortize setup."
+      ],
+      "uncertainty": [
+        "Generated conformance does not establish external realization.",
+        "An empty modeled design space need not mean no real solution exists.",
+        "Global optimality is not implied by exact local violation counts."
+      ],
+      "research_only_potential": "Selecting a useful search horizon, permitting safe repair detours and assessing genuinely novel alternatives without historical exact matches remain empirical/formal questions.",
+      "existing_case_ids": [
+        "EX-C04",
+        "EX-C05",
+        "CASE-MDE-02",
+        "CASE-GTS-01",
+        "CASE-GTS-02",
+        "CASE-GTS-04",
+        "CASE-GTS-V2-01",
+        "CASE-CMP-V3-02",
+        "CASE-CMP-V3-03"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "graph",
+          "id": "INT-A2-02",
+          "add_existing_case_id": "CASE-GTS-V2-01",
+          "completed_science": "Actual typed local-scoring, bounded-detour and complete endpoint operations supplied; source stronger strategy and global comparison received.",
+          "comparison_disposition": "Keep the external practical comparison PROPOSED_NOT_EXECUTED; add the completed finite scientific comparison without upgrading it to measured adoption benefit.",
+          "next_receiving_content": "Exact graph/rule/objective versions, allowed detours, endpoint/path certificates, cheap finite control and changed-context limits. No native assignment."
+        }
+      ],
+      "completed_final_receiving": {
+        "mechanism_and_result": "The existing design candidates and equal-information comparator have actual required-output questions. Objective vectors can lose exact placement identity; a sufficient compact design table remains a credible control. Graph input-domain and hard-validity distinctions survive composition.",
+        "case_ids": [
+          "CASE-CMP-V3-02",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      }
+    },
+    {
+      "id": "INT-A2-03",
+      "title": "Refine concepts with discriminating counterexamples",
+      "intake_status": "RESEARCH_ONLY_NET_BENEFIT_UNRESOLVED",
+      "capability_opportunity": "Acquire a complete finite implication theory in a fixed interpreted language using valid background and actual oracle answers/counterexamples; transport a versioned context edit, retain unknowns and compile an explicitly mapped predicate into the receiver. New attributes still require separately supplied meanings.",
+      "scope_and_trigger": "Useful when repeated counterexamples reveal an omitted distinction and a competent evidence source can answer, abstain or supply a valid case. The full concept–commitment–diagnosis loop is optional.",
+      "property_ids": [
+        "FCA-02",
+        "FCA-03",
+        "ONT-03",
+        "ONT-06",
+        "DIA-P05",
+        "DIA-P06",
+        "DIA-P07",
+        "CMP-05",
+        "CMP-06"
+      ],
+      "profile_ids": [
+        "DIA-PROF-02",
+        "DIA-PROF-04",
+        "DIA-PROF-05",
+        "DIA-PROF-06",
+        "DIA-PROF-07",
+        "PROF-CMP-05",
+        "PROF-CMP-06",
+        "PROF-FCA-02",
+        "PROF-FCA-03",
+        "PROF-ONT-03",
+        "PROF-ONT-06"
+      ],
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-DIA-01",
+        "SRC-DIA-06",
+        "SRC-DIA-08",
+        "SRC-DIA-11",
+        "SRC-DIA-12",
+        "SRC-DIA-13",
+        "SRC-DIA-15",
+        "SRC-DIA-16",
+        "SRC-DIA-19",
+        "SRC-FCA-02",
+        "SRC-FCA-03",
+        "SRC-FCA-08",
+        "SRC-ONT-07",
+        "SRC-ONT-11",
+        "SRC-FCA-11"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "For one implication, a direct scan or one scoped oracle question. For the same complete-theory target, the implemented unit-consequent controller ties the bundled controller at seven questions; a full lattice is unnecessary.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "Does the typed refinement loop improve the resulting distinctions or reduce total inquiry and correction work over direct case revision when both receive the same cases, answers and opportunities to ask questions?",
+        "adverse_and_boundary_cases": [
+          "A missing cell is imputed as absence and yields a false implication.",
+          "The oracle repeats the current model rather than supplying new evidence.",
+          "A wrong answer removes the actual explanation.",
+          "A negative sentence-bundle answer is misinterpreted as negating every sentence."
+        ],
+        "primary_measures": [
+          "Held-out discrimination and correct handling of unknowns",
+          "Validity of counterexamples and dependence of purported confirmation",
+          "Total question answering, revision and receiving work"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-03",
+        "COST-A2-05",
+        "COST-A2-06",
+        "COST-A2-09"
+      ],
+      "nonadoption_conditions": [
+        "One direct observation or small table settles the question.",
+        "No valid oracle or admissible counterexample process exists.",
+        "Repeated re-encoding supplies no new warrant.",
+        "Loop maintenance costs exceed any demonstrated improvement."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Independent evidence reveals a recurring missing category.",
+        "A validated oracle and meaningful task-controlled comparison become possible.",
+        "A new representation reduces a specifically observed inquiry bottleneck."
+      ],
+      "uncertainty": [
+        "CMP-06 remains examined-unresolved for net practical benefit.",
+        "Conflict-free incomplete exploration does not establish robustness to arbitrary expert disagreement or error.",
+        "Novel category usefulness needs task evidence outside the training/context examples."
+      ],
+      "research_only_potential": "A prospective comparison of typed refinement against direct revision is warranted only for a concrete workload. No reliability or efficiency improvement is established by composing known mechanisms.",
+      "existing_case_ids": [
+        "EX-C06",
+        "CASE-FCA-01",
+        "CASE-FCA-02",
+        "DIA-CASE-ABDUCTION",
+        "DIA-CASE-FAULTY-OBSERVATION",
+        "CASE-FCA-V2-02",
+        "CASE-FCA-V2-03",
+        "CASE-FCA-V2-04",
+        "CASE-CMP-V3-01",
+        "CASE-CMP-V3-03",
+        "CASE-FCA-CMP02-V4-01"
+      ],
+      "evidence_ceiling": "The finite basis/evaluator/exploration/update mechanism and its cheap control are performed science. Human reliability, external conceptual adequacy and net lifecycle advantage remain unmeasured.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "fca",
+          "id": "INT-A2-03",
+          "add_scientific_opportunity": "The implemented fixed-language gap-to-question-to-answer/counterexample/update mechanism is now a concrete scientific input. It derives implications and asks questions; new predicate meanings still require external specification.",
+          "add_case_ids": [
+            "CASE-FCA-V2-02",
+            "CASE-FCA-V2-03",
+            "CASE-FCA-V2-04"
+          ],
+          "add_source_ids": [
+            "SRC-FCA-11"
+          ],
+          "add_comparative_finding": "Both complete-theory controls tie at seven oracle questions. Preserve sufficient direct named queries; no claim that full loop saves total labor.",
+          "preserve": "RESEARCH_ONLY_NET_BENEFIT_UNRESOLVED and no native implementation assignment.",
+          "actual_next_input": "Declared universe, fixed dictionary, known-valid background, admissible row/unknown contract, explicit version delta and receiver predicate role."
+        },
+        {
+          "lane": "relations",
+          "id": "INT-A2-03",
+          "change": "Receive the actual basis/evaluator/exploration state and versioned context delta, preserving fixed vocabulary and known/unknown distinctions. Use the supplied graph-predicate port only for its declared guard/domain/goal operation; receive modeled graph witnesses as modeled counterexamples."
+        }
+      ],
+      "completed_final_receiving": {
+        "mechanism_and_result": "Receive admitted H before partitioning a question, and receive the existing modeled answer through the exact Boolean identity map. The changed-context closure cache has an explicit sufficient refinement. These are partial mechanisms, with whole-loop external benefit still unresolved.",
+        "case_ids": [
+          "CASE-CMP-V3-01",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      },
+      "bounded_v4_receiving": {
+        "mechanism_and_result": "The returned common move on {XX,XY} supplies modeled successor rows {YX,YY}, whose common intent is Host_a_Y. Returned fork choices decode to existing modeled counterexamples to the already named empty-premise=>HostX implication. The empty common result on {GX,GY} returns not-necessary HostX, with actual cells still unknown; possible HostX additionally needs GX.",
+        "evidence": "data/fca-action-receiving-audit.json",
+        "case_ids": [
+          "CASE-FCA-CMP02-V4-01"
+        ],
+        "limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent."
+      }
+    },
+    {
+      "id": "INT-A2-04",
+      "title": "Choose economical evidence or an adequate common action",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Represent competing explanations, select evidence that can change a material action, and stop when a justified action is already available across the live candidates.",
+      "scope_and_trigger": "Useful when different fault/evidence hypotheses imply different interventions or when repeated diagnosis cost is material. The live candidate set must be nonempty; modeled action acceptability and external feasibility/authority are separate.",
+      "property_ids": [
+        "DIA-P01",
+        "DIA-P02",
+        "DIA-P03",
+        "DIA-P04",
+        "DIA-P05",
+        "DIA-P06",
+        "DIA-P07",
+        "DIA-P08",
+        "DIA-P09",
+        "DIA-P10",
+        "CMP-02"
+      ],
+      "profile_ids": [
+        "DIA-PROF-01",
+        "DIA-PROF-02",
+        "DIA-PROF-03",
+        "DIA-PROF-04",
+        "DIA-PROF-05",
+        "DIA-PROF-06",
+        "DIA-PROF-07",
+        "DIA-PROF-08",
+        "PROF-CMP-02"
+      ],
+      "source_ids": [
+        "SRC-DIA-01",
+        "SRC-DIA-02",
+        "SRC-DIA-03",
+        "SRC-DIA-04",
+        "SRC-DIA-05",
+        "SRC-DIA-06",
+        "SRC-DIA-07",
+        "SRC-DIA-08",
+        "SRC-DIA-09",
+        "SRC-DIA-10",
+        "SRC-DIA-11",
+        "SRC-DIA-12",
+        "SRC-DIA-13",
+        "SRC-DIA-14",
+        "SRC-DIA-15",
+        "SRC-DIA-16",
+        "SRC-DIA-17",
+        "SRC-DIA-19",
+        "SRC-PREV-02"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "Use the same explicit query/hypothesis table with adaptive information gain per cost or a task-specific dominance rule. The ratio control ties exact optimization on both finite price regimes; a common adequate action may avoid identification entirely.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "With identical hypotheses, evidence, allowed tests and actions, which policy reaches the required decision with the least relevant total burden while maintaining the specified decision quality?",
+        "adverse_and_boundary_cases": [
+          "Maximum immediate information chooses a disproportionately costly test.",
+          "The common action disappears when the objective requires component-specific repair.",
+          "A partial leading set is treated as the whole hypothesis universe.",
+          "An omitted sensor fault or state-dependent manifestation defeats component-only reasoning.",
+          "Minimum cardinality and posterior ranking differ."
+        ],
+        "primary_measures": [
+          "Correct action and residual ambiguity for the stated objective",
+          "Cost of compute, observation, expert interpretation and mistaken interventions",
+          "Reliability and sensitivity to priors, likelihoods and oracle errors"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-03",
+        "COST-A2-04",
+        "COST-A2-05",
+        "COST-A2-06",
+        "COST-A2-08"
+      ],
+      "nonadoption_conditions": [
+        "A cheap direct check or already-justified common action is sufficient.",
+        "Decision consequences or observation semantics cannot be supplied.",
+        "An uncalibrated confidence score would be the only reason to exclude an action-relevant alternative."
+      ],
+      "reconsideration_reopen_conditions": [
+        "A new objective distinguishes currently equivalent candidates.",
+        "Observed wrong interventions or expensive inquiries reveal a concrete deficit.",
+        "Additional evidence or a valid resource contract supports a previously infeasible comparison."
+      ],
+      "uncertainty": [
+        "EX-C02 costs are stipulated units, not observed savings.",
+        "RBF-HS resource premises and query-space restrictions remain active.",
+        "No symptoms do not establish no faults under masking/intermittent models.",
+        "Wrong-answer robustness is not supplied by an unknown-answer option."
+      ],
+      "research_only_potential": "Calibrating local likelihoods, manifestation dependence, expert effort and action loss remains unperformed. An economical policy can remain ordinal or unresolved when numeric inputs are unavailable.",
+      "existing_case_ids": [
+        "EX-C02",
+        "EX-C03",
+        "DIA-CASE-RANKING",
+        "DIA-CASE-FAULTY-OBSERVATION",
+        "DIA-CASE-STRONG-0",
+        "DIA-CASE-EMPTY-CONFLICT",
+        "EX-V2-Q01",
+        "CASE-CMP-V3-01",
+        "CASE-CMP-V3-02",
+        "CASE-CMP-V3-03",
+        "CASE-FCA-CMP02-V4-01"
+      ],
+      "evidence_ceiling": "Exact finite counterexample and matched-information cheap-policy tie. No general ratio optimality, exact-search increment, runtime superiority or human-cost gain.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "case_id": "EX-V2-Q01",
+          "result": "Information gain per cost ties exact expected-cost search: original mean 2.25 / worst 3, unit-cost mean 2 / worst 2.",
+          "consequence": "Retain cost sensitivity; withdraw any inferred incremental benefit of exact optimization on this fixture."
+        }
+      ],
+      "completed_final_receiving": {
+        "mechanism_and_result": "Strong A/B menus give pause and no-pause failure. Full weak H remains INCOMPLETE because Safe(AB) is absent; complete minimal output cannot substitute for all compatible hypotheses. Complete graph formal-step menus yield separate modeled results. The accepted cheap query comparator tie remains unchanged.",
+        "case_ids": [
+          "CASE-CMP-V3-01",
+          "CASE-CMP-V3-02",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      },
+      "bounded_v4_receiving": {
+        "mechanism_and_result": "Receive the existing Host_a_X extent {XX,XY}, partial completion envelope {GX,GY} and finite relational positive extent {GX} into complete FORMAL_LEGAL_STEP menus. Their common sets are respectively {moveMethod(a,X,Y)}, empty, and {rY,rZ}. The actual dictionary fixes ground identities. Known A/B menus only bound the incomplete weak diagnosis answer by {pause}; they do not supply Safe(AB).",
+        "evidence": "data/fca-action-receiving-audit.json",
+        "case_ids": [
+          "CASE-FCA-CMP02-V4-01"
+        ],
+        "limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent."
+      }
+    },
+    {
+      "id": "INT-A2-05",
+      "title": "Maintain selected meanings through evolution and synchronization",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Specify which observations or correspondences should survive a change, retain exclusive information where needed, and revalidate the consumers actually affected by it.",
+      "scope_and_trigger": "Useful for recurring edits to related representations or persistent artifacts. Equality, refinement, intentional correction and policy-chosen reconciliation are different contracts.",
+      "property_ids": [
+        "ONT-04",
+        "ONT-06",
+        "MDE-02",
+        "MDE-03",
+        "MDE-04",
+        "MDE-06",
+        "MDE-07",
+        "GTS-07",
+        "CMP-01",
+        "CMP-04"
+      ],
+      "profile_ids": [
+        "PRO-GTS-06",
+        "PRO-MDE-02",
+        "PRO-MDE-03",
+        "PRO-MDE-04",
+        "PRO-MDE-05",
+        "PRO-MDE-07",
+        "PROF-CMP-01",
+        "PROF-CMP-04",
+        "PROF-ONT-04",
+        "PROF-ONT-06"
+      ],
+      "source_ids": [
+        "SRC-CMP-01",
+        "SRC-CMP-05",
+        "SRC-CMP-06",
+        "SRC-GTS-09",
+        "SRC-GTS-10",
+        "SRC-MDE-01",
+        "SRC-MDE-02",
+        "SRC-MDE-03",
+        "SRC-MDE-04",
+        "SRC-MDE-08",
+        "SRC-MDE-09",
+        "SRC-MDE-11",
+        "SRC-MDE-12",
+        "SRC-ONT-01",
+        "SRC-ONT-10",
+        "SRC-ONT-11",
+        "SRC-PREV-01"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "One authoritative side, a one-way export, a one-off explicit migration, or manual reconciliation with a short affected-question list.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "Across the same edit sequence and acceptance questions, does a maintained synchronization/dependency mechanism preserve intended outcomes with less total revision and correction work than direct reconciliation?",
+        "adverse_and_boundary_cases": [
+          "Same-name replacement hides a different identity.",
+          "Get/put or stability laws hold while the chosen repair violates user intent.",
+          "A partial operation satisfies a law vacuously.",
+          "An implicit dependency lies outside the declared affected closure.",
+          "An intentionally corrected belief should not be preserved for backward compatibility."
+        ],
+        "primary_measures": [
+          "Preserved required observations and intended changes",
+          "Lost exclusive information and stale consumers",
+          "Setup, migration, reconciliation and downstream correction cost"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-04",
+        "COST-A2-06",
+        "COST-A2-07",
+        "COST-A2-09",
+        "COST-A2-10"
+      ],
+      "nonadoption_conditions": [
+        "No recurring bidirectional editing or persistent correspondence is needed.",
+        "Identity and policy cannot be established.",
+        "Dependency incompleteness prevents a selective-only validity claim.",
+        "Manual reconciliation remains sufficient at observed workload."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Measured repeated reconciliation burden rises.",
+        "A missed dependency or information-loss witness defeats the present method.",
+        "Stable identities and a restricted edit language make a qualified mechanism possible."
+      ],
+      "uncertainty": [
+        "TGG theorem statements do not constitute a complete independent proof audit.",
+        "Passing finite lens tests does not prove arbitrary partial transformations.",
+        "A dependency graph may omit real semantic coupling."
+      ],
+      "research_only_potential": "Policy composition, economical retention of complements and cost-sensitive validation with unknown dependencies remain open.",
+      "existing_case_ids": [
+        "CASE-MDE-01",
+        "CASE-MDE-03",
+        "CASE-ONT-02",
+        "EX-C01",
+        "EX-C05",
+        "CASE-CMP-V3-02",
+        "CASE-CMP-V3-03"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "relations",
+          "id": "INT-A2-05",
+          "change": "Use the explicit context product-lens contract only for that view. Preserve source-specific TGG relational synchronization laws and proof-access conditions. Revalidate changed row/meaning claims; do not infer semantic truth from round-trip equations."
+        }
+      ],
+      "completed_context_operation": "A product lens carries exact context identities, meanings, three-valued incidence and evidence; complement notes do not change scientific content. The real abc row invalidates the affected implication, unknown d does not refute it, and direct assignment is a sufficient cheap control.",
+      "completed_final_receiving": {
+        "mechanism_and_result": "Receive the actual migration decoder and changed-row closure formula; preserve stale-renderer undefinedness. The TGG projection argument supplies a conditional source-to-target functionality obligation, with native synchronization laws and action menus independently unresolved.",
+        "case_ids": [
+          "CASE-CMP-V3-02",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      }
+    },
+    {
+      "id": "INT-A2-06",
+      "title": "Reuse a scoped conceptual contract or relational view",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Make a small directed crosswalk, module or relational abstraction available for the exact signatures, relation meanings and questions a receiver needs.",
+      "scope_and_trigger": "Useful when a stable repeated query needs selected knowledge across object sorts or vocabularies. Relational construction, semantic alignment and module preservation require their own profiles; one is not evidence for the others.",
+      "property_ids": [
+        "FCA-04",
+        "FCA-05",
+        "FCA-06",
+        "ONT-01",
+        "ONT-02",
+        "ONT-04",
+        "ONT-05",
+        "ONT-06",
+        "MDE-01",
+        "MDE-06"
+      ],
+      "profile_ids": [
+        "PRO-MDE-01",
+        "PRO-MDE-07",
+        "PROF-FCA-04",
+        "PROF-FCA-05",
+        "PROF-FCA-06",
+        "PROF-ONT-01",
+        "PROF-ONT-02",
+        "PROF-ONT-04",
+        "PROF-ONT-05",
+        "PROF-ONT-06"
+      ],
+      "source_ids": [
+        "SRC-FCA-04",
+        "SRC-FCA-05",
+        "SRC-FCA-06",
+        "SRC-FCA-07",
+        "SRC-FCA-08",
+        "SRC-FCA-09",
+        "SRC-MDE-05",
+        "SRC-MDE-06",
+        "SRC-MDE-07",
+        "SRC-MDE-09",
+        "SRC-ONT-01",
+        "SRC-ONT-02",
+        "SRC-ONT-03",
+        "SRC-ONT-04",
+        "SRC-ONT-05",
+        "SRC-ONT-06",
+        "SRC-ONT-08",
+        "SRC-ONT-09",
+        "SRC-ONT-10",
+        "SRC-ONT-11",
+        "SRC-ONT-14",
+        "SRC-FCA-11"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "A local glossary/crosswalk, a direct join or fixed relational query, a hand-selected contract with explicit tests, or the whole existing small ontology.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "For identical source knowledge and query/update workloads, does the selected reuse mechanism preserve consequential answers and reduce receiving, reasoning and maintenance cost compared with the direct crosswalk/query?",
+        "adverse_and_boundary_cases": [
+          "Equivalent spelling conceals different role or temporal meanings.",
+          "A module preserves its protected class but loses an unprotected existential query.",
+          "A relation-sensitive iterative reduction cycles despite finite inputs.",
+          "A directed mapping is silently treated as equivalence or invertibility."
+        ],
+        "primary_measures": [
+          "Correct answers within and outside the claimed preserved class",
+          "Clarity of unknown, mapping direction and lost distinctions",
+          "Extraction/join, receiving, interpretation and update effort"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-04",
+        "COST-A2-07",
+        "COST-A2-09",
+        "COST-A2-10"
+      ],
+      "nonadoption_conditions": [
+        "A direct query or glossary suffices.",
+        "The required query falls outside the module theorem.",
+        "RCA retention/identity/convergence conditions are unmet.",
+        "Meanings cannot be aligned at the required scope."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Stable repeated use makes reuse costs observable.",
+        "A new question exposes a missing relation or invalid correspondence.",
+        "An exact restricted logic/extractor or RCA implementation can be received and assessed."
+      ],
+      "uncertainty": [
+        "Coherent alignment does not establish intended equivalence.",
+        "Conditional module results do not protect every OWL query.",
+        "The received2026 RCA argument is preprint-level selected formal evidence, not an implementation validation."
+      ],
+      "research_only_potential": "The workload break-even point, meaning of grades and usefulness of relation-sensitive categories need local investigation; no universal ontology or relational platform is warranted.",
+      "existing_case_ids": [
+        "CASE-FCA-03",
+        "CASE-ONT-01",
+        "CASE-ONT-02",
+        "CASE-ONT-03",
+        "CASE-FCA-V2-03",
+        "CASE-FCA-V2-04",
+        "CASE-CMP-V3-01",
+        "CASE-CMP-V3-03",
+        "CASE-FCA-CMP02-V4-01"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "fca",
+          "id": "INT-A2-06",
+          "add_scientific_opportunity": "A declared graph predicate dictionary maps intents into actual conjunctions selecting finite rule matches or endpoints; a versioned context delta supplies FCA invalidation coordinates. Separate reverse contracts are in receiving-contracts.json.",
+          "add_case_ids": [
+            "CASE-FCA-V2-03",
+            "CASE-FCA-V2-04"
+          ],
+          "add_source_ids": [
+            "SRC-FCA-11"
+          ],
+          "add_boundary": "A possible/vacuous extent is not a feasible/certain repair domain. Intent guards supply no confluence, termination, completeness or arbitrary nested-condition compiler.",
+          "actual_next_input": "Producer output type, dictionary/map, graph/model version, endpoint-versus-invariant role, completion background, receiver operation and independent target premises."
+        },
+        {
+          "lane": "relations",
+          "id": "INT-A2-06",
+          "change": "A module conflict can supply a necessary full-repair hitting constraint with explicit incomplete coverage. Full conflict, repair or ranking preservation requires the stronger actual contracts; the source module theorem is not refuted."
+        }
+      ],
+      "module_partial_contribution": "A sound module-derived conflict supplies Δ∩C≠∅ as a necessary full-theory diagnosis constraint. It can exclude impossible candidates without supplying complete repairs or preserving rank.",
+      "completed_final_receiving": {
+        "mechanism_and_result": "Existing component identities, model versions, question meanings and evidence lineage are actual reusable contracts. The old closure plus one supplied-row membership bit suffices for this changed question; this is not a universally minimal key or net reuse benefit.",
+        "case_ids": [
+          "CASE-CMP-V3-01",
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      },
+      "bounded_v4_receiving": {
+        "mechanism_and_result": "The actual finite exists-witnessedStep.HostY attribute supplies a graph-state extent to common-action receiving. Separately, returned rY/rZ choices plus the existing transition interpretation reconstruct the same witnessedStep input for the existential attribute. This is bounded reuse of a finite relation, with no RCA iteration or runtime advantage.",
+        "evidence": "data/fca-action-receiving-audit.json",
+        "case_ids": [
+          "CASE-FCA-CMP02-V4-01"
+        ],
+        "limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent."
+      }
+    },
+    {
+      "id": "INT-A2-07",
+      "title": "Use learned output to broaden candidate alternatives",
+      "intake_status": "RESEARCH_ONLY_NET_BENEFIT_UNRESOLVED",
+      "capability_opportunity": "Let a learned method propose terms, relations, model edits or analogies that remain candidates until independently assessed for task meaning and correction cost.",
+      "scope_and_trigger": "Useful only when candidate discovery is a material bottleneck and an adequate adjudication process exists. Reference matching, syntactic validity and semantic usefulness are separate outcomes.",
+      "property_ids": [
+        "ONT-07",
+        "ONT-03",
+        "ONT-04",
+        "MDE-05",
+        "MDE-06",
+        "MDE-07",
+        "FCA-01",
+        "FCA-05",
+        "CMP-05",
+        "CMP-06"
+      ],
+      "profile_ids": [
+        "PRO-MDE-02",
+        "PRO-MDE-06",
+        "PRO-MDE-07",
+        "PROF-CMP-05",
+        "PROF-CMP-06",
+        "PROF-FCA-01",
+        "PROF-FCA-05",
+        "PROF-ONT-03",
+        "PROF-ONT-04",
+        "PROF-ONT-07"
+      ],
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-FCA-01",
+        "SRC-FCA-04",
+        "SRC-FCA-05",
+        "SRC-FCA-06",
+        "SRC-FCA-07",
+        "SRC-FCA-08",
+        "SRC-MDE-09",
+        "SRC-MDE-10",
+        "SRC-MDE-11",
+        "SRC-MDE-12",
+        "SRC-ONT-01",
+        "SRC-ONT-07",
+        "SRC-ONT-10",
+        "SRC-ONT-12",
+        "SRC-ONT-13"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "Reuse an existing vocabulary, dictionary extraction, templates, direct expert construction or finite enumeration.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "With the same accessible source material and task, do learned proposals add independently useful alternatives or lower total work after semantic review, correction, maintenance and downstream errors?",
+        "adverse_and_boundary_cases": [
+          "High reference score omits a rare task-critical distinction.",
+          "Training/reference material or shared benchmark ancestry supplies hidden information.",
+          "A generated model is used as the oracle that confirms its own candidate.",
+          "More plausible suggestions create larger review and correction queues."
+        ],
+        "primary_measures": [
+          "Accepted useful alternatives and important missed alternatives",
+          "Independent scenario/meaning judgments",
+          "Full generation, review, correction and subsequent-maintenance burden"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-03",
+        "COST-A2-05",
+        "COST-A2-06",
+        "COST-A2-07",
+        "COST-A2-09"
+      ],
+      "nonadoption_conditions": [
+        "Existing terms/templates answer the task.",
+        "Independent semantic adjudication is unavailable.",
+        "Verification burden exceeds direct construction.",
+        "Evidence only establishes benchmark-string agreement."
+      ],
+      "reconsideration_reopen_conditions": [
+        "A concrete bottleneck, held-out task family and affordable comparator are supplied.",
+        "Observed correction and transfer outcomes support a narrower useful profile."
+      ],
+      "uncertainty": [
+        "No net engineering benefit is established for the intended receiver.",
+        "Shared ontology/benchmark families are dependent evidence.",
+        "Plausible novel alternatives lack ground truth unless a separate task test is supplied."
+      ],
+      "research_only_potential": "Prospective evaluation of useful novelty, actual correction effort and transfer under changed premises remains research-only. This does not prescribe a model, agent or tool integration.",
+      "existing_case_ids": [
+        "CASE-MDE-02",
+        "CASE-FCA-01",
+        "EX-C04",
+        "EX-C06",
+        "CASE-CMP-V3-03"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "relations",
+          "id": "INT-A2-07",
+          "change": "A learned diagnostic alphabet/cache is not an ontology alignment. Require actual paired meanings/correspondence and a protected question; retain the proposal as a hypothesis when absent."
+        }
+      ],
+      "alignment_boundary": "Learned diagnostic symbols or cached outputs do not determine ontology correspondences. Preserve the explicitly examined transfer hypothesis until paired meanings and an actual adapter are supplied; a hand-supplied interpretation is a distinct input.",
+      "completed_final_receiving": {
+        "mechanism_and_result": "The affected learned-output relation remains unresolved: no actual learned proposal and interpretation binding is supplied. MDE validation has actual migration/lens observations, but those are not learner outputs.",
+        "case_ids": [
+          "CASE-CMP-V3-03"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      }
+    },
+    {
+      "id": "INT-A2-08",
+      "title": "Analyze rule interaction or normalization only where the task needs it",
+      "intake_status": "CONDITIONAL_SCIENTIFIC_OPPORTUNITY",
+      "capability_opportunity": "Expose deletion/use, read/write and forbidden-context conflicts; seek a scoped order-independence or normalization certificate when different execution orders must agree.",
+      "scope_and_trigger": "Useful for repeated interacting structural transformations with a genuine order-independence requirement. Intentional design-space branching is a different objective.",
+      "property_ids": [
+        "GTS-01",
+        "GTS-02",
+        "GTS-03",
+        "GTS-04",
+        "GTS-05",
+        "MDE-02",
+        "MDE-07",
+        "CMP-04"
+      ],
+      "profile_ids": [
+        "PRO-GTS-01",
+        "PRO-GTS-02",
+        "PRO-GTS-03",
+        "PRO-GTS-04",
+        "PRO-MDE-02",
+        "PRO-MDE-07",
+        "PROF-CMP-04"
+      ],
+      "source_ids": [
+        "SRC-GTS-01",
+        "SRC-GTS-02",
+        "SRC-GTS-03",
+        "SRC-GTS-04",
+        "SRC-GTS-05",
+        "SRC-GTS-06",
+        "SRC-GTS-07",
+        "SRC-MDE-01",
+        "SRC-MDE-04",
+        "SRC-MDE-12"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "An explicit fixed strategy, a small read/write/guard table, direct integrity checks or complete finite reachable-state exploration.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "Under the same rule meanings and inputs, does formal interaction analysis eliminate material order-dependent failures or reduce repeated checking enough to justify proof/tool and maintenance costs?",
+        "adverse_and_boundary_cases": [
+          "Disjoint visible matches conflict through a negative condition or data attribute.",
+          "Ordinary joins do not satisfy the required persistent-node condition.",
+          "A restricted input domain is not closed under reductions.",
+          "A failed sufficient certificate is reported as a proof of nonconfluence.",
+          "Confluence is confused with termination or useful progress."
+        ],
+        "primary_measures": [
+          "Observed counterexamples and valid certificates for the declared property",
+          "Unresolved cases correctly left unknown",
+          "Analysis, strategy, proof receiving and rule-maintenance burden"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-04",
+        "COST-A2-06",
+        "COST-A2-07",
+        "COST-A2-09"
+      ],
+      "nonadoption_conditions": [
+        "A single fixed edit or strategy meets the task.",
+        "Useful alternatives should deliberately remain nonconfluent.",
+        "The implementation profile has no applicable theorem or adequate bounded analysis."
+      ],
+      "reconsideration_reopen_conditions": [
+        "A real ordering counterexample or recurring repeated checks appears.",
+        "A restricted closed input class and exact implementation correspondence become available."
+      ],
+      "uncertainty": [
+        "Sufficient conditions are not necessary conditions.",
+        "Termination from a chosen domain needs a separate witness.",
+        "NAC/attribute/SPO profiles cannot inherit plain DPO results silently."
+      ],
+      "research_only_potential": "Economical domain relevance checking and the value of contemporary mechanized proofs for a particular engine require new scoped receiving; no tool assurance is inferred here.",
+      "existing_case_ids": [
+        "CASE-GTS-01",
+        "CASE-GTS-02",
+        "CASE-GTS-03",
+        "CASE-GTS-04",
+        "EX-C05",
+        "CASE-GTS-V2-01",
+        "CASE-CMP-V3-02",
+        "CASE-FCA-CMP02-V4-01"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "completed_continuation": [
+        {
+          "lane": "graph",
+          "id": "INT-A2-08",
+          "add_existing_case_id": "CASE-GTS-V2-01",
+          "completed_science": "A real rule guard and finite input-domain construction is available from supplied FCA predicates; hard preservation and useful progress are separately exhibited.",
+          "boundary": "Do not convert the local-delta/goal-domain result into critical-pair, confluence, reduction-closure or termination evidence. Retain exact NAC/DPO versus other profile distinctions."
+        },
+        {
+          "lane": "relations",
+          "id": "INT-A2-08",
+          "change": "Receive actual domain/guard/witness operands. Relevant critical-pair sources use subgraph closure/embedding, not literal complete-row membership. A finite witnessedStep input does not analyze RCA iteration."
+        }
+      ],
+      "partial_domain_operation": "A compiled finite host predicate can select a relevant source-domain operand. Critical-pair overlap relevance uses subgraph closure/embedding; literal membership in complete context rows is unsound. Strong joinability, reduction closure and any termination theorem remain separate.",
+      "completed_final_receiving": {
+        "mechanism_and_result": "Actual rule results, residual matches, fork endpoints and closure witnesses supply composite carriers/questions. Formal legal-step intersection receives the complete ground action identity; a common action has +1/-3 deltas and leaves the selected domain. Equal-score states can lack a common immediate action and still join via separate steps.",
+        "case_ids": [
+          "CASE-CMP-V3-02"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      },
+      "bounded_v4_receiving": {
+        "mechanism_and_result": "Existing context extents and compatible graph completions are native inputs to formal rule-action intersections. A common move can have +1/-3 score deltas and leave its input domain. The XX→XY / XX→YX calculation concerns an independent-move fork and a candidate join leg, without a critical-pair certificate. Separate-path joining remains distinct from a common immediate step.",
+        "evidence": "data/fca-action-receiving-audit.json",
+        "case_ids": [
+          "CASE-FCA-CMP02-V4-01"
+        ],
+        "limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent."
+      }
+    },
+    {
+      "id": "INT-A2-09",
+      "title": "Compare output-specific and repeated-observation diagnosis mechanisms",
+      "intake_status": "RESEARCH_ONLY_METHOD_AND_BENEFIT_UNRESOLVED",
+      "capability_opportunity": "Investigate direct approximate component ranking, pseudo-normal observation analysis, and learned multiple-observation diagnosis with result reuse as distinct mechanism candidates. Different output targets and evidence uses must retain separate contracts.",
+      "scope_and_trigger": "Use a component-ranking route only when an inspection order is sufficient; examine pseudo-normal cases only under an explicit activation/fault model; consider learning and caching only where representation or repeated computation is a material bottleneck.",
+      "property_ids": [
+        "DIA-P11",
+        "DIA-P12",
+        "DIA-P13",
+        "DIA-P01",
+        "DIA-P04",
+        "DIA-P05",
+        "DIA-P08",
+        "DIA-P09",
+        "CMP-05",
+        "MDE-06"
+      ],
+      "profile_ids": [
+        "DIA-PROF-01",
+        "DIA-PROF-02",
+        "DIA-PROF-03",
+        "DIA-PROF-04",
+        "DIA-PROF-06",
+        "DIA-PROF-07",
+        "DIA-PROF-08",
+        "PRO-DIA-S01",
+        "PRO-DIA-S02",
+        "PRO-DIA-S03",
+        "PRO-DIA-S04",
+        "PRO-DIA-S05",
+        "PRO-MDE-07",
+        "PROF-CMP-05"
+      ],
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-DIA-01",
+        "SRC-DIA-02",
+        "SRC-DIA-03",
+        "SRC-DIA-04",
+        "SRC-DIA-05",
+        "SRC-DIA-06",
+        "SRC-DIA-08",
+        "SRC-DIA-09",
+        "SRC-DIA-10",
+        "SRC-DIA-11",
+        "SRC-DIA-14",
+        "SRC-DIA-15",
+        "SRC-DIA-16",
+        "SRC-DIA-17",
+        "SRC-DIA-19",
+        "SRC-DIA-S01",
+        "SRC-DIA-S02",
+        "SRC-DIA-S03",
+        "SRC-MDE-09"
+      ],
+      "dependency_mode": "ROUTE_SPECIFIC: receive the selected property and its applicable profile; the list is not a mandatory conjunction of all mechanisms.",
+      "sufficient_simpler_alternative": "For ranking, a labeled conflict-frequency score or bounded diagnosis sample; for pseudo-normal analysis, direct structural reasoning over the same real cases; for representation, a fixed expert discretization using the same observations; for caching, direct recomputation under the same diagnosis contract.",
+      "comparison_study": {
+        "status": "PROPOSED_NOT_EXECUTED",
+        "protocol_ref": "STUDY-A2-01",
+        "question": "For each separate output contract, does the proposed mechanism retain the required correctness and lower total burden compared with its equally informed simpler control? Do not compare a component score with full joint diagnosis enumeration as if the outputs were interchangeable.",
+        "adverse_and_boundary_cases": [
+          "High component marginals need not form a supported joint fault set.",
+          "A virtual key-node flip is a model calculation, not a new physical observation.",
+          "Conditional functional normality does not establish permanent health.",
+          "Removing recursive calls can leave an unbounded explicit worklist.",
+          "Different simulation seeds can retain the same modeling bias.",
+          "The same observation value under a changed model, discretizer or evidence window can require a different cached result."
+        ],
+        "primary_measures": [
+          "Component-ranking fidelity/calibration for the declared output target",
+          "Retention of required diagnoses after any proposed pruning",
+          "Actual stack, worklist, memory and computation costs under equal output requirements",
+          "Held-out diagnostic distinctions and total learning/correction cost",
+          "Cache/recomputation agreement across explicit context-change cases"
+        ],
+        "equal_information_requirement": "Same task, evidence, semantic distinctions, allowed actions, authority, reference answers and available tool capabilities; record every deliberate difference."
+      },
+      "cost_dimension_ids": [
+        "COST-A2-01",
+        "COST-A2-02",
+        "COST-A2-03",
+        "COST-A2-04",
+        "COST-A2-06",
+        "COST-A2-07"
+      ],
+      "nonadoption_conditions": [
+        "The consumer requires exact joint explanations that a component score does not supply.",
+        "Key-node/pruning or approximation assumptions cannot be received.",
+        "The explicit representation is adequate at lower cost.",
+        "Observation reuse is rare or context changes defeat a justified cache equivalence."
+      ],
+      "reconsideration_reopen_conditions": [
+        "Exact method/theorem/evaluation text becomes available.",
+        "A concrete task provides the output contract, observation regime and equal-information reference.",
+        "A real recursion-stack, representation or repeated-computation bottleneck appears."
+      ],
+      "uncertainty": [
+        "Direct-ranking and pseudo-normal papers are received at primary-abstract depth; exact estimators and pruning conditions remain unknown.",
+        "The learned/cache paper supplies selected publisher method preview beyond its abstract, but full algorithms and experimental protocols are unavailable.",
+        "No accuracy, speed, calibration, safe-pruning, cache-soundness or external-generalization superiority is established.",
+        "Shared author/institution and simulator ancestry prevent treating the papers as independent replications of one effect."
+      ],
+      "research_only_potential": "Retain these mechanisms in the scientific population despite limited access. Stronger guarantees require exact assumptions and a task-controlled comparison. No native algorithm, learning service or cache is mandated.",
+      "existing_case_ids": [
+        "DIA-SCASE-01",
+        "DIA-SCASE-02",
+        "DIA-CASE-RANKING",
+        "DIA-CASE-STRONG-0",
+        "DIA-CASE-FAULTY-OBSERVATION",
+        "CASE-CMP-V3-01"
+      ],
+      "evidence_ceiling": "Received disciplinary/composite scope and listed authored examples. Proposed practical comparison has not been performed; no empirical gain is asserted.",
+      "implementation_disposition": "UNDETERMINED_BY_THIS_SCIENTIFIC_INTAKE",
+      "next_receiving_action": "Both existing independent functions receive affected v4 science on the same exact core; later native consumer assessment remains a separate authorized task, not an extra scientific S prerequisite.",
+      "mechanism_contracts": [
+        {
+          "id": "INT-A2-09-M01",
+          "property_ids": [
+            "DIA-P11"
+          ],
+          "profile_ids": [
+            "PRO-DIA-S01"
+          ],
+          "source_ids": [
+            "SRC-DIA-S01"
+          ],
+          "bearer": "Conflict family, probability/approximation assumptions and component-level output",
+          "mechanism": "Incrementally approximate component posterior ranking without explicit diagnosis enumeration.",
+          "distinction": "Marginal ranking is not a joint explanation or guaranteed repair set.",
+          "unresolved": "Estimator, prior/dependence, normalization, conflict completeness and ranking-error/calibration guarantees."
+        },
+        {
+          "id": "INT-A2-09-M02",
+          "property_ids": [
+            "DIA-P12"
+          ],
+          "profile_ids": [
+            "PRO-DIA-S02"
+          ],
+          "source_ids": [
+            "SRC-DIA-S02"
+          ],
+          "bearer": "Modeled circuit, agreement observations, selected key nodes and virtual perturbation",
+          "mechanism": "Use pseudo-normal evidence with virtual output flips to propose conditionally normal components or reduced suspects.",
+          "distinction": "Model-generated perturbation is not a new measurement; conditional functional normality is not permanent health.",
+          "unresolved": "Exact key-node definition, fault/activation profile, exclusion certificate and population-preserving pruning conditions."
+        },
+        {
+          "id": "INT-A2-09-M03",
+          "property_ids": [
+            "DIA-P12"
+          ],
+          "profile_ids": [
+            "PRO-DIA-S03"
+          ],
+          "source_ids": [
+            "SRC-DIA-S02"
+          ],
+          "bearer": "Traversal implementation, explicit work structure and runtime",
+          "mechanism": "Iterative traversal mitigates recursion-call-stack depth limitations.",
+          "distinction": "Stack mitigation is separate from total-memory, completeness and time guarantees.",
+          "unresolved": "Worklist discipline, revisits, exact algorithm and resource/completeness bounds."
+        },
+        {
+          "id": "INT-A2-09-M04",
+          "property_ids": [
+            "DIA-P13"
+          ],
+          "profile_ids": [
+            "PRO-DIA-S04"
+          ],
+          "source_ids": [
+            "SRC-DIA-S03"
+          ],
+          "bearer": "Simulator/data source, learned representation, training distribution and diagnosis task",
+          "mechanism": "Learn from multiple generated observations to alter the diagnostic representation.",
+          "distinction": "More simulated observations need not be independent, representative or better than equal-information expert discretization.",
+          "unresolved": "Training/split protocol, fault coverage, representation uncertainty and transfer beyond stated simulation."
+        },
+        {
+          "id": "INT-A2-09-M05",
+          "property_ids": [
+            "DIA-P13"
+          ],
+          "profile_ids": [
+            "PRO-DIA-S05"
+          ],
+          "source_ids": [
+            "SRC-DIA-S03"
+          ],
+          "bearer": "Cache key, diagnosis computation, context/version and result",
+          "mechanism": "Reuse a matching observation-to-diagnosis result; compute and store a miss.",
+          "distinction": "Cache key equivalence must imply result equivalence; a hit is not independent confirmation.",
+          "unresolved": "Exact key, hidden state, invalidation, determinism, reuse frequency and full memory/maintenance cost."
+        }
+      ],
+      "completed_continuation": [
+        {
+          "lane": "relations",
+          "id": "INT-A2-09",
+          "change": "Retain sound partial conflicts as input to output-contract assessment or the named frequency comparator. Do not assert acceptance/calibration/ranking preservation by the unread IEEE estimator; preserve source access ceilings."
+        }
+      ],
+      "partial_conflict_input_boundary": "An incomplete sound conflict family remains useful data and supports the labeled conflict-frequency comparator. Compatibility with the unread published approximate estimator, posterior calibration, complete diagnoses and rank preservation are not established.",
+      "completed_final_receiving": {
+        "mechanism_and_result": "The output contract supplies the actual candidate denominator and required question. Minimal-class, all-compatible, posterior, component, normality-boundary and cache outputs retain distinct meanings. A returned common action can satisfy a scoped output requirement without proving enumeration or resource bounds.",
+        "case_ids": [
+          "CASE-CMP-V3-01"
+        ],
+        "evidence": "experiments/composite_receiving/results.json",
+        "evidence_ceiling": "Focused author calculations and conditional arguments on supplied outputs. Proposed field/lifecycle comparisons remain unperformed."
+      }
+    }
+  ],
+  "cost_dimensions": [
+    {
+      "id": "COST-A2-01",
+      "name": "Evidence and task formation",
+      "includes": [
+        "Choosing questions/populations",
+        "Obtaining and checking evidence",
+        "Defining an independent expected answer"
+      ],
+      "units": [
+        "human minutes",
+        "source accesses",
+        "currency where actually incurred"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-02",
+      "name": "Representation and interpretation",
+      "includes": [
+        "Attribute/identity/meaning elicitation",
+        "Model/schema/rule/ontology construction",
+        "Understanding and explaining distinctions"
+      ],
+      "units": [
+        "human minutes",
+        "documented correction work"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-03",
+      "name": "Generation and unsuccessful branches",
+      "includes": [
+        "Model/provider inference",
+        "Search or candidate generation",
+        "Discarded branches and retries"
+      ],
+      "units": [
+        "actual provider usage if supplied",
+        "CPU time",
+        "peak memory",
+        "candidate count as supporting measure"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-04",
+      "name": "Formal computation and tool validation",
+      "includes": [
+        "Reasoner/search calls",
+        "Conflict/critical-pair/concept enumeration",
+        "Checking engine and theorem correspondence"
+      ],
+      "units": [
+        "wall/CPU time",
+        "peak memory",
+        "human minutes"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-05",
+      "name": "Inquiry and interaction",
+      "includes": [
+        "Obtaining measurements",
+        "Expert reading/answering",
+        "Instrument delay and task disruption"
+      ],
+      "units": [
+        "minutes",
+        "expense",
+        "interruption count with context"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-06",
+      "name": "Review, correction and wrong decisions",
+      "includes": [
+        "Semantic adjudication",
+        "Correction and regression work",
+        "Consequences of false acceptance/rejection or mistaken intervention"
+      ],
+      "units": [
+        "minutes",
+        "explicit domain loss/ordinal consequences"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-07",
+      "name": "Integration and upkeep",
+      "includes": [
+        "Correspondence/identity maintenance",
+        "Changed requirements/languages",
+        "Revalidation and stale-consumer discovery"
+      ],
+      "units": [
+        "minutes per change",
+        "change frequency",
+        "failure consequences"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-08",
+      "name": "Intervention and recovery",
+      "includes": [
+        "Applying an action",
+        "Downtime or disruption",
+        "Reversal/recovery",
+        "New fault risk when relevant"
+      ],
+      "units": [
+        "minutes",
+        "expense",
+        "domain-specific loss"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-09",
+      "name": "Receiving and reuse",
+      "includes": [
+        "Cold successor interpretation",
+        "Retrieval/context burden",
+        "Repeated explanation",
+        "Negative transfer under changed premises"
+      ],
+      "units": [
+        "minutes",
+        "correct-action/limitation outcomes",
+        "actual context volume when relevant"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    },
+    {
+      "id": "COST-A2-10",
+      "name": "Retirement and exit",
+      "includes": [
+        "Removing unused machinery",
+        "Preserving required knowledge",
+        "Migrating away from stale dependencies"
+      ],
+      "units": [
+        "minutes",
+        "expense",
+        "unrecovered information consequences"
+      ],
+      "status": "UNMEASURED_FOR_APPLICATION"
+    }
+  ],
+  "comparison_protocol": {
+    "id": "STUDY-A2-01",
+    "status": "PROPOSED_NOT_EXECUTED",
+    "purpose": "Distinguish mechanism benefit from more information, attempts, tools or oracle privilege.",
+    "steps": [
+      "Specify the actual task, population, decision objective, relevant failure costs and acceptable answer forms before selecting a method. Separate necessary correctness from convenience or aesthetic preference.",
+      "Create the cheapest credible comparator that receives the same evidence and semantic distinctions. Give each arm the same permissible actions, authority and tool capabilities; record deliberate differences instead of silently attributing them to representation.",
+      "Separate information acquisition from representation effects. If one arm gets more evidence or a stronger learned oracle, treat that as a separate intervention/cost rather than an equal-information benefit.",
+      "Use paired cases or equivalent copies. Include an ordinary small case, a material interaction, a changed-premise case, a rare consequential exception and a no-value/nontrigger case where relevant. Select cases for discrimination, not a fixed quota.",
+      "Keep expected answers independent where the claim requires external adequacy. For mathematical cases, expose the formal oracle and dependencies. A human task study may use blinded assessment or ordering controls where they materially address a bias.",
+      "Use information-preserving ablations: removing an FCA lattice, reasoner or graph engine must not also remove facts the table comparator needs. Conversely, do not give the simpler arm an unexplained final answer.",
+      "Measure primary task outcomes and the costs that can change the decision. Report component costs and units before any aggregate; use declared tradeoffs and sensitivity ranges. Missing costs remain unknown, not zero.",
+      "Distinguish initial setup from repeated use and evolution. A claimed amortization horizon needs observed workload and actual upkeep, not a guessed repetition count.",
+      "Retain counterexamples, failed candidate branches and inapplicable/unknown outcomes. State sample limits and the actual evidence class. Stop a proportionate pilot when its concrete discriminating question is resolved; broaden only for a remaining material question."
+    ],
+    "primary_outcomes": [
+      "Correct required distinction or answer",
+      "Useful solution/action and explicitly retained uncertainty",
+      "Valid transformation or justified revision",
+      "Correct transfer under changed premises"
+    ],
+    "supporting_measures": [
+      "Record/model size",
+      "Question count",
+      "Candidate count",
+      "CPU/memory/provider usage"
+    ],
+    "forbidden_inferences": [
+      "Toy execution proves field efficacy",
+      "Small artifact implies lower total human cost",
+      "More correct-looking outputs prove independent semantic validity",
+      "A complete schema proves independent qualification"
+    ],
+    "decision_outcomes": {
+      "RETAIN_SCIENTIFIC_METHOD_WITHOUT_NATIVE_ADOPTION": "The claim is useful knowledge but no permanent mechanism is justified.",
+      "CONTINUE_WITH_SIMPLE_ALTERNATIVE": "Same acceptable task outcome at sufficient lower burden in received scope.",
+      "NARROW_OR_REVISE_CANDIDATE": "A boundary/adverse case changes the proposed operation or its profile.",
+      "RESEARCH_ONLY": "A material empirical/formal question remains and an actual discriminator is named.",
+      "LATER_FORMULATION_OPPORTUNITY": "Qualified evidence and a concrete receiving task justify considering formulation; this is not implementation approval."
+    }
+  },
+  "interfaces": [
+    {
+      "id": "IF-A2-L1-01",
+      "direction": "A2 question to later L1 receiving",
+      "question": "Which exact observation/source/version is being represented, and which parts are measured, inferred, asserted or not inspected?",
+      "needed_for": [
+        "DIA-P01",
+        "DIA-P05",
+        "FCA-03",
+        "CMP-05"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L1-02",
+      "direction": "A2 question to later L1 receiving",
+      "question": "Can missing, unknown, contradictory, superseded and outside-scope states survive retrieval and preservation without being collapsed into false?",
+      "needed_for": [
+        "FCA-03",
+        "ONT-02",
+        "DIA-P05",
+        "DIA-P06"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L1-03",
+      "direction": "A2 question to later L1 receiving",
+      "question": "What source/evaluator dependencies and changed premises must be carried so that a re-encoded prediction is not mistaken for independent observation?",
+      "needed_for": [
+        "CMP-05",
+        "ONT-07",
+        "MDE-07",
+        "DIA-P04"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L1-04",
+      "direction": "A2 question to later L1 receiving",
+      "question": "What contextual measurement, population, time, identity and currentness evidence supports this proposed transfer, and which new observation could discriminate rivals at acceptable cost?",
+      "needed_for": [
+        "MDE-01",
+        "ONT-04",
+        "DIA-P06",
+        "DIA-P09"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L1-05",
+      "direction": "A2 question to later L1 receiving",
+      "question": "When a premise changes, can the relevant earlier evidence and affected derivations be recovered without assuming that all other claims are stale or that all dependencies were known?",
+      "needed_for": [
+        "MDE-04",
+        "ONT-06",
+        "DIA-P05",
+        "CMP-05"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L3-01",
+      "direction": "A2 question to later L3 receiving",
+      "question": "Does the representation let the intended receiver make the required detection/localization/action distinction, compared with an equally informed table?",
+      "needed_for": [
+        "CMP-01",
+        "CMP-02",
+        "MDE-01",
+        "ONT-03"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L3-02",
+      "direction": "A2 question to later L3 receiving",
+      "question": "Can a receiver distinguish model-relative PASS, adverse witness, UNKNOWN and INAPPLICABLE and avoid reading conformance or confidence as external truth?",
+      "needed_for": [
+        "ONT-02",
+        "MDE-07",
+        "DIA-P01",
+        "DIA-P06"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L3-03",
+      "direction": "A2 question to later L3 receiving",
+      "question": "Do generated/refined alternatives improve prospective task outcomes after setup, review, correction, upkeep and receiving costs, including rare adverse cases?",
+      "needed_for": [
+        "MDE-05",
+        "MDE-06",
+        "ONT-07",
+        "CMP-06"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L3-04",
+      "direction": "A2 question to later L3 receiving",
+      "question": "Does the next question improve the decision enough for its actual interaction cost, and can a common acceptable action avoid unnecessary identification?",
+      "needed_for": [
+        "DIA-P07",
+        "CMP-02"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    },
+    {
+      "id": "IF-A2-L3-05",
+      "direction": "A2 question to later L3 receiving",
+      "question": "Can a cold successor reuse a result at its original limits, detect changed premises and adapt it without losing negative cases or incurring excess capture/retrieval burden?",
+      "needed_for": [
+        "ONT-06",
+        "MDE-04",
+        "CMP-01",
+        "CMP-05"
+      ],
+      "state": "NONCONCLUSIVE_INTERFACE_QUESTION"
+    }
+  ],
+  "shared_uncertainties": [
+    {
+      "id": "UNC-A2-01",
+      "kind": "EXTERNAL_ADEQUACY",
+      "claim": "Constructed populations, formal meanings and synthetic oracles do not establish real-domain coverage.",
+      "consequence": "Keep model-relative results scoped; obtain independent observations before external transfer.",
+      "property_ids": [
+        "MDE-01",
+        "FCA-01",
+        "ONT-01",
+        "DIA-P01",
+        "CMP-01"
+      ]
+    },
+    {
+      "id": "UNC-A2-02",
+      "kind": "COMPARATIVE_EFFECT_UNMEASURED",
+      "claim": "No target-specific productivity, reliability, cost saving or net engineering gain was measured.",
+      "consequence": "Use proposed equal-information comparisons; unmeasured components remain unknown.",
+      "property_ids": [
+        "MDE-06",
+        "ONT-07",
+        "DIA-P07",
+        "CMP-06"
+      ]
+    },
+    {
+      "id": "UNC-A2-03",
+      "kind": "PRIMARY_ACCESS_LIMIT",
+      "claim": "Detailed claims beyond actually inspected primary portions remain unavailable or bounded, including Titanic performance,1991diagnosis spectrum,2023main sequential article and extendedTGG proofs.",
+      "consequence": "Retrieve exact source before consuming those unreceived claims; narrower received properties remain separately assessable.",
+      "property_ids": [
+        "FCA-05",
+        "DIA-P02",
+        "DIA-P06",
+        "GTS-07"
+      ]
+    },
+    {
+      "id": "UNC-A2-04",
+      "kind": "IMPLEMENTATION_AND_LANGUAGE_PROFILE",
+      "claim": "Formal premises and selected definitions are not certificates for any chosen processor or engine.",
+      "consequence": "Receive exact standards/version/category/solver implementation and validate the claimed transfer.",
+      "property_ids": [
+        "ONT-02",
+        "FCA-06",
+        "GTS-01",
+        "GTS-03",
+        "GTS-07",
+        "MDE-07",
+        "DIA-P08"
+      ]
+    },
+    {
+      "id": "UNC-A2-05",
+      "kind": "ORACLE_AND_PROBABILITY",
+      "claim": "Reliability, source dependence, manifestation probabilities and local loss/cost values are not supplied by a logical query framework.",
+      "consequence": "Use explicit unknown/partial outcomes and sensitivity; do not manufacture calibrated confidence.",
+      "property_ids": [
+        "FCA-02",
+        "DIA-P04",
+        "DIA-P05",
+        "DIA-P06",
+        "DIA-P09",
+        "CMP-05"
+      ]
+    },
+    {
+      "id": "UNC-A2-06",
+      "kind": "INDEPENDENT_QUALIFICATION_PENDING",
+      "claim": "A2 author checks and coauthor contributions are not either of D’s required independent review functions.",
+      "consequence": "Both independent functions completed v3 judgments; their affected v4 receiving on the same scientific core remains pending. No replacement function, whole-population campaign or publication/native execution prerequisite is imposed.",
+      "property_ids": [
+        "CMP-01",
+        "CMP-02",
+        "CMP-03",
+        "CMP-04",
+        "CMP-05",
+        "CMP-06",
+        "DIA-P01",
+        "DIA-P02",
+        "DIA-P03",
+        "DIA-P04",
+        "DIA-P05",
+        "DIA-P06",
+        "DIA-P07",
+        "DIA-P08",
+        "DIA-P09",
+        "DIA-P10",
+        "DIA-P11",
+        "DIA-P12",
+        "DIA-P13",
+        "FCA-01",
+        "FCA-02",
+        "FCA-03",
+        "FCA-04",
+        "FCA-05",
+        "FCA-06",
+        "GTS-01",
+        "GTS-02",
+        "GTS-03",
+        "GTS-04",
+        "GTS-05",
+        "GTS-06",
+        "GTS-07",
+        "MDE-01",
+        "MDE-02",
+        "MDE-03",
+        "MDE-04",
+        "MDE-05",
+        "MDE-06",
+        "MDE-07",
+        "ONT-01",
+        "ONT-02",
+        "ONT-03",
+        "ONT-04",
+        "ONT-05",
+        "ONT-06",
+        "ONT-07"
+      ]
+    }
+  ],
+  "review_state": {
+    "v3_first_function": "COMPLETED_WITH_A2_V3_QF01",
+    "v3_distinct_adversarial_function": "COMPLETED_WITH_ADV_A2_V3_01",
+    "v4_both_existing_functions": "AFFECTED_TERMINAL_RECEIVING_PENDING",
+    "author_role": "Author/coauthor checks are not independent terminal judgments.",
+    "S": "HELD_PENDING_ACTUAL_SAME_CORE_A2_QUALIFICATION",
+    "publication_or_native_execution_are_S_prerequisites": false
+  },
+  "source_dependence_rule": "Receive source access/version/dependence groups and evaluator/shared-example dependencies from the full registry and reports. Multiple representations, papers or conversations are not independent empirical replications by default.",
+  "negative_relation_rule": "Receive the complete current directions and actual contracts from data/relations.json and data/receiving-contracts.json. The common admission rule was causally audited; hypotheses are not admitted merely by a future map condition. Sound partial constraints remain credited without a whole-target proof demand.",
+  "change_rule": "A changed question, identity, model/observation, language/version, query class, oracle, costs, objective or dependent source reopens the affected property/profile/relations/configurations/intake. Preserve old scoped validity and create a new subject for material scientific corrections.",
+  "authority_boundary": "No native owner, RLGWO, feature/platform mandate, production change, tracker acceptance or implementation disposition is assigned. Future formulation remains a distinct operation after appropriate receiving.",
+  "three_delivery_accounting": {
+    "scientific_publication": "Root prepares complete public edition/correspondence. Unpublished; independent scientific/public fidelity/source-safety receiving, exact destination, specific authority and delivery/readback remain pending.",
+    "documentation": "Target-neutral explanations/audiences/supporting claims and status in documentation dispositions. B resolves actual maintained sources and warranted update or evidenced no-update.",
+    "operative_incorporation": "This neutral intake is prepared; current native consumers have not been assessed and no adoption or operative NO_CHANGE judgment is made.",
+    "scheduling": "Qualified and specifically authorized standalone lineage publication need not wait for S or unrelated native work; actual source/shared-owner dependencies still apply.",
+    "no_change_rule": "A disposition applies only to its named obligation and scope; present adequacy does not close investigation of proportionate developmental opportunity."
+  },
+  "continuation_scope": "Original nine opportunities retained and substantively developed. Completed finite science is separated from proposed external studies. No native owner/current-consumer judgment, no adoption or NO_CHANGE disposition, and no implementation mandate.",
+  "convergence_scope": {
+    "affected_evidence": "data/composite-receiving-audit.json",
+    "completed_work": "Actual receiving on supplied inputs, maps and questions; accepted discipline mechanisms and comparisons preserved.",
+    "weak_admission": "INCOMPLETE: Safe(AB) is missing.",
+    "native_action": "No native implementation or adoption has been authorized or performed."
+  },
+  "bounded_convergence_scope": {
+    "directions": [
+      "CMP-02=>FCA-01",
+      "CMP-02=>FCA-02",
+      "CMP-02=>FCA-03",
+      "CMP-02=>FCA-04",
+      "CMP-02=>FCA-05",
+      "CMP-02=>FCA-06",
+      "FCA-01=>CMP-02",
+      "FCA-02=>CMP-02",
+      "FCA-03=>CMP-02",
+      "FCA-04=>CMP-02",
+      "FCA-05=>CMP-02",
+      "FCA-06=>CMP-02"
+    ],
+    "audit": "data/fca-action-receiving-audit.json",
+    "stronger_limits": "Only the supplied finite graph profile is received. No actual host is inferred, no unknown cell is filled, no physical safety or execution authority is supplied, and no RCA iteration or full configuration benefit is established. Weak Safe(AB) stays absent.",
+    "native_action": "No native consumer assessment, implementation, adoption or operative NO_CHANGE disposition is claimed."
+  }
+}

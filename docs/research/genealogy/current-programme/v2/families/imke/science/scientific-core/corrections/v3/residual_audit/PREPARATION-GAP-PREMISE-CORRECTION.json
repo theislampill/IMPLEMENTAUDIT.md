@@ -1,0 +1,582 @@
+{
+  "schema": "IMKE-S-v3-preparation-gap-premise-correction-v1",
+  "role": "Author scientific corrections receiving focused preparation criticism; not a terminal qualification",
+  "finding": "IMKE-S-V2-QF01-R",
+  "critic_context": "Existing preparation critic /root/v3_preparation, separate from both original independent qualification functions",
+  "before_receipts": [
+    {
+      "path": "preparation_history/GAP-before-native-partial-port-correction.json",
+      "sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4"
+    },
+    {
+      "path": "preparation_history/before-C05-role-ownership-correction.json",
+      "sha256": "c71d27e30f948389ee4142f244086e2114e2bb62732235987e7bd3b4bbb7e275"
+    }
+  ],
+  "G01": {
+    "demonstrated_false_premise": "Require an additional selected-feature identity policy despite S12-K11 already fixing tuple observation identities, meanings and adequate direct-table/reference comparisons.",
+    "native_receipt": {
+      "path": "scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "5bd8bd072f0597fe0f7b179ff6559c02f2da6917de57205724e6ad4e69b61514",
+      "json_pointer": "/contracts/3497"
+    },
+    "inherited": "Tuple-to-observation identity, literal field/predicate meanings and earlier Dry/PASS and humid-PASS comparisons.",
+    "new_bounded_science": "Materialize five nominal attribute columns; check closed-extent preimages under original-tuple inclusion into the rejoined context; compare original and reconstructed humid-PASS witness domains.",
+    "actual_result": "All target closed extents have closed original preimages, but the nonempty target Humid/PASS extent has empty original preimage. Closure compatibility does not establish witness reflection, losslessness or the correct original-scope answer. The original two-row table is adequate.",
+    "directional_receiving": [
+      {
+        "id": "V3A-D169",
+        "direction": "A1:DB-03>A2:FCA-05",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D170",
+        "direction": "A1:DB-03>A2:FCA-04",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D171",
+        "direction": "A1:DB-04>A2:FCA-05",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D172",
+        "direction": "A1:DB-04>A2:FCA-04",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D173",
+        "direction": "A1:DB-07>A2:FCA-05",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "material",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D174",
+        "direction": "A1:DB-07>A2:FCA-04",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D175",
+        "direction": "A1:DB-14>A2:FCA-05",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D176",
+        "direction": "A1:DB-14>A2:FCA-04",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D178",
+        "direction": "A2:FCA-04>A1:DB-03",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D179",
+        "direction": "A2:FCA-04>A1:DB-04",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D180",
+        "direction": "A2:FCA-04>A1:DB-07",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      },
+      {
+        "id": "V3A-D181",
+        "direction": "A2:FCA-04>A1:DB-14",
+        "result_pointer": "/C05_FCA_SCALE",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      }
+    ],
+    "independent_reverse": "FCA04 supplies its newly checked scale-preimage certificate and witness-reflection counterexample; unchanged A1 rows remain independently supplied.",
+    "ceilings": [
+      "No new FCA06 relational interpretation.",
+      "No empirical observation, broad scale theorem or complete receiver proof."
+    ]
+  },
+  "G02": {
+    "demonstrated_false_premise": "Require CMP05 to own a numerical answer table before its actual qualitative root/entity semantics can enter DB04.",
+    "source_owned": "S12-C03/C07 one-root/two-display identities and exact OP14 DAG nodes/parent relationships/kinds.",
+    "receiver_owned": "DB04 defines counted entity, projects/deduplicates displayed IDs into supplied roots and computes typed root sets/cardinalities.",
+    "actual_result": "Two displays denote one root b; old agreement descends from K1_incidence, changed factorization from K1_incidence and u_abc_received_row. These roots remain stipulated formal premises/deltas.",
+    "directional_receiving": [
+      {
+        "id": "V3A-D177",
+        "direction": "A2:CMP-05>A1:DB-04",
+        "result_pointer": "/DB04_CMP05_ROOT_QUERY",
+        "old_status": "examined_unresolved",
+        "new_status": "material"
+      }
+    ],
+    "independent_opposite": "DB04→CMP05 retains its explicit U: returning the counted root set to its already supplied genealogy does not independently establish a new evidence-dependence operation.",
+    "ceilings": [
+      "No OP02 numerical-source attribution.",
+      "No empirical independence or probability calibration.",
+      "No reopened QF02 investigation."
+    ]
+  },
+  "followup_source_ownership": {
+    "cause": "Shared C05 receiving context copied into every source-owned field despite distinct native source bindings.",
+    "affected_count": 20,
+    "affected_members": [
+      {
+        "id": "V3A-D125",
+        "direction": "A1:DB-03>A2:MDE-07",
+        "source_owned_value": {
+          "original_relation": [
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ]
+          ],
+          "projection_rejoin_witness": [
+            [
+              "method-A",
+              "dry",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "humid",
+              "PASS"
+            ]
+          ],
+          "losslessness_dependency_supplied": false
+        }
+      },
+      {
+        "id": "V3A-D126",
+        "direction": "A1:DB-03>A2:CMP-06",
+        "source_owned_value": {
+          "original_relation": [
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ]
+          ],
+          "projection_rejoin_witness": [
+            [
+              "method-A",
+              "dry",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "humid",
+              "PASS"
+            ]
+          ],
+          "losslessness_dependency_supplied": false
+        }
+      },
+      {
+        "id": "V3A-D127",
+        "direction": "A1:DB-03>A2:CMP-04",
+        "source_owned_value": {
+          "original_relation": [
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ]
+          ],
+          "projection_rejoin_witness": [
+            [
+              "method-A",
+              "dry",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "humid",
+              "PASS"
+            ]
+          ],
+          "losslessness_dependency_supplied": false
+        }
+      },
+      {
+        "id": "V3A-D128",
+        "direction": "A1:DB-04>A2:MDE-07",
+        "source_owned_value": {
+          "query": "Exists a humid PASS tuple in the declared observation relation?",
+          "original_relation_denotation": false,
+          "rejoined_relation_denotation": true,
+          "query_domain_must_be_named": true
+        }
+      },
+      {
+        "id": "V3A-D129",
+        "direction": "A1:DB-04>A2:CMP-06",
+        "source_owned_value": {
+          "query": "Exists a humid PASS tuple in the declared observation relation?",
+          "original_relation_denotation": false,
+          "rejoined_relation_denotation": true,
+          "query_domain_must_be_named": true
+        }
+      },
+      {
+        "id": "V3A-D130",
+        "direction": "A1:DB-04>A2:CMP-04",
+        "source_owned_value": {
+          "query": "Exists a humid PASS tuple in the declared observation relation?",
+          "original_relation_denotation": false,
+          "rejoined_relation_denotation": true,
+          "query_domain_must_be_named": true
+        }
+      },
+      {
+        "id": "V3A-D131",
+        "direction": "A1:DB-07>A2:MDE-07",
+        "source_owned_value": {
+          "observation_compatibility_fields": [
+            "method",
+            "condition",
+            "outcome"
+          ],
+          "required_condition_match": "dry PASS cannot supply a humid PASS observation",
+          "method_only_join_is_insufficient": true
+        }
+      },
+      {
+        "id": "V3A-D132",
+        "direction": "A1:DB-07>A2:CMP-06",
+        "source_owned_value": {
+          "observation_compatibility_fields": [
+            "method",
+            "condition",
+            "outcome"
+          ],
+          "required_condition_match": "dry PASS cannot supply a humid PASS observation",
+          "method_only_join_is_insufficient": true
+        }
+      },
+      {
+        "id": "V3A-D133",
+        "direction": "A1:DB-07>A2:CMP-04",
+        "source_owned_value": {
+          "observation_compatibility_fields": [
+            "method",
+            "condition",
+            "outcome"
+          ],
+          "required_condition_match": "dry PASS cannot supply a humid PASS observation",
+          "method_only_join_is_insufficient": true
+        }
+      },
+      {
+        "id": "V3A-D134",
+        "direction": "A1:DB-14>A2:MDE-07",
+        "source_owned_value": {
+          "reference_scope": "original S12-C05 observation relation",
+          "reference_query": "Exists an original humid PASS observation?",
+          "direct_reference_answer": false
+        }
+      },
+      {
+        "id": "V3A-D135",
+        "direction": "A1:DB-14>A2:CMP-06",
+        "source_owned_value": {
+          "reference_scope": "original S12-C05 observation relation",
+          "reference_query": "Exists an original humid PASS observation?",
+          "direct_reference_answer": false
+        }
+      },
+      {
+        "id": "V3A-D136",
+        "direction": "A1:DB-14>A2:CMP-04",
+        "source_owned_value": {
+          "reference_scope": "original S12-C05 observation relation",
+          "reference_query": "Exists an original humid PASS observation?",
+          "direct_reference_answer": false
+        }
+      },
+      {
+        "id": "V3A-D169",
+        "direction": "A1:DB-03>A2:FCA-05",
+        "source_owned_value": {
+          "original_relation": [
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ]
+          ],
+          "projection_rejoin_witness": [
+            [
+              "method-A",
+              "dry",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "humid",
+              "PASS"
+            ]
+          ],
+          "losslessness_dependency_supplied": false
+        }
+      },
+      {
+        "id": "V3A-D170",
+        "direction": "A1:DB-03>A2:FCA-04",
+        "source_owned_value": {
+          "original_relation": [
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ]
+          ],
+          "projection_rejoin_witness": [
+            [
+              "method-A",
+              "dry",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "dry",
+              "PASS"
+            ],
+            [
+              "method-A",
+              "humid",
+              "FAIL"
+            ],
+            [
+              "method-A",
+              "humid",
+              "PASS"
+            ]
+          ],
+          "losslessness_dependency_supplied": false
+        }
+      },
+      {
+        "id": "V3A-D171",
+        "direction": "A1:DB-04>A2:FCA-05",
+        "source_owned_value": {
+          "query": "Exists a humid PASS tuple in the declared observation relation?",
+          "original_relation_denotation": false,
+          "rejoined_relation_denotation": true,
+          "query_domain_must_be_named": true
+        }
+      },
+      {
+        "id": "V3A-D172",
+        "direction": "A1:DB-04>A2:FCA-04",
+        "source_owned_value": {
+          "query": "Exists a humid PASS tuple in the declared observation relation?",
+          "original_relation_denotation": false,
+          "rejoined_relation_denotation": true,
+          "query_domain_must_be_named": true
+        }
+      },
+      {
+        "id": "V3A-D173",
+        "direction": "A1:DB-07>A2:FCA-05",
+        "source_owned_value": {
+          "observation_compatibility_fields": [
+            "method",
+            "condition",
+            "outcome"
+          ],
+          "required_condition_match": "dry PASS cannot supply a humid PASS observation",
+          "method_only_join_is_insufficient": true
+        }
+      },
+      {
+        "id": "V3A-D174",
+        "direction": "A1:DB-07>A2:FCA-04",
+        "source_owned_value": {
+          "observation_compatibility_fields": [
+            "method",
+            "condition",
+            "outcome"
+          ],
+          "required_condition_match": "dry PASS cannot supply a humid PASS observation",
+          "method_only_join_is_insufficient": true
+        }
+      },
+      {
+        "id": "V3A-D175",
+        "direction": "A1:DB-14>A2:FCA-05",
+        "source_owned_value": {
+          "reference_scope": "original S12-C05 observation relation",
+          "reference_query": "Exists an original humid PASS observation?",
+          "direct_reference_answer": false
+        }
+      },
+      {
+        "id": "V3A-D176",
+        "direction": "A1:DB-14>A2:FCA-04",
+        "source_owned_value": {
+          "reference_scope": "original S12-C05 observation relation",
+          "reference_query": "Exists an original humid PASS observation?",
+          "direct_reference_answer": false
+        }
+      }
+    ],
+    "correction": "Explicit DB03 relation/decomposition witness, DB04 query denotation, DB07 compatibility key and DB14 reference answer dispatch; complete shared receiving arguments remain separate. D177 additionally names OP14 as a source construction.",
+    "receiving_results_changed": false,
+    "classifications_changed": false,
+    "original_source_bytes_changed": false
+  },
+  "separate_author_scopes": [
+    {
+      "path": "context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6"
+    },
+    {
+      "path": "root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df"
+    }
+  ],
+  "causal_stop": {
+    "explicit_U_register": {
+      "path": "REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072"
+    },
+    "U_members": 2914,
+    "class_count": 48,
+    "directed_population": 3864,
+    "counts": {
+      "material": 950,
+      "unresolved": 2914,
+      "explicit_pending": 0
+    },
+    "assembly": "An explicit positive receipt or explicit source-role/native-duty U member is mandatory; missing coverage raises instead of assigning U. Both final exception lanes are required.",
+    "failure_check": {
+      "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+      "sha256": "91fb9eddea9c40d6440e59d2520785a1b4f67cd2712028ee1157f000d8a0d2d8"
+    }
+  },
+  "final_science_receipts": [
+    {
+      "path": "INPUTS.json",
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f"
+    },
+    {
+      "path": "RESULTS.json",
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c"
+    },
+    {
+      "path": "GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0"
+    },
+    {
+      "path": "SOURCE-ROLE-INDEX.json",
+      "sha256": "fe670e043d3a261d0e85f2331f81ad7f3038d8187b57d5818cd536534bb995e1"
+    }
+  ],
+  "delivery_routes": {
+    "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+    "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+    "predecessor_path_prefixes": [
+      "scientific-core/",
+      "proposed-public-edition/"
+    ],
+    "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+    "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+  },
+  "acceptance_boundary": "The same two independent qualification functions must receive and judge the exact final corrected core; author and preparation success do not substitute.",
+  "focused_preparation_readback": {
+    "author_origin_path": "preparation/G01-G02-RESOLUTION-READBACK.json",
+    "sha256": "c8d354fe75a0859f16b2ba5be2b473510bf434017962558a27a7bf1d3a245b7c",
+    "scope": "All20 source-owned fields and shared arguments, G01 closed-preimage/source-witness distinction, G02 root-denotation ownership and exact native receipts",
+    "judgment_boundary": "Preparation readback passes at these scopes; final independent scientific qualification remains separate."
+  }
+}

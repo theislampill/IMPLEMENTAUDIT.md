@@ -1,0 +1,27 @@
+[
+  {
+    "path": "qualification-s-v1/directional/IMKE-S-Focused-Continuation-Order.md",
+    "sha256": "11829b7958527d0407aded4853967561bc500e51428d8980ea66ede9809beaa9",
+    "scope_received": "Full continuation order; relevant QF03 scientific judgment/causal population/receiving sections of other documents."
+  },
+  {
+    "path": "qualification-s-v1/directional/causal-populations.json",
+    "sha256": "cb488ead36558325baaa65f2dc1ef1320a09a2381f49c6a01f3cb891046b1783",
+    "scope_received": "Full continuation order; relevant QF03 scientific judgment/causal population/receiving sections of other documents."
+  },
+  {
+    "path": "qualification-s-v1/directional/DIRECTIONAL-FIRST-FUNCTION-CONTRIBUTION.md",
+    "sha256": "9d1b3ee54e8a2995f1aaaccab56d4fd29d094f83b8d790ad8d5ed626ad1655b4",
+    "scope_received": "Full continuation order; relevant QF03 scientific judgment/causal population/receiving sections of other documents."
+  },
+  {
+    "path": "qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+    "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542",
+    "scope_received": "Full continuation order; relevant QF03 scientific judgment/causal population/receiving sections of other documents."
+  },
+  {
+    "path": "qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+    "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1",
+    "scope_received": "Full continuation order; relevant QF03 scientific judgment/causal population/receiving sections of other documents."
+  }
+]

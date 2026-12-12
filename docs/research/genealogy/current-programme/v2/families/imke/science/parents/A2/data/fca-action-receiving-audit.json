@@ -1,0 +1,3562 @@
+{
+  "schema": "IMKE.A2.v4.FCA-CMP02-author-audit.v1",
+  "role": "Complete bounded author receiving, not either independent terminal function",
+  "predecessor_subject": "IMKE-A2-AUTHOR-20261206-v3",
+  "predecessor_core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+  "scope": [
+    "CMP-02=>FCA-01",
+    "CMP-02=>FCA-02",
+    "CMP-02=>FCA-03",
+    "CMP-02=>FCA-04",
+    "CMP-02=>FCA-05",
+    "CMP-02=>FCA-06",
+    "FCA-01=>CMP-02",
+    "FCA-02=>CMP-02",
+    "FCA-03=>CMP-02",
+    "FCA-04=>CMP-02",
+    "FCA-05=>CMP-02",
+    "FCA-06=>CMP-02"
+  ],
+  "counts": {
+    "examined": 12,
+    "status_changes": 10,
+    "before": {
+      "UNRESOLVED_AFTER_EXAMINATION": 8,
+      "MATERIAL_RELATION": 2,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 2
+    },
+    "after": {
+      "MATERIAL_RELATION": 12
+    }
+  },
+  "population_rule": "Statuses follow actual native operands, receiving consequences and separately judged reverses. No desired positive/negative/unresolved count applies.",
+  "constructions": [
+    {
+      "id": "FCA-CMP02-V4-01",
+      "name": "Closed host extent into a common formal move; returned move into a derived successor concept",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Closed host extent into a common formal move; returned move into a derived successor concept",
+        "source_extent": [
+          "XX",
+          "XY"
+        ],
+        "forward": {
+          "H": [
+            "XX",
+            "XY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "XX": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ],
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ]
+        },
+        "reverse": {
+          "received_source_action_set": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ],
+          "independently_supplied_transition_receipts": [
+            {
+              "from": "XX",
+              "action": [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              "to": "YX",
+              "hard_valid_before": true,
+              "hard_valid_after": true,
+              "delta": 1,
+              "leaves_selected_D": true
+            },
+            {
+              "from": "XY",
+              "action": [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              "to": "YY",
+              "hard_valid_before": true,
+              "hard_valid_after": true,
+              "delta": -3,
+              "leaves_selected_D": true
+            }
+          ],
+          "modeled_successor_extent": [
+            "YX",
+            "YY"
+          ],
+          "rows": {
+            "YX": [
+              "Host_a_Y",
+              "Host_b_X"
+            ],
+            "YY": [
+              "Host_a_Y",
+              "Host_b_Y",
+              "ScoreZero"
+            ]
+          },
+          "common_intent": [
+            "Host_a_Y"
+          ],
+          "intent_extent_in_supplied_context": [
+            "YX",
+            "YY"
+          ],
+          "is_closed_extent": true
+        },
+        "consequence": "Host_a_X selects a domain with common move(a,X,Y). The separately received action and native transition table produce the modeled postimage {YX,YY}, closed under the existing Host_a_Y intent; score deltas +1/-3 and domain exit remain explicit.",
+        "limits": [
+          "The action is a formal legal step, not a physical safety or authority claim.",
+          "Returned action alone supplies neither the transition relation nor the incidence dictionary.",
+          "Modeled successor rows are derived conditional results, not new observations or uniform goal improvement."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-01",
+        "FCA-01=>CMP-02"
+      ]
+    },
+    {
+      "id": "FCA-CMP02-V4-02",
+      "name": "Existing checked implication counterexample into the formal-action denominator; returned actions into modeled counterexample rows",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Existing checked implication counterexample into the formal-action denominator; returned actions into modeled counterexample rows",
+        "existing_candidate": {
+          "premise": [],
+          "conclusion": [
+            "HostX"
+          ],
+          "named_counterexample": "GY",
+          "source": "reports/12-Receiving-Operations.md section 3.6; REL-V2-GRAPH-WITNESS-FCA",
+          "role": "Existing candidate question and modeled counterexample, not a new empirical oracle answer or an a/b/c/d exploration transcript."
+        },
+        "checked_native_counterexample": {
+          "id": "GY",
+          "attributes": [
+            "HostY"
+          ],
+          "refutes_existing_candidate": true
+        },
+        "forward": {
+          "H": [
+            "GY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GY": []
+          },
+          "common": []
+        },
+        "comparison_with_existing_GX_domain": {
+          "H": [
+            "GX"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ]
+        },
+        "existing_GX_GY_envelope_control": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        },
+        "reverse": {
+          "received_source_action_set": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "decoded_existing_steps": [
+            {
+              "from": "GX",
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "to": "GY",
+              "modeled_target_row": [
+                "HostY"
+              ]
+            },
+            {
+              "from": "GX",
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "to": "GZ",
+              "modeled_target_row": [
+                "HostZ"
+              ]
+            }
+          ],
+          "candidate_evaluation_on_modeled_successors": [
+            {
+              "state": "GY",
+              "attributes": [
+                "HostY"
+              ],
+              "refutes_candidate": true
+            },
+            {
+              "state": "GZ",
+              "attributes": [
+                "HostZ"
+              ],
+              "refutes_candidate": true
+            }
+          ]
+        },
+        "consequence": "The already checked GY counterexample has a known-empty formal menu. Receiving it, rather than a GX-only modeled denominator, changes the common-step result. Conversely the returned rY/rZ choices and native step dictionary expose existing modeled counterexample rows to the already stated empty-premise=>HostX candidate.",
+        "limits": [
+          "The receiving task is explicitly legal steps on the returned modeled counterexample population; it does not identify the real current host.",
+          "No new a/b/c/d exploration transcript, empirical oracle answer, attribute meaning or published algorithm output is claimed.",
+          "A source counterexample does not supply every compatible graph or a complete action catalogue; this example's catalogue is separately supplied."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-02",
+        "FCA-02=>CMP-02"
+      ]
+    },
+    {
+      "id": "FCA-CMP02-V4-03",
+      "name": "Actual compatible graph completions into robust action; negative necessity received without filling unknown cells",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Actual compatible graph completions into robust action; negative necessity received without filling unknown cells",
+        "native_partial_input": {
+          "HostX": null,
+          "HostY": null,
+          "HostZ": false,
+          "background": "exactly one host among x,y,z",
+          "admitted_completions": [
+            "GX",
+            "GY"
+          ],
+          "fork_possible": true,
+          "fork_necessary": false
+        },
+        "forward": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        },
+        "unwarranted_singleton_control": {
+          "H": [
+            "GX"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ]
+        },
+        "reverse": {
+          "received_common_action_set": [],
+          "exact_quantifier": "a in Common(H) iff forall g in H: a in Legal(g); for rY/rZ this is forall g in H: HostX(g)",
+          "per_action_receiving": [
+            {
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "enabled_iff_existing_predicate": "HostX",
+              "enabled_values": {
+                "GX": true,
+                "GY": false
+              },
+              "necessary_from_common_membership": false,
+              "possible_from_independent_native_menu_witness": true,
+              "counter_completions_to_necessity": [
+                "GY"
+              ],
+              "possible_witnesses": [
+                "GX"
+              ]
+            },
+            {
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "enabled_iff_existing_predicate": "HostX",
+              "enabled_values": {
+                "GX": true,
+                "GY": false
+              },
+              "necessary_from_common_membership": false,
+              "possible_from_independent_native_menu_witness": true,
+              "counter_completions_to_necessity": [
+                "GY"
+              ],
+              "possible_witnesses": [
+                "GX"
+              ]
+            }
+          ],
+          "HostX_necessary": false,
+          "HostX_possible_with_independent_GX_witness": true,
+          "original_unknown_HostX_HostY_cells": {
+            "HostX": null,
+            "HostY": null
+          }
+        },
+        "consequence": "The real completion envelope gives a complete empty robust-action set; GX alone would give two actions. Returning the negative necessity result through the existing enabling=HostX meaning proves HostX is not necessary over the envelope. Possible HostX additionally needs the independently supplied GX witness. Neither inference resolves the actual host.",
+        "limits": [
+          "Empty common action is not an observation, a selected completion, or an update setting unknown HostX/HostY to false.",
+          "The result concerns one fixed ground step robust over H; it excludes neither measurement/adaptation nor another action class."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-03",
+        "FCA-03=>CMP-02"
+      ]
+    },
+    {
+      "id": "FCA-CMP02-V4-04",
+      "name": "Existing scale fibers into common actions; actual action distinction into scale adequacy",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Existing scale fibers into common actions; actual action distinction into scale adequacy",
+        "forward": {
+          "existing_HasHost_scale": {
+            "values": {
+              "GX": true,
+              "GY": true,
+              "GZ": true
+            },
+            "fibers": [
+              {
+                "view_value": true,
+                "extent": [
+                  "GX",
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX",
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ],
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              }
+            ],
+            "exact_menu_question_preserved": false,
+            "lost_menu_pairs": [
+              [
+                "GX",
+                "GY"
+              ],
+              [
+                "GX",
+                "GZ"
+              ]
+            ]
+          },
+          "existing_HostX_refinement": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          }
+        },
+        "reverse": {
+          "received_common_action_answers_on_singleton_domains": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": [],
+            "GZ": []
+          },
+          "lost_pairs_under_existing_HasHost": [
+            [
+              "GX",
+              "GY"
+            ],
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "native_enabling_identity": "rY and rZ enabled iff HostX on this exact carrier",
+          "refinement_with_existing_HostX": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          }
+        },
+        "consequence": "The existing HasHost view gives the full three-state fiber and no common step. The existing HostX distinction separates the action-bearing modeled domain {GX} from {GY,GZ}. The returned native menu answers supply a concrete scale-loss witness and its already interpreted refinement.",
+        "limits": [
+          "Refining a representation does not establish which fiber contains an unknown actual state or authorize discarding GY.",
+          "No new action attribute is invented: the enabling predicate is the supplied HostX meaning.",
+          "No graded scale theorem or universal action abstraction is claimed."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-04",
+        "FCA-04=>CMP-02"
+      ]
+    },
+    {
+      "id": "FCA-CMP02-V4-05",
+      "name": "Existing selected columns into action-bearing fibers; common-action outputs into protected-view selection",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Existing selected columns into action-bearing fibers; common-action outputs into protected-view selection",
+        "forward": {
+          "existing_selected_HostX": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          },
+          "existing_endpoint_HostY_control": {
+            "values": {
+              "GX": false,
+              "GY": true,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GX",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GY"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": []
+                  },
+                  "common": []
+                }
+              }
+            ],
+            "exact_menu_question_preserved": false,
+            "lost_menu_pairs": [
+              [
+                "GX",
+                "GZ"
+              ]
+            ]
+          }
+        },
+        "reverse": {
+          "received_required_answer_values": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": [],
+            "GZ": []
+          },
+          "protected_question": "exact FORMAL_LEGAL_STEP menu on the fixed modeled carrier",
+          "HostX_preserves_this_question": true,
+          "HostY_preserves_this_question": false,
+          "HostY_omitted_distinction": [
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "adequate_cheap_alternative": "Use the already supplied three-row state/menu table; no lattice or cost superiority is claimed."
+        },
+        "consequence": "The already selected HostX column protects this action question; HostY's false fiber merges GX/GZ and loses it. The existing endpoint-selection column may remain adequate for its original different question. The action receipt therefore gives a real protected-distinction and omission constraint for view selection.",
+        "limits": [
+          "The HostX positive extent is a conditional modeled denominator, not permission to omit a still-live GY completion.",
+          "Original A/B pause-domain partial receiving remains valid separately.",
+          "Question preservation does not establish setup/query/update costs or minimum feature cost."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-05",
+        "FCA-05=>CMP-02"
+      ]
+    },
+    {
+      "id": "FCA-CMP02-V4-06",
+      "name": "Existing finite relational extent into common actions; returned ground choices into the finite witnessed relation",
+      "definitions": {
+        "profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "carrier_separation": {
+          "repair": [
+            "XX",
+            "XY",
+            "YX",
+            "YY"
+          ],
+          "fork": [
+            "GX",
+            "GY",
+            "GZ"
+          ],
+          "rule": "Literal identity is used only within each typed carrier; no graph-to-fault identity is introduced."
+        }
+      },
+      "results": {
+        "name": "Existing finite relational extent into common actions; returned ground choices into the finite witnessed relation",
+        "native_attribute": {
+          "GX": true,
+          "GY": false,
+          "GZ": false
+        },
+        "forward": {
+          "positive_extent": {
+            "H": [
+              "GX"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GX": [
+                [
+                  "rY",
+                  "m",
+                  "x",
+                  "y"
+                ],
+                [
+                  "rZ",
+                  "m",
+                  "x",
+                  "z"
+                ]
+              ]
+            },
+            "common": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ]
+          },
+          "negative_extent": {
+            "H": [
+              "GY",
+              "GZ"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GY": [],
+              "GZ": []
+            },
+            "common": []
+          },
+          "full_carrier_control": {
+            "H": [
+              "GX",
+              "GY",
+              "GZ"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GX": [
+                [
+                  "rY",
+                  "m",
+                  "x",
+                  "y"
+                ],
+                [
+                  "rZ",
+                  "m",
+                  "x",
+                  "z"
+                ]
+              ],
+              "GY": [],
+              "GZ": []
+            },
+            "common": []
+          }
+        },
+        "reverse": {
+          "received_source_action_set": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "independently_decoded_existing_steps": [
+            {
+              "from": "GX",
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "to": "GY",
+              "modeled_target_row": [
+                "HostY"
+              ]
+            },
+            {
+              "from": "GX",
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "to": "GZ",
+              "modeled_target_row": [
+                "HostZ"
+              ]
+            }
+          ],
+          "relation_value_received_by_FCA06": [
+            [
+              "GX",
+              "GY"
+            ],
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "equals_existing_witnessedStep": true,
+          "existing_HostY_values": {
+            "GX": false,
+            "GY": true,
+            "GZ": false
+          },
+          "exists_relation_HostY": {
+            "GX": true,
+            "GY": false,
+            "GZ": false
+          },
+          "equals_existing_relational_attribute": true
+        },
+        "consequence": "The actual relational attribute selects {GX}, where both ground steps are common; its negative extent and the full carrier yield empty. In reverse, the returned choices and separately given native transition dictionary supply exactly the fixed finite relation used by the existing existential-incidence operation.",
+        "limits": [
+          "Returning actions does not execute them or supply their transition semantics; that dictionary is independent.",
+          "No RCA iteration, convergence, learned relation, or full rewrite reachability is inferred.",
+          "An empty common-action set over a larger population does not imply the original witnessedStep relation is empty."
+        ]
+      },
+      "covered_direction_ids": [
+        "CMP-02=>FCA-06",
+        "FCA-06=>CMP-02"
+      ]
+    }
+  ],
+  "directions": [
+    {
+      "id": "CMP-02=>FCA-01",
+      "source_id": "CMP-02",
+      "target_id": "FCA-01",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-01",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "The actual returned common action set is {[moveMethod,a,X,Y]} on H={XX,XY}.",
+      "actual_source_output": {
+        "description": "The actual returned common action set is {[moveMethod,a,X,Y]} on H={XX,XY}.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-01",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-01/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-01/reverse"
+      },
+      "interpretation_map": "Use that returned action as the index into the independently supplied v3 transition receipts XX->YX and XY->YY, then use the already fixed G1 Host/Score dictionary for the modeled successor rows.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-01",
+          "type": "ContextDefinition",
+          "argument": "object/attribute incidence and task distinctions"
+        },
+        "actual_arguments": "The action receipt supplies the selected ground move. The native transition table and four G1 incidence rows are independently supplied; FCA receives the modeled postimage {YX,YY} and its existing row values.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "Derive the actual successor rows {Host_a_Y,Host_b_X} and {Host_a_Y,Host_b_Y,ScoreZero}; their common intent is {Host_a_Y}, whose extent is exactly {YX,YY}. This is a received closed successor group, not a copy of the original H or a new empirical observation."
+      },
+      "independent_supplied_arguments": "The action receipt supplies the selected ground move. The native transition table and four G1 incidence rows are independently supplied; FCA receives the modeled postimage {YX,YY} and its existing row values.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-01",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-01",
+        "actual_branch_calculation": {
+          "received_source_action_set": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ],
+          "independently_supplied_transition_receipts": [
+            {
+              "from": "XX",
+              "action": [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              "to": "YX",
+              "hard_valid_before": true,
+              "hard_valid_after": true,
+              "delta": 1,
+              "leaves_selected_D": true
+            },
+            {
+              "from": "XY",
+              "action": [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              "to": "YY",
+              "hard_valid_before": true,
+              "hard_valid_after": true,
+              "delta": -3,
+              "leaves_selected_D": true
+            }
+          ],
+          "modeled_successor_extent": [
+            "YX",
+            "YY"
+          ],
+          "rows": {
+            "YX": [
+              "Host_a_Y",
+              "Host_b_X"
+            ],
+            "YY": [
+              "Host_a_Y",
+              "Host_b_Y",
+              "ScoreZero"
+            ]
+          },
+          "common_intent": [
+            "Host_a_Y"
+          ],
+          "intent_extent_in_supplied_context": [
+            "YX",
+            "YY"
+          ],
+          "is_closed_extent": true
+        },
+        "independent_control_and_limits": [
+          "The action is a formal legal step, not a physical safety or authority claim.",
+          "Returned action alone supplies neither the transition relation nor the incidence dictionary.",
+          "Modeled successor rows are derived conditional results, not new observations or uniform goal improvement."
+        ]
+      },
+      "consequence": "Derive the actual successor rows {Host_a_Y,Host_b_X} and {Host_a_Y,Host_b_Y,ScoreZero}; their common intent is {Host_a_Y}, whose extent is exactly {YX,YY}. This is a received closed successor group, not a copy of the original H or a new empirical observation.",
+      "independent_premises": [
+        "The actual typed state and ground-action identities, G1 evaluator version and dictionary stay fixed.",
+        "The supplied transition relation is an independent decoder; a common action does not itself provide graph semantics.",
+        "The selected domain is a modeled population; actual-world membership, authority and safety are separate.",
+        "The action has +1/-3 score deltas and both successors leave Host_a_X; no common improvement or invariant is inferred."
+      ],
+      "stronger_unresolved": [
+        "Whole FCA extraction, empirical validity, uniform graph improvement, goal achievement, domain closure and general graph theorems are not established by this partial operation."
+      ],
+      "limits": [
+        "The action is a formal legal step, not a physical safety or authority claim.",
+        "Returned action alone supplies neither the transition relation nor the incidence dictionary.",
+        "Modeled successor rows are derived conditional results, not new observations or uniform goal improvement."
+      ],
+      "reverse_id": "FCA-01=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-01=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "Intersect the supplied menus over the exact FCA extent to return [moveMethod,a,X,Y]. It is one common formal move, without an external-world membership or uniform-improvement conclusion.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-01"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/fca_basis/results.json",
+          "relative_path": "experiments/fca_basis/results.json",
+          "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae",
+          "bytes": 44608,
+          "pointer_or_locator": "/graph_port/move_a_from_X_admitted_states and /graph_port/G1_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/repair_domain_common and /CMP02_dependency/selected_action_receiving"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "CMP-02=>FCA-02",
+      "source_id": "CMP-02",
+      "target_id": "FCA-02",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "On the already supplied closed/relational domain {GX}, CMP-02 returns the two ground actions [rY,m,x,y] and [rZ,m,x,z].",
+      "actual_source_output": {
+        "description": "On the already supplied closed/relational domain {GX}, CMP-02 returns the two ground actions [rY,m,x,y] and [rZ,m,x,z].",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-02",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02/reverse"
+      },
+      "interpretation_map": "Decode each returned ground action using the independently supplied native rule/transition facts GX->GY and GX->GZ, then use the fixed HostX/HostY/HostZ row dictionary and the already stated candidate implication.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-02",
+          "type": "ExplorationQuestion",
+          "argument": "shared vocabulary/universe, background constraints and answer contract"
+        },
+        "actual_arguments": "The returned action choices are the source operand. The rule-to-successor decoder, modeled universe, row dictionary and existing empty-premise=>HostX question are independent receiver inputs.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "The returned rY choice supplies the modeled successor GY with HostX=false and therefore the already named counterexample; rZ likewise gives GZ with HostX=false. These are constructive candidate-refutation rows, with no physical execution, actual u update, new attribute meaning or a/b/c/d exploration transcript."
+      },
+      "independent_supplied_arguments": "The returned action choices are the source operand. The rule-to-successor decoder, modeled universe, row dictionary and existing empty-premise=>HostX question are independent receiver inputs.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-02",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02",
+        "actual_branch_calculation": {
+          "received_source_action_set": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "decoded_existing_steps": [
+            {
+              "from": "GX",
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "to": "GY",
+              "modeled_target_row": [
+                "HostY"
+              ]
+            },
+            {
+              "from": "GX",
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "to": "GZ",
+              "modeled_target_row": [
+                "HostZ"
+              ]
+            }
+          ],
+          "candidate_evaluation_on_modeled_successors": [
+            {
+              "state": "GY",
+              "attributes": [
+                "HostY"
+              ],
+              "refutes_candidate": true
+            },
+            {
+              "state": "GZ",
+              "attributes": [
+                "HostZ"
+              ],
+              "refutes_candidate": true
+            }
+          ]
+        },
+        "independent_control_and_limits": [
+          "The receiving task is explicitly legal steps on the returned modeled counterexample population; it does not identify the real current host.",
+          "No new a/b/c/d exploration transcript, empirical oracle answer, attribute meaning or published algorithm output is claimed.",
+          "A source counterexample does not supply every compatible graph or a complete action catalogue; this example's catalogue is separately supplied."
+        ]
+      },
+      "consequence": "The returned rY choice supplies the modeled successor GY with HostX=false and therefore the already named counterexample; rZ likewise gives GZ with HostX=false. These are constructive candidate-refutation rows, with no physical execution, actual u update, new attribute meaning or a/b/c/d exploration transcript.",
+      "independent_premises": [
+        "The questioned universe is the existing modeled graph carrier, not an unrelated empirical domain.",
+        "A checked counterexample row is not proof of complete candidate or action enumeration; the action catalogue is independently supplied.",
+        "The concrete candidate and GY were already specified in frozen v3, rather than newly fabricated to obtain a relationship.",
+        "Returned actions need the separately supplied transition and predicate dictionaries to become FCA rows."
+      ],
+      "stronger_unresolved": [
+        "No source exploration algorithm, new external oracle, automatic attribute discovery, complete learned theory or empirical current-host conclusion is received."
+      ],
+      "limits": [
+        "The receiving task is explicitly legal steps on the returned modeled counterexample population; it does not identify the real current host.",
+        "No new a/b/c/d exploration transcript, empirical oracle answer, attribute meaning or published algorithm output is claimed.",
+        "A source counterexample does not supply every compatible graph or a complete action catalogue; this example's catalogue is separately supplied."
+      ],
+      "reverse_id": "FCA-02=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-02=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "The existing implication counterexample is validated directly: its empty premise holds and HostX does not. Its returned graph row gives a known-empty common formal-step set. GX alone would give rY/rZ; receiving the already supplied GX/GY counterexample envelope also gives empty. This attributes a real native counterexample output without asserting an unperformed exploration episode.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-02"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-02 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/data/receiving-contracts.json",
+          "relative_path": "data/receiving-contracts.json",
+          "sha256": "543200fdae7c9c4b8a2b6b7732475f1343e28bd2c11641e2352644cfc24869ba",
+          "bytes": 681999,
+          "pointer_or_locator": "/contracts[id=REL-V2-GRAPH-WITNESS-FCA]/receiving_operation"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows, /fca_graph/rules, /fca_graph/fork"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "CMP-02=>FCA-03",
+      "source_id": "CMP-02",
+      "target_id": "FCA-03",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-03",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "CMP-02 returns the complete empty common-step set on {GX,GY}; rY and rZ are absent from that returned set, despite their supplied presence at GX.",
+      "actual_source_output": {
+        "description": "CMP-02 returns the complete empty common-step set on {GX,GY}; rY and rZ are absent from that returned set, despite their supplied presence at GX.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-03",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-03/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-03/reverse"
+      },
+      "interpretation_map": "Use the already defined rule preconditions: on this carrier, rY-enabled iff HostX and rZ-enabled iff HostX. Thus action membership in Common(H) is exactly the universal HostX predicate over H. No new action attribute is invented.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-03",
+          "type": "PartialContext",
+          "argument": "known/unknown incidence and completion constraints"
+        },
+        "actual_arguments": "The negative common-action membership supplies the tested universal/necessity result. The native enabling equivalence supplies its FCA predicate interpretation; the independently supplied GX menu witness is additionally required for possible HostX.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "Receive a not-in-Common(H) result as not-necessary(HostX), with GY as an independent counter-completion. The supplied GX witness separately gives possible(HostX)=true. Original unknown HostX/HostY cells remain unknown; the action result is not a selection of the actual completion."
+      },
+      "independent_supplied_arguments": "The negative common-action membership supplies the tested universal/necessity result. The native enabling equivalence supplies its FCA predicate interpretation; the independently supplied GX menu witness is additionally required for possible HostX.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-03",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-03",
+        "actual_branch_calculation": {
+          "received_common_action_set": [],
+          "exact_quantifier": "a in Common(H) iff forall g in H: a in Legal(g); for rY/rZ this is forall g in H: HostX(g)",
+          "per_action_receiving": [
+            {
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "enabled_iff_existing_predicate": "HostX",
+              "enabled_values": {
+                "GX": true,
+                "GY": false
+              },
+              "necessary_from_common_membership": false,
+              "possible_from_independent_native_menu_witness": true,
+              "counter_completions_to_necessity": [
+                "GY"
+              ],
+              "possible_witnesses": [
+                "GX"
+              ]
+            },
+            {
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "enabled_iff_existing_predicate": "HostX",
+              "enabled_values": {
+                "GX": true,
+                "GY": false
+              },
+              "necessary_from_common_membership": false,
+              "possible_from_independent_native_menu_witness": true,
+              "counter_completions_to_necessity": [
+                "GY"
+              ],
+              "possible_witnesses": [
+                "GX"
+              ]
+            }
+          ],
+          "HostX_necessary": false,
+          "HostX_possible_with_independent_GX_witness": true,
+          "original_unknown_HostX_HostY_cells": {
+            "HostX": null,
+            "HostY": null
+          }
+        },
+        "independent_control_and_limits": [
+          "Empty common action is not an observation, a selected completion, or an update setting unknown HostX/HostY to false.",
+          "The result concerns one fixed ground step robust over H; it excludes neither measurement/adaptation nor another action class."
+        ]
+      },
+      "consequence": "Receive a not-in-Common(H) result as not-necessary(HostX), with GY as an independent counter-completion. The supplied GX witness separately gives possible(HostX)=true. Original unknown HostX/HostY cells remain unknown; the action result is not a selection of the actual completion.",
+      "independent_premises": [
+        "The full compatible envelope and complete ground menus are retained.",
+        "Negative necessity does not establish impossibility at every completion: rY/rZ remain possible at GX.",
+        "Possible HostX uses the independent GX witness, not empty intersection alone.",
+        "A fixed common step, an adaptive strategy, a measured observation and a physical action have different quantifiers/meanings."
+      ],
+      "stronger_unresolved": [
+        "No observed host, filled unknown incidence, probability distribution, adaptive-strategy impossibility, or empirical safety result is inferred."
+      ],
+      "limits": [
+        "Empty common action is not an observation, a selected completion, or an update setting unknown HostX/HostY to false.",
+        "The result concerns one fixed ground step robust over H; it excludes neither measurement/adaptation nor another action class."
+      ],
+      "reverse_id": "FCA-03=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-03=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "The intersection is completely empty, whereas the unwarranted GX singleton would admit two actions. Preserving the actual uncertainty envelope changes the robust immediate-action result; known-empty GY is not a missing menu.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-03"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/partial_input, /fca_graph/rules and /fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus and /CMP02_dependency/fork_source_result_common"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "CMP-02=>FCA-04",
+      "source_id": "CMP-02",
+      "target_id": "FCA-04",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-04",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "CMP-02's actual menu answers on the native singleton domains are GX->{rY,rZ}, GY->empty, GZ->empty, and its HasHost-fiber common result is empty.",
+      "actual_source_output": {
+        "description": "CMP-02's actual menu answers on the native singleton domains are GX->{rY,rZ}, GY->empty, GZ->empty, and its HasHost-fiber common result is empty.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-04",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-04/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-04/reverse"
+      },
+      "interpretation_map": "Receive those returned answer values as the required discrimination on the original graph-state scale. Native enabling rY/rZ iff HostX gives the existing predicate decoder true->{rY,rZ}, false->empty.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-04",
+          "type": "ScalingTask",
+          "argument": "source/target attribute meanings and protected question"
+        },
+        "actual_arguments": "Returned action sets supply the target answer classes. The original HasHost/HostX maps, fixed predicate dictionary and task 'recover the exact formal menu on the modeled carrier' are independent scale-review arguments.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "The actual action outputs exhibit lost pairs GX/GY and GX/GZ under HasHost. The already supplied HostX bit exactly restores the required menu distinction on this carrier. This is a concrete loss/refinement record, not an observed class or new measurement."
+      },
+      "independent_supplied_arguments": "Returned action sets supply the target answer classes. The original HasHost/HostX maps, fixed predicate dictionary and task 'recover the exact formal menu on the modeled carrier' are independent scale-review arguments.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-04",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-04",
+        "actual_branch_calculation": {
+          "received_common_action_answers_on_singleton_domains": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": [],
+            "GZ": []
+          },
+          "lost_pairs_under_existing_HasHost": [
+            [
+              "GX",
+              "GY"
+            ],
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "native_enabling_identity": "rY and rZ enabled iff HostX on this exact carrier",
+          "refinement_with_existing_HostX": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          }
+        },
+        "independent_control_and_limits": [
+          "Refining a representation does not establish which fiber contains an unknown actual state or authorize discarding GY.",
+          "No new action attribute is invented: the enabling predicate is the supplied HostX meaning.",
+          "No graded scale theorem or universal action abstraction is claimed."
+        ]
+      },
+      "consequence": "The actual action outputs exhibit lost pairs GX/GY and GX/GZ under HasHost. The already supplied HostX bit exactly restores the required menu distinction on this carrier. This is a concrete loss/refinement record, not an observed class or new measurement.",
+      "independent_premises": [
+        "All scale classes, including the negative HostX class, are retained.",
+        "An information-poor class has a correct empty robust answer; the separately protected finer question is exact modeled menu recovery.",
+        "Representation refinement alone does not acquire the actual state's class.",
+        "The ground action identities are not collapsed by rule label, score or endpoint equality."
+      ],
+      "stronger_unresolved": [
+        "No arbitrary scale adequacy, universal minimal feature, external measurement meaning, graded/FCA theorem or physical action conclusion is inferred."
+      ],
+      "limits": [
+        "Refining a representation does not establish which fiber contains an unknown actual state or authorize discarding GY.",
+        "No new action attribute is invented: the enabling predicate is the supplied HostX meaning.",
+        "No graded scale theorem or universal action abstraction is claimed."
+      ],
+      "reverse_id": "FCA-04=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-04=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "HasHost's full fiber yields no common action. The existing HostX refinement has a positive fiber with common rY/rZ and a negative fiber with empty intersection. This is an actual population/representation consequence, without assuming an unknown state is positive.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-04"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-04 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP01_receiving/GR-CMP-V3-01/factorization/pi and /CMP01_receiving/GR-CMP-V3-03/factorization/pi; /CMP02_dependency/fork_menus"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows and /fca_graph/intent_to_host_guard"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "CMP-02=>FCA-05",
+      "source_id": "CMP-02",
+      "target_id": "FCA-05",
+      "old_status": "MATERIAL_RELATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "RETAINED_MATERIAL_WITH_ADDITIONAL_GRAPH_RECEIVING",
+      "reason": "Retain the valid existing material branch and append the explicit native graph-action receiving operation; no positive count is a premise.",
+      "retention_change_reason": "Retain the valid existing material branch and append the explicit native graph-action receiving operation; no positive count is a premise.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-05",
+        "status": "MATERIAL_RELATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The named contract supplies the actual finite or source-received operation; other target premises and comparative efficacy remain separate."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "The actual common-action answers on singleton modeled domains are the exact menu values {rY,rZ}, empty, empty. The per-view intersections supply the corresponding omission consequence.",
+      "actual_source_output": {
+        "description": "The actual common-action answers on singleton modeled domains are the exact menu values {rY,rZ}, empty, empty. The per-view intersections supply the corresponding omission consequence.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-05",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-05/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-05/reverse"
+      },
+      "interpretation_map": "Bind the returned action-answer distinction to the existing selected columns: HostX decodes the full menu exactly on this fixed carrier; HostY fails on GX/GZ. Keep the original table as an adequate cheap alternative.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-05",
+          "type": "SelectionObjective",
+          "argument": "task-required concepts/questions and selection cost"
+        },
+        "actual_arguments": "Actual required answer values come from CMP-02. Candidate columns HostX/HostY, their meanings, original task boundaries and any cost/workload observations are independent receiver arguments.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "Receive the actual protected distinction and omitted pair into view selection: retain HostX for this menu question, or retain the three-row table. HostY remains separately useful for its endpoint task. Costs and minimum-feature/net-benefit claims remain unmeasured."
+      },
+      "independent_supplied_arguments": "Actual required answer values come from CMP-02. Candidate columns HostX/HostY, their meanings, original task boundaries and any cost/workload observations are independent receiver arguments.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-05",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-05",
+        "actual_branch_calculation": {
+          "received_required_answer_values": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": [],
+            "GZ": []
+          },
+          "protected_question": "exact FORMAL_LEGAL_STEP menu on the fixed modeled carrier",
+          "HostX_preserves_this_question": true,
+          "HostY_preserves_this_question": false,
+          "HostY_omitted_distinction": [
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "adequate_cheap_alternative": "Use the already supplied three-row state/menu table; no lattice or cost superiority is claimed."
+        },
+        "independent_control_and_limits": [
+          "The HostX positive extent is a conditional modeled denominator, not permission to omit a still-live GY completion.",
+          "Original A/B pause-domain partial receiving remains valid separately.",
+          "Question preservation does not establish setup/query/update costs or minimum feature cost."
+        ]
+      },
+      "consequence": "Receive the actual protected distinction and omitted pair into view selection: retain HostX for this menu question, or retain the three-row table. HostY remains separately useful for its endpoint task. Costs and minimum-feature/net-benefit claims remain unmeasured.",
+      "independent_premises": [
+        "This receiving change appends a graph branch and preserves the v3 material A/B common-action branch.",
+        "The whole live population is retained when the selected predicate value is unknown; GY is not discarded.",
+        "Question preservation is distinct from cheapest selection and external action adequacy."
+      ],
+      "stronger_unresolved": [
+        "No universal selected-view superiority, minimum cost, new observed attribute, or necessity of a lattice workflow is established."
+      ],
+      "limits": [
+        "The HostX positive extent is a conditional modeled denominator, not permission to omit a still-live GY completion.",
+        "Original A/B pause-domain partial receiving remains valid separately.",
+        "Question preservation does not establish setup/query/update costs or minimum feature cost."
+      ],
+      "reverse_id": "FCA-05=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-05=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "HostX=true supplies {GX} with two common steps and HostX=false supplies {GY,GZ} with none. As a meaningful existing alternative, HostY=false merges GX/GZ and gives no common step; HostY's original endpoint task is not thereby refuted.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-05"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-05 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/data/receiving-contracts.json",
+          "relative_path": "data/receiving-contracts.json",
+          "sha256": "543200fdae7c9c4b8a2b6b7732475f1343e28bd2c11641e2352644cfc24869ba",
+          "bytes": 681999,
+          "pointer_or_locator": "/contracts[id=REL-V2-GRAPH-WITNESS-FCA]/receiving_operation and /contracts[id=REL-V2-CMP02]"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "CMP-02=>FCA-06",
+      "source_id": "CMP-02",
+      "target_id": "FCA-06",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "CMP-02=>FCA-06",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Intersect the explicitly supplied acceptable-action sets over nonempty H; empty H gives unknown, not vacuous success.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Intersect the complete existing formal legal-step menus over the specified nonempty modeled population, retaining exact ground action identity and the distinction between complete empty and missing menus.",
+      "producer_branch": "CMP-02 returns exactly rY(m,x,y) and rZ(m,x,z) on {GX}; these are actual ground choices, not merely a statement that H is nonempty.",
+      "actual_source_output": {
+        "description": "CMP-02 returns exactly rY(m,x,y) and rZ(m,x,z) on {GX}; these are actual ground choices, not merely a statement that H is nonempty.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-06",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-06/reverse",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-06/reverse"
+      },
+      "interpretation_map": "Decode each returned ground choice through the independently supplied native rule/transition table. This gives the exact recorded edges GX->GY and GX->GZ, which constitute the already named finite witnessedStep input. Evaluate existing HostY through that supplied relation.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-FCA-06",
+          "type": "RelationalConstruction",
+          "argument": "relation identities, scaling semantics, iteration and retained-history policy"
+        },
+        "actual_arguments": "Returned action choices are the source operand. Native transition semantics, state identity, HostY dictionary and the finite relational-attribute question are independently supplied to FCA-06.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "The source choices determine the two actual relation edges received by FCA-06. The finite existential incidence calculation returns true at GX and false at GY/GZ. It receives the native relation-valued branch; it is not a claim that common-action reasoning discovers or executes RCA iteration."
+      },
+      "independent_supplied_arguments": "Returned action choices are the source operand. Native transition semantics, state identity, HostY dictionary and the finite relational-attribute question are independently supplied to FCA-06.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-06",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-06",
+        "actual_branch_calculation": {
+          "received_source_action_set": [
+            [
+              "rY",
+              "m",
+              "x",
+              "y"
+            ],
+            [
+              "rZ",
+              "m",
+              "x",
+              "z"
+            ]
+          ],
+          "independently_decoded_existing_steps": [
+            {
+              "from": "GX",
+              "action": [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              "to": "GY",
+              "modeled_target_row": [
+                "HostY"
+              ]
+            },
+            {
+              "from": "GX",
+              "action": [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ],
+              "to": "GZ",
+              "modeled_target_row": [
+                "HostZ"
+              ]
+            }
+          ],
+          "relation_value_received_by_FCA06": [
+            [
+              "GX",
+              "GY"
+            ],
+            [
+              "GX",
+              "GZ"
+            ]
+          ],
+          "equals_existing_witnessedStep": true,
+          "existing_HostY_values": {
+            "GX": false,
+            "GY": true,
+            "GZ": false
+          },
+          "exists_relation_HostY": {
+            "GX": true,
+            "GY": false,
+            "GZ": false
+          },
+          "equals_existing_relational_attribute": true
+        },
+        "independent_control_and_limits": [
+          "Returning actions does not execute them or supply their transition semantics; that dictionary is independent.",
+          "No RCA iteration, convergence, learned relation, or full rewrite reachability is inferred.",
+          "An empty common-action set over a larger population does not imply the original witnessedStep relation is empty."
+        ]
+      },
+      "consequence": "The source choices determine the two actual relation edges received by FCA-06. The finite existential incidence calculation returns true at GX and false at GY/GZ. It receives the native relation-valued branch; it is not a claim that common-action reasoning discovers or executes RCA iteration.",
+      "independent_premises": [
+        "Only the two recorded native edges and fixed predicate meanings are used.",
+        "The action set alone does not provide a graph-transition decoder; it is supplied independently.",
+        "A complete empty common intersection over GX/GY does not imply the underlying witnessedStep relation is empty.",
+        "No ground action was physically or operationally executed."
+      ],
+      "stronger_unresolved": [
+        "RCA iteration/convergence, learned relation extraction, all rewrite reachability, actual host inference and physical safety remain outside this operation."
+      ],
+      "limits": [
+        "Returning actions does not execute them or supply their transition semantics; that dictionary is independent.",
+        "No RCA iteration, convergence, learned relation, or full rewrite reachability is inferred.",
+        "An empty common-action set over a larger population does not imply the original witnessedStep relation is empty."
+      ],
+      "reverse_id": "FCA-06=>CMP-02",
+      "reverse_judgment": {
+        "id": "FCA-06=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "Receive {GX}: the common set is {rY(m,x,y),rZ(m,x,z)}. Receive the actual negative extent or full carrier: the intersection is empty. No RCA iteration or general reachability theorem is needed to receive the finite attribute output.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-06"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/other_ports/results.json",
+          "relative_path": "experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "bytes": 62091,
+          "pointer_or_locator": "/constructions/OP05/witnessedStep and /constructions/OP05/exists_witnessedStep_HostY"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/rules, /fca_graph/fork and /fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-01=>CMP-02",
+      "source_id": "FCA-01",
+      "target_id": "CMP-02",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-01=>CMP-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Compute X'' and (X',X'') in the supplied finite incidence; export its predicate set, extent, and the context-local implication X=>X''.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Compute/export the actual closed Host_a_X extent on the supplied interpreted repair-graph context.",
+      "producer_branch": "CASE-FCA-V2-04 already returns move_a_from_X_admitted_states=[XX,XY], the closed extent of Host_a_X.",
+      "actual_source_output": {
+        "description": "CASE-FCA-V2-04 already returns move_a_from_X_admitted_states=[XX,XY], the closed extent of Host_a_X.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-01",
+        "exact_output_values": "experiments/fca_actions/inputs.json#/repair_fca_output/move_a_from_X_admitted_states",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-01/forward"
+      },
+      "interpretation_map": "Literal identity on XX/XY in the fixed repair carrier. Their complete existing legal-step menus use ground identity (moveMethod,method,old host,new host). Do not identify these states with GX/GY/GZ or fault hypotheses.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "H=[XX,XY] is the actual FCA output; Legal(XX),Legal(XY) are independently supplied by the existing FORMAL_LEGAL_STEP graph receipt.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "Intersect the supplied menus over the exact FCA extent to return [moveMethod,a,X,Y]. It is one common formal move, without an external-world membership or uniform-improvement conclusion."
+      },
+      "independent_supplied_arguments": "H=[XX,XY] is the actual FCA output; Legal(XX),Legal(XY) are independently supplied by the existing FORMAL_LEGAL_STEP graph receipt.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-01",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-01",
+        "actual_branch_calculation": {
+          "H": [
+            "XX",
+            "XY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "XX": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "X",
+                "Y"
+              ]
+            ],
+            "XY": [
+              [
+                "moveMethod",
+                "a",
+                "X",
+                "Y"
+              ],
+              [
+                "moveMethod",
+                "b",
+                "Y",
+                "X"
+              ]
+            ]
+          },
+          "common": [
+            [
+              "moveMethod",
+              "a",
+              "X",
+              "Y"
+            ]
+          ]
+        },
+        "independent_control_and_limits": [
+          "The action is a formal legal step, not a physical safety or authority claim.",
+          "Returned action alone supplies neither the transition relation nor the incidence dictionary.",
+          "Modeled successor rows are derived conditional results, not new observations or uniform goal improvement."
+        ]
+      },
+      "consequence": "Intersect the supplied menus over the exact FCA extent to return [moveMethod,a,X,Y]. It is one common formal move, without an external-world membership or uniform-improvement conclusion.",
+      "independent_premises": [
+        "The actual typed state and ground-action identities, G1 evaluator version and dictionary stay fixed.",
+        "The supplied transition relation is an independent decoder; a common action does not itself provide graph semantics.",
+        "The selected domain is a modeled population; actual-world membership, authority and safety are separate.",
+        "The action has +1/-3 score deltas and both successors leave Host_a_X; no common improvement or invariant is inferred."
+      ],
+      "stronger_unresolved": [
+        "Whole FCA extraction, empirical validity, uniform graph improvement, goal achievement, domain closure and general graph theorems are not established by this partial operation."
+      ],
+      "limits": [
+        "The action is a formal legal step, not a physical safety or authority claim.",
+        "Returned action alone supplies neither the transition relation nor the incidence dictionary.",
+        "Modeled successor rows are derived conditional results, not new observations or uniform goal improvement."
+      ],
+      "reverse_id": "CMP-02=>FCA-01",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-01",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "Derive the actual successor rows {Host_a_Y,Host_b_X} and {Host_a_Y,Host_b_Y,ScoreZero}; their common intent is {Host_a_Y}, whose extent is exactly {YX,YY}. This is a received closed successor group, not a copy of the original H or a new empirical observation.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-01"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/fca_basis/results.json",
+          "relative_path": "experiments/fca_basis/results.json",
+          "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae",
+          "bytes": 44608,
+          "pointer_or_locator": "/graph_port/move_a_from_X_admitted_states and /graph_port/G1_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/repair_domain_common and /CMP02_dependency/selected_action_receiving"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-02=>CMP-02",
+      "source_id": "FCA-02",
+      "target_id": "CMP-02",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-02=>CMP-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Return a typed accepted implication, an actually valued counterexample row, or unknown for the named fixed-vocabulary question and universe.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Receive/check the already named modeled counterexample GY to the existing fixed-predicate candidate empty-premise=>HostX; export its identified row and rejection, not a new empirical oracle answer.",
+      "producer_branch": "Report 12 section 3.6 and REL-V2-GRAPH-WITNESS-FCA already state that witnessed GY, whose row is {HostY}, refutes the candidate empty-premise=>HostX in the declared modeled graph universe.",
+      "actual_source_output": {
+        "description": "Report 12 section 3.6 and REL-V2-GRAPH-WITNESS-FCA already state that witnessed GY, whose row is {HostY}, refutes the candidate empty-premise=>HostX in the declared modeled graph universe.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-02",
+        "exact_output_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02/checked_native_counterexample",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02/forward"
+      },
+      "interpretation_map": "Literal identity on the existing counterexample graph GY. For the explicit receiving task 'formal steps on the returned modeled counterexample population', the source row supplies H={GY}; its predicate meanings are unchanged.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "The checked existing counterexample supplies the modeled singleton denominator. Complete Legal(GY)=empty is independently supplied by the fork rule/step profile. GX and the existing GX/GY envelope are comparison populations, not claims about an actual host.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "The existing implication counterexample is validated directly: its empty premise holds and HostX does not. Its returned graph row gives a known-empty common formal-step set. GX alone would give rY/rZ; receiving the already supplied GX/GY counterexample envelope also gives empty. This attributes a real native counterexample output without asserting an unperformed exploration episode."
+      },
+      "independent_supplied_arguments": "The checked existing counterexample supplies the modeled singleton denominator. Complete Legal(GY)=empty is independently supplied by the fork rule/step profile. GX and the existing GX/GY envelope are comparison populations, not claims about an actual host.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-02",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-02",
+        "actual_branch_calculation": {
+          "H": [
+            "GY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GY": []
+          },
+          "common": []
+        },
+        "independent_control_and_limits": [
+          "The receiving task is explicitly legal steps on the returned modeled counterexample population; it does not identify the real current host.",
+          "No new a/b/c/d exploration transcript, empirical oracle answer, attribute meaning or published algorithm output is claimed.",
+          "A source counterexample does not supply every compatible graph or a complete action catalogue; this example's catalogue is separately supplied."
+        ]
+      },
+      "consequence": "The existing implication counterexample is validated directly: its empty premise holds and HostX does not. Its returned graph row gives a known-empty common formal-step set. GX alone would give rY/rZ; receiving the already supplied GX/GY counterexample envelope also gives empty. This attributes a real native counterexample output without asserting an unperformed exploration episode.",
+      "independent_premises": [
+        "The questioned universe is the existing modeled graph carrier, not an unrelated empirical domain.",
+        "A checked counterexample row is not proof of complete candidate or action enumeration; the action catalogue is independently supplied.",
+        "The concrete candidate and GY were already specified in frozen v3, rather than newly fabricated to obtain a relationship.",
+        "Returned actions need the separately supplied transition and predicate dictionaries to become FCA rows."
+      ],
+      "stronger_unresolved": [
+        "No source exploration algorithm, new external oracle, automatic attribute discovery, complete learned theory or empirical current-host conclusion is received."
+      ],
+      "limits": [
+        "The receiving task is explicitly legal steps on the returned modeled counterexample population; it does not identify the real current host.",
+        "No new a/b/c/d exploration transcript, empirical oracle answer, attribute meaning or published algorithm output is claimed.",
+        "A source counterexample does not supply every compatible graph or a complete action catalogue; this example's catalogue is separately supplied."
+      ],
+      "reverse_id": "CMP-02=>FCA-02",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-02",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "The returned rY choice supplies the modeled successor GY with HostX=false and therefore the already named counterexample; rZ likewise gives GZ with HostX=false. These are constructive candidate-refutation rows, with no physical execution, actual u update, new attribute meaning or a/b/c/d exploration transcript.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-02"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-02 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/data/receiving-contracts.json",
+          "relative_path": "data/receiving-contracts.json",
+          "sha256": "543200fdae7c9c4b8a2b6b7732475f1343e28bd2c11641e2352644cfc24869ba",
+          "bytes": 681999,
+          "pointer_or_locator": "/contracts[id=REL-V2-GRAPH-WITNESS-FCA]/receiving_operation"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows, /fca_graph/rules, /fca_graph/fork"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-03=>CMP-02",
+      "source_id": "FCA-03",
+      "target_id": "CMP-02",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-03=>CMP-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Enumerate or symbolically constrain the nonempty completions of specified unknown cells under the supplied background; export separate existential and universal results.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Export the actual compatible completion envelope GX/GY for unknown HostX/HostY, false HostZ and the exactly-one-host background.",
+      "producer_branch": "CASE-REL-V2-03 already supplies partial_input.admitted_completions=[GX,GY], with both HostX and HostY unknown for the original actual-host input.",
+      "actual_source_output": {
+        "description": "CASE-REL-V2-03 already supplies partial_input.admitted_completions=[GX,GY], with both HostX and HostY unknown for the original actual-host input.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-03",
+        "exact_output_values": "experiments/fca_actions/inputs.json#/fork_fca_output/partial_input/admitted_completions",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-03/forward"
+      },
+      "interpretation_map": "Literal identity on GX/GY in the fork carrier. The receiving action meaning is the complete declared FORMAL_LEGAL_STEP menu, not physical safety or a conversion to fault-world menus.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "H={GX,GY} is the native completion output. Legal(GX)={rY(m,x,y),rZ(m,x,z)} and Legal(GY)=empty are independently supplied and complete for the declared two-rule one-step task.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "The intersection is completely empty, whereas the unwarranted GX singleton would admit two actions. Preserving the actual uncertainty envelope changes the robust immediate-action result; known-empty GY is not a missing menu."
+      },
+      "independent_supplied_arguments": "H={GX,GY} is the native completion output. Legal(GX)={rY(m,x,y),rZ(m,x,z)} and Legal(GY)=empty are independently supplied and complete for the declared two-rule one-step task.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-03",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-03",
+        "actual_branch_calculation": {
+          "H": [
+            "GX",
+            "GY"
+          ],
+          "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+          "menus": {
+            "GX": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ],
+            "GY": []
+          },
+          "common": []
+        },
+        "independent_control_and_limits": [
+          "Empty common action is not an observation, a selected completion, or an update setting unknown HostX/HostY to false.",
+          "The result concerns one fixed ground step robust over H; it excludes neither measurement/adaptation nor another action class."
+        ]
+      },
+      "consequence": "The intersection is completely empty, whereas the unwarranted GX singleton would admit two actions. Preserving the actual uncertainty envelope changes the robust immediate-action result; known-empty GY is not a missing menu.",
+      "independent_premises": [
+        "The full compatible envelope and complete ground menus are retained.",
+        "Negative necessity does not establish impossibility at every completion: rY/rZ remain possible at GX.",
+        "Possible HostX uses the independent GX witness, not empty intersection alone.",
+        "A fixed common step, an adaptive strategy, a measured observation and a physical action have different quantifiers/meanings."
+      ],
+      "stronger_unresolved": [
+        "No observed host, filled unknown incidence, probability distribution, adaptive-strategy impossibility, or empirical safety result is inferred."
+      ],
+      "limits": [
+        "Empty common action is not an observation, a selected completion, or an update setting unknown HostX/HostY to false.",
+        "The result concerns one fixed ground step robust over H; it excludes neither measurement/adaptation nor another action class."
+      ],
+      "reverse_id": "CMP-02=>FCA-03",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-03",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "Receive a not-in-Common(H) result as not-necessary(HostX), with GY as an independent counter-completion. The supplied GX witness separately gives possible(HostX)=true. Original unknown HostX/HostY cells remain unknown; the action result is not a selection of the actual completion.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-03"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/partial_input, /fca_graph/rules and /fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus and /CMP02_dependency/fork_source_result_common"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-04=>CMP-02",
+      "source_id": "FCA-04",
+      "target_id": "CMP-02",
+      "old_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-04=>CMP-02",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Apply the given scale sigma and record the exact original pairs it identifies; use explicit crisp predicates in the finite constructions, not an unreceived fuzzy-to-logical translation.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Receive the actual HasHost scale on GX/GY/GZ and its already interpreted HostX refinement; export their exact fibers and lost distinctions.",
+      "producer_branch": "Frozen report 12 section 3.6 and the v3 graph factorization outputs supply HasHost=true on GX/GY/GZ, and the existing HostX distinction for membership in D={GX}.",
+      "actual_source_output": {
+        "description": "Frozen report 12 section 3.6 and the v3 graph factorization outputs supply HasHost=true on GX/GY/GZ, and the existing HostX distinction for membership in D={GX}.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-04",
+        "exact_output_values": "experiments/fca_actions/inputs.json#/existing_has_host_scale",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-04/forward"
+      },
+      "interpretation_map": "A received scale value supplies its full inverse image as a modeled denominator: HasHost=true gives all three states; HostX=true gives GX; HostX=false gives GY/GZ. The same native state identities index the complete formal menus.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "The exact scale/fiber output supplies H. Complete fork menus are independently supplied. A positive HostX class is conditional; if the actual class is unknown, retain the entire live population rather than selecting GX.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "HasHost's full fiber yields no common action. The existing HostX refinement has a positive fiber with common rY/rZ and a negative fiber with empty intersection. This is an actual population/representation consequence, without assuming an unknown state is positive."
+      },
+      "independent_supplied_arguments": "The exact scale/fiber output supplies H. Complete fork menus are independently supplied. A positive HostX class is conditional; if the actual class is unknown, retain the entire live population rather than selecting GX.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-04",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-04",
+        "actual_branch_calculation": {
+          "existing_HasHost_scale": {
+            "values": {
+              "GX": true,
+              "GY": true,
+              "GZ": true
+            },
+            "fibers": [
+              {
+                "view_value": true,
+                "extent": [
+                  "GX",
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX",
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ],
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              }
+            ],
+            "exact_menu_question_preserved": false,
+            "lost_menu_pairs": [
+              [
+                "GX",
+                "GY"
+              ],
+              [
+                "GX",
+                "GZ"
+              ]
+            ]
+          },
+          "existing_HostX_refinement": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          }
+        },
+        "independent_control_and_limits": [
+          "Refining a representation does not establish which fiber contains an unknown actual state or authorize discarding GY.",
+          "No new action attribute is invented: the enabling predicate is the supplied HostX meaning.",
+          "No graded scale theorem or universal action abstraction is claimed."
+        ]
+      },
+      "consequence": "HasHost's full fiber yields no common action. The existing HostX refinement has a positive fiber with common rY/rZ and a negative fiber with empty intersection. This is an actual population/representation consequence, without assuming an unknown state is positive.",
+      "independent_premises": [
+        "All scale classes, including the negative HostX class, are retained.",
+        "An information-poor class has a correct empty robust answer; the separately protected finer question is exact modeled menu recovery.",
+        "Representation refinement alone does not acquire the actual state's class.",
+        "The ground action identities are not collapsed by rule label, score or endpoint equality."
+      ],
+      "stronger_unresolved": [
+        "No arbitrary scale adequacy, universal minimal feature, external measurement meaning, graded/FCA theorem or physical action conclusion is inferred."
+      ],
+      "limits": [
+        "Refining a representation does not establish which fiber contains an unknown actual state or authorize discarding GY.",
+        "No new action attribute is invented: the enabling predicate is the supplied HostX meaning.",
+        "No graded scale theorem or universal action abstraction is claimed."
+      ],
+      "reverse_id": "CMP-02=>FCA-04",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-04",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "The actual action outputs exhibit lost pairs GX/GY and GX/GZ under HasHost. The already supplied HostX bit exactly restores the required menu distinction on this carrier. This is a concrete loss/refinement record, not an observed class or new measurement.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-04"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-04 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP01_receiving/GR-CMP-V3-01/factorization/pi and /CMP01_receiving/GR-CMP-V3-03/factorization/pi; /CMP02_dependency/fork_menus"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows and /fca_graph/intent_to_host_guard"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-05=>CMP-02",
+      "source_id": "FCA-05",
+      "target_id": "CMP-02",
+      "old_status": "MATERIAL_RELATION",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "RETAINED_MATERIAL_WITH_ADDITIONAL_GRAPH_RECEIVING",
+      "reason": "Retain the valid existing material branch and append the explicit native graph-action receiving operation; no positive count is a premise.",
+      "retention_change_reason": "Retain the valid existing material branch and append the explicit native graph-action receiving operation; no positive count is a premise.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-05=>CMP-02",
+        "status": "MATERIAL_RELATION",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "Choose named columns/concepts for a protected question, returning their IDs and the distinctions/cases omitted.",
+        "scientific_rationale": "The named contract supplies the actual finite or source-received operation; other target premises and comparative efficacy remain separate."
+      },
+      "source_operation": "Receive the already selected graph predicate HostX for the inside/outside-domain distinction, retaining the independently useful HostY endpoint selection and their omitted distinctions.",
+      "producer_branch": "Report 12 section 3.6 and REL-V2-GRAPH-WITNESS-FCA explicitly select HostX to separate GX/GY and HostY for the fork-endpoint question. Both column meanings and graph rows are already supplied.",
+      "actual_source_output": {
+        "description": "Report 12 section 3.6 and REL-V2-GRAPH-WITNESS-FCA explicitly select HostX to separate GX/GY and HostY for the fork-endpoint question. Both column meanings and graph rows are already supplied.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-05",
+        "exact_output_values": "experiments/fca_actions/inputs.json#/existing_selected_view_names",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-05/forward"
+      },
+      "interpretation_map": "Selected columns induce complete value fibers on the fork carrier. Use each entire fiber as H and the native formal menus as the independently supplied action operand; never equate selection of a column with observing its positive value.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "The native selected-view output supplies fibers. The complete per-state legal menus and receiving required-output question are independent inputs. The original A/B pause-domain receiving remains a separate valid branch.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "HostX=true supplies {GX} with two common steps and HostX=false supplies {GY,GZ} with none. As a meaningful existing alternative, HostY=false merges GX/GZ and gives no common step; HostY's original endpoint task is not thereby refuted."
+      },
+      "independent_supplied_arguments": "The native selected-view output supplies fibers. The complete per-state legal menus and receiving required-output question are independent inputs. The original A/B pause-domain receiving remains a separate valid branch.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-05",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-05",
+        "actual_branch_calculation": {
+          "existing_selected_HostX": {
+            "values": {
+              "GX": true,
+              "GY": false,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GY",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": [],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GX"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ]
+                  },
+                  "common": [
+                    [
+                      "rY",
+                      "m",
+                      "x",
+                      "y"
+                    ],
+                    [
+                      "rZ",
+                      "m",
+                      "x",
+                      "z"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "exact_menu_question_preserved": true,
+            "lost_menu_pairs": []
+          },
+          "existing_endpoint_HostY_control": {
+            "values": {
+              "GX": false,
+              "GY": true,
+              "GZ": false
+            },
+            "fibers": [
+              {
+                "view_value": false,
+                "extent": [
+                  "GX",
+                  "GZ"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GX",
+                    "GZ"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GX": [
+                      [
+                        "rY",
+                        "m",
+                        "x",
+                        "y"
+                      ],
+                      [
+                        "rZ",
+                        "m",
+                        "x",
+                        "z"
+                      ]
+                    ],
+                    "GZ": []
+                  },
+                  "common": []
+                }
+              },
+              {
+                "view_value": true,
+                "extent": [
+                  "GY"
+                ],
+                "common_action_result": {
+                  "H": [
+                    "GY"
+                  ],
+                  "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+                  "menus": {
+                    "GY": []
+                  },
+                  "common": []
+                }
+              }
+            ],
+            "exact_menu_question_preserved": false,
+            "lost_menu_pairs": [
+              [
+                "GX",
+                "GZ"
+              ]
+            ]
+          }
+        },
+        "independent_control_and_limits": [
+          "The HostX positive extent is a conditional modeled denominator, not permission to omit a still-live GY completion.",
+          "Original A/B pause-domain partial receiving remains valid separately.",
+          "Question preservation does not establish setup/query/update costs or minimum feature cost."
+        ]
+      },
+      "consequence": "HostX=true supplies {GX} with two common steps and HostX=false supplies {GY,GZ} with none. As a meaningful existing alternative, HostY=false merges GX/GZ and gives no common step; HostY's original endpoint task is not thereby refuted.",
+      "independent_premises": [
+        "This receiving change appends a graph branch and preserves the v3 material A/B common-action branch.",
+        "The whole live population is retained when the selected predicate value is unknown; GY is not discarded.",
+        "Question preservation is distinct from cheapest selection and external action adequacy."
+      ],
+      "stronger_unresolved": [
+        "No universal selected-view superiority, minimum cost, new observed attribute, or necessity of a lattice workflow is established."
+      ],
+      "limits": [
+        "The HostX positive extent is a conditional modeled denominator, not permission to omit a still-live GY completion.",
+        "Original A/B pause-domain partial receiving remains valid separately.",
+        "Question preservation does not establish setup/query/update costs or minimum feature cost."
+      ],
+      "reverse_id": "CMP-02=>FCA-05",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-05",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "Receive the actual protected distinction and omitted pair into view selection: retain HostX for this menu question, or retain the three-row table. HostY remains separately useful for its endpoint task. Costs and minimum-feature/net-benefit claims remain unmeasured.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-05"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/reports/12-Receiving-Operations.md",
+          "relative_path": "reports/12-Receiving-Operations.md",
+          "sha256": "b17b582c4409ea95d39de146c02a3f837f5f7f4672e257fc15b2ac972202c4dd",
+          "bytes": 34228,
+          "pointer_or_locator": "section 3.6, FCA-05 row"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/data/receiving-contracts.json",
+          "relative_path": "data/receiving-contracts.json",
+          "sha256": "543200fdae7c9c4b8a2b6b7732475f1343e28bd2c11641e2352644cfc24869ba",
+          "bytes": 681999,
+          "pointer_or_locator": "/contracts[id=REL-V2-GRAPH-WITNESS-FCA]/receiving_operation and /contracts[id=REL-V2-CMP02]"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    },
+    {
+      "id": "FCA-06=>CMP-02",
+      "source_id": "FCA-06",
+      "target_id": "CMP-02",
+      "old_status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "proposed_status": "MATERIAL_RELATION",
+      "disposition": "CORRECTED_EXISTING_GRAPH_PARTIAL_OPERAND_OMISSION",
+      "reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "retention_change_reason": "Correct the surviving selective-source stopping error. The frozen graph profile supplies complete FORMAL_LEGAL_STEP menus on this exact FCA carrier; the actual native output, mapping and consequential receiving operation exist. Stronger native/empirical unknowns remain separate.",
+      "predecessor": {
+        "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+        "core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+        "record_id": "FCA-06=>CMP-02",
+        "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "relation_file_sha256": "bdea6d42b8abe13fe5bca9761ff91e587c12bed5355a59c82126aa4c1e8d7755",
+        "source_operation": "For a fixed supplied finite relation R, form the attribute exists-R.B by the explicit existential incidence test; retain the original iteration/convergence limits.",
+        "scientific_rationale": "The composite's actual H/pi/q, action menu, joint assignment, premise graph or typed revision is not mapped to this particular field port. Generic applicability, cost awareness or a desired future use is not the missing operand; use the explicitly bound composite directions for the operations actually established."
+      },
+      "source_operation": "Export the already evaluated finite exists-witnessedStep.HostY attribute and its positive/negative extents on the exact native graph-state carrier.",
+      "producer_branch": "Frozen OP05 outputs p(GX)=true and p(GY)=p(GZ)=false for the already defined relation {(GX,GY),(GX,GZ)} and supplied HostY predicate.",
+      "actual_source_output": {
+        "description": "Frozen OP05 outputs p(GX)=true and p(GY)=p(GZ)=false for the already defined relation {(GX,GY),(GX,GZ)} and supplied HostY predicate.",
+        "classification": "ACTUAL_NATIVE_SCOPED_PARTIAL_GRAPH_OPERATION",
+        "construction_id": "FCA-CMP02-V4-06",
+        "exact_output_values": "experiments/fca_actions/inputs.json#/existing_relational_output/exists_witnessedStep_HostY",
+        "receiving_result_values": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-06/forward"
+      },
+      "interpretation_map": "Literal identity on GX/GY/GZ. The actual positive extent is {GX}; its negative extent is {GY,GZ}. These are graph populations, not fault-world interpretations or claims about actual membership.",
+      "target_arguments": {
+        "native_target_input": {
+          "input_id": "IN-CMP-02",
+          "type": "CommonDecisionTask",
+          "argument": "live candidate denominator and acceptable action menu"
+        },
+        "actual_arguments": "The existing relation-attribute output supplies H. The independently supplied complete fork menus use the same ground graph IDs. Singleton H is nonempty and permitted.",
+        "action_profile": {
+          "meaning": "FORMAL_LEGAL_STEP: acceptable means a supplied ground rule/match preserves the declared hard conditions and is an allowed one-step application on this exact modeled state.",
+          "identity": "rule ID, persistent method ID, old host ID, target host ID; no merging by scalar score or by action label alone"
+        },
+        "operation": "Receive {GX}: the common set is {rY(m,x,y),rZ(m,x,z)}. Receive the actual negative extent or full carrier: the intersection is empty. No RCA iteration or general reachability theorem is needed to receive the finite attribute output."
+      },
+      "independent_supplied_arguments": "The existing relation-attribute output supplies H. The independently supplied complete fork menus use the same ground graph IDs. Singleton H is nonempty and permitted.",
+      "receiving_calculation": {
+        "construction_id": "FCA-CMP02-V4-06",
+        "result_pointer": "experiments/fca_actions/results.json#/constructions/FCA-CMP02-V4-06",
+        "actual_branch_calculation": {
+          "positive_extent": {
+            "H": [
+              "GX"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GX": [
+                [
+                  "rY",
+                  "m",
+                  "x",
+                  "y"
+                ],
+                [
+                  "rZ",
+                  "m",
+                  "x",
+                  "z"
+                ]
+              ]
+            },
+            "common": [
+              [
+                "rY",
+                "m",
+                "x",
+                "y"
+              ],
+              [
+                "rZ",
+                "m",
+                "x",
+                "z"
+              ]
+            ]
+          },
+          "negative_extent": {
+            "H": [
+              "GY",
+              "GZ"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GY": [],
+              "GZ": []
+            },
+            "common": []
+          },
+          "full_carrier_control": {
+            "H": [
+              "GX",
+              "GY",
+              "GZ"
+            ],
+            "status": "COMPLETE_FORMAL_LEGAL_STEP_INTERSECTION",
+            "menus": {
+              "GX": [
+                [
+                  "rY",
+                  "m",
+                  "x",
+                  "y"
+                ],
+                [
+                  "rZ",
+                  "m",
+                  "x",
+                  "z"
+                ]
+              ],
+              "GY": [],
+              "GZ": []
+            },
+            "common": []
+          }
+        },
+        "independent_control_and_limits": [
+          "Returning actions does not execute them or supply their transition semantics; that dictionary is independent.",
+          "No RCA iteration, convergence, learned relation, or full rewrite reachability is inferred.",
+          "An empty common-action set over a larger population does not imply the original witnessedStep relation is empty."
+        ]
+      },
+      "consequence": "Receive {GX}: the common set is {rY(m,x,y),rZ(m,x,z)}. Receive the actual negative extent or full carrier: the intersection is empty. No RCA iteration or general reachability theorem is needed to receive the finite attribute output.",
+      "independent_premises": [
+        "Only the two recorded native edges and fixed predicate meanings are used.",
+        "The action set alone does not provide a graph-transition decoder; it is supplied independently.",
+        "A complete empty common intersection over GX/GY does not imply the underlying witnessedStep relation is empty.",
+        "No ground action was physically or operationally executed."
+      ],
+      "stronger_unresolved": [
+        "RCA iteration/convergence, learned relation extraction, all rewrite reachability, actual host inference and physical safety remain outside this operation."
+      ],
+      "limits": [
+        "Returning actions does not execute them or supply their transition semantics; that dictionary is independent.",
+        "No RCA iteration, convergence, learned relation, or full rewrite reachability is inferred.",
+        "An empty common-action set over a larger population does not imply the original witnessedStep relation is empty."
+      ],
+      "reverse_id": "CMP-02=>FCA-06",
+      "reverse_judgment": {
+        "id": "CMP-02=>FCA-06",
+        "status": "MATERIAL_RELATION",
+        "proposed_status": "MATERIAL_RELATION",
+        "operation": "The source choices determine the two actual relation edges received by FCA-06. The finite existential incidence calculation returns true at GX and false at GY/GZ. It receives the native relation-valued branch; it is not a claim that common-action reasoning discovers or executes RCA iteration.",
+        "basis": "Separately evaluated actual returned value/target calculation; no symmetry inference and no new actual-world observation."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-06"
+      ],
+      "evidence": [
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/other_ports/results.json",
+          "relative_path": "experiments/composite_receiving/other_ports/results.json",
+          "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+          "bytes": 62091,
+          "pointer_or_locator": "/constructions/OP05/witnessedStep and /constructions/OP05/exists_witnessedStep_HostY"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/receiving_operations/results.json",
+          "relative_path": "experiments/receiving_operations/results.json",
+          "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+          "bytes": 11076,
+          "pointer_or_locator": "/fca_graph/rules, /fca_graph/fork and /fca_graph/context_rows"
+        },
+        {
+          "path": "A2-Conceptual-Models-Author-v3/experiments/composite_receiving/graph/results.json",
+          "relative_path": "experiments/composite_receiving/graph/results.json",
+          "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+          "bytes": 17578,
+          "pointer_or_locator": "/CMP02_dependency/fork_menus"
+        }
+      ],
+      "not_performed": [
+        "No old nine-suite or v3 118-direction reproduction",
+        "No graph/FCA/RCA source algorithm or broad benchmark",
+        "No physical action, publication, empirical observation or native implementation"
+      ]
+    }
+  ],
+  "scope_ledger_replacements": [
+    {
+      "id": "SCREEN-FCA-01-CMP02",
+      "screened_direction_ids": [
+        "FCA-01=>CMP-02",
+        "CMP-02=>FCA-01"
+      ],
+      "predecessor_statuses": {
+        "FCA-01=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+        "CMP-02=>FCA-01": "UNRESOLVED_AFTER_EXAMINATION"
+      },
+      "proposed_statuses": {
+        "FCA-01=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-01": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": true,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "Intersect the supplied menus over the exact FCA extent to return [moveMethod,a,X,Y]. It is one common formal move, without an external-world membership or uniform-improvement conclusion.",
+      "separate_reverse_operation": "Derive the actual successor rows {Host_a_Y,Host_b_X} and {Host_a_Y,Host_b_Y,ScoreZero}; their common intent is {Host_a_Y}, whose extent is exactly {YX,YY}. This is a received closed successor group, not a copy of the original H or a new empirical observation.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. Whole FCA extraction, empirical validity, uniform graph improvement, goal achievement, domain closure and general graph theorems are not established by this partial operation.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-01-CMP02",
+        "screened_direction_ids": [
+          "FCA-01=>CMP-02",
+          "CMP-02=>FCA-01"
+        ],
+        "predecessor_statuses": {
+          "FCA-01=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+          "CMP-02=>FCA-01": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The newly received carrier is a context row, attribute seed, or compatible incidence completion, not the A/B fault-action carrier. No Safe menu or interpretation into that population is supplied by these new calculations. Do not invent action menus on attribute seeds."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-01"
+      ]
+    },
+    {
+      "id": "SCREEN-FCA-02-CMP02",
+      "screened_direction_ids": [
+        "FCA-02=>CMP-02",
+        "CMP-02=>FCA-02"
+      ],
+      "predecessor_statuses": {
+        "FCA-02=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+        "CMP-02=>FCA-02": "UNRESOLVED_AFTER_EXAMINATION"
+      },
+      "proposed_statuses": {
+        "FCA-02=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-02": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": true,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "The existing implication counterexample is validated directly: its empty premise holds and HostX does not. Its returned graph row gives a known-empty common formal-step set. GX alone would give rY/rZ; receiving the already supplied GX/GY counterexample envelope also gives empty. This attributes a real native counterexample output without asserting an unperformed exploration episode.",
+      "separate_reverse_operation": "The returned rY choice supplies the modeled successor GY with HostX=false and therefore the already named counterexample; rZ likewise gives GZ with HostX=false. These are constructive candidate-refutation rows, with no physical execution, actual u update, new attribute meaning or a/b/c/d exploration transcript.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. No source exploration algorithm, new external oracle, automatic attribute discovery, complete learned theory or empirical current-host conclusion is received.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-02-CMP02",
+        "screened_direction_ids": [
+          "FCA-02=>CMP-02",
+          "CMP-02=>FCA-02"
+        ],
+        "predecessor_statuses": {
+          "FCA-02=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+          "CMP-02=>FCA-02": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The newly received carrier is a context row, attribute seed, or compatible incidence completion, not the A/B fault-action carrier. No Safe menu or interpretation into that population is supplied by these new calculations. Do not invent action menus on attribute seeds."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-02"
+      ]
+    },
+    {
+      "id": "SCREEN-FCA-03-CMP02",
+      "screened_direction_ids": [
+        "FCA-03=>CMP-02",
+        "CMP-02=>FCA-03"
+      ],
+      "predecessor_statuses": {
+        "FCA-03=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+        "CMP-02=>FCA-03": "UNRESOLVED_AFTER_EXAMINATION"
+      },
+      "proposed_statuses": {
+        "FCA-03=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-03": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": true,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "The intersection is completely empty, whereas the unwarranted GX singleton would admit two actions. Preserving the actual uncertainty envelope changes the robust immediate-action result; known-empty GY is not a missing menu.",
+      "separate_reverse_operation": "Receive a not-in-Common(H) result as not-necessary(HostX), with GY as an independent counter-completion. The supplied GX witness separately gives possible(HostX)=true. Original unknown HostX/HostY cells remain unknown; the action result is not a selection of the actual completion.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. No observed host, filled unknown incidence, probability distribution, adaptive-strategy impossibility, or empirical safety result is inferred.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-03-CMP02",
+        "screened_direction_ids": [
+          "FCA-03=>CMP-02",
+          "CMP-02=>FCA-03"
+        ],
+        "predecessor_statuses": {
+          "FCA-03=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+          "CMP-02=>FCA-03": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The newly received carrier is a context row, attribute seed, or compatible incidence completion, not the A/B fault-action carrier. No Safe menu or interpretation into that population is supplied by these new calculations. Do not invent action menus on attribute seeds."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-03"
+      ]
+    },
+    {
+      "id": "SCREEN-FCA-04-CMP02",
+      "screened_direction_ids": [
+        "FCA-04=>CMP-02",
+        "CMP-02=>FCA-04"
+      ],
+      "predecessor_statuses": {
+        "FCA-04=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+        "CMP-02=>FCA-04": "UNRESOLVED_AFTER_EXAMINATION"
+      },
+      "proposed_statuses": {
+        "FCA-04=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-04": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": true,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "HasHost's full fiber yields no common action. The existing HostX refinement has a positive fiber with common rY/rZ and a negative fiber with empty intersection. This is an actual population/representation consequence, without assuming an unknown state is positive.",
+      "separate_reverse_operation": "The actual action outputs exhibit lost pairs GX/GY and GX/GZ under HasHost. The already supplied HostX bit exactly restores the required menu distinction on this carrier. This is a concrete loss/refinement record, not an observed class or new measurement.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. No arbitrary scale adequacy, universal minimal feature, external measurement meaning, graded/FCA theorem or physical action conclusion is inferred.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-04-CMP02",
+        "screened_direction_ids": [
+          "FCA-04=>CMP-02",
+          "CMP-02=>FCA-04"
+        ],
+        "predecessor_statuses": {
+          "FCA-04=>CMP-02": "UNRESOLVED_AFTER_EXAMINATION",
+          "CMP-02=>FCA-04": "UNRESOLVED_AFTER_EXAMINATION"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The f/o question names component investigation versus remeasurement, but these required inquiry labels are not a complete Safe-action menu. In particular they do not exclude a possible common pause action. No empty-intersection or safety verdict is inferred."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-04"
+      ]
+    },
+    {
+      "id": "SCREEN-FCA-05-CMP02",
+      "screened_direction_ids": [
+        "FCA-05=>CMP-02",
+        "CMP-02=>FCA-05"
+      ],
+      "predecessor_statuses": {
+        "FCA-05=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-05": "MATERIAL_RELATION"
+      },
+      "proposed_statuses": {
+        "FCA-05=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-05": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": false,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "HostX=true supplies {GX} with two common steps and HostX=false supplies {GY,GZ} with none. As a meaningful existing alternative, HostY=false merges GX/GZ and gives no common step; HostY's original endpoint task is not thereby refuted.",
+      "separate_reverse_operation": "Receive the actual protected distinction and omitted pair into view selection: retain HostX for this menu question, or retain the three-row table. HostY remains separately useful for its endpoint task. Costs and minimum-feature/net-benefit claims remain unmeasured.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. No universal selected-view superiority, minimum cost, new observed attribute, or necessity of a lattice workflow is established.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-05-CMP02",
+        "screened_direction_ids": [
+          "FCA-05=>CMP-02",
+          "CMP-02=>FCA-05"
+        ],
+        "predecessor_statuses": {
+          "FCA-05=>CMP-02": "MATERIAL_RELATION",
+          "CMP-02=>FCA-05": "MATERIAL_RELATION"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The newly received carrier is a context row, attribute seed, or compatible incidence completion, not the A/B fault-action carrier. No Safe menu or interpretation into that population is supplied by these new calculations. Do not invent action menus on attribute seeds."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-05"
+      ]
+    },
+    {
+      "id": "SCREEN-FCA-06-CMP02",
+      "screened_direction_ids": [
+        "FCA-06=>CMP-02",
+        "CMP-02=>FCA-06"
+      ],
+      "predecessor_statuses": {
+        "FCA-06=>CMP-02": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+        "CMP-02=>FCA-06": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+      },
+      "proposed_statuses": {
+        "FCA-06=>CMP-02": "MATERIAL_RELATION",
+        "CMP-02=>FCA-06": "MATERIAL_RELATION"
+      },
+      "classification_change_proposed": true,
+      "screen_type": "Actual native graph-profile receiving in both separately judged directions",
+      "actual_forward_operation": "Receive {GX}: the common set is {rY(m,x,y),rZ(m,x,z)}. Receive the actual negative extent or full carrier: the intersection is empty. No RCA iteration or general reachability theorem is needed to receive the finite attribute output.",
+      "separate_reverse_operation": "The source choices determine the two actual relation edges received by FCA-06. The finite existential incidence calculation returns true at GX and false at GY/GZ. It receives the native relation-valued branch; it is not a claim that common-action reasoning discovers or executes RCA iteration.",
+      "reason_and_stop_boundary": "The declared FORMAL_LEGAL_STEP profile already supplies complete native graph menus; no A/B mapping is needed. RCA iteration/convergence, learned relation extraction, all rewrite reachability, actual host inference and physical safety remain outside this operation.",
+      "preserved_valid_nongraph_stop": "Attribute-seed, snapshot, f/o inquiry-label or other differently interpreted cases without an actual menu are not automatically action operands. This narrower caution does not exclude the present graph branch.",
+      "superseded_screen_preserved": {
+        "id": "SCREEN-FCA-06-CMP02",
+        "screened_direction_ids": [
+          "FCA-06=>CMP-02",
+          "CMP-02=>FCA-06"
+        ],
+        "predecessor_statuses": {
+          "FCA-06=>CMP-02": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+          "CMP-02=>FCA-06": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE"
+        },
+        "classification_change_proposed": false,
+        "screen_type": "Affected-carrier follow-through only, not a fresh adjudication of the whole target population",
+        "reason_and_stop_boundary": "The finite graph-state relation/HostY output has no already supplied Safe menu on GX/GY/GZ. Do not identify graph predicates with fault-world/action semantics. Strong RCA/action transfer remains outside this receiving result."
+      },
+      "construction_ids": [
+        "FCA-CMP02-V4-06"
+      ]
+    }
+  ],
+  "optional_known_menu_bound": {
+    "formula": "Intersection over all H is a subset of the intersection over the known-menu subset K of H.",
+    "weak_receipt": {
+      "H": [
+        "A_failed",
+        "B_failed",
+        "both_failed"
+      ],
+      "status": "INCOMPLETE_MISSING_MENU",
+      "common": null,
+      "missing_menus": [
+        "both_failed"
+      ],
+      "known_menu_upper_bound": [
+        "pause"
+      ]
+    },
+    "non_pause_common_action_impossible_from_known_menus": true,
+    "scope": "Optional elementary upper bound only. Exact weak intersection remains unknown; no value of Safe(both_failed) is supplied."
+  },
+  "causal_followthrough": {
+    "affected_source_outputs": [
+      "Actual concept extent",
+      "Named checked graph counterexample",
+      "Compatible graph completion envelope",
+      "Existing scale and selected columns",
+      "Existing finite relational attribute"
+    ],
+    "independent_receiver_inputs": [
+      "The exact two native graph carriers",
+      "Complete formal legal-step menus",
+      "Ground action identity",
+      "Existing transition and predicate dictionaries"
+    ],
+    "no_further_population_extension": "The demonstrated receiving is complete on these twelve slots. Native graph-step results and the previously accepted CMP/GTS directions already supply the independent decoder; they are not requalified here. No unrelated ontology, learner, TGG, design, or physical-action adapter is created."
+  },
+  "evidence_files": [
+    {
+      "path": "experiments/fca_actions/inputs.json",
+      "sha256": "a6c18eb001e40955aace442c00b7bbabfe04096d3915cddecfa4ad180cfc6592"
+    },
+    {
+      "path": "experiments/fca_actions/fca_action_receiving.py",
+      "sha256": "99c9864caa90c98d3eab801ecd656e3b66f5441b9c8ce6effdd2061ac056b93c"
+    },
+    {
+      "path": "experiments/fca_actions/results.json",
+      "sha256": "c581118e824cbd8d485fbda37dc493ea7ebcd21483d2386ab6f16bc79e34ff13"
+    }
+  ],
+  "integration_routes": {
+    "experiment": "experiments/fca_actions/",
+    "canonical_audit": "data/fca-action-receiving-audit.json",
+    "replacement_screen_owner": "data/composite-dependency-screen.json#/additional_same_carrier_screen/cmp02_affected_carrier_screen"
+  },
+  "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+  "predecessor_subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+  "status_transitions": [
+    {
+      "from": "MATERIAL_RELATION",
+      "to": "MATERIAL_RELATION",
+      "count": 2
+    },
+    {
+      "from": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "to": "MATERIAL_RELATION",
+      "count": 2
+    },
+    {
+      "from": "UNRESOLVED_AFTER_EXAMINATION",
+      "to": "MATERIAL_RELATION",
+      "count": 8
+    }
+  ]
+}

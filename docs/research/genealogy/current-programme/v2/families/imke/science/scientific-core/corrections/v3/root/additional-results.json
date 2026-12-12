@@ -1,0 +1,171 @@
+{
+  "schema": "IMKE-S-v3-additional-native-receiving-1",
+  "operations": {
+    "occurrence_to_FCA03": {
+      "context": {
+        "draft-event": {
+          "Approved": false
+        },
+        "approval-event": {
+          "Approved": true
+        }
+      },
+      "candidate": {
+        "premise": [],
+        "conclusion": [
+          "Approved"
+        ]
+      },
+      "admissible_completion_count": 1,
+      "necessary_true": false,
+      "possible_true": false,
+      "known_refutation_rows": [
+        "draft-event"
+      ],
+      "scope": "Exactly the supplied two-object context and fixed role meaning; a known false row prevents this implication in any compatible completion retaining that row."
+    },
+    "context_join_to_FCA03": {
+      "candidate": "Dry implies PASS",
+      "original_complete_context": [
+        [
+          "method-A",
+          "dry",
+          "PASS"
+        ],
+        [
+          "method-A",
+          "humid",
+          "FAIL"
+        ]
+      ],
+      "proposed_rejoined_context": [
+        [
+          "method-A",
+          "dry",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "dry",
+          "PASS"
+        ],
+        [
+          "method-A",
+          "humid",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "humid",
+          "PASS"
+        ]
+      ],
+      "original_single_completion": {
+        "necessary_true": true,
+        "possible_true": true
+      },
+      "rejoin_single_completion": {
+        "necessary_true": false,
+        "possible_true": false
+      },
+      "inadmissible_as_original_observed_rows": [
+        [
+          "method-A",
+          "dry",
+          "FAIL"
+        ],
+        [
+          "method-A",
+          "humid",
+          "PASS"
+        ]
+      ],
+      "operation": "Keep known observation identity and condition/outcome association. Do not admit the spurious rejoin rows as observed counterexamples in the original context. If assessing the explicitly changed reconstructed context, disclose its different answers.",
+      "scope": "The two finite declared contexts; no corpus-wide or physical completeness inference."
+    },
+    "semantic_constraint_to_CMP04": {
+      "candidate_assignments": [
+        {
+          "id": "original-tagged",
+          "local_latency": 5,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        },
+        {
+          "id": "faster-tagged",
+          "local_latency": 4,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        },
+        {
+          "id": "faster-untagged",
+          "local_latency": 3,
+          "preserves_required_role_answer": false,
+          "root_latency": 11
+        }
+      ],
+      "constraint_equation": "root_latency = max(10, local_latency) + 1",
+      "source_criterion": "preserves_required_role_answer = true",
+      "joint_witnesses": [
+        {
+          "id": "original-tagged",
+          "local_latency": 5,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        },
+        {
+          "id": "faster-tagged",
+          "local_latency": 4,
+          "preserves_required_role_answer": true,
+          "root_latency": 11
+        }
+      ],
+      "rejected_ids": [
+        "faster-untagged"
+      ],
+      "same_root_latency": [
+        11,
+        11
+      ],
+      "scope": "One partial semantic criterion combined with the already supplied root-composition equation on the same three plan assignments; no invented latency threshold or universal multi-requirement solution."
+    },
+    "codebook_to_ONT03": {
+      "question": "Approved(occurrence)",
+      "fixed_expected_answers": {
+        "draft-event": false,
+        "approval-event": true
+      },
+      "original_codebook_answers": {
+        "approval-event": true,
+        "draft-event": false
+      },
+      "altered_codebook_answers": {
+        "approval-event": false,
+        "draft-event": true
+      },
+      "original_matches": true,
+      "altered_mismatches": [
+        "draft-event",
+        "approval-event"
+      ],
+      "missing_codebook": "UNKNOWN; retained codes do not select their historical interpretation",
+      "scope": "Actual C04 role/occurrence competency question with C08 interpretation resources; no new predicate, learned ontology or external approval event."
+    },
+    "CMP01_to_DB04": {
+      "source": "CMP-01 actual S12-C04 collision/fidelity result",
+      "query": "Approved(occurrence)",
+      "content_only_query_witness": [
+        [
+          "draft-event",
+          "approval-event"
+        ]
+      ],
+      "content_role_query_witness": [],
+      "consequence": "A scalar answer obtained only from the shared content cannot equal both declared approval answers; the role-preserving candidate answers the exact question on the two identities.",
+      "scope": "Query-denotation/rewrite restriction for this exact finite scalar question, not all-query database equivalence."
+    }
+  },
+  "input_sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a",
+  "instrument_sha256": "0fb6409dec82d433d51c2278b67acb93f291c1554999f73bf07544c6839fb640",
+  "role": "Bounded author scientific receiving; not independent acceptance"
+}

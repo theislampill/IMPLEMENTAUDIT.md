@@ -1,0 +1,168 @@
+{
+  "schema": "IMKE-S-v3-integrated-author-evidence-manifest",
+  "role": "AUTHOR_SCIENTIFIC_EVIDENCE_NOT_TERMINAL_QUALIFICATION",
+  "source_checkpoint_manifest": {
+    "schema": "IMKE-S-V3-CURRENTNESS-AUTHOR-LANE-1",
+    "author_role": "Currentness contributor to S author successor, not nonauthor scientific qualifier",
+    "files": [
+      {
+        "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+        "bytes": 14714,
+        "sha256": "5ba9ff4ddeca179ce61b74921b4e80155ca38850988b17ee1577a7e6c2a55832"
+      },
+      {
+        "path": "REPORT.md",
+        "bytes": 22445,
+        "sha256": "cbd8b03f6d6912453b3e0fb69ce586e02d04fb434c67ba2641df3a15c73dc217"
+      },
+      {
+        "path": "causal-population.json",
+        "bytes": 1303801,
+        "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70"
+      },
+      {
+        "path": "currentness_receiving.py",
+        "bytes": 15134,
+        "sha256": "3713de7a6807c31851fdcd9448d38adf06eb1a5280861c882be27ab9f25b08f5"
+      },
+      {
+        "path": "directional-deltas.json",
+        "bytes": 378237,
+        "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+      },
+      {
+        "path": "finish_lane.py",
+        "bytes": 6353,
+        "sha256": "6ffd312c2cd330035024fa3553ba74ca378e6c078b35b873ed3554aa3a8cf826"
+      },
+      {
+        "path": "integration-overlay.json",
+        "bytes": 7252,
+        "sha256": "e74cb5a45a3d8370ce97d22290b170409fa2b56008b66847bd3b1ae7bf24e019"
+      },
+      {
+        "path": "new-contracts.json",
+        "bytes": 144000,
+        "sha256": "8fadfc4a52b1fe01c85e665f48b7b045710a89a8230e01985e87b0d464565cd2"
+      },
+      {
+        "path": "new-material-blocks.json",
+        "bytes": 23903,
+        "sha256": "fbb9c0bfaddeeb523cab204589021e82aee44dd803915ecf100edde4a7106a5d"
+      },
+      {
+        "path": "prepare_lane.py",
+        "bytes": 32420,
+        "sha256": "8f7361242ab50f953269872f6f7a3c5a9c089089eeda4bf21ad24a6a377efc50"
+      },
+      {
+        "path": "propagation.json",
+        "bytes": 4294,
+        "sha256": "02051ddbdeec5490c7058d11b0ff2a25d14e0ec1aed5169e8b41643d86fd30b8"
+      },
+      {
+        "path": "receiving-inputs.json",
+        "bytes": 46969,
+        "sha256": "d27e624ac0932b5e94e7b0290ba0b51b810ee50202bd91aee1de440c6b4cdf7d"
+      },
+      {
+        "path": "receiving-results.json",
+        "bytes": 28880,
+        "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+      },
+      {
+        "path": "source-receipts.json",
+        "bytes": 477383,
+        "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622"
+      }
+    ]
+  },
+  "current_integration": "Reconciled directional status/opposite metadata; actual instruments, inputs and results preserve their source checkpoint bytes.",
+  "files": [
+    {
+      "path": "AUTHOR-CONSISTENCY-RECEIPT.json",
+      "bytes": 14714,
+      "sha256": "5ba9ff4ddeca179ce61b74921b4e80155ca38850988b17ee1577a7e6c2a55832"
+    },
+    {
+      "path": "CURRENT-READING.md",
+      "bytes": 656,
+      "sha256": "4ee497d6cfefa2a4516e1ffca7b655432d2b4fe1a797463d8678b40b7b248f1b"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 22445,
+      "sha256": "cbd8b03f6d6912453b3e0fb69ce586e02d04fb434c67ba2641df3a15c73dc217"
+    },
+    {
+      "path": "causal-population.json",
+      "bytes": 1317750,
+      "sha256": "5a3565d5784cac058e36c09ebea3c95c4f0f0ec0d7a83fb664fc98424a9558ea"
+    },
+    {
+      "path": "currentness_receiving.py",
+      "bytes": 15134,
+      "sha256": "3713de7a6807c31851fdcd9448d38adf06eb1a5280861c882be27ab9f25b08f5"
+    },
+    {
+      "path": "directional-deltas.json",
+      "bytes": 383462,
+      "sha256": "ad5d61f0667576c9e944d95a8ba74ddc10bc405f3fcd6ee4a29b3372f4a15c11"
+    },
+    {
+      "path": "finish_lane.py",
+      "bytes": 6353,
+      "sha256": "6ffd312c2cd330035024fa3553ba74ca378e6c078b35b873ed3554aa3a8cf826"
+    },
+    {
+      "path": "integration-overlay.json",
+      "bytes": 7252,
+      "sha256": "e74cb5a45a3d8370ce97d22290b170409fa2b56008b66847bd3b1ae7bf24e019"
+    },
+    {
+      "path": "new-contracts.json",
+      "bytes": 144000,
+      "sha256": "8fadfc4a52b1fe01c85e665f48b7b045710a89a8230e01985e87b0d464565cd2"
+    },
+    {
+      "path": "new-material-blocks.json",
+      "bytes": 23903,
+      "sha256": "fbb9c0bfaddeeb523cab204589021e82aee44dd803915ecf100edde4a7106a5d"
+    },
+    {
+      "path": "preintegration_history/causal-population.json",
+      "bytes": 1303801,
+      "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70"
+    },
+    {
+      "path": "preintegration_history/directional-deltas.json",
+      "bytes": 378237,
+      "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+    },
+    {
+      "path": "prepare_lane.py",
+      "bytes": 32420,
+      "sha256": "8f7361242ab50f953269872f6f7a3c5a9c089089eeda4bf21ad24a6a377efc50"
+    },
+    {
+      "path": "propagation.json",
+      "bytes": 4294,
+      "sha256": "02051ddbdeec5490c7058d11b0ff2a25d14e0ec1aed5169e8b41643d86fd30b8"
+    },
+    {
+      "path": "receiving-inputs.json",
+      "bytes": 46969,
+      "sha256": "d27e624ac0932b5e94e7b0290ba0b51b810ee50202bd91aee1de440c6b4cdf7d"
+    },
+    {
+      "path": "receiving-results.json",
+      "bytes": 28880,
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+    },
+    {
+      "path": "source-receipts.json",
+      "bytes": 477383,
+      "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622"
+    }
+  ]
+}

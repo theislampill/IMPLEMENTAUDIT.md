@@ -1,0 +1,181 @@
+{
+  "genealogy": [
+    {
+      "id": "G-DB-01",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-02",
+        "SRC-DB-03"
+      ],
+      "development": "relational / navigational / conceptual-model debate",
+      "relationship_type": "DOCUMENTED_RIVAL_TRADITIONS",
+      "evidence": "Codd argues data independence; Bachman emphasizes navigational access and explicit keys; Chen explicitly discusses network/relational/entity-set views and proposes a conceptual unification.",
+      "claim_id": "DB-01"
+    },
+    {
+      "id": "G-DB-02",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-04"
+      ],
+      "development": "relational model to dependency and normal-form theory",
+      "relationship_type": "DOCUMENTED_FIELD_CONTINUATION",
+      "evidence": "Fagin develops multivalued dependencies and lossless decompositions within relational theory. This is a refinement of constraints, not proof that one physical representation wins.",
+      "claim_id": "DB-03"
+    },
+    {
+      "id": "G-DB-03",
+      "source_ids": [
+        "SRC-DB-22",
+        "SRC-DB-23",
+        "SRC-DB-24"
+      ],
+      "development": "object identity, semistructured integration and property-graph querying",
+      "relationship_type": "DISTINCT_ALTERNATIVE_TRADITIONS",
+      "evidence": "The received sources expose respectively identity beyond value, irregular/implicit structure, and labeled relationship identities. No linear replacement history is asserted.",
+      "claim_id": "DB-01"
+    },
+    {
+      "id": "G-DB-04",
+      "source_ids": [
+        "SRC-DB-06",
+        "SRC-DB-05",
+        "SRC-DB-16",
+        "SRC-DB-17"
+      ],
+      "development": "closed-world assumptions, incomplete information and certain answers",
+      "relationship_type": "DOCUMENTED_CONCEPTUAL_IMPORT_AND_BOUNDARY",
+      "evidence": "Data exchange explicitly imports certain-answer semantics from indefinite databases. Reiter's received abstract supplies a separate closed-world negative-inference tradition; its full proof remains unread.",
+      "claim_id": "DB-05"
+    },
+    {
+      "id": "G-DB-05",
+      "source_ids": [
+        "SRC-DB-08",
+        "SRC-DB-09",
+        "SRC-DB-07"
+      ],
+      "development": "transaction concept, recovery and isolation criticism",
+      "relationship_type": "CONCEPTUAL_CONTINUITY_WITH_DISTINCT_OBLIGATIONS",
+      "evidence": "Gray's state transformations, ARIES's logged recovery, and Berenson et al.'s schedule anomalies address different layers. Direct influence links not established merely by chronological order.",
+      "claim_id": "DB-06"
+    },
+    {
+      "id": "G-DB-06",
+      "source_ids": [
+        "SRC-DB-10",
+        "SRC-DB-11"
+      ],
+      "development": "temporal data and controlled schema evolution",
+      "relationship_type": "CONSTRUCTED_COMPLEMENTARITY_NOT_CLAIMED_DIRECT_INFLUENCE",
+      "evidence": "Two time axes preserve different histories; schema evolution changes interpretation. Their composition motivates a versioned historical-reading contract.",
+      "claim_id": "DB-07"
+    },
+    {
+      "id": "G-DB-07",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-13"
+      ],
+      "development": "why/where provenance to semiring unification",
+      "relationship_type": "DOCUMENTED_FORMAL_GENERALIZATION",
+      "evidence": "Green et al. treat existing provenance variants with algebraic annotations; distinct source-location and witness questions do not vanish.",
+      "claim_id": "DB-09"
+    },
+    {
+      "id": "G-DB-08",
+      "source_ids": [
+        "SRC-DB-13",
+        "SRC-DB-14",
+        "SRC-DB-15"
+      ],
+      "development": "positive semiring provenance to difference and aggregation limits",
+      "relationship_type": "DOCUMENTED_CORRECTIVE_EXTENSION",
+      "evidence": "The later original papers explicitly study the semiring framework's extension obligations; different/aggregate semantics do not follow from positive closure alone.",
+      "claim_id": "DB-10"
+    },
+    {
+      "id": "G-DB-09",
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-25",
+        "SRC-DB-13"
+      ],
+      "development": "incomplete/probabilistic data and algebraic lineage",
+      "relationship_type": "SHARED_FORMAL_PROBLEM_WITH_DISTINCT_SEMANTICS",
+      "evidence": "Possible worlds and lineage preserve dependence; numerical probability additionally needs an event model. No interchangeable confidence semantics is asserted.",
+      "claim_id": "DB-15"
+    },
+    {
+      "id": "G-DB-10",
+      "source_ids": [
+        "SRC-DB-16",
+        "SRC-DB-17",
+        "SRC-DB-18"
+      ],
+      "development": "integration, data exchange and inconsistent-data querying",
+      "relationship_type": "RELATED_FORMAL_TRADITIONS_NOT_COLLAPSED",
+      "evidence": "Mapping satisfaction, universal solutions and repair invariance define different sets of admissible instances and hence different answers.",
+      "claim_id": "DB-11"
+    },
+    {
+      "id": "G-DB-11",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-19"
+      ],
+      "development": "provenance and incremental maintenance",
+      "relationship_type": "DOCUMENTED_BOUNDARY_PLUS_CONSTRUCTED_COMPOSITION",
+      "evidence": "Buneman et al. explicitly distinguish witnesses from future view maintenance; DBToaster develops delta queries and auxiliary views for dynamic workloads.",
+      "claim_id": "DB-12"
+    },
+    {
+      "id": "G-DB-12",
+      "source_ids": [
+        "SRC-DB-20",
+        "SRC-DB-21"
+      ],
+      "development": "System R cost-based planning and empirical optimizer criticism",
+      "relationship_type": "DOCUMENTED_REFERENCE_TO_PREDECESSOR",
+      "evidence": "Leis et al. explicitly describe the System R architecture and test cardinality, cost-model and enumeration components in JOB.",
+      "claim_id": "DB-13"
+    },
+    {
+      "id": "G-DB-13",
+      "source_ids": [
+        "SRC-DB-20",
+        "SRC-DB-26",
+        "SRC-DB-27",
+        "SRC-DB-28"
+      ],
+      "development": "physical access learning and semantic-operator optimization",
+      "relationship_type": "DISTINCT_LEARNING_SITES_WITH_DOCUMENTED_OPTIMIZER_IMPORT",
+      "evidence": "Learned indexes predict physical access with correction; semantic operators let models decide query meaning. Abacus explicitly imports Cascades-style plan exploration; these are not equal correctness claims.",
+      "claim_id": "DB-14"
+    },
+    {
+      "id": "G-DB-14",
+      "source_ids": [
+        "SRC-DB-27",
+        "SRC-DB-28",
+        "SRC-DB-29",
+        "SRC-DB-30"
+      ],
+      "development": "2025–26 semantic engine frontier",
+      "relationship_type": "CONTEMPORARY_SUCCESSOR_AND_BENCHMARK_CLUSTER",
+      "evidence": "LOTUS reference-relative operators, Abacus constrained cost planning, SemBench common evaluation and Sema SQL/AQE integration supply materially different current branches. Shared authors/data reduce independent evidence counting.",
+      "claim_id": "DB-14"
+    },
+    {
+      "id": "G-DB-15",
+      "source_ids": [
+        "SRC-DB-28"
+      ],
+      "development": "Pareto compositional theorem and local analytical challenge",
+      "relationship_type": "AUTHOR_TEAM_ANALYTICAL_CRITICISM_NOT_PRIOR_ART_NOVELTY",
+      "evidence": "The root/source theorem is scoped against its own max-path model; the finite witness distinguishes every-plan necessity from existence of a safe representative.",
+      "claim_id": "DB-16"
+    }
+  ],
+  "novelty_boundary": "No general scientific novelty claim. The finite Abacus objection is an author-team contribution awaiting independent examination; targeted absence of an erratum is not a novelty proof."
+}

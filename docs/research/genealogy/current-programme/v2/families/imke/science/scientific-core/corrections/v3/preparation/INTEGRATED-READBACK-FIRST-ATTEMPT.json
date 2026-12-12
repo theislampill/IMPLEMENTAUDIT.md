@@ -1,0 +1,515 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY_NOT_TERMINAL_QUALIFICATION",
+  "checked_at_utc": "2026-12-07T08:37:08.742678+00:00",
+  "snapshot_sha256": "a620fd7133d1119b10d85549f49ce715d9b8a780bc5fdbb16b3ce37d2d467129",
+  "checks": {
+    "selected_snapshot_hashes_match": true,
+    "I01_all16_current_result_routes_and_inline_bodies_exact": true,
+    "I01_all15_incoming_literal_consequences_and_retained_categories": true,
+    "I01_no_lane_relative_current_result_routes": true,
+    "I02_all16_current_V3_and_exact_inherited_V2": true,
+    "I02_actual_history_and_eventual_V3_full_input_rule": true,
+    "I02_exact_original_rule_retained": true,
+    "all14_local_noncredits_retained_with_separate_global_M": true,
+    "22_mixed_checkpoints_separated_into14_local_and8_superseded": true,
+    "all_opposites_use_separate_current_status": true,
+    "previous_scientific_fixes_and_GAP_exact": true,
+    "20_C05_repaired_owned_products_exact_in_canonical_dossiers": false
+  },
+  "all_checks_pass": false,
+  "details": {
+    "repaired_currentness_routes": [
+      {
+        "id": "V3-F0049",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/reverse_CMP05",
+        "inline_body_exact": true,
+        "consequence_exact": "independent reverse retains its own consequence",
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0376",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:CMP-05",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0390",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:CMP-06",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0525",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-01",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0545",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-02",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0594",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-05",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0616",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:FCA-06",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0627",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-01",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0639",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-02",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0651",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-03",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0663",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-04",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0674",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:GTS-05",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0706",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-01",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0729",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-02",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0752",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-03",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      },
+      {
+        "id": "V3-F0793",
+        "pointer": "corrections/v3/currentness/receiving-results.json#/directions/A2:MDE-07",
+        "inline_body_exact": true,
+        "consequence_exact": true,
+        "active_cell_unchanged": true,
+        "old_category_retained": true
+      }
+    ],
+    "local_noncredits": [
+      {
+        "id": "V3-F0002",
+        "direction": "A1:AR-01>A2:CMP-03",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0013",
+        "direction": "A1:AR-01>A2:MDE-06",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0368",
+        "direction": "A2:CMP-04>A1:DB-04",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0399",
+        "direction": "A2:CMP-06>A1:DB-04",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0401",
+        "direction": "A2:CMP-06>A1:DB-07",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0602",
+        "direction": "A2:FCA-05>A1:DB-04",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0604",
+        "direction": "A2:FCA-05>A1:DB-07",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0706",
+        "direction": "A2:MDE-01>A1:AR-08",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0714",
+        "direction": "A2:MDE-01>A1:DB-07",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0729",
+        "direction": "A2:MDE-02>A1:AR-08",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0737",
+        "direction": "A2:MDE-02>A1:DB-07",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0793",
+        "direction": "A2:MDE-07>A1:AR-08",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0802",
+        "direction": "A2:MDE-07>A1:DB-04",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      },
+      {
+        "id": "V3-F0804",
+        "direction": "A2:MDE-07>A1:DB-07",
+        "before": "examined_unresolved",
+        "global_status": "material",
+        "local_ceilings": 1,
+        "contract_route": [
+          "exact local ceiling in new contract"
+        ],
+        "pass": true
+      }
+    ],
+    "reconciliation_kinds": {
+      "LOCAL_NONCREDIT_PRESERVED_WITH_DISTINCT_GLOBAL_MATERIAL_RECEIVING": 14,
+      "EARLIER_GLOBAL_U_SUPERSEDED_BY_ACTUAL_NATIVE_RECEIVING": 8
+    },
+    "previous_scientific_readback_receipts": [
+      {
+        "path": "corrections/v3/residual_audit/INPUTS.json",
+        "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+        "expected": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/RESULTS.json",
+        "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+        "expected": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+        "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+        "expected": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+        "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+        "expected": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+        "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+        "expected": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/currentness_extension/RESULTS.json",
+        "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+        "expected": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/context_view/RESULTS.json",
+        "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+        "expected": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+        "exact": true
+      },
+      {
+        "path": "corrections/v3/root/qualitative-packet-results.json",
+        "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+        "expected": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+        "exact": true
+      }
+    ],
+    "C05_ownership": [
+      {
+        "original_id": "V3A-D125",
+        "current_id": "V3-F0178",
+        "direction": "A1:DB-03>A2:MDE-07",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D126",
+        "current_id": "V3-F0174",
+        "direction": "A1:DB-03>A2:CMP-06",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D127",
+        "current_id": "V3-F0173",
+        "direction": "A1:DB-03>A2:CMP-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D128",
+        "current_id": "V3-F0185",
+        "direction": "A1:DB-04>A2:MDE-07",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D129",
+        "current_id": "V3-F0181",
+        "direction": "A1:DB-04>A2:CMP-06",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D130",
+        "current_id": "V3-F0179",
+        "direction": "A1:DB-04>A2:CMP-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D131",
+        "current_id": "V3-F0230",
+        "direction": "A1:DB-07>A2:MDE-07",
+        "owned_product_exact": false,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D132",
+        "current_id": "V3-F0214",
+        "direction": "A1:DB-07>A2:CMP-06",
+        "owned_product_exact": false,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D133",
+        "current_id": "V3-F0212",
+        "direction": "A1:DB-07>A2:CMP-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D134",
+        "current_id": "V3-F0282",
+        "direction": "A1:DB-14>A2:MDE-07",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D135",
+        "current_id": "V3-F0274",
+        "direction": "A1:DB-14>A2:CMP-06",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D136",
+        "current_id": "V3-F0273",
+        "direction": "A1:DB-14>A2:CMP-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D169",
+        "current_id": "V3-F0177",
+        "direction": "A1:DB-03>A2:FCA-05",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D170",
+        "current_id": "V3-F0176",
+        "direction": "A1:DB-03>A2:FCA-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D171",
+        "current_id": "V3-F0184",
+        "direction": "A1:DB-04>A2:FCA-05",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D172",
+        "current_id": "V3-F0183",
+        "direction": "A1:DB-04>A2:FCA-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D173",
+        "current_id": "V3-F0219",
+        "direction": "A1:DB-07>A2:FCA-05",
+        "owned_product_exact": false,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D174",
+        "current_id": "V3-F0218",
+        "direction": "A1:DB-07>A2:FCA-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D175",
+        "current_id": "V3-F0278",
+        "direction": "A1:DB-14>A2:FCA-05",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      },
+      {
+        "original_id": "V3A-D176",
+        "current_id": "V3-F0277",
+        "direction": "A1:DB-14>A2:FCA-04",
+        "owned_product_exact": true,
+        "own_product_type": "dict"
+      }
+    ],
+    "global_counts": {
+      "pairs": 5452,
+      "directions": 10904,
+      "statuses": {
+        "material": 4541,
+        "examined_unresolved": 6202,
+        "bounded_no_material": 161
+      }
+    },
+    "final_dossier_sha256": "6971e3b48d54f63dd03c850b6481149301158cb778eee450ef0a9cfefd07305e"
+  },
+  "scope": "Focused equality/readback for reported normalization repairs, previously criticized source ownership, current local/reverse metadata and exact unchanged science; no native scientific instruments rerun."
+}

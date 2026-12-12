@@ -1,0 +1,346 @@
+{
+  "relations": [
+    {
+      "id": "REL-DB-01",
+      "from_claim": "DB-01",
+      "to_claim": "DB-04",
+      "relation": "CONSTRAINS",
+      "mechanism": "Representation identity and collection semantics determine what a valid physical rewrite preserves.",
+      "boundary": "A bag implementation cannot silently inherit a set-answer equivalence.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-02",
+      "from_claim": "DB-01",
+      "to_claim": "DB-08",
+      "relation": "CONSTRAINS",
+      "mechanism": "Schema evolution must preserve the distinctions selected by the original query family.",
+      "boundary": "Value equality can erase source/object identity.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-03",
+      "from_claim": "DB-02",
+      "to_claim": "DB-11",
+      "relation": "LIMITS",
+      "mechanism": "Mapping/repair consistency does not establish which external assertion is true.",
+      "boundary": "A unique selected repair may still be factually wrong.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-04",
+      "from_claim": "DB-03",
+      "to_claim": "DB-04",
+      "relation": "ENABLES_CONDITIONALLY",
+      "mechanism": "A justified lossless decomposition permits reconstructing selected relational answers.",
+      "boundary": "Missing dependency or changed bag/null semantics invalidates transfer.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-05",
+      "from_claim": "DB-03",
+      "to_claim": "DB-13",
+      "relation": "TRADEOFF",
+      "mechanism": "Normalization reduces particular update anomalies but can increase joins or maintained views.",
+      "boundary": "No universal minimize-redundancy objective.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-06",
+      "from_claim": "DB-04",
+      "to_claim": "DB-05",
+      "relation": "CONSTRAINS",
+      "mechanism": "Negation, null and language semantics determine which incomplete-data conclusions are warranted.",
+      "boundary": "An empty query result does not prove a proposition false.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-07",
+      "from_claim": "DB-04",
+      "to_claim": "DB-09",
+      "relation": "CONSTRAINS",
+      "mechanism": "Provenance type and algebra depend on the exact query and rewrite semantics.",
+      "boundary": "Where-provenance can change across extensionally equivalent queries.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-08",
+      "from_claim": "DB-05",
+      "to_claim": "DB-11",
+      "relation": "ENABLES_CONDITIONALLY",
+      "mechanism": "Certain-answer reasoning uses mapped admissible instances rather than an arbitrary target choice.",
+      "boundary": "Universal-solution UCQ guarantee does not cover arbitrary inequalities.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-09",
+      "from_claim": "DB-05",
+      "to_claim": "DB-12",
+      "relation": "REQUIRES_ADDITIONAL_DEPENDENCY",
+      "mechanism": "Negation may depend on absent blockers and source completeness.",
+      "boundary": "Existing positive witnesses alone miss future inserts.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-10",
+      "from_claim": "DB-06",
+      "to_claim": "DB-12",
+      "relation": "ENABLES_CONDITIONALLY",
+      "mechanism": "A coherent snapshot/change stream supports view maintenance over a well-defined base state.",
+      "boundary": "Updates missed or interleaved outside the model invalidate correctness.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-11",
+      "from_claim": "DB-06",
+      "to_claim": "DB-07",
+      "relation": "DISTINCT_OBLIGATION",
+      "mechanism": "Transaction visibility and domain-valid time answer different questions.",
+      "boundary": "A serializable transaction can read historically inapplicable facts.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-12",
+      "from_claim": "DB-07",
+      "to_claim": "DB-11",
+      "relation": "CONSTRAINS",
+      "mechanism": "Entity mapping must preserve context/time compatibility for evidential joins.",
+      "boundary": "Correct names with incompatible versions fabricate support.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-13",
+      "from_claim": "DB-07",
+      "to_claim": "DB-12",
+      "relation": "INVALIDATES_CONDITIONALLY",
+      "mechanism": "Changed applicability context can require refreshing a view/warrant even without source-byte changes.",
+      "boundary": "Historic records remain valid historical records; not every retained object becomes false.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-14",
+      "from_claim": "DB-08",
+      "to_claim": "DB-09",
+      "relation": "REQUIRES_INTERPRETATION",
+      "mechanism": "Provenance locators require the source schema and transformation meaning to remain interpretable.",
+      "boundary": "Resolvable bytes with changed units do not preserve interpretation.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-15",
+      "from_claim": "DB-08",
+      "to_claim": "DB-12",
+      "relation": "INVALIDATES_CONDITIONALLY",
+      "mechanism": "Schema/mapping changes can alter query meaning or dependencies.",
+      "boundary": "A content-only freshness check can miss semantic staleness.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-16",
+      "from_claim": "DB-09",
+      "to_claim": "DB-12",
+      "relation": "INSUFFICIENT_ALONE",
+      "mechanism": "Explanation witnesses and full maintenance dependencies are different artifacts.",
+      "boundary": "DB-CASE-08 rejects universal lineage sufficiency.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-17",
+      "from_claim": "DB-09",
+      "to_claim": "DB-15",
+      "relation": "ENABLES_CONDITIONALLY",
+      "mechanism": "Lineage identifies shared base events relevant to dependence.",
+      "boundary": "It supplies neither numeric calibration nor independence by itself.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-18",
+      "from_claim": "DB-10",
+      "to_claim": "DB-09",
+      "relation": "LIMITS",
+      "mechanism": "Negative and aggregate operators need provenance constructions with corresponding algebra.",
+      "boundary": "Positive-polynomial theorem is not universal annotation closure.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-19",
+      "from_claim": "DB-10",
+      "to_claim": "DB-14",
+      "relation": "LIMITS",
+      "mechanism": "Associative/commutative assumptions behind semantic aggregation require separate support.",
+      "boundary": "A natural-language reducer may change with grouping or order.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-20",
+      "from_claim": "DB-11",
+      "to_claim": "DB-08",
+      "relation": "REQUIRES_MAPPING",
+      "mechanism": "Data exchange is governed by source/target mappings and target constraints.",
+      "boundary": "Schema conversion without semantic mapping is not exchange correctness.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-21",
+      "from_claim": "DB-11",
+      "to_claim": "DB-15",
+      "relation": "REQUIRES_DEPENDENCE_ACCOUNTING",
+      "mechanism": "Multiple sources may inherit one origin or overlapping observations.",
+      "boundary": "Integration count is not independent-evidence count.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-22",
+      "from_claim": "DB-12",
+      "to_claim": "DB-13",
+      "relation": "TRADEOFF",
+      "mechanism": "Selective maintenance saves some recurring work by retaining auxiliary state and observing deltas.",
+      "boundary": "One-off query or low reuse can favor direct recomputation.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-23",
+      "from_claim": "DB-13",
+      "to_claim": "DB-14",
+      "relation": "CONSTRAINS",
+      "mechanism": "Semantic quality and its uncertainty must enter plan comparison with total cost.",
+      "boundary": "A cheaper plan below task quality is not a semantically interchangeable improvement.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-24",
+      "from_claim": "DB-14",
+      "to_claim": "DB-05",
+      "relation": "DOES_NOT_ENTAIL",
+      "mechanism": "An LLM filter's failure to select an item does not establish complete negative evidence.",
+      "boundary": "Reference-relative recall depends on the reference and candidate population.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-25",
+      "from_claim": "DB-14",
+      "to_claim": "DB-15",
+      "relation": "REQUIRES_DEPENDENCE_ACCOUNTING",
+      "mechanism": "Upstream errors change downstream inputs and can correlate operator performance.",
+      "boundary": "Product-of-quality assumption is not a measured end-to-end guarantee.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-26",
+      "from_claim": "DB-16",
+      "to_claim": "DB-13",
+      "relation": "CORRECTS_PROOF_OBLIGATION",
+      "mechanism": "Metric monotonicity may preserve a representative without strictly improving a whole plan.",
+      "boundary": "A noncritical branch has a latency plateau.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    },
+    {
+      "id": "REL-DB-27",
+      "from_claim": "DB-16",
+      "to_claim": "DB-14",
+      "relation": "LIMITS",
+      "mechanism": "Independent per-operator metrics do not automatically justify every compositional guarantee.",
+      "boundary": "Separate source assumption violation from the strictness flaw within the model.",
+      "basis": "A1 within-field author synthesis from received properties; no operational observation"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "CFG-DB-EXACT-READ",
+      "member_claim_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-04",
+        "DB-05",
+        "DB-07"
+      ],
+      "composed_function": "A narrow evidence query, including qualified negative answers",
+      "composition_conditions": "One applicable direct source can suffice; absence requires local coverage; no mandatory index or database.",
+      "cheap_control": "Small source with locator, context, explicit question and adequate completeness only where negation needs it.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    },
+    {
+      "id": "CFG-DB-MAINTAINED-VIEW",
+      "member_claim_ids": [
+        "DB-03",
+        "DB-04",
+        "DB-06",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-13"
+      ],
+      "composed_function": "Recurring derived answer over changing inputs",
+      "composition_conditions": "Align query semantics, observed updates, context versions and maintenance dependencies; provenance type must fit the maintenance question.",
+      "cheap_control": "Direct recomputation is a valid outcome when upkeep exceeds recurring savings.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    },
+    {
+      "id": "CFG-DB-TEMPORAL-RECORD",
+      "member_claim_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-07",
+        "DB-08",
+        "DB-09"
+      ],
+      "composed_function": "Questions about prior recorded beliefs or historical domain states",
+      "composition_conditions": "Keep valid time, recorded time and schema interpretation distinct; preserve only justified historical assertions and known transformations.",
+      "cheap_control": "Original record plus context/schema note can suffice for a narrow historical question.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    },
+    {
+      "id": "CFG-DB-FEDERATED-ANSWER",
+      "member_claim_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "DB-11",
+        "DB-15"
+      ],
+      "composed_function": "Answers formed from independently modeled sources",
+      "composition_conditions": "Declare identity, mapping/coverage and conflict policy; preserve certain-answer/query restrictions and source dependence.",
+      "cheap_control": "Direct comparison of two contradictory passages can outperform automatic integration for a small case.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    },
+    {
+      "id": "CFG-DB-SEMANTIC-PIPELINE",
+      "member_claim_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "DB-09",
+        "DB-10",
+        "DB-13",
+        "DB-14",
+        "DB-15",
+        "DB-16"
+      ],
+      "composed_function": "Bulk semantic processing with LLM-based meaning decisions",
+      "composition_conditions": "Version reference algorithms and quality metrics; check operator interactions and algebraic assumptions; measure final task outcomes and total cost.",
+      "cheap_control": "Direct reading and exact computation remain admissible controls; no universal semantic engine requirement.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    },
+    {
+      "id": "CFG-DB-PROVENANCE",
+      "member_claim_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "DB-15"
+      ],
+      "composed_function": "Traceability/explanation/deletion or maintenance use of derivations",
+      "composition_conditions": "Specify why/where/how/update-dependency semantics and supported operator algebra; no truth, independence or complete-update inference from a generic lineage label.",
+      "cheap_control": "A precise source locator and local derivation may fully answer the explanation need.",
+      "observed_evidence": "Constructed discriminators where relevant; configuration not operationally evaluated."
+    }
+  ],
+  "scope": "Meaningful directed within-DB relations developed after branch receiving; not an arbitrary all-pairs matrix. A1 cross-constituent complete pair ledger is owned by root."
+}

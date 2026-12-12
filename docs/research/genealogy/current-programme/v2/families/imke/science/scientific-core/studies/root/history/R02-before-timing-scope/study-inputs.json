@@ -1,0 +1,51 @@
+{
+  "schema": "IMKE-S-root-constructed-inputs-v1",
+  "evidence_class": "AUTHOR_CONSTRUCTED_FINITE_MODELS_NOT_EMPIRICAL_OBSERVATIONS",
+  "withdrawal": {
+    "worlds": ["A", "B"],
+    "legal": {"A": ["repair_A", "pause"], "B": ["repair_B", "pause"]},
+    "acceptable_active_repair": {"A": ["repair_A"], "B": ["repair_B"]},
+    "evidence_compatibility": {"obs_A": ["A"], "obs_B": ["B"], "uninformative": ["A", "B"]},
+    "original_active": ["obs_A"],
+    "after_withdrawal": [],
+    "contradictory_active": ["obs_A", "obs_B"],
+    "assumptions": ["The modeled universe is independently fixed and nonempty.", "An active evidence item has an independently warranted compatibility interpretation; record authenticity alone supplies no such truth warrant.", "Withdrawal removes a current constraint and does not delete its historical record.", "The active-repair objective excludes pause; a different provisional objective may permit it."]
+  },
+  "inquiry": {
+    "worlds": ["w1", "w2", "w3", "w4"],
+    "priors": {"w1": "9/20", "w2": "9/20", "w3": "1/20", "w4": "1/20"},
+    "acceptable": {"w1": ["a"], "w2": ["a"], "w3": ["b"], "w4": ["b"]},
+    "queries": {
+      "action_class": {"cost": "1", "answers": {"w1": "left", "w2": "left", "w3": "right", "w4": "right"}},
+      "diagonal": {"cost": "1", "answers": {"w1": "odd", "w2": "even", "w3": "odd", "w4": "even"}},
+      "identity": {"cost": "2", "answers": {"w1": "w1", "w2": "w2", "w3": "w3", "w4": "w4"}}
+    },
+    "loss_wrong_action": "20",
+    "assumptions": ["Queries are deterministic and truthful in this finite model.", "Query construction, priors, response maps and costs are supplied inputs, not measurements or learned facts.", "All policies receive the same world table, action sets, priors and query menu.", "The robust task requires one acceptable action for every world still compatible with the answer; Bayesian wrong-action loss is calculated separately."]
+  },
+  "continuation": {
+    "worlds": ["00", "01", "10", "11"],
+    "representation": {"00": "0", "01": "0", "10": "1", "11": "1"},
+    "question": {"00": "0", "01": "0", "10": "1", "11": "1"},
+    "transitions": {
+      "flip_first": {"00": "10", "01": "11", "10": "00", "11": "01"},
+      "copy_second_to_first": {"00": "00", "01": "11", "10": "00", "11": "11"}
+    },
+    "full_refinement": {"00": "00", "01": "01", "10": "10", "11": "11"},
+    "finite_enumeration_domain": "all 15 partitions, all 16 Boolean questions and all 256 total deterministic transitions on four states",
+    "assumptions": ["State updates are modeled deterministic maps, not observed executions.", "The protected output and allowed transition alphabet remain fixed.", "For controlled transitions, both enabledness and ground action identity need preservation; this example declares both transitions total."]
+  },
+  "joint_witness": {
+    "configurations": ["direct_table", "compact_note", "interactive_view"],
+    "information": ["direct_table", "compact_note"],
+    "model": ["compact_note", "interactive_view"],
+    "receiver": ["direct_table", "interactive_view"],
+    "receiver_after_supplied_decoder": ["direct_table", "compact_note", "interactive_view"],
+    "assumptions": ["Each set denotes admissible realizations under a single stipulated task/context, not three unrelated experiments.", "A supplied receiver decoder is a new premise with creation/use cost, not an observed comprehension improvement."]
+  },
+  "renewal_budget": {
+    "construction": "12", "indexing": "3", "review": "8", "maintenance": "5",
+    "direct_per_use": "4", "composed_per_use": "3", "horizons": [1, 28, 29],
+    "assumptions": ["All charges are stipulated common cost units.", "No provider-token, wall-time, human usability or maintenance saving is measured.", "Full costs are considered for this configuration only and cannot be added to unrelated A inquiry counts."]
+  }
+}

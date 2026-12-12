@@ -1,0 +1,19 @@
+{
+  "status": "AUTHOR_OVERLAY_CHECK_PASS",
+  "install": {
+    "receiving_contracts_replaced": 16,
+    "pair_statuses_changed": 3,
+    "independently_assessed_opposites_preserved": 16,
+    "inherited_intake_traces": 128,
+    "S_opportunities": 16,
+    "independent_acceptance": false
+  },
+  "idempotent": true,
+  "portable_correction_route": true,
+  "inherited_native_intake_content_unchanged": true,
+  "DOC_count": 8,
+  "inherited_trace_count": 128,
+  "S_opportunity_count": 16,
+  "baseline_files_unchanged": 10,
+  "authority": "Preparation check only; no independent judgment"
+}

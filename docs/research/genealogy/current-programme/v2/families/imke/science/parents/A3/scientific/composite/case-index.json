@@ -1,0 +1,51 @@
+[
+  {
+    "id": "C-W01",
+    "input": "study-inputs.json#/worlds",
+    "output": "study-results.json#/representation",
+    "procedure": "run-studies.py",
+    "class": "EXECUTED_CONSTRUCTED_FINITE_MODEL",
+    "claim": "Task-sensitive information sufficiency; equal-information format effect unmeasured"
+  },
+  {
+    "id": "C-W02",
+    "input": "study-inputs.json#/reuse",
+    "output": "study-results.json#/reuse",
+    "procedure": "run-studies.py",
+    "class": "EXECUTED_CONSTRUCTED_FINITE_MODEL",
+    "claim": "Conditional reuse, exact policy boundaries and changed loss-event sensitivity; missing parameters remain unknown"
+  },
+  {
+    "id": "C-W03",
+    "input": "study-inputs.json#/joint",
+    "output": "study-results.json#/joint",
+    "procedure": "run-studies.py",
+    "class": "EXECUTED_CONSTRUCTED_FINITE_MODEL",
+    "claim": "Pairwise overlap does not establish one jointly feasible configuration"
+  },
+  {
+    "id": "C-W04",
+    "input": "study-inputs.json#/economics",
+    "output": "study-results.json#/economics",
+    "procedure": "run-studies.py",
+    "class": "EXECUTED_CONSTRUCTED_FINITE_MODEL",
+    "claim": "Stipulated cost horizon; no actual owner/time/token saving"
+  },
+  {
+    "id": "C-W05",
+    "input": "../cold-receiver/COLD-RECEIVER-INPUT.md",
+    "output": "../cold-receiver/RESPONSE.md",
+    "procedure": "../cold-receiver/ASSESSMENT.md",
+    "class": "ONE_OBSERVED_MODEL_RESPONSE_TO_A_CONSTRUCTED_TASK",
+    "claim": "Actual bounded reasoning and an additional premise challenge; no causal format/instruction or general-competence claim"
+  },
+  {
+    "id": "C-W06",
+    "input": "matched-receivers/PROTOCOL.json",
+    "output": "matched-receivers/AUTHOR-ASSESSMENT.json",
+    "procedure": "matched-receivers/DISPATCH-RECORD.json",
+    "recheck": "matched-receivers/recheck-matched.py",
+    "class": "THREE_ACTUAL_CONTENT_MATCHED_MODEL_RECEIVING_OCCURRENCES_WITH_PREDECLARED_CASE_CRITERIA",
+    "claim": "All three responses satisfy eight supplied case criteria; ordinary prose is a sufficient observed baseline with fewer input bytes; no general causal format benefit, statistical equivalence or lifecycle saving"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "schema": "IMKE.W03.search-log.v1",
+  "date": "2026-12-06",
+  "purpose": "Targeted primary receiving of already identified sources relevant to surviving W03 claims",
+  "operations": [
+    {
+      "operation": "open/find selected primary PDF passages",
+      "source_id": "SRC-DIA-01",
+      "url": "https://www.cs.ru.nl/~peterl/teaching/KeR/reiter.pdf",
+      "received_scope": "Definition4.1, Proposition4.2, Theorem4.4/Corollary4.5, surrounding partial-conflict search discussion; no source algorithm replication"
+    },
+    {
+      "operation": "open/find selected primary PDF passages",
+      "source_id": "SRC-ONT-14",
+      "url": "https://www.iris.unina.it/retrieve/b2028f30-0371-46c2-820e-0dc738ee230e/1-s2.0-S0004370225000645-main-1.pdf",
+      "received_scope": "Example2, consistent admitted logic/module conditions and anchored-query Theorem4; original selected-source receipt preserved"
+    },
+    {
+      "operation": "open/find selected primary PDF passages",
+      "source_id": "SRC-MDE-02",
+      "url": "https://www.cis.upenn.edu/~bcpierce/papers/lenses-full.pdf",
+      "received_scope": "Section3 definitions, GetPut/PutGet, optional stronger PutPut and version-counter example, selected pp6–7"
+    }
+  ],
+  "unreceived_limits": [
+    "Full P11 estimator/calibration/approximation proof",
+    "Full P12 activation/model details",
+    "Full P13 learned representation or actual cache-key implementation",
+    "Unreceived extended TGG proofs"
+  ],
+  "evidence_policy": "No claims from a search snippet or an abstract were upgraded to full algorithm/theorem receipt."
+}

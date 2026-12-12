@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "DSR-Q01",
+    "property": "DSR-P01",
+    "record_locator": "scientific/dsr/properties.json#/properties/0/predicate",
+    "definition": {
+      "id": "DSR-Q01",
+      "signature": "Fit(artifact_version, context, purpose, comparator, evidence)",
+      "applicability": "A concrete usefulness claim with a defined purpose and relevant comparison.",
+      "evaluator": "Check all mandatory constraints and the stated improvement/tradeoff rule using outcome evidence; return unknown when missing evidence can reverse the decision.",
+      "positive": "DSR-W01 adaptive routing meets delay and miss constraints.",
+      "adverse": "DSR-W02 faster dispatch raises total correction delay.",
+      "nontrigger": "DSR-W05 single known sufficient choice.",
+      "ceiling": "Task-specific fitness only."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q02",
+    "property": "DSR-P02",
+    "record_locator": "scientific/dsr/properties.json#/properties/1/predicate",
+    "definition": {
+      "id": "DSR-Q02",
+      "signature": "WarrantedReframe(old_frame, new_frame, feedback, residual_needs)",
+      "applicability": "A material frame change is proposed.",
+      "evaluator": "Determine whether feedback supplies a consequential new premise and whether old unsatisfied needs are honestly retained; preference changes are declared as such.",
+      "positive": "DSR-W01 heterogeneous task cases justify a routing frame.",
+      "adverse": "DSR-W06 failed accuracy target relabeled as a speed success.",
+      "nontrigger": "DSR-W05 fixed one-step transformation.",
+      "ceiling": "Rationale for a particular frame transition; no broad creativity gain."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q03",
+    "property": "DSR-P03",
+    "record_locator": "scientific/dsr/properties.json#/properties/2/predicate",
+    "definition": {
+      "id": "DSR-Q03",
+      "signature": "Supports(evidence, typed_claim, rivals, scope)",
+      "applicability": "A nontrivial inference beyond raw observation.",
+      "evaluator": "Test whether the evidence would also arise under a material contrary explanation and whether observations cover the proposed scope. Unknown is retained for unresolved rivals.",
+      "positive": "DSR-W01 proves finite-model candidate feasibility only.",
+      "adverse": "DSR-W03 two causal accounts fit the same intervention observations.",
+      "nontrigger": "Reporting a measured value with no explanatory extension.",
+      "ceiling": "Support for a specified inference, not absolute certainty."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q04",
+    "property": "DSR-P04",
+    "record_locator": "scientific/dsr/properties.json#/properties/3/predicate",
+    "definition": {
+      "id": "DSR-Q04",
+      "signature": "TransferSupported(rule, source_context, receiver_context, realization, evidence)",
+      "applicability": "A concrete receiving use is claimed.",
+      "evaluator": "Check enabling and blocking conditions plus realization competence; demand receiving evidence where source support does not cover the difference.",
+      "positive": "DSR-W01 retention of two case types enables useful recombination.",
+      "adverse": "DSR-W07 a high-accuracy shortcut transferred to ambiguity-sensitive cases fails.",
+      "nontrigger": "Known identical replay with no new conditions.",
+      "ceiling": "Support for stated receiving cases, not unrestricted generality."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q05",
+    "property": "DSR-P05",
+    "record_locator": "scientific/dsr/properties.json#/properties/4/predicate",
+    "definition": {
+      "id": "DSR-Q05",
+      "signature": "DiscriminatingEpisode(episode, claim, criterion, alternatives)",
+      "applicability": "A proposed study is meant to distinguish material claims or candidates.",
+      "evaluator": "Check whether plausible outcomes would change the decision and whether comparison or observation supports that change; report mismatches and uncontrolled rivals.",
+      "positive": "DSR-W01 finite enumeration decides feasibility in its closed model.",
+      "adverse": "DSR-W03 uncontrolled intervention cannot choose the causal account.",
+      "nontrigger": "A second identical check with no residual uncertainty.",
+      "ceiling": "An episode's evidence ceiling, not universal methodological sufficiency."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q06",
+    "property": "DSR-P06",
+    "record_locator": "scientific/dsr/properties.json#/properties/5/predicate",
+    "definition": {
+      "id": "DSR-Q06",
+      "signature": "SituatedLearningSupported(ensemble_trace, local_claim, alternative_changes)",
+      "applicability": "A real socio-technical use episode is under study.",
+      "evaluator": "Determine which joint changes and consequences are observed and whether a local lesson survives plausible alternative accounts; do not infer isolated causation.",
+      "positive": "A traced role change explains why a candidate becomes usable in a specified setting (illustrative, not performed).",
+      "adverse": "DSR-W03 training and artifact changes coincide.",
+      "nontrigger": "DSR-W01 closed mathematical model has no organization.",
+      "ceiling": "Situated interpretation, not transportable effect size."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q07",
+    "property": "DSR-P07",
+    "record_locator": "scientific/dsr/properties.json#/properties/6/predicate",
+    "definition": {
+      "id": "DSR-Q07",
+      "signature": "ContributionPositioned(candidate, prior_knowledge, material_delta, search_scope)",
+      "applicability": "A research contribution is asserted.",
+      "evaluator": "Check the claimed novelty against inspected antecedents and the consequence of the change. Return unresolved when inaccessible prior art could defeat it.",
+      "positive": "DSR-W01 is a useful recombination in the model, explicitly no world-first claim.",
+      "adverse": "A renamed standard rule with unchanged conditions has no demonstrated new scientific content.",
+      "nontrigger": "An ordinary delivery evaluated only for its usefulness.",
+      "ceiling": "Search-bounded contribution positioning."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q08",
+    "property": "DSR-P08",
+    "record_locator": "scientific/dsr/properties.json#/properties/7/predicate",
+    "definition": {
+      "id": "DSR-Q08",
+      "signature": "ConstructiveGain(candidate, baseline, constraints, total_cost, search_scope)",
+      "applicability": "A candidate is proposed as a useful improvement.",
+      "evaluator": "Check feasibility and outcome improvement including realization/search cost against the baseline under equal task information.",
+      "positive": "DSR-W01 routing combines cheap and careful handling to meet two constraints.",
+      "adverse": "DSR-W05 setup overhead dominates savings for a small workload.",
+      "nontrigger": "A direct fixed transformation already meets all needs.",
+      "ceiling": "Declared candidate space and model only."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q09",
+    "property": "DSR-P09",
+    "record_locator": "scientific/dsr/properties.json#/properties/8/predicate",
+    "definition": {
+      "id": "DSR-Q09",
+      "signature": "Reconstructible(claim, trace, receiver_question)",
+      "applicability": "A concrete reassessment or reuse operation is intended.",
+      "evaluator": "Try to recover the claim's scope, consequential premises and evidence, including what remains unavailable; this is a receiving task, not a record-completeness score.",
+      "positive": "DSR-W06 an old unmet accuracy target remains visible after reframing.",
+      "adverse": "A fully documented experiment with a confounded comparator still cannot identify a cause.",
+      "nontrigger": "A self-evident transient arithmetic step with no material handoff.",
+      "ceiling": "Trace-based inspectability only."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q10",
+    "property": "DSR-P10",
+    "record_locator": "scientific/dsr/properties.json#/properties/9/predicate",
+    "definition": {
+      "id": "DSR-Q10",
+      "signature": "EconomicallySufficient(inquiry, decision, constraints, alternatives, cost_bounds)",
+      "applicability": "A bounded decision with competing inquiry options.",
+      "evaluator": "Reject a cheaper option if it leaves a required decision-changing uncertainty; otherwise compare its cost with the extra consequence resolved by more study.",
+      "positive": "DSR-W01 arithmetic resolves a finite feasibility question without participants.",
+      "adverse": "DSR-W02 measuring dispatch time alone omits correction loss.",
+      "nontrigger": "The only unresolved required criterion is unsupported.",
+      "ceiling": "Model or bounded decision adequacy; no universal optimal allocation."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "DSR-Q11",
+    "property": "DSR-P11",
+    "record_locator": "scientific/dsr/properties.json#/properties/10/predicate",
+    "definition": {
+      "id": "DSR-Q11",
+      "signature": "BoundedImprovementObserved(generator, candidate, baseline, independent_criteria, trial)",
+      "applicability": "An actual bounded comparative trial exists.",
+      "evaluator": "Compare external outcomes and failures with unchanged criteria and comparable resources; classify unevaluated broader contexts as unknown.",
+      "positive": "A future controlled construction comparison could support a bounded effect; not observed.",
+      "adverse": "Method scaffold plus self-assurance supplies no observed improvement.",
+      "nontrigger": "Conceptual GeDSR walkthrough alone.",
+      "ceiling": "Only the actual task/version/conditions, if tested."
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T01",
+    "property": "VIS-P01",
+    "record_locator": "scientific/vis/properties.json#/0/predicate",
+    "definition": {
+      "id": "VIS-T01",
+      "signature": "MeaningPreserved(view, data, task, interpretation)",
+      "quantifier": "For each task-required relation/attribute in the declared finite specification",
+      "modality": "conditional adequacy",
+      "assessment": "Check mapping/labels/transforms and inspect domain meaning; executable for explicit finite mappings, interpretive for ambiguous concepts",
+      "PASS": "All required distinctions preserved under stated interpretation",
+      "FAIL": "A material false/missing relation is exhibited",
+      "UNKNOWN": "Meaning or needed distinction unavailable",
+      "INAPPLICABLE": "No claimed representational transformation"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T02",
+    "property": "VIS-P02",
+    "record_locator": "scientific/vis/properties.json#/1/predicate",
+    "definition": {
+      "id": "VIS-T02",
+      "signature": "TaskAligned(claim, abstraction, reader_goal)",
+      "quantifier": "Each material claimed capability",
+      "modality": "conditional justification",
+      "assessment": "Compare task requirements to supported operations and evaluate at corresponding layer",
+      "PASS": "Justified alignment with observed/analytical support at claimed scope",
+      "FAIL": "Relevant task cannot be answered or mismatches stated goal",
+      "UNKNOWN": "Actual goal/use or upstream validity missing",
+      "INAPPLICABLE": "No end-to-end task claim"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T03",
+    "property": "VIS-P03",
+    "record_locator": "scientific/vis/properties.json#/2/predicate",
+    "definition": {
+      "id": "VIS-T03",
+      "signature": "EncodingBenefit(e1,e0,population,task)",
+      "quantifier": "Expected outcome in declared population/task distribution",
+      "modality": "comparative empirical",
+      "assessment": "Matched-information comparison with actual reader sampling, uncertainty and cost",
+      "PASS": "Benefit exceeds prespecified practical criterion",
+      "FAIL": "Adverse result at stated criterion",
+      "UNKNOWN": "Unrun/underpowered/mismatched comparison",
+      "INAPPLICABLE": "No relevant perceptual comparison"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T04",
+    "property": "VIS-P04",
+    "record_locator": "scientific/vis/properties.json#/3/predicate",
+    "definition": {
+      "id": "VIS-T04",
+      "signature": "InferentialWorkReduced(rep1,rep0,operator_set,task)",
+      "quantifier": "Specified operations/trace or measured task distribution",
+      "modality": "analytical or empirical, separately labelled",
+      "assessment": "Compare information equivalence and actual search/inference steps; measure if human cost asserted",
+      "PASS": "Less warranted work at same answer scope",
+      "FAIL": "No reduction or harmful inference under comparator",
+      "UNKNOWN": "Receiver operators/costs unspecified",
+      "INAPPLICABLE": "No representational alternative"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T05",
+    "property": "VIS-P05",
+    "record_locator": "scientific/vis/properties.json#/4/predicate",
+    "definition": {
+      "id": "VIS-T05",
+      "signature": "ExplorationUseful(interface,reader,question_set,cost_budget)",
+      "quantifier": "Declared questions and discovery episode",
+      "modality": "conditional empirical/interpretive",
+      "assessment": "Observe useful questions/results, errors and full interaction burden against sufficient alternatives",
+      "PASS": "Material inquiry benefit within burden criterion",
+      "FAIL": "No benefit or material harm at the criterion",
+      "UNKNOWN": "Operations or consequences not observed",
+      "INAPPLICABLE": "No interactive inquiry needed"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T06",
+    "property": "VIS-P06",
+    "record_locator": "scientific/vis/properties.json#/5/predicate",
+    "definition": {
+      "id": "VIS-T06",
+      "signature": "UncertaintyAdequate(view,distribution,task)",
+      "quantifier": "All uncertainty components needed for the declared inference",
+      "modality": "conditional semantic adequacy",
+      "assessment": "Check distribution/dependence content and actual inference; distinct empirical calibration check if claimed",
+      "PASS": "Needed uncertainty retained and intelligibly qualified at declared scope",
+      "FAIL": "Omitted/relabelled uncertainty changes the warranted conclusion",
+      "UNKNOWN": "Distribution or comprehension evidence missing",
+      "INAPPLICABLE": "Uncertainty immaterial to bounded task"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T07",
+    "property": "VIS-P07",
+    "record_locator": "scientific/vis/properties.json#/6/predicate",
+    "definition": {
+      "id": "VIS-T07",
+      "signature": "EfficacySupported(design,claim,population,context)",
+      "quantifier": "Claimed effect in specified population/context",
+      "modality": "evidential sufficiency, separate from truth",
+      "assessment": "Audit construct validity, information equality, comparator, uncertainty and costs",
+      "PASS": "Evidence supports only the stated effect and scope",
+      "FAIL": "Instrument cannot discriminate claim or adverse evidence defeats it",
+      "UNKNOWN": "Missing comparative evidence",
+      "INAPPLICABLE": "No efficacy claim"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T08",
+    "property": "VIS-P08",
+    "record_locator": "scientific/vis/properties.json#/7/predicate",
+    "definition": {
+      "id": "VIS-T08",
+      "signature": "MessageWarranted(view,caption,data,context)",
+      "quantifier": "Each material asserted message",
+      "modality": "interpretive/evidential",
+      "assessment": "Contrast implied and warranted propositions; paired ground-truth task when empirical effect claimed",
+      "PASS": "Message supported with relevant qualifications",
+      "FAIL": "Counterexample demonstrates unsupported implication",
+      "UNKNOWN": "Missing context, semantics or reader evidence",
+      "INAPPLICABLE": "No message claim"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T09",
+    "property": "VIS-P09",
+    "record_locator": "scientific/vis/properties.json#/8/predicate",
+    "definition": {
+      "id": "VIS-T09",
+      "signature": "AccessibleTask(interface,reader,task,tools)",
+      "quantifier": "Required task operations for actual intended reader conditions",
+      "modality": "capability/empirical",
+      "assessment": "Observe or test operations with intended readers and assistive tools",
+      "PASS": "Required operations supported at declared criterion",
+      "FAIL": "Material operation unavailable or unusable",
+      "UNKNOWN": "Intended-reader evidence missing",
+      "INAPPLICABLE": "Modality-specific claim not made"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T10",
+    "property": "VIS-P10",
+    "record_locator": "scientific/vis/properties.json#/9/predicate",
+    "definition": {
+      "id": "VIS-T10",
+      "signature": "TransferSupported(source_result,target_reader,target_task)",
+      "quantifier": "Specified transferred effect",
+      "modality": "evidential/empirical",
+      "assessment": "Check mechanism correspondence then obtain actual receiver evidence; no purely syntactic PASS",
+      "PASS": "Target-specific evidence supports bounded transfer",
+      "FAIL": "Target counterexample defeats claimed sufficiency",
+      "UNKNOWN": "No target evidence or unsupported bridge",
+      "INAPPLICABLE": "No population/modality transfer"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T11",
+    "property": "VIS-P11",
+    "record_locator": "scientific/vis/properties.json#/10/predicate",
+    "definition": {
+      "id": "VIS-T11",
+      "signature": "SummaryAdequate(summary,data,task,model_class)",
+      "quantifier": "Declared task within stated model class",
+      "modality": "conditional analytical/empirical",
+      "assessment": "Search for data consistent with summary but requiring materially different action; test actual adequacy assumptions",
+      "PASS": "Adequate within explicit model/task boundary",
+      "FAIL": "Witness shares summary and differs materially",
+      "UNKNOWN": "Model membership or task sufficiency unestablished",
+      "INAPPLICABLE": "No lossy summary used"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "VIS-T12",
+    "property": "VIS-P12",
+    "record_locator": "scientific/vis/properties.json#/11/predicate",
+    "definition": {
+      "id": "VIS-T12",
+      "signature": "RecoverableView(record,receiver,question)",
+      "quantifier": "Consequential state/claim needed for the stated receiving question",
+      "modality": "reconstruction capability",
+      "assessment": "Cold reconstruction of state and qualifications, distinct from truth assessment",
+      "PASS": "Needed view/context reconstructed at stated resolution",
+      "FAIL": "Missing material state yields wrong reconstruction",
+      "UNKNOWN": "Dependencies or receiver operation unavailable",
+      "INAPPLICABLE": "No later reconstruction need"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q01-01",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/assessment_predicates/0",
+    "definition": {
+      "name": "Recoverable",
+      "meaning": "A specified receiver obtains the required historical contribution within the stated resource limit.",
+      "evidence_required": "A traced recovery attempt with content/context checks and latency.",
+      "adverse_discriminator": "An existing file is unreadable or the only knowledgeable person is unavailable.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q01-02",
+    "property": "KM-P01",
+    "record_locator": "scientific/km/properties.json#/properties/0/assessment_predicates/1",
+    "definition": {
+      "name": "CurrentlyUsable",
+      "meaning": "Recovered material supports a justified response under the current premises.",
+      "evidence_required": "Current task criteria and a receiving action or bounded analytical demonstration.",
+      "adverse_discriminator": "Exact recovery of a formerly sound answer yields an unsound action after a premise changes.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q02-01",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/assessment_predicates/0",
+    "definition": {
+      "name": "EnactedDistinction",
+      "meaning": "Receiver uses the relevant distinction under a specified variation.",
+      "evidence_required": "Observed task response or an explicit analytic case, with attribution to evidence type.",
+      "adverse_discriminator": "Receiver repeats the rule but misses the changed condition.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q02-02",
+    "property": "KM-P02",
+    "record_locator": "scientific/km/properties.json#/properties/1/assessment_predicates/1",
+    "definition": {
+      "name": "ArticulationContribution",
+      "meaning": "Adding this articulation improves the stated receiving operation relative to an identified simpler aid.",
+      "evidence_required": "Comparison that holds task/receiver opportunity sufficiently stable.",
+      "adverse_discriminator": "Extra explanation increases load without improving the operation.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q03-01",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/assessment_predicates/0",
+    "definition": {
+      "name": "ConstructedChange",
+      "meaning": "The inquiry produces a specified candidate or distinction absent from the stated starting representation.",
+      "evidence_required": "Before/after artifacts and operation trace; novelty scoped to the inquiry, not the world.",
+      "adverse_discriminator": "A renamed old claim is represented as created knowledge.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q03-02",
+    "property": "KM-P03",
+    "record_locator": "scientific/km/properties.json#/properties/2/assessment_predicates/1",
+    "definition": {
+      "name": "MechanismDiscrimination",
+      "meaning": "Available evidence favors a particular process account over relevant alternatives.",
+      "evidence_required": "Predictions or observations that differ across the accounts.",
+      "adverse_discriminator": "The same anecdote fits conversion and generative-practice accounts equally.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q04-01",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/assessment_predicates/0",
+    "definition": {
+      "name": "ReceiverFit",
+      "meaning": "The artifact/contact supports the intended receiving operation with stated prior resources.",
+      "evidence_required": "Receiver task probe or analytic comparison between needed and supplied information.",
+      "adverse_discriminator": "The originator succeeds but the new receiver cannot reconstruct the intended assumptions.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q04-02",
+    "property": "KM-P04",
+    "record_locator": "scientific/km/properties.json#/properties/3/assessment_predicates/1",
+    "definition": {
+      "name": "PreparationWorthwhile",
+      "meaning": "Expected avoided loss or constructive benefit exceeds preparation and maintenance cost under a stated scenario.",
+      "evidence_required": "Transparent cost/value assumptions and sensitivity analysis.",
+      "adverse_discriminator": "One-off cheap recomputation makes full packaging more expensive without compensating value.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q05-01",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/assessment_predicates/0",
+    "definition": {
+      "name": "RoutingContribution",
+      "meaning": "Selection reaches a relevant usable bearer better than a stated baseline route.",
+      "evidence_required": "Access and receiving outcome, not just directory accuracy.",
+      "adverse_discriminator": "Correct expert identification fails because expert unavailable or content incompatible.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q05-02",
+    "property": "KM-P05",
+    "record_locator": "scientific/km/properties.json#/properties/4/assessment_predicates/1",
+    "definition": {
+      "name": "CoordinationPreserved",
+      "meaning": "A changed allocation does not destroy essential complementarity in the tested task.",
+      "evidence_required": "Before/after task or recall comparison with preserved assumptions.",
+      "adverse_discriminator": "Imposed categories interfere with the natural pair's existing scheme.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q06-01",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/assessment_predicates/0",
+    "definition": {
+      "name": "RecipientApplication",
+      "meaning": "A recipient achieves the local criterion using/adapting the contribution.",
+      "evidence_required": "A local outcome test and trace of relevant complements.",
+      "adverse_discriminator": "Practice copied exactly while a missing complement makes it fail.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q06-02",
+    "property": "KM-P06",
+    "record_locator": "scientific/km/properties.json#/properties/5/assessment_predicates/1",
+    "definition": {
+      "name": "TransferDiagnosisAdequate",
+      "meaning": "The diagnosis identifies consequential missing conditions rather than a generic blame label.",
+      "evidence_required": "Discriminating observations that separate capability, ambiguity and relationship explanations.",
+      "adverse_discriminator": "Adding incentives does not remedy an absent interpretation skill.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q07-01",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/assessment_predicates/0",
+    "definition": {
+      "name": "InquiryAdvancesDiagnosis",
+      "meaning": "Combining accounts creates a discriminating hypothesis or better-tested explanation.",
+      "evidence_required": "Trace from divergent accounts through test to interpretation.",
+      "adverse_discriminator": "Stories converge socially while the diagnosis fails the actual machine/task.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q07-02",
+    "property": "KM-P07",
+    "record_locator": "scientific/km/properties.json#/properties/6/assessment_predicates/1",
+    "definition": {
+      "name": "PracticeCoverageImproves",
+      "meaning": "The revised account handles a relevant formerly omitted condition.",
+      "evidence_required": "Specified case comparison with the canonical account.",
+      "adverse_discriminator": "Accumulating anecdotes adds no actionable distinction.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q08-01",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/assessment_predicates/0",
+    "definition": {
+      "name": "AlternativeOptionValue",
+      "meaning": "A retained/generated alternative could improve outcomes under a named plausible change at a tolerable cost.",
+      "evidence_required": "Explicit scenario and comparison, or an empirical test if available.",
+      "adverse_discriminator": "Alternatives consume resources yet cannot affect any considered decision.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q08-02",
+    "property": "KM-P08",
+    "record_locator": "scientific/km/properties.json#/properties/7/assessment_predicates/1",
+    "definition": {
+      "name": "PrematureConvergence",
+      "meaning": "The learning rule removes variation before relevant discrimination occurs.",
+      "evidence_required": "Trace of eliminated alternatives and a condition where one would matter.",
+      "adverse_discriminator": "Rapid convergence is claimed harmful without any lost useful alternative.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q09-01",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/assessment_predicates/0",
+    "definition": {
+      "name": "MechanismMappingPlausible",
+      "meaning": "The retained relation survives the named target changes sufficiently to merit testing.",
+      "evidence_required": "Explicit mapping, constraints and candidate consequences.",
+      "adverse_discriminator": "Similarity in appearance hides a different operating principle.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q09-02",
+    "property": "KM-P09",
+    "record_locator": "scientific/km/properties.json#/properties/8/assessment_predicates/1",
+    "definition": {
+      "name": "RecombinationImproves",
+      "meaning": "The new configuration meets a chosen criterion better than the baseline at acceptable cost.",
+      "evidence_required": "Feasibility/performance comparison, analytical or empirical explicitly labeled.",
+      "adverse_discriminator": "The combination is novel but infeasible or more expensive without benefit.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q10-01",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/assessment_predicates/0",
+    "definition": {
+      "name": "RenewalJustified",
+      "meaning": "Reducing a contribution's active influence improves the stated task/context under defensible evidence.",
+      "evidence_required": "Changed premise or comparative performance plus retirement costs.",
+      "adverse_discriminator": "Old information is removed solely because it is old.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q10-02",
+    "property": "KM-P10",
+    "record_locator": "scientific/km/properties.json#/properties/9/assessment_predicates/1",
+    "definition": {
+      "name": "CapacityPreserved",
+      "meaning": "The change retains or makes recoverable capability still needed by the stated profile.",
+      "evidence_required": "Post-change availability/enactment check or a defined analytical invariant.",
+      "adverse_discriminator": "Pruning removes the rare case needed for a later exception.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q11-01",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/assessment_predicates/0",
+    "definition": {
+      "name": "DownstreamUtility",
+      "meaning": "A memory policy improves the specified receiving outcome relative to a stated baseline.",
+      "evidence_required": "Held-out or otherwise clearly bounded comparison and uncertainty.",
+      "adverse_discriminator": "True past trajectory induces wrong new action.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q11-02",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/assessment_predicates/1",
+    "definition": {
+      "name": "CurationSoundness",
+      "meaning": "Selection/removal improves outcomes without systematically preserving worse evidence.",
+      "evidence_required": "Independent retained/deleted quality comparison and task outcomes.",
+      "adverse_discriminator": "Weak judge deletes better demonstrations and reduces performance.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q11-03",
+    "property": "KM-P11",
+    "record_locator": "scientific/km/properties.json#/properties/10/assessment_predicates/2",
+    "definition": {
+      "name": "TransferProfilePreserved",
+      "meaning": "A gain on new tasks does not conceal loss on earlier or hard tasks.",
+      "evidence_required": "Forward/backward and subset results where relevant.",
+      "adverse_discriminator": "Average improvement hides harmful transfer for the target cases.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q12-01",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/assessment_predicates/0",
+    "definition": {
+      "name": "AssistanceBenefit",
+      "meaning": "The specific worker/task outcome improves with assistance under stated identification assumptions.",
+      "evidence_required": "Appropriate comparative design and quality checks.",
+      "adverse_discriminator": "Faster work is accompanied by unacceptable quality loss.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q12-02",
+    "property": "KM-P12",
+    "record_locator": "scientific/km/properties.json#/properties/11/assessment_predicates/1",
+    "definition": {
+      "name": "DurableLearningEvidence",
+      "meaning": "Improvement persists in a suitably comparable unsupported task.",
+      "evidence_required": "Tool-absence/withdrawal or new-task evidence with uncertainty and selection assessment.",
+      "adverse_discriminator": "Only supported performance improves, or outage cases differ materially.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q13-01",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/assessment_predicates/0",
+    "definition": {
+      "name": "BoundaryExpressiveAdequacy",
+      "meaning": "The object can represent both sides' consequential distinctions.",
+      "evidence_required": "Task-specific mapping from each constraint to an inspectable feature.",
+      "adverse_discriminator": "A design drawing hides assembly/test constraints.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q13-02",
+    "property": "KM-P13",
+    "record_locator": "scientific/km/properties.json#/properties/12/assessment_predicates/1",
+    "definition": {
+      "name": "JointTransformation",
+      "meaning": "A change resolves a specified dependency without concealing violated constraints.",
+      "evidence_required": "Before/after design with independent checks of local/joint criteria.",
+      "adverse_discriminator": "Agreement on the picture masks an infeasible assembly or displaced cost.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q14-01",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/assessment_predicates/0",
+    "definition": {
+      "name": "PremiseImplicated",
+      "meaning": "Observed mismatch cannot be adequately explained by correction within the current governing account under the specified case.",
+      "evidence_required": "Counterexample, comparative model or empirical inquiry with rival explanations.",
+      "adverse_discriminator": "An ordinary execution fault is mislabeled a need to replace goals.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "KM-Q14-02",
+    "property": "KM-P14",
+    "record_locator": "scientific/km/properties.json#/properties/13/assessment_predicates/1",
+    "definition": {
+      "name": "RevisionGrounded",
+      "meaning": "A revised account better explains or achieves the stipulated criterion and its new implications are examined.",
+      "evidence_required": "Explicit comparison and, for normative changes, separate decision authority.",
+      "adverse_discriminator": "New rhetoric is accepted without altered conduct or tested consequences.",
+      "result_domain": [
+        "supported_for_bounded_scope",
+        "contradicted_for_bounded_scope",
+        "underdetermined",
+        "not_assessed",
+        "not_applicable"
+      ],
+      "executable_boolean": false
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "C-Q01",
+    "property": "C-P01",
+    "record_locator": "scientific/composite/properties.json#/0/predicate",
+    "definition": {
+      "id": "C-Q01",
+      "signature": "ReuseContributes(source, receiver, candidate, criterion, evidence)",
+      "quantifier": "Existential for a specified episode; no universal success claim",
+      "modality": "Analytical in finite case, otherwise empirical or interpretive as the claim requires",
+      "assessment": "Check the actual source-to-operation mapping, changed premises and candidate outcome; compare with the declared sufficient alternative",
+      "PASS": "The composed candidate meets the criterion and the retained source mechanism supplies an operative component",
+      "FAIL": "A required premise fails, candidate violates the criterion, or the alleged source contribution is unused",
+      "UNKNOWN": "A consequential applicability or outcome observation is missing",
+      "INAPPLICABLE": "No proposed reuse or claim of its contribution"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "C-Q02",
+    "property": "C-P02",
+    "record_locator": "scientific/composite/properties.json#/1/predicate",
+    "definition": {
+      "id": "C-Q02",
+      "signature": "RepresentationEnables(frame, representation, receiver, candidate, evidence)",
+      "quantifier": "Existential contribution in a stated episode, not every representation or receiver",
+      "modality": "Finite proof for information insufficiency; observed performance required for a comparative reader-effect claim",
+      "assessment": "Identify the distinction or operation made available, its use in the revised candidate, and a fair sufficient alternative",
+      "PASS": "The newly exposed distinction is operative in a justified changed decision or construction",
+      "FAIL": "The alleged distinction is absent, misleading, inaccessible or unused",
+      "UNKNOWN": "The operation is plausible but actual receiving or outcome has not been observed",
+      "INAPPLICABLE": "No representational contribution is asserted"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  },
+  {
+    "id": "C-Q03",
+    "property": "C-P03",
+    "record_locator": "scientific/composite/properties.json#/2/predicate",
+    "definition": {
+      "id": "C-Q03",
+      "signature": "RenewalWorthwhile(item, horizon, alternatives, constraints, evidence)",
+      "quantifier": "Relative to stated horizon and feasible alternatives",
+      "modality": "Exact arithmetic for stipulated costs; empirical estimate or qualitative tradeoff otherwise",
+      "assessment": "Compare total consequences of candidate retention/renewal choices; preserve incomparability and uncertainty",
+      "PASS": "The selected change meets mandatory constraints and the stated benefit criterion at justified costs",
+      "FAIL": "It violates a constraint or is dominated under the declared criterion",
+      "UNKNOWN": "A missing horizon, cost, benefit or evaluator error can reverse the choice",
+      "INAPPLICABLE": "No retention/renewal choice or worthwhileness claim is at issue"
+    },
+    "modality": "Scoped assessment; no universal executable truth test",
+    "observation_state": "Specification, not an assertion that a real target was tested"
+  }
+]

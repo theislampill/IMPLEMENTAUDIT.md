@@ -1,0 +1,2264 @@
+{
+  "schema": "IMKE.FCA.continuation.results.v1",
+  "author_status": "A2 substantive continuation, not independent qualification",
+  "fixture_sha256": "e36458b4de0899afd246c0cad17b9bae6fe8527948319350919d5b20ecbf306c",
+  "code_sha256": "8ced33285d7f006c1069b98e91fd3b72a2f339023eaf985c32505e449619bd4b",
+  "context": [
+    {
+      "id": "u0",
+      "attributes": []
+    },
+    {
+      "id": "u_c",
+      "attributes": [
+        "c"
+      ]
+    },
+    {
+      "id": "u_d",
+      "attributes": [
+        "d"
+      ]
+    },
+    {
+      "id": "u_ab",
+      "attributes": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "u_cd",
+      "attributes": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "u_abd",
+      "attributes": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "u_abcd",
+      "attributes": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "all_closures": [
+    {
+      "seed": [],
+      "closure": []
+    },
+    {
+      "seed": [
+        "a"
+      ],
+      "closure": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "seed": [
+        "b"
+      ],
+      "closure": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "seed": [
+        "c"
+      ],
+      "closure": [
+        "c"
+      ]
+    },
+    {
+      "seed": [
+        "d"
+      ],
+      "closure": [
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "b"
+      ],
+      "closure": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "c"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "b",
+        "c"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "b",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "c",
+        "d"
+      ],
+      "closure": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "b",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "c",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "b",
+        "c",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "seed": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "closure": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "basis_comparison": {
+    "DG": [
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      }
+    ],
+    "CDUB": [
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      },
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      },
+      {
+        "premise": [
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      }
+    ],
+    "DG_rule_count": 3,
+    "CDUB_rule_count": 4,
+    "DG_literal_occurrences": 8,
+    "CDUB_literal_occurrences": 10,
+    "DG_parallel_one_round_failures": [
+      [
+        "a",
+        "c"
+      ],
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "CDUB_parallel_one_round_failures": [],
+    "DG_all_six_in_place_orders": [
+      {
+        "rules": [
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          },
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          },
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          }
+        ],
+        "failed_seeds": []
+      },
+      {
+        "rules": [
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          },
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          },
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          }
+        ],
+        "failed_seeds": [
+          [
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "rules": [
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          },
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          },
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          }
+        ],
+        "failed_seeds": []
+      },
+      {
+        "rules": [
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          },
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          },
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          }
+        ],
+        "failed_seeds": [
+          [
+            "a",
+            "c"
+          ]
+        ]
+      },
+      {
+        "rules": [
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          },
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          },
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          }
+        ],
+        "failed_seeds": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      },
+      {
+        "rules": [
+          {
+            "premise": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": [
+              "d"
+            ]
+          },
+          {
+            "premise": [
+              "b"
+            ],
+            "conclusion": [
+              "a"
+            ]
+          },
+          {
+            "premise": [
+              "a"
+            ],
+            "conclusion": [
+              "b"
+            ]
+          }
+        ],
+        "failed_seeds": [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "c"
+          ]
+        ]
+      }
+    ],
+    "DG_universally_successful_in_place_orders": 2,
+    "DG_tested_order": [
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      }
+    ],
+    "DG_order_verification_setup": {
+      "permutations": 6,
+      "seeds_per_permutation": 16,
+      "rule_premise_tests": 288,
+      "scope": "Exhaustive verification used in this reproduction; not a scalable ordering algorithm."
+    },
+    "D_example_has_equivalent_attributes": true,
+    "D_basis_standard_condition_met": false,
+    "basis_extraction_setup_operations": {
+      "row_subset_tests": 112,
+      "matching_row_intersections": 37,
+      "DG_candidate_subsets": 16,
+      "DG_previous_pseudointent_checks": 12,
+      "CDUB_attribute_candidate_pairs": 64,
+      "CDUB_immediate_predecessor_checks": 19
+    },
+    "DG_index_setup_operations": {
+      "rule_records": 3,
+      "incidence_links": 5
+    },
+    "closure_table_entries": 16,
+    "workloads": {
+      "one_query_ac": {
+        "direct_rows": {
+          "queries": 1,
+          "operations": {
+            "row_subset_tests": 7,
+            "matching_row_intersections": 1
+          }
+        },
+        "DG_parallel_fixed_point": {
+          "queries": 1,
+          "operations": {
+            "rule_premise_tests": 9,
+            "rule_head_unions": 7,
+            "parallel_rounds_including_terminal_check": 3
+          }
+        },
+        "DG_verified_ordered_sweep": {
+          "queries": 1,
+          "operations": {
+            "rule_premise_tests": 3,
+            "rule_head_unions": 3,
+            "in_place_sweeps": 1
+          }
+        },
+        "CDUB_parallel_one_round": {
+          "queries": 1,
+          "operations": {
+            "rule_premise_tests": 4,
+            "rule_head_unions": 2
+          }
+        },
+        "DG_indexed_agenda": {
+          "queries": 1,
+          "operations": {
+            "counter_initializations": 3,
+            "agenda_attribute_pops": 4,
+            "incidence_link_visits": 5,
+            "rule_head_unions": 3
+          }
+        },
+        "precomputed_closure_table": {
+          "queries": 1,
+          "operations": {
+            "table_lookups": 1
+          }
+        }
+      },
+      "all_16_seeds_once": {
+        "direct_rows": {
+          "queries": 16,
+          "operations": {
+            "row_subset_tests": 112,
+            "matching_row_intersections": 37
+          }
+        },
+        "DG_parallel_fixed_point": {
+          "queries": 16,
+          "operations": {
+            "rule_premise_tests": 81,
+            "parallel_rounds_including_terminal_check": 27,
+            "rule_head_unions": 47
+          }
+        },
+        "DG_verified_ordered_sweep": {
+          "queries": 16,
+          "operations": {
+            "rule_premise_tests": 48,
+            "in_place_sweeps": 16,
+            "rule_head_unions": 26
+          }
+        },
+        "CDUB_parallel_one_round": {
+          "queries": 16,
+          "operations": {
+            "rule_premise_tests": 64,
+            "rule_head_unions": 24
+          }
+        },
+        "DG_indexed_agenda": {
+          "queries": 16,
+          "operations": {
+            "counter_initializations": 48,
+            "agenda_attribute_pops": 43,
+            "incidence_link_visits": 56,
+            "rule_head_unions": 30
+          }
+        },
+        "precomputed_closure_table": {
+          "queries": 16,
+          "operations": {
+            "table_lookups": 16
+          }
+        }
+      },
+      "ac_bc_each_50_times": {
+        "direct_rows": {
+          "queries": 100,
+          "operations": {
+            "row_subset_tests": 700,
+            "matching_row_intersections": 100
+          }
+        },
+        "DG_parallel_fixed_point": {
+          "queries": 100,
+          "operations": {
+            "rule_premise_tests": 900,
+            "rule_head_unions": 700,
+            "parallel_rounds_including_terminal_check": 300
+          }
+        },
+        "DG_verified_ordered_sweep": {
+          "queries": 100,
+          "operations": {
+            "rule_premise_tests": 300,
+            "rule_head_unions": 250,
+            "in_place_sweeps": 100
+          }
+        },
+        "CDUB_parallel_one_round": {
+          "queries": 100,
+          "operations": {
+            "rule_premise_tests": 400,
+            "rule_head_unions": 200
+          }
+        },
+        "DG_indexed_agenda": {
+          "queries": 100,
+          "operations": {
+            "counter_initializations": 300,
+            "agenda_attribute_pops": 400,
+            "incidence_link_visits": 500,
+            "rule_head_unions": 300
+          }
+        },
+        "precomputed_closure_table": {
+          "queries": 100,
+          "operations": {
+            "table_lookups": 100
+          }
+        }
+      }
+    },
+    "cost_boundary": "Typed operation counts; basis extraction, ordering verification, index construction, per-query resets and table storage are distinct. No measured time, energy or human cost."
+  },
+  "exploration": {
+    "bundled": {
+      "status": "complete_for_declared_finite_universe",
+      "mode": "bundled",
+      "background": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "initial_example_ids": [
+        "u0",
+        "u_abcd"
+      ],
+      "transcript": [
+        {
+          "question_number": 1,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a",
+            "c",
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_ab",
+            "attributes": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "question_number": 2,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 3,
+          "premise": [
+            "c"
+          ],
+          "conclusion": [
+            "a",
+            "b",
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_c",
+            "attributes": [
+              "c"
+            ]
+          }
+        },
+        {
+          "question_number": 4,
+          "premise": [
+            "d"
+          ],
+          "conclusion": [
+            "a",
+            "b",
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_d",
+            "attributes": [
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 5,
+          "premise": [
+            "c",
+            "d"
+          ],
+          "conclusion": [
+            "a",
+            "b"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_cd",
+            "attributes": [
+              "c",
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 6,
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 7,
+          "premise": [
+            "a",
+            "b",
+            "d"
+          ],
+          "conclusion": [
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_abd",
+            "attributes": [
+              "a",
+              "b",
+              "d"
+            ]
+          }
+        }
+      ],
+      "accepted_theory": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "final_example_ids": [
+        "u0",
+        "u_abcd",
+        "u_ab",
+        "u_c",
+        "u_d",
+        "u_cd",
+        "u_abd"
+      ],
+      "counts": {
+        "candidate_subsets_examined": 67,
+        "row_subset_tests": 174,
+        "matching_row_intersections": 87,
+        "oracle_questions": 7,
+        "oracle_row_validity_tests": 34,
+        "actual_counterexamples": 5,
+        "valid_answers": 2
+      },
+      "all_16_closures_equal_to_declared_universe": true,
+      "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+    },
+    "unit_consequent_control": {
+      "status": "complete_for_declared_finite_universe",
+      "mode": "unit",
+      "background": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "initial_example_ids": [
+        "u0",
+        "u_abcd"
+      ],
+      "transcript": [
+        {
+          "question_number": 1,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 2,
+          "premise": [
+            "c"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_c",
+            "attributes": [
+              "c"
+            ]
+          }
+        },
+        {
+          "question_number": 3,
+          "premise": [
+            "d"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_c"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_d",
+            "attributes": [
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 4,
+          "premise": [
+            "a",
+            "b"
+          ],
+          "conclusion": [
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_c",
+            "u_d"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_ab",
+            "attributes": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "question_number": 5,
+          "premise": [
+            "c",
+            "d"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_c",
+            "u_d",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_cd",
+            "attributes": [
+              "c",
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 6,
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_c",
+            "u_d",
+            "u_ab",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 7,
+          "premise": [
+            "a",
+            "b",
+            "d"
+          ],
+          "conclusion": [
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_c",
+            "u_d",
+            "u_ab",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_abd",
+            "attributes": [
+              "a",
+              "b",
+              "d"
+            ]
+          }
+        }
+      ],
+      "accepted_theory": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "final_example_ids": [
+        "u0",
+        "u_abcd",
+        "u_c",
+        "u_d",
+        "u_ab",
+        "u_cd",
+        "u_abd"
+      ],
+      "counts": {
+        "candidate_subsets_examined": 70,
+        "row_subset_tests": 179,
+        "matching_row_intersections": 89,
+        "oracle_questions": 7,
+        "oracle_row_validity_tests": 34,
+        "valid_answers": 2,
+        "actual_counterexamples": 5
+      },
+      "all_16_closures_equal_to_declared_universe": true,
+      "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+    },
+    "unknown_paused": {
+      "status": "partial_unknown",
+      "mode": "bundled",
+      "background": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "initial_example_ids": [
+        "u0",
+        "u_abcd"
+      ],
+      "transcript": [
+        {
+          "question_number": 1,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a",
+            "c",
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_ab",
+            "attributes": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "question_number": 2,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "unknown",
+          "unresolved": true,
+          "reason": "Fixture expert abstains; no negative object is asserted."
+        }
+      ],
+      "accepted_theory": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "final_example_ids": [
+        "u0",
+        "u_abcd",
+        "u_ab"
+      ],
+      "counts": {
+        "candidate_subsets_examined": 6,
+        "row_subset_tests": 10,
+        "matching_row_intersections": 8,
+        "oracle_questions": 2,
+        "oracle_row_validity_tests": 4,
+        "actual_counterexamples": 1
+      },
+      "all_16_closures_equal_to_declared_universe": false,
+      "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+    },
+    "unknown_resumed": {
+      "status": "complete_for_declared_finite_universe",
+      "mode": "bundled",
+      "background": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "initial_example_ids": [
+        "u0",
+        "u_abcd",
+        "u_ab"
+      ],
+      "transcript": [
+        {
+          "question_number": 1,
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 2,
+          "premise": [
+            "c"
+          ],
+          "conclusion": [
+            "a",
+            "b",
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_c",
+            "attributes": [
+              "c"
+            ]
+          }
+        },
+        {
+          "question_number": 3,
+          "premise": [
+            "d"
+          ],
+          "conclusion": [
+            "a",
+            "b",
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_d",
+            "attributes": [
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 4,
+          "premise": [
+            "c",
+            "d"
+          ],
+          "conclusion": [
+            "a",
+            "b"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_cd",
+            "attributes": [
+              "c",
+              "d"
+            ]
+          }
+        },
+        {
+          "question_number": 5,
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            }
+          ],
+          "answer": "valid"
+        },
+        {
+          "question_number": 6,
+          "premise": [
+            "a",
+            "b",
+            "d"
+          ],
+          "conclusion": [
+            "c"
+          ],
+          "known_example_ids_before": [
+            "u0",
+            "u_abcd",
+            "u_ab",
+            "u_c",
+            "u_d",
+            "u_cd"
+          ],
+          "accepted_theory_before": [
+            {
+              "premise": [
+                "a"
+              ],
+              "conclusion": [
+                "b"
+              ]
+            },
+            {
+              "premise": [
+                "b"
+              ],
+              "conclusion": [
+                "a"
+              ]
+            },
+            {
+              "premise": [
+                "a",
+                "b",
+                "c"
+              ],
+              "conclusion": [
+                "d"
+              ]
+            }
+          ],
+          "answer": "counterexample",
+          "object": {
+            "id": "u_abd",
+            "attributes": [
+              "a",
+              "b",
+              "d"
+            ]
+          }
+        }
+      ],
+      "accepted_theory": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        },
+        {
+          "premise": [
+            "a",
+            "b",
+            "c"
+          ],
+          "conclusion": [
+            "d"
+          ]
+        }
+      ],
+      "final_example_ids": [
+        "u0",
+        "u_abcd",
+        "u_ab",
+        "u_c",
+        "u_d",
+        "u_cd",
+        "u_abd"
+      ],
+      "counts": {
+        "candidate_subsets_examined": 64,
+        "row_subset_tests": 170,
+        "matching_row_intersections": 84,
+        "oracle_questions": 6,
+        "oracle_row_validity_tests": 30,
+        "valid_answers": 2,
+        "actual_counterexamples": 4
+      },
+      "all_16_closures_equal_to_declared_universe": true,
+      "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+    },
+    "single_target_control": {
+      "target": {
+        "premise": [
+          "a",
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      },
+      "same_oracle_questions": 1,
+      "answer": "valid",
+      "required_output": "Only this implication, not a complete theory."
+    }
+  },
+  "changed_context": {
+    "added_object": {
+      "id": "u_abc",
+      "attributes": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    "old_version": "K1",
+    "new_version": "K2",
+    "invalidated_DG_rules": [
+      {
+        "premise": [
+          "a",
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      }
+    ],
+    "surviving_DG_rules": [
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      }
+    ],
+    "new_DG": [
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      }
+    ],
+    "new_CDUB": [
+      {
+        "premise": [
+          "b"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      },
+      {
+        "premise": [
+          "a"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      }
+    ],
+    "affected_seeds": [
+      {
+        "seed": [
+          "a",
+          "c"
+        ],
+        "old_closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "new_closure": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "seed": [
+          "b",
+          "c"
+        ],
+        "old_closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "new_closure": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "seed": [
+          "a",
+          "b",
+          "c"
+        ],
+        "old_closure": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "new_closure": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    ],
+    "incremental_row_addition_formula_checked_all_16": true,
+    "reextracted_basis_setup_operations": {
+      "row_subset_tests": 128,
+      "matching_row_intersections": 45,
+      "DG_candidate_subsets": 16,
+      "DG_previous_pseudointent_checks": 10,
+      "CDUB_attribute_candidate_pairs": 64,
+      "CDUB_immediate_predecessor_checks": 14
+    },
+    "updated_exploration": {
+      "status": "complete_for_declared_finite_universe",
+      "mode": "bundled",
+      "background": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        }
+      ],
+      "initial_example_ids": [
+        "u0",
+        "u_c",
+        "u_d",
+        "u_ab",
+        "u_cd",
+        "u_abd",
+        "u_abcd",
+        "u_abc"
+      ],
+      "transcript": [],
+      "accepted_theory": [
+        {
+          "premise": [
+            "a"
+          ],
+          "conclusion": [
+            "b"
+          ]
+        },
+        {
+          "premise": [
+            "b"
+          ],
+          "conclusion": [
+            "a"
+          ]
+        }
+      ],
+      "final_example_ids": [
+        "u0",
+        "u_c",
+        "u_d",
+        "u_ab",
+        "u_cd",
+        "u_abd",
+        "u_abcd",
+        "u_abc"
+      ],
+      "counts": {
+        "candidate_subsets_examined": 16,
+        "row_subset_tests": 64,
+        "matching_row_intersections": 27
+      },
+      "all_16_closures_equal_to_declared_universe": true,
+      "certificate_scope": "Finite declared universe; no external empirical or omniscient-human claim."
+    },
+    "deletion_reverse": "Removing u_abc returns K1: old K2 implications remain valid, but the two-rule K2 basis becomes incomplete for K1."
+  },
+  "source_D_basis_example": {
+    "source": "Baixeries and Napoli arXiv:2404.12229v2, Example 5.1, PDF page 13",
+    "source_rule_order": [
+      {
+        "premise": [
+          "d"
+        ],
+        "conclusion": [
+          "c"
+        ]
+      },
+      {
+        "premise": [
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "a"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "d"
+        ],
+        "conclusion": [
+          "b"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "b"
+        ],
+        "conclusion": [
+          "c"
+        ]
+      },
+      {
+        "premise": [
+          "b",
+          "c"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      },
+      {
+        "premise": [
+          "a",
+          "b"
+        ],
+        "conclusion": [
+          "d"
+        ]
+      }
+    ],
+    "standard_condition_checked": true,
+    "parallel_one_round_failures": [
+      [
+        "b",
+        "d"
+      ]
+    ],
+    "in_place_order_failures": [],
+    "binary_preclosure_then_parallel_failures": [],
+    "bd_original_seed_round": [
+      "b",
+      "c",
+      "d"
+    ],
+    "bd_full_closure": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ]
+  },
+  "graph_port": {
+    "case_id": "CASE-FCA-V2-04",
+    "input_graph_case": "CASE-GTS-V2-01",
+    "attribute_meanings": {
+      "Host_a_X": "host(a)=X",
+      "Host_a_Y": "host(a)=Y",
+      "Host_b_X": "host(b)=X",
+      "Host_b_Y": "host(b)=Y",
+      "ScoreZero": "The named graph version's supplied violation score equals zero."
+    },
+    "G1_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y",
+          "ScoreZero"
+        ]
+      }
+    ],
+    "G2_rows": [
+      {
+        "id": "XX",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "YX",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_X"
+        ]
+      },
+      {
+        "id": "XY",
+        "attributes": [
+          "Host_a_X",
+          "Host_b_Y"
+        ]
+      },
+      {
+        "id": "YY",
+        "attributes": [
+          "Host_a_Y",
+          "Host_b_Y"
+        ]
+      }
+    ],
+    "compiled_host_guard": "host(a)=Y AND host(b)=Y",
+    "guard_extent_G1": [
+      "YY"
+    ],
+    "guard_extent_G2": [
+      "YY"
+    ],
+    "host_intent_closure_G1": [
+      "Host_a_Y",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "host_intent_closure_G2": [
+      "Host_a_Y",
+      "Host_b_Y"
+    ],
+    "host_intent_implies_zero_G1": true,
+    "host_intent_implies_zero_G2": false,
+    "zero_extent_G1": [
+      "YY"
+    ],
+    "zero_extent_G2": [],
+    "zero_closure_G2": [
+      "Host_a_X",
+      "Host_a_Y",
+      "Host_b_X",
+      "Host_b_Y",
+      "ScoreZero"
+    ],
+    "zero_closure_G2_is_vacuous": true,
+    "move_a_from_X_guard": "host(a)=X",
+    "move_a_from_X_admitted_states": [
+      "XX",
+      "XY"
+    ],
+    "path_with_goal_only": [
+      "XX",
+      "YX",
+      "YY"
+    ],
+    "path_with_zero_as_every_state_invariant": null,
+    "partial_YY_zero_completion_count": 2,
+    "partial_context_scope": "A separate partial receiving input with host cells and the three negative score cells, but no received score/background fact already settling YY. If the full graph/evaluator is received, retain only its compatible completion.",
+    "partial_YY_zero_possible_host_intent_implies_zero": true,
+    "partial_YY_zero_necessary_host_intent_implies_zero": false,
+    "boundary": "The FCA port compiles supplied state predicates and finite extents; it proves no graph rewrite confluence, universal repair or new predicate discovery."
+  },
+  "validation": {
+    "all_assertions_passed": true,
+    "all_16_original_context_closures_equal_D_theory": true,
+    "all_16_closures_equal_for_every_complete_evaluator": true,
+    "both_complete_exploration_controllers_match_all_16_closures": true,
+    "unknown_does_not_masquerade_as_completion": true,
+    "all_16_incrementally_updated_closures_equal_recomputed_context": true
+  },
+  "not_performed": [
+    "No timing benchmark or human experiment",
+    "No general D-basis extraction implementation",
+    "No noisy-expert learning",
+    "No PAC/OMQA investigation",
+    "No arbitrary graph compiler or critical-pair analysis",
+    "No reproduction of the source paper's UCI/synthetic performance campaign",
+    "No production/native implementation"
+  ]
+}

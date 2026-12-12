@@ -1,0 +1,312 @@
+{
+  "status": "PASS",
+  "errors": [],
+  "scope": "Identity/reference/coverage/status-schema/index/CSV/human-summary/public-locator/hash invariants only; not scholarly accuracy, theorem proof, live-link validity, legal clearance, empirical benefit or independent qualification.",
+  "counts": {
+    "canonical_claims": 42,
+    "constituent_claims": 38,
+    "mixed_membership_claims": 4,
+    "candidate_history": 76,
+    "source_records": 97,
+    "attributes": 56,
+    "predicates": 42,
+    "profiles": 23,
+    "eligible_unordered_pairs": 630,
+    "directed_pairs": 1260,
+    "semantic_blocks": 387,
+    "status_counts": {
+      "MATERIAL_RELATION": 1227,
+      "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 33,
+      "UNRESOLVED_AFTER_EXAMINATION": 0,
+      "NOT_YET_EXAMINED": 0
+    },
+    "scope": "Unique distinct claim identities; eligibility iff some source membership differs from some target membership. Both directions assessed. No self-pair or duplicate per membership. Not a count of independent studies/tests.",
+    "independent_review": "PENDING",
+    "author_relation_state": "All eligible directions examined; conditional judgments retain scope/independent-premise limits."
+  },
+  "predicate_status_schemas": {
+    "DB_NAMED_CONDITIONS": 16,
+    "IR_OUTCOME_MAPPING": 10,
+    "AR_SHARED_VOCABULARY": 12,
+    "CI_COMPONENT_OUTCOMES": 4
+  },
+  "corrupted_copy_controls": [
+    {
+      "control": "delete_directed_pair",
+      "detected": true,
+      "expected_invariant": "ledger pair population mismatch",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "ledger pair population mismatch"
+      ],
+      "errors": [
+        "ledger pair population mismatch",
+        "CSV ledger disagreement ('IR-10', 'DB-16')",
+        "status partition mismatch"
+      ]
+    },
+    {
+      "control": "duplicate_canonical_identity",
+      "detected": true,
+      "expected_invariant": "duplicate canonical identity",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "duplicate canonical identity"
+      ],
+      "errors": [
+        "duplicate canonical identity",
+        "population summary mismatch canonical_claims"
+      ]
+    },
+    {
+      "control": "remove_source",
+      "detected": true,
+      "expected_invariant": "dangling source_ids",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "dangling source_ids in DB-01: {'SRC-DB-01'}",
+        "dangling source_ids in DB-04: {'SRC-DB-01'}"
+      ],
+      "errors": [
+        "dangling source_ids in DB-01: {'SRC-DB-01'}",
+        "dangling source_ids in DB-04: {'SRC-DB-01'}",
+        "dangling source_ids in DB-07: {'SRC-DB-01'}",
+        "dangling evidence reference DBX-001: SRC-DB-01",
+        "dangling evidence reference DBX-002: SRC-DB-01"
+      ]
+    },
+    {
+      "control": "erase_rejected_candidate_mapping",
+      "detected": true,
+      "expected_invariant": "lost candidate boundary/mapping",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "lost candidate boundary/mapping H-DB-01"
+      ],
+      "errors": [
+        "lost candidate boundary/mapping H-DB-01",
+        "candidate map/carrier mismatch H-DB-01"
+      ]
+    },
+    {
+      "control": "misclassify_pair",
+      "detected": true,
+      "expected_invariant": "ledger/block disagreement",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "ledger/block disagreement ('AR-01', 'CI-01')"
+      ],
+      "errors": [
+        "ledger/block disagreement ('AR-01', 'CI-01')",
+        "CSV ledger disagreement ('AR-01', 'CI-01')",
+        "status partition mismatch",
+        "author completion with unexamined relations"
+      ]
+    },
+    {
+      "control": "claim_independent_acceptance",
+      "detected": true,
+      "expected_invariant": "false independent scientific qualification",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "false independent scientific qualification"
+      ],
+      "errors": [
+        "false independent scientific qualification"
+      ]
+    },
+    {
+      "control": "promote_value_probe_to_support",
+      "detected": true,
+      "expected_invariant": "value-only oracle promoted to support equivalence",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "value-only oracle promoted to support equivalence"
+      ],
+      "errors": [
+        "value-only oracle promoted to support equivalence"
+      ]
+    },
+    {
+      "control": "dangling_documentation_claim",
+      "detected": true,
+      "expected_invariant": "dangling supporting_property_ids",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "dangling supporting_property_ids in DOCUMENTATION-DISPOSITIONS.json.dispositions[0]: {'DB-99'}"
+      ],
+      "errors": [
+        "dangling supporting_property_ids in DOCUMENTATION-DISPOSITIONS.json.dispositions[0]: {'DB-99'}"
+      ]
+    },
+    {
+      "control": "bibliographic_source_replaced_with_claim",
+      "detected": true,
+      "expected_invariant": "dangling source_ids",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "dangling source_ids in DB-01: {'IR-01'}"
+      ],
+      "errors": [
+        "dangling source_ids in DB-01: {'IR-01'}"
+      ]
+    },
+    {
+      "control": "member_endpoint_outside_block",
+      "detected": true,
+      "expected_invariant": "member-specific endpoint population mismatch",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "member-specific endpoint population mismatch X-ARIR-AR-01-FORWARD"
+      ],
+      "errors": [
+        "member-specific endpoint population mismatch X-ARIR-AR-01-FORWARD",
+        "member port outside exact target_id X-ARIR-AR-01-FORWARD",
+        "member predicate outside exact target X-ARIR-AR-01-FORWARD",
+        "missing/inconsistent member-specific contract ('AR-01', 'IR-01')",
+        "ledger/block disagreement ('AR-01', 'IR-01')"
+      ]
+    },
+    {
+      "control": "member_port_from_other_claim",
+      "detected": true,
+      "expected_invariant": "member port outside exact source_id",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "member port outside exact source_id X-ARIR-AR-01-FORWARD"
+      ],
+      "errors": [
+        "member port outside exact source_id X-ARIR-AR-01-FORWARD"
+      ]
+    },
+    {
+      "control": "missing_typed_evidence_identity",
+      "detected": true,
+      "expected_invariant": "evidence reference/carrier mismatch",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "evidence reference/carrier mismatch X-ARIR-AR-01-FORWARD.member_specific_interfaces[0]: research/archives/TYPED-SEMANTICS.json#ATTR-AR-99"
+      ],
+      "errors": [
+        "evidence reference/carrier mismatch X-ARIR-AR-01-FORWARD.member_specific_interfaces[0]: research/archives/TYPED-SEMANTICS.json#ATTR-AR-99"
+      ]
+    },
+    {
+      "control": "missing_diagnostic_finding",
+      "detected": true,
+      "expected_invariant": "diagnostic finding reference missing",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "diagnostic finding reference missing X-ARIR-AR-01-FORWARD.member_specific_interfaces[0]: research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F99"
+      ],
+      "errors": [
+        "diagnostic finding reference missing X-ARIR-AR-01-FORWARD.member_specific_interfaces[0]: research/reviews/NONAUTHOR-RELATION-DIAGNOSTIC-03.md#D3-F99"
+      ]
+    },
+    {
+      "control": "csv_status_disagrees",
+      "detected": true,
+      "expected_invariant": "CSV ledger disagreement",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "CSV ledger disagreement ('AR-01', 'CI-01')"
+      ],
+      "errors": [
+        "CSV ledger disagreement ('AR-01', 'CI-01')"
+      ]
+    },
+    {
+      "control": "remove_db_unknown_condition",
+      "detected": true,
+      "expected_invariant": "predicate missing status condition PRED-DB-01:unknown_condition",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "predicate missing status condition PRED-DB-01:unknown_condition"
+      ],
+      "errors": [
+        "predicate missing status condition PRED-DB-01:unknown_condition"
+      ]
+    },
+    {
+      "control": "remove_ir_unknown_outcome",
+      "detected": true,
+      "expected_invariant": "predicate outcome mapping mismatch PRED-IR-NEED",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "predicate outcome mapping mismatch PRED-IR-NEED"
+      ],
+      "errors": [
+        "predicate outcome mapping mismatch PRED-IR-NEED"
+      ]
+    },
+    {
+      "control": "remove_ar_shared_unknown_definition",
+      "detected": true,
+      "expected_invariant": "predicate shared evaluation vocabulary mismatch",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "predicate shared evaluation vocabulary mismatch PRED-AR-01",
+        "predicate shared evaluation vocabulary mismatch PRED-AR-02"
+      ],
+      "errors": [
+        "predicate shared evaluation vocabulary mismatch PRED-AR-01",
+        "predicate shared evaluation vocabulary mismatch PRED-AR-02",
+        "predicate shared evaluation vocabulary mismatch PRED-AR-03",
+        "predicate shared evaluation vocabulary mismatch PRED-AR-04",
+        "predicate shared evaluation vocabulary mismatch PRED-AR-05"
+      ]
+    },
+    {
+      "control": "remove_ci_component_definitions",
+      "detected": true,
+      "expected_invariant": "predicate component definitions missing PRED-CI-01",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "predicate component definitions missing PRED-CI-01"
+      ],
+      "errors": [
+        "predicate component definitions missing PRED-CI-01"
+      ]
+    },
+    {
+      "control": "promote_inquiry_to_empirical",
+      "detected": true,
+      "expected_invariant": "inquiry evidence promoted beyond analytical scope",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "inquiry evidence promoted beyond analytical scope"
+      ],
+      "errors": [
+        "inquiry evidence promoted beyond analytical scope"
+      ]
+    },
+    {
+      "control": "inquiry_wrong_input_binding",
+      "detected": true,
+      "expected_invariant": "inquiry input identity mismatch",
+      "hash_validation_enabled": false,
+      "matching_errors": [
+        "inquiry input identity mismatch"
+      ],
+      "errors": [
+        "inquiry input identity mismatch",
+        "inquiry receiving/model identity mismatch"
+      ]
+    },
+    {
+      "control": "change_frozen_scientific_text",
+      "detected": true,
+      "expected_invariant": "manifest byte/hash mismatch",
+      "hash_validation_enabled": true,
+      "matching_errors": [
+        "manifest byte/hash mismatch A1-Information-Science-Research-Report.md"
+      ],
+      "errors": [
+        "manifest byte/hash mismatch A1-Information-Science-Research-Report.md"
+      ]
+    }
+  ],
+  "receiving_method": "Executed on ZIP-extracted exact scientific manifest bytes; controls mutate disposable copies. Final archive readback separately verifies the same manifest identity.",
+  "scientific_manifest_sha256": "1be552ed7d748c412b736329bbf91ab61b3d3524276d045dfa4b5d8178d399b1",
+  "actual_extraction_status": "PASS"
+}

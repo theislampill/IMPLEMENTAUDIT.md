@@ -1,0 +1,54 @@
+{
+  "schema": "scientific-text-storage-view/1",
+  "prepared_date": "2026-12-07",
+  "logical_path": "parents/A2/reports/16-Bounded-FCA-Action-Convergence.md",
+  "logical": {
+    "bytes": 24889,
+    "sha256": "dd1a1fc79c0a7a160880044f68da2c74524ec5da496ee55c71244062b50781d8",
+    "git_blob_sha1": "86d8d8eba8a02355cd9e181a0fcb7cc590a3b943"
+  },
+  "payload": {
+    "href": "16-Bounded-FCA-Action-Convergence.md.gz",
+    "encoding": "gzip",
+    "uncompressed": {
+      "bytes": 24889,
+      "sha256": "dd1a1fc79c0a7a160880044f68da2c74524ec5da496ee55c71244062b50781d8",
+      "git_blob_sha1": "86d8d8eba8a02355cd9e181a0fcb7cc590a3b943"
+    },
+    "bytes": 9484,
+    "sha256": "1fdea5c2ff7f6adca6214e59de7c7b8f9cb3afecc8fcdcba23810ffeba41a53b",
+    "git_blob_sha1": "a7da0c75d801e9b4b3defabe839a53df279eb380"
+  },
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md",
+  "use_boundary": "Reading presentation only. Restore the complete logical tree before applying a patch, executing an instrument, using original schemas, or checking historical byte identities.",
+  "representation": "complete-markdown-reading-view",
+  "body_start_marker": "<!-- SCIENTIFIC_BODY_BEGIN_dd1a1fc79c0a7a16 -->\n\n",
+  "body_end_marker": "\n<!-- SCIENTIFIC_BODY_END_dd1a1fc79c0a7a16 -->\n",
+  "body": {
+    "bytes": 24885,
+    "sha256": "332cc7e240eb77367dfa6e50e86af441613bc4b04019742ed524d810831af98d",
+    "git_blob_sha1": "18b003e2ce5f041be852e58ba1a52ed607559bd2"
+  },
+  "render_equivalence": {
+    "renderer": {
+      "name": "marked",
+      "version": "17.0.5",
+      "module_sha256": "0b4487359ce6b85108708e7a532e1242a27f4718241e7b2de109ac6cd307d2dc",
+      "options": {
+        "gfm": true
+      },
+      "comparison": "Complete rendered body HTML after resolving only numeric references for U+0020 SPACE and U+0009 TAB on both sides; notices are separate. No claim about every Markdown client or served GitHub renderer."
+    },
+    "original_render_sha256": "d7e3cf4f79bec11818f1204e9b2d2e2128e7ddf602dd3f1d1a809438bd04d220",
+    "reading_body_render_sha256": "d7e3cf4f79bec11818f1204e9b2d2e2128e7ddf602dd3f1d1a809438bd04d220",
+    "comparable_render_sha256": "d7e3cf4f79bec11818f1204e9b2d2e2128e7ddf602dd3f1d1a809438bd04d220",
+    "complete_body_equivalent": true,
+    "notice_excluded": true,
+    "scope": "The bound marked GFM renderer only; no every-client or served GitHub-renderer claim."
+  },
+  "reading_view": {
+    "bytes": 25487,
+    "sha256": "841067bd2ff2ffc43e5604754888f2514b0e7ca2f8ca4b7c8ab11b1dd839e9b8",
+    "git_blob_sha1": "c1bc1a7bcb2b11cd865d29713c2c07533d9ab95e"
+  }
+}

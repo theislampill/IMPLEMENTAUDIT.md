@@ -1,0 +1,91 @@
+{
+  "investigations": [
+    {
+      "id": "NOVELTY-CI-01",
+      "property_id": "CI-01",
+      "outcome_level": "CONDITIONAL_WORKFLOW_CAPABILITY",
+      "classification": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS",
+      "closest_existing_content": "Database selection/order semantics; contextual relevance; archival current-use qualification.",
+      "composition_addition": "Coordinates a finite selection budget with preserved applicability and adverse/supportive evidence, plus explicit receiving boundary.",
+      "distinguishing_witness": "Five-item filter/truncate/refill contrast; unknown variant. Corrected k=0 case preserves empty equality and task insufficiency distinction.",
+      "lower_arity_or_substitution": "Replace prefilter with fixed-rank refill; for known item omit general ranking and use direct read.",
+      "contrary_case": "No source/candidate context or unknown applicability prevents the full decision; empty formal equality is not evidence sufficiency.",
+      "aggregation_vs_interaction": "An operational relationship links actual outputs/conditions; a new label or conjunction alone is not counted as an independent mechanism.",
+      "parent_necessity": "No all-three or all-parent necessity claim; removal/substitution evidence bounds any such inference.",
+      "native_novelty": "NOT_ASSESSED: no current-consumer crosswalk.",
+      "wider_originality": "NOT_ESTABLISHED",
+      "evidence_ceiling": "Analytical and declared finite/receiving evidence; no general efficacy or total-cost gain.",
+      "cost": "Acquisition, interpretation, evaluation, upkeep and receiving costs remain part of comparison."
+    },
+    {
+      "id": "NOVELTY-CI-02",
+      "property_id": "CI-02",
+      "outcome_level": "CONDITIONAL_WORKFLOW_CAPABILITY",
+      "classification": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS",
+      "closest_existing_content": "View determinacy/rewriting; OAIS objectives/community; archival compact/reopenable evidence; IR need/use.",
+      "composition_addition": "Joins answer-distinction preservation with actual available interpretation/access route and named receiving observation.",
+      "distinguishing_witness": "Three-history collision matrix and three fresh bounded task responses.",
+      "lower_arity_or_substitution": "A method identifier suffices for the narrower question; existing full source or knowledgeable receiver can remove extra preservation machinery.",
+      "contrary_case": "Future questions, unavailable dependencies or different receiver can defeat adequacy. Over-retained arm also succeeded. The scoped finite projection actually determines all three tested questions; v1 authorship-loss prose is corrected.",
+      "aggregation_vs_interaction": "An operational relationship links actual outputs/conditions; a new label or conjunction alone is not counted as an independent mechanism.",
+      "parent_necessity": "No all-three or all-parent necessity claim; removal/substitution evidence bounds any such inference.",
+      "native_novelty": "NOT_ASSESSED: no current-consumer crosswalk.",
+      "wider_originality": "NOT_ESTABLISHED",
+      "evidence_ceiling": "Analytical and declared finite/receiving evidence; no general efficacy or total-cost gain.",
+      "cost": "Acquisition, interpretation, evaluation, upkeep and receiving costs remain part of comparison."
+    },
+    {
+      "id": "NOVELTY-CI-03",
+      "property_id": "CI-03",
+      "outcome_level": "CONDITIONAL_WORKFLOW_CAPABILITY",
+      "classification": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS",
+      "closest_existing_content": "Incremental view maintenance, provenance limits, temporal/schema semantics and preservation dependencies.",
+      "composition_addition": "Specializes those complete parent mechanisms to an evidential receiving workflow with changed need/new-source reentry.",
+      "distinguishing_witness": "Nine edits: positive witness screen misses three value changes; scoped screen equals direct values on nine, with five recomputations.",
+      "lower_arity_or_substitution": "Full direct recomputation avoids maintained state; no IR loop needed when source/question already known.",
+      "contrary_case": "Unknown edits or unobserved changes defeat the screen; unchanged values need not preserve support; full support equivalence was not tested.",
+      "aggregation_vs_interaction": "An operational relationship links actual outputs/conditions; a new label or conjunction alone is not counted as an independent mechanism.",
+      "parent_necessity": "No all-three or all-parent necessity claim; removal/substitution evidence bounds any such inference.",
+      "native_novelty": "NOT_ASSESSED: no current-consumer crosswalk.",
+      "wider_originality": "NOT_ESTABLISHED",
+      "evidence_ceiling": "Analytical and declared finite/receiving evidence; no general efficacy or total-cost gain.",
+      "cost": "Acquisition, interpretation, evaluation, upkeep and receiving costs remain part of comparison."
+    },
+    {
+      "id": "NOVELTY-CI-04",
+      "property_id": "CI-04",
+      "outcome_level": "CONDITIONAL_WORKFLOW_CAPABILITY",
+      "classification": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS",
+      "closest_existing_content": "Archival layered description, DCC/continuum feedback, query reformulation and typed provenance/dependence.",
+      "composition_addition": "Makes a discovery-derived correction a traceable future finding route while refusing false independent corroboration. V2 explicitly consumes an attributed current outcome or pointer in the finite next-inquiry transition.",
+      "distinguishing_witness": "Analytical attributable alternate-term construction; duplicate shared event remains probability0.8 rather than0.96. Serialized current good/bad/null/pointer and stale/missing-version inputs yield distinct next-action statuses.",
+      "lower_arity_or_substitution": "One short sourced corrective note suffices; no graph, database or autonomous loop required.",
+      "contrary_case": "Incorrect feedback may amplify an error; no real feedback intervention or cost-benefit measurement here.",
+      "aggregation_vs_interaction": "An operational relationship links actual outputs/conditions; a new label or conjunction alone is not counted as an independent mechanism.",
+      "parent_necessity": "No all-three or all-parent necessity claim; removal/substitution evidence bounds any such inference.",
+      "native_novelty": "NOT_ASSESSED: no current-consumer crosswalk.",
+      "wider_originality": "NOT_ESTABLISHED",
+      "evidence_ceiling": "Analytical and declared finite/receiving evidence; no general efficacy or total-cost gain.",
+      "cost": "Acquisition, interpretation, evaluation, upkeep and receiving costs remain part of comparison."
+    }
+  ],
+  "failed_and_unresolved_route": "COMPOSITE-CLAIMS.json candidate_history plus every constituent candidate history; nothing erased solely for rejection.",
+  "additional_finding": {
+    "property_id": "DB-16",
+    "classification": "AUTHOR_ANALYTICAL_CRITICISM_OF_PUBLISHED_FORMULATION",
+    "priority": "No original priority or absence-of-erratum claim.",
+    "weaker_alternative": "Existence of an equally good nondominated representative may survive; no general proof or implementation failure asserted."
+  },
+  "supported_original_scientific_novelty": 0,
+  "interpretation": "Zero supported original-priority claims does not erase the constructive capability findings.",
+  "inquiry_continuation": {
+    "property_ids": [
+      "IR-09",
+      "IR-10"
+    ],
+    "classification": "KNOWN_FINITE_DECISION_ANALYSIS_WITH_SCOPED_RECEIVING_CONSTRUCTION",
+    "positive": "A concrete adaptive decision and exact input-to-branch transition are developed.",
+    "adverse": "Competent cheap table equals strongest finite policy; planner necessity rejected. Numeric parameter validity and empirical advantage remain unmeasured.",
+    "priority": "No new general theorem or original wider-scientific priority claimed."
+  }
+}

@@ -1,0 +1,2317 @@
+{
+  "schema": "IMKE-S-V3-CURRENTNESS-RECEIVING-INPUTS-1",
+  "source_subject": "IMKE-S-AUTHOR-20261207-v2",
+  "source_core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+  "source_values": {
+    "OP01": {
+      "name": "Closed snapshot extent received as a question-bearing view",
+      "original": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": true,
+            "answer": true
+          },
+          {
+            "representation": false,
+            "answer": false
+          }
+        ]
+      },
+      "changed_context": {
+        "domain": [
+          "local_snapshot",
+          "remote_snapshot",
+          "local_stream",
+          "remote_stream",
+          "remote_corrupt_snapshot"
+        ],
+        "pi": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": true
+        },
+        "q": {
+          "local_snapshot": true,
+          "remote_snapshot": true,
+          "local_stream": false,
+          "remote_stream": false,
+          "remote_corrupt_snapshot": false
+        },
+        "fibers": [
+          [
+            "local_snapshot",
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "local_stream",
+            "remote_stream"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "local_snapshot",
+            "remote_corrupt_snapshot"
+          ],
+          [
+            "remote_snapshot",
+            "remote_corrupt_snapshot"
+          ]
+        ],
+        "lost_pair_count": 2
+      },
+      "consequence": "Snapshot membership answers reversibility on the original four rows, but not after the supplied corrupt snapshot; two concrete pairs are lost.",
+      "limit": "Both incidences and verification meanings remain stipulated; no storage-system generalization."
+    },
+    "OP02": {
+      "name": "Changed-context closure received through a sufficient cache refinement",
+      "same_version_control": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [],
+            "answer": []
+          },
+          {
+            "representation": [
+              "a",
+              "b"
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              "c"
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              "d"
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "a",
+              "b",
+              "d"
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              "c",
+              "d"
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "old_closure_for_new_question": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc",
+            "acd",
+            "bcd",
+            "abcd"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "ac",
+            "acd"
+          ],
+          [
+            "ac",
+            "bcd"
+          ],
+          [
+            "ac",
+            "abcd"
+          ],
+          [
+            "bc",
+            "acd"
+          ],
+          [
+            "bc",
+            "bcd"
+          ],
+          [
+            "bc",
+            "abcd"
+          ],
+          [
+            "abc",
+            "acd"
+          ],
+          [
+            "abc",
+            "bcd"
+          ],
+          [
+            "abc",
+            "abcd"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "refined_representation": {
+        "domain": [
+          "empty",
+          "a",
+          "b",
+          "c",
+          "d",
+          "ab",
+          "ac",
+          "bc",
+          "ad",
+          "bd",
+          "cd",
+          "abc",
+          "abd",
+          "acd",
+          "bcd",
+          "abcd"
+        ],
+        "pi": {
+          "empty": [
+            [],
+            true
+          ],
+          "a": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "b": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "c": [
+            [
+              "c"
+            ],
+            true
+          ],
+          "d": [
+            [
+              "d"
+            ],
+            false
+          ],
+          "ab": [
+            [
+              "a",
+              "b"
+            ],
+            true
+          ],
+          "ac": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "bc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "ad": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "bd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "cd": [
+            [
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abc": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            true
+          ],
+          "abd": [
+            [
+              "a",
+              "b",
+              "d"
+            ],
+            false
+          ],
+          "acd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "bcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ],
+          "abcd": [
+            [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            false
+          ]
+        },
+        "q": {
+          "empty": [],
+          "a": [
+            "a",
+            "b"
+          ],
+          "b": [
+            "a",
+            "b"
+          ],
+          "c": [
+            "c"
+          ],
+          "d": [
+            "d"
+          ],
+          "ab": [
+            "a",
+            "b"
+          ],
+          "ac": [
+            "a",
+            "b",
+            "c"
+          ],
+          "bc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "ad": [
+            "a",
+            "b",
+            "d"
+          ],
+          "bd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "cd": [
+            "c",
+            "d"
+          ],
+          "abc": [
+            "a",
+            "b",
+            "c"
+          ],
+          "abd": [
+            "a",
+            "b",
+            "d"
+          ],
+          "acd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "bcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "abcd": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        "fibers": [
+          [
+            "empty"
+          ],
+          [
+            "a",
+            "b",
+            "ab"
+          ],
+          [
+            "c"
+          ],
+          [
+            "d"
+          ],
+          [
+            "ac",
+            "bc",
+            "abc"
+          ],
+          [
+            "ad",
+            "bd",
+            "abd"
+          ],
+          [
+            "cd"
+          ],
+          [
+            "acd",
+            "bcd",
+            "abcd"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              [],
+              true
+            ],
+            "answer": []
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c"
+              ],
+              true
+            ],
+            "answer": [
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              true
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "c",
+              "d"
+            ]
+          },
+          {
+            "representation": [
+              [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              false
+            ],
+            "answer": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "row_membership_bit": {
+        "empty": true,
+        "a": true,
+        "b": true,
+        "c": true,
+        "d": false,
+        "ab": true,
+        "ac": true,
+        "bc": true,
+        "ad": false,
+        "bd": false,
+        "cd": false,
+        "abc": true,
+        "abd": false,
+        "acd": false,
+        "bcd": false,
+        "abcd": false
+      },
+      "decoder_formula": "d(B,t) = B intersect r if t else B; r={a,b,c}",
+      "decoder_results_equal_received_K2_answers": true,
+      "worked_pair": {
+        "seeds": [
+          "ac",
+          "abcd"
+        ],
+        "old_closures": [
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "new_closures": [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        "membership_bits": [
+          true,
+          false
+        ]
+      },
+      "consequence": "C_K1 alone is insufficient for the K2 question. (C_K1(X), X subset r) suffices by the received row-addition formula; retaining the old seed is another sufficient option.",
+      "limit": "No basis extraction/evaluator comparison was rerun. Sufficiency does not prove a minimal encoder, general deletion strategy, optimal storage, or measured cache benefit."
+    },
+    "OP05": {
+      "name": "Finite relational attribute received independently of RCA convergence",
+      "witnessedStep": [
+        [
+          "GX",
+          "GY"
+        ],
+        [
+          "GX",
+          "GZ"
+        ]
+      ],
+      "exists_witnessedStep_HostY": {
+        "GX": true,
+        "GY": false,
+        "GZ": false
+      },
+      "endpoint_question": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false,
+          "GZ": false
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "GY",
+            "GZ"
+          ]
+        ],
+        "lost_pair_count": 1
+      },
+      "add_already_supplied_HostY": {
+        "domain": [
+          "GX",
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GX": [
+            true,
+            false
+          ],
+          "GY": [
+            false,
+            true
+          ],
+          "GZ": [
+            false,
+            false
+          ]
+        },
+        "q": {
+          "GX": "HostX",
+          "GY": "HostY",
+          "GZ": "HostZ"
+        },
+        "fibers": [
+          [
+            "GX"
+          ],
+          [
+            "GY"
+          ],
+          [
+            "GZ"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": [
+              true,
+              false
+            ],
+            "answer": "HostX"
+          },
+          {
+            "representation": [
+              false,
+              true
+            ],
+            "answer": "HostY"
+          },
+          {
+            "representation": [
+              false,
+              false
+            ],
+            "answer": "HostZ"
+          }
+        ]
+      },
+      "consequence": "The finite relation attribute merges GY/GZ for their current host question; retaining the existing HostY predicate restores the distinction on these three states.",
+      "limit": "witnessedStep is exactly the two supplied edges. It is not all rewrite reachability, a learned relation, an RCA iteration, or a convergence proof."
+    },
+    "OP08": {
+      "name": "Existing lawful view received against two different questions",
+      "first_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": 0,
+            "answer": 0
+          },
+          {
+            "representation": 1,
+            "answer": 1
+          },
+          {
+            "representation": 2,
+            "answer": 2
+          }
+        ]
+      },
+      "complement_field": {
+        "domain": [
+          "0,0",
+          "0,1",
+          "0,2",
+          "1,0",
+          "1,1",
+          "1,2",
+          "2,0",
+          "2,1",
+          "2,2"
+        ],
+        "pi": {
+          "0,0": 0,
+          "0,1": 0,
+          "0,2": 0,
+          "1,0": 1,
+          "1,1": 1,
+          "1,2": 1,
+          "2,0": 2,
+          "2,1": 2,
+          "2,2": 2
+        },
+        "q": {
+          "0,0": 0,
+          "0,1": 1,
+          "0,2": 2,
+          "1,0": 0,
+          "1,1": 1,
+          "1,2": 2,
+          "2,0": 0,
+          "2,1": 1,
+          "2,2": 2
+        },
+        "fibers": [
+          [
+            "0,0",
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "factorable": false,
+        "lost_pairs": [
+          [
+            "0,0",
+            "0,1"
+          ],
+          [
+            "0,0",
+            "0,2"
+          ],
+          [
+            "0,1",
+            "0,2"
+          ],
+          [
+            "1,0",
+            "1,1"
+          ],
+          [
+            "1,0",
+            "1,2"
+          ],
+          [
+            "1,1",
+            "1,2"
+          ],
+          [
+            "2,0",
+            "2,1"
+          ],
+          [
+            "2,0",
+            "2,2"
+          ],
+          [
+            "2,1",
+            "2,2"
+          ]
+        ],
+        "lost_pair_count": 9
+      },
+      "native_bad_put_witness": {
+        "input": [
+          1,
+          2
+        ],
+        "bad_put": [
+          1,
+          0
+        ]
+      },
+      "consequence": "The first-field view suffices for the first-field task but loses the complement; the existing bad_put witness (1,2)->(1,0) is exactly a lost pair for the second-field question.",
+      "limit": "No old lens-law suite is rerun. Factorization neither proves put laws nor establishes meters/seconds meaning."
+    },
+    "OP09": {
+      "name": "Migration output received with its actual answer decoder",
+      "receiving": {
+        "domain": [
+          "p1",
+          "p2"
+        ],
+        "pi": {
+          "p1": {
+            "id": "p1",
+            "display_name": "Ada"
+          },
+          "p2": {
+            "id": "p2",
+            "display_name": "Lin"
+          }
+        },
+        "q": {
+          "p1": "ADA",
+          "p2": "LIN"
+        },
+        "fibers": [
+          [
+            "p1"
+          ],
+          [
+            "p2"
+          ]
+        ],
+        "factorable": true,
+        "lost_pairs": [],
+        "lost_pair_count": 0,
+        "decoder_on_image": [
+          {
+            "representation": {
+              "id": "p1",
+              "display_name": "Ada"
+            },
+            "answer": "ADA"
+          },
+          {
+            "representation": {
+              "id": "p2",
+              "display_name": "Lin"
+            },
+            "answer": "LIN"
+          }
+        ]
+      },
+      "new_decoder_values": {
+        "p1": "ADA",
+        "p2": "LIN"
+      },
+      "old_renderer_on_new_objects": {
+        "p1": "UNDEFINED: missing name",
+        "p2": "UNDEFINED: missing name"
+      },
+      "affected_dependencies": [
+        "models",
+        "renderer",
+        "snapshot"
+      ],
+      "conditional_unaffected_dependencies": [
+        "billing"
+      ],
+      "consequence": "The migrated representation admits the exact uppercase-name decoder, yielding ADA/LIN. The old renderer is undefined on both new rows; existence of a decoder does not make the old consumer valid.",
+      "limit": "Undefined old expressions are not passed to the total-map theorem. This is actual field/renderer semantics, not merely distinct ID preservation. Dependency completeness remains stipulated."
+    },
+    "OP14": {
+      "name": "Actual premise lineage received at the external-interpretation boundary",
+      "analytical_dependency_graph": {
+        "K1_incidence": {
+          "kind": "author_stipulated_context",
+          "parents": []
+        },
+        "DG_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "CDUB_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "old_closure_answer_agreement": {
+          "kind": "derived",
+          "parents": [
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers"
+          ]
+        },
+        "CMP01_old_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "old_closure_answer_agreement"
+          ]
+        },
+        "u_abc_received_row": {
+          "kind": "author_stipulated_context_delta",
+          "parents": []
+        },
+        "CMP01_changed_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        }
+      },
+      "leaf_dependencies": {
+        "K1_incidence": [
+          "K1_incidence"
+        ],
+        "DG_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "CDUB_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "old_closure_answer_agreement": [
+          "K1_incidence"
+        ],
+        "CMP01_old_answer_factorization": [
+          "K1_incidence"
+        ],
+        "u_abc_received_row": [
+          "u_abc_received_row"
+        ],
+        "CMP01_changed_answer_factorization": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      },
+      "shared_context_premise": [
+        "K1_incidence"
+      ],
+      "independent_empirical_observation_leaves": [],
+      "receiving_slot": "CMP-01 input: External interpretation if applied",
+      "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+      "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+      "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+    }
+  },
+  "fork": {
+    "case_id": "CASE-REL-V2-03",
+    "graph_profile": "finite typed directed multigraphs, injective matches, node-preserving DPO host-edge replacement",
+    "complete_hosts": {
+      "x": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ]
+      },
+      "y": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "z": {
+        "nodes": {
+          "m": "Method",
+          "x": "ClassX",
+          "y": "ClassY",
+          "z": "ClassZ",
+          "w": "Aux"
+        },
+        "edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "predicate_dictionary": {
+      "HostX": "host(m,x) exists",
+      "HostY": "host(m,y) exists",
+      "HostZ": "host(m,z) exists"
+    },
+    "context_rows": {
+      "GX": [
+        "HostX"
+      ],
+      "GY": [
+        "HostY"
+      ],
+      "GZ": [
+        "HostZ"
+      ]
+    },
+    "rules": {
+      "rY": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "y"
+          ]
+        ]
+      },
+      "rZ": {
+        "L_nodes": [
+          "m",
+          "x",
+          "y",
+          "z"
+        ],
+        "L_edges": [
+          [
+            "m",
+            "host",
+            "x"
+          ]
+        ],
+        "K_edges": [],
+        "R_edges": [
+          [
+            "m",
+            "host",
+            "z"
+          ]
+        ]
+      }
+    },
+    "intent_to_host_guard": {
+      "intent": [
+        "HostX"
+      ],
+      "guard": "host(m,x) exists",
+      "finite_admitted_domain": [
+        "GX"
+      ],
+      "actual_applicable_rules": [
+        "rY",
+        "rZ"
+      ]
+    },
+    "overlap": {
+      "nodes": {
+        "m": "Method",
+        "x": "ClassX",
+        "y": "ClassY",
+        "z": "ClassZ"
+      },
+      "edges": [
+        [
+          "m",
+          "host",
+          "x"
+        ]
+      ]
+    },
+    "subgraph_relevance_control": {
+      "overlap_is_literal_complete_context_row": false,
+      "overlap_embeds_in_admitted_GX": true,
+      "overlap_embeds_in_GY": false,
+      "consequence": "Complete-row membership would discard a relevant overlap; retain a subgraph-closure/embedding obligation."
+    },
+    "fork": {
+      "source": "GX",
+      "left": "GY",
+      "right": "GZ",
+      "left_reachable": [
+        "y"
+      ],
+      "right_reachable": [
+        "z"
+      ],
+      "common_reducts": [],
+      "reason": "Both targets are irreducible and their host endpoints have different node types."
+    },
+    "selected_domain_closed": false,
+    "partial_input": {
+      "HostX": null,
+      "HostY": null,
+      "HostZ": false,
+      "background": "exactly one host among x,y,z",
+      "admitted_completions": [
+        "GX",
+        "GY"
+      ],
+      "fork_possible": true,
+      "fork_necessary": false
+    },
+    "scope": "The input genuinely lacks host evidence. If its host is already available, use it and remove incompatible completions. This is an exact two-rule construction, not a general critical-pair implementation or a theorem that FCA computes confluence.",
+    "reverse": "The rewrite fork can be projected to modeled rows by this dictionary. Its existence alone neither resolves an unknown actual host nor supplies an expert's universal FCA answer."
+  },
+  "repair": {
+    "variant": "anchored_base",
+    "graph": {
+      "nodes": {
+        "X": "Class",
+        "Y": "Class",
+        "a": "Method",
+        "b": "Method",
+        "c": "Method"
+      },
+      "edges": [
+        [
+          "dep",
+          "a",
+          "b"
+        ],
+        [
+          "dep",
+          "a",
+          "c"
+        ],
+        [
+          "dep",
+          "b",
+          "a"
+        ],
+        [
+          "dep",
+          "b",
+          "c"
+        ],
+        [
+          "fixedHost",
+          "c",
+          "Y"
+        ],
+        [
+          "host",
+          "a",
+          "X"
+        ],
+        [
+          "host",
+          "b",
+          "X"
+        ],
+        [
+          "host",
+          "c",
+          "Y"
+        ]
+      ]
+    },
+    "movable_methods": [
+      "a",
+      "b"
+    ],
+    "complete_assignment_table": [
+      {
+        "state": "XX",
+        "host": {
+          "c": "Y",
+          "a": "X",
+          "b": "X"
+        },
+        "score": 2,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "c"
+          ],
+          [
+            "w4",
+            "b",
+            "c"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 2
+        }
+      },
+      {
+        "state": "XY",
+        "host": {
+          "c": "Y",
+          "a": "X",
+          "b": "Y"
+        },
+        "score": 3,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "b"
+          ],
+          [
+            "w4",
+            "a",
+            "c"
+          ],
+          [
+            "w4",
+            "b",
+            "a"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 3
+        }
+      },
+      {
+        "state": "YX",
+        "host": {
+          "c": "Y",
+          "a": "Y",
+          "b": "X"
+        },
+        "score": 3,
+        "violations": [
+          [
+            "w4",
+            "a",
+            "b"
+          ],
+          [
+            "w4",
+            "b",
+            "a"
+          ],
+          [
+            "w4",
+            "b",
+            "c"
+          ]
+        ],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 3
+        }
+      },
+      {
+        "state": "YY",
+        "host": {
+          "c": "Y",
+          "a": "Y",
+          "b": "Y"
+        },
+        "score": 0,
+        "violations": [],
+        "by_constraint": {
+          "w3": 0,
+          "w4": 0
+        }
+      }
+    ],
+    "all_one_step_predictions": [
+      {
+        "from": "XX",
+        "to": "YX",
+        "move": [
+          "a",
+          "Y"
+        ],
+        "predicted_delta": 1,
+        "whole_reevaluation_delta": 1,
+        "hard_valid": true
+      },
+      {
+        "from": "XX",
+        "to": "XY",
+        "move": [
+          "b",
+          "Y"
+        ],
+        "predicted_delta": 1,
+        "whole_reevaluation_delta": 1,
+        "hard_valid": true
+      },
+      {
+        "from": "XY",
+        "to": "YY",
+        "move": [
+          "a",
+          "Y"
+        ],
+        "predicted_delta": -3,
+        "whole_reevaluation_delta": -3,
+        "hard_valid": true
+      },
+      {
+        "from": "XY",
+        "to": "XX",
+        "move": [
+          "b",
+          "X"
+        ],
+        "predicted_delta": -1,
+        "whole_reevaluation_delta": -1,
+        "hard_valid": true
+      },
+      {
+        "from": "YX",
+        "to": "XX",
+        "move": [
+          "a",
+          "X"
+        ],
+        "predicted_delta": -1,
+        "whole_reevaluation_delta": -1,
+        "hard_valid": true
+      },
+      {
+        "from": "YX",
+        "to": "YY",
+        "move": [
+          "b",
+          "Y"
+        ],
+        "predicted_delta": -3,
+        "whole_reevaluation_delta": -3,
+        "hard_valid": true
+      },
+      {
+        "from": "YY",
+        "to": "XY",
+        "move": [
+          "a",
+          "X"
+        ],
+        "predicted_delta": 3,
+        "whole_reevaluation_delta": 3,
+        "hard_valid": true
+      },
+      {
+        "from": "YY",
+        "to": "YX",
+        "move": [
+          "b",
+          "X"
+        ],
+        "predicted_delta": 3,
+        "whole_reevaluation_delta": 3,
+        "hard_valid": true
+      }
+    ],
+    "endpoint_space_equals_reachable_space": true,
+    "maximum_constructed_path_length": 2,
+    "strict_greedy": {
+      "score": 2,
+      "host": {
+        "a": "X",
+        "b": "X",
+        "c": "Y"
+      },
+      "path": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        }
+      ],
+      "meter": {
+        "whole_score_calls": 1,
+        "whole_truth_tests": 10,
+        "move_scores": 2,
+        "local_truth_tests": 28
+      }
+    },
+    "bounded_initial_worsening": {
+      "score": 0,
+      "host": {
+        "a": "Y",
+        "b": "Y",
+        "c": "Y"
+      },
+      "path": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        },
+        {
+          "state": "YX",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 3,
+          "move": [
+            "a",
+            "Y"
+          ],
+          "delta": 1
+        },
+        {
+          "state": "YY",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 0,
+          "move": [
+            "b",
+            "Y"
+          ],
+          "delta": -3
+        }
+      ],
+      "branches_including_baseline": 3,
+      "meter": {
+        "whole_score_calls": 3,
+        "whole_truth_tests": 30,
+        "move_scores": 12,
+        "local_truth_tests": 168
+      },
+      "meaning": "Try each one-step departure from the greedy terminal, then strict descent; retain best including baseline."
+    },
+    "finite_global_control": {
+      "score": 0,
+      "host": {
+        "c": "Y",
+        "a": "Y",
+        "b": "Y"
+      },
+      "all_optimal_states": [
+        "YY"
+      ],
+      "path_with_same_rule": [
+        {
+          "state": "XX",
+          "host": {
+            "a": "X",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 2
+        },
+        {
+          "state": "YX",
+          "host": {
+            "a": "Y",
+            "b": "X",
+            "c": "Y"
+          },
+          "score": 3,
+          "move": [
+            "a",
+            "Y"
+          ],
+          "delta": 1
+        },
+        {
+          "state": "YY",
+          "host": {
+            "a": "Y",
+            "b": "Y",
+            "c": "Y"
+          },
+          "score": 0,
+          "move": [
+            "b",
+            "Y"
+          ],
+          "delta": -3
+        }
+      ],
+      "meter": {
+        "whole_score_calls": 4,
+        "whole_truth_tests": 40
+      },
+      "complete_for": "All 4 assignments to the declared fixed classes respecting fixedHost."
+    }
+  },
+  "graph_constructions": {
+    "GR-CMP-V3-01": {
+      "source": "GTS-01",
+      "operation": "Receive actual GX→GY application as H; ask the already supplied D-membership question under HasHost.",
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "GR-CMP-V3-02": {
+      "source": "GTS-02",
+      "operation": "Receive the existing two matches and inspect rZ after rY: GX enables rZ, GY does not.",
+      "native_residual_check": {
+        "rY_at_GX": "GY",
+        "rZ_at_GX_enabled": true,
+        "rZ_at_GY_enabled": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      }
+    },
+    "GR-CMP-V3-03": {
+      "source": "GTS-03",
+      "operation": "Receive the distinct irreducible endpoints GY/GZ; test exact endpoint-host answer under HasHost.",
+      "factorization": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": true
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GY",
+            "right": "GZ",
+            "representation": true,
+            "left_answer": "y",
+            "right_answer": "z"
+          }
+        ]
+      },
+      "retained_endpoint_refinement": {
+        "H": [
+          "GY",
+          "GZ"
+        ],
+        "pi": {
+          "GY": true,
+          "GZ": false
+        },
+        "q": {
+          "GY": "y",
+          "GZ": "z"
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "GR-CMP-V3-04": {
+      "source": "GTS-04",
+      "operation": "Receive closure-failure witness GX→GY for D={GX}; test domain membership under HasHost.",
+      "selected_domain": [
+        "GX"
+      ],
+      "closure_failure": {
+        "source": "GX",
+        "target": "GY",
+        "source_in_D": true,
+        "target_in_D": false
+      },
+      "factorization": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": true
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "GX",
+            "right": "GY",
+            "representation": true,
+            "left_answer": true,
+            "right_answer": false
+          }
+        ]
+      },
+      "retained_domain_refinement": {
+        "H": [
+          "GX",
+          "GY"
+        ],
+        "pi": {
+          "GX": true,
+          "GY": false
+        },
+        "q": {
+          "GX": true,
+          "GY": false
+        },
+        "factors": true,
+        "lost_pairs": []
+      }
+    },
+    "GR-CMP-V3-05": {
+      "source": "GTS-05",
+      "operation": "Receive the hard-admissible state carrier/flag; test the existing ScoreZero goal.",
+      "factorization": {
+        "H": [
+          "XX",
+          "XY",
+          "YX",
+          "YY"
+        ],
+        "pi": {
+          "XX": true,
+          "XY": true,
+          "YX": true,
+          "YY": true
+        },
+        "q": {
+          "XX": false,
+          "XY": false,
+          "YX": false,
+          "YY": true
+        },
+        "factors": false,
+        "lost_pairs": [
+          {
+            "left": "XX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "XY",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          },
+          {
+            "left": "YX",
+            "right": "YY",
+            "representation": true,
+            "left_answer": false,
+            "right_answer": true
+          }
+        ]
+      },
+      "boundary": "The hard-validity abstraction does not preserve the soft goal. It remains a correct hard-validity answer."
+    }
+  },
+  "A1_C01": {
+    "records": [
+      {
+        "id": "r1",
+        "version": 1,
+        "snapshot": true,
+        "reversible": true,
+        "root": "old-success"
+      },
+      {
+        "id": "r2",
+        "version": 2,
+        "snapshot": true,
+        "reversible": true,
+        "root": "new-success"
+      },
+      {
+        "id": "r4",
+        "version": 2,
+        "snapshot": false,
+        "reversible": false,
+        "root": "non-snapshot"
+      },
+      {
+        "id": "r3",
+        "version": 2,
+        "snapshot": true,
+        "reversible": false,
+        "root": "current-failure"
+      },
+      {
+        "id": "r5",
+        "version": 2,
+        "snapshot": true,
+        "reversible": null,
+        "root": "unmeasured"
+      }
+    ]
+  },
+  "A1_C01_result": {
+    "claim": "A context-qualified top-k set can still miss a decisive counterexample. The named implication supplies the target predicate for one direct counterexample scan. A discovered counterexample refutes the universal at this declared modeled scope; a no-hit open-corpus search would not confirm it.",
+    "complete_known_current_implication": false,
+    "explicit_counterexample_query": [
+      "r3"
+    ],
+    "qualify_with_refill": [
+      "r2",
+      "r4"
+    ],
+    "question": "Every current represented snapshot is reversible?",
+    "ranked_ids": [
+      "r1",
+      "r2",
+      "r4",
+      "r3",
+      "r5"
+    ],
+    "refill_sample_implication": true,
+    "row_visits_direct_scan": 4,
+    "truncate_then_qualify": [
+      "r2"
+    ]
+  },
+  "receiving_purpose": "For the stated formal update or versioned scientific record, assess reuse of the old answer for the same named predicate on the explicitly supplied new scope. This is an S receiving task; no physical event, external authority or native deployment is inferred.",
+  "authority_facet": "UNTRIGGERED: no action-permission claim is made.",
+  "genealogy": "The original OP01/02/05/08/09/14 and graph constructions remain the shared roots. Multiple receiving destinations add neither empirical observations nor novelty counts."
+}

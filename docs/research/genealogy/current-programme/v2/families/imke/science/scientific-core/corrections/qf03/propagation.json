@@ -1,0 +1,362 @@
+{
+  "schema": "IMKE-S-QF03-propagation-v2",
+  "role": "S author proposed scientific propagation; root integrates exact corrected final core",
+  "evidence": "corrections/qf03/policy-results.json",
+  "no_change_to_native_claims": true,
+  "contracts": {
+    "original_reverse_references": [
+      "MK-C01",
+      "MK-C02",
+      "MK-C03",
+      "MK-C05",
+      "MK-C06",
+      "MK-C07",
+      "MK-C09",
+      "MK-C11"
+    ],
+    "operation": "Retain original contracts for all unaffected scientific uses and forwards. Withdraw their DSR-P08 echo-only reverse instantiations. Eleven new MK-QF03-R-* contracts supply actual source products; eight unresolved directions have no positive contract.",
+    "causal_generator": "build_accounting.py partial_result DSR-P08 reverse uses explicit independent product registry; exact block membership is overlaid after compaction."
+  },
+  "candidates": [
+    {
+      "id": "S-N01",
+      "baseline_disposition": "ADMITTED_SCOPED_MECHANISM",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Add actual supplied uniform_fast row as a rejecting example in a newly specified fixed policy language; retain the existing counterexample-acquisition construction and source/oracle limits."
+    },
+    {
+      "id": "S-N02",
+      "baseline_disposition": "ADMITTED_SCOPED_MECHANISM",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N03",
+      "baseline_disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N04",
+      "baseline_disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N05",
+      "baseline_disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N06",
+      "baseline_disposition": "ADMITTED_SCOPED_DERIVATION",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N07",
+      "baseline_disposition": "ADMITTED_SCOPED_DERIVATION",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Receive the complete two-workload policy menus: feasible action-support cover has size1 (R covers both); cost-minimal supports require size2 (R at W100, C at W10). State-informed encoding/observation remains a premise. Existing theorem, triangle and C-P02 nonworsening control stay unchanged."
+    },
+    {
+      "id": "S-N08",
+      "baseline_disposition": "ADMITTED_SCOPED_EXAMPLE",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Add the conditional perfect-workload-query result 4p-c and ordinal absence of uniform positive-cost improvement; p, full c and reliability remain independent. Keep the original entropy countercontrol and cheaper policies."
+    },
+    {
+      "id": "S-N09",
+      "baseline_disposition": "ADMITTED_SCOPED_DERIVATION",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N10",
+      "baseline_disposition": "ADMITTED_SCOPED_MECHANISM",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Add the contrasting task-relative currentness example: W100->W10 preserves routing feasibility but changes minimum-cost choice and two closure answers. No temporal observation or new real applicability evidence."
+    },
+    {
+      "id": "S-N11",
+      "baseline_disposition": "ADMITTED_SCOPED_EXAMPLE",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    },
+    {
+      "id": "S-N12",
+      "baseline_disposition": "REJECT_NEW_PROPERTY_RETAIN_CONFIGURATION",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Add actual R as a joint time/error witness where separate F/C witnesses do not suffice. This is a two-criterion application, not a new general conjunction property or irreducible lineage claim."
+    },
+    {
+      "id": "S-N13",
+      "baseline_disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Retain setup65 and normalized .02 expected-error rate before cost comparison; at W10 C costs80 versus R84 and also has fewer expected misses. Do not invent real maintenance or integration savings."
+    },
+    {
+      "id": "S-N14",
+      "baseline_disposition": "RETAIN_AS_RELATION_NOT_NEW_GENERAL_PROPERTY",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Retain explicit policy/dictionary decoder and sufficient direct table. Available mathematical decoding is shown; actual external reader/operator effectiveness remains unobserved."
+    },
+    {
+      "id": "S-N15",
+      "baseline_disposition": "EXAMINED_UNRESOLVED_STRONGER_CAPABILITY",
+      "qf03_disposition": "RETAIN_SCIENTIFIC_DISPOSITION_ADD_BOUNDED_EVIDENCE",
+      "action": "Recognize an actual finite revision component: one binary cell, two affected closures, revised choice; stronger autonomous/recursive net improvement remains examined-unresolved. Replace any absent-component stopping premise with the actual missing stronger evidence."
+    },
+    {
+      "id": "S-N16",
+      "baseline_disposition": "REJECT_UNIVERSAL_CLAIM_RETAIN_CONDITIONAL_OPPORTUNITY",
+      "qf03_disposition": "UNCHANGED_BY_QF03",
+      "action": "No scientific change from QF03; retain existing construction, adverse evidence, alternative and ceiling. QF01/QF02 may separately affect this candidate."
+    }
+  ],
+  "configurations": [
+    {
+      "id": "S-CFG01",
+      "qf03_action": "Direct six-row receiving matches the richer route; retain as sufficient configuration."
+    },
+    {
+      "id": "S-CFG02",
+      "qf03_action": "Receive actual F counterexample in the newly specified policy implication task; no new oracle acquisition."
+    },
+    {
+      "id": "S-CFG03",
+      "qf03_action": "UNCHANGED_BY_QF03; preserve existing operation and independent source mappings."
+    },
+    {
+      "id": "S-CFG04",
+      "qf03_action": "One common feasible policy versus two cost-optimal support labels; encoder must actually observe the needed workload distinction."
+    },
+    {
+      "id": "S-CFG05",
+      "qf03_action": "Receive conditional 4p-c query criterion and ordinal restriction; no chosen real inquiry without p/c/reliability."
+    },
+    {
+      "id": "S-CFG06",
+      "qf03_action": "The changed supplied workload alters closure and cost choice while feasibility remains; preservation/revalidation is question-specific."
+    },
+    {
+      "id": "S-CFG07",
+      "qf03_action": "UNCHANGED_BY_QF03; preserve existing operation and independent source mappings."
+    },
+    {
+      "id": "S-CFG08",
+      "qf03_action": "UNCHANGED_BY_QF03; preserve existing operation and independent source mappings."
+    },
+    {
+      "id": "S-CFG09",
+      "qf03_action": "UNCHANGED_BY_QF03; preserve existing operation and independent source mappings."
+    },
+    {
+      "id": "S-CFG10",
+      "qf03_action": "Add this joint policy criterion only as a bounded A2/A3 alternative; it supplies no A1 evidence role or irreducibly three-lineage claim."
+    },
+    {
+      "id": "S-CFG11",
+      "qf03_action": "Cheap direct recomputation remains sufficient; the finite maintained-context component does not prove net recursive improvement."
+    }
+  ],
+  "inquiries": [
+    {
+      "id": "SQ01",
+      "qf03_action": "Actual source policy counterexample and interpreted context received; no automatic language invention."
+    },
+    {
+      "id": "SQ02",
+      "qf03_action": "Old source validity retained through modeled workload change; actual external applicability remains separate."
+    },
+    {
+      "id": "SQ03",
+      "qf03_action": "Literal policy context/scale/finite model receives supplied values; no invented graph or lens adapter."
+    },
+    {
+      "id": "SQ04",
+      "qf03_action": "Conditional policy inquiry receives actual action costs; diagnostic conflict/repair ports remain unresolved for missing maps."
+    },
+    {
+      "id": "SQ05",
+      "qf03_action": "Actual construction R and adverse W10 C alternative received; same-information table sufficient."
+    },
+    {
+      "id": "SQ06",
+      "qf03_action": "UNCHANGED_BY_QF03; no new actual display/receiver-effect evidence."
+    },
+    {
+      "id": "SQ07",
+      "qf03_action": "One literal common-policy witness is computed; separate uniform witnesses and common optimality are distinguished."
+    },
+    {
+      "id": "SQ08",
+      "qf03_action": "Actual finite revision component supplied; stronger independent/longitudinal/net benefit evidence remains absent."
+    }
+  ],
+  "documentation_dispositions": [
+    {
+      "id": "DOC-S01",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Preserve all eleven-tradition/native lineage identities. Identify DSR-W01/W05 source inheritance and S-authored receiving separately.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-S02",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Add exact QF03 source hashes, nineteen before/after bindings, policy inputs/results and portable parent routes to correspondence.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-S03",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Describe new finite context, counterexample, policy menus and criterion-dependent revision without claiming deployed capability.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-S04",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Keep three RLGWOs/four scopes/S in L3 and same final science for B1-B3; this correction assigns no native owner.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-S05",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Preserve all nineteen withdrawn echo claims historically, all valid forwards, control and new replacement branch identities.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-S06",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Retain setup65,.2 routing,itemcosts, expected quantities and independent actual costs; conditional 4p-c is not measured saving.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-A2-ED01",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Unchanged later authorized-publication wording obligation; does not reopen A2 or delay S.",
+      "already_delivered_native": false
+    },
+    {
+      "id": "DOC-A2-ED02",
+      "status": "PREPARED_FOR_LATER_AUTHORIZED_DELIVERY",
+      "qf03_action": "Unchanged later authorized-publication historical DOC-status obligation; does not reopen A2 or delay S.",
+      "already_delivered_native": false
+    }
+  ],
+  "operative_intake": {
+    "all_inherited_traces_preserved": 128,
+    "all_S_opportunities_preserved": 16,
+    "affected_inherited_trace_ids": [
+      "INTAKE-A2:FCA-01",
+      "INTAKE-A2:FCA-02",
+      "INTAKE-A2:FCA-04",
+      "INTAKE-A2:FCA-05",
+      "INTAKE-A2:ONT-05",
+      "INTAKE-A2:MDE-03",
+      "INTAKE-A2:MDE-05",
+      "INTAKE-A2:GTS-01",
+      "INTAKE-A2:GTS-02",
+      "INTAKE-A2:GTS-05",
+      "INTAKE-A2:GTS-06",
+      "INTAKE-A2:DIA-P03",
+      "INTAKE-A2:DIA-P07",
+      "INTAKE-A2:DIA-P10",
+      "INTAKE-A2:CMP-01",
+      "INTAKE-A2:CMP-02",
+      "INTAKE-A2:CMP-03",
+      "INTAKE-A2:CMP-04",
+      "INTAKE-A2:CMP-06",
+      "INTAKE-A3:DSR-P08"
+    ],
+    "operation": "Keep each full native input contract, source claim and parent source route. Attach the exact direction delta and receiving case to the affected traces; do not substitute a summarized source or treat pair M as adoption/whole receiver qualification.",
+    "new_operative_question": "If a real consumer needs this literal policy-derived question, bind its actual carrier, criteria, parameters, observation access, actor/tool capacity, total costs and authority. Prefer direct table/current recomputation where adequate.",
+    "missing_native_bindings": [
+      "Actual consumer/actor",
+      "Actual native carrier/parameters and workload",
+      "Observation availability and reliability",
+      "Real total lifecycle cost",
+      "External action authority",
+      "Independent accepting responsibility"
+    ],
+    "S_opportunity_updates": [
+      {
+        "id": "S-N01",
+        "qf03_action": "Add actual supplied uniform_fast row as a rejecting example in a newly specified fixed policy language; retain the existing counterexample-acquisition construction and source/oracle limits."
+      },
+      {
+        "id": "S-N02",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N03",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N04",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N05",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N06",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N07",
+        "qf03_action": "Receive the complete two-workload policy menus: feasible action-support cover has size1 (R covers both); cost-minimal supports require size2 (R at W100, C at W10). State-informed encoding/observation remains a premise. Existing theorem, triangle and C-P02 nonworsening control stay unchanged."
+      },
+      {
+        "id": "S-N08",
+        "qf03_action": "Add the conditional perfect-workload-query result 4p-c and ordinal absence of uniform positive-cost improvement; p, full c and reliability remain independent. Keep the original entropy countercontrol and cheaper policies."
+      },
+      {
+        "id": "S-N09",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N10",
+        "qf03_action": "Add the contrasting task-relative currentness example: W100->W10 preserves routing feasibility but changes minimum-cost choice and two closure answers. No temporal observation or new real applicability evidence."
+      },
+      {
+        "id": "S-N11",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      },
+      {
+        "id": "S-N12",
+        "qf03_action": "Add actual R as a joint time/error witness where separate F/C witnesses do not suffice. This is a two-criterion application, not a new general conjunction property or irreducible lineage claim."
+      },
+      {
+        "id": "S-N13",
+        "qf03_action": "Retain setup65 and normalized .02 expected-error rate before cost comparison; at W10 C costs80 versus R84 and also has fewer expected misses. Do not invent real maintenance or integration savings."
+      },
+      {
+        "id": "S-N14",
+        "qf03_action": "Retain explicit policy/dictionary decoder and sufficient direct table. Available mathematical decoding is shown; actual external reader/operator effectiveness remains unobserved."
+      },
+      {
+        "id": "S-N15",
+        "qf03_action": "Recognize an actual finite revision component: one binary cell, two affected closures, revised choice; stronger autonomous/recursive net improvement remains examined-unresolved. Replace any absent-component stopping premise with the actual missing stronger evidence."
+      },
+      {
+        "id": "S-N16",
+        "qf03_action": "Preserve existing linked scientific opportunity; no QF03 alteration."
+      }
+    ],
+    "controls": "Preserve C-P02->FCA-01 nonworsening result and all nineteen A2->DSR-P08 forwards."
+  },
+  "higher_order_reconsideration": {
+    "new_scoped_combination": "A3 actual policy product -> interpreted FCA context/counterexample -> model/common policy/conditional inquiry -> versioned closure and choice update.",
+    "actual_difference": "The same input change leaves common feasibility intact but changes cost choice and two closure answers; source-independent expected costs constrain the value of learning workload.",
+    "adequate_substitution": "Direct six-row table plus two menus provides the same outputs; no ontology, graph runtime or diagnostic fault model is necessary.",
+    "minimum_lineage_claim": "No irreducibly three-lineage result; this bounded construction uses A2 and A3 with explicit S receiving choices.",
+    "novelty": "New received application relative to S v1; inherited mathematical/DSR foundations; no wider priority claim.",
+    "stopping": "Exact bounded operations and adverse discriminators suffice. External competence, query acquisition, actual total cost and longitudinal/net improvement remain separate reentries, not a new gate."
+  },
+  "public_correspondence": "Copy corrected science and source routes into corresponding proposed public edition. Preserve complete parent public trees; bind private source hashes/native locators to actual public operands. No publication.",
+  "final_receiving": "Same two existing independent scientific functions receive the same final corrected core. This lane is author preparation and cannot replace either judgment.",
+  "conditional_query_scope": "4p-c compares perfect workload information with fixed robust R on retained H={W100,W10}; for an optimal displayed-policy value interpretation both workloads must remain live, e.g.0<p<1. A trusted degenerate prior that removes a workload permits its optimal policy without inquiry and has zero information value. Commitment precedes workload revelation; source type labels remain available to all policies during processing."
+}

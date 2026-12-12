@@ -1,0 +1,720 @@
+{
+  "status": "AUTHOR_AFFECTED_CHECKS_PASS",
+  "independent_terminal_acceptance": false,
+  "checks": [
+    {
+      "id": "QF02-C01-purpose-authority-cost-do-not-bind-dependence",
+      "pass": true,
+      "before": {
+        "qualifications": [
+          "Post-construction evaluation can be formative.",
+          "A factual discrepancy does not authorize a normative objective change.",
+          "Lower use cost does not determine whole lifecycle cost."
+        ],
+        "same_generic_output_under_both_completions": true
+      },
+      "after": {
+        "same_event_union": "4/5",
+        "independent_events_union": "24/25",
+        "conclusion": "Event completions differ while purpose, authority and horizon statements remain fixed."
+      },
+      "scientific_limit": "Independent completion is an alternative model, not evidence that the actual sources are independent. No probability is required to retain a genuine qualitative restriction."
+    },
+    {
+      "id": "QF02-C02-three-unresolved-products",
+      "pass": true,
+      "before": "All three were marked material through generic k/u field substitution.",
+      "after": "Each now has an explicit missing bound operand and appropriate surviving destinations.",
+      "scientific_limit": "Unresolved is not impossibility, and low evaluator quality is not proof of statistical dependence."
+    },
+    {
+      "id": "QF02-C03-W03-root-and-unobserved-control",
+      "pass": true,
+      "before": "Intervention distinctions and rationale chronology were merely relabeled.",
+      "after": {
+        "fit": {
+          "fit_claims": [
+            {
+              "model": "model_software",
+              "observation_root": "DSR-W03/observations/0",
+              "prediction": 10,
+              "observed": 10
+            },
+            {
+              "model": "model_training",
+              "observation_root": "DSR-W03/observations/0",
+              "prediction": 10,
+              "observed": 10
+            },
+            {
+              "model": "model_software",
+              "observation_root": "DSR-W03/observations/1",
+              "prediction": 6,
+              "observed": 6
+            },
+            {
+              "model": "model_training",
+              "observation_root": "DSR-W03/observations/1",
+              "prediction": 6,
+              "observed": 6
+            }
+          ],
+          "distinct_observation_roots": 2,
+          "fit_cells": 4,
+          "intervention_contrasts": 1,
+          "unobserved_discriminator": {
+            "model_software": 6,
+            "model_training": 10,
+            "software": 1,
+            "training": 0
+          },
+          "restriction": "Different fitted models of these same rows are not independent intervention observations.",
+          "statistical_independence_of_two_rows": "NOT_ESTABLISHED_BY_ROW_COUNT"
+        },
+        "joint_intervention": {
+          "joint_after_observation": {
+            "model_software": 6,
+            "model_training": 6,
+            "observed": 6,
+            "software": 1,
+            "training": 1
+          },
+          "descriptors": [
+            {
+              "component": "software",
+              "value": 1,
+              "outcome_root": "DSR-W03/observations/1"
+            },
+            {
+              "component": "training",
+              "value": 1,
+              "outcome_root": "DSR-W03/observations/1"
+            }
+          ],
+          "component_change_labels": 2,
+          "distinct_after_outcomes": 1,
+          "restriction": "One joint before/after contrast does not become two independent intervention trials.",
+          "isolated_software_effect": "UNIDENTIFIED_BY_SUPPLIED_DIAGONAL"
+        },
+        "trace": {
+          "case_id": "DSR-W03",
+          "actual_artifact_pointer": "analytical-observations.json#/W03_underdetermination",
+          "representations": [
+            "scientific/dsr/cases.json#DSR-W03",
+            "scientific/dsr/analytical-observations.json#/W03_underdetermination"
+          ],
+          "shared_constructed_witness": "DSR-W03",
+          "independent_replication_added_by_second_representation": false,
+          "unobserved_discriminator_status": "UNOBSERVED in both representations"
+        }
+      },
+      "scientific_limit": "All three mappings consume one shared stipulated W03 witness. Row distinction does not imply statistical independence; no isolated causal effect is identified."
+    },
+    {
+      "id": "QF02-C04-source-experiment-and-overlap",
+      "pass": true,
+      "before": "Task/population/encoding labels were presented as a dependence operand.",
+      "after": {
+        "record": "VIS-P03-E01",
+        "source_id": "VIS-S10",
+        "source_url": "https://idl.cs.washington.edu/files/2010-MTurk-CHI.pdf",
+        "experiment_root": "Heer–Bostock 2010 / Experiment 1A",
+        "received_participant_count": 82,
+        "requested_responses_per_chart": 50,
+        "participation_overlap": "EXPLICITLY_REPORTED_IN_ADMITTED_RECEIPT",
+        "independent_replication_added_by_restating_E01": false,
+        "not_inferred": [
+          "Actual total response count",
+          "Unique participant count from chart responses",
+          "Participant covariance",
+          "Current encoding benefit"
+        ],
+        "restriction": "Use original participant/study units and preserve overlap; do not turn response requests or restatements into independent participants/studies."
+      },
+      "scientific_limit": "Inherited source receipt only; no participant covariance, raw-response reanalysis or current encoding effect."
+    },
+    {
+      "id": "QF02-C05-joint-positive-control",
+      "pass": true,
+      "before": "Substantive positive control existed but generic output did not carry the actual lists.",
+      "after": {
+        "joint_worlds": {
+          "aligned": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "opposed": [
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        },
+        "probabilities": {
+          "aligned": "1",
+          "opposed": "1/2"
+        },
+        "threshold": "3/4",
+        "choose_A": {
+          "aligned": true,
+          "opposed": false
+        },
+        "marginals_equal": true,
+        "probability_scope": "Declared equal finite weights; no empirical calibration."
+      },
+      "scientific_limit": "Exact stipulated joint worlds; no empirical calibration or visual-performance result."
+    },
+    {
+      "id": "QF02-C06-event-partition-and-metric-transport",
+      "pass": true,
+      "before": "Endpoint or modality phrases were treated as dependence restrictions.",
+      "after": {
+        "outcome_operation": {
+          "paired_truth_rows": [
+            {
+              "truth": 1,
+              "old_response": 0,
+              "new_response": 0,
+              "H": 0,
+              "C": 0,
+              "D": 0,
+              "E_old": 1,
+              "E_new": 1,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 0,
+              "new_response": 1,
+              "H": 0,
+              "C": 1,
+              "D": 1,
+              "E_old": 1,
+              "E_new": 0,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 1,
+              "new_response": 0,
+              "H": 1,
+              "C": 0,
+              "D": 1,
+              "E_old": 0,
+              "E_new": 1,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 1,
+              "new_response": 1,
+              "H": 0,
+              "C": 0,
+              "D": 0,
+              "E_old": 0,
+              "E_new": 0,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            }
+          ],
+          "measure_assigned_to_logical_rows": false,
+          "event_relations": [
+            "D = H disjoint-union C",
+            "E_new = E_old + H - C (indicator identity)"
+          ],
+          "any_measure_consequence": [
+            "P(D) = P(H) + P(C)",
+            "P(E_new) = P(E_old) + P(H) - P(C)"
+          ],
+          "wrong_to_right_counterexample": {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          "empirical_harm_probability": "UNKNOWN",
+          "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments"
+        },
+        "transfer_operation": {
+          "paired_truth_rows": [
+            {
+              "truth": 1,
+              "old_response": 0,
+              "new_response": 0,
+              "H": 0,
+              "C": 0,
+              "D": 0,
+              "E_old": 1,
+              "E_new": 1,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 0,
+              "new_response": 1,
+              "H": 0,
+              "C": 1,
+              "D": 1,
+              "E_old": 1,
+              "E_new": 0,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 1,
+              "new_response": 0,
+              "H": 1,
+              "C": 0,
+              "D": 1,
+              "E_old": 0,
+              "E_new": 1,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            },
+            {
+              "truth": 1,
+              "old_response": 1,
+              "new_response": 1,
+              "H": 0,
+              "C": 0,
+              "D": 0,
+              "E_old": 0,
+              "E_new": 0,
+              "change_partition": true,
+              "disjoint": true,
+              "error_balance": true
+            }
+          ],
+          "measure_assigned_to_logical_rows": false,
+          "event_relations": [
+            "D = H disjoint-union C",
+            "E_new = E_old + H - C (indicator identity)"
+          ],
+          "any_measure_consequence": [
+            "P(D) = P(H) + P(C)",
+            "P(E_new) = P(E_old) + P(H) - P(C)"
+          ],
+          "wrong_to_right_counterexample": {
+            "truth": 1,
+            "old_response": 0,
+            "new_response": 1,
+            "H": 0,
+            "C": 1,
+            "D": 1,
+            "E_old": 1,
+            "E_new": 0,
+            "change_partition": true,
+            "disjoint": true,
+            "error_balance": true
+          },
+          "empirical_harm_probability": "UNKNOWN",
+          "shared_witness": "VIS-X03; VIS-P07/P10 are not two independent experiments",
+          "transport_operation": {
+            "source_event": "D=any change",
+            "proposed_target_event": "H=introduced error",
+            "identity_valid": false,
+            "target_receiving_effect": "Require truth-sensitive paired score before transporting a confidence/risk summary."
+          }
+        }
+      },
+      "scientific_limit": "Four logically possible rows receive no arbitrary uniform probability. Both properties share VIS-X03; event algebra constrains a measure if subsequently supplied."
+    },
+    {
+      "id": "QF02-C07-view-overlap-not-new-evidence",
+      "pass": true,
+      "before": "Selected view state was named without a row/root or filtering operation.",
+      "after": {
+        "raw": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          },
+          {
+            "id": "c",
+            "runtime": 2.0,
+            "outcome": "failure"
+          }
+        ],
+        "filter": "runtime < 1",
+        "selected_ids": [
+          "a",
+          "b"
+        ],
+        "view_plus_source_occurrences": [
+          "a",
+          "b",
+          "a",
+          "b",
+          "c"
+        ],
+        "description_occurrences": 5,
+        "source_row_roots": [
+          "a",
+          "b",
+          "c"
+        ],
+        "selected_failure_rate": "0",
+        "whole_table_failure_rate": "1/3",
+        "restriction": "Selected rows share the source row identities. A selected zero-failure statement is conditional on the filter and is not independent corroboration of a whole-table zero-failure statement.",
+        "probability_scope": "Exact descriptive fractions on the three stipulated rows; independent sampling not asserted."
+      },
+      "scientific_limit": "Descriptive ratios on existing finite rows, not calibrated uncertainty or independent samples."
+    },
+    {
+      "id": "QF02-C08-common-source-qualitative-control",
+      "pass": true,
+      "before": "Existing qualitative control is substantive.",
+      "after": {
+        "input_observation_type": "Agreement of practice accounts",
+        "admissible_rival": "Common source may explain agreement",
+        "independent_confirmation_from_agreement_alone": "UNSUPPORTED",
+        "conditional_operation": {
+          "known_shared_root": "Group derivative accounts under that root before corroboration.",
+          "origin_unknown": "Preserve common-source completion; do not assume independent errors.",
+          "different_known_roots": "Still require an appropriate error/dependence model if numerical combination is claimed."
+        },
+        "numeric_calibration_required_for_this_restriction": false,
+        "actual_new_practice_observation": "NONE"
+      },
+      "scientific_limit": "No invented common root is asserted as observed. An admissible common-source completion blocks an unqualified independence claim; different roots alone are still insufficient."
+    },
+    {
+      "id": "QF02-C09-selection-conditioned-evidence",
+      "pass": true,
+      "before": "Success-selection/evaluator configuration was merely a field name.",
+      "after": {
+        "episode_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09",
+          "e10",
+          "e11",
+          "e12"
+        ],
+        "selection": "S(i) iff A(i)=1",
+        "selected_ids": [
+          "e01",
+          "e02",
+          "e03",
+          "e04",
+          "e05",
+          "e06",
+          "e07",
+          "e08",
+          "e09"
+        ],
+        "P_A": "3/4",
+        "P_S": "3/4",
+        "P_A_and_S": "3/4",
+        "independence_product": "9/16",
+        "P_A_given_S": "1",
+        "A_and_selection_independent": false,
+        "measure_scope": "Uniform descriptive measure over existing twelve stipulated S rows, not sampled deployment confidence.",
+        "receiving_restriction": "Do not treat success-selection as an independent test of the same selected success."
+      },
+      "scientific_limit": "This is a new receiving calculation on preserved S-IK-X01 rows, not a new empirical memory experiment. A new held-out test could add information."
+    },
+    {
+      "id": "QF02-C10-workplace-root-units",
+      "pass": true,
+      "before": "Sampling dimensions were not operationally received.",
+      "after": {
+        "study_root": "KM-S20",
+        "doi": "10.1093/qje/qjae044",
+        "title": "Generative AI at Work",
+        "received_workers": 5172,
+        "units": [
+          "inherited study",
+          "worker",
+          "chat",
+          "assistance/outage condition"
+        ],
+        "raw_worker_chat_map": "NOT_RECEIVED",
+        "new_studies_added_by_A3_and_S_restatements": 0,
+        "restriction": "Keep summaries at one study root and repeated chats within their actual worker/study scope; neither distinct summaries nor repeated chats automatically establish independent replication.",
+        "numeric_intracluster_error_model": "UNKNOWN",
+        "outage_selection_caution": "Final preferred estimate about 15% productivity improvement at one software firm; highest-skill quality slight loss. Outage estimates noisy and potentially selected by chat type. Earlier 14% working-paper estimate is not mixed. No autonomous-agent or IMKE efficacy inference."
+      },
+      "scientific_limit": "Worker-level dependence and missing outage outcomes remain unknown; no .8 workplace confidence is assigned."
+    },
+    {
+      "id": "QF02-C11-conditional-error-positive-control",
+      "pass": true,
+      "before": "Valid event distinction existed but the generic product ended at a lifecycle policy statement.",
+      "after": {
+        "source_scenario": "moderate_change_low_error",
+        "P_change": "1/5",
+        "P_error_given_change": "1/5",
+        "P_error_and_change": "1/25",
+        "P_error_given_no_change": "0 (independent model premise)",
+        "P_error": "1/25",
+        "conditional_product_requires_independence": false,
+        "costs": {
+          "cache_numerical_error": "3",
+          "checked": "4",
+          "fresh": "6"
+        },
+        "cache_if_q_equals_one": "11",
+        "generalization_if_unchanged_can_err": "P(E)=P(C)P(E|C)+(1-P(C))P(E|not C)",
+        "restriction": "Version change and numerical error are different events; q cannot be silently set to one or treated as an unconditional independent error probability."
+      },
+      "scientific_limit": "p*q is a conditional identity, not unconditional independence. Without unchanged-correct, the other total-probability term is required."
+    },
+    {
+      "id": "QF02-C12-CW06-alternate-native-branch",
+      "pass": true,
+      "before": "Lifecycle horizon and costs were falsely presented as event dependence.",
+      "after": {
+        "response_vectors": [
+          {
+            "response_root": "R17",
+            "response_sha256": "af78721dc24a2c70e0bfe615a118cc38144b7882cf6e16e6bd284a71a1b59866",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4802
+          },
+          {
+            "response_root": "R29",
+            "response_sha256": "0d4f8e8297c7566ac57fd65ae19a09e7750599ea61a24aa4ca085b5087f95dd7",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 4921
+          },
+          {
+            "response_root": "R43",
+            "response_sha256": "b3cbd48092eb520621a1b0833f9e0e777a954653136f6c019ccedb31876363cd",
+            "criterion_ids": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F",
+              "G",
+              "H"
+            ],
+            "criteria_satisfied": 8,
+            "input_bytes": 5908
+          }
+        ],
+        "distinct_response_occurrences": 3,
+        "criterion_judgments": 24,
+        "shared_roots": [
+          "common predeclared oracle",
+          "same 17 content atoms",
+          "shared platform/model family"
+        ],
+        "one_occurrence_per_format": true,
+        "conditionally_independent_errors": "NOT_ESTABLISHED",
+        "perfectly_correlated_errors": "NOT_ESTABLISHED",
+        "general_format_effect": "UNIDENTIFIED_BY_THIS_DESIGN",
+        "restriction": "Do not convert twenty-four criterion judgments into twenty-four independent receiver trials; retain three response occurrences and all existing design ceilings.",
+        "independent_reassessment_of_original_scoring": "NOT_PERFORMED"
+      },
+      "scientific_limit": "Existing observations retained; no fresh trial, rescoring, model independence, population equivalence or generalized format effect."
+    },
+    {
+      "id": "QF02-C13-DB15-to-DSRP05-independent-positive-control",
+      "pass": true,
+      "before": "Existing forward material control supplied actual source event and probability.",
+      "after": {
+        "same_event_answer": "4/5",
+        "invalid_independent_copy_answer": "24/25",
+        "direction": "A1:DB-15 -> A3:DSR-P05",
+        "retained": true
+      },
+      "scientific_limit": "The source event probability is stipulated. The direction remains material even though purpose/timing -> DB-15 is unresolved."
+    },
+    {
+      "id": "QF02-C14-complete-causal-population",
+      "pass": true,
+      "before": {
+        "material": 16,
+        "selection": "Exact reviewed causal population"
+      },
+      "after": {
+        "A3:DSR-P03": "material",
+        "A3:DSR-P05": "examined_unresolved",
+        "A3:DSR-P06": "material",
+        "A3:DSR-P09": "material",
+        "A3:VIS-P03": "material",
+        "A3:VIS-P06": "material",
+        "A3:VIS-P07": "material",
+        "A3:VIS-P10": "material",
+        "A3:VIS-P12": "material",
+        "A3:KM-P07": "material",
+        "A3:KM-P10": "examined_unresolved",
+        "A3:KM-P11": "material",
+        "A3:KM-P12": "material",
+        "A3:KM-P14": "examined_unresolved",
+        "A3:C-P01": "material",
+        "A3:C-P03": "material"
+      },
+      "scientific_limit": "Counts reconcile authored decisions; they do not establish scientific correctness or independent acceptance."
+    },
+    {
+      "id": "QF02-C16-constructive-overlap-and-selection",
+      "pass": true,
+      "before": "The source view has zero selected failures; overlapping descriptions were not previously joined at this repaired receiving interface.",
+      "after": {
+        "id": "S-QF02-X01",
+        "source_rows": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          },
+          {
+            "id": "c",
+            "runtime": 2.0,
+            "outcome": "failure"
+          }
+        ],
+        "selected_rows": [
+          {
+            "id": "a",
+            "runtime": 0.4,
+            "outcome": "success"
+          },
+          {
+            "id": "b",
+            "runtime": 0.5,
+            "outcome": "success"
+          }
+        ],
+        "two_receiving_questions": {
+          "selected_runtime_lt_1_failure_fraction": "0",
+          "full_source_failure_fraction": "1/3"
+        },
+        "combined_description_fraction": "1/5",
+        "root_grouped_fraction": "1/3",
+        "direct_source_fraction": "1/3",
+        "composition": "Receive source-to-view row map; retain selection predicate in the claim; combine overlapping descriptions by original row identity; choose the declared population before forming a descriptive fraction.",
+        "removal_controls": {
+          "without_row_identity": "Combining view and source occurrences yields 1/5 instead of 1/3 for the full-source task.",
+          "without_population_condition": "The selected zero-failure statement is falsely generalized beyond runtime<1.",
+          "without_source_access": "Deduplicating a,b alone cannot recover missing c; full-source rate remains unknown unless missing outcomes are supplied.",
+          "without_claimed_combination": "No DB-15 operation is required merely to retain a view."
+        },
+        "independent_premises": [
+          "Literal row identities and source completeness.",
+          "Declared population and filter meanings.",
+          "No inference of independent sampling from distinct row IDs."
+        ],
+        "cheap_alternative": "Read the original three-row table directly: same 1/3, no extra view/lineage infrastructure.",
+        "scientific_newness": {
+          "inherited_foundation": "Selection, overlap, provenance and descriptive counting are inherited.",
+          "useful_scoped_composition": "Yes: it distinguishes population conditioning from repeated-description counting on the already admitted view.",
+          "relative_to_IMPLEMENTAUDIT": "New explicit receiving operation and 1/5-versus-1/3 joined example; S-IK-X01 already subsumes the generic mechanism.",
+          "wider_novelty": "Not claimed; no novel property or three-lineage necessity."
+        },
+        "resources": "Three source rows, two selected rows and their join inspected. All preparation, mapping, review, maintenance and owner costs remain outside those row counts; no measured net saving."
+      },
+      "scientific_limit": "Two-lineage bounded composition and direct-table alternative, not a new general probability law or empirical rate estimate."
+    },
+    {
+      "id": "QF02-C15-affected-only-generator-replay",
+      "pass": true,
+      "before": {
+        "pairs": 1680,
+        "directions": 3360,
+        "blocks": 133,
+        "statuses": {
+          "material": 2675,
+          "examined_unresolved": 678,
+          "bounded_no_material": 7
+        },
+        "same_status_both_directions": 1220,
+        "different_status_both_directions": 460,
+        "selection_is_author_judgment_not_mechanical_discovery": true,
+        "all_inputs_retained": true,
+        "terminal_independent_review": false
+      },
+      "after": {
+        "pairs": 1680,
+        "directions": 3360,
+        "blocks": 133,
+        "statuses": {
+          "material": 2672,
+          "examined_unresolved": 681,
+          "bounded_no_material": 7
+        },
+        "same_status_both_directions": 1217,
+        "different_status_both_directions": 463,
+        "selection_is_author_judgment_not_mechanical_discovery": true,
+        "all_inputs_retained": true,
+        "terminal_independent_review": false
+      },
+      "scientific_limit": "Mechanical localization check: exactly sixteen receiving contracts change, three statuses change, sixteen opposites remain identical; scientific validity comes from individual receiving arguments."
+    }
+  ],
+  "program_sha256": "13ef8d6c0c63dc8c99b4fa0149756cb15eea711e10397e17e5b9d41842d1f897",
+  "operands_sha256": "493d28f0fc8d44d0fc703b323d6a9dc05297b4d1021e8d72b8e89a340362a345",
+  "new_empirical_trials": 0,
+  "constituent_suite_reruns": 0,
+  "scope": "QF02 actual receiving and counterexamples only"
+}

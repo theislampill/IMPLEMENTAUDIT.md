@@ -1,0 +1,39 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "checked_at_utc": "2026-12-07T08:15:26.733031+00:00",
+  "qualitative_hashes": {
+    "qualitative-packet-inputs.json": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+    "qualitative-packet-results.json": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+    "qualitative_packet.py": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151",
+    "QUALITATIVE-PACKET-DISPOSITIONS.json": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df"
+  },
+  "context_hashes": {
+    "INPUTS.json": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796",
+    "RESULTS.json": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+    "receiving.py": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549",
+    "DIRECTIONAL-DISPOSITIONS.json": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+    "REPORT.md": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f"
+  },
+  "checks": {
+    "qualitative_OP14_receipt_hash_and_exact_value": true,
+    "qualitative_7_native_nodes_2_native_root_kinds": true,
+    "qualitative_actual_count_collision_and_count_task_control": true,
+    "qualitative_actual_consumer_matches_declared_answers": true,
+    "qualitative_absent_dictionary_retains_IDs_unknown_kinds": true,
+    "qualitative_source_ownership_all4_forward": true,
+    "qualitative_no_full_path_or_empirical_independence_claim": true,
+    "context_all6_native_source_hashes_exact": true,
+    "context_C01_C02_exact_native_values": true,
+    "context_all11_source_bindings_and_owned_values_exact": true,
+    "context_full_rows_same_view_not_ID_only": true,
+    "context_nonempty_distinct_Boolean_and_evidence_carriers": true,
+    "context_literal_unknown_not_new_observation": true,
+    "context_status_refinement_not_unavailable_Boolean_resolution": true,
+    "context_refill_improvement_preserved": true,
+    "context_reverse_criterion_is_explicit_native_A2": true,
+    "context_three_reverse_stops_retained": true
+  },
+  "all_selected_checks_pass": true,
+  "source_binding_errors": [],
+  "scope": "Exact source/role and selected scientific-boundary checks, not mirrored all arithmetic or native suite rerun."
+}

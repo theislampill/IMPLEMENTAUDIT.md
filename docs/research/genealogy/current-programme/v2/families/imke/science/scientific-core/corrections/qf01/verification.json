@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "role": "AUTHOR_AFFECTED_CHECKS_ONLY_NOT_INDEPENDENT_SCIENTIFIC_ACCEPTANCE",
+  "summary": {
+    "causal_blocks": 504,
+    "causal_initial_U_directions": 3533,
+    "new_material_directions": 74,
+    "new_material_beyond_demonstrated_15": 59,
+    "remaining_U_directions": 3459,
+    "blocks_with_at_least_one_recovered_direction": 36,
+    "preexisting_M_supplemented_without_recounting": 9,
+    "A2_producer_records": 45,
+    "inventory_records": 80,
+    "finite_factorization_receivings_checked": 95,
+    "distinct_H_pi_q_tables_checked": 49,
+    "opposite_status_counts": {
+      "examined_unresolved": 67,
+      "material": 7
+    },
+    "preserved_existing_information_model_M_directions": 331,
+    "corrected_information_model_M_directions": 405,
+    "corrected_information_model_U_directions": 3459,
+    "not_a_population_target": true
+  },
+  "checks": [
+    "Exact 504 old U blocks and 3533 unique members received",
+    "All 15 demonstrated directions have actual material receiving records",
+    "Each additional delta was unresolved in v1 and has exact native source values, carrier, operation and consequence",
+    "Finite factorization conclusions recomputed from received literal H/pi/q tables only; no original constituent solver or benchmark rerun",
+    "Each opposite has a separate existing contract or explicit bounded nonpromotion reason",
+    "Every baseline material information/model direction preserved; supplements do not inflate status count",
+    "Source/target full native bodies and exact file hashes retained",
+    "All residual members acknowledge available producers and identify receiver-specific unestablished bindings"
+  ],
+  "source_baseline_core_manifest_sha256": "see root verified package receipt",
+  "limitations": [
+    "Structural/arithmetic checking is author preparation only.",
+    "No external reality, measured utility, algorithm-wide guarantee, general RCA convergence, safety/authority or independent acceptance is inferred."
+  ]
+}

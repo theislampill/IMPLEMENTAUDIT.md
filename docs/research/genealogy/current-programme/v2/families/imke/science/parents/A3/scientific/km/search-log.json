@@ -1,0 +1,1104 @@
+{
+  "schema_version": "1.0",
+  "method": "Two web search engines, primary publisher/author/university routes, bounded full-text and indexed-primary reading, backward/forward controversy tracing and current 2026 frontier check. Initial branch map saved before external search. The source register is the claim-access authority; discovery hits alone do not establish a source was read.",
+  "timestamp_precision": "Date-level only; exact call times not captured.",
+  "records": [
+    {
+      "id": "km-search-01",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "Walsh Ungson 1991 Organizational Memory pdf university"
+        },
+        {
+          "q": "Nonaka 1994 A Dynamic Theory of Organizational Knowledge Creation pdf"
+        },
+        {
+          "q": "Tsoukas 2003 do we really understand tacit knowledge pdf Gourlay 2006"
+        }
+      ],
+      "source_reported_routes": [],
+      "result_refs": [
+        "https://journals.aom.org/doi/10.5465/AMR.1991.4278992",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "turn588157540news48"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-02",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "\"Bridging Epistemologies\" \"Cook\" \"Brown\" pdf"
+        },
+        {
+          "q": "\"Conceptualizing Knowledge Creation\" Gourlay full text pdf Kingston"
+        },
+        {
+          "q": "\"Tacit Knowledge and Knowledge Conversion\" Nonaka von Krogh 2009 pdf"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-03",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "\"Bridging Epistemologies\" filetype:pdf -site:researchgate.net -site:scribd.com"
+        },
+        {
+          "q": "\"Do we really understand tacit knowledge\" Tsoukas filetype:pdf"
+        },
+        {
+          "q": "\"Nonaka\" \"von Krogh\" \"635\" \"pdf\" 2009"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-04",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "Cohen Levinthal 1990 Absorptive Capacity A New Perspective on Learning and Innovation pdf university"
+        },
+        {
+          "q": "Szulanski 1996 Exploring internal stickiness impediments transfer best practice firm pdf"
+        },
+        {
+          "q": "Markus 2001 Toward a theory of knowledge reuse types knowledge reuse situations factors reuse success pdf"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-05",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "\"Markus\" \"Toward a Theory of Knowledge Reuse\" site:edu pdf"
+        },
+        {
+          "q": "\"Wegner\" \"Transactive Memory\" \"1987\" pdf"
+        },
+        {
+          "q": "\"Organizational Learning and Communities-of-Practice\" Brown Duguid 1991 pdf"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-06",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "Hargadon Sutton 1997 Technology Brokering Innovation Product Development Firm pdf"
+        },
+        {
+          "q": "James March 1991 Exploration Exploitation Organizational Learning pdf"
+        },
+        {
+          "q": "Hansen Nohria Tierney 1999 What’s Your Strategy for Managing Knowledge pdf Harvard"
+        }
+      ],
+      "source_reported_routes": [],
+      "result_refs": [
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "https://pubmed.ncbi.nlm.nih.gov/10387767/",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "https://pubmed.ncbi.nlm.nih.gov/10387767/",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "turn256257785youtube44",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "turn256257785academia48",
+        "[private retrieval locator omitted; no public mapping in retained source register]"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-07",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "\"Conceptualizing knowledge creation\" Gourlay \"pdf\" -site:researchgate.net -site:scispace.com -site:academia.edu"
+        },
+        {
+          "q": "\"Cook Brown 1999\" \"pdf\" \"knowledge\""
+        },
+        {
+          "q": "\"Nonaka von Krogh 2009\" filetype:pdf -site:scribd.com -site:researchgate.net -site:scispace.com"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-08",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "2025 2026 agent memory benchmark negative transfer long term memory continual learning LLM agents empirical arxiv",
+          "recency": 730
+        },
+        {
+          "q": "Generative AI at Work 2025 qjae044 15 percent customer support skill learning",
+          "recency": 730
+        },
+        {
+          "q": "2025 2026 organizational knowledge artificial intelligence tacit knowledge experiment learning displacement",
+          "recency": 730
+        }
+      ],
+      "source_reported_routes": [],
+      "result_refs": [
+        "turn303221786academia9",
+        "turn303221786academia10",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-09",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "Michael Polanyi tacit knowing 1962 Reviews Modern Physics 34 601 616 pdf"
+        },
+        {
+          "q": "de Holan Phillips 2004 Remembrance of Things Past dynamics organizational forgetting pdf"
+        },
+        {
+          "q": "Tsang Zahra 2008 organizational unlearning critique pdf"
+        }
+      ],
+      "source_reported_routes": [],
+      "result_refs": [
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "https://experts.umn.edu/en/publications/organizational-unlearning/",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "turn582694930youtube43",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-10",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "\"Walsh\" \"Ungson\" \"Organizational Memory\" \"Acquisition\" \"retention\" full text"
+        },
+        {
+          "q": "\"Transactive memory\" Wegner 1986 185 208 pdf"
+        },
+        {
+          "q": "\"Toward a Theory of Knowledge Reuse\" \"Markus\" \"pdf\" Berkeley"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-11",
+      "date": "2026-12-06",
+      "recorded_call": [
+        {
+          "q": "Carlile 2002 pragmatic view knowledge boundaries boundary objects pdf"
+        },
+        {
+          "q": "Argyris 1976 single loop double loop learning theory of action pdf"
+        },
+        {
+          "q": "Hargadon Sutton technology brokering 1997 filetype:pdf site:edu"
+        }
+      ],
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-12",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "system2_search_query": [
+          {
+            "q": "Argyris 1976 \"Single-Loop and Double-Loop\" pdf"
+          },
+          {
+            "q": "Hargadon Sutton 1997 \"Technology Brokering\" \"storage\" \"retrieval\" pdf"
+          },
+          {
+            "q": "Polanyi \"Tacit Knowing\" \"1962\" \"subsidiary\""
+          },
+          {
+            "q": "Wegner Transactive Memory 1987 1986 Springer 185 208"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system2"
+    },
+    {
+      "id": "km-search-13",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "system1_search_query": [
+          {
+            "q": "\"Single-Loop and Double-Loop Models\" \"governing\""
+          },
+          {
+            "q": "\"Single-Loop and Double-Loop Models\" \"norms\""
+          },
+          {
+            "q": "\"Multi-Agent Transactive Memory\" \"2606.19911\""
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [],
+      "result_refs": [
+        "turn208369071academia7",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf",
+        "https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]",
+        "[private retrieval locator omitted; no public mapping in retained source register]"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-14",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "system1_search_query": [
+          {
+            "q": "\"Technology Brokering and Innovation\" \"learning\" \"storage\" \"1997\" site:andrewhargadon.com"
+          },
+          {
+            "q": "\"Technology Brokering and Innovation\" \"METHOD\" \"interviews\""
+          },
+          {
+            "q": "\"Technology Brokering and Innovation\" \"recombining\" \"limitations\""
+          }
+        ],
+        "open": [
+          {
+            "ref_id": "https://arxiv.org/abs/2606.19911v3"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://arxiv.org/abs/2606.19911v3\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-search-15",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "system1_search_query": [
+          {
+            "q": "site:faculty.uml.edu/rinnis/ \"Tacit Knowing\" \"subsidiary\" \"integration\""
+          },
+          {
+            "q": "site:gradebuddy.com/doc/2596956/ \"shared work\" \"novices\""
+          },
+          {
+            "q": "site:experts.umn.edu \"Organizational unlearning\" \"1435\""
+          },
+          {
+            "q": "site:dtg.sites.fas.harvard.edu/DANWEGNER/ \"Transactive Memory in Close Relationships\""
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch.",
+      "search_engine": "system1"
+    },
+    {
+      "id": "km-open-01",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://skat.ihmc.us/rid%3D1255442505000_1811726224_21686/OrganizationalMemory-Walsh.pdf"
+          },
+          {
+            "ref_id": "https://www.uky.edu/~gmswan3/575/Nonaka_1994.pdf"
+          },
+          {
+            "ref_id": "https://mba.eci.ufmg.br/downloads/dowereally.pdf"
+          },
+          {
+            "ref_id": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x"
+          }
+        ]
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://skat.ihmc.us/rid%3D1255442505000_1811726224_21686/OrganizationalMemory-Walsh.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.uky.edu/~gmswan3/575/Nonaka_1994.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://mba.eci.ufmg.br/downloads/dowereally.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-02",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://eprints.kingston.ac.uk/id/eprint/339/1/Gourlay-S-339.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://us.sagepub.com/sites/default/files/upm-binaries/9926_039585Ch03.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"http://mba.eci.ufmg.br/downloads/dowereally.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.uky.edu/~gmswan3/575/Nonaka_1994.pdf\",\"lineno\":190})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-03",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"[private retrieval locator omitted; no public mapping in retained source register]\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.htsoukas.com/publications/\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://pubsonline.informs.org/doi/epdf/10.1287/orsc.1080.0412\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://us.sagepub.com/sites/default/files/upm-assets/9926_book_item_9926.pdf\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-04",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "click({\"ref_id\":\"https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x\",\"id\":7})",
+        "find({\"ref_id\":\"https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge\",\"pattern\":\"Do we really\"})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-05",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20%281996%29.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.edegan.com/pdfs/Cohen%20Levinthal%20%281990%29%20-%20Absorptive%20Capacity.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.jmis-web.org/articles/667\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://scholar.harvard.edu/files/dwegner/files/wegnererberraymond1991.pdf\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-06",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://www.academia.edu/2988194/Conceptualizing_knowledge_creation_A_critique_of_Nonakas_theory_\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.academia.edu/22157210/Bridging_Epistemologies_The_Generative_Dance_Between_Organizational_Knowledge_and_Organizational_Knowing\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://joelchan.me/INST801-FA22%20Readings/Brown_Duguid_1991_Organizational%20Learning%20and%20Communities-of-Practice.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf\",\"lineno\":null})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-07",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://aclanthology.org/2026.acl-long.27/\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://arxiv.org/abs/2604.27003\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://journals.sagepub.com/doi/full/10.1177/14761270251408580\",\"lineno\":null})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-08",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://skat.ihmc.us/rid%3D1255442507078_541262709_21688/Org%20Memory%20article%20-Walsh.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner%20Transactive%20Memory.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://faculty.uml.edu/rinnis/45.301%20Ways%20of%20Knowing/Tacit%20Knowing.htm\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://warwick.ac.uk/fac/soc/wbs/conf/olkc/archive/olk4/papers/deholan.pdf\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-open-09",
+      "date": "2026-12-06",
+      "recorded_call": null,
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://andrewhargadon.com/writing/\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20%28Carlile%29.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.library.hbs.edu/working-knowledge/whats-your-strategy-for-managing-knowledge\",\"lineno\":null})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-10",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "find": [
+          {
+            "ref_id": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x",
+            "pattern": "conversion"
+          },
+          {
+            "ref_id": "https://www.academia.edu/22157210/Bridging_Epistemologies_The_Generative_Dance_Between_Organizational_Knowledge_and_Organizational_Knowing",
+            "pattern": "flute"
+          },
+          {
+            "ref_id": "https://joelchan.me/INST801-FA22%20Readings/Brown_Duguid_1991_Organizational%20Learning%20and%20Communities-of-Practice.pdf",
+            "pattern": "Orr"
+          },
+          {
+            "ref_id": "https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf",
+            "pattern": "Limitations"
+          },
+          {
+            "ref_id": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "pattern": "outage"
+          },
+          {
+            "ref_id": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+            "pattern": "Method"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "find({\"ref_id\":\"https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x\",\"pattern\":\"conversion\"})",
+        "find({\"ref_id\":\"https://www.academia.edu/22157210/Bridging_Epistemologies_The_Generative_Dance_Between_Organizational_Knowledge_and_Organizational_Knowing\",\"pattern\":\"flute\"})",
+        "find({\"ref_id\":\"https://joelchan.me/INST801-FA22%20Readings/Brown_Duguid_1991_Organizational%20Learning%20and%20Communities-of-Practice.pdf\",\"pattern\":\"Orr\"})",
+        "find({\"ref_id\":\"https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf\",\"pattern\":\"Limitations\"})",
+        "find({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"pattern\":\"outage\"})",
+        "find({\"ref_id\":\"https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf\",\"pattern\":\"Method\"})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-11",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x",
+            "lineno": 18
+          },
+          {
+            "ref_id": "https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf",
+            "lineno": 750
+          },
+          {
+            "ref_id": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+            "lineno": 330
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x\",\"lineno\":18})",
+        "open({\"ref_id\":\"https://josephmahoney.web.illinois.edu/BADM504_Fall%202019/Szulanski%20(1996).pdf\",\"lineno\":750})",
+        "open({\"ref_id\":\"https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf\",\"lineno\":330})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-12",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "click": [
+          {
+            "ref_id": "[private retrieval locator omitted; no public mapping in retained source register]",
+            "id": 25
+          }
+        ],
+        "open": [
+          {
+            "ref_id": "https://www.polanyisociety.org/Duke/Duke2.pdf"
+          },
+          {
+            "ref_id": "https://aclanthology.org/2026.acl-long.27.pdf"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2604.27003v1"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://www.polanyisociety.org/Duke/Duke2.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://aclanthology.org/2026.acl-long.27.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://arxiv.org/html/2604.27003v1\",\"lineno\":null})",
+        "click({\"ref_id\":\"[private retrieval locator omitted; no public mapping in retained source register]\",\"id\":25})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-13",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf"
+          },
+          {
+            "ref_id": "https://polanyisociety.org/primary-resources-the-structure-of-consciousness/"
+          },
+          {
+            "ref_id": "https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge"
+          },
+          {
+            "ref_id": "https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://mail.tku.edu.tw/myday/teaching/992/SMS/S/992SMS_T5_Paper_20110521_Single-Loop%20and%20Double-Loop%20Models%20in%20Research%20on%20Decision%20Making.pdf\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://polanyisociety.org/primary-resources-the-structure-of-consciousness/\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-14",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "find": [
+          {
+            "ref_id": "https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf",
+            "pattern": "Organizational"
+          },
+          {
+            "ref_id": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+            "pattern": "DISCUSSION"
+          },
+          {
+            "ref_id": "https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting",
+            "pattern": "Cuban"
+          },
+          {
+            "ref_id": "https://aclanthology.org/2026.acl-long.27.pdf",
+            "pattern": "Limitations"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2604.27003v1",
+            "pattern": "Limitations"
+          },
+          {
+            "ref_id": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "pattern": "Identification"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "find({\"ref_id\":\"https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf\",\"pattern\":\"Organizational\"})",
+        "find({\"ref_id\":\"https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf\",\"pattern\":\"DISCUSSION\"})",
+        "find({\"ref_id\":\"https://www.academia.edu/20886276/Remembrance_of_Things_Past_The_Dynamics_of_Organizational_Forgetting\",\"pattern\":\"Cuban\"})",
+        "find({\"ref_id\":\"https://aclanthology.org/2026.acl-long.27.pdf\",\"pattern\":\"Limitations\"})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2604.27003v1\",\"pattern\":\"Limitations\"})",
+        "find({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"pattern\":\"Identification\"})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-15",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "find": [
+          {
+            "ref_id": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "pattern": "difference-in-differences"
+          },
+          {
+            "ref_id": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "pattern": "random"
+          },
+          {
+            "ref_id": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+            "pattern": "Concluding"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2604.27003v1",
+            "pattern": "gpt"
+          },
+          {
+            "ref_id": "https://aclanthology.org/2026.acl-long.27.pdf",
+            "pattern": "EHRAgent"
+          }
+        ],
+        "open": [
+          {
+            "ref_id": "https://aclanthology.org/2026.acl-long.27.pdf",
+            "lineno": 620
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://aclanthology.org/2026.acl-long.27.pdf\",\"lineno\":620})",
+        "find({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"pattern\":\"difference-in-differences\"})",
+        "find({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"pattern\":\"random\"})",
+        "find({\"ref_id\":\"https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf\",\"pattern\":\"Concluding\"})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2604.27003v1\",\"pattern\":\"gpt\"})",
+        "find({\"ref_id\":\"https://aclanthology.org/2026.acl-long.27.pdf\",\"pattern\":\"EHRAgent\"})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-16",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "screenshot": [
+          {
+            "ref_id": "https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf",
+            "pageno": 11
+          },
+          {
+            "ref_id": "https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf",
+            "pageno": 12
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-17",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://arxiv.org/abs/2606.19911"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3"
+          },
+          {
+            "ref_id": "https://gradebuddy.com/doc/2596956/types-of-knowledge-reuse-situations-and-factors-in-reuse-success/"
+          },
+          {
+            "ref_id": "https://www.studeersnel.nl/en-gb/document/manchester-academy-high-school/literature-in-english/hargadon-and-sutton-1997-technology-brokering-and-innovation-in-a-product-development-firm-asq/113220650"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://arxiv.org/abs/2606.19911\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://gradebuddy.com/doc/2596956/types-of-knowledge-reuse-situations-and-factors-in-reuse-success/\",\"lineno\":null})",
+        "open({\"ref_id\":\"https://www.studeersnel.nl/en-gb/document/manchester-academy-high-school/literature-in-english/hargadon-and-sutton-1997-technology-brokering-and-innovation-in-a-product-development-firm-asq/113220650\",\"lineno\":null})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-18",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "click": [
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "id": 13
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "id": 12
+          }
+        ],
+        "find": [
+          {
+            "ref_id": "https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf",
+            "pattern": "Storage (step"
+          },
+          {
+            "ref_id": "https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge",
+            "pattern": "conversion"
+          },
+          {
+            "ref_id": "https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x",
+            "pattern": "non-reflectional"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "click({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"id\":13})",
+        "click({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"id\":12})",
+        "find({\"ref_id\":\"https://andrewhargadon.com/wp-content/uploads/2013/03/technology-brokering-and-innovation.pdf\",\"pattern\":\"Storage (step\"})",
+        "find({\"ref_id\":\"https://www.academia.edu/81204355/Do_we_really_understand_tacit_knowledge\",\"pattern\":\"conversion\"})",
+        "find({\"ref_id\":\"https://onlinelibrary.wiley.com/doi/10.1111/j.1467-6486.2006.00637.x\",\"pattern\":\"non-reflectional\"})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-19",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "find": [
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "pattern": "Wegner"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "pattern": "Limitations"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "pattern": "producer"
+          },
+          {
+            "ref_id": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+            "pattern": "Conclusions"
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2604.27003v1",
+            "pattern": "Qwen"
+          }
+        ],
+        "open": [
+          {
+            "ref_id": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+            "lineno": 783
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf\",\"lineno\":783})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"pattern\":\"Wegner\"})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"pattern\":\"Limitations\"})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"pattern\":\"producer\"})",
+        "find({\"ref_id\":\"https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf\",\"pattern\":\"Conclusions\"})",
+        "find({\"ref_id\":\"https://arxiv.org/html/2604.27003v1\",\"pattern\":\"Qwen\"})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-20",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf",
+            "lineno": 430
+          },
+          {
+            "ref_id": "https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf",
+            "lineno": 940
+          },
+          {
+            "ref_id": "https://academic.oup.com/qje/article/140/2/889/7990658",
+            "lineno": 160
+          },
+          {
+            "ref_id": "https://arxiv.org/html/2606.19911v3",
+            "lineno": 65
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://hiveresearchlab.org/wp-content/uploads/2013/12/march_1991_exploration_and_exploitation_in_organizational_learning.pdf\",\"lineno\":430})",
+        "open({\"ref_id\":\"https://www.edegan.com/pdfs/Cohen%20Levinthal%20(1990)%20-%20Absorptive%20Capacity.pdf\",\"lineno\":940})",
+        "open({\"ref_id\":\"https://academic.oup.com/qje/article/140/2/889/7990658\",\"lineno\":160})",
+        "open({\"ref_id\":\"https://arxiv.org/html/2606.19911v3\",\"lineno\":65})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-21",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "system2_search_query": [
+          {
+            "q": "\"Transactive memory in close relationships\" \"10.1037/0022-3514.61.6.923\""
+          }
+        ],
+        "open": [
+          {
+            "ref_id": "https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf",
+            "lineno": 810
+          }
+        ],
+        "response_length": "short"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://people.bu.edu/carlile/docs/Pragmatic%20View%20of%20Knowledge%20(Carlile).pdf\",\"lineno\":810})"
+      ],
+      "error_present": false,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    },
+    {
+      "id": "km-read-22",
+      "date": "2026-12-06",
+      "recorded_call": {
+        "open": [
+          {
+            "ref_id": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf"
+          }
+        ],
+        "find": [
+          {
+            "ref_id": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf",
+            "pattern": "Shared Work Practitioners"
+          },
+          {
+            "ref_id": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf",
+            "pattern": "repurposing"
+          },
+          {
+            "ref_id": "https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf",
+            "pattern": "Limitations"
+          }
+        ],
+        "response_length": "long"
+      },
+      "source_reported_routes": [
+        "open({\"ref_id\":\"https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf\",\"lineno\":null})",
+        "find({\"ref_id\":\"https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf\",\"pattern\":\"Shared Work Practitioners\"})",
+        "find({\"ref_id\":\"https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf\",\"pattern\":\"repurposing\"})",
+        "find({\"ref_id\":\"https://secure.tutorsglobe.com/Atten_files/1449_560678_1_01-MarkusKnowledgeReuse.pdf\",\"pattern\":\"Limitations\"})"
+      ],
+      "error_present": true,
+      "outcome_note": "Actual stored call/result metadata; substantive receipt and claim use are recorded per source. Error presence may coexist with successful results from the same batch."
+    }
+  ],
+  "additional_access_attempts": [
+    {
+      "route": "Direct urllib download of Kingston Gourlay deposit",
+      "outcome": "HTTP403",
+      "claim_effect": "No full deposit receipt; later primary manuscript transcription used."
+    },
+    {
+      "route": "Direct urllib Sage Cook–Brown reprint",
+      "outcome": "HTTP403",
+      "claim_effect": "No full reprint receipt; later original article transcription used."
+    },
+    {
+      "route": "Direct urllib UFMG Tsoukas draft",
+      "outcome": "HTTP404",
+      "claim_effect": "No full original URL receipt; later matching draft transcription used."
+    },
+    {
+      "route": "Walsh screenshot pages4–7 and Hargadon screenshot pages11–12",
+      "outcome": "Tool returned text placeholders without inspectable image data",
+      "claim_effect": "Not counted as image/page reading."
+    },
+    {
+      "route": "Root recovered Markus original PDF and selected Walsh p81",
+      "outcome": "Markus personally inspected by KM investigator via km-read-22; Walsh p81 received as parent contribution with named reader",
+      "claim_effect": "No inaccessible status carried forward for Markus."
+    }
+  ],
+  "rejected_routes_policy": "No authentication/access-control bypass or unauthorized source distribution; secondary pages were used only to locate originals, except clearly identified transcriptions of primary material."
+}

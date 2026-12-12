@@ -1,0 +1,81 @@
+{
+  "schema": "IMKE-S-author-receiving-v3",
+  "branches": [
+    {
+      "branch": "information_models",
+      "manifest_path": "studies/information_models/HANDOFF-MANIFEST.json",
+      "sha256": "d36447e77d6700cf0ec7ab028699b0df4f449fe739bfe36d26cd118d1fe438c9",
+      "role": "CURRENT_V3_INTEGRATED_S_AUTHOR_BRANCH"
+    },
+    {
+      "branch": "information_knowledge",
+      "manifest_path": "studies/information_knowledge/BRANCH-MANIFEST.json",
+      "sha256": "a667317248a9622a302f47f4b2ed3370479641a5ae40a1f7036297b1ac061309",
+      "role": "S_AUTHOR_SUPPORT_NOT_INDEPENDENT_REVIEW"
+    },
+    {
+      "branch": "models_knowledge",
+      "manifest_path": "studies/models_knowledge/HANDOFF-MANIFEST.json",
+      "sha256": "81d3485152a22016cb55ded77dbe8c88417c50119712167d7fb59cfb4d4d9313",
+      "role": "S_AUTHOR_SUPPORT_NOT_INDEPENDENT_REVIEW"
+    }
+  ],
+  "focused_author_lanes": [
+    {
+      "finding": "QF01",
+      "manifest": "corrections/qf01/ARTIFACT-MANIFEST.json",
+      "sha256": "5dd9c7097f16f069a99faddac275352bac4b9a53df5a7f9b9c3c8929b0ccc5e6",
+      "current_v3_scope": "Accepted scientific delta preserved; residual causal mechanism corrected."
+    },
+    {
+      "finding": "QF02",
+      "manifest": "corrections/qf02/QF02-LANE-MANIFEST.json",
+      "sha256": "5adbf79186c00f61bc57e5d2a496f54ce9434f0dda7fd7b981538148323668af"
+    },
+    {
+      "finding": "QF03",
+      "manifest": "corrections/qf03/HANDOFF-MANIFEST.json",
+      "sha256": "df03a80bb57cf626cd069338220bdb5f62046e8b9a848276674a6b42ffdc8e66"
+    }
+  ],
+  "root_initial_map": "studies/root/INITIAL-BRANCH-MAP.md",
+  "prior_independent_findings": "corrections/JUDGMENT-PRESERVATION.json",
+  "independent_review": false,
+  "independent_review_state": "FINAL_CORRECTED_V3_PENDING_SAME_TWO_EXISTING_FUNCTIONS_TERMINAL_JUDGMENTS",
+  "root_direction_additions_preserved": 31,
+  "current_v2_initial_map_rule": "Preserve actual existing adversary v1 map/exposure; no new independent context or retroactive blind map is created.",
+  "preparation_criticism": "Three author-support critics inspected selected root mechanisms; their concrete corrections are recorded separately and confer no terminal acceptance.",
+  "final_author_receiving_lanes": [
+    {
+      "lane": "native",
+      "manifest": "corrections/v3/native/MANIFEST.json",
+      "sha256": "a8972b55b4ad42aad4b881214b36f8788c1266578382846637d74f4136b7f817",
+      "role": "AUTHOR_SUPPORT_NOT_INDEPENDENT_TERMINAL_FUNCTION"
+    },
+    {
+      "lane": "currentness",
+      "manifest": "corrections/v3/currentness/ARTIFACT-MANIFEST.json",
+      "sha256": "0fc12c9b95ce811687d0e091225a07c10708030d50d78b649822c9ec2364d0c2",
+      "role": "AUTHOR_SUPPORT_NOT_INDEPENDENT_TERMINAL_FUNCTION"
+    },
+    {
+      "lane": "currentness_extension",
+      "manifest": "corrections/v3/currentness_extension/MANIFEST.json",
+      "sha256": "06ea5900a0043673fd9a03eda2f667e8ac8f072e4e5ac5c6c0f40b25a7f994f0",
+      "role": "AUTHOR_SUPPORT_NOT_INDEPENDENT_TERMINAL_FUNCTION"
+    },
+    {
+      "lane": "residual_audit",
+      "manifest": "corrections/v3/residual_audit/MANIFEST.json",
+      "sha256": "958ba7f50c60d9864e68db43bccb006eccb5537e1d760d9b3fab4a52a3b6ca75",
+      "role": "AUTHOR_SUPPORT_NOT_INDEPENDENT_TERMINAL_FUNCTION"
+    },
+    {
+      "lane": "context_view",
+      "manifest": "corrections/v3/context_view/MANIFEST.json",
+      "sha256": "566ba171c8da23b166ad09b3fdc47b83dfc9a5283317fd0b2270518e4bcd44cb",
+      "role": "AUTHOR_SUPPORT_NOT_INDEPENDENT_TERMINAL_FUNCTION"
+    }
+  ],
+  "current_v3_independence": "Same two D terminal contexts retain all v1/v2 exposure histories. New nonauthor preparation context has its own fixed pre-exposure map and gives no terminal acceptance."
+}

@@ -1,0 +1,3277 @@
+{
+  "scope": "11 outward VIS-P09–DSR and3 outward VIS-P09–C;8 directly implicated DSR reverses;3 VIS-P09 internal incident relations. No general relation campaign.",
+  "baseline_subject": "A3-L3-author-v2",
+  "rows": [
+    {
+      "id": "VIS-P09__TO__C-P01",
+      "normalized_index_v2": 1024,
+      "detail_locator": "scientific/composite/composite-relations.json#/pairs/19/slots/1",
+      "before": {
+        "id": "VIS-P09__TO__C-P01",
+        "source": "VIS-P09",
+        "target": "C-P01",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "operation_or_rationale": "supply a way for the specified receiver to inspect the conditions used in adaptation",
+        "source_output": "Accessible exploration and qualified understanding",
+        "receiving_inputs": [
+          "source claim, rationale, evidence and scope",
+          "receiving task and changed premises",
+          "available primitives and skills",
+          "criterion and sufficient alternative"
+        ],
+        "guard": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "discriminator": null,
+        "source_ids": [
+          "C-S01",
+          "C-S03",
+          "C-S04",
+          "C-S05",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REUSE",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/19/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P09",
+        "target": "C-P01",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "source_output": "Accessible exploration and qualified understanding",
+        "receiving_operation": "supply a way for the specified receiver to inspect the conditions used in adaptation",
+        "consequence": "The target operation gains the stated operand, constraint, alternative or counterexample; its whole proposition remains separately assessable",
+        "guards": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "witness_scope": "C-W01–C-W04 instantiate selected mechanisms, not every edge; literature support is inherited only at the endpoint's stated scope"
+      },
+      "disposition": "CONTRACT_LEVEL_OCCURRENCE_CLARIFICATION",
+      "reason": "The original conditional partial interface is defensible. Clarify proposed-operation receipt versus realized availability so that the shared guard cannot be read as fabricating actual use.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__C-P02",
+      "normalized_index_v2": 1025,
+      "detail_locator": "scientific/composite/composite-relations.json#/pairs/56/slots/1",
+      "before": {
+        "id": "VIS-P09__TO__C-P02",
+        "source": "VIS-P09",
+        "target": "C-P02",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "operation_or_rationale": "make the candidate inferential operation available to that reader",
+        "source_output": "Accessible relations and exploration",
+        "receiving_inputs": [
+          "task and decision consequence",
+          "observations and current abstraction",
+          "reader modality and inference operations",
+          "alternative representations and candidate actions"
+        ],
+        "guard": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "discriminator": null,
+        "source_ids": [
+          "C-S01",
+          "C-S02",
+          "C-S03",
+          "C-S04",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REPRESENTATION",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/56/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P09",
+        "target": "C-P02",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "source_output": "Accessible relations and exploration",
+        "receiving_operation": "make the candidate inferential operation available to that reader",
+        "consequence": "The target operation gains the stated operand, constraint, alternative or counterexample; its whole proposition remains separately assessable",
+        "guards": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "witness_scope": "C-W01–C-W04 instantiate selected mechanisms, not every edge; literature support is inherited only at the endpoint's stated scope"
+      },
+      "disposition": "CONTRACT_LEVEL_OCCURRENCE_CLARIFICATION",
+      "reason": "The original conditional partial interface is defensible. Clarify proposed-operation receipt versus realized availability so that the shared guard cannot be read as fabricating actual use.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__C-P03",
+      "normalized_index_v2": 1026,
+      "detail_locator": "scientific/composite/composite-relations.json#/pairs/93/slots/1",
+      "before": {
+        "id": "VIS-P09__TO__C-P03",
+        "source": "VIS-P09",
+        "target": "C-P03",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "operation_or_rationale": "identify a receiver cost or capability that a renewal choice must account for",
+        "source_output": "Accessible exploration and limits",
+        "receiving_inputs": [
+          "existing claim and versioned experience",
+          "new outcome or drift evidence",
+          "reuse horizon and receiving demand",
+          "creation, inquiry, use and maintenance costs",
+          "sufficient alternative and constraints"
+        ],
+        "guard": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "discriminator": null,
+        "source_ids": [
+          "C-S02",
+          "C-S04",
+          "C-S05",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "C-PROFILE-ECONOMY",
+          "C-PROFILE-EPISODE",
+          "C-PROFILE-REUSE",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/composite/composite-relations.json#/pairs/93/slots/1",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "source": "VIS-P09",
+        "target": "C-P03",
+        "assessment_origin": "EXPLICIT_AUTHOR_SEMANTIC_EXAMINATION",
+        "context": "A versioned design-and-use or renewal episode meeting the named properties' activation conditions; the concrete receiving operation below defines the narrower shared question",
+        "profiles": "Intersection of both endpoint profiles; joint feasibility must be checked separately",
+        "reverse": "Separate slot in this pair; no reversal inferred",
+        "evidence_basis": "Endpoint property/source registers plus the identified analytical mechanism; no new causal empirical effect is inferred from this edge",
+        "authority": "No permission, implementation obligation or truth certification",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "CONDITIONAL_PARTIAL_INPUT_OR_REFINEMENT",
+        "source_output": "Accessible exploration and limits",
+        "receiving_operation": "identify a receiver cost or capability that a renewal choice must account for",
+        "consequence": "The target operation gains the stated operand, constraint, alternative or counterexample; its whole proposition remains separately assessable",
+        "guards": [
+          "Source output exists with its stated evidence ceiling",
+          "The specific receiving operation is active and uses this operand",
+          "Shared identities, meanings and time/context are compatible",
+          "Cost can defeat adoption even when the informational contribution exists"
+        ],
+        "independent_premises": [
+          "Target's remaining inputs and assumptions",
+          "Truth of any underlying data or source claim",
+          "Actual receiver capability and outcome when an empirical effect is asserted",
+          "Appropriate comparator and total burden"
+        ],
+        "witness_scope": "C-W01–C-W04 instantiate selected mechanisms, not every edge; literature support is inherited only at the endpoint's stated scope"
+      },
+      "disposition": "CONTRACT_LEVEL_OCCURRENCE_CLARIFICATION",
+      "reason": "The original conditional partial interface is defensible. Clarify proposed-operation receipt versus realized availability so that the shared guard cannot be read as fabricating actual use.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P01",
+      "normalized_index_v2": 1027,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/17",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P01",
+        "source": "VIS-P09",
+        "target": "DSR-P01",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Use observed required-reader capability or its failure as a fitness outcome for that reader task.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "PurposeContext",
+            "fields": [
+              "purpose",
+              "affected parties",
+              "task",
+              "environment",
+              "constraint priorities"
+            ]
+          },
+          {
+            "type": "OutcomeComparison",
+            "fields": [
+              "candidate",
+              "baseline",
+              "outcome vector",
+              "uncertainty",
+              "total cost"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q01",
+          "required": [
+            {
+              "type": "PurposeContext",
+              "fields": [
+                "purpose",
+                "affected parties",
+                "task",
+                "environment",
+                "constraint priorities"
+              ]
+            },
+            {
+              "type": "OutcomeComparison",
+              "fields": [
+                "candidate",
+                "baseline",
+                "outcome vector",
+                "uncertainty",
+                "total cost"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S17",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P01",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/17",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-01-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P01",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P01",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/0",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/0/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "PurposeContext",
+            "fields": [
+              "purpose",
+              "affected parties",
+              "task",
+              "environment",
+              "constraint priorities"
+            ]
+          },
+          {
+            "type": "OutcomeComparison",
+            "fields": [
+              "candidate",
+              "baseline",
+              "outcome vector",
+              "uncertainty",
+              "total cost"
+            ]
+          }
+        ],
+        "rule_binding": "Use observed required-reader capability or its failure as a fitness outcome for that reader task.",
+        "rationale": "Use observed required-reader capability or its failure as a fitness outcome for that reader task.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Context-relative artifact fitness with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q01",
+          "required": [
+            {
+              "type": "PurposeContext",
+              "fields": [
+                "purpose",
+                "affected parties",
+                "task",
+                "environment",
+                "constraint priorities"
+              ]
+            },
+            {
+              "type": "OutcomeComparison",
+              "fields": [
+                "candidate",
+                "baseline",
+                "outcome vector",
+                "uncertainty",
+                "total cost"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q01",
+          "criterion_alignment": "Use observed required-reader capability or its failure as a fitness outcome for that reader task."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P01",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A defensible fitness specification is not evidence that an artifact meets it. The worked counterexamples establish non-entailment within stated models, not measured deployment performance.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-01-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "EVIDENCE_OPERAND_BINDING",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P02",
+      "normalized_index_v2": 1028,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/41",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P02",
+        "source": "VIS-P09",
+        "target": "DSR-P02",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "A reader's inability to inspect a required alternative reveals an omitted stakeholder/task need.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "Frame",
+            "fields": [
+              "need",
+              "stakeholders",
+              "assumptions",
+              "objective",
+              "scope"
+            ]
+          },
+          {
+            "type": "ConstructiveFeedback",
+            "fields": [
+              "candidate consequence",
+              "surprise",
+              "contradiction",
+              "source"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q02",
+          "required": [
+            {
+              "type": "Frame",
+              "fields": [
+                "need",
+                "stakeholders",
+                "assumptions",
+                "objective",
+                "scope"
+              ]
+            },
+            {
+              "type": "ConstructiveFeedback",
+              "fields": [
+                "candidate consequence",
+                "surprise",
+                "contradiction",
+                "source"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S02",
+          "DSR-S03",
+          "DSR-S04",
+          "DSR-S16",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P02",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/41",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-02-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P02",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P02",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/1",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/1/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "Frame",
+            "fields": [
+              "need",
+              "stakeholders",
+              "assumptions",
+              "objective",
+              "scope"
+            ]
+          },
+          {
+            "type": "ConstructiveFeedback",
+            "fields": [
+              "candidate consequence",
+              "surprise",
+              "contradiction",
+              "source"
+            ]
+          }
+        ],
+        "rule_binding": "A reader's inability to inspect a required alternative reveals an omitted stakeholder/task need.",
+        "rationale": "A reader's inability to inspect a required alternative reveals an omitted stakeholder/task need.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Accountable problem–solution co-evolution with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q02",
+          "required": [
+            {
+              "type": "Frame",
+              "fields": [
+                "need",
+                "stakeholders",
+                "assumptions",
+                "objective",
+                "scope"
+              ]
+            },
+            {
+              "type": "ConstructiveFeedback",
+              "fields": [
+                "candidate consequence",
+                "surprise",
+                "contradiction",
+                "source"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q02",
+          "criterion_alignment": "A reader's inability to inspect a required alternative reveals an omitted stakeholder/task need."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P02",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S04",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Process evidence supports possible discovery through reframing. It does not establish that requiring an iterative ritual improves all designers or that every task is wicked.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-02-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "EVIDENCE_OPERAND_BINDING",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P03",
+      "normalized_index_v2": 1029,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/65",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P03",
+        "source": "VIS-P09",
+        "target": "DSR-P03",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Keep observed accessible operations distinct from syntax, nominal compliance or universal reader ability.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ClaimSet",
+            "fields": [
+              "utility",
+              "mechanism",
+              "method efficacy",
+              "transfer",
+              "novelty"
+            ]
+          },
+          {
+            "type": "EvidenceAndRivals",
+            "fields": [
+              "observations",
+              "design",
+              "alternative causal accounts",
+              "scope"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q03",
+          "required": [
+            {
+              "type": "ClaimSet",
+              "fields": [
+                "utility",
+                "mechanism",
+                "method efficacy",
+                "transfer",
+                "novelty"
+              ]
+            },
+            {
+              "type": "EvidenceAndRivals",
+              "fields": [
+                "observations",
+                "design",
+                "alternative causal accounts",
+                "scope"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S08",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P03",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/65",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-03-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P03",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P03",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/2",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/2/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ClaimSet",
+            "fields": [
+              "utility",
+              "mechanism",
+              "method efficacy",
+              "transfer",
+              "novelty"
+            ]
+          },
+          {
+            "type": "EvidenceAndRivals",
+            "fields": [
+              "observations",
+              "design",
+              "alternative causal accounts",
+              "scope"
+            ]
+          }
+        ],
+        "rule_binding": "Keep observed accessible operations distinct from syntax, nominal compliance or universal reader ability.",
+        "rationale": "Keep observed accessible operations distinct from syntax, nominal compliance or universal reader ability.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Separation of artifact, mechanism and knowledge claims with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q03",
+          "required": [
+            {
+              "type": "ClaimSet",
+              "fields": [
+                "utility",
+                "mechanism",
+                "method efficacy",
+                "transfer",
+                "novelty"
+              ]
+            },
+            {
+              "type": "EvidenceAndRivals",
+              "fields": [
+                "observations",
+                "design",
+                "alternative causal accounts",
+                "scope"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q03",
+          "criterion_alignment": "Keep observed accessible operations distinct from syntax, nominal compliance or universal reader ability."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P03",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S05",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "This is an inference boundary and research-design device. It does not by itself choose a philosophical definition of truth or supply a causal identification method.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-03-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "EVIDENCE_OPERAND_BINDING",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P04",
+      "normalized_index_v2": 1030,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/89",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P04",
+        "source": "VIS-P09",
+        "target": "DSR-P04",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Accessible inspection can make the rule's qualifications available, while actual practical skill remains separate.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "SourceDesignKnowledge",
+            "fields": [
+              "goal",
+              "intervention",
+              "mechanism",
+              "context",
+              "evidence",
+              "limits"
+            ]
+          },
+          {
+            "type": "ReceiverSituation",
+            "fields": [
+              "task differences",
+              "available skills",
+              "controllable variables",
+              "resources"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q04",
+          "required": [
+            {
+              "type": "SourceDesignKnowledge",
+              "fields": [
+                "goal",
+                "intervention",
+                "mechanism",
+                "context",
+                "evidence",
+                "limits"
+              ]
+            },
+            {
+              "type": "ReceiverSituation",
+              "fields": [
+                "task differences",
+                "available skills",
+                "controllable variables",
+                "resources"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S03",
+          "DSR-S08",
+          "DSR-S10",
+          "DSR-S15",
+          "DSR-S17",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P04",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/89",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-04-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P04",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P04",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/3",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/3/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "SourceDesignKnowledge",
+            "fields": [
+              "goal",
+              "intervention",
+              "mechanism",
+              "context",
+              "evidence",
+              "limits"
+            ]
+          },
+          {
+            "type": "ReceiverSituation",
+            "fields": [
+              "task differences",
+              "available skills",
+              "controllable variables",
+              "resources"
+            ]
+          }
+        ],
+        "rule_binding": "Accessible inspection can make the rule's qualifications available, while actual practical skill remains separate.",
+        "rationale": "Accessible inspection can make the rule's qualifications available, while actual practical skill remains separate.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Conditional design knowledge and contextual adaptation with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q04",
+          "required": [
+            {
+              "type": "SourceDesignKnowledge",
+              "fields": [
+                "goal",
+                "intervention",
+                "mechanism",
+                "context",
+                "evidence",
+                "limits"
+              ]
+            },
+            {
+              "type": "ReceiverSituation",
+              "fields": [
+                "task differences",
+                "available skills",
+                "controllable variables",
+                "resources"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q04",
+          "criterion_alignment": "Accessible inspection can make the rule's qualifications available, while actual practical skill remains separate."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P04",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S17",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Conditional adaptation is an analytical reconstruction. It is not proof that transfer has occurred in human, model or autonomous-agent settings.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-04-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_STATUS_CLARIFY_STANDALONE_CANDIDATE_REQUIREMENT_BINDING",
+      "reason": "The original operation was already a conditional partial input. A bounded preparation critic identified an optional standalone-reading ambiguity in the generic output/guard. The root author explicitly typed the proposed operation or requirement, retained the operation and status, and excluded current occurrence/benefit. Complete final before/after fields are in record-changes.json.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false,
+      "initial_contributor_disposition": {
+        "disposition": "RETAIN_SUBSTANTIVE_FIELDS",
+        "reason": "Conditional inspection of a design rule's qualifications is a partial operation, with practical skill explicitly separate. No observed improvement is asserted. The proposed output contract is enough to keep a new instance at candidate status."
+      }
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P05",
+      "normalized_index_v2": 1031,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/113",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P05",
+        "source": "VIS-P09",
+        "target": "DSR-P05",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Required accessible operations identify the participant, tools and outcome needed for the episode.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "EvaluationQuestion",
+            "fields": [
+              "claim",
+              "bearer",
+              "criterion",
+              "comparator",
+              "uncertainty",
+              "risk"
+            ]
+          },
+          {
+            "type": "ResourcesAndContext",
+            "fields": [
+              "setting availability",
+              "participants",
+              "cost",
+              "timing"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q05",
+          "required": [
+            {
+              "type": "EvaluationQuestion",
+              "fields": [
+                "claim",
+                "bearer",
+                "criterion",
+                "comparator",
+                "uncertainty",
+                "risk"
+              ]
+            },
+            {
+              "type": "ResourcesAndContext",
+              "fields": [
+                "setting availability",
+                "participants",
+                "cost",
+                "timing"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S09",
+          "DSR-S10",
+          "DSR-S11",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P05",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/113",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-05-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P05",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P05",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/4",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/4/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "EvaluationQuestion",
+            "fields": [
+              "claim",
+              "bearer",
+              "criterion",
+              "comparator",
+              "uncertainty",
+              "risk"
+            ]
+          },
+          {
+            "type": "ResourcesAndContext",
+            "fields": [
+              "setting availability",
+              "participants",
+              "cost",
+              "timing"
+            ]
+          }
+        ],
+        "rule_binding": "Required accessible operations identify the participant, tools and outcome needed for the episode.",
+        "rationale": "Required accessible operations identify the participant, tools and outcome needed for the episode.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Question- and risk-matched evaluation episodes with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q05",
+          "required": [
+            {
+              "type": "EvaluationQuestion",
+              "fields": [
+                "claim",
+                "bearer",
+                "criterion",
+                "comparator",
+                "uncertainty",
+                "risk"
+              ]
+            },
+            {
+              "type": "ResourcesAndContext",
+              "fields": [
+                "setting availability",
+                "participants",
+                "cost",
+                "timing"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q05",
+          "criterion_alignment": "Required accessible operations identify the participant, tools and outcome needed for the episode."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P05",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S11",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Framework-guided choice is a defensible method proposal, not a guarantee of rigor or method efficacy. An author's constructed episode is not independent evaluation.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-05-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_STATUS_CLARIFY_STANDALONE_CANDIDATE_REQUIREMENT_BINDING",
+      "reason": "The original operation was already a conditional partial input. A bounded preparation critic identified an optional standalone-reading ambiguity in the generic output/guard. The root author explicitly typed the proposed operation or requirement, retained the operation and status, and excluded current occurrence/benefit. Complete final before/after fields are in record-changes.json.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false,
+      "initial_contributor_disposition": {
+        "disposition": "RETAIN_SUBSTANTIVE_FIELDS",
+        "reason": "Required operations specify evaluation participants/tools/outcomes. This is a design input, not a claimed observed result. The common output contract keeps actual accessibility open."
+      }
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P06",
+      "normalized_index_v2": 1032,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/137",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P06",
+        "source": "VIS-P09",
+        "target": "DSR-P06",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Accessible operations can enable actual participation and reveal who was excluded from the intervention.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "SituatedEnsemble",
+            "fields": [
+              "artifact versions",
+              "participant roles",
+              "practice",
+              "interventions",
+              "feedback"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q06",
+          "required": [
+            {
+              "type": "SituatedEnsemble",
+              "fields": [
+                "artifact versions",
+                "participant roles",
+                "practice",
+                "interventions",
+                "feedback"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S06",
+          "DSR-S10",
+          "DSR-S16",
+          "DSR-S17",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P06",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/137",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-06-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P06",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P06",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/5",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/5/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "SituatedEnsemble",
+            "fields": [
+              "artifact versions",
+              "participant roles",
+              "practice",
+              "interventions",
+              "feedback"
+            ]
+          }
+        ],
+        "rule_binding": "Accessible operations can enable actual participation and reveal who was excluded from the intervention.",
+        "rationale": "Accessible operations can enable actual participation and reveal who was excluded from the intervention.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Situated reciprocal shaping with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q06",
+          "required": [
+            {
+              "type": "SituatedEnsemble",
+              "fields": [
+                "artifact versions",
+                "participant roles",
+                "practice",
+                "interventions",
+                "feedback"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q06",
+          "criterion_alignment": "Accessible operations can enable actual participation and reveal who was excluded from the intervention."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P06",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S10",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No organizational intervention was conducted in this commission. The claim is a conditional methodological opportunity grounded in original accounts.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-06-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "PARTICIPATION_CLAIM_NARROWING",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P07",
+      "normalized_index_v2": 1033,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/161",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P07",
+        "source": "VIS-P09",
+        "target": "DSR-P07",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "A newly supported accessible operation can provide a material capability delta, not automatic originality.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "PriorKnowledgeComparison",
+            "fields": [
+              "known problem",
+              "known solution",
+              "search boundary",
+              "candidate change",
+              "unresolved prior art"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q07",
+          "required": [
+            {
+              "type": "PriorKnowledgeComparison",
+              "fields": [
+                "known problem",
+                "known solution",
+                "search boundary",
+                "candidate change",
+                "unresolved prior art"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S04",
+          "DSR-S12",
+          "DSR-S15",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P07",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/161",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-07-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P07",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P07",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/6",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/6/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "PriorKnowledgeComparison",
+            "fields": [
+              "known problem",
+              "known solution",
+              "search boundary",
+              "candidate change",
+              "unresolved prior art"
+            ]
+          }
+        ],
+        "rule_binding": "A newly supported accessible operation can provide a material capability delta, not automatic originality.",
+        "rationale": "A newly supported accessible operation can provide a material capability delta, not automatic originality.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Knowledge-relative contribution and exaptation with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q07",
+          "required": [
+            {
+              "type": "PriorKnowledgeComparison",
+              "fields": [
+                "known problem",
+                "known solution",
+                "search boundary",
+                "candidate change",
+                "unresolved prior art"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q07",
+          "criterion_alignment": "A newly supported accessible operation can provide a material capability delta, not automatic originality."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P07",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S12",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Classification is an interpretive, search-bounded argument; this study establishes no world-first mechanism. The examples below are analytical constructions using known ideas.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-07-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "CAPABILITY_DELTA_CLAIM_NARROWING",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P08",
+      "normalized_index_v2": 1034,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/185",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P08",
+        "source": "VIS-P09",
+        "target": "DSR-P08",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Receive a supported accessible operation as a component whose reader conditions must be preserved.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ConstructionSpace",
+            "fields": [
+              "available principles",
+              "interfaces",
+              "constraints",
+              "known alternatives"
+            ]
+          },
+          {
+            "type": "SearchFeedback",
+            "fields": [
+              "failure",
+              "comparison",
+              "remaining uncertainty",
+              "budget"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q08",
+          "required": [
+            {
+              "type": "ConstructionSpace",
+              "fields": [
+                "available principles",
+                "interfaces",
+                "constraints",
+                "known alternatives"
+              ]
+            },
+            {
+              "type": "SearchFeedback",
+              "fields": [
+                "failure",
+                "comparison",
+                "remaining uncertainty",
+                "budget"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S04",
+          "DSR-S06",
+          "DSR-S09",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P08",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/185",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-08-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P08",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P08",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/7",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/7/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ConstructionSpace",
+            "fields": [
+              "available principles",
+              "interfaces",
+              "constraints",
+              "known alternatives"
+            ]
+          },
+          {
+            "type": "SearchFeedback",
+            "fields": [
+              "failure",
+              "comparison",
+              "remaining uncertainty",
+              "budget"
+            ]
+          }
+        ],
+        "rule_binding": "Receive a supported accessible operation as a component whose reader conditions must be preserved.",
+        "rationale": "Receive a supported accessible operation as a component whose reader conditions must be preserved.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded constructive search and recombination with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q08",
+          "required": [
+            {
+              "type": "ConstructionSpace",
+              "fields": [
+                "available principles",
+                "interfaces",
+                "constraints",
+                "known alternatives"
+              ]
+            },
+            {
+              "type": "SearchFeedback",
+              "fields": [
+                "failure",
+                "comparison",
+                "remaining uncertainty",
+                "budget"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q08",
+          "criterion_alignment": "Receive a supported accessible operation as a component whose reader conditions must be preserved."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P08",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A finite constructed model can establish an available combination and its model-relative advantage. It cannot demonstrate broad design competence or guaranteed discovery.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-08-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "SOURCE_SUPPORT_VS_TARGET_CANDIDATE",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P09",
+      "normalized_index_v2": 1035,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/209",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P09",
+        "source": "VIS-P09",
+        "target": "DSR-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "Observed accessible inspection supplies a receiver capability needed for reconstructibility, without ensuring truth.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "ActualResearchTrace",
+            "fields": [
+              "choices",
+              "versions",
+              "evidence",
+              "failures",
+              "access limits",
+              "retrospective reconstructions"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q09",
+          "required": [
+            {
+              "type": "ActualResearchTrace",
+              "fields": [
+                "choices",
+                "versions",
+                "evidence",
+                "failures",
+                "access limits",
+                "retrospective reconstructions"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S09",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P09",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/209",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-09-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P09",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/8",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/8/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "ActualResearchTrace",
+            "fields": [
+              "choices",
+              "versions",
+              "evidence",
+              "failures",
+              "access limits",
+              "retrospective reconstructions"
+            ]
+          }
+        ],
+        "rule_binding": "Observed accessible inspection supplies a receiver capability needed for reconstructibility, without ensuring truth.",
+        "rationale": "Observed accessible inspection supplies a receiver capability needed for reconstructibility, without ensuring truth.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Proportionate rationale transparency with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q09",
+          "required": [
+            {
+              "type": "ActualResearchTrace",
+              "fields": [
+                "choices",
+                "versions",
+                "evidence",
+                "failures",
+                "access limits",
+                "retrospective reconstructions"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q09",
+          "criterion_alignment": "Observed accessible inspection supplies a receiver capability needed for reconstructibility, without ensuring truth."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P09",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S18",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Reconstructibility supports inspection; it does not certify a claim's validity or eliminate dependence between authors and evaluators. The transparency commentary does not establish a measured causal benefit.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-09-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RECOVERY_OCCURRENCE_VS_PARTIAL_OPERATION",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P10",
+      "normalized_index_v2": 1036,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/233",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P10",
+        "source": "VIS-P09",
+        "target": "DSR-P10",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "V09",
+        "operation_or_rationale": "An unmet required-reader operation prevents declaring a cheap but inaccessible solution sufficient.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "InquiryPortfolio",
+            "fields": [
+              "questions",
+              "decision effects",
+              "study options",
+              "cost bounds",
+              "mandatory constraints",
+              "existing evidence"
+            ]
+          }
+        ],
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q10",
+          "required": [
+            {
+              "type": "InquiryPortfolio",
+              "fields": [
+                "questions",
+                "decision effects",
+                "study options",
+                "cost bounds",
+                "mandatory constraints",
+                "existing evidence"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S11",
+          "DSR-S18",
+          "DSR-S19",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P10",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/233",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-10-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P10",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "V09",
+        "pair": [
+          "DSR-P10",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/9",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/9/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "InquiryPortfolio",
+            "fields": [
+              "questions",
+              "decision effects",
+              "study options",
+              "cost bounds",
+              "mandatory constraints",
+              "existing evidence"
+            ]
+          }
+        ],
+        "rule_binding": "An unmet required-reader operation prevents declaring a cheap but inaccessible solution sufficient.",
+        "rationale": "An unmet required-reader operation prevents declaring a cheap but inaccessible solution sufficient.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Evaluation economy by consequential uncertainty with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A named intended reader must inspect or manipulate the evidence to perform the receiving task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q10",
+          "required": [
+            {
+              "type": "InquiryPortfolio",
+              "fields": [
+                "questions",
+                "decision effects",
+                "study options",
+                "cost bounds",
+                "mandatory constraints",
+                "existing evidence"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q10",
+          "criterion_alignment": "An unmet required-reader operation prevents declaring a cheap but inaccessible solution sufficient."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P10",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S11",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "MEDS detailed methods/results were inaccessible. This report retains its economic problem as material but asserts no measured MEDS advantage. Analytical examples establish only scenario-specific cost comparisons.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-10-09-D_TO_V",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "REQUIREMENT_VS_OBSERVED_FAILURE",
+      "reason": "Current binding uses an observed/supported operation, failure or capability delta without identifying which observation; explicit source/current separation prevents candidate or source-to-target promotion.",
+      "proposed_status": "MATERIAL_RELATION",
+      "status_change": false
+    },
+    {
+      "id": "VIS-P09__TO__DSR-P11",
+      "normalized_index_v2": 1037,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/257",
+      "before": {
+        "id": "VIS-P09__TO__DSR-P11",
+        "source": "VIS-P09",
+        "target": "DSR-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "semantic_type": "U",
+        "operation_or_rationale": "Accessible human operations do not demonstrate that AI-generated changes preserve those operations; an actual artifact/readership test is missing.",
+        "source_output": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiving_inputs": [
+          {
+            "type": "BoundedDesignTrial",
+            "fields": [
+              "generator version",
+              "task",
+              "baseline",
+              "candidate",
+              "external criteria",
+              "actual observations"
+            ]
+          }
+        ],
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q11",
+          "required": [
+            {
+              "type": "BoundedDesignTrial",
+              "fields": [
+                "generator version",
+                "task",
+                "baseline",
+                "candidate",
+                "external criteria",
+                "actual observations"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "discriminator": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost.",
+        "source_ids": [
+          "DSR-S03",
+          "DSR-S20",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P11",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/257",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-11-09-V_TO_D",
+        "source": "VIS-P09",
+        "target": "DSR-P11",
+        "status": "UNRESOLVED_AFTER_EXAMINATION",
+        "state": "UNRESOLVED_AFTER_EXAMINATION",
+        "code": "U",
+        "pair": [
+          "DSR-P11",
+          "VIS-P09"
+        ],
+        "direction": "VIS_TO_DSR",
+        "source_locator": "../vis/properties.json#/8",
+        "target_locator": "properties.json#/properties/10",
+        "source_output_locator": "../vis/properties.json#/8/produced_outputs",
+        "receiver_input_locator": "properties.json#/properties/10/consumes",
+        "source_outputs": [
+          "accessible exploration and qualified understanding"
+        ],
+        "receiver_inputs": [
+          {
+            "type": "BoundedDesignTrial",
+            "fields": [
+              "generator version",
+              "task",
+              "baseline",
+              "candidate",
+              "external criteria",
+              "actual observations"
+            ]
+          }
+        ],
+        "rule_binding": "Accessible human operations do not demonstrate that AI-generated changes preserve those operations; an actual artifact/readership test is missing.",
+        "rationale": "Accessible human operations do not demonstrate that AI-generated changes preserve those operations; an actual artifact/readership test is missing.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded AI-assisted or self-design hypothesis with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The constructive pathway is plausible but a material receiver/operator or empirical bridge is unavailable.",
+        "nontrigger": "The absent connecting context is not supplied; missing work is not called a negative experimental result.",
+        "independent_premises": {
+          "target_predicate": "DSR-Q11",
+          "required": [
+            {
+              "type": "BoundedDesignTrial",
+              "fields": [
+                "generator version",
+                "task",
+                "baseline",
+                "candidate",
+                "external criteria",
+                "actual observations"
+              ]
+            }
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, source-to-target correspondence, actual effects and novelty/causal evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "VIS-A07",
+            "VIS-A06"
+          ],
+          "target_predicate": "DSR-Q11",
+          "criterion_alignment": "Accessible human operations do not demonstrate that AI-generated changes preserve those operations; an actual artifact/readership test is missing."
+        },
+        "consequence": "Withhold the constructive benefit claim pending the stated bridge/trial.",
+        "evidence": {
+          "received_dsr_property": "DSR-P11",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S20",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-11-09-D_TO_V",
+        "reentry": "Implement the bounded generator/visual interface with fixed external criteria and matched information; measure changed-task behavior, regression, dependence and total cost."
+      },
+      "disposition": "RETAIN_SUBSTANTIVE_FIELDS",
+      "reason": "U already identifies the missing actual AI artifact/readership trial. It does not deny a partial input because the source fails to provide the whole recipient.",
+      "proposed_status": "UNRESOLVED_AFTER_EXAMINATION",
+      "status_change": false
+    }
+  ],
+  "reverse_rows": [
+    {
+      "id": "DSR-P01__TO__VIS-P09",
+      "normalized_index_v2": 142,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/16",
+      "before": {
+        "id": "DSR-P01__TO__VIS-P09",
+        "source": "DSR-P01",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D01",
+        "operation_or_rationale": "Affected-reader burden identifies which analytical operation must be accessible to meet the artifact purpose.",
+        "source_output": [
+          {
+            "type": "ScopedFitnessJudgment",
+            "fields": [
+              "fit/unfit/unknown/incomparable",
+              "scope",
+              "unmet constraint",
+              "residual externality"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "A concrete scoped fitness result identifies the consequence, limit or task distinction relevant to this visual task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S17",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P01",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/16",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-01-09-D_TO_V",
+        "source": "DSR-P01",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D01",
+        "pair": [
+          "DSR-P01",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/0",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/0/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "ScopedFitnessJudgment",
+            "fields": [
+              "fit/unfit/unknown/incomparable",
+              "scope",
+              "unmet constraint",
+              "residual externality"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Affected-reader burden identifies which analytical operation must be accessible to meet the artifact purpose.",
+        "rationale": "Affected-reader burden identifies which analytical operation must be accessible to meet the artifact purpose.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Context-relative artifact fitness with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A concrete scoped fitness result identifies the consequence, limit or task distinction relevant to this visual task. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A01",
+            "DSR-A02",
+            "DSR-A03"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Affected-reader burden identifies which analytical operation must be accessible to meet the artifact purpose."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P01",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A defensible fitness specification is not evidence that an artifact meets it. The worked counterexamples establish non-entailment within stated models, not measured deployment performance.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-01-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "A typed fitness judgment supplies an unmet criterion or uncertainty; reader-specific observations remain independent.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P02__TO__VIS-P09",
+      "normalized_index_v2": 171,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/40",
+      "before": {
+        "id": "DSR-P02__TO__VIS-P09",
+        "source": "DSR-P02",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D02",
+        "operation_or_rationale": "A newly recognized reader need changes required accessible operations rather than merely changing the caption.",
+        "source_output": [
+          {
+            "type": "ReframingDelta",
+            "fields": [
+              "old/new frame",
+              "evidence for change",
+              "preserved failed objective",
+              "new solution opportunity",
+              "changed discriminator"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "A justified frame delta changes the task, relation, reader or question under visual investigation. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S02",
+          "DSR-S03",
+          "DSR-S04",
+          "DSR-S16",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P02",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/40",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-02-09-D_TO_V",
+        "source": "DSR-P02",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D02",
+        "pair": [
+          "DSR-P02",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/1",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/1/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "ReframingDelta",
+            "fields": [
+              "old/new frame",
+              "evidence for change",
+              "preserved failed objective",
+              "new solution opportunity",
+              "changed discriminator"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "A newly recognized reader need changes required accessible operations rather than merely changing the caption.",
+        "rationale": "A newly recognized reader need changes required accessible operations rather than merely changing the caption.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Accountable problem–solution co-evolution with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A justified frame delta changes the task, relation, reader or question under visual investigation. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A04",
+            "DSR-A05",
+            "DSR-A06"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "A newly recognized reader need changes required accessible operations rather than merely changing the caption."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P02",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S04",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Process evidence supports possible discovery through reframing. It does not establish that requiring an iterative ritual improves all designers or that every task is wicked.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-02-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "A justified frame delta supplies a changed requirement, not an accessible outcome.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P03__TO__VIS-P09",
+      "normalized_index_v2": 200,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/64",
+      "before": {
+        "id": "DSR-P03__TO__VIS-P09",
+        "source": "DSR-P03",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D03",
+        "operation_or_rationale": "Technical availability of an alternative modality is kept separate from an actual reader's ability to perform the task.",
+        "source_output": [
+          {
+            "type": "ClaimSupportMap",
+            "fields": [
+              "supported claim",
+              "unresolved rival",
+              "needed discriminator",
+              "scope ceiling"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "The visual claim risks promoting one evidence kind, bearer or scope into another. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S05",
+          "DSR-S06",
+          "DSR-S08",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P03",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/64",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-03-09-D_TO_V",
+        "source": "DSR-P03",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D03",
+        "pair": [
+          "DSR-P03",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/2",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/2/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "ClaimSupportMap",
+            "fields": [
+              "supported claim",
+              "unresolved rival",
+              "needed discriminator",
+              "scope ceiling"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Technical availability of an alternative modality is kept separate from an actual reader's ability to perform the task.",
+        "rationale": "Technical availability of an alternative modality is kept separate from an actual reader's ability to perform the task.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Separation of artifact, mechanism and knowledge claims with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The visual claim risks promoting one evidence kind, bearer or scope into another. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A07",
+            "DSR-A08",
+            "DSR-A09"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Technical availability of an alternative modality is kept separate from an actual reader's ability to perform the task."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P03",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S05",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "This is an inference boundary and research-design device. It does not by itself choose a philosophical definition of truth or supply a causal identification method.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-03-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "The support map explicitly enforces the proposed/observed distinction; it does not supply reader performance.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P06__TO__VIS-P09",
+      "normalized_index_v2": 287,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/136",
+      "before": {
+        "id": "DSR-P06__TO__VIS-P09",
+        "source": "DSR-P06",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D06",
+        "operation_or_rationale": "Observed participation barriers identify operations a particular reader must be able to perform.",
+        "source_output": [
+          {
+            "type": "SituatedLearning",
+            "fields": [
+              "joint changes",
+              "observed outcome",
+              "local explanation candidates",
+              "conditional lesson",
+              "uncontrolled influences"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "The visual artifact belongs to a real or explicitly specified artifact/practice ensemble and the named contextual information matters. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S06",
+          "DSR-S10",
+          "DSR-S16",
+          "DSR-S17",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P06",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/136",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-06-09-D_TO_V",
+        "source": "DSR-P06",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D06",
+        "pair": [
+          "DSR-P06",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/5",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/5/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "SituatedLearning",
+            "fields": [
+              "joint changes",
+              "observed outcome",
+              "local explanation candidates",
+              "conditional lesson",
+              "uncontrolled influences"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Observed participation barriers identify operations a particular reader must be able to perform.",
+        "rationale": "Observed participation barriers identify operations a particular reader must be able to perform.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Situated reciprocal shaping with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The visual artifact belongs to a real or explicitly specified artifact/practice ensemble and the named contextual information matters. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A16",
+            "DSR-A17",
+            "DSR-A18"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Observed participation barriers identify operations a particular reader must be able to perform."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P06",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S10",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "No organizational intervention was conducted in this commission. The claim is a conditional methodological opportunity grounded in original accounts.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-06-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "The source interface contains situated observed outcomes and uncontrolled influences. Its use is conditional; the source ceiling explicitly says no organizational intervention occurred in this commission.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P07__TO__VIS-P09",
+      "normalized_index_v2": 316,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/160",
+      "before": {
+        "id": "DSR-P07__TO__VIS-P09",
+        "source": "DSR-P07",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D07",
+        "operation_or_rationale": "A claimed new accessible capability specifies the reader operation whose real support must be checked; novelty itself supplies no usability result.",
+        "source_output": [
+          {
+            "type": "ContributionAccount",
+            "fields": [
+              "type",
+              "nontrivial delta",
+              "receiver benefit",
+              "prior-art limit",
+              "novelty status"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "The contribution account includes the particular operational distinction, context change or outcome named in this cell, not only a novelty label. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S04",
+          "DSR-S12",
+          "DSR-S15",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P07",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/160",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-07-09-D_TO_V",
+        "source": "DSR-P07",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D07",
+        "pair": [
+          "DSR-P07",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/6",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/6/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "ContributionAccount",
+            "fields": [
+              "type",
+              "nontrivial delta",
+              "receiver benefit",
+              "prior-art limit",
+              "novelty status"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "A claimed new accessible capability specifies the reader operation whose real support must be checked; novelty itself supplies no usability result.",
+        "rationale": "A claimed new accessible capability specifies the reader operation whose real support must be checked; novelty itself supplies no usability result.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Knowledge-relative contribution and exaptation with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The contribution account includes the particular operational distinction, context change or outcome named in this cell, not only a novelty label. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A19",
+            "DSR-A20",
+            "DSR-A21"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "A claimed new accessible capability specifies the reader operation whose real support must be checked; novelty itself supplies no usability result."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P07",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S12",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Classification is an interpretive, search-bounded argument; this study establishes no world-first mechanism. The examples below are analytical constructions using known ideas.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-07-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "A claimed contribution specifies the operation to check; it explicitly denies a novelty-to-usability inference.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P08__TO__VIS-P09",
+      "normalized_index_v2": 345,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/184",
+      "before": {
+        "id": "DSR-P08__TO__VIS-P09",
+        "source": "DSR-P08",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D08",
+        "operation_or_rationale": "Recombine known accessible operations with an existing representation; actual reader evidence remains necessary.",
+        "source_output": [
+          {
+            "type": "CandidateConstruction",
+            "fields": [
+              "configuration",
+              "feasibility",
+              "tradeoff",
+              "failed variants",
+              "stopping rationale"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "The candidate space concerns a visual artifact or representational operation and the named source construction is compatible. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S02",
+          "DSR-S04",
+          "DSR-S06",
+          "DSR-S09",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P08",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/184",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-08-09-D_TO_V",
+        "source": "DSR-P08",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D08",
+        "pair": [
+          "DSR-P08",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/7",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/7/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "CandidateConstruction",
+            "fields": [
+              "configuration",
+              "feasibility",
+              "tradeoff",
+              "failed variants",
+              "stopping rationale"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Recombine known accessible operations with an existing representation; actual reader evidence remains necessary.",
+        "rationale": "Recombine known accessible operations with an existing representation; actual reader evidence remains necessary.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Bounded constructive search and recombination with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The candidate space concerns a visual artifact or representational operation and the named source construction is compatible. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A22",
+            "DSR-A23",
+            "DSR-A24"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Recombine known accessible operations with an existing representation; actual reader evidence remains necessary."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P08",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S01",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "A finite constructed model can establish an available combination and its model-relative advantage. It cannot demonstrate broad design competence or guaranteed discovery.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-08-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "A CandidateConstruction is received for recombination and explicitly retains the need for actual reader evidence.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P09__TO__VIS-P09",
+      "normalized_index_v2": 374,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/208",
+      "before": {
+        "id": "DSR-P09__TO__VIS-P09",
+        "source": "DSR-P09",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D09",
+        "operation_or_rationale": "Specify what evidence and contrary interpretations a reader must be able to inspect independently of the author's summary.",
+        "source_output": [
+          {
+            "type": "ReconstructibleRationale",
+            "fields": [
+              "claim-to-evidence links",
+              "assumption history",
+              "unknowns",
+              "receiver questions",
+              "access boundary"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "The actual rationale contains the source meaning, evidence condition or receiving question named in the cell. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S09",
+          "DSR-S15",
+          "DSR-S18",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P09",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/208",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-09-09-D_TO_V",
+        "source": "DSR-P09",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D09",
+        "pair": [
+          "DSR-P09",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/8",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/8/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "ReconstructibleRationale",
+            "fields": [
+              "claim-to-evidence links",
+              "assumption history",
+              "unknowns",
+              "receiver questions",
+              "access boundary"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Specify what evidence and contrary interpretations a reader must be able to inspect independently of the author's summary.",
+        "rationale": "Specify what evidence and contrary interpretations a reader must be able to inspect independently of the author's summary.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Proportionate rationale transparency with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "The actual rationale contains the source meaning, evidence condition or receiving question named in the cell. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A25",
+            "DSR-A26",
+            "DSR-A27"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Specify what evidence and contrary interpretations a reader must be able to inspect independently of the author's summary."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P09",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S18",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "Reconstructibility supports inspection; it does not certify a claim's validity or eliminate dependence between authors and evaluators. The transparency commentary does not establish a measured causal benefit.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-09-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "The reconstructible rationale supplies source meaning and receiving questions; it does not certify accessible success.",
+      "proposed_after_fields": {}
+    },
+    {
+      "id": "DSR-P10__TO__VIS-P09",
+      "normalized_index_v2": 403,
+      "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/232",
+      "before": {
+        "id": "DSR-P10__TO__VIS-P09",
+        "source": "DSR-P10",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "semantic_type": "D10",
+        "operation_or_rationale": "Compare a sufficient structured-text route with a richer interface while retaining required reader operations.",
+        "source_output": [
+          {
+            "type": "PrioritizedInquiry",
+            "fields": [
+              "chosen study",
+              "omitted study",
+              "sufficiency argument",
+              "residual unknown",
+              "re-entry trigger"
+            ]
+          }
+        ],
+        "receiving_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "guard": "A visual inquiry has a named decision-changing uncertainty, minimum evidence requirement and some defensible cost comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "discriminator": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes.",
+        "source_ids": [
+          "DSR-S01",
+          "DSR-S11",
+          "DSR-S18",
+          "DSR-S19",
+          "VIS-S20",
+          "VIS-S21",
+          "VIS-S26"
+        ],
+        "profile_ids": [
+          "DSR-PROFILE-P10",
+          "VIS-PROFILE-READER",
+          "VIS-PROFILE-SEMANTICS"
+        ],
+        "detail_locator": "scientific/dsr/cross-vis-relations.json#/relations/232",
+        "rule_locator": null,
+        "empirical_combined_benefit": "NOT_ESTABLISHED_BY_PAIR_CLASSIFICATION"
+      },
+      "before_raw": {
+        "id": "DSR-VIS-10-09-D_TO_V",
+        "source": "DSR-P10",
+        "target": "VIS-P09",
+        "status": "MATERIAL_RELATION",
+        "state": "MATERIAL_RELATION",
+        "code": "D10",
+        "pair": [
+          "DSR-P10",
+          "VIS-P09"
+        ],
+        "direction": "DSR_TO_VIS",
+        "source_locator": "properties.json#/properties/9",
+        "target_locator": "../vis/properties.json#/8",
+        "source_output_locator": "properties.json#/properties/9/produces",
+        "receiver_input_locator": "../vis/properties.json#/8/consumed_inputs",
+        "source_outputs": [
+          {
+            "type": "PrioritizedInquiry",
+            "fields": [
+              "chosen study",
+              "omitted study",
+              "sufficiency argument",
+              "residual unknown",
+              "re-entry trigger"
+            ]
+          }
+        ],
+        "receiver_inputs": [
+          "data semantics",
+          "reader modality/expertise",
+          "required operations"
+        ],
+        "rule_binding": "Compare a sufficient structured-text route with a richer interface while retaining required reader operations.",
+        "rationale": "Compare a sufficient structured-text route with a richer interface while retaining required reader operations.",
+        "shared_question": "A bounded design/evaluation/reuse question linking Evaluation economy by consequential uncertainty with Accessible analytical agency exceeds mere alternative text; only the cell-specific operation is claimed.",
+        "guard": "A visual inquiry has a named decision-changing uncertainty, minimum evidence requirement and some defensible cost comparison. The operand described in this cell is actually available, and source and receiving objects/conditions correspond.",
+        "nontrigger": "The named operand does not affect this task, the source result lacks the needed scope, or use consists only of plotting/recording arbitrary content.",
+        "independent_premises": {
+          "target_predicate": "VIS-T09",
+          "required": [
+            "data semantics",
+            "reader modality/expertise",
+            "required operations"
+          ],
+          "not_supplied": "Any listed input not expressly supplied by this cell, target-specific observations, actual reader capability and cost evidence remain independent."
+        },
+        "attribute_predicate_correspondence": {
+          "source_attributes": [
+            "DSR-A28",
+            "DSR-A29",
+            "DSR-A30"
+          ],
+          "target_predicate": "VIS-T09",
+          "criterion_alignment": "Compare a sufficient structured-text route with a richer interface while retaining required reader operations."
+        },
+        "consequence": "The named receiving operation can revise a construction, constraint, study, interpretation or recovered scope; no full target predicate is certified.",
+        "evidence": {
+          "received_dsr_property": "DSR-P10",
+          "received_vis_property": "VIS-P09",
+          "inherited_primary_anchors": [
+            "DSR-S11",
+            "VIS-S21"
+          ],
+          "bridge": "Contributing-author analytical examination, not independent review or a published causal interaction test.",
+          "source_limits": [
+            "MEDS detailed methods/results were inaccessible. This report retains its economic problem as material but asserts no measured MEDS advantage. Analytical examples establish only scenario-specific cost comparisons.",
+            "Bounded reader studies; no claim of universal human accessibility from syntax or model success"
+          ]
+        },
+        "costs": "Acquisition, transformation, interpretation, evaluation and maintenance must be counted for the actual use; no numerical saving is assumed.",
+        "authority": "Scientific input only; no authorization to implement, publish, activate or accept.",
+        "currentness": "Bound to the exact property-file hashes in input_snapshots; material semantic edits require affected rescreen.",
+        "reverse_relation": "DSR-VIS-10-09-V_TO_D",
+        "reentry": "Reassess when task, data meaning, reader, source scope, version, cost or a material assumption changes."
+      },
+      "disposition": "RETAIN_INDEPENDENT_REVERSE",
+      "reason": "A PrioritizedInquiry supplies required operations and a sufficiency comparison with residual unknowns; it is not a new measured cost/result.",
+      "proposed_after_fields": {}
+    }
+  ],
+  "internal_rows": [
+    {
+      "id": "VIS-RL09",
+      "detail_locator": "scientific/vis/internal-composition.json#/relations/8",
+      "before": {
+        "id": "VIS-RL09",
+        "source": "VIS-P09",
+        "target": "VIS-P04",
+        "relation_type": "RECONSTRUCTS_OPERATIONS_FOR_READER",
+        "guard": "Intended reader cannot use the original channel",
+        "source_output": "Accessible relations/navigation/text",
+        "target_receiving": "Enable equivalent task operations where possible",
+        "reverse_assessment": "A structure useful to sighted readers may lose spatial or cultural context nonvisually.",
+        "witness": "VIS-S26",
+        "independent_evidence_needed": "Assess receiver task, autonomy, training and global orientation.",
+        "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+      },
+      "reason": "Equivalent task operations cannot be supplied by an unspecified or merely generated accessible alternative; preserve the actual supported operation and spatial limitation separately.",
+      "status_change": false
+    },
+    {
+      "id": "VIS-RL10",
+      "detail_locator": "scientific/vis/internal-composition.json#/relations/9",
+      "before": {
+        "id": "VIS-RL10",
+        "source": "VIS-P09",
+        "target": "VIS-P05",
+        "relation_type": "COST_AND_CAPABILITY_CONDITION",
+        "guard": "Exploration is an intended capability",
+        "source_output": "Accessible controls and learnable traversal",
+        "target_receiving": "Operate alternatives without hidden sighted prerequisite",
+        "reverse_assessment": "A rich interactive control set does not imply accessible use.",
+        "witness": "VIS-S21; VIS-S26",
+        "independent_evidence_needed": "Compare with familiar table and compact description.",
+        "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+      },
+      "reason": "The old source-output phrase combines controls with asserted learnable traversal. The candidate controls and observed source/current learnability must be separated.",
+      "status_change": false
+    },
+    {
+      "id": "VIS-RL15",
+      "detail_locator": "scientific/vis/internal-composition.json#/relations/14",
+      "before": {
+        "id": "VIS-RL15",
+        "source": "VIS-P10",
+        "target": "VIS-P09",
+        "relation_type": "NON_EQUIVALENCE_BOUNDARY",
+        "guard": "Human accessibility is inferred from machine readability",
+        "source_output": "Explicit population distinction",
+        "target_receiving": "Require reader evidence beyond model parsing",
+        "reverse_assessment": "Human accessibility does not establish reliable VLM image use.",
+        "witness": "VIS-S21; VIS-S27",
+        "independent_evidence_needed": "These populations need different receiving tests.",
+        "status": "ANALYTICAL_RELATION_SUPPORTED_WITH_DECLARED_SCOPE"
+      },
+      "reason": "VIS-RL15 explicitly prevents machine-readability/human-accessibility substitution; no same-cause change needed.",
+      "status_change": false
+    }
+  ],
+  "status_changes": 0,
+  "actual_final_records": "scientific/continuation/record-changes.json",
+  "qualification": "AUTHOR_CORRECTION_ONLY"
+}

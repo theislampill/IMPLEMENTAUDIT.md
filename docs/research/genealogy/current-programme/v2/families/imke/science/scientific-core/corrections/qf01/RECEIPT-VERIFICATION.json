@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "role": "author_preparation_receipt_check",
+  "embedded_receipts_verified": 372,
+  "distinct_receipt_files": 9,
+  "native_source_records_verified": 88,
+  "causal_recovered_members": 74,
+  "errors": [],
+  "scope": "Exact source bytes and selected values, complete A1/A2 native bodies, and causal/ledger membership reconciliation. No requalification or independent scientific judgment."
+}

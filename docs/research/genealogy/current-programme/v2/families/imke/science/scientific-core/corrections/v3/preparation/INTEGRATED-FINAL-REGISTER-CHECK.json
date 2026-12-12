@@ -1,0 +1,14 @@
+{
+  "status": "EXPLICIT_SCIENTIFIC_REGISTER_CONSISTENT",
+  "decisions_checked": 3864,
+  "pairs_reproduced": 1932,
+  "statuses": {
+    "material": 950,
+    "examined_unresolved": 2914
+  },
+  "historical_causal_blocks": 504,
+  "historical_causal_members": 3533,
+  "source_bindings_checked": 30,
+  "scientific_acceptance": false,
+  "limit": "Explicit scientific decisions and source bindings are consistent; their scientific adequacy remains independently assessable."
+}

@@ -1,0 +1,33 @@
+{
+  "rank_then_filter_no_refill": [],
+  "filter_then_rank": [
+    "r3",
+    "r4"
+  ],
+  "rank_filter_refill": [
+    "r3",
+    "r4"
+  ],
+  "refill_metadata_checks": 4,
+  "prefilter_metadata_checks": 5,
+  "constructive_candidate_methods": [
+    "B"
+  ],
+  "adverse_evidence": [
+    "r3"
+  ],
+  "cheap_direct": [
+    "r1"
+  ],
+  "unknown_retained": [
+    {
+      "id": "r3",
+      "applicability": "UNKNOWN"
+    },
+    {
+      "id": "r4",
+      "applicability": "APPLICABLE"
+    }
+  ],
+  "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+}

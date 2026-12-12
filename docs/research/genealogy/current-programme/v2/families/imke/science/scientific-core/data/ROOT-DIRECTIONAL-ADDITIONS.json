@@ -1,0 +1,2230 @@
+{
+  "schema": "IMKE-S-root-directional-additions-v1",
+  "author": "/root with /root/information_models author support",
+  "basis": "Root assessed the exact produced/consumed operands, maps and native source/target mechanisms. The six FCA directions are explicit analytical incidence receiving on existing root operands, not an executed FCA algorithm or new external observation.",
+  "counts": {
+    "new_material_directions": 31,
+    "executed_operand_receiving": 25,
+    "new_analytical_incidence_receiving": 6
+  },
+  "contracts": [
+    {
+      "id": "ROOT-C-S12-ROOT-E001",
+      "source": "A1:DB-05",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-05-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "Possible-world status after withdrawing the only applicable constraint: A and B are both compatible; B cannot remain excluded merely because current contrary evidence is absent.",
+      "actual_consumed_output_and_receiver_operation": "Use the actual compatible population H={A,B} as CMP-02 denominator.",
+      "map": "H={w in W: every remaining active evidence constraint permits w}; no-active-evidence maps to W, not to {A}.",
+      "consequential_result": "Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-POPULATION-TO-COMMON-ACTION",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E006",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E002",
+      "source": "A1:DB-07",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-07-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The current-applicability join no longer returns obs_A; its historical occurrence remains available.",
+      "actual_consumed_output_and_receiver_operation": "Pass the current evidence set E=empty through the separately supplied compatibility interpretation, then receive H={A,B}.",
+      "map": "Applicable(obs_A)=false removes obs_A from E. Identity on world labels; H(E) is the root-defined intersection.",
+      "consequential_result": "Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/6",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-POPULATION-TO-COMMON-ACTION",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": null,
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E003",
+      "source": "A1:DB-12",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "A recomputed versioned compatible-world view after the explicit deletion-of-current-constraint delta: old H={A}, new H={A,B}.",
+      "actual_consumed_output_and_receiver_operation": "Consume the new H and recompute common action for the same fixed menus.",
+      "map": "The maintained view is H(E), not E or the historical file inventory. Delta removes obs_A from active constraints.",
+      "consequential_result": "Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-POPULATION-TO-COMMON-ACTION",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E007",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E004",
+      "source": "A1:AR-08",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-AR-08-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The exact current-use assessment retires obs_A as a current exclusion warrant while preserving its historical meaning.",
+      "actual_consumed_output_and_receiver_operation": "Use that assessment to select the current constraint set and hence the action denominator.",
+      "map": "Historical record presence and active evidential applicability are separate Boolean coordinates. Only the latter gates M(obs_A) into the intersection.",
+      "consequential_result": "Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-POPULATION-TO-COMMON-ACTION",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E008",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E005",
+      "source": "A1:CI-03",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "Qualified recomputation after the observed scope/applicability edit yields the enlarged candidate view and links it to the current evidence version.",
+      "actual_consumed_output_and_receiver_operation": "Consume the updated candidate population instead of reusing the old {A} denominator.",
+      "map": "Old support set {obs_A} changes to empty; direct recomputation of the fully specified H-view supplies {A,B}.",
+      "consequential_result": "Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-POPULATION-TO-COMMON-ACTION",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E009",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E006",
+      "source": "A2:CMP-02",
+      "target": "A1:DB-05",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-05-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "No common active repair on {A,B}, with B as a concrete countermodel to universal acceptability of repair_A and A as a countermodel for repair_B.",
+      "actual_consumed_output_and_receiver_operation": "Assess the certain-answer question q_repair_A(w)=[repair_A in K_active(w)] across the supplied possible worlds.",
+      "map": "The menu-membership predicate is given explicitly: q_repair_A(A)=true, q_repair_A(B)=false.",
+      "consequential_result": "repair_A is possible but not certain after withdrawal; the result does not assert that B is actual or that repair_A is never appropriate.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-COMMON-ACTION-TO-CURRENTNESS",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E001",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E007",
+      "source": "A2:CMP-02",
+      "target": "A1:DB-12",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The exact old/new answer pair for common active repair: {repair_A} then empty, while the historical obs_A record remains.",
+      "actual_consumed_output_and_receiver_operation": "Invalidate/recompute the maintained view asserting that repair_A is justified uniformly under the current compatible population.",
+      "map": "Join the old/new common-action result to the named query and evidence version, not to a record-deletion operation.",
+      "consequential_result": "The receiving invalidation set includes the old active-repair justification despite unchanged historical payload.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-COMMON-ACTION-TO-CURRENTNESS",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E003",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E008",
+      "source": "A2:CMP-02",
+      "target": "A1:AR-08",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-AR-08-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The before common-action receipt supports repair_A only at E={obs_A}; the current receipt at E=empty does not.",
+      "actual_consumed_output_and_receiver_operation": "Give the old derived repair-justification receipt a distinct historical-valid/current-use assessment.",
+      "map": "The assessed record is the explicit modeled before-result in study-results.withdrawal.before; the new result is its current task-specific applicability discriminator.",
+      "consequential_result": "Preserve the historical modeled conclusion while refusing its unqualified current reuse. This does not derive obs_A’s withdrawal from the action output.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-COMMON-ACTION-TO-CURRENTNESS",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E004",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E009",
+      "source": "A2:CMP-02",
+      "target": "A1:CI-03",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The current complete empty active-repair intersection and still-available legal pause.",
+      "actual_consumed_output_and_receiver_operation": "Change the reuse/recomputation disposition for the previously justified active repair and retain the different pause-objective result.",
+      "map": "Bind each result to its action class and the same current evidence version; active-repair and formal-legal questions are not interchangeable.",
+      "consequential_result": "The old active-repair answer must reopen; the receiver need not erase historical evidence or replay unrelated questions.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-COMMON-ACTION-TO-CURRENTNESS",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E005",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E010",
+      "source": "A1:IR-10",
+      "target": "A2:DIA-P06",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-DIA-F",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The selected concrete action_class inquiry, with exact response map left on {w1,w2}, right on {w3,w4}.",
+      "actual_consumed_output_and_receiver_operation": "Use the selected query in the total truthful finite-query profile to construct its candidate partition.",
+      "map": "World and response identifiers are identical to the supplied root tables. A left answer would retain {w1,w2}; a right answer would retain {w3,w4}.",
+      "consequential_result": "The receiver gets two actual conditional candidate sets. No answer is observed and no world is silently selected.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "A2:data/registry.json#/properties/32",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-QUERY-AND-PARTITION-RECEIVING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E013",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E011",
+      "source": "A1:IR-10",
+      "target": "A2:DIA-P07",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-DIA-F",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The actual action_class candidate inquiry and its cost1, response map and intended terminal-action task.",
+      "actual_consumed_output_and_receiver_operation": "Receive this as a concrete available information action in the independently supplied world/loss problem and compare its expected residual risk plus cost.",
+      "map": "Identity on worlds/actions; result cells come from the query map; apply loss20 and the supplied prior independently.",
+      "consequential_result": "The action contributes a total1 option. With only the supplied diagonal/identity single-query controls and STOP, the best total is2; adding this exact query changes that attainable optimum to1.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "A2:data/registry.json#/properties/33",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-QUERY-AND-PARTITION-RECEIVING",
+      "scope": "Partial candidate-action input with an actually calculated consequence; no claim that IR-10 automatically discovers the query or forecasts.",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E014",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E012",
+      "source": "A1:IR-10",
+      "target": "A2:CMP-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The chosen query’s exact modeled possible response packets, retaining their world sets and response meanings.",
+      "actual_consumed_output_and_receiver_operation": "For each conditional response packet, consume its world set as H and intersect the independently supplied complete acceptable-action menus.",
+      "map": "left→{w1,w2}; right→{w3,w4}. Evaluate both cells; choosing the query does not observe either response.",
+      "consequential_result": "Common(left)={a}, Common(right)={b}; every possible reply resolves the robust action task.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "A2:data/registry.json#/properties/41",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-QUERY-AND-PARTITION-RECEIVING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E016",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E013",
+      "source": "A2:DIA-P06",
+      "target": "A1:IR-10",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-DIA-R",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The exact candidate partitions for action_class, diagonal and identity under their supplied deterministic answer meanings.",
+      "actual_consumed_output_and_receiver_operation": "Evaluate the actual possible inquiry consequences relative to the terminal action objective rather than rank questions by state entropy alone.",
+      "map": "For each query cell, retain the exact posterior support and prior mass; use independent complete action menus and loss/cost table.",
+      "consequential_result": "action_class has entropy≈0.469 and residual Bayes risk0; diagonal has entropy1 and residual risk2. The lower-entropy query can be the useful information action.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/32",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-PARTITION-AND-DECISION-TO-INQUIRY",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E010",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E014",
+      "source": "A2:DIA-P07",
+      "target": "A1:IR-10",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-DIA-R",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The computed one-query-plus-terminal-action totals: action_class1, diagonal3, identity2, with prior STOP risk2; the direct table matches.",
+      "actual_consumed_output_and_receiver_operation": "Receive the actual selected information action and its explicit finite economic/coverage justification in the same task.",
+      "map": "Identity on query IDs and cost units; the policy carries the one-query horizon and the modeled outcome provenance.",
+      "consequential_result": "Select action_class at this scope; do not infer a general optimizer increment or transfer the totals to another task.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/33",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-PARTITION-AND-DECISION-TO-INQUIRY",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E011",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E015",
+      "source": "A2:DIA-P07",
+      "target": "A1:IR-09",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-09-DIA-R",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The positive modeled gain from querying action_class: STOP risk2 versus query-and-act total1, and zero terminal risk after either answer.",
+      "actual_consumed_output_and_receiver_operation": "Compare the existing STOP alternative with this exact continuation; define the post-answer terminal stop for the stated action task.",
+      "map": "Use the same terminal loss and query cost. After left/right, the respective action a/b has zero loss throughout that reply cell.",
+      "consequential_result": "Continue with action_class rather than immediate STOP in the finite Bayesian comparison, then stop when its answer has been received under the modeled truthful-oracle premise.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/33",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-PARTITION-AND-DECISION-TO-INQUIRY",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": null,
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E016",
+      "source": "A2:CMP-02",
+      "target": "A1:IR-10",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-10-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "Common-action outputs for actual response cells: {a}/{b} for action_class, empty/empty for diagonal, singleton matching actions for identity.",
+      "actual_consumed_output_and_receiver_operation": "Value the candidate inquiries by their specific action-resolution consequence; costs and prior/loss are supplied separately.",
+      "map": "The cells are unchanged world subsets from the exact query functions. Robust sufficiency is the per-cell nonempty intersection predicate.",
+      "consequential_result": "action_class resolves the task in every cell at cost1; the more entropic diagonal does not; identity resolves it at cost2.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-PARTITION-AND-DECISION-TO-INQUIRY",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E012",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E017",
+      "source": "A2:CMP-02",
+      "target": "A1:IR-09",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-IR-09-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R02",
+      "actual_produced_output": "The returned common action in each action_class cell, and lack of one in each diagonal cell.",
+      "actual_consumed_output_and_receiver_operation": "Assess whether the named robust action question is adequately answered after a modeled query reply.",
+      "map": "Stop criterion is existence of one common acceptable action on the reply cell; it is not exact identification or general epistemic certainty.",
+      "consequential_result": "A received action_class reply permits task-level stopping while leaving two worlds unidentified. A diagonal reply does not satisfy that robust stop criterion.",
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/41",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+        "studies/root/CONSTRUCTIONS.md#S-R02",
+        "studies/root/study-inputs.json#/inquiry",
+        "studies/root/study-results.json#/inquiry",
+        "S-SCIENTIFIC-SYNTHESIS.md#7"
+      ],
+      "suggested_contract": "S-ROOT-R02-PARTITION-AND-DECISION-TO-INQUIRY",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "The same explicit query/answer/action table with one-query cost calculation; no general optimizer required.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": null,
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E018",
+      "source": "A1:DB-12",
+      "target": "A2:CMP-01",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "The new first-bit view after each explicitly modeled update: flip gives [1,1,0,0], copy-second gives [0,1,0,1], in world order00,01,10,11; the old stored view is [0,0,1,1].",
+      "actual_consumed_output_and_receiver_operation": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied.",
+      "map": "q_after(x)=r(T(x)); for copy, q_after is the second bit; for flip it is one minus the first bit.",
+      "consequential_result": "The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "A2:data/registry.json#/properties/40",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-UPDATED-VIEW-TO-FACTORING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E022",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E019",
+      "source": "A1:DB-12",
+      "target": "A2:MDE-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-MDE-F",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "The new first-bit view after each explicitly modeled update: flip gives [1,1,0,0], copy-second gives [0,1,0,1], in world order00,01,10,11; the old stored view is [0,0,1,1].",
+      "actual_consumed_output_and_receiver_operation": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone.",
+      "map": "Require Tbar(r(x))=r(T(x)) on all four states. No graph calculus, schema migration or lens putback is inferred.",
+      "consequential_result": "Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "A2:data/registry.json#/properties/14",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-UPDATED-VIEW-TO-FACTORING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E023",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E020",
+      "source": "A1:CI-03",
+      "target": "A2:CMP-01",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-CMP-F",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "Direct recomputation at the declared update yields the exact new answer maps [1,1,0,0] for flip and [0,1,0,1] for copy-second, linked to their respective operation identities; these are the currentness receiver’s actual new-answer branch.",
+      "actual_consumed_output_and_receiver_operation": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied.",
+      "map": "q_after(x)=r(T(x)); for copy, q_after is the second bit; for flip it is one minus the first bit.",
+      "consequential_result": "The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "A2:data/registry.json#/properties/40",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-UPDATED-VIEW-TO-FACTORING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E024",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E021",
+      "source": "A1:CI-03",
+      "target": "A2:MDE-02",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-MDE-F",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "Direct recomputation at the declared update yields the exact new answer maps [1,1,0,0] for flip and [0,1,0,1] for copy-second, linked to their respective operation identities; these are the currentness receiver’s actual new-answer branch.",
+      "actual_consumed_output_and_receiver_operation": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone.",
+      "map": "Require Tbar(r(x))=r(T(x)) on all four states. No graph calculus, schema migration or lens putback is inferred.",
+      "consequential_result": "Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "A2:data/registry.json#/properties/14",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-UPDATED-VIEW-TO-FACTORING",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E025",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E022",
+      "source": "A2:CMP-01",
+      "target": "A1:DB-12",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "A factorization pass for q_flip_after, a failure with pairs00/01 and10/11 for q_copy_after, and the explicit adequate full-state refinement.",
+      "actual_consumed_output_and_receiver_operation": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second.",
+      "map": "Bind the loss witness to q_after=r∘T and the operation identity. For the displayed pair00/01, only the second bit differs and its successor first-bit answers differ.",
+      "consequential_result": "Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/40",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-PRESERVATION-RESULT-TO-REUSE",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E018",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E023",
+      "source": "A2:MDE-02",
+      "target": "A1:DB-12",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-MDE-R",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "The semantic transformation receipt: flip admits reduced update z↦1−z; copy-second has no deterministic reduced update on r alone, although present q is preserved.",
+      "actual_consumed_output_and_receiver_operation": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second.",
+      "map": "Use the supplied commuting-square obligation and actual collision witness; the source artifact/receipt is about modeled state transformation, not an observed external edit.",
+      "consequential_result": "Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/14",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-PRESERVATION-RESULT-TO-REUSE",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E019",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E024",
+      "source": "A2:CMP-01",
+      "target": "A1:CI-03",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-CMP-R",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "A factorization pass for q_flip_after, a failure with pairs00/01 and10/11 for q_copy_after, and the explicit adequate full-state refinement.",
+      "actual_consumed_output_and_receiver_operation": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation.",
+      "map": "Bind the loss witness to q_after=r∘T and the operation identity. For the displayed pair00/01, only the second bit differs and its successor first-bit answers differ.",
+      "consequential_result": "Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/40",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-PRESERVATION-RESULT-TO-REUSE",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E020",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E025",
+      "source": "A2:MDE-02",
+      "target": "A1:CI-03",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-MDE-R",
+      "proposed_status": "material",
+      "case": "S-R03",
+      "actual_produced_output": "The semantic transformation receipt: flip admits reduced update z↦1−z; copy-second has no deterministic reduced update on r alone, although present q is preserved.",
+      "actual_consumed_output_and_receiver_operation": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation.",
+      "map": "Use the supplied commuting-square obligation and actual collision witness; the source artifact/receipt is about modeled state transformation, not an observed external edit.",
+      "consequential_result": "Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer.",
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/14",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "studies/root/CONSTRUCTIONS.md#S-R03",
+        "studies/root/study-inputs.json#/continuation",
+        "studies/root/study-results.json#/continuation",
+        "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+      ],
+      "suggested_contract": "S-ROOT-R03-PRESERVATION-RESULT-TO-REUSE",
+      "scope": "Root finite outputs received through this explicit partial-operation interpretation",
+      "evidence_stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Keep the four full states and direct transition table, or retain/reopen the one consequential second bit.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E021",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E026",
+      "source": "A1:DB-05",
+      "target": "A2:FCA-01",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-05-FCA-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The exact possible-world envelope grows from {A} to {A,B} when the current exclusion warrant is withdrawn.",
+      "actual_consumed_output_and_receiver_operation": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+        "A2:data/registry.json#/properties/0",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Exact finite native FCA interpretation newly spelled out here on already supplied root tables; no FCA suite or algorithm is rerun.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E029",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E027",
+      "source": "A1:DB-12",
+      "target": "A2:FCA-01",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-FCA-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The maintained compatible-population view changes from {A} to {A,B} under the stated active-constraint delta.",
+      "actual_consumed_output_and_receiver_operation": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "A2:data/registry.json#/properties/0",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Exact finite native FCA interpretation newly spelled out here on already supplied root tables; no FCA suite or algorithm is rerun.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E030",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E028",
+      "source": "A1:CI-03",
+      "target": "A2:FCA-01",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-FCA-F",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The recomputed current candidate view is {A,B}, preserving the old {A} view only at its historical scope.",
+      "actual_consumed_output_and_receiver_operation": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "A2:data/registry.json#/properties/0",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Exact finite native FCA interpretation newly spelled out here on already supplied root tables; no FCA suite or algorithm is rerun.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E031",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E029",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-05",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-05-FCA-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The computed common intent {pause} on G={A,B}, versus {repair_A,pause} on G={A}; active-repair intent is empty after withdrawal.",
+      "actual_consumed_output_and_receiver_operation": "Receive the missing repair_A intent membership and actual B counterobject as a not-certain answer to whether repair_A is acceptable at every compatible world.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/0",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Same exact modeled context as the separately reasoned forward. Empty object context has vacuous FCA closure but cannot be promoted to action success.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E026",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E030",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-12",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-DB-12-FCA-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The computed common intent {pause} on G={A,B}, versus {repair_A,pause} on G={A}; active-repair intent is empty after withdrawal.",
+      "actual_consumed_output_and_receiver_operation": "Receive the exact changed intent as an affected answer/warrant and invalidate the old active-repair summary at the new evidence version.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/0",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Same exact modeled context as the separately reasoned forward. Empty object context has vacuous FCA closure but cannot be promoted to action success.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E027",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    },
+    {
+      "id": "ROOT-C-S12-ROOT-E031",
+      "source": "A2:FCA-01",
+      "target": "A1:CI-03",
+      "current_branch_status": "examined_unresolved",
+      "current_branch_block": "S12-U-CI-03-FCA-R",
+      "proposed_status": "material",
+      "case": "S-R01",
+      "actual_produced_output": "The computed common intent {pause} on G={A,B}, versus {repair_A,pause} on G={A}; active-repair intent is empty after withdrawal.",
+      "actual_consumed_output_and_receiver_operation": "Receive the old/new intent difference as the qualified currentness result: the old active-repair answer cannot be reused without resolving the reopened exclusion.",
+      "map": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "consequential_result": "The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "source_locators": [
+        "A2:data/registry.json#/properties/0",
+        "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+        "studies/root/CONSTRUCTIONS.md#S-R01",
+        "studies/root/study-inputs.json#/withdrawal",
+        "studies/root/study-results.json#/withdrawal",
+        "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+      ],
+      "suggested_contract": "S-ROOT-R01-NATIVE-FCA-INTENT",
+      "scope": "Same exact modeled context as the separately reasoned forward. Empty object context has vacuous FCA closure but cannot be promoted to action success.",
+      "evidence_stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+      "cheaper_sufficient_control": "Two-world table, explicit current-use flag and direct menu intersection; retain a short historical note.",
+      "resource_boundary": "All source acquisition, interpretation, calibration, preservation and upkeep remain separate costs. This relation adds no measured performance or new independent evidence.",
+      "reverse": {
+        "existing_status": "examined_unresolved",
+        "proposed_receiving_id": "S12-ROOT-E028",
+        "rule": "Independent operation, not positivity by symmetry. If no reverse proposal is named, retain its existing disposition and current contracts.",
+        "same_case_warning": "These directional uses share constructed operands and author/proof ancestry; they are not independent evidence or discoveries."
+      },
+      "status": "material",
+      "root_disposition": "ACCEPTED_SCOPED_AUTHOR_RECEIVING; independent scientific acceptance pending D",
+      "evidence_ceiling": "New interpretation/receiving of the specified finite operands. Not a new empirical sample, original mathematical foundation, external observation, or whole-receiver guarantee."
+    }
+  ],
+  "directions": [
+    {
+      "id": "S12-ROOT-E001",
+      "source": "A1:DB-05",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E001",
+      "receiving_consequence": "Use the actual compatible population H={A,B} as CMP-02 denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "guard": "H={w in W: every remaining active evidence constraint permits w}; no-active-evidence maps to W, not to {A}.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E002",
+      "source": "A1:DB-07",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E002",
+      "receiving_consequence": "Pass the current evidence set E=empty through the separately supplied compatibility interpretation, then receive H={A,B}. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "guard": "Applicable(obs_A)=false removes obs_A from E. Identity on world labels; H(E) is the root-defined intersection.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/6",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E003",
+      "source": "A1:DB-12",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E003",
+      "receiving_consequence": "Consume the new H and recompute common action for the same fixed menus. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "guard": "The maintained view is H(E), not E or the historical file inventory. Delta removes obs_A from active constraints.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E004",
+      "source": "A1:AR-08",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E004",
+      "receiving_consequence": "Use that assessment to select the current constraint set and hence the action denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "guard": "Historical record presence and active evidential applicability are separate Boolean coordinates. Only the latter gates M(obs_A) into the intersection.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E005",
+      "source": "A1:CI-03",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E005",
+      "receiving_consequence": "Consume the updated candidate population instead of reusing the old {A} denominator. Before: active common repair={repair_A}. After withdrawal: active common repair=empty; formal legal common set={pause}. This is a changed actual receiver result.",
+      "guard": "Old support set {obs_A} changes to empty; direct recomputation of the fully specified H-view supplies {A,B}.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E006",
+      "source": "A2:CMP-02",
+      "target": "A1:DB-05",
+      "contract_id": "ROOT-C-S12-ROOT-E006",
+      "receiving_consequence": "Assess the certain-answer question q_repair_A(w)=[repair_A in K_active(w)] across the supplied possible worlds. repair_A is possible but not certain after withdrawal; the result does not assert that B is actual or that repair_A is never appropriate.",
+      "guard": "The menu-membership predicate is given explicitly: q_repair_A(A)=true, q_repair_A(B)=false.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E007",
+      "source": "A2:CMP-02",
+      "target": "A1:DB-12",
+      "contract_id": "ROOT-C-S12-ROOT-E007",
+      "receiving_consequence": "Invalidate/recompute the maintained view asserting that repair_A is justified uniformly under the current compatible population. The receiving invalidation set includes the old active-repair justification despite unchanged historical payload.",
+      "guard": "Join the old/new common-action result to the named query and evidence version, not to a record-deletion operation.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E008",
+      "source": "A2:CMP-02",
+      "target": "A1:AR-08",
+      "contract_id": "ROOT-C-S12-ROOT-E008",
+      "receiving_consequence": "Give the old derived repair-justification receipt a distinct historical-valid/current-use assessment. Preserve the historical modeled conclusion while refusing its unqualified current reuse. This does not derive obs_A’s withdrawal from the action output.",
+      "guard": "The assessed record is the explicit modeled before-result in study-results.withdrawal.before; the new result is its current task-specific applicability discriminator.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E009",
+      "source": "A2:CMP-02",
+      "target": "A1:CI-03",
+      "contract_id": "ROOT-C-S12-ROOT-E009",
+      "receiving_consequence": "Change the reuse/recomputation disposition for the previously justified active repair and retain the different pause-objective result. The old active-repair answer must reopen; the receiver need not erase historical evidence or replay unrelated questions.",
+      "guard": "Bind each result to its action class and the same current evidence version; active-repair and formal-legal questions are not interchangeable.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E010",
+      "source": "A1:IR-10",
+      "target": "A2:DIA-P06",
+      "contract_id": "ROOT-C-S12-ROOT-E010",
+      "receiving_consequence": "Use the selected query in the total truthful finite-query profile to construct its candidate partition. The receiver gets two actual conditional candidate sets. No answer is observed and no world is silently selected.",
+      "guard": "World and response identifiers are identical to the supplied root tables. A left answer would retain {w1,w2}; a right answer would retain {w3,w4}.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "A2:data/registry.json#/properties/32",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E011",
+      "source": "A1:IR-10",
+      "target": "A2:DIA-P07",
+      "contract_id": "ROOT-C-S12-ROOT-E011",
+      "receiving_consequence": "Receive this as a concrete available information action in the independently supplied world/loss problem and compare its expected residual risk plus cost. The action contributes a total1 option. With only the supplied diagonal/identity single-query controls and STOP, the best total is2; adding this exact query changes that attainable optimum to1.",
+      "guard": "Identity on worlds/actions; result cells come from the query map; apply loss20 and the supplied prior independently.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "A2:data/registry.json#/properties/33",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E012",
+      "source": "A1:IR-10",
+      "target": "A2:CMP-02",
+      "contract_id": "ROOT-C-S12-ROOT-E012",
+      "receiving_consequence": "For each conditional response packet, consume its world set as H and intersect the independently supplied complete acceptable-action menus. Common(left)={a}, Common(right)={b}; every possible reply resolves the robust action task.",
+      "guard": "left→{w1,w2}; right→{w3,w4}. Evaluate both cells; choosing the query does not observe either response.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "A2:data/registry.json#/properties/41",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E013",
+      "source": "A2:DIA-P06",
+      "target": "A1:IR-10",
+      "contract_id": "ROOT-C-S12-ROOT-E013",
+      "receiving_consequence": "Evaluate the actual possible inquiry consequences relative to the terminal action objective rather than rank questions by state entropy alone. action_class has entropy≈0.469 and residual Bayes risk0; diagonal has entropy1 and residual risk2. The lower-entropy query can be the useful information action.",
+      "guard": "For each query cell, retain the exact posterior support and prior mass; use independent complete action menus and loss/cost table.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/32",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E014",
+      "source": "A2:DIA-P07",
+      "target": "A1:IR-10",
+      "contract_id": "ROOT-C-S12-ROOT-E014",
+      "receiving_consequence": "Receive the actual selected information action and its explicit finite economic/coverage justification in the same task. Select action_class at this scope; do not infer a general optimizer increment or transfer the totals to another task.",
+      "guard": "Identity on query IDs and cost units; the policy carries the one-query horizon and the modeled outcome provenance.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/33",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E015",
+      "source": "A2:DIA-P07",
+      "target": "A1:IR-09",
+      "contract_id": "ROOT-C-S12-ROOT-E015",
+      "receiving_consequence": "Compare the existing STOP alternative with this exact continuation; define the post-answer terminal stop for the stated action task. Continue with action_class rather than immediate STOP in the finite Bayesian comparison, then stop when its answer has been received under the modeled truthful-oracle premise.",
+      "guard": "Use the same terminal loss and query cost. After left/right, the respective action a/b has zero loss throughout that reply cell.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/33",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E016",
+      "source": "A2:CMP-02",
+      "target": "A1:IR-10",
+      "contract_id": "ROOT-C-S12-ROOT-E016",
+      "receiving_consequence": "Value the candidate inquiries by their specific action-resolution consequence; costs and prior/loss are supplied separately. action_class resolves the task in every cell at cost1; the more entropic diagonal does not; identity resolves it at cost2.",
+      "guard": "The cells are unchanged world subsets from the exact query functions. Robust sufficiency is the per-cell nonempty intersection predicate.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E017",
+      "source": "A2:CMP-02",
+      "target": "A1:IR-09",
+      "contract_id": "ROOT-C-S12-ROOT-E017",
+      "receiving_consequence": "Assess whether the named robust action question is adequately answered after a modeled query reply. A received action_class reply permits task-level stopping while leaving two worlds unidentified. A diagonal reply does not satisfy that robust stop criterion.",
+      "guard": "Stop criterion is existence of one common acceptable action on the reply cell; it is not exact identification or general epistemic certainty.",
+      "evidence": {
+        "case": "S-R02",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/41",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+          "studies/root/CONSTRUCTIONS.md#S-R02",
+          "studies/root/study-inputs.json#/inquiry",
+          "studies/root/study-results.json#/inquiry",
+          "S-SCIENTIFIC-SYNTHESIS.md#7"
+        ]
+      },
+      "independent_premises": [
+        "The same four worlds, exact priors 9/20,9/20,1/20,1/20, complete action menus, three query maps, common-unit costs and wrong-action loss20 are independently supplied.",
+        "Each question is deterministic and truthful in this model. Its possible response cell is a conditional modeled population, not an acquired observation.",
+        "Reported totals1,3,2 are one query followed by terminal Bayes-optimal action. A diagonal-to-action_class continuation costs2; it is not included in diagonal single-query total3.",
+        "Robust common-action sufficiency and Bayesian expected loss remain distinct criteria; they agree on the preferred direct action_class question in this example.",
+        "No new query-discovery, oracle reliability, observed search result, calibration or practical cost advantage is established."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E018",
+      "source": "A1:DB-12",
+      "target": "A2:CMP-01",
+      "contract_id": "ROOT-C-S12-ROOT-E018",
+      "receiving_consequence": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied. The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question.",
+      "guard": "q_after(x)=r(T(x)); for copy, q_after is the second bit; for flip it is one minus the first bit.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "A2:data/registry.json#/properties/40",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E019",
+      "source": "A1:DB-12",
+      "target": "A2:MDE-02",
+      "contract_id": "ROOT-C-S12-ROOT-E019",
+      "receiving_consequence": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone. Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation.",
+      "guard": "Require Tbar(r(x))=r(T(x)) on all four states. No graph calculus, schema migration or lens putback is inferred.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "A2:data/registry.json#/properties/14",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E020",
+      "source": "A1:CI-03",
+      "target": "A2:CMP-01",
+      "contract_id": "ROOT-C-S12-ROOT-E020",
+      "receiving_consequence": "Use each produced updated answer map as q_after on the same H=W, with old pi=r independently supplied. The flip answer factors through old r. The copy answer fails: 00/01 and10/11 are explicit lost pairs. Current-q success alone cannot discharge this changed question.",
+      "guard": "q_after(x)=r(T(x)); for copy, q_after is the second bit; for flip it is one minus the first bit.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "A2:data/registry.json#/properties/40",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E021",
+      "source": "A1:CI-03",
+      "target": "A2:MDE-02",
+      "contract_id": "ROOT-C-S12-ROOT-E021",
+      "receiving_consequence": "Use the actual post-update view as the reference observable in the proposed reduced transformation contract; ask whether a deterministic Tbar can produce it from r alone. Tbar_flip(z)=1-z works. No Tbar_copy can return both0 and1 at the same old view0; the proposed reduced update is rejected at that precise semantic obligation.",
+      "guard": "Require Tbar(r(x))=r(T(x)) on all four states. No graph calculus, schema migration or lens putback is inferred.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "A2:data/registry.json#/properties/14",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E022",
+      "source": "A2:CMP-01",
+      "target": "A1:DB-12",
+      "contract_id": "ROOT-C-S12-ROOT-E022",
+      "receiving_consequence": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second. Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied.",
+      "guard": "Bind the loss witness to q_after=r∘T and the operation identity. For the displayed pair00/01, only the second bit differs and its successor first-bit answers differ.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/40",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E023",
+      "source": "A2:MDE-02",
+      "target": "A1:DB-12",
+      "contract_id": "ROOT-C-S12-ROOT-E023",
+      "receiving_consequence": "Receive the exact lost pairs as a dependency/invalidation witness for the proposed reused view after copy-second. Retain the second-bit dependency or invalidate/reopen the view for copy-second; do not invalidate it merely for flip, whose reduced update is supplied.",
+      "guard": "Use the supplied commuting-square obligation and actual collision witness; the source artifact/receipt is about modeled state transformation, not an observed external edit.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/14",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E024",
+      "source": "A2:CMP-01",
+      "target": "A1:CI-03",
+      "contract_id": "ROOT-C-S12-ROOT-E024",
+      "receiving_consequence": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation. Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer.",
+      "guard": "Bind the loss witness to q_after=r∘T and the operation identity. For the displayed pair00/01, only the second bit differs and its successor first-bit answers differ.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/40",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E025",
+      "source": "A2:MDE-02",
+      "target": "A1:CI-03",
+      "contract_id": "ROOT-C-S12-ROOT-E025",
+      "receiving_consequence": "Receive the actual pass/fail difference as the qualified reuse versus recomputation decision under the named operation. Reuse is justified through flip at this scope; copy requires reopening/retaining the second bit. An unrelated timestamp/tag does not restore the missing answer.",
+      "guard": "Use the supplied commuting-square obligation and actual collision witness; the source artifact/receipt is about modeled state transformation, not an observed external edit.",
+      "evidence": {
+        "case": "S-R03",
+        "stage": "EXPLICIT_RECEIVING_OF_EXECUTED_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/14",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "studies/root/CONSTRUCTIONS.md#S-R03",
+          "studies/root/study-inputs.json#/continuation",
+          "studies/root/study-results.json#/continuation",
+          "S-SCIENTIFIC-SYNTHESIS.md#8.2"
+        ]
+      },
+      "independent_premises": [
+        "W={00,01,10,11}; r and present q are first-bit projection. The complete deterministic total flip_first and copy_second_to_first maps are supplied.",
+        "The source uses the full state only as independently retained modeled input/reference. A reduced receiver cannot silently recover the omitted second bit.",
+        "The current question, action identity and transition alphabet are fixed. Every admitted operation needs its own quotient condition for a sequence guarantee.",
+        "The general finite-word result follows from induction, not from finite traces. The executed trace check repeats one admitted deterministic map through lengths0–4; it does not enumerate all mixed-action words.",
+        "Partial operations additionally need enabledness/ground-action correspondence; nondeterministic or stochastic preservation requires another declared criterion.",
+        "Retaining both bits is an explicit adequate refinement; reopening the second bit presumes a real available source path if applied outside this modeled carrier."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E026",
+      "source": "A1:DB-05",
+      "target": "A2:FCA-01",
+      "contract_id": "ROOT-C-S12-ROOT-E026",
+      "receiving_consequence": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+          "A2:data/registry.json#/properties/0",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E027",
+      "source": "A1:DB-12",
+      "target": "A2:FCA-01",
+      "contract_id": "ROOT-C-S12-ROOT-E027",
+      "receiving_consequence": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "A2:data/registry.json#/properties/0",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E028",
+      "source": "A1:CI-03",
+      "target": "A2:FCA-01",
+      "contract_id": "ROOT-C-S12-ROOT-E028",
+      "receiving_consequence": "Receive the new modeled object population G while keeping the independently supplied action-incidence dictionary fixed; compute the actual common intent. The legal common intent changes {repair_A,pause}→{pause}; the active-repair intent changes {repair_A}→empty. Removing a modeled object B would have the opposite effect.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "A2:data/registry.json#/properties/0",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E029",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-05",
+      "contract_id": "ROOT-C-S12-ROOT-E029",
+      "receiving_consequence": "Receive the missing repair_A intent membership and actual B counterobject as a not-certain answer to whether repair_A is acceptable at every compatible world. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/0",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E030",
+      "source": "A2:FCA-01",
+      "target": "A1:DB-12",
+      "contract_id": "ROOT-C-S12-ROOT-E030",
+      "receiving_consequence": "Receive the exact changed intent as an affected answer/warrant and invalidate the old active-repair summary at the new evidence version. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/0",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/11",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    },
+    {
+      "id": "S12-ROOT-E031",
+      "source": "A2:FCA-01",
+      "target": "A1:CI-03",
+      "contract_id": "ROOT-C-S12-ROOT-E031",
+      "receiving_consequence": "Receive the old/new intent difference as the qualified currentness result: the old active-repair answer cannot be reused without resolving the reopened exclusion. The receiver gets a concrete changed answer and counterobject while preserving historical scope. It does not conclude the external world changed or that B is actual.",
+      "guard": "Define G=H(E), M={repair_A,repair_B,pause}, and w I a iff a is in the supplied legal menu K(w). Thus the empty-seed FCA intent is G-prime=intersection(K(w):w in H(E)). The alternative active-repair context removes pause from M. This is an exact complete modeled incidence dictionary; no learned or empirical action attribute is invented.",
+      "evidence": {
+        "case": "S-R01",
+        "stage": "EXPLICIT_ANALYTICAL_RECEIVING_IN_THIS_PROPOSAL_ON_EXISTING_ROOT_OPERANDS",
+        "locators": [
+          "A2:data/registry.json#/properties/0",
+          "A1:research/integration/CANONICAL-CLAIMS.json#/claims/40",
+          "studies/root/CONSTRUCTIONS.md#S-R01",
+          "studies/root/study-inputs.json#/withdrawal",
+          "studies/root/study-results.json#/withdrawal",
+          "S-SCIENTIFIC-SYNTHESIS.md#5.2"
+        ]
+      },
+      "independent_premises": [
+        "W={A,B} is a supplied complete nonempty modeled universe for this calculation; no assertion that every physical possibility is represented.",
+        "M(obs_A)={A}, M(obs_B)={B} and current applicability are independent warranted interpretations; record authenticity alone does not establish them.",
+        "The current-use update withdraws a conjunct, not a modeled world, historical record or changed fault law.",
+        "Both compared envelopes must be nonempty and the same fixed per-world menu must be complete before a common-action inclusion/result is asserted. Missing menus and empty H retain their separate refusal statuses.",
+        "The active-repair objective excludes pause. The formal-legal objective includes it. No physical act or permission follows."
+      ],
+      "reentry": "Reopen if the native source interpretation, modeled carrier, query, action identity/menu, evidence applicability, observation contract, update alphabet or required receiving result changes. Retain the old frozen branch disposition as history."
+    }
+  ],
+  "already_material_supplements": [
+    {
+      "source": "A2:MDE-02",
+      "target": "A1:CI-02",
+      "case": "S-R03",
+      "existing_contract_ids": [
+        "S12-K07"
+      ],
+      "supplement": "The failed reduced update and explicit retain/reopen-second-bit remedy add a continuation-specific branch to this already material direction. Do not count a new direction."
+    },
+    {
+      "source": "A1:AR-09",
+      "target": "A2:CMP-01",
+      "case": "S-R03",
+      "existing_contract_ids": [
+        "S12-K01"
+      ],
+      "supplement": "Present-q versus q-after-update supplies a new case of the existing question-specific collision mechanism, not another factorization theorem or a newly material cell."
+    }
+  ],
+  "nonpromotion_controls": [
+    "Do not infer A1↔GTS materiality merely because S-R03 contains transitions. No native typed L/K/R graphs, matches, critical overlaps or TGG update menus are instantiated by this root case.",
+    "Do not retype the copy-second state update as ontology evolution, schema migration, a lens putback or an observed world event without the respective actual native operation.",
+    "S-R01 does not instantiate a new weak/strong physical fault law or reproduce A2 NOT-gate admission. Its finite compatible-population/menu operation is the established scope.",
+    "S-R02 response cells are modeled potential answers; the construction contains no actual search response or observed current world.",
+    "FCA action attributes in the six analytical proposals are exactly membership in the supplied modeled menus, not empirical learned features or a new physical safety theory.",
+    "Do not infer that present-answer factorization is necessary or sufficient for every future-operation task. The stronger commute condition is sufficient for the stated fixed-q, fixed-alphabet deterministic continuation contract."
+  ],
+  "reverse_rule": "Only the separately reasoned reverse entries listed here change. All other reverse dispositions remain as received.",
+  "independence": "All additions share the named cases and S authorship. Counts are receiving dispositions, not independent evidence or discoveries."
+}

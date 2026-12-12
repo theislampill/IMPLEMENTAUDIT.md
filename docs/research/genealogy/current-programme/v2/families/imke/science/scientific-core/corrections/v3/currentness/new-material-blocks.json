@@ -1,0 +1,561 @@
+[
+  {
+    "id": "V3-AR08-B001",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-05"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-05",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K001"
+    ],
+    "rationale": "Old K1 agreement is not a receipt that the changed-scope operation used u_abc. A current evaluation receipt or explicit reuse proof is required; the actual numerical K1/K2 comparison remains the independent OP02 input.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B002",
+    "status": "material",
+    "source_ids": [
+      "A2:CMP-06"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:CMP-06",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K002"
+    ],
+    "rationale": "Attribute changed rule/answer status to the new context; do not erase the original scope.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B003",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-01"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-01",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K003"
+    ],
+    "rationale": "A true original context-local implication is not reusable unchanged as the expanded-context implication.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B004",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-02"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-02",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K004"
+    ],
+    "rationale": "Keep K1 answers historical; return K2 answers for the explicit K2 request.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B005",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-05"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-05",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K005"
+    ],
+    "rationale": "Reject unchanged use of the old selected view for this K2 task; retain it as a valid K1 view.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B006",
+    "status": "material",
+    "source_ids": [
+      "A2:FCA-06"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:FCA-06",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K006"
+    ],
+    "rationale": "The old positive relational answer is not the current successor-state answer; this does not assert physical execution or authorization.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B007",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-01"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-01",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K007"
+    ],
+    "rationale": "Keep the source-state certificate attached to GX; it does not answer D-membership at the supplied successor GY.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B008",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-02"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-02",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K008"
+    ],
+    "rationale": "A historical rZ match certificate at GX is not current enabledness after the interfering rY step.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B009",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-03"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-03",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K009"
+    ],
+    "rationale": "Reject old HostX reuse under every received endpoint, while preserving uncertainty about HostY. No branch is invented.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B010",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-04"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-04",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K010"
+    ],
+    "rationale": "Retain the historical input-domain membership fact; reject its transfer as a current domain premise.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B011",
+    "status": "material",
+    "source_ids": [
+      "A2:GTS-05"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:GTS-05",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K011"
+    ],
+    "rationale": "The current hard-condition check succeeds after the actual formal move; that preserved fact does not preserve the soft score or establish progress/authority.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B012",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-01"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-01",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K012"
+    ],
+    "rationale": "The source purpose selects the actual protected question and changes the current-use verdict on the same independently supplied update. It need not itself produce the update; sharing OP08 genealogy adds no independent observation or discovery.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B013",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-02"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-02",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K013"
+    ],
+    "rationale": "Preservation of the named answer and current execution of the old renderer have different results. Use the supplied new decoder for current rows.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B014",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-03"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-03",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K014"
+    ],
+    "rationale": "Same first-coordinate value permits that bounded reuse; the complementary answer changes. A single update therefore has different current-use consequences by question.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-B015",
+    "status": "material",
+    "source_ids": [
+      "A2:MDE-07"
+    ],
+    "target_ids": [
+      "A1:AR-08"
+    ],
+    "member_pairs": [
+      {
+        "source": "A2:MDE-07",
+        "target": "A1:AR-08"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-K015"
+    ],
+    "rationale": "The retained current failure receipt defeats transfer of the old-expression success claim; the two repaired observations support only their stated finite scope.",
+    "guard": [
+      "The named input and successor scopes, object identities and predicate meanings are retained exactly.",
+      "This is the explicitly stated modeled present-use question; world adequacy and external action authority remain separate.",
+      "Other producers' supplied predicates/transition or numerical comparison remain independently attributed where used."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "Bounded formal receiving on already supplied source values.",
+      "No real historical event, empirical truth, general update completeness, automatic execution or authority.",
+      "Shared OP/graph constructions remain one genealogy, not multiple independent discoveries."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  },
+  {
+    "id": "V3-AR08-RB001",
+    "status": "material",
+    "source_ids": [
+      "A1:AR-08"
+    ],
+    "target_ids": [
+      "A2:CMP-05"
+    ],
+    "member_pairs": [
+      {
+        "source": "A1:AR-08",
+        "target": "A2:CMP-05"
+      }
+    ],
+    "contract_ids": [
+      "V3-AR08-RK001"
+    ],
+    "rationale": "The unfiltered five-record premise population becomes four current-scope records, only three with known reversibility, while old-success remains historically available. The receiver may not count old-success as current corroboration or turn the unknown row into confirmation. This adds a current-scope constraint to the evidence ledger without manufacturing a new empirical root.",
+    "guard": [
+      "Use C01's actual current-version question and literal field meanings.",
+      "CMP-05 still requires explicit inference dependencies to infer dependence of derived claims; distinct root labels do not establish statistical independence.",
+      "The existing C01 r3 counterexample and old/new statuses are authored evidence, not new measurements."
+    ],
+    "evidence": [
+      "corrections/qf01_residual/currentness/receiving-results.json",
+      "corrections/qf01_residual/currentness/source-receipts.json"
+    ],
+    "exceptions": [
+      "No A2 product is returned unchanged as an A1 contribution.",
+      "No independent empirical confirmation, completeness beyond C01, or scientific novelty claim."
+    ],
+    "reentry": "Changed carrier, interpretation, task, source scope or premise receipt requires the corresponding bounded reassessment; no automatic family promotion."
+  }
+]

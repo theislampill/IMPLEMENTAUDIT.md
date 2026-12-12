@@ -1,0 +1,56 @@
+{
+  "id": "A1-W02-FRESH-CONSISTENCY-CORRECTION",
+  "date": "2026-12-06",
+  "trigger": "Fresh checker findings relayed by root; no new disciplinary research",
+  "scope": "Cost-timing interpretation and withdrawal of treating metadata-only UNKNOWN as an executed missing-field test",
+  "changes": [
+    {
+      "file": "research/retrieval/IR-REPORT.md",
+      "before_sha256": "d6b408513b919b2db22cc8117c4a74db540029e0996c20f827a3f23c130ea688",
+      "after_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738"
+    },
+    {
+      "file": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+      "before_sha256": "cbc84630e9c9b3b358a1b645635a9be9590d9c6dbd19f4118013fa091a387b74",
+      "after_sha256": "7cb5b2bd49eb2d3b08a39d8532a100d0686a3b8ed1eb669022a8c9393ee84add"
+    },
+    {
+      "file": "research/retrieval/properties.json",
+      "before_sha256": "f7712fcfe71b47016dea636e101c3f32ad90d4723ba8cc8a05c3c659ac172baa",
+      "after_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf"
+    },
+    {
+      "file": "research/retrieval/predicates.json",
+      "before_sha256": "47cbe24129ea0ab15f3a1f79f9a3e180751073d4d4a9110a909adf75f7213ea4",
+      "after_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7"
+    },
+    {
+      "file": "research/retrieval/attributes.json",
+      "before_sha256": "d4ee387ffcc3cc74bf65166ec6caf454ca14b39b84513ce5fab40eeaaaccc5d2",
+      "after_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a"
+    },
+    {
+      "file": "research/retrieval/coverage.json",
+      "before_sha256": "527e081767ff2f65430b54fb91fd50e694129a6f7ea38f8569ac77fd86bf4d5d",
+      "after_sha256": "10821a5b2f6762c261f7e2ce6a40435b1712b33033e2ade2a7ae1b5c6df982df"
+    },
+    {
+      "file": "research/retrieval/internal-composition.json",
+      "before_sha256": "00df97fe318557637443b176f4cabf6f5d376142edfb92dd57844c7fb68365fe",
+      "after_sha256": "a68495bca7fb2090228edac8b045202abe50961bd83407cb948b36899ecb58b0"
+    },
+    {
+      "file": "research/continuation/INQUIRY-SEARCH-AND-ACCESS.json",
+      "before_sha256": "1dda17a73a68353e8b11b52856794fe8494b55d33f98e365900b4195fdc227b7",
+      "after_sha256": "8df26eff770da19d7b984384907cc76cfb8ba3ab3c61bd3082ef7823c6b7e4e4"
+    }
+  ],
+  "exact_delta": "research/continuation/IR-FRESH-CORRECTIONS.patch",
+  "preserved_check_history": "research/continuation/IR-CONTINUATION-CHECK-before-fresh-corrections.json",
+  "root_owned_followup": "Actual missing-field validation, successor execution receipt and global propagation; no claim of that implementation being checked by this edit.",
+  "root_owned_followup_received": {
+    "status": "Revised missing-field code and output inspected after root correction",
+    "result": "UNKNOWN_MODEL_INCOMPLETE with missing_fields=[base.prior_bad] and null choice after actual model-copy deletion",
+    "independence_limit": "No separate coauthor replay; root owns its execution and independent checker receiving."
+  }
+}

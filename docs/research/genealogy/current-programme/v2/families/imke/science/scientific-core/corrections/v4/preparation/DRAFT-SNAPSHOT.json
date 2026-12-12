@@ -1,0 +1,97 @@
+{
+  "role": "V4_AUTHOR_DRAFT_SNAPSHOT_FOR_FOCUSED_NONAUTHOR_PREPARATION",
+  "subject": "IMKE-S-AUTHOR-20261207-v4",
+  "finding": "IMKE-S-V3-QF01-R",
+  "files": [
+    {
+      "path": "S-SCIENTIFIC-SYNTHESIS.md",
+      "sha256": "f01764bd0ae53d43f1f16534d61058f3a6caea0d057cc662285bb70579417eb3"
+    },
+    {
+      "path": "FOCUSED-CONTINUATION-HANDBACK.md",
+      "sha256": "21603484d5b44553dcb1aad42b31d2ebbe9d66fed13154c8085b81e9a1d2bfee"
+    },
+    {
+      "path": "SCI-DOC-OPERATIVE.md",
+      "sha256": "b1174e66fef12a1602c4c72970708d9f42bf4497230067f5932a0e8ca598deb8"
+    },
+    {
+      "path": "PLANNER-B1-B3-INTAKE.md",
+      "sha256": "7c5dfa108afb992e1b9119ce16d86ae3ccd9b98dd3fde7d3eabb60f95d107ced"
+    },
+    {
+      "path": "corrections/v4/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "cd21e4766b1a856a074de652eb8bac1a7d12c114cee52b9d8c69c70fdd1ed2f1"
+    },
+    {
+      "path": "corrections/v4/RECEIVING-EVIDENCE.json",
+      "sha256": "de8047d7fa832f749801ddfc4bf845d23476fc35c40b793eeba021b64ceccbad"
+    },
+    {
+      "path": "corrections/v4/BEFORE-AFTER.json",
+      "sha256": "cecd355340c363b949270fa1163b300ffcdf01ae49953b4cb11ae710cfb38172"
+    },
+    {
+      "path": "corrections/v4/PROPAGATION-RECEIPT.json",
+      "sha256": "22c5bb2bd77f453c724dd863cd56ef20cfd91c70b392648bf4390c015e80c0e7"
+    },
+    {
+      "path": "corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "79f134c7dcfa5f26ad192a683d868d06d7232ce5a005b912bac8e2382867cd8b"
+    },
+    {
+      "path": "corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "0951e7b57474bf4e66ce0797c84a5c8946e0426e795bbb6afbb484a820d66dd6"
+    },
+    {
+      "path": "data/PAIR-ACCOUNTING.json",
+      "sha256": "51b2975e017600fffa51d9a586f1f5dd5830e7588fa5a8596517b67d818c66e6"
+    },
+    {
+      "path": "data/NEUTRAL-INTAKE.json",
+      "sha256": "bdcd6d53b185f499a7d9136a578d64aa917ee7718945cc84f31161b8b14e578b"
+    },
+    {
+      "path": "corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "f14a68cd2d7c88c0b159aaa75f1d53cca584fa0e022295870a2faf6256006a9e"
+    },
+    {
+      "path": "corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "bfa77bce9c3539351374850427b80212a794494b203b06521bb5771758620a15"
+    },
+    {
+      "path": "data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "0488d4f0bbe48ea2de6b13a4a980946142ddd2d35c12c2879273dc9870b122fc"
+    },
+    {
+      "path": "data/RELATION-BLOCKS.json",
+      "sha256": "dad4d14caf88c4e9cc17d2034ac8c13e100a83e81f7ddb285bdb148682a65953"
+    },
+    {
+      "path": "data/S-CANDIDATES.json",
+      "sha256": "8f55a447afa549f2b505a357df21c444f83e33a06462c6df272871f9170afc6e"
+    },
+    {
+      "path": "data/CONFIGURATIONS.json",
+      "sha256": "6910fdd0efbb772f95a72a85a7312808a6eb36dc962dc8e06e43df6b6ee72bd6"
+    },
+    {
+      "path": "data/SEMANTIC-BRIDGE.json",
+      "sha256": "1de702ad0fe00e8abbd9070418ae41ae48d38cfdaec0ac3dab2b90d900cf93c9"
+    },
+    {
+      "path": "data/INQUIRY-COVERAGE.json",
+      "sha256": "c810afc1d6204249257505e1a04a4f022bdcf6aaceea227f11594a2281b32deb"
+    },
+    {
+      "path": "data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8c741df97b4b3a0927efde48e6825baf2f353e025d4cd4f489f51c7bb253a17e"
+    },
+    {
+      "path": "methods/check_v4_receiving.py",
+      "sha256": "cad84890ba0a289d45a9af17e664b84e8a5089563bc1427c39331f9a42e8dc12"
+    }
+  ],
+  "scientific_experiments_executed": 0,
+  "source_result_sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+}

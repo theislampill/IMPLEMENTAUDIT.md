@@ -1,0 +1,22 @@
+{
+  "predecessor_subject": "A3-L3-author-v2",
+  "core_manifest_sha256": "f2eba09d3db13d1e11227d06f840dbe40059f39e32cc10c11ec1196f393d6032",
+  "public_manifest_sha256": "9e7f6740de515aab68aecdd7385140731f56ea8d0773bf14a7e27102c16008d0",
+  "archives": [
+    {
+      "file": "A3-L3-Frozen-Author-v2.zip",
+      "bytes": 10742270,
+      "sha256": "0f92737ce4e73d7f36ebb36bcde617da5c6dc5639c5f2bd1fd35b16e8c6fa4f2"
+    },
+    {
+      "file": "A3-L3-Proposed-Public-v2.zip",
+      "bytes": 1326300,
+      "sha256": "333a43382c6679b733c9290012868d4082ab65ff6e1d4a9bd7570c1e3efffafa"
+    }
+  ],
+  "v1": {
+    "file": "A3-L3-author-v1.zip",
+    "sha256": "ed06d4a3b4852067908423532a8892abfc958286b41b19a9cc37a899d6b4936b"
+  },
+  "preservation": "Exact v2 author/public archives copied into private prior-subjects; v2 archive itself retains v1. None is a substitute for successor science."
+}

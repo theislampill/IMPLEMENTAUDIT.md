@@ -1,0 +1,579 @@
+{
+  "searches": [
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "E F Codd 1970 A relational model data large shared data banks pdf IBM"
+        },
+        {
+          "q": "Charles Bachman 1973 Programmer as Navigator ACM paper pdf"
+        },
+        {
+          "q": "Peter Chen 1976 entity relationship model unified view data pdf"
+        },
+        {
+          "q": "Codd 1972 further normalization data base relational model functional dependency lossless decomposition"
+        }
+      ],
+      "branch": "data models and normalization",
+      "purpose": "Recover originals, not textbook-only histories",
+      "result_status": "returned; selected sources to inspect next",
+      "id": "SEARCH-DB-001",
+      "outcome_and_judgment_change": "Received Codd/Bachman/Chen routes; conceptual alternatives prevent reducing database science to a relational catalog. Normalization history lead retained separately.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system1_search_query",
+      "queries": [
+        {
+          "q": "site.research.ibm.com Fagin 1977 multivalued dependencies new normal form relational databases"
+        },
+        {
+          "q": "Imielinski Lipski 1984 incomplete information relational databases pdf"
+        },
+        {
+          "q": "Reiter 1978 closed world data bases pdf"
+        },
+        {
+          "q": "A critique of ANSI SQL isolation levels Berenson Bernstein Gray Melton O Neil 1995 pdf"
+        }
+      ],
+      "branch": "dependencies, incomplete information, isolation",
+      "purpose": "Find formal sources and known counterexamples; verify authoritative coverage",
+      "id": "SEARCH-DB-002",
+      "outcome_and_judgment_change": "Received Fagin MVD, incomplete-information, closed-world and isolation routes; Reiter abstract usable, PDF inaccessible; universal absence/snapshot implications narrowed.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system1_search_query",
+      "queries": [
+        {
+          "q": "semantic operators optimization LOTUS accuracy guarantees 2026 2025 Palimpzest DocETL query optimization primary paper",
+          "recency": 730
+        },
+        {
+          "q": "site.vldb.org pvldb 2026 semantic query operators LLM accuracy guarantees"
+        },
+        {
+          "q": "Buneman Khanna Tan 2001 why where characterization data provenance pdf"
+        },
+        {
+          "q": "Amsterdamer Deutch Tannen provenance aggregation negation semiring pdf"
+        }
+      ],
+      "branch": "current semantic operators and provenance limits",
+      "purpose": "Check cutoff/version status and positive-algebra limits",
+      "id": "SEARCH-DB-003",
+      "outcome_and_judgment_change": "Received LOTUS reference-relative definitions plus provenance successor branches; 2026 Abacus/current frontier discovered beyond supplied seed.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "\"SemBench: A Benchmark for Semantic Query Processing Engines\" pdf"
+        },
+        {
+          "q": "\"Abacus: A Cost-Based Optimizer for Semantic Operator Systems\" vldb 2026 pdf"
+        },
+        {
+          "q": "\"Sema: A High-Performance System for LLM-Based Semantic Query Processing\" pdf"
+        },
+        {
+          "q": "\"On the limitations of provenance for queries with difference\" pdf"
+        }
+      ],
+      "branch": "current frontier verification and nonmonotone provenance",
+      "purpose": "Recover exact peer-reviewed successors and genuine algebraic impossibility rather than universal provenance slogan",
+      "id": "SEARCH-DB-004",
+      "outcome_and_judgment_change": "SemBench version routes, Sema frontier and difference/aggregation corrections received/discovered; operator closure became a distinct boundary.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "Fagin Kolaitis Miller Popa 2005 Data exchange semantics query answering pdf universal solutions"
+        },
+        {
+          "q": "Lenzerini 2002 Data Integration A Theoretical Perspective pdf"
+        },
+        {
+          "q": "Arenas Bertossi Chomicki 1999 consistent query answers inconsistent databases pdf"
+        },
+        {
+          "q": "Snodgrass Ahn 1986 temporal databases valid time transaction time pdf"
+        }
+      ],
+      "branch": "integration, inconsistency and temporal data",
+      "purpose": "Receive exact semantics and boundary of virtual/derived answers",
+      "id": "SEARCH-DB-005",
+      "outcome_and_judgment_change": "Integration, data exchange, repair and temporal originals located; later author-page navigation recovered full exchange and temporal primary passages.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "DBToaster higher order delta processing 2012 incremental view maintenance pdf"
+        },
+        {
+          "q": "PRISM schema evolution 2008 Curino Moon Tanca Zaniolo pdf"
+        },
+        {
+          "q": "Selinger Astrahan Chamberlin Lorie Price 1979 access path selection relational database pdf"
+        },
+        {
+          "q": "Leis Gubichev Mirchev Boncz Kemper Neumann How Good Are Query Optimizers Really pdf 2015"
+        }
+      ],
+      "branch": "view maintenance, schema evolution and cost",
+      "purpose": "Receive constructive mechanisms and optimizer counterevidence",
+      "id": "SEARCH-DB-006",
+      "outcome_and_judgment_change": "DBToaster/PRISM/optimizer originals located; materialization and schema-change costs/limits prevent universal state-building recommendation.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "\"Same Query, Different Answer\" \"2610.13823\""
+        },
+        {
+          "q": "\"The Object-Oriented Database System Manifesto\" 1989 pdf"
+        },
+        {
+          "q": "\"Querying Semi-Structured Data\" Abiteboul 1997 pdf"
+        },
+        {
+          "q": "\"Cypher: An Evolving Query Language for Property Graphs\" 2018 pdf"
+        }
+      ],
+      "branch": "alternative representation traditions and current rewrite validity",
+      "purpose": "Avoid linear relational-to-LLM history and assess semantic reordering claim",
+      "id": "SEARCH-DB-007",
+      "outcome_and_judgment_change": "OO/semistructured/Cypher alternatives located; run-variance lead discovered but primary access incomplete.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system1_search_query",
+      "queries": [
+        {
+          "q": "site:research.ibm.com/publications \"Same Query\" \"Different Answer\""
+        },
+        {
+          "q": "site:arxiv.org \"2610.13823\""
+        },
+        {
+          "q": "site:arxiv.org \"Provenance for Aggregate Queries\""
+        },
+        {
+          "q": "site:cs.arizona.edu Snodgrass Ahn \"Temporal Databases\" \"Computer86\""
+        }
+      ],
+      "branch": "access recovery",
+      "purpose": "Verify current variance-study original and missing temporal/aggregate originals; failed discovery is not absence",
+      "id": "SEARCH-DB-008",
+      "outcome_and_judgment_change": "Official-primary recovery attempt produced aggregate provenance route but did not recover the October2026 variance paper; secondary empirical summaries not admitted.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system2_search_query",
+      "queries": [
+        {
+          "q": "Jim Gray 1981 transaction concept virtues limitations pdf"
+        },
+        {
+          "q": "Mohan ARIES 1992 recovery method fine granularity locking partial rollbacks write ahead logging pdf"
+        },
+        {
+          "q": "Dalvi Suciu efficient query evaluation probabilistic databases 2004 pdf independent tuples"
+        },
+        {
+          "q": "Kraska learned index structures 2018 paper pdf SIGMOD"
+        }
+      ],
+      "branch": "transaction recovery, uncertainty dependence and learned access",
+      "purpose": "Complete physical-cost and correctness boundaries; primary techniques not software recommendations",
+      "id": "SEARCH-DB-009",
+      "outcome_and_judgment_change": "Gray, ARIES, probabilistic-query and learned-index originals located; exact physical correction separated from semantic truth and evidence dependence.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    },
+    {
+      "date": "2026-12-06",
+      "tool": "system1_search_query",
+      "queries": [
+        {
+          "q": "\"Abacus\" \"Pareto\" \"Theorem 3.1\" correction",
+          "recency": 730
+        },
+        {
+          "q": "\"Abacus\" \"operator independence\" latency",
+          "recency": 730
+        },
+        {
+          "q": "\"Sema\" \"Semantic Query Processing\" 2026",
+          "recency": 730
+        }
+      ],
+      "branch": "current semantic operator guarantees and adversarial assumption check",
+      "purpose": "Check for available discussion or correction of the strict local-to-global Pareto implication; receive current successor without asserting novelty or comparative superiority",
+      "id": "SEARCH-DB-010",
+      "outcome_and_judgment_change": "Targeted Abacus theorem/correction search returned repetitions/secondary routes rather than an inspected correction; does not prove novelty or absence of errata. Sema primary abstract received via direct arXiv route.",
+      "log_provenance": "Exact queries/purpose saved at search time; outcome annotation consolidated after receiving."
+    }
+  ],
+  "primary_navigation_receipts": [
+    {
+      "source_id": "SRC-DB-01",
+      "route": "https://course.ccs.neu.edu/cs3200sp18s3/ssl/readings/codd.pdf",
+      "inspected_sections": [
+        "§1.1–1.3: independence, relational representation",
+        "connection-trap discussion near pp.385–386"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-02",
+      "route": "https://people.csail.mit.edu/tdanford/6830papers/bachman-programmer-as-navigator.pdf",
+      "inspected_sections": [
+        "opening and historical/model discussion, first 119 extracted lines"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-03",
+      "route": "https://csc.lsu.edu/~chen/pdf/erd-5-pages.pdf",
+      "inspected_sections": [
+        "abstract, §1, beginning of §2; author-hosted five-page excerpt"
+      ],
+      "actual_access": "PARTIAL_PRIMARY_EXCERPT",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-04",
+      "route": "https://www.comp.nus.edu.sg/~lingtw/papers/fagin.pdf",
+      "inspected_sections": [
+        "§§1–2 dependency definitions",
+        "Theorem1 and lossless-join equivalence"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-05",
+      "route": "https://www.inf.unibz.it/~nutt/Teaching/FDBs1718/FDBsPapers/imielinskiLipski-JACM-84.pdf",
+      "inspected_sections": [
+        "introduction and model setup; representation-systems routing"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-06",
+      "route": "https://www.cs.ubc.ca/tr/1977/tr-77-16",
+      "inspected_sections": [
+        "official report abstract"
+      ],
+      "actual_access": "ABSTRACT_ONLY",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-07",
+      "route": "https://web.stanford.edu/class/cs345d-01/rl/SQL-isolation-critique.pdf",
+      "inspected_sections": [
+        "§§1–2 isolation definitions",
+        "A5B/write-skew and snapshot discussion"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-08",
+      "route": "https://web.stanford.edu/class/archive/cs/cs240/cs240.1236/old/sp2014/readings/Gray81.pdf",
+      "inspected_sections": [
+        "abstract, introduction, beginning of general state-transition model"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-09",
+      "route": "https://www.cs.cmu.edu/~15849g/readings/mohan92.pdf",
+      "inspected_sections": [
+        "abstract and opening systems scope"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-10",
+      "route": "https://www2.cs.arizona.edu/~rts/pubs/Computer.pdf",
+      "inspected_sections": [
+        "opening and taxonomy pp.35–37: snapshot, rollback, historical and temporal models"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-11",
+      "route": "https://web.cs.ucla.edu/~zaniolo/papers/prism-vldb2008-cameraready.pdf",
+      "inspected_sections": [
+        "abstract and introduction",
+        "§4.2.2 non-invertible merge and provenance-tag workaround"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-12",
+      "route": "https://www.pure.ed.ac.uk/ws/files/16509989/Why_and_Where_A_Characterization_of_Data_Provenance.pdf",
+      "inspected_sections": [
+        "opening pp.1–3; why/where examples, rewrite issue and view-maintenance distinction"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-13",
+      "route": "https://web.cs.ucdavis.edu/~green/papers/pods07.pdf",
+      "inspected_sections": [
+        "opening annotation framework",
+        "Theorem4.3 valuation/evaluation commutation"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-14",
+      "route": "https://www.usenix.org/legacy/event/tapp11/tech/final_files/Amsterdamer.pdf",
+      "inspected_sections": [
+        "§§1–3, identities A9–A13, Proposition3.2, Corollary3.3, Proposition3.4 and counterexamples"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-15",
+      "route": "https://arxiv.org/html/1101.1110v1",
+      "inspected_sections": [
+        "abstract/introduction",
+        "aggregate-value construction and commutative-monoid/semimodule assumptions, lines99–112"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-16",
+      "route": "https://www.cin.ufpe.br/~if696/referencias/integracao/DI%20A%20Theoretical%20Perspective-Lenzerini-survey-pods2002.pdf",
+      "inspected_sections": [
+        "§§1–2 global/source/mapping framework",
+        "LAV/GAV sound, complete and exact view semantics"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-17",
+      "route": "https://s3.us.cloud-object-storage.appdomain.cloud/res-files/500-tcs05.pdf",
+      "inspected_sections": [
+        "abstract/introduction",
+        "Proposition4.2 and proof; Corollary4.3; Proposition4.4 inequality boundary"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-18",
+      "route": "https://marceloarenas.cl/publications/pods99.pdf",
+      "inspected_sections": [
+        "abstract/introduction and §2 repair definitions"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-19",
+      "route": "https://www.vldb.org/pvldb/vol5/p968_yanifahmad_vldb2012.pdf",
+      "inspected_sections": [
+        "§1 examples and recursive delta mechanism",
+        "materialization cost/search discussion"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-20",
+      "route": "https://web.eecs.umich.edu/~michjc/eecs584/Papers/selinger_1979.pdf",
+      "inspected_sections": [
+        "opening and access-path selection architecture"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-21",
+      "route": "https://ir.cwi.nl/pub/24379/24379D.pdf",
+      "inspected_sections": [
+        "abstract and §1 methodology/workload scope; publication record"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-22",
+      "route": "https://www.cs.cmu.edu/afs/cs/user/clamen/OODBMS/Manifesto/htManifesto/Manifesto.html",
+      "inspected_sections": [
+        "abstract/table of contents",
+        "Object identity section in node4.html"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-23",
+      "route": "https://ntrs.nasa.gov/citations/20050061322",
+      "inspected_sections": [
+        "official repository abstract/introduction excerpt"
+      ],
+      "actual_access": "ABSTRACT_AND_INTRODUCTION_EXCERPT",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-24",
+      "route": "https://homepages.inf.ed.ac.uk/libkin/papers/sigmod18.pdf",
+      "inspected_sections": [
+        "abstract/introduction",
+        "formal property-graph definition in §4"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-25",
+      "route": "https://homes.cs.washington.edu/~suciu/tech-report-vldb2004.pdf",
+      "inspected_sections": [
+        "§§1–2 introduction, example and set-semantics scope"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-26",
+      "route": "https://arxiv.org/html/1712.01208v3",
+      "inspected_sections": [
+        "§§1–2 access-model framing",
+        "§3.4 search correction",
+        "§5.1 overflow Bloom filter mechanism"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-27",
+      "route": "https://www.vldb.org/pvldb/vol18/p4171-patel.pdf",
+      "inspected_sections": [
+        "abstract/introduction",
+        "§§2.2–2.4 reference algorithms, statistical guarantees, ordering and aggregation assumptions"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-28",
+      "route": "https://www.vldb.org/pvldb/vol19/p1060-russo.pdf",
+      "inspected_sections": [
+        "§§1–2 system/operator sampling",
+        "§2.3 Eq.(1) independence and metric composition",
+        "§3.2 Theorem3.1 and proof",
+        "selected evaluation and limitations passages"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-29",
+      "route": "https://arxiv.org/html/2511.01716v2",
+      "inspected_sections": [
+        "abstract/version metadata",
+        "§4 scenarios",
+        "§§5.1–5.2 evaluation protocol and selected variability limitations"
+      ],
+      "actual_access": "SELECTED_PRIMARY_SECTIONS",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-30",
+      "route": "https://arxiv.org/abs/2603.11622",
+      "inspected_sections": [
+        "primary abstract and version metadata"
+      ],
+      "actual_access": "ABSTRACT_ONLY",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-31",
+      "route": "https://arxiv.org/abs/2610.13823",
+      "inspected_sections": [],
+      "actual_access": "PRIMARY_ACCESS_FAILED",
+      "date": "2026-12-06"
+    },
+    {
+      "source_id": "SRC-DB-32",
+      "route": "https://thaumatorium.com/articles/the-papers-of-ef-the-coddfather-codd/1971b-further-normalization-of-the-data-base-relational-model/",
+      "inspected_sections": [],
+      "actual_access": "DISCOVERED_NOT_READ",
+      "date": "2026-12-06"
+    }
+  ],
+  "access_recoveries": [
+    {
+      "url": "https://dspace.mit.edu/bitstreams/88551f68-e0c3-4a1e-a234-8f6b73fbe58f/download",
+      "outcome": "download inaccessible",
+      "recovery": "Author-hosted five-page excerpt of Chen1976 received; full paper not claimed read."
+    },
+    {
+      "url": "https://www.cs.ubc.ca/sites/default/files/tr/1977/TR-77-16.pdf",
+      "outcome": "failed on two attempts",
+      "recovery": "Official abstract only; proof not claimed inspected."
+    },
+    {
+      "url": "https://arxiv.org/html/2511.01716v3",
+      "outcome": "unverified version URL failed",
+      "recovery": "Version history checked; actual v2 received and used. Failed attempt is not evidence a v3 exists."
+    },
+    {
+      "url": "https://arxiv.org/abs/2610.13823",
+      "outcome": "primary inaccessible",
+      "recovery": "Official-domain search and PDF retry did not recover; secondary claims withheld."
+    },
+    {
+      "url": "https://arxiv.org/pdf/2610.13823",
+      "outcome": "primary inaccessible",
+      "recovery": "No numerical result used."
+    },
+    {
+      "url": "https://www.en.pms.ifi.lmu.de/publications/projektarbeiten/Felix.Weigel/xmlindex/material/abiteboul97querying.pdf",
+      "outcome": "garbled extracted text; screenshot tool returned only placeholders",
+      "recovery": "Readable original introduction/abstract excerpt from NASA record; detailed model not claimed received."
+    },
+    {
+      "url": "https://arxiv.org/html/1712.01208",
+      "outcome": "unversioned HTML failed",
+      "recovery": "Official record's actual v3 HTML link succeeded; exact correction passages inspected."
+    }
+  ],
+  "method": "Two engines used sequentially by turn; system1 used for official/current coverage, system2 for routine primary routes. Search-result titles alone were not treated as full reception. Tool output truncation led to selective re-open of material passages."
+}

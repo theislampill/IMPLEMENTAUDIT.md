@@ -1,0 +1,31 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/qf01/generator-replay/blocks.json",
+  "logical_schema": null,
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "blocks.json.gz",
+    "bytes": 864227,
+    "sha256": "87f84b2537f87a3d60d97b0275f7c780e881f6e404773f4e7a8ff4cdbdd145e5",
+    "git_blob_sha1": "8fe66434ab209dad9744525ada6e88b60543203b",
+    "uncompressed": {
+      "bytes": 12262516,
+      "sha256": "dffe7332f9d93fec78f333414c8983039669465c87eb7366491c694a89974d1b",
+      "git_blob_sha1": "49bab0fa830ab530ddc6b81c3a0c4d7e3616ad6b"
+    }
+  },
+  "original_metadata": {},
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "",
+    "count": 630
+  },
+  "record_arrays": [
+    {
+      "array": "",
+      "count": 630
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/qf01/generator-replay/blocks.json",
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md"
+}

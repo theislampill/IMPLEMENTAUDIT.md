@@ -1,0 +1,1486 @@
+{
+  "schema": "IMKE-S-v3-public-source-digest-routes-1",
+  "role": "Author public source correspondence; not a new scientific investigation",
+  "parent_files": 489,
+  "parent_file_counts": {
+    "A1": 229,
+    "A2": 112,
+    "A3": 148
+  },
+  "all_differing_same_path_parent_files": 90,
+  "public_only_parent_wrappers": 13,
+  "new_artifacts_inspected": 88,
+  "actual_referenced_differing_files": 6,
+  "scope": "Text/hash mentions in current new v3 author lanes, not a claim that every mentioned full original was reread. Existing v2 source routes remain unchanged historical correspondence.",
+  "routes": [
+    {
+      "alias": "A1:SCIENCE-MANIFEST.json",
+      "private_original_sha256": "c50b2fc75d8d42ddd68be0a76205396bdcad7bb1b370a89afe52a140fec08555",
+      "public_path": "parents/A1/SCIENCE-MANIFEST.json",
+      "public_sha256": "1be552ed7d748c412b736329bbf91ab61b3d3524276d045dfa4b5d8178d399b1",
+      "new_artifact_mentions": [
+        {
+          "artifact": "root/INPUT-RECEIPT.json",
+          "sha256": "110dc8eb6c281a08a5e9f82b4352fb4a578947529198c81b8e5c167e7d5712fb",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": false
+        }
+      ],
+      "json_difference_pointers": [
+        "/edition_kind",
+        "/files/@length",
+        "/files/0/bytes",
+        "/files/0/sha256",
+        "/files/1/bytes",
+        "/files/1/path",
+        "/files/1/sha256",
+        "/files/2/bytes",
+        "/files/2/path",
+        "/files/2/sha256",
+        "/files/3/bytes",
+        "/files/3/path",
+        "/files/3/sha256",
+        "/files/4/bytes",
+        "/files/4/path",
+        "/files/4/sha256",
+        "/files/13/bytes",
+        "/files/13/sha256",
+        "/files/18/bytes",
+        "/files/18/sha256",
+        "/files/27/bytes",
+        "/files/27/path",
+        "/files/27/sha256",
+        "/files/28/bytes",
+        "/files/28/path",
+        "/files/28/sha256",
+        "/files/29/bytes",
+        "/files/29/path",
+        "/files/29/sha256",
+        "/files/30/bytes",
+        "/files/30/path",
+        "/files/30/sha256",
+        "/files/31/bytes",
+        "/files/31/path",
+        "/files/31/sha256",
+        "/files/32/bytes",
+        "/files/32/path",
+        "/files/32/sha256",
+        "/files/33/bytes",
+        "/files/33/path",
+        "/files/33/sha256",
+        "/files/34/bytes",
+        "/files/34/path",
+        "/files/34/sha256",
+        "/files/35/bytes",
+        "/files/35/path",
+        "/files/35/sha256",
+        "/files/36/bytes",
+        "/files/36/path",
+        "/files/36/sha256",
+        "/files/37/bytes",
+        "/files/37/path",
+        "/files/37/sha256",
+        "/files/38/bytes",
+        "/files/38/path",
+        "/files/38/sha256",
+        "/files/39/bytes",
+        "/files/39/path",
+        "/files/39/sha256",
+        "/files/40/bytes",
+        "/files/40/path",
+        "/files/40/sha256",
+        "/files/41/bytes",
+        "/files/41/path",
+        "/files/41/sha256",
+        "/files/42/bytes",
+        "/files/42/path",
+        "/files/42/sha256",
+        "/files/43/bytes",
+        "/files/43/path",
+        "/files/43/sha256",
+        "/files/44/bytes",
+        "/files/44/path",
+        "/files/44/sha256",
+        "/files/45/bytes",
+        "/files/45/path",
+        "/files/45/sha256",
+        "/files/46/bytes",
+        "/files/46/path",
+        "/files/46/sha256",
+        "/files/47/bytes",
+        "/files/47/path",
+        "/files/47/sha256",
+        "/files/48/bytes",
+        "/files/48/path",
+        "/files/48/sha256",
+        "/files/49/bytes",
+        "/files/49/path",
+        "/files/49/sha256",
+        "/files/50/bytes",
+        "/files/50/path",
+        "/files/50/sha256",
+        "/files/51/bytes",
+        "/files/51/path",
+        "/files/51/sha256",
+        "/files/52/bytes",
+        "/files/52/path",
+        "/files/52/sha256",
+        "/files/53/bytes",
+        "/files/53/path",
+        "/files/53/sha256",
+        "/files/54/bytes",
+        "/files/54/path",
+        "/files/54/sha256",
+        "/files/55/bytes",
+        "/files/55/path",
+        "/files/55/sha256",
+        "/files/56/bytes",
+        "/files/56/path",
+        "/files/56/sha256",
+        "/files/57/bytes",
+        "/files/57/path",
+        "/files/57/sha256",
+        "/files/58/bytes",
+        "/files/58/path",
+        "/files/58/sha256",
+        "/files/59/bytes",
+        "/files/59/path",
+        "/files/59/sha256",
+        "/files/60/bytes",
+        "/files/60/path",
+        "/files/60/sha256",
+        "/files/61/bytes",
+        "/files/61/path",
+        "/files/61/sha256",
+        "/files/62/bytes",
+        "/files/62/path",
+        "/files/62/sha256",
+        "/files/63/bytes",
+        "/files/63/path",
+        "/files/63/sha256",
+        "/files/64/bytes",
+        "/files/64/path",
+        "/files/64/sha256",
+        "/files/65/path",
+        "/files/66/bytes",
+        "/files/66/path",
+        "/files/66/sha256",
+        "/files/67/bytes",
+        "/files/67/path",
+        "/files/67/sha256",
+        "/files/68/bytes",
+        "/files/68/path",
+        "/files/68/sha256",
+        "/files/69/path",
+        "/files/70/path",
+        "/files/71/bytes",
+        "/files/71/path",
+        "/files/71/sha256",
+        "/files/72/bytes",
+        "/files/72/path",
+        "/files/72/sha256",
+        "/files/73/bytes",
+        "/files/73/path",
+        "/files/73/sha256",
+        "/files/74/bytes",
+        "/files/74/path",
+        "/files/74/sha256",
+        "/files/75/path",
+        "/files/76/bytes",
+        "/files/76/path",
+        "/files/76/sha256",
+        "/files/77/bytes",
+        "/files/77/path",
+        "/files/77/sha256",
+        "/files/78/bytes",
+        "/files/78/path",
+        "/files/78/sha256",
+        "/files/79/bytes",
+        "/files/79/path",
+        "/files/79/sha256",
+        "/files/80/bytes",
+        "/files/80/path",
+        "/files/80/sha256",
+        "/files/81/bytes",
+        "/files/81/path",
+        "/files/81/sha256",
+        "/files/82/bytes",
+        "/files/82/path",
+        "/files/82/sha256",
+        "/files/83/bytes",
+        "/files/83/path",
+        "/files/83/sha256",
+        "/files/84/bytes",
+        "/files/84/path",
+        "/files/84/sha256",
+        "/files/85/bytes",
+        "/files/85/path",
+        "/files/85/sha256",
+        "/files/86/bytes",
+        "/files/86/path",
+        "/files/86/sha256",
+        "/files/87/bytes",
+        "/files/87/path",
+        "/files/87/sha256",
+        "/files/88/bytes",
+        "/files/88/path",
+        "/files/88/sha256",
+        "/files/89/bytes",
+        "/files/89/path",
+        "/files/89/sha256",
+        "/files/90/bytes",
+        "/files/90/path",
+        "/files/90/sha256",
+        "/files/91/bytes",
+        "/files/91/path",
+        "/files/91/sha256",
+        "/files/92/bytes",
+        "/files/92/path",
+        "/files/92/sha256",
+        "/files/93/bytes",
+        "/files/93/path",
+        "/files/93/sha256",
+        "/files/94/bytes",
+        "/files/94/path",
+        "/files/94/sha256",
+        "/files/95/bytes",
+        "/files/95/path",
+        "/files/95/sha256",
+        "/files/96/bytes",
+        "/files/96/path",
+        "/files/96/sha256",
+        "/files/97/bytes",
+        "/files/97/path",
+        "/files/97/sha256",
+        "/files/98/bytes",
+        "/files/98/path",
+        "/files/98/sha256",
+        "/files/99/bytes",
+        "/files/99/path",
+        "/files/99/sha256",
+        "/files/100/bytes",
+        "/files/100/path",
+        "/files/100/sha256",
+        "/files/101/bytes",
+        "/files/101/path",
+        "/files/101/sha256",
+        "/files/102/bytes",
+        "/files/102/path",
+        "/files/102/sha256",
+        "/files/103/bytes",
+        "/files/103/path",
+        "/files/103/sha256",
+        "/files/104/bytes",
+        "/files/104/path",
+        "/files/104/sha256",
+        "/files/105/bytes",
+        "/files/105/path",
+        "/files/105/sha256",
+        "/files/106/bytes",
+        "/files/106/path",
+        "/files/106/sha256",
+        "/files/107/bytes",
+        "/files/107/path",
+        "/files/107/sha256",
+        "/files/108/bytes",
+        "/files/108/path",
+        "/files/108/sha256",
+        "/files/109/bytes",
+        "/files/109/path",
+        "/files/109/sha256",
+        "/files/110/bytes",
+        "/files/110/path",
+        "/files/110/sha256",
+        "/files/111/bytes",
+        "/files/111/path",
+        "/files/111/sha256",
+        "/files/112/bytes",
+        "/files/112/path",
+        "/files/112/sha256",
+        "/files/113/bytes",
+        "/files/113/path",
+        "/files/113/sha256",
+        "/files/114/bytes",
+        "/files/114/path",
+        "/files/114/sha256",
+        "/files/115/bytes",
+        "/files/115/path",
+        "/files/115/sha256",
+        "/files/116/bytes",
+        "/files/116/path",
+        "/files/116/sha256",
+        "/files/117/bytes",
+        "/files/117/path",
+        "/files/117/sha256",
+        "/files/118/bytes",
+        "/files/118/path",
+        "/files/118/sha256",
+        "/files/119/bytes",
+        "/files/119/path",
+        "/files/119/sha256",
+        "/files/120/bytes",
+        "/files/120/path",
+        "/files/120/sha256",
+        "/files/121/bytes",
+        "/files/121/path",
+        "/files/121/sha256",
+        "/files/122/bytes",
+        "/files/122/path",
+        "/files/122/sha256",
+        "/files/123/bytes",
+        "/files/123/path",
+        "/files/123/sha256",
+        "/files/124/bytes",
+        "/files/124/path",
+        "/files/124/sha256",
+        "/files/125/bytes",
+        "/files/125/path",
+        "/files/125/sha256",
+        "/files/126/bytes",
+        "/files/126/path",
+        "/files/126/sha256",
+        "/files/127/bytes",
+        "/files/127/path",
+        "/files/127/sha256",
+        "/files/128/bytes",
+        "/files/128/path",
+        "/files/128/sha256",
+        "/files/129/bytes",
+        "/files/129/path",
+        "/files/129/sha256",
+        "/files/130/bytes",
+        "/files/130/path",
+        "/files/130/sha256",
+        "/files/131/bytes",
+        "/files/131/path",
+        "/files/131/sha256",
+        "/files/132/bytes",
+        "/files/132/path",
+        "/files/132/sha256",
+        "/files/133/bytes",
+        "/files/133/path",
+        "/files/133/sha256",
+        "/files/134/bytes",
+        "/files/134/path",
+        "/files/134/sha256",
+        "/files/135/bytes",
+        "/files/135/path",
+        "/files/135/sha256",
+        "/files/136/bytes",
+        "/files/136/path",
+        "/files/136/sha256",
+        "/files/137/bytes",
+        "/files/137/path",
+        "/files/137/sha256",
+        "/files/138/bytes",
+        "/files/138/path",
+        "/files/138/sha256",
+        "/files/139/bytes",
+        "/files/139/path",
+        "/files/139/sha256",
+        "/files/140/bytes",
+        "/files/140/path",
+        "/files/140/sha256",
+        "/files/141/bytes",
+        "/files/141/path",
+        "/files/141/sha256",
+        "/files/142/bytes",
+        "/files/142/path",
+        "/files/142/sha256",
+        "/files/143/bytes",
+        "/files/143/path",
+        "/files/143/sha256",
+        "/files/144/bytes",
+        "/files/144/path",
+        "/files/144/sha256",
+        "/files/145/bytes",
+        "/files/145/path",
+        "/files/145/sha256",
+        "/files/146/bytes",
+        "/files/146/path",
+        "/files/146/sha256",
+        "/files/147/bytes",
+        "/files/147/path",
+        "/files/147/sha256",
+        "/files/148/bytes",
+        "/files/148/path",
+        "/files/148/sha256",
+        "/files/149/bytes",
+        "/files/149/path",
+        "/files/149/sha256",
+        "/files/150/bytes",
+        "/files/150/path",
+        "/files/150/sha256",
+        "/files/151/bytes",
+        "/files/151/path",
+        "/files/151/sha256",
+        "/files/152/bytes",
+        "/files/152/path",
+        "/files/152/sha256",
+        "/files/153/bytes",
+        "/files/153/path",
+        "/files/153/sha256",
+        "/files/154/bytes",
+        "/files/154/path",
+        "/files/154/sha256",
+        "/files/155/bytes",
+        "/files/155/path",
+        "/files/155/sha256",
+        "/files/156/bytes",
+        "/files/156/path",
+        "/files/156/sha256",
+        "/files/157/bytes",
+        "/files/157/path",
+        "/files/157/sha256",
+        "/files/158/bytes",
+        "/files/158/path",
+        "/files/158/sha256",
+        "/files/159/bytes",
+        "/files/159/path",
+        "/files/159/sha256",
+        "/files/160/bytes",
+        "/files/160/path",
+        "/files/160/sha256",
+        "/files/161/bytes",
+        "/files/161/path",
+        "/files/161/sha256",
+        "/files/162/bytes",
+        "/files/162/path",
+        "/files/162/sha256",
+        "/files/163/bytes",
+        "/files/163/path",
+        "/files/163/sha256",
+        "/files/164/bytes",
+        "/files/164/path",
+        "/files/164/sha256",
+        "/files/165/bytes",
+        "/files/165/path",
+        "/files/165/sha256",
+        "/files/166/bytes",
+        "/files/166/path",
+        "/files/166/sha256",
+        "/files/167/bytes",
+        "/files/167/path",
+        "/files/167/sha256",
+        "/files/168/bytes",
+        "/files/168/path",
+        "/files/168/sha256",
+        "/files/169/bytes",
+        "/files/169/path",
+        "/files/169/sha256",
+        "/files/170/bytes",
+        "/files/170/path",
+        "/files/170/sha256",
+        "/files/171/bytes",
+        "/files/171/path",
+        "/files/171/sha256",
+        "/files/172/bytes",
+        "/files/172/path",
+        "/files/172/sha256",
+        "/files/173/bytes",
+        "/files/173/path",
+        "/files/173/sha256",
+        "/files/174/bytes",
+        "/files/174/path",
+        "/files/174/sha256",
+        "/files/175/bytes",
+        "/files/175/path",
+        "/files/175/sha256",
+        "/files/176/bytes",
+        "/files/176/path",
+        "/files/176/sha256",
+        "/files/177/bytes",
+        "/files/177/path",
+        "/files/177/sha256",
+        "/files/178/bytes",
+        "/files/178/path",
+        "/files/178/sha256",
+        "/files/179/bytes",
+        "/files/179/path",
+        "/files/179/sha256",
+        "/files/180/bytes",
+        "/files/180/path",
+        "/files/180/sha256",
+        "/files/181/bytes",
+        "/files/181/path",
+        "/files/181/sha256",
+        "/files/182/bytes",
+        "/files/182/path",
+        "/files/182/sha256",
+        "/files/183/bytes",
+        "/files/183/path",
+        "/files/183/sha256",
+        "/files/184/bytes",
+        "/files/184/path",
+        "/files/184/sha256",
+        "/files/185/bytes",
+        "/files/185/path",
+        "/files/185/sha256",
+        "/files/186/bytes",
+        "/files/186/path",
+        "/files/186/sha256",
+        "/files/187/bytes",
+        "/files/187/path",
+        "/files/187/sha256",
+        "/files/188/bytes",
+        "/files/188/path",
+        "/files/188/sha256",
+        "/files/189/bytes",
+        "/files/189/path",
+        "/files/189/sha256",
+        "/files/190/bytes",
+        "/files/190/path",
+        "/files/190/sha256",
+        "/files/191/bytes",
+        "/files/191/path",
+        "/files/191/sha256",
+        "/files/192/bytes",
+        "/files/192/path",
+        "/files/192/sha256",
+        "/files/193/bytes",
+        "/files/193/path",
+        "/files/193/sha256",
+        "/files/194/bytes",
+        "/files/194/path",
+        "/files/194/sha256",
+        "/files/195/bytes",
+        "/files/195/path",
+        "/files/195/sha256",
+        "/files/196/bytes",
+        "/files/196/path",
+        "/files/196/sha256",
+        "/files/197/bytes",
+        "/files/197/path",
+        "/files/197/sha256",
+        "/files/198/bytes",
+        "/files/198/path",
+        "/files/198/sha256",
+        "/files/199/bytes",
+        "/files/199/path",
+        "/files/199/sha256",
+        "/files/200/bytes",
+        "/files/200/path",
+        "/files/200/sha256",
+        "/files/201/bytes",
+        "/files/201/path",
+        "/files/201/sha256",
+        "/files/202/bytes",
+        "/files/202/path",
+        "/files/202/sha256",
+        "/files/203/bytes",
+        "/files/203/path",
+        "/files/203/sha256",
+        "/files/204/bytes",
+        "/files/204/path",
+        "/files/204/sha256",
+        "/files/205/bytes",
+        "/files/205/path",
+        "/files/205/sha256",
+        "/files/206/bytes",
+        "/files/206/path",
+        "/files/206/sha256",
+        "/files/207/bytes",
+        "/files/207/path",
+        "/files/207/sha256",
+        "/files/208/bytes",
+        "/files/208/path",
+        "/files/208/sha256",
+        "/files/209/bytes",
+        "/files/209/path",
+        "/files/209/sha256",
+        "/files/210/bytes",
+        "/files/210/path",
+        "/files/210/sha256",
+        "/files/211/bytes",
+        "/files/211/path",
+        "/files/211/sha256",
+        "/files/212/bytes",
+        "/files/212/path",
+        "/files/212/sha256",
+        "/files/213/bytes",
+        "/files/213/path",
+        "/files/213/sha256",
+        "/files/214/bytes",
+        "/files/214/path",
+        "/files/214/sha256",
+        "/files/215/bytes",
+        "/files/215/path",
+        "/files/215/sha256",
+        "/files/216/bytes",
+        "/files/216/path",
+        "/files/216/sha256",
+        "/files/217/bytes",
+        "/files/217/path",
+        "/files/217/sha256",
+        "/files/218/bytes",
+        "/files/218/path",
+        "/files/218/sha256",
+        "/files/219/bytes",
+        "/files/219/path",
+        "/files/219/sha256",
+        "/files/220/bytes",
+        "/files/220/path",
+        "/files/220/sha256",
+        "/files/221/bytes",
+        "/files/221/path",
+        "/files/221/sha256",
+        "/files/222/bytes",
+        "/files/222/path",
+        "/files/222/sha256",
+        "/files/223/bytes",
+        "/files/223/path",
+        "/files/223/sha256",
+        "/files/224/bytes",
+        "/files/224/path",
+        "/files/224/sha256",
+        "/files/225/bytes",
+        "/files/225/path",
+        "/files/225/sha256",
+        "/files/226/bytes",
+        "/files/226/path",
+        "/files/226/sha256"
+      ],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": null
+    },
+    {
+      "alias": "A1:research/integration/CANONICAL-CLAIMS.json",
+      "private_original_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "public_path": "parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "public_sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "new_artifact_mentions": [
+        {
+          "artifact": "currentness/AUTHOR-CONSISTENCY-RECEIPT.json",
+          "sha256": "5ba9ff4ddeca179ce61b74921b4e80155ca38850988b17ee1577a7e6c2a55832",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/causal-population.json",
+          "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/prepare_lane.py",
+          "sha256": "8f7361242ab50f953269872f6f7a3c5a9c089089eeda4bf21ad24a6a377efc50",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/source-receipts.json",
+          "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/AUTHOR-VERIFICATION.json",
+          "sha256": "ba06a35dc27763c9a893ed2d02b94cf9f2a189bd7595f1d060b0b553c32cb125",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/INPUTS.json",
+          "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/SOURCE-RECEIPTS.json",
+          "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/new-contracts.json",
+          "sha256": "d5dc06e87d8cbe68f85b18a54b333705a3b1f27efff167fd071c1c29e0a61458",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/INPUTS.json",
+          "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/build_inputs.py",
+          "sha256": "24189660aed715f00a61bf6f52202b39a64c708052395bcb237b2a460a146f6e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/new-contracts.json",
+          "sha256": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+          "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "preparation/POSTMAP-EXPOSURE.json",
+          "sha256": "a489a379310a39c3eacb08f4b7ccf58df1f5740936909b057198ba3b4cdee430",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "preparation/PREMAP-EXPOSURE.json",
+          "sha256": "21fe5eccc1e41b694f0f75b476b710c72104aad02c20d62828ac52d70ecfbfb0",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        }
+      ],
+      "json_difference_pointers": [
+        "/public_evidence_boundary"
+      ],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json#A1:research/integration/CANONICAL-CLAIMS.json"
+    },
+    {
+      "alias": "A1:research/integration/COMPOSITE-CLAIMS.json",
+      "private_original_sha256": "d984064f3bbe4dd2bb100ea52496cace93c325fc7bce6d7b56ac3651bf371127",
+      "public_path": "parents/A1/research/integration/COMPOSITE-CLAIMS.json",
+      "public_sha256": "6cba0527167cd2c641d36204a957cbabf9d58f89f243d6beed6379da4e22cf44",
+      "new_artifact_mentions": [
+        {
+          "artifact": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/INPUTS.json",
+          "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/SOURCE-RECEIPTS.json",
+          "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/INPUTS.json",
+          "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "fa5989fa08305cee83c20ea790e823788e13823602a1c9a175cc630e99cb5ebc",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/INPUTS.json",
+          "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        }
+      ],
+      "json_difference_pointers": [
+        "/public_evidence_boundary"
+      ],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json#A1:research/integration/COMPOSITE-CLAIMS.json"
+    },
+    {
+      "alias": "A2:data/registry.json",
+      "private_original_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "public_path": "parents/A2/data/registry.json",
+      "public_sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "new_artifact_mentions": [
+        {
+          "artifact": "currentness/AUTHOR-CONSISTENCY-RECEIPT.json",
+          "sha256": "5ba9ff4ddeca179ce61b74921b4e80155ca38850988b17ee1577a7e6c2a55832",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/causal-population.json",
+          "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/prepare_lane.py",
+          "sha256": "8f7361242ab50f953269872f6f7a3c5a9c089089eeda4bf21ad24a6a377efc50",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness/source-receipts.json",
+          "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/INPUTS.json",
+          "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "currentness_extension/new-contracts.json",
+          "sha256": "d5dc06e87d8cbe68f85b18a54b333705a3b1f27efff167fd071c1c29e0a61458",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/INPUTS.json",
+          "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/build_inputs.py",
+          "sha256": "24189660aed715f00a61bf6f52202b39a64c708052395bcb237b2a460a146f6e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "native_receiving/new-contracts.json",
+          "sha256": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "fa5989fa08305cee83c20ea790e823788e13823602a1c9a175cc630e99cb5ebc",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/INPUTS.json",
+          "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+          "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/finite-port-inputs.json",
+          "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+          "private_digest_literal_present": true,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "preparation/POSTMAP-EXPOSURE.json",
+          "sha256": "a489a379310a39c3eacb08f4b7ccf58df1f5740936909b057198ba3b4cdee430",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "preparation/PREMAP-EXPOSURE.json",
+          "sha256": "21fe5eccc1e41b694f0f75b476b710c72104aad02c20d62828ac52d70ecfbfb0",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        }
+      ],
+      "json_difference_pointers": [
+        "/metadata/edition_state",
+        "/sources/0/web_refs",
+        "/sources/1/web_refs",
+        "/sources/2/web_refs",
+        "/sources/3/web_refs",
+        "/sources/4/web_refs",
+        "/sources/5/web_refs",
+        "/sources/6/web_refs",
+        "/sources/7/web_refs",
+        "/sources/8/web_refs",
+        "/sources/9/web_refs",
+        "/sources/10/web_refs",
+        "/sources/11/web_refs",
+        "/sources/12/web_refs",
+        "/sources/13/web_refs",
+        "/sources/14/web_refs",
+        "/sources/15/web_refs",
+        "/sources/16/web_refs",
+        "/sources/17/web_refs",
+        "/sources/18/web_refs",
+        "/sources/19/web_refs",
+        "/sources/20/web_refs",
+        "/sources/21/web_refs",
+        "/sources/22/web_refs",
+        "/sources/23/web_refs",
+        "/sources/24/web_refs",
+        "/sources/25/web_refs",
+        "/sources/26/web_refs",
+        "/sources/27/web_refs",
+        "/sources/28/web_refs",
+        "/sources/29/web_refs",
+        "/sources/30/web_refs",
+        "/sources/31/web_refs",
+        "/sources/32/web_refs",
+        "/sources/33/web_refs",
+        "/sources/34/web_refs",
+        "/sources/35/web_refs",
+        "/sources/36/web_refs",
+        "/sources/37/web_refs",
+        "/sources/38/web_refs",
+        "/sources/39/web_refs",
+        "/sources/40/web_refs",
+        "/sources/41/web_refs",
+        "/sources/42/web_refs",
+        "/sources/43/web_refs",
+        "/sources/44/web_refs",
+        "/sources/45/web_refs",
+        "/sources/46/web_refs",
+        "/sources/47/web_refs",
+        "/sources/48/web_refs",
+        "/sources/49/web_refs",
+        "/sources/50/web_refs",
+        "/sources/51/web_refs",
+        "/sources/52/web_refs",
+        "/sources/53/web_refs",
+        "/sources/54/web_refs",
+        "/sources/55/web_refs",
+        "/sources/56/web_refs",
+        "/sources/57/web_refs",
+        "/sources/58/web_refs",
+        "/sources/59/web_refs",
+        "/sources/60/web_refs",
+        "/sources/61/web_refs",
+        "/sources/62/web_refs",
+        "/sources/63/web_refs",
+        "/sources/64/web_refs",
+        "/sources/65/web_refs",
+        "/sources/66/web_refs",
+        "/sources/67/web_refs",
+        "/sources/68/web_refs",
+        "/sources/69/web_refs",
+        "/sources/70/web_refs",
+        "/sources/71/web_refs",
+        "/sources/72/web_refs",
+        "/sources/73/web_refs",
+        "/sources/74/web_refs",
+        "/sources/75/public_access_status",
+        "/sources/75/public_limit",
+        "/sources/75/url",
+        "/sources/76/public_access_status",
+        "/sources/76/public_limit",
+        "/sources/76/url",
+        "/sources/77/web_refs"
+      ],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json#A2:data/registry.json"
+    },
+    {
+      "alias": "A2:data/relations.json",
+      "private_original_sha256": "f518680d9bc7ef64634f637303365aba034a59fcc2d347acb66321e0bd5c1468",
+      "public_path": "parents/A2/data/relations.json",
+      "public_sha256": "0c169cd4e1e3227dd7238fcf2703d2ff233cec3f37201defc83074366c2dd32c",
+      "new_artifact_mentions": [
+        {
+          "artifact": "native_receiving/INPUTS.json",
+          "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "fa5989fa08305cee83c20ea790e823788e13823602a1c9a175cc630e99cb5ebc",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/INPUTS.json",
+          "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+          "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/finite-port-inputs.json",
+          "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        }
+      ],
+      "json_difference_pointers": [
+        "/continuation_audit/old_subject_preserved",
+        "/directions/63/assessment_history/0/scope",
+        "/directions/64/assessment_history/0/scope",
+        "/directions/65/assessment_history/0/scope",
+        "/directions/66/assessment_history/0/scope",
+        "/directions/67/assessment_history/0/scope",
+        "/directions/68/assessment_history/0/scope",
+        "/directions/700/assessment_history/0/scope",
+        "/directions/740/assessment_history/0/scope",
+        "/directions/780/assessment_history/0/scope",
+        "/directions/820/assessment_history/0/scope",
+        "/directions/860/assessment_history/0/scope",
+        "/directions/900/assessment_history/0/scope"
+      ],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json#A2:data/relations.json"
+    },
+    {
+      "alias": "A2:reports/12-Receiving-Operations.md",
+      "private_original_sha256": "80197ae5e811da894f980785b4a50ab6a61c225be6a7e349a916fdcbade58448",
+      "public_path": "parents/A2/reports/12-Receiving-Operations.md",
+      "public_sha256": "1fd12daae45048df77d43555a197b33908d2f3737cfae2e023db47158cff84ee",
+      "new_artifact_mentions": [
+        {
+          "artifact": "native_receiving/INPUTS.json",
+          "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "fa5989fa08305cee83c20ea790e823788e13823602a1c9a175cc630e99cb5ebc",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "residual_audit/INPUTS.json",
+          "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+          "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+          "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        },
+        {
+          "artifact": "root/finite-port-inputs.json",
+          "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+          "private_digest_literal_present": false,
+          "source_alias_or_path_mentioned": true
+        }
+      ],
+      "json_difference_pointers": [],
+      "meaning": "Retain original private identity; use the exact public file and checked native body/value correspondence where appropriate. A literal mention does not prove fresh source reading or a whole-file semantic-equality claim.",
+      "inherited_correspondence": "receiving/PUBLIC-SOURCE-DIGEST-ROUTES.json#A2:reports/12-Receiving-Operations.md"
+    }
+  ],
+  "artifact_receipts": [
+    {
+      "path": "currentness/ARTIFACT-MANIFEST.json",
+      "sha256": "8fb4e405fc84ba5404232b7cd39e6790a7441c9e3ea618c4939a1ee8a0dff880"
+    },
+    {
+      "path": "currentness/AUTHOR-CONSISTENCY-RECEIPT.json",
+      "sha256": "5ba9ff4ddeca179ce61b74921b4e80155ca38850988b17ee1577a7e6c2a55832"
+    },
+    {
+      "path": "currentness/REPORT.md",
+      "sha256": "cbd8b03f6d6912453b3e0fb69ce586e02d04fb434c67ba2641df3a15c73dc217"
+    },
+    {
+      "path": "currentness/causal-population.json",
+      "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70"
+    },
+    {
+      "path": "currentness/currentness_receiving.py",
+      "sha256": "3713de7a6807c31851fdcd9448d38adf06eb1a5280861c882be27ab9f25b08f5"
+    },
+    {
+      "path": "currentness/directional-deltas.json",
+      "sha256": "50db8381b47b23cd2ef8c82c545b4962b5670df57c5578200baf3fadb18de5ff"
+    },
+    {
+      "path": "currentness/finish_lane.py",
+      "sha256": "6ffd312c2cd330035024fa3553ba74ca378e6c078b35b873ed3554aa3a8cf826"
+    },
+    {
+      "path": "currentness/integration-overlay.json",
+      "sha256": "e74cb5a45a3d8370ce97d22290b170409fa2b56008b66847bd3b1ae7bf24e019"
+    },
+    {
+      "path": "currentness/new-contracts.json",
+      "sha256": "8fadfc4a52b1fe01c85e665f48b7b045710a89a8230e01985e87b0d464565cd2"
+    },
+    {
+      "path": "currentness/new-material-blocks.json",
+      "sha256": "fbb9c0bfaddeeb523cab204589021e82aee44dd803915ecf100edde4a7106a5d"
+    },
+    {
+      "path": "currentness/prepare_lane.py",
+      "sha256": "8f7361242ab50f953269872f6f7a3c5a9c089089eeda4bf21ad24a6a377efc50"
+    },
+    {
+      "path": "currentness/propagation.json",
+      "sha256": "02051ddbdeec5490c7058d11b0ff2a25d14e0ec1aed5169e8b41643d86fd30b8"
+    },
+    {
+      "path": "currentness/receiving-inputs.json",
+      "sha256": "d27e624ac0932b5e94e7b0290ba0b51b810ee50202bd91aee1de440c6b4cdf7d"
+    },
+    {
+      "path": "currentness/receiving-results.json",
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329"
+    },
+    {
+      "path": "currentness/source-receipts.json",
+      "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622"
+    },
+    {
+      "path": "currentness_extension/AUTHOR-VERIFICATION.json",
+      "sha256": "ba06a35dc27763c9a893ed2d02b94cf9f2a189bd7595f1d060b0b553c32cb125"
+    },
+    {
+      "path": "currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+    },
+    {
+      "path": "currentness_extension/INPUTS.json",
+      "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17"
+    },
+    {
+      "path": "currentness_extension/MANIFEST.json",
+      "sha256": "cfc1f7ed87a65a8888ffc27e55e8533a8cac0244eec5604624c6d57f5bf0b668"
+    },
+    {
+      "path": "currentness_extension/PROPAGATION.json",
+      "sha256": "c83bf56032453e7644223dba3e73614210180089f8b4cb71c860f2db7d6df23b"
+    },
+    {
+      "path": "currentness_extension/REPORT.md",
+      "sha256": "30aa64172e188d96f2254a02d9b6da4c2bff4098bca9939eea60496cf6e30a3b"
+    },
+    {
+      "path": "currentness_extension/RESULTS.json",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e"
+    },
+    {
+      "path": "currentness_extension/SOURCE-RECEIPTS.json",
+      "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757"
+    },
+    {
+      "path": "currentness_extension/build_dispositions.py",
+      "sha256": "4a444fe9c7715b3d106c0c29605f71ae9a530987fcdae9cc92cb37cae1719680"
+    },
+    {
+      "path": "currentness_extension/build_inputs.py",
+      "sha256": "adf2ec9b0b13301951dbd76f79dad8de3adc7b2cf0fac9a0b152366230fb6651"
+    },
+    {
+      "path": "currentness_extension/integration-overlay.json",
+      "sha256": "e9c6f26c347ebc58e54b6e2acedca8fc02d8f141b26b248051f4bf39f9ce9444"
+    },
+    {
+      "path": "currentness_extension/new-contracts.json",
+      "sha256": "d5dc06e87d8cbe68f85b18a54b333705a3b1f27efff167fd071c1c29e0a61458"
+    },
+    {
+      "path": "currentness_extension/new-material-blocks.json",
+      "sha256": "cf1bb3eab548437aa5a828952d55ab6a23c0c1a38c7f411903b8cdbcd0147611"
+    },
+    {
+      "path": "currentness_extension/receiving.py",
+      "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7"
+    },
+    {
+      "path": "currentness_extension/verify_and_freeze.py",
+      "sha256": "4fb32e5a38b4aab5783dfad911010e13fc14618d729b47482cfa6a2a1a28183b"
+    },
+    {
+      "path": "native_receiving/AUTHOR-CHECK.json",
+      "sha256": "c35bae82832516179ed24d61a101c88a8f6609751ba0541d80d4374f02c0e527"
+    },
+    {
+      "path": "native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+    },
+    {
+      "path": "native_receiving/INPUTS.json",
+      "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d"
+    },
+    {
+      "path": "native_receiving/MANIFEST.json",
+      "sha256": "5c648a5184e0c140dda8bc475a903261235a0a409a62cf0218d3daf39960f4bb"
+    },
+    {
+      "path": "native_receiving/PREPARATION-CMP05-CORRECTION.json",
+      "sha256": "70ec2a2ba4fd420bfa818e8582eecc230ba5ef6908ed5486bc7253302fcb8465"
+    },
+    {
+      "path": "native_receiving/PROPAGATION.json",
+      "sha256": "9c57af6710076c786443d1962f4e2b3b4e01f9d41a725f2d2505292e13de6697"
+    },
+    {
+      "path": "native_receiving/REPORT.md",
+      "sha256": "5a70944ec17ba9b82a8838edd15003c0f705df6ef6c219ae2726cbe41ae30fac"
+    },
+    {
+      "path": "native_receiving/RESULTS.json",
+      "sha256": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a"
+    },
+    {
+      "path": "native_receiving/ROOT-OPPOSITE-RECEIPTS.json",
+      "sha256": "b61ea19081fb9b2bcb7a336f902656aeb3ecf3f2bc523570e2494443f2643bcf"
+    },
+    {
+      "path": "native_receiving/SOURCE-FRONTIER.md",
+      "sha256": "ec3663c166373c72a67573baed8b2cd9f81560dce70737ccaff30c51116f4eae"
+    },
+    {
+      "path": "native_receiving/build_dispositions.py",
+      "sha256": "f38bafc01941c966379f3acd51e39be36781ba9323e6af223cc9ae7107d60fc1"
+    },
+    {
+      "path": "native_receiving/build_inputs.py",
+      "sha256": "24189660aed715f00a61bf6f52202b39a64c708052395bcb237b2a460a146f6e"
+    },
+    {
+      "path": "native_receiving/emit_integration.py",
+      "sha256": "7ee5e0fe4fa59c38aa0f667735568fc6a5c15fd42ee792767319ca5d89c91dd8"
+    },
+    {
+      "path": "native_receiving/integration-overlay.json",
+      "sha256": "d01f085a9de793d629b95d6f2e744f63789cb6c2797bcdee20bde4191b46fc6a"
+    },
+    {
+      "path": "native_receiving/new-contracts.json",
+      "sha256": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0"
+    },
+    {
+      "path": "native_receiving/new-material-blocks.json",
+      "sha256": "1d8cefb9872d727cdb47c38cbef6c720945eabb40a2268339255b9646c8578d4"
+    },
+    {
+      "path": "native_receiving/receiving.py",
+      "sha256": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3"
+    },
+    {
+      "path": "residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "fa5989fa08305cee83c20ea790e823788e13823602a1c9a175cc630e99cb5ebc"
+    },
+    {
+      "path": "residual_audit/INPUTS.json",
+      "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e"
+    },
+    {
+      "path": "residual_audit/RESULTS.json",
+      "sha256": "f68611e87e6b3c0e10439d9f32cab4e4f2ccdc969f25cf38491a568923d7a462"
+    },
+    {
+      "path": "residual_audit/build_dispositions.py",
+      "sha256": "76f5ec5ab0ff844ae783788e75176a228c547643166a76fbea0dfaa7beba5b1f"
+    },
+    {
+      "path": "residual_audit/build_inputs.py",
+      "sha256": "602fa096281c82112f4cd4b43ade42eecc6278e2ca824b629e9a49c45800ddf8"
+    },
+    {
+      "path": "residual_audit/receiving.py",
+      "sha256": "a154bd30d1a62239f31cb83297f4fa9ac3dd4e42703f4da36d25619809ae6dea"
+    },
+    {
+      "path": "root/INPUT-RECEIPT.json",
+      "sha256": "110dc8eb6c281a08a5e9f82b4352fb4a578947529198c81b8e5c167e7d5712fb"
+    },
+    {
+      "path": "root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01"
+    },
+    {
+      "path": "root/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "29cf009c59d135d92a9f4655f301e3133d5e5b86cf87140d65b0dc6114665fa5"
+    },
+    {
+      "path": "root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a"
+    },
+    {
+      "path": "root/additional-inputs.json",
+      "sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a"
+    },
+    {
+      "path": "root/additional-results.json",
+      "sha256": "7dd12886003818d512ff919045386dc6e6fe668f08741ce4e513295569e9f967"
+    },
+    {
+      "path": "root/additional_receiving.py",
+      "sha256": "0fb6409dec82d433d51c2278b67acb93f291c1554999f73bf07544c6839fb640"
+    },
+    {
+      "path": "root/build_receiving_register.py",
+      "sha256": "4c4e077dd626cd18dc471e756f4035cd9703c8ded2e7cde120a65ed1ee93239e"
+    },
+    {
+      "path": "root/build_root_dossiers.py",
+      "sha256": "6882a4fbfa5cbbf2a66567cdf2742f4136666168b4b15cd8c621ec8d3b5d37e3"
+    },
+    {
+      "path": "root/build_usability_dossiers.py",
+      "sha256": "644ad63c6d5fe4590aec598c76c0975c33a1f8664cc082d590ffb788dc48d5ca"
+    },
+    {
+      "path": "root/complete_routes.py",
+      "sha256": "dd49bd2ac606d60a2a7742322b2cac7a6b10aa600c9b74612a5dd320c5f484db"
+    },
+    {
+      "path": "root/finalize_core.py",
+      "sha256": "b4252438b5c36a6eaa143f51b9e69026660a6932fa28f5964f47a13d85dfc0c7"
+    },
+    {
+      "path": "root/finite-port-inputs.json",
+      "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69"
+    },
+    {
+      "path": "root/finite-port-results.json",
+      "sha256": "9f8e3b5e4af93e2aa955c5ea34aea6cd44b2fe36cf5e4569197d2a6aa054153f"
+    },
+    {
+      "path": "root/finite_ports.py",
+      "sha256": "504b664be61afbfee05371db342681f99a8c621091235d44cbd3702f38276f00"
+    },
+    {
+      "path": "root/integrate_v3.py",
+      "sha256": "886a86b095a9edba0bf8f612ef37ac8d66dc29b9436647db007c28e13c141dcc"
+    },
+    {
+      "path": "root/propagate_v3.py",
+      "sha256": "1ee46087bf95db757d5a2f012394bddca6078f327ede761b85fcbf448a990914"
+    },
+    {
+      "path": "root/receive_inputs_v3.py",
+      "sha256": "d548e2a3c32620d51c6f678cc0bb2a5922a1c92cf1cb18caca1889c617961f20"
+    },
+    {
+      "path": "root/receive_v3.py",
+      "sha256": "b6f9860f29ee8fd032ebfb4a28c21b4afcdcc14123a9f914354a74f8ff1d3046"
+    },
+    {
+      "path": "root/receiving_registry.py",
+      "sha256": "630aedfb06cdddddd11829744b5a82de2118807f06787192c8c4467f0eb6cedb"
+    },
+    {
+      "path": "root/replay_final_receiving.py",
+      "sha256": "bba5d699b3275264d35ca58917f09038a3911d3507a0a56bc8980c6bc8883f65"
+    },
+    {
+      "path": "preparation/ADDITIONAL-PORT-CHECKS.json",
+      "sha256": "bc8b1466f55c74e893105fa32b5e9f42d7f24e04d8bc96ffe490989cdf48a0b0"
+    },
+    {
+      "path": "preparation/ADDITIONAL-PORT-CRITIQUE-RECEIPT.json",
+      "sha256": "3d0dc8edc4e666eb71e1727207375f51a3f795b5882258af1dcb196c6ffb8af5"
+    },
+    {
+      "path": "preparation/ADDITIONAL-PORT-CRITIQUE.md",
+      "sha256": "8424ae55520eab6e9617edf8156ef084c93dde196503ea7606f26640688fb464"
+    },
+    {
+      "path": "preparation/CURRENTNESS-EXTENSION-CHECKS.json",
+      "sha256": "cc5dd0b74fb012a1af17681ff6b5f088883c9987c392d24d0083e61d60d0734e"
+    },
+    {
+      "path": "preparation/CURRENTNESS-EXTENSION-CRITIQUE-RECEIPT.json",
+      "sha256": "3bf361a6692fdc169fa726e1f79aeda9a793ee65bc95a0624f65e213dc355705"
+    },
+    {
+      "path": "preparation/CURRENTNESS-EXTENSION-CRITIQUE.md",
+      "sha256": "1196a68da06a92835d6417f576df5e1105eccac15f5873c0b115a0e8f1cc5df1"
+    },
+    {
+      "path": "preparation/DRAFT-CONCERN-CMP05-EVIDENCE.json",
+      "sha256": "b1941affab5006e528f9cf05a50bf6e5a5cee72e39db640de7766574ec20ce6f"
+    },
+    {
+      "path": "preparation/DRAFT-CRITIQUE-RECEIPT.json",
+      "sha256": "1a90d51ecde63514c181227d54498d8a74e039a9c72ecf03b0885009173c146a"
+    },
+    {
+      "path": "preparation/DRAFT-NATIVE-CHECKS.json",
+      "sha256": "5f2c2c33bdfb776c39f4935483954bcceefd95d49961273f7f6494645b319d79"
+    },
+    {
+      "path": "preparation/DRAFT-PREPARATION-CRITIQUE.md",
+      "sha256": "70ccfe166091731564db3c018ed5cb6528b04ddbd88c547e5d073bb38f5b8c53"
+    },
+    {
+      "path": "preparation/MAP-FIXING-RECEIPT.json",
+      "sha256": "936da10295f1636a91d7c6dc9c8ffe5cb3b363e4f64081145fabd5aa61c03699"
+    },
+    {
+      "path": "preparation/POSTMAP-EXPOSURE.json",
+      "sha256": "a489a379310a39c3eacb08f4b7ccf58df1f5740936909b057198ba3b4cdee430"
+    },
+    {
+      "path": "preparation/PREMAP-EXPOSURE.json",
+      "sha256": "21fe5eccc1e41b694f0f75b476b710c72104aad02c20d62828ac52d70ecfbfb0"
+    },
+    {
+      "path": "preparation/PREPARATION-ADVERSARIAL-MAP.md",
+      "sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92"
+    }
+  ],
+  "new_raw_source_access_fields_or_tokens": [],
+  "additional_scientific_projection_required_by_this_scan": false,
+  "native_semantic_binding": "receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v3.json",
+  "warning": "Historical private/source/lane hashes remain historical identities. Current public-byte identities are supplied by the public manifests and correspondence; registry canonical native science uses the shared semantic digest."
+}

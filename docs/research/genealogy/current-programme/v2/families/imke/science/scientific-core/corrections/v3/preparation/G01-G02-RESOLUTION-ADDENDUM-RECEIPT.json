@@ -1,0 +1,14 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T08:26:56.776634+00:00",
+  "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-ADDENDUM.md",
+  "sha256": "8bbd4faa8e9913d33320f7773d17c13fac8b94dd8370fbc131bd06f6c238d79b",
+  "resolution_readback_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-READBACK.json",
+  "resolution_readback_sha256": "c8d354fe75a0859f16b2ba5be2b473510bf434017962558a27a7bf1d3a245b7c",
+  "G01_status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_INTEGRATION",
+  "G02_status": "ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_INTEGRATION",
+  "new_specific_defects_unresolved": [],
+  "no_author_core_mutation": true,
+  "no_terminal_qualification": true,
+  "frozen_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92"
+}

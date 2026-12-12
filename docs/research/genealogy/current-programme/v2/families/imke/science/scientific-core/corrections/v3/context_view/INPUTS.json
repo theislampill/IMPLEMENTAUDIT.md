@@ -1,0 +1,1514 @@
+{
+  "schema": "IMKE-S-v3-context-view-inputs-1",
+  "role": "Bounded author receiving from literal existing S C01/C02; no native investigation rerun",
+  "baseline_subject": "IMKE-S-AUTHOR-20261207-v2",
+  "baseline_core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+  "records": [
+    {
+      "id": "r1",
+      "version": 1,
+      "snapshot": true,
+      "reversible": true,
+      "root": "old-success"
+    },
+    {
+      "id": "r2",
+      "version": 2,
+      "snapshot": true,
+      "reversible": true,
+      "root": "new-success"
+    },
+    {
+      "id": "r4",
+      "version": 2,
+      "snapshot": false,
+      "reversible": false,
+      "root": "non-snapshot"
+    },
+    {
+      "id": "r3",
+      "version": 2,
+      "snapshot": true,
+      "reversible": false,
+      "root": "current-failure"
+    },
+    {
+      "id": "r5",
+      "version": 2,
+      "snapshot": true,
+      "reversible": null,
+      "root": "unmeasured"
+    }
+  ],
+  "original_C01": {
+    "claim": "A context-qualified top-k set can still miss a decisive counterexample. The named implication supplies the target predicate for one direct counterexample scan. A discovered counterexample refutes the universal at this declared modeled scope; a no-hit open-corpus search would not confirm it.",
+    "complete_known_current_implication": false,
+    "explicit_counterexample_query": [
+      "r3"
+    ],
+    "qualify_with_refill": [
+      "r2",
+      "r4"
+    ],
+    "question": "Every current represented snapshot is reversible?",
+    "ranked_ids": [
+      "r1",
+      "r2",
+      "r4",
+      "r3",
+      "r5"
+    ],
+    "refill_sample_implication": true,
+    "row_visits_direct_scan": 4,
+    "truncate_then_qualify": [
+      "r2"
+    ]
+  },
+  "original_C02": {
+    "claim": "No known-negative witness does not establish the implication. Missing incidence and missing source have different origins and both remain explicit. Completion enumeration is a cheap sufficient comparison here.",
+    "completion_results": [
+      {
+        "implication": false,
+        "unknown_reversible": false
+      },
+      {
+        "implication": true,
+        "unknown_reversible": true
+      }
+    ],
+    "explicit_negative_witnesses": [],
+    "necessary": false,
+    "possible": true,
+    "question": "Same implication after the explicit refutation record is unavailable; r5 remains unknown"
+  },
+  "inventory": [
+    {
+      "id": "QF01_INVENTORY_S12-C01",
+      "type": "existing_S_construction",
+      "source_bindings": [
+        {
+          "source": "A1:DB-07",
+          "binding": "Export the compatibility predicate version=2; records in another version cannot be joined into the current represented scope.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:IR-02",
+          "binding": "Export the actual rank order and top-two selection; ranking makes r3 unavailable in the first supplied sample.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:IR-05",
+          "binding": "Export the fact that the selected two rows do not exhaust the four current records or an external intended universe.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:IR-07",
+          "binding": "Export the surviving post-truncation evidence IDs, which omit the known counterexample r3.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:IR-08",
+          "binding": "Export current applicability of version-2 rows and exclusion of the historically separate r1.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:AR-08",
+          "binding": "Distinguish the historically valid version-1 occurrence from the current version-2 question.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:CI-01",
+          "binding": "Export the actual qualify-then-refill result {r2,r4}, correcting late filtering while retaining its limited coverage.",
+          "contract": "S12-K08"
+        },
+        {
+          "source": "A1:DB-13",
+          "binding": "Export the workload: decide the single named C01 implication on the four supplied current rows; do not require a complete theory.",
+          "contract": "S12-K23"
+        },
+        {
+          "source": "A1:IR-10",
+          "binding": "Export direct counterexample inspection as an available next action with no fabricated acquisition forecast.",
+          "contract": "S12-K23"
+        }
+      ],
+      "native_receipt": {
+        "path": "scientific-core/studies/information_models/construction-results.json",
+        "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+        "json_pointer": "/cases/S12-C01",
+        "value": {
+          "claim": "A context-qualified top-k set can still miss a decisive counterexample. The named implication supplies the target predicate for one direct counterexample scan. A discovered counterexample refutes the universal at this declared modeled scope; a no-hit open-corpus search would not confirm it.",
+          "complete_known_current_implication": false,
+          "explicit_counterexample_query": [
+            "r3"
+          ],
+          "qualify_with_refill": [
+            "r2",
+            "r4"
+          ],
+          "question": "Every current represented snapshot is reversible?",
+          "ranked_ids": [
+            "r1",
+            "r2",
+            "r4",
+            "r3",
+            "r5"
+          ],
+          "refill_sample_implication": true,
+          "row_visits_direct_scan": 4,
+          "truncate_then_qualify": [
+            "r2"
+          ]
+        }
+      },
+      "screen": "Existing actual values retained. Existing admitted material links are preserved; occurrence-role and codebook context inputs receive explicit additional routes below."
+    },
+    {
+      "id": "QF01_INVENTORY_S12-C02",
+      "type": "existing_S_construction",
+      "source_bindings": [
+        {
+          "source": "A1:DB-05",
+          "binding": "Export absence of a known-negative witness without a closed-world completeness warrant.",
+          "contract": "S12-K09"
+        },
+        {
+          "source": "A1:IR-05",
+          "binding": "Export the missing-source/partial-judgment boundary when r3 is unavailable and r5 is unknown.",
+          "contract": "S12-K09"
+        },
+        {
+          "source": "A1:IR-07",
+          "binding": "Export the actual available signed evidence, preserving unknown r5 rather than inventing a negative cell.",
+          "contract": "S12-K09"
+        },
+        {
+          "source": "A1:IR-09",
+          "binding": "Export an incomplete inquiry/stop receipt instead of a complete-theory claim after the available evidence is exhausted.",
+          "contract": "S12-K09"
+        }
+      ],
+      "native_receipt": {
+        "path": "scientific-core/studies/information_models/construction-results.json",
+        "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+        "json_pointer": "/cases/S12-C02",
+        "value": {
+          "claim": "No known-negative witness does not establish the implication. Missing incidence and missing source have different origins and both remain explicit. Completion enumeration is a cheap sufficient comparison here.",
+          "completion_results": [
+            {
+              "implication": false,
+              "unknown_reversible": false
+            },
+            {
+              "implication": true,
+              "unknown_reversible": true
+            }
+          ],
+          "explicit_negative_witnesses": [],
+          "necessary": false,
+          "possible": true,
+          "question": "Same implication after the explicit refutation record is unavailable; r5 remains unknown"
+        }
+      },
+      "screen": "Existing actual values retained. Existing admitted material links are preserved; occurrence-role and codebook context inputs receive explicit additional routes below."
+    }
+  ],
+  "native_records": {
+    "A1:DB-05": {
+      "canonical_pointer": "/claims/4",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/4",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "DB-05",
+        "title": "Absence needs a completeness or possible-world interpretation",
+        "disciplines": [
+          "Database Systems"
+        ],
+        "original_statement": "If a query finds no supporting row, the proposition is false.",
+        "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+        "admission_reason": "Unknown information is coerced into a false verdict.",
+        "retention_status": "ADMITTED_BOUNDARY",
+        "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+        "runtime_evaluation_status": "NOT_EVALUATED",
+        "evidence_strength": "formal primary support plus analytical transfer",
+        "bearer": "query, source coverage contract and incomplete-data representation",
+        "problem": "Unknown information is coerced into a false verdict.",
+        "failure_mechanism": "Open or partial sources omit true tuples; marked unknowns can correlate across operations; an empty result can also reflect access or scope failure.",
+        "constructive_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+        "applicability": {
+          "trigger": "negative conclusions, missing values, incomplete sources or mappings",
+          "nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness"
+        },
+        "assumptions": [
+          "possible-world or completeness semantics is stated",
+          "scope and access ceiling are visible"
+        ],
+        "inputs": [
+          "partial instance",
+          "query",
+          "allowed worlds/mappings",
+          "completeness claim"
+        ],
+        "outputs": [
+          "certain/possible answers",
+          "world-proposition epistemic status",
+          "separate validity status of an asserted negative-entailment warrant"
+        ],
+        "consumer": "negative-evidence consumer",
+        "cheap_alternative": "Read a small authoritative complete register directly when that covers the exact question.",
+        "benefit": "Makes negative decisions proportional to their evidential scope.",
+        "costs": [
+          "coverage evidence",
+          "possible-world computational cost",
+          "maintaining local completeness assertions"
+        ],
+        "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+        "criticism_or_contrary_evidence": "Closed-world reasoning is valuable within justified domains; not all absent evidence is permanently unknowable. Universal-solution UCQ results do not extend unchanged to inequalities.",
+        "source_ids": [
+          "SRC-DB-05",
+          "SRC-DB-06",
+          "SRC-DB-16",
+          "SRC-DB-17"
+        ],
+        "attribute_ids": [
+          "ATTR-DB-02",
+          "ATTR-DB-05",
+          "ATTR-DB-06"
+        ],
+        "predicate_ids": [
+          "PRED-DB-05"
+        ],
+        "profile_ids": [
+          "PROFILE-DB-EXACT-READ",
+          "PROFILE-DB-FEDERATED-ANSWER",
+          "PROFILE-DB-SEMANTIC-PIPELINE"
+        ],
+        "cases": [
+          "DB-CASE-05",
+          "DB-CASE-08"
+        ],
+        "qualification": "Reiter received at abstract level only; detailed representation and query boundaries are grounded in the other received primary sources and finite model. A true permitted completion makes an asserted negative-entailment warrant FAIL, while the underlying world proposition may remain UNKNOWN.",
+        "change_and_reentry": "Reopen after source additions, access restoration, new completeness evidence, mapping or query-language change.",
+        "open_questions": [
+          "Where can completeness be established locally at reasonable cost?"
+        ],
+        "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample",
+        "record_path": "research/database/properties.json"
+      }
+    },
+    "A1:DB-07": {
+      "canonical_pointer": "/claims/6",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/6",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "DB-07",
+        "title": "Temporal and context compatibility govern evidence joins",
+        "disciplines": [
+          "Database Systems"
+        ],
+        "original_statement": "Matching entity identifiers allow records to be combined.",
+        "evolved_statement": "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+        "admission_reason": "Individually accurate records can be inapplicable to each other.",
+        "retention_status": "ADMITTED_SCOPED",
+        "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+        "runtime_evaluation_status": "NOT_EVALUATED",
+        "evidence_strength": "formal primary support plus analytical transfer",
+        "bearer": "joined records and their entity/context/time dimensions",
+        "problem": "Individually accurate records can be inapplicable to each other.",
+        "failure_mechanism": "An old test is joined to a new requirement by name; time of recording is treated as time of validity; nonoverlapping valid intervals yield a fabricated combined state.",
+        "constructive_mechanism": "Carry sufficient context and time dimensions; join on compatible scope or use explicit temporal overlap/cross-version rules; distinguish prior recorded belief from current reconstructed history.",
+        "applicability": {
+          "trigger": "cross-version, cross-time, cross-role or cross-scope evidence composition",
+          "nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE"
+        },
+        "assumptions": [
+          "context identifiers have meaningful semantics",
+          "valid and recorded time are not conflated",
+          "cross-context transforms are justified"
+        ],
+        "inputs": [
+          "entity/role key",
+          "valid interval",
+          "recorded time",
+          "context/version",
+          "join predicate"
+        ],
+        "outputs": [
+          "applicable joined evidence or absence of applicable evidence"
+        ],
+        "consumer": "claim composer and historical reader",
+        "cheap_alternative": "Attach the relevant version/context to the one observation and read it directly.",
+        "benefit": "Avoids unsupported composed verdicts; preserves multiple legitimate historical questions.",
+        "costs": [
+          "additional context fields",
+          "temporal joins",
+          "uncertain validity intervals"
+        ],
+        "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+        "criticism_or_contrary_evidence": "Requiring exact version equality can be overly strict if a justified compatibility relation exists. A timestamp is not itself proof of currentness.",
+        "source_ids": [
+          "SRC-DB-01",
+          "SRC-DB-10"
+        ],
+        "attribute_ids": [
+          "ATTR-DB-01",
+          "ATTR-DB-02",
+          "ATTR-DB-08",
+          "ATTR-DB-09"
+        ],
+        "predicate_ids": [
+          "PRED-DB-07"
+        ],
+        "profile_ids": [
+          "PROFILE-DB-EXACT-READ",
+          "PROFILE-DB-MAINTAINED-VIEW",
+          "PROFILE-DB-TEMPORAL-RECORD",
+          "PROFILE-DB-FEDERATED-ANSWER",
+          "PROFILE-DB-SEMANTIC-PIPELINE"
+        ],
+        "cases": [
+          "DB-CASE-01"
+        ],
+        "qualification": "Current applicability is a semantic obligation, not a universal maximum-age rule.",
+        "change_and_reentry": "Reopen on context changes, retroactive corrections, identity remapping or new validity evidence.",
+        "open_questions": [
+          "Which context dimensions actually affect this claim?"
+        ],
+        "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample",
+        "record_path": "research/database/properties.json"
+      }
+    },
+    "A1:DB-13": {
+      "canonical_pointer": "/claims/12",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/12",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "DB-13",
+        "title": "Optimization needs a valid plan space, cost model and cheaper control",
+        "disciplines": [
+          "Database Systems"
+        ],
+        "original_statement": "The optimized or materialized plan is the best way to answer.",
+        "evolved_statement": "A cost-based selection is conditional on semantic validity, considered alternatives, model estimates and workload. Setup, maintenance, validation, retention and failure/retry costs belong in comparison with direct access.",
+        "admission_reason": "A formal optimizer or observed maximum speedup is treated as a universal benefit warrant.",
+        "retention_status": "ADMITTED_SCOPED",
+        "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+        "runtime_evaluation_status": "NOT_EVALUATED",
+        "evidence_strength": "formal primary support plus analytical transfer",
+        "bearer": "query/maintenance workload and candidate physical plans",
+        "problem": "A formal optimizer or observed maximum speedup is treated as a universal benefit warrant.",
+        "failure_mechanism": "Bad cardinality/quality estimates choose poor plans; setup dominates a small task; stored state creates upkeep; uncounted retries or sampling bias distort comparison.",
+        "constructive_mechanism": "Separate correctness from cost; state the candidate space and objective; include a direct baseline and end-to-end overhead; measure the intended workload before a benefit claim.",
+        "applicability": {
+          "trigger": "multiple materially different execution or maintenance choices with repeated/nontrivial cost",
+          "nontrigger": "no optimization/net-benefit comparison or strategy preference requiring a cost claim is being assessed; an exact cheap read remains a valid candidate in an applicable comparison"
+        },
+        "assumptions": [
+          "candidates answer the same qualified question or disclose approximation",
+          "cost horizon and workload are explicit"
+        ],
+        "inputs": [
+          "candidate plans",
+          "workload",
+          "estimates or observations",
+          "setup/maintenance budget"
+        ],
+        "outputs": [
+          "qualified plan choice and uncertainty",
+          "no-net-benefit outcome when justified"
+        ],
+        "consumer": "resource allocator and repeated-workflow owner",
+        "cheap_alternative": "Direct source read, simple scan or full recomputation, with no persistent index/view.",
+        "benefit": "Potential reduction of total work subject to explicit quality/coverage constraints.",
+        "costs": [
+          "planning/sampling",
+          "indexes/materialization",
+          "retention",
+          "model drift",
+          "validation and failed runs"
+        ],
+        "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+        "criticism_or_contrary_evidence": "JOB exposes estimator sensitivity in its tested setting; learned indexes with correction and semantic operators pose different correctness questions. No general preference for either learned or conventional access follows.",
+        "source_ids": [
+          "SRC-DB-19",
+          "SRC-DB-20",
+          "SRC-DB-21",
+          "SRC-DB-26",
+          "SRC-DB-28",
+          "SRC-DB-29"
+        ],
+        "attribute_ids": [
+          "ATTR-DB-02",
+          "ATTR-DB-16",
+          "ATTR-DB-18",
+          "ATTR-DB-20"
+        ],
+        "predicate_ids": [
+          "PRED-DB-13"
+        ],
+        "profile_ids": [
+          "PROFILE-DB-MAINTAINED-VIEW",
+          "PROFILE-DB-SEMANTIC-PIPELINE"
+        ],
+        "cases": [
+          "DB-CASE-09",
+          "DB-CASE-10"
+        ],
+        "qualification": "No external benchmark replication or operational benefit measurement; comparisons remain research-qualified.",
+        "change_and_reentry": "Reopen on workload, model, prices/latency, update rates, failure behavior or candidate-space changes.",
+        "open_questions": [
+          "What is the total cost over the actual horizon, including maintaining the evidence itself?"
+        ],
+        "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample",
+        "record_path": "research/database/properties.json"
+      }
+    },
+    "A1:IR-02": {
+      "canonical_pointer": "/claims/17",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/17",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-02",
+        "name": "Representation and ranking fit",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "Use the strongest semantic retriever to obtain the best evidence.",
+        "evolved_statement": "Choose lexical, probabilistic, language-model, dense, reranking or fusion methods against the task, corpus, candidate coverage and total cost; interpret scores only according to demonstrated semantics.",
+        "admission_reason": "Vocabulary mismatch, term dependence, sparse data and domain shifts affect different ranking families differently.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+        "evidence_strength": "Established mechanisms, historical empirical scopes, executed score-scale counterexample; no current universal winner.",
+        "applicability": {
+          "trigger": "A method choice could materially alter discovery, ranking or resource use",
+          "nontrigger": "No ranking, comparative method-fit or score-interpretation claim is used or assessed. An exact lookup is a valid cheap method when method fit is assessed."
+        },
+        "bearer": "Retrieval procedure on a collection snapshot",
+        "problem": "Vocabulary mismatch, term dependence, sparse data and domain shifts affect different ranking families differently.",
+        "failure_mechanism": "Unstated tokenization/chunking/training assumptions, missing candidates, correlated fusion errors and uncalibrated scores.",
+        "constructive_mechanism": "Compare simple baselines with complementary representations; keep representation version, negative-sampling and scoring assumptions visible.",
+        "inputs": "Query, corpus, model/index, budget, judgments",
+        "outputs": "Candidate ranking and calibrated claims about its limits",
+        "consumer": "Search operator and evaluator",
+        "assumptions_dependencies": "Relevant item exists and is representable; evaluation distribution is informative; no calibration inferred from monotone ranking",
+        "cheap_alternative": "Literal/Boolean lookup, lexical BM25 or small corpus scan",
+        "benefit": "Can find evidence beyond exact wording while preserving low-cost exact-match strengths",
+        "costs": "Index build, embeddings, model training, approximate search, reranking and maintenance; unmeasured here",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "DPR has task-specific lexical counterexamples; BEIR pool bias can change rank comparisons; fusion cannot create absent evidence.",
+        "source_ids": [
+          "SRC-IR-01",
+          "SRC-IR-02",
+          "SRC-IR-08",
+          "SRC-IR-09",
+          "SRC-IR-11",
+          "SRC-IR-18"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-RANKER",
+          "ATTR-IR-QUERY",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-COST"
+        ],
+        "predicate_ids": [
+          "PRED-IR-RANK",
+          "PRED-IR-QRELS"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-RANKING",
+          "PROFILE-IR-COVERAGE"
+        ],
+        "qualification": "Established mechanisms, historical empirical scopes, executed score-scale counterexample; no current universal winner.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "Complementary rankings recover a differently represented candidate.",
+          "adverse": "Dense ranking misses exact identifier; same order has arbitrary score scale.",
+          "cheap": "Exact identifier lookup avoids ranking infrastructure."
+        },
+        "open_questions": "For a proposed workload, what gain survives fresh judgments and lifecycle cost accounting?",
+        "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "record_path": "research/retrieval/properties.json",
+        "title": "Representation and ranking fit"
+      }
+    },
+    "A1:IR-05": {
+      "canonical_pointer": "/claims/20",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/20",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-05",
+        "name": "Coverage and judgment aware evaluation",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "A higher retrieval metric proves a better retrieval system.",
+        "evolved_statement": "Interpret retrieval scores only with corpus scope, relevance definition, judgment selection, unjudged policy, and uncertainty; incomplete or biased labels may change the apparent method order.",
+        "admission_reason": "Test collections expose only selected judgments; an unjudged item is not known nonrelevant.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+        "evidence_strength": "Primary incomplete-label experiments, BEIR direct rejudgment and exact finite rank-reversal probe.",
+        "applicability": {
+          "trigger": "Metrics or absence claims depend on a sampled/pooled judged set",
+          "nontrigger": "No retrieval-evaluation or absence claim depends on judgments or corpus coverage in the assessed operation. Complete known judgments can satisfy this obligation; they do not make it inapplicable."
+        },
+        "bearer": "Comparative retrieval evaluation",
+        "problem": "Test collections expose only selected judgments; an unjudged item is not known nonrelevant.",
+        "failure_mechanism": "Pool contributors shape evaluated positives; treating absence of labels as negatives penalizes novel retrieval.",
+        "constructive_mechanism": "Inspect judged coverage, rejudge material holes, perform sensitivity analysis and qualify metric claims.",
+        "inputs": "Corpus, qrels, pool formation, rankings, metric specification",
+        "outputs": "Bounded comparison and unresolved-label burden",
+        "consumer": "Scientific evaluator",
+        "assumptions_dependencies": "Judgment rubric meaningful; robustness method's sampling assumptions hold; no universal bias correction",
+        "cheap_alternative": "Small explicit adjudication of consequential unjudged items",
+        "benefit": "Avoids spurious rankings and identifies where new judgments are valuable",
+        "costs": "Judging cost, assessor disagreement, sampling uncertainty; cannot cheaply exhaust open corpus",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "Bpref reduces sensitivity to missing judgments under studied conditions but does not cure systematically biased pools.",
+        "source_ids": [
+          "SRC-IR-04",
+          "SRC-IR-06",
+          "SRC-IR-11"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-JUDGMENTS",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RANKER"
+        ],
+        "predicate_ids": [
+          "PRED-IR-QRELS"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-COVERAGE",
+          "PROFILE-IR-TASK"
+        ],
+        "qualification": "Primary incomplete-label experiments, BEIR direct rejudgment and exact finite rank-reversal probe.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "Rejudging b,c restores B's higher fixture AP.",
+          "adverse": "Observed AP favors A although complete labels favor B.",
+          "cheap": "Inspect the few novel top results rather than rebuild benchmark."
+        },
+        "open_questions": "Which selection mechanism generated missing labels, and can sampling identify the relevant correction?",
+        "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "record_path": "research/retrieval/properties.json",
+        "title": "Coverage and judgment aware evaluation"
+      }
+    },
+    "A1:IR-07": {
+      "canonical_pointer": "/claims/22",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/22",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-07",
+        "name": "Evidence use after retrieval",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "If the decisive document is retrieved, it informs the answer.",
+        "evolved_statement": "Assess whether received evidence is preserved and supports the output under context, placement, contradiction and truncation constraints; retrieval success is an intermediate event.",
+        "admission_reason": "Available passages can be missed, drowned by distraction or misintegrated.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+        "evidence_strength": "Primary controlled contextual and benchmark observations; general conditional use requirement is analytical.",
+        "applicability": {
+          "trigger": "Substantive output depends on supplied text",
+          "nontrigger": "Retrieval-only task ends at returning an identifier/list"
+        },
+        "bearer": "Reader/generator episode using selected evidence",
+        "problem": "Available passages can be missed, drowned by distraction or misintegrated.",
+        "failure_mechanism": "Reader/generator limitations, ordering effects, summaries dropping qualifiers, attractive conflicts and unsupported synthesis.",
+        "constructive_mechanism": "Build compact support-linked context, preserve necessary counterevidence and compare use fidelity/answers under controlled context changes where warranted.",
+        "inputs": "Exact received passages/order, context budget, task, output",
+        "outputs": "Support map and qualified conclusion",
+        "consumer": "Human or model evidence consumer",
+        "assumptions_dependencies": "Received text faithful; task rubric meaningful; citations are checked against passages",
+        "cheap_alternative": "Read the one decisive passage directly",
+        "benefit": "Turns retrieved content into inspectable evidence and reveals integration failures",
+        "costs": "Context tokens, reading/checking and tracing; overly compact context can omit premise",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "Lost-in-middle tested older models; long context can outperform short RAG in some benchmarks; neither universal ordering rule nor RAG mandate follows.",
+        "source_ids": [
+          "SRC-IR-10",
+          "SRC-IR-12",
+          "SRC-IR-13",
+          "SRC-IR-16",
+          "SRC-IR-17",
+          "SRC-IR-27"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-CONTEXT",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-COST"
+        ],
+        "predicate_ids": [
+          "PRED-IR-USE",
+          "PRED-IR-TASK"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-USE",
+          "PROFILE-IR-TASK"
+        ],
+        "qualification": "Primary controlled contextual and benchmark observations; general conditional use requirement is analytical.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "Conflicting sources retained with explicit conditional answer.",
+          "adverse": "Relevant paper retrieved but caveat outside excerpt; answer overstates.",
+          "cheap": "Small complete passage beats needless pipeline."
+        },
+        "open_questions": "What minimal context preserves all decisive premises for a given consumer and task?",
+        "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "record_path": "research/retrieval/properties.json",
+        "title": "Evidence use after retrieval"
+      }
+    },
+    "A1:IR-08": {
+      "canonical_pointer": "/claims/23",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/23",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-08",
+        "name": "Temporal and contextual applicability in discovery",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "Retrieve a similar successful precedent for the present problem.",
+        "evolved_statement": "Use semantic similarity to discover candidates, then condition use on relevant time, version and preconditions; temporal questions may require a sequence of complementary evidence rather than one recent document.",
+        "admission_reason": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+        "evidence_strength": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+        "applicability": {
+          "trigger": "Time, environment or preconditions can change whether evidence applies",
+          "nontrigger": "No temporal/contextual transfer or condition-sensitive use is asserted, and the relevant scope is demonstrably immaterial to the question. A known matching scope can instead satisfy applicability."
+        },
+        "bearer": "Prior evidence proposed for current or temporal task",
+        "problem": "A semantically close precedent can be true and authentic yet wrong for the current case.",
+        "failure_mechanism": "Topical retrieval collapses valid time and record time, version changes, populations or exceptional conditions.",
+        "constructive_mechanism": "Represent task-sensitive context and retain unknown applicability; search temporal gaps and conflicting periods when they matter.",
+        "inputs": "Task context, item context, source basis and unknown fields",
+        "outputs": "Conditional precedent or temporally adequate evidence set",
+        "consumer": "Evidence user, with provenance/currentness inputs from Database/Archival constituents",
+        "assumptions_dependencies": "Metadata/context trustworthy enough; temporal similarity alone insufficient; retrieval does not adjudicate authenticity",
+        "cheap_alternative": "Open the current authoritative record or explicit versioned statement",
+        "benefit": "Useful experience transfer and temporal explanation without false analogy",
+        "costs": "Context receipt/maintenance and temporal search can be costly; avoid maximal checks on stable trivial facts",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "TEMPO sparse labels and LLM judgments limit benchmark claims; more recent is not always more applicable.",
+        "source_ids": [
+          "SRC-IR-01",
+          "SRC-IR-16"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-APPLICABILITY",
+          "ATTR-IR-NEED",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-RELEVANCE"
+        ],
+        "predicate_ids": [
+          "PRED-IR-APPLY"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-USE",
+          "PROFILE-IR-NEED"
+        ],
+        "qualification": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "Version-specific precedent explains matching conditions.",
+          "adverse": "Older exception omitted because latest document ranks higher.",
+          "cheap": "Explicit current-version lookup resolves issue."
+        },
+        "open_questions": "Which context fields are decision-relevant and what provenance level is sufficient for the use?",
+        "evaluator_state": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "record_path": "research/retrieval/properties.json",
+        "title": "Temporal and contextual applicability in discovery"
+      }
+    },
+    "A1:IR-09": {
+      "canonical_pointer": "/claims/24",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/24",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-09",
+        "name": "Scoped stopping and abstention",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "Stop when no further relevant results appear.",
+        "evolved_statement": "Stop when the task is adequately answered at stated limits, or further inquiry is not proportionate under an explicitly bounded assessment; preserve unresolved material questions, source gaps and reopening triggers. For the developed finite action model, compare STOP with direct reading and contingent resolving inquiry, and retain UNKNOWN when necessary estimates do not support a preference. Distinguish page, query and inquiry termination; neither observed human stopping nor model-relative STOP proves open-world absence.",
+        "admission_reason": "Open information environments rarely permit certified completeness, but unlimited inquiry wastes resources.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE",
+        "evidence_strength": "Open-world/finite-world distinction plus exact finite action-choice derivation and competent cheap-equivalent decision table; no empirical optimal-stopping or native-benefit claim.",
+        "applicability": {
+          "trigger": "Material question has been investigated and termination must be justified",
+          "nontrigger": "The operation is not an inquiry/search episode and no stopping decision is asserted. A simple verified lookup can justify stopping with a cheap PASS, not automatic INAPPLICABLE."
+        },
+        "bearer": "Search termination decision",
+        "problem": "Open information environments rarely permit certified completeness, but unlimited inquiry wastes resources.",
+        "failure_mechanism": "Premature closure, arbitrary search quotas or infinite search without an outcome criterion.",
+        "constructive_mechanism": "Preserve task/coverage and residual uncertainty and give a proportionate qualitative sufficiency, constraint or bounded-unknown reason. Where a numerical action comparison is claimed, compare terminal task value with conditional information consequences and full cost under an explicitly declared model. Neither branch turns examined scope into exhaustive global coverage.",
+        "inputs": "Task alternatives and consequences; received evidence; covered/uncovered scope; available action and outcome model; cost/estimation basis; policy horizon and uncertainty bounds",
+        "outputs": "Answered/qualified/unresolved disposition; chosen STOP or continuation when warranted; examined action domain, residual burden and reopen route",
+        "consumer": "Research consumer and next investigator",
+        "assumptions_dependencies": "General qualitative branch: a stated question/task, identifiable examined scope and outstanding leads, an explicit stopping/constraint reason, and preserved residual uncertainty/reentry. This branch requires no probability model or D/T horizon. Optional quantitative branch: utility, uncertainty, outcome and cost assumptions are defensible or explicitly stipulated in common units. The baseline closed form assumes state-independent unresolved outcomes; the posterior-aware table also handles the examined state-dependent variant. Faithful/current resolution and a one-D/one-T horizon constrain that finite example only.",
+        "cheap_alternative": "Stop after an adequate known-source lookup; when a conditional extra inquiry matters, a handwritten two-step decision table is sufficient for the developed finite model.",
+        "benefit": "A specific task-relative termination or continuation decision with recoverable uncertainty; measured net benefit is not established.",
+        "costs": "For real inquiry, source access, reading, interpretation, parameter acquisition and decision effort can matter. The finite fixture starts with supplied forecasts and charges only D/T costs plus any known prospective information-policy activation charge h; it does not model acquiring missing estimates before deciding whether to STOP. Real parameter-acquisition and decision effort remain unmeasured.",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "Berrypicking describes evolving search, not a universal stopping theorem; complete corpus enumeration sometimes permits stronger bounded negatives. Primary stopping studies use simulations grounded in human logs; fitted simple depth baselines are competitive, and descriptive fit is not a normative sufficiency rule. The developed two-step table matches exhaustive finite-policy comparison. Missing estimates can leave policy choice unresolved; certainty about stopping cannot be inferred from an arbitrary parameter point.",
+        "source_ids": [
+          "SRC-IR-03",
+          "SRC-IR-04",
+          "SRC-IR-26",
+          "SRC-IR-27",
+          "SRC-IR-28",
+          "SRC-IR-29"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-STOP",
+          "ATTR-IR-CORPUS",
+          "ATTR-IR-COST",
+          "ATTR-IR-OUTCOME"
+        ],
+        "predicate_ids": [
+          "PRED-IR-STOP"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-STOP",
+          "PROFILE-IR-COVERAGE"
+        ],
+        "qualification": "The finite comparison establishes conditional action ordering over its declared policy class. It does not establish a universally optimal inquiry, exhaustive source coverage, the optimizer candidate domain, measured efficacy or required planning machinery.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "The declared finite model can select STOP when maximum attainable information benefit is below all inquiry costs; the conclusion is model-relative.",
+          "adverse": "A source-access failure or unsupported point estimate is used to claim no further material evidence or a globally optimal STOP.",
+          "cheap": "A known record settles the task; stop. If not, the explicit two-step table can equal a general planner."
+        },
+        "open_questions": "For a real use, which outcome probabilities, consequences and costs are supported, and do their admitted ranges change the preferred policy?",
+        "evaluator_state": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "continuation_evidence": [
+          "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+          "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+          "research/continuation/inquiry/RESULTS.json",
+          "research/continuation/inquiry/receiving-results.json"
+        ],
+        "assessment_modes": {
+          "general": "Qualitative scope/coverage and justified stopping or abstention; may qualify the examined evidence for another claim.",
+          "quantitative_example": "Finite D/T/STOP comparison; its extra probability, utility and horizon premises apply only when that numerical conclusion is invoked."
+        },
+        "record_path": "research/retrieval/properties.json",
+        "title": "Scoped stopping and abstention"
+      }
+    },
+    "A1:IR-10": {
+      "canonical_pointer": "/claims/25",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/25",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "IR-10",
+        "name": "Economical counterevidence and next inquiry",
+        "disciplines": [
+          "Information Retrieval"
+        ],
+        "original_statement": "Search widely for corroborating evidence, then synthesize.",
+        "evolved_statement": "Choose among material information actions by their conditional effect on a stated task decision, their dependencies, uncertainty and full acquisition/interpretation cost. In the developed finite case, compare direct reading, a targeted resolving inquiry, contingent continuation and STOP; a two-step table attains the same choices as full finite-policy evaluation. Preserve unresolved comparisons when the necessary estimates are unavailable.",
+        "admission_reason": "Repeated confirmation can improve apparent confidence without improving the decision or discovering better solutions.",
+        "retention_status": "RETAINED_SCOPED_REPRESENTATIVE",
+        "research_status": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE",
+        "evidence_strength": "Primary action-economics receiving and exact conditional policy comparison; one-step scoring can differ from contingent choice, but the strongest cheap table matches the finite planner. Real discovery and net benefit remain unmeasured.",
+        "applicability": {
+          "trigger": "At least one consequential unresolved alternative remains and available information actions or STOP must be compared.",
+          "nontrigger": "No inquiry/action-choice assessment is asserted and no material uncertainty remains. A direct read or justified STOP can be the adequate cheap choice in an active comparison; simplicity alone is not INAPPLICABLE."
+        },
+        "bearer": "Task-scoped adaptive inquiry decision and its evidence/outcome packet",
+        "problem": "Repeated confirmation can improve apparent confidence without improving the decision or discovering better solutions.",
+        "failure_mechanism": "Search biased toward familiar language/success cases, correlated sources and missing adverse conditions.",
+        "constructive_mechanism": "Define terminal alternatives, information consequences and available actions; consider direct reading and STOP. Compare contingent policies using warranted or explicitly stipulated forecasts, charge modeled access/interpretation and known prospective activation costs, and carry a resolved condition or explicit unresolved outcome into the next branch. Missing forecasts and the cost of acquiring them remain a separate, unmodeled metainquiry rather than free model inputs.",
+        "inputs": "Need and current evidence; terminal alternatives/consequences; state uncertainty; source identity/version/locator; action outcome and cost models with provenance; available actions/horizon",
+        "outputs": "A selected information action or contingent policy, justified STOP, or bounded unresolved policy set; received observation packet and reopen condition",
+        "consumer": "Researcher/design investigator",
+        "assumptions_dependencies": "General qualitative configuration: the unresolved alternative is consequential, proposed evidence can discriminate it, its acquisition route and costs are stated, and an adequate cheap read/STOP is considered. The developed finite quantitative example adds one attempt of D and T, faithful/current resolved observations, fully resolving T and common-unit utilities/costs. State independence supports its simple closed form; the posterior-aware table handles the state-dependent null variant. Those example premises do not govern every qualitative inquiry.",
+        "cheap_alternative": "Directly read the identified decisive source. When contingent continuation matters, use the three-entry decision table for STOP, T, and D followed by T only if unresolved and worthwhile; it exactly matches the full finite comparison under its assumptions.",
+        "benefit": "Makes an actual conditional next-action decision and exposes when extra inquiry is unnecessary or unresolved. No measured economic superiority, autonomous term discovery or original general priority is asserted.",
+        "costs": "Real formulation, locator recovery, access, reading, scope/currentness checks, interpretation, estimation, decision computation and maintenance remain relevant burdens. The finite comparison already has supplied forecasts; h is a known prospective preparation/activation cost incurred only when D/T begins, not a modeled cost of acquiring unknown forecasts. Real estimate-acquisition costs and efficacy are unmeasured.",
+        "authority_boundary": "Finding/ranking/receiving evidence supplies no authority to decide, approve, publish or transfer beyond task and source scope.",
+        "criticism_contrary_evidence": "A competent two-step table matches the full finite planner, so general planning infrastructure is unnecessary here. Ranking relevance does not supply action value; supplied vocabulary is not discovery; myopic comparison can miss contingent cost savings, while unsupported forecasts can invalidate the adaptive preference.",
+        "source_ids": [
+          "SRC-IR-03",
+          "SRC-IR-05",
+          "SRC-IR-07",
+          "SRC-IR-14",
+          "SRC-IR-16",
+          "SRC-IR-28",
+          "SRC-IR-29"
+        ],
+        "attribute_ids": [
+          "ATTR-IR-NEED",
+          "ATTR-IR-RELEVANCE",
+          "ATTR-IR-COST",
+          "ATTR-IR-STOP",
+          "ATTR-IR-OUTCOME",
+          "ATTR-IR-FEEDBACK"
+        ],
+        "predicate_ids": [
+          "PRED-IR-NEXT",
+          "PRED-IR-TASK",
+          "PRED-IR-STOP"
+        ],
+        "profile_ids": [
+          "PROFILE-IR-INTERACTION",
+          "PROFILE-IR-TASK",
+          "PROFILE-IR-STOP"
+        ],
+        "qualification": "Retain the bounded constructive decision mechanism and the older qualitative inquiry configuration; reject universal optimum, planner necessity, measured benefits and original scientific novelty. Missing decisive forecasts can yield UNKNOWN rather than a fabricated choice.",
+        "change_reentry": "Reopen affected claims when source versions, task/need, corpus, judgments, model or costs change; review exact new subject.",
+        "cases": {
+          "positive": "D-first with T only after unresolved D beats T-first under the stated cost/resolution threshold; the cheap decision table obtains the same policy.",
+          "adverse": "A state-independent failure calculation is transferred to state-dependent access failure, or source arrival is treated as accurate resolution.",
+          "cheap": "Raise T cost and D alone is preferred; nearly settled state uncertainty makes STOP preferable; missing forecasts leave UNKNOWN."
+        },
+        "open_questions": "Are the task-specific outcome/cost/utility forecasts warranted, including state-dependent access failure and misinterpretation; does their acquisition cost exceed the attainable benefit?",
+        "evaluator_state": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED",
+        "novelty_status": "ESTABLISHED_CONTENT_OR_ANALYTICAL_CONFIGURATION; no original scientific novelty established",
+        "continuation_evidence": [
+          "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+          "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+          "research/continuation/inquiry/RESULTS.json",
+          "research/continuation/inquiry/receiving-results.json"
+        ],
+        "record_path": "research/retrieval/properties.json",
+        "title": "Economical counterevidence and next inquiry"
+      }
+    },
+    "A1:AR-08": {
+      "canonical_pointer": "/claims/33",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/33",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "AR-08",
+        "title": "Historical validity and present applicability remain distinct",
+        "original_statement": "A preserved approved decision or successful result remains authoritative.",
+        "evolved_statement": "A record can retain authentic historical significance while its factual scope, applicability or authority for a new use changes. Preserve past status and the evidence of subsequent changes separately; evaluate current reuse against the current task and receiving authority.",
+        "bearer": "Historical record and present proposed inference/action at time t",
+        "problem": "Prior approval or success is reused after environmental change or supersession.",
+        "failure_mechanism": "Historical authentication and present applicability are collapsed; updated status overwrites evidence of former decisions.",
+        "constructive_mechanism": "Keep historical status, conditions and dates; add attributed supersession or reinterpretation; examine current scope and authority independently.",
+        "inputs": [
+          "Original record/status",
+          "Original conditions",
+          "Later changes",
+          "Present task and authority basis"
+        ],
+        "outputs": [
+          "Preserved historical account plus distinct current-use assessment"
+        ],
+        "consumer": "Historian, current scientist or authorized decision maker",
+        "assumptions": [
+          "Present task is declared",
+          "Relevant updates can be found; otherwise current applicability remains unknown"
+        ],
+        "dependencies": [
+          "Identity, temporal distinctions and current source"
+        ],
+        "cheap_alternative": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+        "benefit": "Allows learning from earlier decisions and errors without erasing history or silently extending authority.",
+        "costs": "Maintaining change links and currentness review only where needed.",
+        "authority_boundary": "A scientific artifact records evidence and scope; action permission belongs to the current authorized receiver.",
+        "criticism": "Archival sources ground identity/context, while explicit current-use separation is an A1 analytical consequence; it is not a new historical doctrine or a proven decision system.",
+        "source_ids": [
+          "SRC-AR-01",
+          "SRC-AR-03",
+          "SRC-AR-05",
+          "SRC-AR-13"
+        ],
+        "attribute_ids": [
+          "ATTR-AR-03",
+          "ATTR-AR-06",
+          "ATTR-AR-07",
+          "ATTR-AR-10",
+          "ATTR-AR-15"
+        ],
+        "predicate_ids": [
+          "PRED-AR-02",
+          "PRED-AR-08"
+        ],
+        "profile_ids": [
+          "PROFILE-AR-01",
+          "PROFILE-AR-02"
+        ],
+        "cases": [
+          "CASE-AR-02",
+          "CASE-AR-03",
+          "CASE-AR-06"
+        ],
+        "open_questions": [
+          "How should revision links expose important supersession without implying earlier records were falsified?"
+        ],
+        "change_reentry": "Changed domain, superseding decision, new evidence or different receiver authority reopens current use; history remains versioned.",
+        "evidence_strength": "Analytical distinction grounded in primary archival concepts; no asserted broader scientific novelty.",
+        "disciplines": [
+          "Archival Science"
+        ],
+        "admission_reason": "Distinct scientific mechanism or boundary with a different bearer/criterion or material receiving consequence; preserved even where originating universal hypothesis was rejected.",
+        "retention_status": "RETAINED_SCOPED_CANONICAL_CLAIM",
+        "research_status": "EXAMINED_WITH_DECLARED_LIMITS",
+        "applicability": {
+          "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+          "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+          "adequate_low_burden_realization": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+          "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+        },
+        "qualification": {
+          "authorship": "A1 author/coauthor constituent contribution",
+          "independent_review": "PENDING",
+          "target_empirical_evaluation": "NOT_EVALUATED",
+          "novelty": "No established wider-scientific novelty asserted"
+        },
+        "deletion_or_deployment_authorized": false,
+        "record_path": "research/archives/PROPERTY-REGISTER.json"
+      }
+    },
+    "A1:CI-01": {
+      "canonical_pointer": "/claims/38",
+      "native_locator": "A1:research/integration/CANONICAL-CLAIMS.json#/claims/38",
+      "native_file_sha256": "4565bfa93809adcc3526c0a2bc2b4fb800de19cf9230726284897e3eef1da7b5",
+      "full_native_record": {
+        "id": "CI-01",
+        "title": "Applicability-qualified selection under a finite evidence budget",
+        "disciplines": [
+          "Database Systems",
+          "Information Retrieval",
+          "Archival Science"
+        ],
+        "membership_basis": "DB supplies query/order semantics; IR supplies finite-budget selection and need; AR supplies record purpose, condition and historical/current distinction. These are substantive interacting mechanisms, not three independent confirmations.",
+        "original_statement": "Combining relevant retrieval and preserved context guarantees a justified current decision.",
+        "evolved_statement": "When applicability is decidable from adequate context and the fixed candidate order is available, qualifying before truncation or scanning with refill can recover applicable supportive and adverse evidence omitted by truncation-before-qualification. The resulting evidence set still requires faithful receiving and task-level judgment.",
+        "bearer": "Selection workflow on one finite candidate corpus, task context and evidence budget",
+        "problem": "A finite selected set may omit applicable adverse evidence and a supported alternative because qualification occurs after irreversible truncation.",
+        "failure_mechanism": "Top two dry-condition successes followed by filtering without refill yield an empty set; an unverified condition remains UNKNOWN.",
+        "constructive_mechanism": "DB supplies query/order semantics; IR supplies finite-budget selection and need; AR supplies record purpose, condition and historical/current distinction. These are substantive interacting mechanisms, not three independent confirmations.",
+        "inputs": [
+          "candidate identities and fixed ranking",
+          "task and applicability criterion",
+          "record context with known/unknown status",
+          "selection budget k and scan/refill policy"
+        ],
+        "outputs": [
+          "qualified candidate set",
+          "unresolved applicability items",
+          "supportive/adverse evidence available for the next judgment"
+        ],
+        "consumer": "Finite evidence selection for a receiver deciding which declared humid-condition method has qualifying observations.",
+        "assumptions": [
+          "Ranking and applicability refer to the same snapshot and task",
+          "The applicability predicate is justified; unknown is not false",
+          "Refill scans the available fixed ordering until k applicable items or corpus exhaustion",
+          "Candidate completeness and external truth remain independent questions"
+        ],
+        "applicability": {
+          "trigger": "A truncated discovery set can be consumed as current evidence and applicability differs among candidates.",
+          "nontrigger": "A known, directly readable record already answers the exact question and its applicability is explicit."
+        },
+        "cheap_alternative": "Scan with refill; or one known-item direct lookup. No dedicated applicability index required.",
+        "costs": "Rank construction, metadata acquisition/checking, scan depth, receiving and judgment; fixed example counts 4 refill checks versus 5 prefilter checks, not total cost.",
+        "source_ids": [
+          "SRC-INT-03"
+        ],
+        "parent_property_ids": [
+          "DB-04",
+          "DB-05",
+          "DB-07",
+          "IR-01",
+          "IR-04",
+          "IR-07",
+          "IR-08",
+          "IR-10",
+          "AR-01",
+          "AR-06",
+          "AR-08"
+        ],
+        "attribute_ids": [
+          "ATTR-CI-01"
+        ],
+        "predicate_ids": [
+          "PRED-CI-01"
+        ],
+        "profile_ids": [
+          "PROFILE-CI-01"
+        ],
+        "positive_witness": "Root selection probe returns r3 (adverse A) and r4 (supportive B), enabling a candidate B assessment.",
+        "adverse_witness": "Top two dry-condition successes followed by filtering without refill yield an empty set; an unverified condition remains UNKNOWN.",
+        "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+        "open_questions": [
+          "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+          "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+          "Which newly received evidence or changed context would invalidate the present scope?"
+        ],
+        "case_ids": [
+          "ROOT-SELECTION",
+          "ROOT-SELECTION-ZERO-D-ADVERSE",
+          "INQ-RECEIVING"
+        ],
+        "change_reentry": "Task, corpus, score order, predicate/context, k, authority basis or item version changes.",
+        "evidence_ceiling": "Algebraic operation-order argument and executed finite selection discriminator; no general retrieval efficacy, external truth or native benefit. The corrected zero-budget boundary is executed on D's exact adverse fixture; the new D/T/stop comparison is a separate authored finite decision model with no measured forecasts.",
+        "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+        "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+        "empirical_deployment_status": "NOT_EVALUATED",
+        "independent_review": "PENDING",
+        "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+        "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+        "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+        "continuation_evidence": [
+          "research/continuation/ZERO-BUDGET-CORRECTION.json",
+          "research/continuation/inquiry/RESULTS.json",
+          "research/continuation/inquiry/receiving-results.json"
+        ],
+        "instrument_boundary": "Nonnegative integer k. Corrected refill returns [] before scanning at k=0. Original k=2 outputs are byte-identical; D adverse input is preserved. Zero refill checks are not zero total work.",
+        "inquiry_interface": "When selected context leaves the consequential condition unresolved, pass that exact condition/status and available source locator to IR-09/10. The separate finite inquiry model compares D/T/stop; selection equality alone supplies neither probabilities nor task benefit.",
+        "record_path": "research/integration/COMPOSITE-CLAIMS.json"
+      }
+    },
+    "A2:CMP-01": {
+      "canonical_pointer": "/claims/82",
+      "native_locator": "A2:data/registry.json#/properties/40",
+      "native_file_sha256": "7d0f6e162c9ee6fb576a5283802ccbb3b3c6d0dc164d981b24899a8e086e04fb",
+      "full_native_record": {
+        "id": "CMP-01",
+        "disciplines": [
+          "Model-Driven Engineering",
+          "Model-Based Diagnosis"
+        ],
+        "original_statement": "A smaller model preserves diagnosis whenever it preserves a fault alarm.",
+        "evolved_statement": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+        "bearer": "A question q, modeled hypothesis set H and representation map π",
+        "problem": "A transformation can retain a fault flag while deleting distinctions needed for targeted action.",
+        "failure_mechanism": "Several differently actionable hypotheses share one representation value.",
+        "mechanism": "Receive the actual nonempty H, representation pi and required question q, preserving their identities and interpretations; check q-constancy in pi-fibers or return exact lost distinctions. A source can materially supply one argument, a counterexample, or an interpretation/evidence-status constraint while the other premises remain independent. A parametric positional mapping can establish a conditional criterion without fabricating a finite-instance verdict.",
+        "inputs": [
+          "H",
+          "π",
+          "q",
+          "External interpretation if applied"
+        ],
+        "outputs": [
+          "Question-sufficiency verdict",
+          "Lost distinctions",
+          "Candidate refinement"
+        ],
+        "applicability": "Total maps on nonempty H; finite execution in EX-C01, elementary proof for arbitrary sets. No claim that H is empirically complete.",
+        "trigger": "Representation reduction or a changed downstream question",
+        "nontrigger": "The existing representation already answers the only required question",
+        "cheap_alternative": "Explicit hypothesis/answer table",
+        "assumptions": [
+          "q is specified",
+          "π and q use the same hypothesis identities",
+          "A reduced evaluator need only be defined on π(H)"
+        ],
+        "profile_ids": [
+          "PROF-CMP-01"
+        ],
+        "attribute_ids": [
+          "ATT-CMP-01"
+        ],
+        "predicate_ids": [
+          "PRED-CMP-01"
+        ],
+        "dependencies": [
+          "MDE-01",
+          "MDE-02",
+          "DIA-P01",
+          "DIA-P02"
+        ],
+        "consumer": "A2 composite receiver; later S after independent qualification",
+        "authority_boundary": "Scientific model-relative result. An external effect requires a separate adequacy and authority bridge; neither is a premise of the elementary theorem.",
+        "benefit": "Can construct a smaller sufficient representation or identify the exact distinctions to restore.",
+        "costs": [
+          "Defining the task and observations",
+          "Potentially large fiber checks",
+          "Maintenance when question or model changes"
+        ],
+        "criticism": "Elementary factorization is established mathematics; diagnostic abstraction and prior representation research are antecedents. No new universal theorem is claimed.",
+        "contrary_evidence": [
+          "EX-C01 fault flag loses all three distinctions among modeled faulty states"
+        ],
+        "source_ids": [
+          "SRC-CMP-01",
+          "SRC-CMP-05",
+          "SRC-CMP-06",
+          "SRC-PREV-01"
+        ],
+        "evidence_ceiling": "Analytical proof and exhaustive 240 finite checks; no external performance inference; v3 adds focused receiving of already available finite outputs and an explicitly conditional typed-triple projection derivation, without rerunning the accepted 240 checks.",
+        "research_state": "sufficiently_resolved",
+        "disposition": "qualified_developed",
+        "open_questions": [
+          "OQ-CMP-01"
+        ],
+        "dependency_semantics": "Nonconjunctive scientific receiving/read links; not an AND-gate or proof-premise list. Exact mathematical premises are in the claim and profile; optional composition is specified in configurations.",
+        "typed_dependencies": [
+          {
+            "property_id": "MDE-01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "MDE-02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P01",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          },
+          {
+            "property_id": "DIA-P02",
+            "type": "related_assessment",
+            "obligation": "Consult if the linked mechanism is selected or its semantics change; no universal obligation to instantiate it."
+          }
+        ],
+        "composite_receiving_convergence": {
+          "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+          "evidence": "data/composite-receiving-audit.json",
+          "direction_ids": [
+            "CMP-01=>CMP-02",
+            "CMP-01=>CMP-03",
+            "CMP-01=>CMP-04",
+            "CMP-01=>CMP-05",
+            "CMP-01=>CMP-06",
+            "CMP-01=>DIA-P01",
+            "CMP-01=>DIA-P02",
+            "CMP-01=>DIA-P03",
+            "CMP-01=>DIA-P04",
+            "CMP-01=>DIA-P05",
+            "CMP-01=>DIA-P06",
+            "CMP-01=>DIA-P07",
+            "CMP-01=>DIA-P08",
+            "CMP-01=>DIA-P09",
+            "CMP-01=>DIA-P10",
+            "CMP-01=>DIA-P11",
+            "CMP-01=>DIA-P12",
+            "CMP-01=>DIA-P13",
+            "CMP-01=>FCA-01",
+            "CMP-01=>FCA-02",
+            "CMP-01=>FCA-03",
+            "CMP-01=>FCA-04",
+            "CMP-01=>FCA-05",
+            "CMP-01=>FCA-06",
+            "CMP-01=>GTS-01",
+            "CMP-01=>GTS-02",
+            "CMP-01=>GTS-03",
+            "CMP-01=>GTS-04",
+            "CMP-01=>GTS-05",
+            "CMP-01=>GTS-06",
+            "CMP-01=>GTS-07",
+            "CMP-01=>MDE-01",
+            "CMP-01=>MDE-02",
+            "CMP-01=>MDE-03",
+            "CMP-01=>MDE-04",
+            "CMP-01=>MDE-05",
+            "CMP-01=>MDE-06",
+            "CMP-01=>MDE-07",
+            "CMP-01=>ONT-01",
+            "CMP-01=>ONT-02",
+            "CMP-01=>ONT-03",
+            "CMP-01=>ONT-04",
+            "CMP-01=>ONT-05",
+            "CMP-01=>ONT-06",
+            "CMP-01=>ONT-07",
+            "CMP-02=>CMP-01",
+            "CMP-03=>CMP-01",
+            "CMP-04=>CMP-01",
+            "CMP-05=>CMP-01",
+            "CMP-06=>CMP-01",
+            "DIA-P01=>CMP-01",
+            "DIA-P02=>CMP-01",
+            "DIA-P03=>CMP-01",
+            "DIA-P04=>CMP-01",
+            "DIA-P05=>CMP-01",
+            "DIA-P06=>CMP-01",
+            "DIA-P07=>CMP-01",
+            "DIA-P08=>CMP-01",
+            "DIA-P09=>CMP-01",
+            "DIA-P10=>CMP-01",
+            "DIA-P11=>CMP-01",
+            "DIA-P12=>CMP-01",
+            "DIA-P13=>CMP-01",
+            "FCA-01=>CMP-01",
+            "FCA-02=>CMP-01",
+            "FCA-03=>CMP-01",
+            "FCA-04=>CMP-01",
+            "FCA-05=>CMP-01",
+            "FCA-06=>CMP-01",
+            "GTS-01=>CMP-01",
+            "GTS-02=>CMP-01",
+            "GTS-03=>CMP-01",
+            "GTS-04=>CMP-01",
+            "GTS-05=>CMP-01",
+            "GTS-06=>CMP-01",
+            "GTS-07=>CMP-01",
+            "MDE-01=>CMP-01",
+            "MDE-02=>CMP-01",
+            "MDE-03=>CMP-01",
+            "MDE-04=>CMP-01",
+            "MDE-05=>CMP-01",
+            "MDE-06=>CMP-01",
+            "MDE-07=>CMP-01",
+            "ONT-01=>CMP-01",
+            "ONT-02=>CMP-01",
+            "ONT-03=>CMP-01",
+            "ONT-04=>CMP-01",
+            "ONT-05=>CMP-01",
+            "ONT-06=>CMP-01",
+            "ONT-07=>CMP-01"
+          ],
+          "scope": "Actual operands and receiving operations in these records. Original disciplinary claims, profiles and source-access ceilings remain; relation status is not a whole-target verdict.",
+          "reverse_rule": "Each reciprocal direction has its own calculation and remaining premises."
+        },
+        "receiving_development": {
+          "diagnosis": "Weak H={A,B,AB} versus strong H={A,B} changes the is_both result under the same alarm. The separate reverse tests admission membership on the full four-state carrier. Exact-identification q is received from the existing query task.",
+          "graph": "Receive actual rule source/result pairs, fork endpoints, closure counterexamples, hard-valid states, score values and the exact typed-triple projections. Keep the two finite graph carriers separate.",
+          "context_and_model": "Receive the certified closure outputs, compatible completions, explicit scale/ontology meanings, finite relation attribute, lawful view, migration decoder, generated candidates and declared output/cost objectives.",
+          "changed_context_construction": "Old closure C_K1(X) loses the changed closure question. For the supplied added row r, (C_K1(X),[X subset r]) suffices via d(B,t)=B intersect r if t else B.",
+          "limits": "No ontology-evolution transaction or learned-proposal interpretation is invented. Particular TGG functionality, whole-system coverage, source-algorithm internals, external adequacy and net benefit remain independent."
+        }
+      }
+    }
+  },
+  "before_pairs": [
+    {
+      "id": "A1:AR-08|A2:CMP-01",
+      "left": "A1:AR-08",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-AR-08-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1558"
+    },
+    {
+      "id": "A1:CI-01|A2:CMP-01",
+      "left": "A1:CI-01",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-01-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-CI-01-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1788"
+    },
+    {
+      "id": "A1:DB-05|A2:CMP-01",
+      "left": "A1:DB-05",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-05-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/224"
+    },
+    {
+      "id": "A1:DB-07|A2:CMP-01",
+      "left": "A1:DB-07",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-07-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/316"
+    },
+    {
+      "id": "A1:DB-13|A2:CMP-01",
+      "left": "A1:DB-13",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-13-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-DB-13-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/592"
+    },
+    {
+      "id": "A1:IR-02|A2:CMP-01",
+      "left": "A1:IR-02",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-02-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-02-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/822"
+    },
+    {
+      "id": "A1:IR-05|A2:CMP-01",
+      "left": "A1:IR-05",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-05-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-05-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/960"
+    },
+    {
+      "id": "A1:IR-07|A2:CMP-01",
+      "left": "A1:IR-07",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-07-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-07-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1052"
+    },
+    {
+      "id": "A1:IR-08|A2:CMP-01",
+      "left": "A1:IR-08",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-08-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-08-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1098"
+    },
+    {
+      "id": "A1:IR-09|A2:CMP-01",
+      "left": "A1:IR-09",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-09-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-09-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1144"
+    },
+    {
+      "id": "A1:IR-10|A2:CMP-01",
+      "left": "A1:IR-10",
+      "right": "A2:CMP-01",
+      "forward": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-CMP-F",
+        "contract_ids": []
+      },
+      "reverse": {
+        "status": "examined_unresolved",
+        "block_id": "S12-U-IR-10-CMP-R",
+        "contract_ids": []
+      },
+      "author_origin": "information_models",
+      "origin_locator": "studies/information_models/pair-accounting.json#/1190"
+    }
+  ],
+  "source_receipts": [
+    {
+      "path": "scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "json_pointer_or_scope": "/claims"
+    },
+    {
+      "path": "scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "7662889667b96bb0818566c29a76ad178e52aa915460252627edbccdecba03d9",
+      "json_pointer_or_scope": "/pairs"
+    },
+    {
+      "path": "scientific-core/corrections/qf01/operand-inventory.json",
+      "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "json_pointer_or_scope": "/producers_and_constructions"
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "json_pointer_or_scope": "/C01/records"
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "json_pointer_or_scope": "/cases"
+    },
+    {
+      "path": "scientific-core/studies/information_models/constructions.py",
+      "sha256": "52f67d3061d3f1f6ffac841b8bca038e7f284c201eba0e1ed41362623ac43d1e",
+      "json_pointer_or_scope": "C01/C02 actual selection and completion definitions"
+    }
+  ],
+  "carrier_definitions": {
+    "H_boolean": "The exact two C02 finite completions already supplied: remove unavailable r3 from current version-2 rows and replace the one unknown reversible(r5) cell by the supplied False or True completion. These are formal compatible completions of represented rows, not new observations or complete external worlds.",
+    "H_evidence": "The two actually supplied partial evidence states C01 and C02. q_evidence returns warranted FALSE when an actual available negative row is present, otherwise UNKNOWN on the existing undecided r5. Missing r3 is never assigned a false world-proposition value.",
+    "pi": "The actual fixed ranking, version-2 qualification and top-two refill select the full literal rows r2,r4 on every displayed state. The selected rows include all their existing fields, not IDs alone.",
+    "q_boolean": "Every snapshot in this complete finite represented current context is reversible. Same predicate on both native completions.",
+    "q_evidence": "The warranted status of that same implication on the supplied partial represented evidence; codomain explicitly {FALSE,UNKNOWN} on H_evidence.",
+    "separation": "The Boolean world-model question and evidence-status question are distinct total maps on distinct nonempty carriers. Neither is a universal external-world closure or an authority result."
+  }
+}

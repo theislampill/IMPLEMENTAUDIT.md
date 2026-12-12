@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Inspect primary bridge documents; discriminate provenance, persistence, query replay and iterative curation",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://www.w3.org/TR/2013/REC-prov-dm-20130430/"
+      },
+      {
+        "ref_id": "https://www.dcc.ac.uk/node/64613"
+      },
+      {
+        "ref_id": "https://force11.org/group/joint-declaration-of-data-citation-principles-final/"
+      },
+      {
+        "ref_id": "https://www.rd-alliance.org/groups/data-citation-wg/outputs/?output=94725"
+      }
+    ],
+    "response_length": "long"
+  }
+}

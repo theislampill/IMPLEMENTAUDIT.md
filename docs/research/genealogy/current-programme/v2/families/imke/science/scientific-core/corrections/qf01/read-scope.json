@@ -1,0 +1,169 @@
+{
+  "role": "S_QF01_AUTHOR_COAUTHOR_NOT_INDEPENDENT_FUNCTION",
+  "read_scope": [
+    {
+      "path": "received-qualification/qualification-s-v1/directional/IMKE-S-Focused-Continuation-Order.md",
+      "sha256": "11829b7958527d0407aded4853967561bc500e51428d8980ea66ede9809beaa9",
+      "scope": "Full focused continuation order",
+      "method": "full textual receiving",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/DIRECTIONAL-FIRST-FUNCTION-CONTRIBUTION.md",
+      "sha256": "9d1b3ee54e8a2995f1aaaccab56d4fd29d094f83b8d790ad8d5ed626ad1655b4",
+      "scope": "Full report across initial and targeted continuation reads; no claim that truncated whole-file outputs alone were sufficient",
+      "method": "textual receiving in chunks",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+      "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542",
+      "scope": "QF01 section in full and preserved-science/scoping sections; no new independent full terminal review",
+      "method": "selected textual receiving",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+      "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1",
+      "scope": "QF01 section in full, exposure/causal scope; no fresh independent qualification",
+      "method": "selected textual receiving",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/independent-receiving-witnesses.json",
+      "sha256": "dab538aa756defddb0906516fd70d2f4c0273fba2840fceeb2ae696013d0da95",
+      "scope": "All supplied source-witness values",
+      "method": "structured receiving and textual inspection",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/causal-populations.json",
+      "sha256": "cb488ead36558325baaa65f2dc1ef1320a09a2381f49c6a01f3cb891046b1783",
+      "scope": "QF01 causal-domain metadata and selected examples; exact complete active504 blocks/3533members received instead from frozen current global core",
+      "method": "selected fields plus full current-core census",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "received-qualification/qualification-s-v1/directional/SOURCE-EXPOSURE.json",
+      "sha256": "c1ca119b52c6bab34a05542ef30430f097b29646ed3eedbc7dc483acb591b4ea",
+      "scope": "Source exposure/history metadata retained; not adopted as a claim of this author personally reading every listed source",
+      "method": "selected semantic fields",
+      "path_semantics": "Historical receiving-origin locator; root binds the same exact judgment packet in the successor preservation manifest. This field is not an absolute workspace live link."
+    },
+    {
+      "path": "scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "8fe8f4f4317beb7fd077d4d945782cff05d9a94056b4fed05793e1231cfbb727",
+      "scope": "All current global A1/A2 pair cells, preserving prior31 root additions",
+      "method": "structured full receipt with indicated semantic selection"
+    },
+    {
+      "path": "scientific-core/data/RELATION-BLOCKS.json",
+      "sha256": "34b35c9f8ecc6da6ed33eb488d137d2eaad7ad48e631b2be24759dc645ccfc61",
+      "scope": "All504 active information/model U bodies and exact members; material block identity/reference preservation",
+      "method": "structured full receipt with indicated semantic selection"
+    },
+    {
+      "path": "scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "efc57d4e80af7246281fca53c363aa49a5b447662ead4071edf5da0922fdcc16",
+      "scope": "Current material contract identity/reference census and selected receiving bodies",
+      "method": "structured full receipt with indicated semantic selection"
+    },
+    {
+      "path": "scientific-core/data/CANONICAL-POPULATION.json",
+      "sha256": "5eb9998fdcc4690376e51f7c892a1ab3a79ded6c3abf93f8abf67b7e1896a3e4",
+      "scope": "All88 A1/A2 native bodies retained/parsed; mechanism,input/output and limits inspected by relevant receiver scope, not every duplicate historical prose field read line by line",
+      "method": "structured full receipt with indicated semantic selection"
+    },
+    {
+      "path": "scientific-core/studies/information_models/build_accounting.py",
+      "sha256": "c87b52c70eb79bf847f53652d7b1f3106103726878dcf75befefbe18b90a53d3",
+      "scope": "Original absent-membership residual cause, canonical-port enrichment, source bindings and allC01–C08 result meanings; original code not executed",
+      "method": "source inspection and structured receiving"
+    },
+    {
+      "path": "scientific-core/studies/information_models/complete_receipt.py",
+      "sha256": "0ced9594709166866ad82fdf6ee0e1a19ee98b7609b3b30b438916da8c459729",
+      "scope": "Original absent-membership residual cause, canonical-port enrichment, source bindings and allC01–C08 result meanings; original code not executed",
+      "method": "source inspection and structured receiving"
+    },
+    {
+      "path": "scientific-core/studies/information_models/contracts.json",
+      "sha256": "2254dd9e8af7a996177433539491cb8e488c0d70b1b0aff9fcfec48c0cc7d11a",
+      "scope": "Original absent-membership residual cause, canonical-port enrichment, source bindings and allC01–C08 result meanings; original code not executed",
+      "method": "source inspection and structured receiving"
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "scope": "Original absent-membership residual cause, canonical-port enrichment, source bindings and allC01–C08 result meanings; original code not executed",
+      "method": "source inspection and structured receiving"
+    },
+    {
+      "path": "scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "scope": "Original absent-membership residual cause, canonical-port enrichment, source bindings and allC01–C08 result meanings; original code not executed",
+      "method": "source inspection and structured receiving"
+    },
+    {
+      "path": "scientific-core/studies/root/study-inputs.json",
+      "sha256": "b82673d71dfa225a76bec1e86280c1860a772e1be5466a9d9ff6d7652a7c9cab",
+      "scope": "Allfive root construction families inventoried; existing results preserved without rerunning suites",
+      "method": "structured receiving and targeted semantic inspection"
+    },
+    {
+      "path": "scientific-core/studies/root/study-results.json",
+      "sha256": "b1e70c5fd60c0b18b5aa07e97b339f334f0b0a5cde125cae7e821db9a43843e4",
+      "scope": "Allfive root construction families inventoried; existing results preserved without rerunning suites",
+      "method": "structured receiving and targeted semantic inspection"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "sha256": "3706260e7e31e7260ecad12902d3f9e389b4ab56dd52127f9b0bb1c533379785",
+      "scope": "All45 endpoint-to-CMP01 records parsed and source-native operations received; all37 construction routes included, with exact finite selected H/pi/q calculations",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/inputs.json",
+      "sha256": "6d1eb2d770b5c1734266ca2bbfc60be9bb87951b47d3c35edc03578b1f3a16ad",
+      "scope": "Actual declared operands forOP01–14 with focus onOP02,OP05,OP09 and their independent premises",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "scope": "All14 result families; all actual source values used by the correction and source-specific limits",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/diagnosis/results.json",
+      "sha256": "5daa9aebb4989693f6858702100a639a25f0d3867972a4f3959f211eb3422d26",
+      "scope": "All produced result families supporting the received diagnosis source directions; actualH/pi/q values checked",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/experiments/diagnosis_supplement/probe-results.json",
+      "sha256": "1e4da8bb30198ecdd714e9ffc3af50ef17367b4c5f067d9061041b0d5a24973b",
+      "scope": "Both DIA-SCASE-01 and02 in full",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/experiments/fca_actions/results.json",
+      "sha256": "c581118e824cbd8d485fbda37dc493ea7ebcd21483d2386ab6f16bc79e34ff13",
+      "scope": "Allsix bounded v4 construction outputs; exact FCA06 menus and common carrier used in QF01_C01",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    },
+    {
+      "path": "proposed-public-edition/parents/A2/reports/15-Final-Scientific-Convergence.md",
+      "sha256": "054903a77294c5afdfe7669931056a077b531def5ddd2e2e2fd72d50b93694f0",
+      "scope": "OP01–14 interpretation/limits and per-property mapping sections, diagnosis/graph continuation fields; not a new full constituent investigation",
+      "method": "structured receiving or selected textual sections; finite current receiver calculations only"
+    }
+  ],
+  "scope_limit": "Machine parsing, complete byte receipt, targeted semantic inspection and author finite receiving calculations are distinct. This lane does not claim to repeat either independent S review, all constituent investigations, all duplicate aggregate report prose, or any inaccessible primary proof. Complete linked source subjects remain with root.",
+  "source_subjects_unchanged": [
+    "A1-L1-AUTHOR-20261206-v2",
+    "IMKE-A2-AUTHOR-20261206-v4",
+    "A3-L3-author-v3"
+  ],
+  "writes": "Only this QF01 author-lane directory; predecessor package not modified."
+}

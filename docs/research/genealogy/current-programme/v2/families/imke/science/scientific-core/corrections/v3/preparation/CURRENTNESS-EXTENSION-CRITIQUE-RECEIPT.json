@@ -1,0 +1,27 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T07:26:58.600589+00:00",
+  "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/CURRENTNESS-EXTENSION-CRITIQUE.md",
+  "sha256": "1196a68da06a92835d6417f576df5e1105eccac15f5873c0b115a0e8f1cc5df1",
+  "frozen_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "first_extension_exposure_at_utc": "2026-12-07T07:19:22.101448+00:00",
+  "reviewed_draft_hashes": {
+    "INPUTS.json": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+    "RESULTS.json": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+    "receiving.py": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+    "SOURCE-RECEIPTS.json": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757",
+    "DIRECTIONAL-DISPOSITIONS.json": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57"
+  },
+  "checks_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/CURRENTNESS-EXTENSION-CHECKS.json",
+  "checks_sha256": "cc5dd0b74fb012a1af17681ff6b5f088883c9987c392d24d0083e61d60d0734e",
+  "new_specific_defects_found": [],
+  "review_boundary": "Actual scoped incoming operations and meaningful independent A1 reverse classes; selected disposition readback, not complete final causal screen, propagation or terminal qualification.",
+  "no_author_core_mutation": true,
+  "no_terminal_qualification": true,
+  "material_limits": [
+    "Scope receipt does not imply full logical support.",
+    "CMP05 lineage only; GTS03 branch remains unknown; GTS05 hard validity does not assert unchanged soft score.",
+    "ROOT-REFRESH paired answer checks leave support/history equivalence unevaluated.",
+    "AR02 semantic usability does not imply authenticity or external truth."
+  ]
+}

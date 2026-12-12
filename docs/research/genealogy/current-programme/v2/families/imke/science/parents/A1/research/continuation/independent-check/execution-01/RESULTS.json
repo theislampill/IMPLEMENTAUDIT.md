@@ -1,0 +1,421 @@
+{
+  "recorded_utc": "2026-12-06T18:42:22.937354+00:00",
+  "checker_script": {
+    "path": "run_bounded_check.py",
+    "sha256": "927a8278261836e4be5e556fdbbb0127285b6dfc7a5f0ac37248038f6fdc883e",
+    "bytes": 9580
+  },
+  "python": "3.12.16",
+  "role": "Bounded nonauthor consistency check, not D terminal qualification or empirical replication",
+  "author_source_read_before_execution": true,
+  "original_experiments_reexecuted": false,
+  "independent_closed_tree_arithmetic": [
+    {
+      "id": "INQ-BASE",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "203/25",
+        "T": "39/5"
+      },
+      "choices": [
+        "D"
+      ],
+      "incremental_value": "53/25",
+      "null_posterior_bad": "1/4",
+      "matches_recorded": true
+    },
+    {
+      "id": "INQ-DIRECT",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "37/5",
+        "T": "5"
+      },
+      "choices": [
+        "D"
+      ],
+      "incremental_value": "7/5",
+      "null_posterior_bad": "1/4",
+      "matches_recorded": true
+    },
+    {
+      "id": "INQ-STOP",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "706/125",
+        "T": "122/25"
+      },
+      "choices": [
+        "STOP"
+      ],
+      "incremental_value": "0",
+      "null_posterior_bad": "49/50",
+      "matches_recorded": true
+    },
+    {
+      "id": "INQ-TARGETED",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "191/25",
+        "T": "39/5"
+      },
+      "choices": [
+        "T"
+      ],
+      "incremental_value": "9/5",
+      "null_posterior_bad": "1/4",
+      "matches_recorded": true
+    },
+    {
+      "id": "INQ-OVERHEAD",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "281/50",
+        "T": "53/10"
+      },
+      "choices": [
+        "STOP"
+      ],
+      "incremental_value": "0",
+      "null_posterior_bad": "1/4",
+      "matches_recorded": true
+    },
+    {
+      "id": "INQ-DEPENDENT",
+      "absolute_values": {
+        "STOP": "6",
+        "D": "83/10",
+        "T": "39/5"
+      },
+      "choices": [
+        "D"
+      ],
+      "incremental_value": "23/10",
+      "null_posterior_bad": "10/13",
+      "matches_recorded": true
+    }
+  ],
+  "cheap_comparator_sufficiency_reason": "With T perfect and nonnegative costs, no inquiry after T improves value. After D, each outcome permits only stopping or T; exact resolution makes stopping sufficient. Thus stop, T-first, and D with best continuation attain the optimum in the declared finite class.",
+  "inquiry_exact_replay": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_inquiry.py"
+    ],
+    "cwd": "execution-01/inquiry-exact",
+    "returncode": 0,
+    "stdout": "{\"cases\": 6, \"exact_table_agreement\": true, \"uncertainty\": \"UNKNOWN_UNIQUE_BEST_FIRST_ACTION\", \"receiving_transitions\": 6}\n",
+    "stderr": "",
+    "inputs": [
+      {
+        "path": "execution-01/inquiry-exact/run_inquiry.py",
+        "sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+        "bytes": 11987
+      },
+      {
+        "path": "execution-01/inquiry-exact/inputs.json",
+        "sha256": "68881ba245705ee54784b64bcf98674c3a43c5cd8d52db02b193fa19cd57d483",
+        "bytes": 2708
+      },
+      {
+        "path": "execution-01/inquiry-exact/receiving-inputs.json",
+        "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+        "bytes": 2663
+      }
+    ],
+    "outputs": [
+      {
+        "path": "execution-01/inquiry-exact/RESULTS.json",
+        "sha256": "0a986db8f3d305e5ebf4fa0b37fd0e648c60d0119a5c1b9f78ff194c514d5d1b",
+        "bytes": 23389,
+        "matches_retained_bytes": true
+      },
+      {
+        "path": "execution-01/inquiry-exact/receiving-results.json",
+        "sha256": "37191834a6da7b3d3255ec1dbb693255b027398036b34efb6318b4f575e37016",
+        "bytes": 3661,
+        "matches_retained_bytes": true
+      }
+    ]
+  },
+  "missing_prior_boundary": {
+    "mutation": "Delete /base/prior_bad only; preserve all other parsed inputs",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_inquiry.py"
+    ],
+    "cwd": "execution-01/inquiry-missing-prior",
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py\", line 159, in <module>\n    CASES = [evaluate_case(x) for x in RAW[\"cases\"]]\n             ^^^^^^^^^^^^^^^^\n  File \"research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py\", line 123, in evaluate_case\n    cfg = config(case[\"overrides\"])\n          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py\", line 117, in config\n    assert all(0 <= cfg[k] <= 1 for k in [\"prior_bad\", \"resolve_good\", \"resolve_bad\"])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"research/continuation/independent-check/execution-01/inquiry-missing-prior/run_inquiry.py\", line 117, in <genexpr>\n    assert all(0 <= cfg[k] <= 1 for k in [\"prior_bad\", \"resolve_good\", \"resolve_bad\"])\n                    ~~~^^^\nKeyError: 'prior_bad'\n",
+    "inputs": [
+      {
+        "path": "execution-01/inquiry-missing-prior/run_inquiry.py",
+        "sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+        "bytes": 11987
+      },
+      {
+        "path": "execution-01/inquiry-missing-prior/inputs.json",
+        "sha256": "6ce5adb0e1ec3ee2822fe96267bbbe4062162d73dba41bfcbae04e7a48154e76",
+        "bytes": 3090
+      },
+      {
+        "path": "execution-01/inquiry-missing-prior/receiving-inputs.json",
+        "sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+        "bytes": 2663
+      }
+    ],
+    "RESULTS_written": false,
+    "claimed_runtime_unknown_observed": false
+  },
+  "affected_selection_prefixes": [
+    {
+      "case": "original_k2",
+      "version": "v1",
+      "full_source_identity": {
+        "path": "snapshot-01/v1/research/probes/run_discriminators.py",
+        "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+        "bytes": 7560
+      },
+      "executed_original_lines": [
+        1,
+        30
+      ],
+      "prefix_identity": {
+        "path": "execution-01/selection-prefix/original_k2/v1/selection_prefix.py",
+        "sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+        "bytes": 1701
+      },
+      "input_identity": {
+        "path": "execution-01/selection-prefix/original_k2/v1/inputs.json",
+        "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "bytes": 2941
+      },
+      "output_identity": {
+        "path": "execution-01/selection-prefix/original_k2/v1/selection.json",
+        "sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+        "bytes": 564
+      },
+      "selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [
+          "r3",
+          "r4"
+        ],
+        "rank_filter_refill": [
+          "r3",
+          "r4"
+        ],
+        "refill_metadata_checks": 4,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [
+          "B"
+        ],
+        "adverse_evidence": [
+          "r3"
+        ],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [
+          {
+            "id": "r3",
+            "applicability": "UNKNOWN"
+          },
+          {
+            "id": "r4",
+            "applicability": "APPLICABLE"
+          }
+        ],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "retained_output_identity": {
+        "path": "snapshot-01/v1/research/probes/RESULTS.json",
+        "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "bytes": 8773
+      },
+      "matches_retained_selection": true,
+      "unrelated_probe_suffix_executed": false
+    },
+    {
+      "case": "original_k2",
+      "version": "current",
+      "full_source_identity": {
+        "path": "snapshot-01/current/research/probes/run_discriminators.py",
+        "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+        "bytes": 8195
+      },
+      "executed_original_lines": [
+        1,
+        41
+      ],
+      "prefix_identity": {
+        "path": "execution-01/selection-prefix/original_k2/current/selection_prefix.py",
+        "sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+        "bytes": 2336
+      },
+      "input_identity": {
+        "path": "execution-01/selection-prefix/original_k2/current/inputs.json",
+        "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "bytes": 2941
+      },
+      "output_identity": {
+        "path": "execution-01/selection-prefix/original_k2/current/selection.json",
+        "sha256": "5b42fc4875f3a4e783e7b67a1c16b34704c5de230cc609c84193a18cd987b2e1",
+        "bytes": 564
+      },
+      "selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [
+          "r3",
+          "r4"
+        ],
+        "rank_filter_refill": [
+          "r3",
+          "r4"
+        ],
+        "refill_metadata_checks": 4,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [
+          "B"
+        ],
+        "adverse_evidence": [
+          "r3"
+        ],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [
+          {
+            "id": "r3",
+            "applicability": "UNKNOWN"
+          },
+          {
+            "id": "r4",
+            "applicability": "APPLICABLE"
+          }
+        ],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "retained_output_identity": {
+        "path": "snapshot-01/current/research/probes/RESULTS.json",
+        "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "bytes": 8773
+      },
+      "matches_retained_selection": true,
+      "unrelated_probe_suffix_executed": false
+    },
+    {
+      "case": "zero_budget_first_applicable",
+      "version": "v1",
+      "full_source_identity": {
+        "path": "snapshot-01/v1/research/probes/run_discriminators.py",
+        "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+        "bytes": 7560
+      },
+      "executed_original_lines": [
+        1,
+        30
+      ],
+      "prefix_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/v1/selection_prefix.py",
+        "sha256": "1662a21df802977e4f39aabefce60c2f539cbdfb814ca8808ca79a0706b2b089",
+        "bytes": 1701
+      },
+      "input_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/v1/inputs.json",
+        "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+        "bytes": 4119
+      },
+      "output_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/v1/selection.json",
+        "sha256": "0a900223fe259f74aa530c7f63316796e684d2d3c4b71120a4014f951a321cfa",
+        "bytes": 386
+      },
+      "selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [],
+        "rank_filter_refill": [
+          "r1",
+          "r2"
+        ],
+        "refill_metadata_checks": 5,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [],
+        "adverse_evidence": [],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "retained_output_identity": {
+        "path": "snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+        "sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+        "bytes": 8563
+      },
+      "matches_retained_selection": true,
+      "unrelated_probe_suffix_executed": false
+    },
+    {
+      "case": "zero_budget_first_applicable",
+      "version": "current",
+      "full_source_identity": {
+        "path": "snapshot-01/current/research/probes/run_discriminators.py",
+        "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+        "bytes": 8195
+      },
+      "executed_original_lines": [
+        1,
+        41
+      ],
+      "prefix_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/current/selection_prefix.py",
+        "sha256": "71f3b19dd250db84d2e0b01de69a44d396a2f96647ac19e89263f7ae6e657a35",
+        "bytes": 2336
+      },
+      "input_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/current/inputs.json",
+        "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+        "bytes": 4119
+      },
+      "output_identity": {
+        "path": "execution-01/selection-prefix/zero_budget_first_applicable/current/selection.json",
+        "sha256": "97f900842e1d923b218119c71222873e4ec19f1ae5133340e8b4c5214c39bf15",
+        "bytes": 428
+      },
+      "selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [],
+        "rank_filter_refill": [],
+        "refill_metadata_checks": 0,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [],
+        "adverse_evidence": [],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [],
+        "relation": "zero budget: prefilter and refill both return []; no refill applicability checks; equality does not establish task sufficiency"
+      },
+      "retained_output_identity": {
+        "path": "snapshot-01/current/research/continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+        "sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74",
+        "bytes": 8599
+      },
+      "matches_retained_selection": true,
+      "unrelated_probe_suffix_executed": false
+    }
+  ],
+  "retained_zero_output_diff": [
+    "/selection/rank_filter_refill",
+    "/selection/refill_metadata_checks",
+    "/selection/relation"
+  ],
+  "v1_original_input_and_output_preserved": true,
+  "limits": [
+    "Exact input premises remain authored; arithmetic agreement is not model validation.",
+    "Receiver packet outcomes are authored analytical inputs, not human/model response measurements.",
+    "No broader original science, relation population, external repository, or D terminal function is certified.",
+    "Snapshot-01 may precede author correction and propagation; later disposition requires explicit recheck."
+  ]
+}

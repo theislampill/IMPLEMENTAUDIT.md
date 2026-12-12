@@ -1,0 +1,45 @@
+{
+  "receipt_type": "bounded_receiver_exposure",
+  "input_path": "scientific/composite/COLD-RECEIVER-INPUT.md",
+  "input_sha256": "b9dd09bb36fd15e7c0de31b930b662b3fca98eab94122abb82b94f22c1f88962",
+  "files_read": [
+    "scientific/composite/COLD-RECEIVER-INPUT.md"
+  ],
+  "tools_used": [
+    "functions.exec",
+    "tools.exec_command"
+  ],
+  "tool_calls": {
+    "functions.exec": 2,
+    "tools.exec_command": 2
+  },
+  "local_programs_used": [
+    "python"
+  ],
+  "python_standard_library_modules_used": [
+    "pathlib",
+    "hashlib",
+    "json"
+  ],
+  "prior_non_task_content_context": [
+    "Task dispatch specifying the bounded input, procedural restrictions, and output paths",
+    "Generic platform and implementaudit project instructions"
+  ],
+  "no_other_task_exposure": true,
+  "exposure_statement": "No task content other than the designated input was read. No source reports, study programs, expected results, sibling messages, or other research files were consulted.",
+  "browsing_used": false,
+  "other_agents_consulted": false,
+  "output_directories_inspected": false,
+  "exact_runtime_model_identifier": "unavailable",
+  "runtime_identifier_basis": "No exact runtime model identifier was actually exposed; no environment or other files were inspected to seek one.",
+  "files_written": [
+    "scientific/cold-receiver/RESPONSE.md",
+    "scientific/cold-receiver/RECEIPT.json"
+  ],
+  "role_limits": "Private constructed reasoning exercise; not an independent scientific review or production action.",
+  "claims_not_made": [
+    "General transfer competence",
+    "Causal instruction benefit",
+    "Causal record-format benefit"
+  ]
+}

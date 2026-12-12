@@ -1,0 +1,306 @@
+{
+  "id": "W01-TRACE-01",
+  "status": "PASS",
+  "finding": "Predecessor clauses in rule_family_screen were mislabeled current_operation_examples.",
+  "resolution": "Exact predecessor examples retained under an explicit historical key; current examples derived after the final contract overlays.",
+  "field_receiving_checks": [
+    {
+      "family_id": "DBX-003",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-006",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-009",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-012",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-015",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-018",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-021",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-024",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-027",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-030",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-035",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-037",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-043",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-046",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    },
+    {
+      "family_id": "DBX-049",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-052",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-055",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-058",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-063",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-066",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-069",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-072",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-074",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    },
+    {
+      "family_id": "DBX-085",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-087",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    },
+    {
+      "family_id": "DBX-090",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-092",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-095",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-098",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-101",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-104",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-113",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-116",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-122",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-126",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-128",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    },
+    {
+      "family_id": "DBX-132",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-135",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-138",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-141",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-144",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": false
+    },
+    {
+      "family_id": "DBX-151",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    },
+    {
+      "family_id": "DBX-163",
+      "predecessor_exact": true,
+      "current_exact": true,
+      "clauses_differ": true
+    }
+  ],
+  "preserved_prior_manifest_sha256": "ac23d60095475581149568ffae0cbfa8fc075826ab34cd7dbeebd0d7626d8178",
+  "affected_artifacts": [
+    {
+      "path": "research/continuation/build_optimizer_receiving.py",
+      "before_sha256": "4ceb268fa4a6b36fc89bab6bffb124e8251f410e27565c8b91a868a2849baf83",
+      "after_sha256": "41dcb6561a26200d771971b6482f5cbd66beea4869827d2ef989b154719655d6"
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.md",
+      "before_sha256": "d99e6e69b562fc1e770e337636a86534dacbb83444cb76d3edb71d9d4755bb07",
+      "after_sha256": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4"
+    },
+    {
+      "path": "research/continuation/OPTIMIZER-RECEIVING.json",
+      "before_sha256": "b63abb49ac63c830be9fe7bd742bbc5de489676e02d659b041c542bde3f3c4d7",
+      "after_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc"
+    },
+    {
+      "path": "research/database/author-corrections.json",
+      "before_sha256": "a1ca7ded07d997fbe7f45e994ecb45af71aed6a282a63b039a41761088d00093",
+      "after_sha256": "b6e78b8ae496b418c0928bbff825f5b268553fbc753face15ccb333a5786d36a"
+    },
+    {
+      "path": "research/continuation/w01-evidence/REGENERATION-CHECK.json",
+      "before_sha256": "604518f02ec433d7bb503b039bbed82730666ca7de01b89ec974455de2d0234f",
+      "after_sha256": "e94713d715f9f4662cbbd47c459f5c2597ebe7f8e50256862533ff21a2362f49"
+    }
+  ],
+  "unchanged_cross_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+  "unchanged_exact_relation_receipt_sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+  "count_distinction": {
+    "W01_semantic_blocks": 40,
+    "W01_semantic_directions": 46,
+    "W02_interface_blocks": 60,
+    "W02_interface_directions": 64,
+    "total_changed_storage_blocks": 96,
+    "actual_union_changed_directions": 106
+  },
+  "scientific_or_status_change": false,
+  "scope": "Targeted label/source alignment and regeneration check only; no new scientific investigation or terminal judgment."
+}

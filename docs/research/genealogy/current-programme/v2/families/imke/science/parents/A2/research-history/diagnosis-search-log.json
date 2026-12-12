@@ -1,0 +1,152 @@
+[
+  {
+    "id": "SEARCH-DIA-01",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Reiter 1987 theory diagnosis first principles theorem 4.4 minimal hitting sets pdf",
+      "de Kleer Williams Diagnosing multiple faults 1987 artificial intelligence 32 pdf",
+      "Console Torasso spectrum logical definitions model based diagnosis 1991 pdf",
+      "Rodler Sequential model-based diagnosis systematic search 2023 103988 pdf"
+    ],
+    "reason": "Recover foundational exact semantics, historical alternatives and current sequential mechanisms.",
+    "result": "Located Reiter primary PDF and overlooked 1989 algorithm correction; de Kleer 1987 plus author-corrected edition; Console institutional/publisher routes; Rodler full article and abstract distinction.",
+    "followup": [
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]"
+    ]
+  },
+  {
+    "id": "SEARCH-DIA-02",
+    "date": "2026-12-06",
+    "engine": "direct_primary_open_and_find",
+    "routes": [
+      "Reiter university PDF: definition 2.4, proposition 3.4, theorem 4.4/corollary 4.5, sections 5/6.1",
+      "de Kleer author bibliography links 39,50,66",
+      "Console institutional repository",
+      "Rodler ScienceDirect full article"
+    ],
+    "reason": "Receive exact formal premises and version status.",
+    "result": "Reiter full primary text extracted; de Kleer corrected 2006 primary PDF and Characterizing diagnoses 1992 retrieved; 2025 evaluation critique discovered. Console only primary abstract; Rodler direct article failed. Greiner PDF initial open failed."
+  },
+  {
+    "id": "SEARCH-DIA-03",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Sequential model-based diagnosis by systematic search\" arxiv Rodler pdf",
+      "\"A Correction to the Algorithm\" \"Reiter\" Greiner Smith Wilkerson 1989 pdf",
+      "\"Memory-limited model-based diagnosis\" Rodler arxiv full",
+      "\"model-based diagnosis\" \"intermittent\" de Kleer 2009 pdf"
+    ],
+    "reason": "Authoritative recovery of unavailable complete papers and temporal branch."
+  },
+  {
+    "id": "SEARCH-DIA-04",
+    "date": "2026-12-06",
+    "engine": "system2+primary_links",
+    "queries": [
+      "\"Patrick Rodler\" \"Sequential model-based\" arxiv 2023",
+      "\"Poole\" \"Normality and faults\" pdf",
+      "\"A spectrum of logical definitions\" filetype:pdf",
+      "\"model based diagnosis\" observation errors model error repair decision theoretic primary"
+    ],
+    "routes": [
+      "OntoDebug publications links 14 (RBF-HS) and 17 (sequential appendix)",
+      "Greiner alternate university PDF",
+      "de Kleer author corrected GDE PDF"
+    ],
+    "result": "Recovered RBF-HS full preprint, sequential appendix, Poole original, uncertain-observation primary paper; Console 1991 original remains abstract-only. GDE primary itself says April 25 2008 correction despite filename gde-2006.pdf: retain this actual version."
+  },
+  {
+    "id": "SEARCH-DIA-05",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "\"Sequential model-based diagnosis by systematic search\" \"pdf\" -site:sciencedirect.com -site:researchr.org -site:luneresearch.com",
+      "\"Model-Based Diagnosis with Uncertain Observations\" authors",
+      "\"Critical observations in model-based diagnosis\" authors 2024",
+      "\"model-based diagnosis\" 2025 2026 query uncertainty memory"
+    ],
+    "reason": "Recover full contemporary seed and investigate critical observations, uncertain measurement and current frontier."
+  },
+  {
+    "id": "SEARCH-DIA-06",
+    "date": "2026-12-06",
+    "engine": "system1+primary_open",
+    "queries": [
+      "\"model-based diagnosis\" 2025 2026 uncertainty algorithm [recency 730 days]",
+      "\"Diagnostic reasoning based on structure and behavior\" Davis 1984 pdf",
+      "\"The use of design descriptions in automated diagnosis\" Genesereth 1984 pdf",
+      "\"Sequential model-based diagnosis by systematic search\" Rodler filetype:pdf"
+    ],
+    "reason": "Check current frontier beyond seeds and primary antecedents; last proportionate exact-title attempt for inaccessible 2023 full article.",
+    "routes": [
+      "arXiv 1711.05508 full primary predecessor",
+      "IJCAI Poole original version (cleaner text)"
+    ],
+    "result": "Pending source receiving; will not treat latest query date as assurance of exhaustive frontier."
+  },
+  {
+    "id": "SEARCH-DIA-07",
+    "date": "2026-12-06",
+    "engine": "system2+primary_citation_chase",
+    "queries": [
+      "\"Diagnostic reasoning based on structure and behavior\" \"pdf\" Davis",
+      "\"The use of design descriptions in automated diagnosis\" \"pdf\"",
+      "\"A Generally Applicable, Highly Scalable\" \"pdf\"",
+      "\"Sequential model-based diagnosis by systematic search\" Rodler -sciencedirect -researchr -dblp -csauthors -pubs"
+    ],
+    "result": "Davis and Genesereth publisher records found but full text unavailable; author publications route for 2023 sequential redirected to login, no access. ArXiv 1711.05508 recovered successfully by its View PDF link after direct retrieval failed. Actual selected sections received, not all 101 pages.",
+    "followup": [
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]",
+      "[internal retrieval reference omitted; primary locator retained]"
+    ]
+  },
+  {
+    "id": "SEARCH-DIA-08",
+    "date": "2026-12-06",
+    "engine": "primary_passage_receiving",
+    "routes": [
+      "Rodler2017 sections 3.1/3.2 query semantics, partition search and conditional theorem scope",
+      "RBF-HS v2 theorem1 and appendixB.2 exact memory assumptions",
+      "Poole1989 sections2/3 normality and explanation",
+      "CazesKalech2020 uncertain observations and methods/results",
+      "JungWestny2026 DX extended abstract all sections",
+      "Greiner1989 sections3/4",
+      "PilldeKleer2025 sections2/3/4"
+    ],
+    "result": "Material findings: query optimization is relative to leading diagnosis set and criterion; unanswerable differs from erroneous oracle; fixed-output/fixed-conflict-count space premise; observation uncertainty can alter candidates; contemporary learned residuals need model-validity/observability and calibration, not automatic external guarantees."
+  },
+  {
+    "id": "SEARCH-DIA-09",
+    "date": "2026-12-06",
+    "engine": "primary_passage_receiving",
+    "routes": [
+      "CazesKalech2020 sections7.2–9",
+      "Rodler2001.05952v2 sections1–2, full short-paper text except references",
+      "RBF-HS2010.04282v2 sections6.1–6.3",
+      "JungWestny2026 sections4–5"
+    ],
+    "result": "Software reverses circuit algorithm direction advantage; code experiment treats initially passed tests as certain. Singleton-query study restricted to queries drawn from ontology and simulated expert policies, not unrestricted guarantee. RBF-HS uses leading counts2/6/10/20 and model-generated oracle. Learned residual adaptive uncertainty can miss large OOD-induced faults. Earlier search-log08 intended all-section receiving is now completed for JungWestny2026."
+  },
+  {
+    "id": "SEARCH-DIA-10",
+    "date": "2026-12-06",
+    "engine": "system2+primary_appendix",
+    "queries": [
+      "\"Characterizing diagnoses and systems\" 1992 doi",
+      "\"Sequential model-based diagnosis by systematic search\" 2023 Rodler Schmid Schekotihin",
+      "\"Model-based diagnosis with uncertain observations\" 2021 22416"
+    ],
+    "routes": [
+      "Rodler2023 online appendix F and G pp1–3"
+    ],
+    "result": "2023 appendix independently confirms unresolved Conjecture1 relating canonical to all empty-D0 q-partitions and conditional perfect completeness; appendix empirical 900000 partition exploration does not prove equality. 2023 article author Patrick Rodler; 2017 predecessor coauthors distinct. Characterizing author metadata and publisher verified, 2021 uncertain-observation extension is dependent, not replication."
+  }
+]

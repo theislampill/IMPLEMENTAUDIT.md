@@ -1,0 +1,19 @@
+{
+  "schema":"IMKE-S-A1-A2-constructions-v1",
+  "origin":"New S author-constructed operands. No external observations or inherited experiment replay.",
+  "C01":{"records":[
+    {"id":"r1","version":1,"snapshot":true,"reversible":true,"root":"old-success"},
+    {"id":"r2","version":2,"snapshot":true,"reversible":true,"root":"new-success"},
+    {"id":"r4","version":2,"snapshot":false,"reversible":false,"root":"non-snapshot"},
+    {"id":"r3","version":2,"snapshot":true,"reversible":false,"root":"current-failure"},
+    {"id":"r5","version":2,"snapshot":true,"reversible":null,"root":"unmeasured"}
+  ]},
+  "C03":{"record_roots":{"record-a":"a","record-b":"b","copied-description-b":"b","record-c":"c"}},
+  "C04":{"occurrences":{"draft-event":{"content":"same text","role":"draft"},"approval-event":{"content":"same text","role":"approved"}}},
+  "C05":{"relation":[["method-A","dry","PASS"],["method-A","humid","FAIL"]]},
+  "C06":{"plans":[
+    {"id":"original-tagged","local_latency":5,"preserves_required_role_answer":true},
+    {"id":"faster-tagged","local_latency":4,"preserves_required_role_answer":true},
+    {"id":"faster-untagged","local_latency":3,"preserves_required_role_answer":false}
+  ]}
+}

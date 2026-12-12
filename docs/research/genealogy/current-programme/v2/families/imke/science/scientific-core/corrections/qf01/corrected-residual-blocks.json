@@ -1,0 +1,36 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/qf01/corrected-residual-blocks.json",
+  "logical_schema": "IMKE-S-v3-current-residual-blocks",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "corrected-residual-blocks.json.gz",
+    "bytes": 1724021,
+    "sha256": "efef8377d757c84ebd3089dea99c004eda5422e7f0d95a8d82dbea0e266c1a02",
+    "git_blob_sha1": "d40e589a3e67d8c7a47c30a9daa5015fe3619215",
+    "uncompressed": {
+      "bytes": 24096215,
+      "sha256": "1e582d7f791cf20fef4eeee85297bbd2ef96886d4aba7c148e108993292e8717",
+      "git_blob_sha1": "a9f2cc9a38a643fca0c6fb9b1e9519acdf831a3c"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-current-residual-blocks",
+    "current_subject": "IMKE-S-AUTHOR-20261207-v3",
+    "supersedes_only_the_v2_false_absence_stopping_mechanism": true,
+    "accepted_v2_directional_deltas_unchanged": true
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/blocks",
+    "count": 470
+  },
+  "record_arrays": [
+    {
+      "array": "/blocks",
+      "count": 470
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/qf01/corrected-residual-blocks.json",
+  "restoration_guide": "../../../SCIENTIFIC_DATA.md"
+}

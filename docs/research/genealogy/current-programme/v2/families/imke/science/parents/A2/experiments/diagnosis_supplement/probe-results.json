@@ -1,0 +1,59 @@
+[
+  {
+    "id": "DIA-SCASE-01",
+    "kind": "executed_author_constructed",
+    "joint_posterior": [
+      {
+        "faults": [
+          "a"
+        ],
+        "probability": 0.6
+      },
+      {
+        "faults": [
+          "b"
+        ],
+        "probability": 0.4
+      }
+    ],
+    "component_marginals": {
+      "a": 0.6,
+      "b": 0.4
+    },
+    "top_two_components": [
+      "a",
+      "b"
+    ],
+    "probability_of_top_two_joint": 0,
+    "claim": "Positive component marginals do not imply their joint set is supported.",
+    "ceiling": "Stipulated finite distribution, not the IEEE estimator or its calibration."
+  },
+  {
+    "id": "DIA-SCASE-02",
+    "kind": "executed_author_constructed",
+    "observation": 1,
+    "models": {
+      "v1": {
+        "a": 1,
+        "b": 0
+      },
+      "v2": {
+        "a": 0,
+        "b": 1
+      }
+    },
+    "diagnoses_by_model": {
+      "v1": [
+        "a"
+      ],
+      "v2": [
+        "b"
+      ]
+    },
+    "observation_only_key_equal": true,
+    "results_equal": false,
+    "versioned_keys_equal": false,
+    "claim": "The observation alone is an insufficient cache key across this model change; model version distinguishes the cases.",
+    "ceiling": "Finite necessary-context witness, not validation of the published cache or a general sufficient cache schema."
+  }
+]

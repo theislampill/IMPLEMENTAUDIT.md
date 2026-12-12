@@ -1,0 +1,53 @@
+[
+  {
+    "id": "C-PROFILE-EPISODE",
+    "domain": "Versioned design-and-use episode",
+    "activation": "A concrete claim of construction, interpretation, reuse or renewal is made",
+    "assumptions": [
+      "Task, intended consequence and affected receiver are stated",
+      "Artifact, evidence and context identities are distinguishable",
+      "Useful partial inputs do not certify the whole receiving claim"
+    ],
+    "failure": "Missing context or evidence yields UNKNOWN for the dependent inference; an irrelevant operation is INAPPLICABLE",
+    "currentness": "Reassess on a material change to purpose, population, tools, environment or criterion"
+  },
+  {
+    "id": "C-PROFILE-REUSE",
+    "domain": "Reuse of conditional design knowledge",
+    "activation": "An earlier result is proposed as input to a new construction or decision",
+    "assumptions": [
+      "Earlier result has an identifiable scope and evidence",
+      "Receiver can access the needed distinctions and operations",
+      "Changed conditions are checked or explicitly left unknown",
+      "Rejection of an overgeneralization does not erase a valid source result"
+    ],
+    "failure": "A missing applicability test blocks the dependent guarantee, not every possible use of the source",
+    "currentness": "Re-enter when assumptions, source evidence or receiving conditions change"
+  },
+  {
+    "id": "C-PROFILE-REPRESENTATION",
+    "domain": "Representation-assisted problem solving",
+    "activation": "Changing a representation is proposed to change a receiver's inference or construction",
+    "assumptions": [
+      "Information content, task, modality and operations are identified",
+      "Abstraction preserves the distinctions relevant to the intended decision",
+      "Discovery is separated from confirmation",
+      "An equal-information sufficient alternative is retained"
+    ],
+    "failure": "Lossy representation can fail analytically; comparative human/model benefit requires actual observations",
+    "currentness": "Reassess under changed objective, data distribution, reader or display"
+  },
+  {
+    "id": "C-PROFILE-ECONOMY",
+    "domain": "Creation, use and renewal over a declared horizon",
+    "activation": "A claim of worthwhile retention, representation or evaluation is made",
+    "assumptions": [
+      "Relevant costs and benefits have compatible units or remain a vector",
+      "Horizon and uncertainty are explicit",
+      "A sufficient cheap alternative is compared",
+      "Mandatory constraints are not traded away by an arbitrary score"
+    ],
+    "failure": "If a missing cost or benefit can reverse the decision, worthwhileness is UNKNOWN",
+    "currentness": "Re-enter at new reuse frequency, drift, maintenance burden or error evidence"
+  }
+]

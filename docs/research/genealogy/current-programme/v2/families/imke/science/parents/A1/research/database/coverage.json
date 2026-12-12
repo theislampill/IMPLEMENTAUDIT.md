@@ -1,0 +1,320 @@
+{
+  "cutoff": "2026-12-06",
+  "criterion": "Stop per branch when load-bearing mechanism, material rival/criticism, scope, discriminator, cheap alternative and reentry conditions are developed; not a citation/property quota.",
+  "branches": [
+    {
+      "id": "BR-DB-01",
+      "branch": "models/identity/independence",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-02",
+        "SRC-DB-03",
+        "SRC-DB-22",
+        "SRC-DB-23",
+        "SRC-DB-24",
+        "SRC-DB-26"
+      ],
+      "claim_ids": [
+        "DB-01"
+      ],
+      "status": "SCOPED_SATURATION_WITH_ACCESS_LIMIT",
+      "stop_grounds": "Rival representational choices and physical/semantic learning distinction materially covered; no current product/language standard claim.",
+      "reopen_grounds": "Full semistructured formal semantics or an actual model-selection question becomes load-bearing."
+    },
+    {
+      "id": "BR-DB-02",
+      "branch": "dependencies/normalization",
+      "source_ids": [
+        "SRC-DB-04",
+        "SRC-DB-32"
+      ],
+      "claim_ids": [
+        "DB-03"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Formal dependency/lossless mechanism, anti-example and workload limitation developed. Unread Codd normalization lead contributes no theorem claim.",
+      "reopen_grounds": "Specific normal-form historical priority, decomposition algorithm or dependency-preservation theorem is needed."
+    },
+    {
+      "id": "BR-DB-03",
+      "branch": "query/set/bag/null/closed world",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-05",
+        "SRC-DB-06",
+        "SRC-DB-13",
+        "SRC-DB-24"
+      ],
+      "claim_ids": [
+        "DB-04",
+        "DB-05"
+      ],
+      "status": "SCOPED_SATURATION_WITH_ACCESS_LIMIT",
+      "stop_grounds": "Denotation, unknown-vs-false and local completeness separated; Reiter proof not claimed read.",
+      "reopen_grounds": "Exact SQL/GQL dialect behavior or broader missing-data representation is required."
+    },
+    {
+      "id": "BR-DB-04",
+      "branch": "integrity versus truth",
+      "source_ids": [
+        "SRC-DB-03",
+        "SRC-DB-18"
+      ],
+      "claim_ids": [
+        "DB-02"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Internal admissibility, repair invariance and external assertion limits separated.",
+      "reopen_grounds": "A domain-specific constraint/authority system or factual dataset is supplied."
+    },
+    {
+      "id": "BR-DB-05",
+      "branch": "transactions/snapshots/recovery",
+      "source_ids": [
+        "SRC-DB-07",
+        "SRC-DB-08",
+        "SRC-DB-09"
+      ],
+      "claim_ids": [
+        "DB-06"
+      ],
+      "status": "SCOPED_SATURATION_WITH_ACCESS_LIMIT",
+      "stop_grounds": "Analytical write-skew discriminator plus distinct crash-recovery scope; no full ARIES proof or product test claimed.",
+      "reopen_grounds": "Concurrent native workload, product-level isolation or recovery implementation enters scope."
+    },
+    {
+      "id": "BR-DB-06",
+      "branch": "temporal/context semantics",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-10"
+      ],
+      "claim_ids": [
+        "DB-07"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Valid time, recorded time and join context developed; direct current-snapshot control retained.",
+      "reopen_grounds": "Uncertain intervals, complex temporal logic or domain-specific currentness needs determination."
+    },
+    {
+      "id": "BR-DB-07",
+      "branch": "schema evolution",
+      "source_ids": [
+        "SRC-DB-11"
+      ],
+      "claim_ids": [
+        "DB-08"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Noninvertible merge, residual origin and question-relative preservation developed.",
+      "reopen_grounds": "Actual schema transformation/query family is supplied or additional conversion laws become necessary."
+    },
+    {
+      "id": "BR-DB-08",
+      "branch": "why/where/how provenance",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-13"
+      ],
+      "claim_ids": [
+        "DB-09"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Typed explanation and positive algebra mechanism separated from truth/authority and maintenance.",
+      "reopen_grounds": "A demanded provenance question exceeds the received operators or identities."
+    },
+    {
+      "id": "BR-DB-09",
+      "branch": "difference/aggregate provenance",
+      "source_ids": [
+        "SRC-DB-13",
+        "SRC-DB-14",
+        "SRC-DB-15",
+        "SRC-DB-27"
+      ],
+      "claim_ids": [
+        "DB-10"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Inspected incompatibility and aggregate-value construction support operator-boundary claim; LLM associativity remains untested.",
+      "reopen_grounds": "A specific summarizer or extended negative/aggregate algebra is proposed."
+    },
+    {
+      "id": "BR-DB-10",
+      "branch": "integration/exchange/repairs",
+      "source_ids": [
+        "SRC-DB-16",
+        "SRC-DB-17",
+        "SRC-DB-18"
+      ],
+      "claim_ids": [
+        "DB-11"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Mapping direction, completeness, universal/certain answers, inequality boundary and minimal repairs separated.",
+      "reopen_grounds": "A concrete mapping, repair policy or query extension requires proof/evaluation."
+    },
+    {
+      "id": "BR-DB-11",
+      "branch": "incremental view maintenance",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-19"
+      ],
+      "claim_ids": [
+        "DB-12"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Constructive delta case, absent-blocker case, equal-output/changed-support case and cheap recomputation control all developed.",
+      "reopen_grounds": "Actual changes, dependencies, reuse rates or delta language are supplied."
+    },
+    {
+      "id": "BR-DB-12",
+      "branch": "physical planning and learned access",
+      "source_ids": [
+        "SRC-DB-20",
+        "SRC-DB-21",
+        "SRC-DB-26"
+      ],
+      "claim_ids": [
+        "DB-13"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Classical cost model, estimator critique and exact-correction learned access distinguish cost from truth.",
+      "reopen_grounds": "An empirical benefit comparison or current vendor/engine selection is requested."
+    },
+    {
+      "id": "BR-DB-13",
+      "branch": "2025–26 semantic operators",
+      "source_ids": [
+        "SRC-DB-27",
+        "SRC-DB-28",
+        "SRC-DB-29",
+        "SRC-DB-30",
+        "SRC-DB-31"
+      ],
+      "claim_ids": [
+        "DB-14"
+      ],
+      "status": "SCOPED_SATURATION_WITH_FRONTIER_ACCESS_GAP",
+      "stop_grounds": "Current reference-relative frameworks, cost optimization, benchmark and SQL/AQE routes found. Inaccessible October lead does not support numeric conclusions; no latest ranking claimed.",
+      "reopen_grounds": "Primary variance paper becomes accessible, a materially new guarantee appears, or actual task/model deployment is proposed."
+    },
+    {
+      "id": "BR-DB-14",
+      "branch": "probabilistic dependence",
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-13",
+        "SRC-DB-25"
+      ],
+      "claim_ids": [
+        "DB-15"
+      ],
+      "status": "SCOPED_SATURATION",
+      "stop_grounds": "Derived-event correlation and duplicated support distinguished from numeric calibration.",
+      "reopen_grounds": "A concrete calibrated probability model or tractability requirement is proposed."
+    },
+    {
+      "id": "BR-DB-15",
+      "branch": "compositional Pareto proof",
+      "source_ids": [
+        "SRC-DB-28"
+      ],
+      "claim_ids": [
+        "DB-16"
+      ],
+      "status": "BOUNDED_ANALYTICAL_CHALLENGE_COMPLETE",
+      "stop_grounds": "Exact primary formula/theorem inspected and finite witness executed; weaker pruning/existence claim preserved. No novelty or implementation-failure conclusion.",
+      "reopen_grounds": "Author clarification/erratum, stricter plan domain, alternative dominance convention or independent counteranalysis."
+    },
+    {
+      "id": "BR-DB-16",
+      "branch": "within-discipline synthesis",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-02",
+        "SRC-DB-03",
+        "SRC-DB-04",
+        "SRC-DB-05",
+        "SRC-DB-06",
+        "SRC-DB-07",
+        "SRC-DB-08",
+        "SRC-DB-09",
+        "SRC-DB-10",
+        "SRC-DB-11",
+        "SRC-DB-12",
+        "SRC-DB-13",
+        "SRC-DB-14",
+        "SRC-DB-15",
+        "SRC-DB-16",
+        "SRC-DB-17",
+        "SRC-DB-18",
+        "SRC-DB-19",
+        "SRC-DB-20",
+        "SRC-DB-21",
+        "SRC-DB-22",
+        "SRC-DB-23",
+        "SRC-DB-24",
+        "SRC-DB-25",
+        "SRC-DB-26",
+        "SRC-DB-27",
+        "SRC-DB-28",
+        "SRC-DB-29",
+        "SRC-DB-30"
+      ],
+      "claim_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "DB-04",
+        "DB-05",
+        "DB-06",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-11",
+        "DB-12",
+        "DB-13",
+        "DB-14",
+        "DB-15",
+        "DB-16"
+      ],
+      "status": "AUTHOR_SYNTHESIS_COMPLETE",
+      "stop_grounds": "Directed interfaces and six scoped configurations developed after field receiving; all strong rejections retained in canonical content.",
+      "reopen_grounds": "New claim changes memberships, ports, assumptions or evidence ceilings."
+    }
+  ],
+  "explicit_boundaries": [
+    {
+      "branch": "distributed consensus, replication and network partitions",
+      "disposition": "OUTSIDE_DEVELOPED_TRANSFER_SCOPE",
+      "reason": "No distributed native operation or availability/consensus guarantee is proposed. General snapshot/transaction limits suffice for admitted claims; importing consensus conclusions without a failure model would mislead.",
+      "reopen": "A distributed operational design or guarantee enters the user's authorized scope."
+    },
+    {
+      "branch": "storage-engine internals, buffer pools and hardware microbenchmarks",
+      "disposition": "OUTSIDE_DEVELOPED_TRANSFER_SCOPE",
+      "reason": "No storage-engine recommendation or performance implementation is proposed; optimizer/maintenance cost premises are sufficient for research claims.",
+      "reopen": "Concrete physical design/benchmark question."
+    },
+    {
+      "branch": "access control, privacy and adversarial database security",
+      "disposition": "BOUNDARY_ONLY",
+      "reason": "Security annotation is mentioned only as a formal difference-algebra example. A security authority/attack model is not supplied; no security guarantee is inferred.",
+      "reopen": "Specific access/attack/privacy property becomes required."
+    },
+    {
+      "branch": "all contemporary DBMS products and every formal extension",
+      "disposition": "NOT_CLAIMED_EXHAUSTIVE",
+      "reason": "The commission requires relevant scientific development, not a complete product catalog. Received classic mechanisms plus materially distinct current semantic-query branches support the scoped outcomes.",
+      "reopen": "An omitted source or mechanism materially changes an admitted claim or a requested comparison."
+    }
+  ],
+  "remaining_scientific_questions": [
+    "Operational benefits and field-specific evidence/authority remain unmeasured.",
+    "Abacus intended theorem conventions and weaker pruning proposition need independent assessment.",
+    "Unreceived primary details stay bounded by recorded access rather than reconstructed from secondary summaries."
+  ]
+}

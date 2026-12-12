@@ -1,0 +1,7 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "first_exposure_at_utc": "2026-12-07T08:28:00.100636+00:00",
+  "snapshot_path": "/workspace/scratch/7547a8aa813d/work-v3/root/INTEGRATED-PREPARATION-SNAPSHOT.json",
+  "snapshot_sha256": "dd2de302d4965d9d57ad5e5068db00a5f468867ece8c6e8c54700968fbb7ab36",
+  "scope": "Actual integrated v3 selected files; final core freeze and public projection not yet claimed."
+}

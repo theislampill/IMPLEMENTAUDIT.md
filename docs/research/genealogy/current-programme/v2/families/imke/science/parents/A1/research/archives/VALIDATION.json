@@ -1,0 +1,51 @@
+{
+  "instrument": "Python3 standard-library structural validator",
+  "scope": "References, population mapping, declared statuses, directional fields, configuration parents/removals",
+  "scientific_proof": false,
+  "independent_review": false,
+  "errors": [],
+  "corrupted_copy_controls": [
+    {
+      "mutation": "missing_source_reference",
+      "detected": true,
+      "first_failure": "AR-01.source_ids: missing reference SRC-AR-BOGUS"
+    },
+    {
+      "mutation": "lost_history_mapping",
+      "detected": true,
+      "first_failure": "history mapping not total and single-valued"
+    },
+    {
+      "mutation": "missing_reverse_relation",
+      "detected": true,
+      "first_failure": "REL-AR-01: missing reverse direction"
+    },
+    {
+      "mutation": "hidden_configuration_parent",
+      "detected": true,
+      "first_failure": "CONFIG-AR-01: hidden relation parent"
+    },
+    {
+      "mutation": "false_review_status",
+      "detected": true,
+      "first_failure": "AR-01: unsupported independent qualification"
+    },
+    {
+      "mutation": "cheap_success_as_nontrigger",
+      "detected": true,
+      "first_failure": "AR-01: cheap adequate realization substituted for absent trigger"
+    }
+  ],
+  "counts": {
+    "canonical_properties": 12,
+    "history_records": 25,
+    "sources": 24,
+    "attributes": 20,
+    "predicates": 12,
+    "profiles": 6,
+    "constructed_cases": 11,
+    "within_field_relations": 15,
+    "configurations": 5
+  },
+  "result": "PASS"
+}

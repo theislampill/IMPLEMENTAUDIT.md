@@ -1,0 +1,691 @@
+{
+  "author_role": "Contributing A3 author; not independent reviewer",
+  "rows": [
+    {
+      "km": "KM-P01",
+      "pairs": [
+        [
+          "N: Recovering a historical contribution supplies neither the current outcome vector nor stakeholder priorities required for a fitness judgment.",
+          "E: A scoped fitness judgment identifies whether recovery or enactment is the consequential memory outcome and prevents archive availability being called useful competence."
+        ],
+        [
+          "N: Historical availability alone supplies no new constructive consequence that warrants reframing.",
+          "E: A reframing delta identifies which old premises and failed objectives must remain recoverable after the current decision changes."
+        ],
+        [
+          "N: Availability alone does not separate utility, mechanism or method claims; content sufficient for that separation must be independently supplied.",
+          "C: A claim-support map distinguishes what the recovered record establishes from an unsupported claim of preserved competence."
+        ],
+        [
+          "E: Recoverable source premises and rationale can populate SourceDesignKnowledge so adaptation compares current conditions with the original decision.",
+          "E: An adapted prescription records retained and changed assumptions, making a conditional contribution rather than an unconditional replay instruction."
+        ],
+        [
+          "N: A recovery route alone gives no evaluation question, instrument or comparator; generic usefulness of retained records is not a specific study-design relation.",
+          "E: A recovery/use evaluation episode separates access latency, context reconstruction and receiving action instead of a single recall score."
+        ],
+        [
+          "N: Persistence alone neither constitutes nor explains reciprocal shaping of artifact and organizational practice.",
+          "E: A situated lesson identifies the changing artifact, people and practice that must be retained as the bearer rather than the software name alone."
+        ],
+        [
+          "E: Recovered prior designs and decisions can expose an already known solution within the declared search boundary, narrowing a novelty claim.",
+          "N: A contribution classification does not itself create a recovery route or preserve the historical contribution."
+        ],
+        [
+          "E: A recovered compatible partial solution becomes a candidate component in bounded constructive search, with its old conditions still visible.",
+          "E: A candidate construction with failed variants and stopping rationale supplies substantive experience worth retaining when later reuse is plausible."
+        ],
+        [
+          "E: A working recovery path supplies the historical trace needed to reconstruct rationale; an inaccessible retained file fails this receiving operation.",
+          "E: Reconstructible rationale supplies context and claim-evidence links that a future receiver can recover and reassess."
+        ],
+        [
+          "E: Recoverable still-applicable study results can remove a repeated inquiry from the portfolio, subject to present inferential adequacy.",
+          "E: Prioritized inquiry identifies which context and recovery checks justify their capture cost and which can be deferred with re-entry conditions."
+        ],
+        [
+          "U: Whether recovered historical material economically improves an AI design generator is unestablished without a specific trial and compatible generator context.",
+          "C: The bounded AI-design hypothesis blocks treating a persistent archive or a generated memory narrative as evidence of autonomous improvement."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P02",
+      "pairs": [
+        [
+          "C: Articulation/enactment distinction adds receiver performance to fitness assessment when document intelligibility is only a proxy for usable skill.",
+          "E: A fitness profile specifies what the receiver must actually accomplish, giving articulation a task-relative performance criterion."
+        ],
+        [
+          "E: A failed enactment despite understandable instructions can reveal a missing problem distinction and supply consequential reframing feedback.",
+          "E: A revised frame changes which contextual discriminations the receiver needs to learn or exercise."
+        ],
+        [
+          "C: Description, supported performance and competence are different bearers, constraining claims that an articulated procedure explains or transfers the skill.",
+          "C: Claim typing keeps evidence of articulate description separate from evidence of enactment, mechanism and durable transfer."
+        ],
+        [
+          "C: A receiving prescription must include missing judgment or practice requirements rather than infer competence from explicit completeness.",
+          "E: A conditional prescription identifies what can be explained and which local realization still requires a receiver's situated discrimination."
+        ],
+        [
+          "E: The articulation/enactment gap creates a specific evaluation question: test changed examples or unsupported performance rather than verbal repetition.",
+          "E: A matched receiving episode supplies an appropriate practice/transfer probe and preserves the limit of purely analytical evidence."
+        ],
+        [
+          "E: Observed use of descriptions in practice makes the receiver and learning conditions part of the situated intervention bearer.",
+          "E: Traced changes in practice and artifact offer evidence about how descriptions become usable without attributing all change to text alone."
+        ],
+        [
+          "N: The possession/performance distinction does not itself establish a search-bounded difference from prior design knowledge.",
+          "N: A novelty classification neither teaches a situated discrimination nor establishes enactment; additional receiving work is required."
+        ],
+        [
+          "C: Candidate search must preserve the skill and contextual judgment needed to realize a proposed combination.",
+          "E: A new construction can supply a worked example or practice task through which the receiver's discriminations can be examined."
+        ],
+        [
+          "C: More explicit rationale does not remove the skilled interpretation required to use it; transparency cannot certify competence.",
+          "E: A proportionate rationale can become an instructional resource when linked to a receiver's actual discrimination task."
+        ],
+        [
+          "C: Inquiry economy cannot replace a necessary enactment assessment with cheap verbal recall while claiming equal evidence.",
+          "E: Consequential-uncertainty selection can choose one adequate practice or transfer probe instead of exhaustive articulation."
+        ],
+        [
+          "U: Whether human subsidiary knowing has the relevant analogue in a design generator is unresolved; linguistic performance does not settle it.",
+          "C: A bounded external trial can distinguish generated description from functional achievement without claiming human-like knowing."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P03",
+      "pairs": [
+        [
+          "N: Constructing a new concept or configuration does not by itself supply the purpose, constraints or comparative outcomes needed for fitness.",
+          "C: Fitness criteria keep a useful constructed candidate separate from a persuasive knowledge-creation narrative."
+        ],
+        [
+          "E: Interaction-produced distinctions or unexpected candidate consequences can alter the problem frame while preserving the earlier objective.",
+          "E: An explicit reframing delta distinguishes newly learned premises from retrospective relabeling of the creation process."
+        ],
+        [
+          "C: Rival conversion and generative-practice accounts can fit the same success story, requiring separate mechanism and artifact claims.",
+          "C: A claim-support map preserves successful construction while marking the creation-mechanism explanation unresolved."
+        ],
+        [
+          "E: A newly articulated and scoped relation can become source design knowledge for adaptation, provided its support and limits remain attached.",
+          "E: Local adaptation can generate a new relation rather than merely transport an allegedly pre-existing content; the delta becomes inspectable."
+        ],
+        [
+          "E: Rival creation accounts identify a discriminating question about prior content, interaction and new performance instead of a generic success demonstration.",
+          "E: An evaluation episode can test the distinctive implication of a proposed creation operation without treating illustrative success as identification."
+        ],
+        [
+          "E: Interaction among concepts, tools and participants supplies a candidate explanation for situated reciprocal change.",
+          "E: A situated change trace reveals who and what changed, narrowing retrospective claims that a single conversion step caused the result."
+        ],
+        [
+          "C: Newly constructed-in-this-inquiry content must not be promoted as research novelty without comparison to known knowledge.",
+          "E: A contribution account scopes the creation claim to its actual nontrivial delta and separates local discovery from prior-art novelty."
+        ],
+        [
+          "E: Articulated mechanisms and interaction-generated candidates expand the construction space beyond retrieving one finished answer.",
+          "E: Search and comparison produce candidate configurations whose generation can be traced without requiring a universal conversion sequence."
+        ],
+        [
+          "E: Before/after concepts, rival explanations and operation traces provide the material needed to reconstruct why creation was claimed.",
+          "E: Rationale links preserve the distinction among articulation, transfer, recombination and newly generated content."
+        ],
+        [
+          "T: Additional dialogue and conceptual generation may reveal valuable alternatives but can also consume resources without changing a decision.",
+          "E: An inquiry stopping judgment limits further creation activity when its expected decision value cannot justify its cost."
+        ],
+        [
+          "U: Human organizational creation mechanisms suggest generator variants but do not establish economical or faithful AI self-design.",
+          "C: The bounded generator/evaluator hypothesis prevents successful output from validating an asserted universal knowledge-creation process."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P04",
+      "pairs": [
+        [
+          "E: Receiver-specific reuse needs and repurposing burden define material fitness outcomes beyond repository completeness.",
+          "E: A fitness judgment identifies which receiver outcomes and burdens justify preparation or make a cheaper note sufficient."
+        ],
+        [
+          "E: An observed receiver failure can reveal that the original problem omitted context, prior skill or the intended reuse operation.",
+          "E: Reframing changes the receiver/task profile and therefore what must be selected, explained or routed."
+        ],
+        [
+          "C: Producer usefulness and recipient usefulness are separate claims; preparing an artifact cannot itself establish transferred competence.",
+          "C: Claim-support typing distinguishes repository quality, receiving success and general reuse efficacy."
+        ],
+        [
+          "E: Selected context, explanation and receiver gaps populate the source and receiver fields needed for a locally adapted prescription.",
+          "E: Conditional prescriptions supply the goal/mechanism/limits structure that repurposing can tailor to a named reuser."
+        ],
+        [
+          "E: The named receiving operation yields a concrete probe and comparator, including a short note or direct contact rather than a universal full packet.",
+          "E: A question-matched receiver episode tests whether the prepared material supports actual adaptation at acceptable burden."
+        ],
+        [
+          "E: Repurposing arrangements expose producer, intermediary and receiver roles that can co-shape artifact use.",
+          "E: A situated lesson identifies how actual workflows and roles changed the usefulness of the packaged contribution."
+        ],
+        [
+          "C: A different reuser is a consequential design difference only when additional knowledge or adaptation work is demonstrated.",
+          "E: A contribution account identifies what future receiving operation changes, allowing packaging to prioritize the nontrivial delta."
+        ],
+        [
+          "E: Receiver constraints and prepared partial solutions help bound which recombinations are realizable by the intended user.",
+          "E: A candidate construction and rationale can be repurposed for another receiver instead of copied as a finished answer."
+        ],
+        [
+          "E: Reuser-specific context requirements constrain how much rationale is needed and what sanitization would erase.",
+          "E: Recoverable rationale supplies the assumptions and alternatives a new receiver needs to reinterpret a contribution."
+        ],
+        [
+          "E: Capture, repurposing, interpretation and maintenance costs populate the inquiry portfolio's burden comparison.",
+          "E: Prioritized inquiry limits packaging to consequential uncertainty and preserves explicit reasons for a cheaper sufficient handoff."
+        ],
+        [
+          "U: Packaging that helps human reusers may help an AI generator, but the compatible representation and net effect require a bounded technical trial.",
+          "C: Independent candidate assessment supplies an acceptance boundary for AI-generated reuse packages; the generator's own prose is not validation."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P05",
+      "pairs": [
+        [
+          "E: Measured route failures, unavailability and coordination disruption can enter the outcome comparison for an expertise-location artifact.",
+          "E: Fitness criteria decide whether route speed, usable expertise or redundancy is the consequential outcome for the named team."
+        ],
+        [
+          "N: Locating a source does not itself provide a constructive consequence or evidence that the problem frame should change.",
+          "N: A reframing delta does not update expertise locations or establish source availability; a separate routing revision is needed."
+        ],
+        [
+          "C: Correct source identification does not establish useful expertise transfer, keeping routing success separate from recipient performance.",
+          "C: A claim-support map prevents successful directory lookup from becoming a claim of shared competence or universal coordination efficacy."
+        ],
+        [
+          "E: An available relevant source can supply missing context or expertise needed to assess and adapt a prescription.",
+          "E: A prescription's required skills and controllable variables specify what expertise a source route actually needs to provide."
+        ],
+        [
+          "E: Existing coordination and availability create specific evaluation conditions; an imposed routing scheme must be compared with the functioning arrangement.",
+          "E: A matched coordination/access episode tests routing and receiving outcomes, including disruption of established specialization."
+        ],
+        [
+          "E: Changes in expertise allocation and communication belong to the situated ensemble and may explain an apparent artifact effect.",
+          "E: A situated trace identifies who supplied crucial expertise and which coordination conditions must accompany the lesson."
+        ],
+        [
+          "N: Source-location knowledge does not establish the novelty or nontriviality of a design contribution.",
+          "N: A contribution type does not supply a reliable current expertise route or demonstrate coordination."
+        ],
+        [
+          "E: Routing a missing subproblem to a complementary source can supply a candidate component for constructive search.",
+          "E: A construction's unresolved component requirements identify which complementary expertise must be sought."
+        ],
+        [
+          "E: Source routes and attributed contributions can make rationale recoverable when a document alone omits its interpretive context.",
+          "E: A reconstructible rationale records source attribution and limitations needed to recalibrate future routing."
+        ],
+        [
+          "E: Communication latency, directory upkeep and duplication costs permit comparison of consulting expertise with recomputing or learning locally.",
+          "E: An inquiry portfolio can choose targeted expert consultation instead of expensive codification when it meets the same evidential need."
+        ],
+        [
+          "U: An agent-source directory may support design, but human coordination mechanisms and the actual AI-design gain cannot be inferred from the analogy.",
+          "C: External bounded assessment can test routed agent contributions; the design-stage proposal provides no inherent source trust or coordination guarantee."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P06",
+      "pairs": [
+        [
+          "E: Local replication criteria, missing complements and transfer burden reveal whether a source-successful artifact is fit for its recipient.",
+          "E: A scoped fitness judgment defines local success and relevant costs, separating nominal adoption from effective application."
+        ],
+        [
+          "E: Failed local application can expose a changed constraint or missing capability and motivate a justified new problem frame.",
+          "E: A reframing delta changes the recipient goal or causal premise and triggers reassessment of a previously plausible transfer."
+        ],
+        [
+          "C: Correlational transfer barriers and observed adoption do not identify a universal cause or prove recipient capability.",
+          "C: Claim typing distinguishes source success, local replication, causal explanation and broader transfer generality."
+        ],
+        [
+          "E: Recipient capacity, causal ambiguity and relationship diagnosis populate the conditions needed to adapt a source prescription.",
+          "E: The adapted prescription states retained assumptions, local changes and tests needed to resolve the recipient's transfer gap."
+        ],
+        [
+          "E: The transfer diagnosis selects a discriminating local probe of capability, causal complement or relationship rather than generic satisfaction.",
+          "E: A local evaluation episode can test the specific transfer barrier while limiting claims to the recipient and conditions examined."
+        ],
+        [
+          "E: Training, relationships and local adaptation are part of the changing intervention ensemble, preventing an artifact-only causal attribution.",
+          "E: Situated learning reveals which local complements enabled use and which influences remain uncontrolled."
+        ],
+        [
+          "C: A new recipient contributes research knowledge only if transfer requires consequential adaptation or exposes a new boundary, not merely a new label.",
+          "E: A contribution account specifies the nontrivial transfer delta and what other receivers could learn from it."
+        ],
+        [
+          "E: Known recipient capabilities and constraints restrict feasible combinations and identify components requiring adaptation or new learning.",
+          "E: A candidate configuration may replace literal replication with a locally feasible combination, which the transfer test can then assess."
+        ],
+        [
+          "E: A transfer trace identifies source conditions, local changes and failures needed for reconstructible rationale.",
+          "E: Explicit assumption history and unknowns help a recipient identify why a transferred practice should or should not work locally."
+        ],
+        [
+          "E: Costs of capacity-building, integration and resolving causal ambiguity determine whether further transfer inquiry can be worthwhile.",
+          "E: Prioritized inquiry chooses the smallest adequate local discriminator rather than replicating every source study."
+        ],
+        [
+          "U: Human absorption and relationship constructs do not establish a design agent's ability to assimilate or apply a prescription.",
+          "C: A bounded external trial can test an agent's local transfer while leaving the human analogy and general autonomous capability unresolved."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P07",
+      "pairs": [
+        [
+          "E: Tested anomalies from practice can expose unmeasured outcome failures in an apparently fit canonical artifact.",
+          "E: Fitness criteria distinguish a useful joint diagnosis from a socially coherent account that misses the work outcome."
+        ],
+        [
+          "E: Divergent accounts coupled to observations can reveal a missing distinction and provide accountable reframing feedback.",
+          "E: A reframing delta makes explicit which communal interpretation changed and which original difficulty remains unsolved."
+        ],
+        [
+          "C: Narrative agreement is not independent corroboration or causal identification; observations and interpretations remain separate.",
+          "C: A claim-support map keeps a successful diagnosis distinct from the favored story of how the group produced it."
+        ],
+        [
+          "E: A contextualized tested practice account can supply a conditional lesson for another situation while preserving its local anomaly.",
+          "E: An adapted prescription turns the diagnosis into a scoped receiving task and identifies contextual differences that may invalidate it."
+        ],
+        [
+          "E: Rival narratives create a specific diagnostic comparison; test observations must discriminate rather than reward coherence.",
+          "E: A fitted evaluation episode gives joint inquiry an explicit test and separates a proposed test from an executed one."
+        ],
+        [
+          "E: Narration, collaboration and tests are concrete participant actions through which artifact use and practice can reciprocally change.",
+          "E: A situated trace preserves the interaction and material feedback needed to understand the communal lesson."
+        ],
+        [
+          "N: A useful community diagnosis does not itself establish a nontrivial difference from searched prior research knowledge.",
+          "N: A novelty classification supplies neither a diagnostic hypothesis nor a discriminating observation to the practice community."
+        ],
+        [
+          "E: A tested anomaly or revised interpretation can suggest a new component or eliminate an unproductive candidate in constructive search.",
+          "E: A candidate construction supplies a concrete object around which narratives and tests can reveal a new diagnosis."
+        ],
+        [
+          "E: Distinguishing event, interpretation and later revision supplies an inspectable trace instead of a polished retrospective story.",
+          "E: Proportionate rationale preserves rival accounts and test outcomes so later community use can distinguish evidence from retelling."
+        ],
+        [
+          "T: Communal inquiry may reveal a consequential hidden failure but also imposes meeting and interpretation costs that exceed a simple correction.",
+          "E: A prioritized inquiry can focus the group's next test on the one uncertainty that changes the action."
+        ],
+        [
+          "U: Multiple generated narratives are not a human community of practice; whether they improve AI design depends on grounding and error dependence.",
+          "C: An independent bounded criterion prevents agreement among generated narratives from serving as self-validation of a candidate design."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P08",
+      "pairs": [
+        [
+          "E: Exploration delay, adaptation value and lost alternatives add consequential outcomes to evaluating a search arrangement.",
+          "E: Fitness scope specifies the time horizon and affected parties, preventing near-term speed from automatically dominating future adaptability."
+        ],
+        [
+          "E: Preserved rival assumptions keep a frame revisable when a candidate exposes an otherwise ignored alternative.",
+          "E: A reframing delta can reopen exploration by making previously discarded candidates relevant to the changed problem."
+        ],
+        [
+          "N: Diversity or convergence alone does not identify which artifact, mechanism or method claim is supported.",
+          "C: Claim typing separates model-based convergence mechanisms from empirical claims that a particular diversity policy improves work."
+        ],
+        [
+          "E: Retained alternatives can provide different conditional prescriptions when a changed receiver context invalidates the dominant one.",
+          "C: Explicit prescription scope prevents exploratory alternatives from being applied merely because they remain available."
+        ],
+        [
+          "E: The horizon and convergence mechanism specify what must be evaluated, including future or changed-task outcomes rather than immediate agreement.",
+          "E: A matched evaluation episode can compare retained variation with fast convergence under a stated horizon."
+        ],
+        [
+          "N: A stylized exploration tradeoff does not by itself supply the actual participant actions or changes needed for a situated intervention trace.",
+          "E: Situated feedback can show whether a local convergence pressure is suppressing alternatives, while preserving the observational ceiling."
+        ],
+        [
+          "C: A larger alternative set or new team-level discovery does not establish research novelty without prior-knowledge comparison.",
+          "E: A contribution account can direct exploration toward consequential unknown problem/solution combinations rather than cosmetic variation."
+        ],
+        [
+          "E: Preserving meaningful alternatives and their costs expands and constrains the construction space, reducing premature closure.",
+          "E: Bounded search gives exploration a feasibility check and stopping rationale instead of treating variation as an unconditional good."
+        ],
+        [
+          "E: Alternative histories and reasons for convergence let a receiver inspect what opportunities were lost or deferred.",
+          "E: Rationale that retains meaningful rejected alternatives preserves resources for later reopening without retaining every search artifact."
+        ],
+        [
+          "E: Option value, search cost and change horizon directly inform which additional inquiry can change a consequential decision.",
+          "E: An economical stopping/re-entry judgment limits exploration while retaining a reason to reopen after change."
+        ],
+        [
+          "U: March's human organizational-code mechanism does not establish the exploration dynamics or capability of an AI design generator.",
+          "C: Independent trial criteria constrain exploratory AI changes; a larger generated candidate population is not autonomous improvement evidence."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P09",
+      "pairs": [
+        [
+          "E: A recombined candidate and its interaction failures enter a fitness comparison, keeping novelty distinct from adequacy.",
+          "E: A fitness judgment tests whether the new combination improves the stipulated outcome under the same constraints and burden."
+        ],
+        [
+          "E: A cross-domain mechanism can reveal a new feasible approach and expose assumptions hidden in the original frame.",
+          "E: A reframing delta changes the source–target mapping and identifies which analogy remains relevant."
+        ],
+        [
+          "C: A successful novel configuration does not uniquely identify its mechanism or establish the general efficacy of brokering.",
+          "C: Claim-support mapping separates local novelty, utility, mechanism and general search-method claims."
+        ],
+        [
+          "E: An explicit mechanism mapping and mismatched conditions supply a structured basis for adapting a source design rule.",
+          "E: A conditional prescription makes the transferable relation and counterindications explicit before recombination."
+        ],
+        [
+          "E: Interaction and mapping uncertainties identify specific feasibility and comparative tests for the new configuration.",
+          "E: A matched episode can reject an attractive analogy cheaply before a more costly field or receiver study."
+        ],
+        [
+          "E: Material combinations can change how participants work; the interaction between design and practice becomes part of the situated bearer.",
+          "E: Situated feedback reveals which context or work-practice change made the proposed analogy usable."
+        ],
+        [
+          "E: Source–target mapping and a new combination provide the nontrivial delta that an exaptation/contribution account must examine.",
+          "E: A contribution account limits novelty to the supported scope and identifies what the recombination teaches future construction."
+        ],
+        [
+          "E: Recovered mechanisms and compatible interfaces directly supply components for bounded constructive search.",
+          "E: Search feedback, feasibility and failed variants select or revise analogies instead of celebrating any new combination."
+        ],
+        [
+          "E: Mapping choices, mismatches and interaction failures supply the decisive rationale for a later receiver's reconstruction.",
+          "E: Reconstructible rationale preserves why the analogy was plausible and which condition would break it."
+        ],
+        [
+          "E: Candidate-specific uncertainty and recombination cost allow an economical choice among testing, further search and retaining the baseline.",
+          "E: Prioritized inquiry identifies a cheap feasibility discriminator and a stopping point when additional analogy search has low value."
+        ],
+        [
+          "E: Explicit source–target mappings can define bounded candidate-generation tasks for an AI-design trial without assuming generator competence.",
+          "C: External candidate assessment can reject a generated analogy that is superficially plausible but infeasible; broader generative improvement remains unresolved."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P10",
+      "pairs": [
+        [
+          "E: Lost useful capacity, reduced interference and retirement cost are outcomes needed to evaluate a renewal artifact.",
+          "E: Fitness criteria identify whose retained capability and which future contexts must be protected before retiring guidance."
+        ],
+        [
+          "E: Evidence that inherited guidance blocks a changed goal can motivate reframing while preserving why the old approach once worked.",
+          "E: A reframing delta identifies which guidance no longer applies and which original obligations remain."
+        ],
+        [
+          "C: Deactivation, historical truth and improved performance are distinct claims; deliberate forgetting does not prove adaptation.",
+          "C: A claim-support map prevents observed improvement after deletion from becoming a general unlearning mechanism claim."
+        ],
+        [
+          "E: Active-versus-historical status marks a source prescription's counterindication and prevents obsolete guidance being silently reused.",
+          "E: A changed local prescription identifies which prior guidance should become conditional or dormant rather than be repeated."
+        ],
+        [
+          "E: Renewal creates specific loss/interference questions requiring both changed-task and still-needed-capability checks.",
+          "E: A matched evaluation episode tests removed and retained contributions rather than inferring value from age or deletion count."
+        ],
+        [
+          "E: Abandoning routines can alter the participant–practice ensemble and explain an apparent technological improvement.",
+          "E: A situated trace identifies whether an old practice actually stopped, distinguishing record deletion from organizational change."
+        ],
+        [
+          "N: Removing old material does not establish the novelty or nontrivial contribution of what remains.",
+          "N: A novelty label does not identify what knowledge should be deactivated, preserved or recovered."
+        ],
+        [
+          "T: Pruning obsolete influence can reopen search, but removing rare useful mechanisms can impoverish the construction space.",
+          "E: Failed variants and feasibility feedback can justify targeted deactivation of a component while preserving its historical failure lesson."
+        ],
+        [
+          "T: Retiring active guidance must not erase the rationale needed to reconstruct a past claim; unlimited history can also impose burden.",
+          "E: Recoverable rationale lets current guidance change while preserving the prior premise and reason for retirement."
+        ],
+        [
+          "E: Maintenance, loss and interference costs permit prioritizing which retained contributions merit reassessment.",
+          "E: Prioritized inquiry chooses the smallest retirement check consistent with protecting required capability and records a re-entry condition."
+        ],
+        [
+          "U: Organizational unlearning does not establish how a self-designing agent should modify memory or parameters; the concrete carrier matters.",
+          "C: A bounded generator/evaluator arrangement makes proposed memory retirement rejectable rather than an autonomous entitlement to revise its own standards."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P11",
+      "pairs": [
+        [
+          "E: Downstream success, subgroup loss and full memory cost define relevant fitness outcomes for an agent-memory configuration.",
+          "E: Fitness scope prevents retrieval accuracy or memory size from substituting for task outcomes and total burden."
+        ],
+        [
+          "E: Task-shift or evaluator-reversal results can reveal that the original memory problem was framed around the wrong bottleneck.",
+          "E: A reframing delta identifies which retrieval task, outcome or evaluator premise changed and demands a new policy comparison."
+        ],
+        [
+          "C: Benchmark improvement, reliable evaluation and general autonomous learning are different claims with different bearers.",
+          "C: Claim-support mapping preserves bounded memory benefits while withholding unsupported mechanism, generality or autonomy claims."
+        ],
+        [
+          "E: Model/tool/task compatibility, representation and evaluator limits provide explicit conditions for adapting a memory policy elsewhere.",
+          "E: A conditional prescription carries the original regime and test requirement into the receiving agent configuration."
+        ],
+        [
+          "E: Forward/backward transfer, hard cases and evaluator reliability specify concrete memory-policy evaluation episodes.",
+          "E: A matched episode separates representation, retrieval and evaluator effects and keeps held-out benchmarks distinct from actual deployment."
+        ],
+        [
+          "N: Technical benchmark memory interference alone supplies no observation of participant–practice reciprocal shaping in an organization.",
+          "C: If humans and workflows are part of a memory deployment, situated tracing prevents benchmark policy effects from absorbing their contributions."
+        ],
+        [
+          "E: Distinct success-only versus mixed-outcome regimes can reveal a consequential design difference; a contribution account must compare actual prior policies.",
+          "C: Prior-knowledge comparison prevents renaming a known memory policy or benchmark improvement as a new theory of learning."
+        ],
+        [
+          "E: Tested memory mechanisms and adverse evaluator cases constrain which retrieval, abstraction and curation components can be combined.",
+          "E: Bounded search constructs alternative memory policies and uses failed variants to revise the configuration under a declared budget."
+        ],
+        [
+          "E: Memory-policy versions, evaluation criteria and failed selections provide the trace needed to reconstruct a claimed improvement.",
+          "E: Rationale records why a memory policy appeared useful and exposes the premise requiring reassessment after model or task change."
+        ],
+        [
+          "E: Measured interaction/token costs, feedback burden and failure losses inform whether additional curation or evaluation can pay off.",
+          "E: Inquiry economy selects decision-changing policy tests while prohibiting cheap proxy substitution for required downstream evidence."
+        ],
+        [
+          "C: Weak-evaluator memory failures supply a concrete reason that generator/evaluator arrangements cannot self-certify improvement.",
+          "C: The bounded AI-design hypothesis keeps a memory-assisted candidate proposal separate from evidence that the agent can autonomously improve its own design."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P12",
+      "pairs": [
+        [
+          "E: Worker heterogeneity, quality effects and support availability define an outcome vector that average productivity alone misses.",
+          "E: A fitness judgment preserves worker/task-specific benefits and costs instead of treating a mean assistance gain as universal suitability."
+        ],
+        [
+          "E: Differences between on-tool and unsupported performance can reveal that a supposed learning problem is actually an assistance-design problem.",
+          "E: A reframing delta separates a new objective of durable capability from the earlier objective of immediate supported output."
+        ],
+        [
+          "C: Workplace assistance, durable human learning and autonomous-agent capability are distinct claims; one cannot substitute for another.",
+          "C: Claim-support mapping retains the observed assistance result while qualifying learning evidence and blocking wrong-bearer extrapolation."
+        ],
+        [
+          "E: Worker profile, discretion and support conditions specify what must match when adapting a workplace assistance intervention.",
+          "E: A conditional prescription preserves the original assistance mode and receiver conditions rather than promising universal learning."
+        ],
+        [
+          "E: Tool-absence and changed-task questions specify a separate learning episode beyond the contemporaneous productivity comparison.",
+          "E: A matched evaluation episode examines unsupported outcomes with selection and quality uncertainty rather than invented transfer evidence."
+        ],
+        [
+          "E: Training, worker discretion and existing workflow belong to the situated assistance ensemble and can affect outcomes.",
+          "E: Situated tracing identifies which organizational or worker changes accompany the tool and prevents automatic attribution to the model alone."
+        ],
+        [
+          "N: An assistance effect or learning hypothesis does not itself establish a nontrivial design-research contribution relative to prior knowledge.",
+          "N: A contribution classification does not establish whether a human learned or whether assistance remains necessary."
+        ],
+        [
+          "E: Heterogeneous assistance outcomes can suggest candidate configurations that vary support by receiving need rather than one universal mode.",
+          "E: A candidate assistance configuration creates a concrete alternative whose supported and unsupported outcomes can be separately assessed."
+        ],
+        [
+          "E: Distinguishing actual rollout, comparison assumptions and rare outage evidence supplies the rationale for the stated learning ceiling.",
+          "E: Reconstructible rationale prevents later reuse of an average assistance finding as an unconditional durable-capability claim."
+        ],
+        [
+          "E: Receiver-specific benefit and training/evaluation burdens determine whether another learning study or assistance change is worth its cost.",
+          "E: Prioritized inquiry can defer a durable-learning claim while evaluating immediate assistance, preserving the unresolved question explicitly."
+        ],
+        [
+          "C: Human workplace productivity evidence supplies no direct premise for autonomous AI design or self-improvement.",
+          "C: A bounded generator trial must retain the human–AI bearer distinction; it cannot borrow a human assistance effect as its own capability evidence."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P13",
+      "pairs": [
+        [
+          "E: Local ends and cross-role consequences populate the affected-party constraints required for joint artifact fitness.",
+          "E: A scoped fitness judgment tests joint feasibility and exposes a cost displaced from one practice to another."
+        ],
+        [
+          "E: A shared object that exposes a hidden dependency supplies material feedback for revising the design problem.",
+          "E: A reframing delta makes changed local ends and constraints explicit so participants can update the boundary object."
+        ],
+        [
+          "C: Agreement around a clear object does not identify a representation effect or prove that consequential conflicts were resolved.",
+          "C: Claim-support mapping separates object usability, observed joint change and causal or general visual-form claims."
+        ],
+        [
+          "E: Explicit local differences and dependencies specify which part of a source solution must be transformed for a new practice.",
+          "E: Conditional adaptation turns a cross-boundary lesson into a local realization with counterindications and required joint checks."
+        ],
+        [
+          "E: Constraint visibility and ability to transform the dependency specify an evaluation beyond readability or participant preference.",
+          "E: A matched boundary-task episode examines whether participants can express and revise the actual dependency, with human-use evidence where claimed."
+        ],
+        [
+          "E: Jointly changing the object and local practices is a concrete reciprocal-shaping mechanism with a distributed bearer.",
+          "E: Situated learning traces whose practice and artifact changed, preserving the negotiated and uncontrolled contributions."
+        ],
+        [
+          "E: A previously unrepresented dependency can be a consequential problem/solution delta, subject to comparison with existing boundary knowledge.",
+          "C: Contribution analysis prevents calling any shared diagram or new organizational setting an original research mechanism."
+        ],
+        [
+          "E: Shared local constraints and manipulable dependencies define a feasible construction space for recombining partial solutions.",
+          "E: A candidate configuration supplies something participants can jointly alter and test against their local ends."
+        ],
+        [
+          "E: Explicit local stakes and transformation history provide rationale needed to inspect a negotiated design change.",
+          "E: Reconstructible rationale preserves omitted or unresolved stakeholder constraints for later boundary work."
+        ],
+        [
+          "E: The cost of richer representations and the consequence of hidden dependencies inform whether a table, sketch or larger model is proportionate.",
+          "E: Inquiry economy chooses the least costly representation/test that exposes the consequential joint constraint."
+        ],
+        [
+          "U: A technical generator can process represented constraints, but unresolved human interests and negotiation cannot be assumed faithfully transferred to autonomous design.",
+          "C: External criteria and rejectable candidate changes prevent an AI-generated boundary representation from authorizing its own resolution of stakeholder conflict."
+        ]
+      ]
+    },
+    {
+      "km": "KM-P14",
+      "pairs": [
+        [
+          "C: Revising a governing goal changes the fitness question and must not erase failure against the earlier criterion.",
+          "E: A fitness judgment reveals whether failure concerns execution, an empirical premise or an incompatibility among governing outcomes."
+        ],
+        [
+          "E: A tested governing-premise mismatch is direct input to accountable reframing with preserved original objectives.",
+          "E: A reframing delta records which governing assumption changed and what evidence or choice warrants that change."
+        ],
+        [
+          "C: A revised espoused account is not observed conduct, causal explanation or proof that deeper learning improved the outcome.",
+          "C: Claim-support mapping separates the new framing, its empirical consequences and any unestablished intervention-effect claim."
+        ],
+        [
+          "E: A changed governing premise marks an existing prescription's counterindication and requires a new local realization.",
+          "E: An adapted prescription exposes the governing premise on which its expected effect depends and supplies a changed-premise test."
+        ],
+        [
+          "E: Rival execution-error and governing-premise explanations define a discriminating evaluation question.",
+          "E: A matched episode can test whether a local correction suffices or the governing empirical premise is contradicted."
+        ],
+        [
+          "E: Changes in goals, routines and participants' actual choices belong to the situated ensemble rather than the artifact alone.",
+          "E: A situated trace can compare espoused revision with actual changed conduct and identify unresolved influences."
+        ],
+        [
+          "C: Deeper reframing is not automatically a novel contribution; the changed assumption must matter relative to prior knowledge.",
+          "E: A contribution account identifies whether the revised premise teaches something nontrivial beyond relabeling the problem."
+        ],
+        [
+          "E: A revised governing account changes the feasible space and may make a previously excluded construction worth searching.",
+          "E: Failed candidate consequences can supply the counterexample that implicates a governing premise rather than another parameter."
+        ],
+        [
+          "E: Preserving old/new accounts and observed conduct supplies the history needed to reconstruct why the governing premise changed.",
+          "E: Rationale exposes the exact premise, evidence and remaining failed objective so revision can be inspected later."
+        ],
+        [
+          "E: Distinguishing a local fault from a governing mismatch prevents both endless tuning and unnecessary deep inquiry.",
+          "E: Prioritized inquiry chooses a cheap discriminating check before committing resources to broad reframing and sets re-entry conditions."
+        ],
+        [
+          "C: Governing objectives and authority cannot be silently revised by a design generator to make its own outcome count as improvement.",
+          "C: Fixed external trial criteria preserve the distinction between generating a candidate and legitimately changing the goal by which it is judged."
+        ]
+      ]
+    }
+  ]
+}

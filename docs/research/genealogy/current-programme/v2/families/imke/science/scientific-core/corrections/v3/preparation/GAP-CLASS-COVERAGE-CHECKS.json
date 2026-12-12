@@ -1,0 +1,15 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "checked_at_utc": "2026-12-07T08:06:29.812616+00:00",
+  "gap_sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4",
+  "checks": {
+    "48_classes": true,
+    "all3864_expected_directions_exact_once": true,
+    "each_class_explicit_partition": true,
+    "no_v2_material_downgraded": true,
+    "no_pending_in_current_draft": true
+  },
+  "issues": [],
+  "v2_material_downgrades": [],
+  "limits": "Structural coverage and explicit-acknowledgment check only; these booleans do not establish that each scientific U ground is justified. All48 stopping premises were read, with concrete concerns recorded separately."
+}

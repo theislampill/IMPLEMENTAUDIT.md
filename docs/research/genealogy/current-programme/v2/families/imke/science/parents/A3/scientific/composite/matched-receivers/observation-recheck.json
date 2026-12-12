@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "study": "C-W06",
+  "scope": "Rechecks exact retained input/response identities, identical content atoms, finite oracle arithmetic and selected numeric response fields. Does not regenerate model behavior or independently judge every author-scored semantic requirement.",
+  "observations": [
+    {
+      "condition": "R17",
+      "content_atoms_equal": true,
+      "response_identity_matches": true,
+      "numeric_fields_recovered": 30,
+      "author_scored_cases": 8,
+      "input_utf8_bytes": 4802,
+      "response_utf8_bytes": 11746
+    },
+    {
+      "condition": "R29",
+      "content_atoms_equal": true,
+      "response_identity_matches": true,
+      "numeric_fields_recovered": 29,
+      "author_scored_cases": 8,
+      "input_utf8_bytes": 4921,
+      "response_utf8_bytes": 15103
+    },
+    {
+      "condition": "R43",
+      "content_atoms_equal": true,
+      "response_identity_matches": true,
+      "numeric_fields_recovered": 30,
+      "author_scored_cases": 8,
+      "input_utf8_bytes": 5908,
+      "response_utf8_bytes": 14897
+    }
+  ]
+}

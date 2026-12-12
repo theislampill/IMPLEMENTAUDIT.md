@@ -1,0 +1,14 @@
+{
+  "role": "CONTINUING_NONAUTHOR_PREPARATION_CRITIC_NOT_EITHER_D_TERMINAL_FUNCTION",
+  "fixed_at_utc": "2026-12-07T09:47:12.923719+00:00",
+  "finding": "IMKE-S-V3-QF01-R",
+  "challenge_path": "/workspace/scratch/7547a8aa813d/work-v4/preparation/V4-INITIAL-CHALLENGE.md",
+  "challenge_sha256": "14987a73419697cd7bd539a7998a8173c26fcb4e686f3e4350908c467f8d2516",
+  "exposure_path": "/workspace/scratch/7547a8aa813d/work-v4/preparation/V4-PREAUTHOR-EXPOSURE.json",
+  "exposure_sha256": "963b09d91db2b0ecf5848f20472aed261ddb403f4b581839ff48bb6a1969cada",
+  "original_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "v3_private_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+  "first_v4_author_reasoning_exposure": null,
+  "state": "FIXED_BEFORE_V4_AUTHOR_DRAFT; AWAITING_PARENT_SUPPLIED_BOUNDED_DRAFT",
+  "authority": "Preparation criticism only; no author correction or D terminal authority."
+}

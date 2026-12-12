@@ -1,0 +1,2623 @@
+{
+  "source": "Admitted canonical records with exact JSON pointers; no identity normalization",
+  "endpoints": [
+    {
+      "id": "A1:DB-01",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/0",
+      "source_id": "DB-01",
+      "statement": "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations.",
+      "inputs": [
+        "data",
+        "identity/role schema",
+        "query language",
+        "candidate physical plans"
+      ],
+      "outputs": [
+        "interpreted answer",
+        "explicit equivalence/scope claim"
+      ],
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-02",
+        "SRC-DB-03",
+        "SRC-DB-20",
+        "SRC-DB-22",
+        "SRC-DB-23",
+        "SRC-DB-24",
+        "SRC-DB-26"
+      ],
+      "evidence_ceiling": "Formal independence is conditional; alternative models received unevenly, with semistructured detailed semantics outside the access ceiling.",
+      "assumptions": [
+        "desired question family is specified",
+        "identity choices are domain assumptions, not inferred from convenient strings"
+      ],
+      "costs": [
+        "modeling and mapping effort",
+        "identity-resolution maintenance",
+        "representational information loss"
+      ]
+    },
+    {
+      "id": "A1:DB-02",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/1",
+      "source_id": "DB-02",
+      "statement": "Constraint satisfaction establishes internal admissibility under supplied rules. A structurally valid database can contain false, obsolete or unauthorized assertions; repair-consistent answers remain policy-relative.",
+      "inputs": [
+        "instance",
+        "constraints",
+        "proposed external assertion"
+      ],
+      "outputs": [
+        "constraint verdict",
+        "separate external-evidence requirement"
+      ],
+      "source_ids": [
+        "SRC-DB-03",
+        "SRC-DB-18"
+      ],
+      "evidence_ceiling": "The universal integrity-to-truth implication is rejected; the narrower constraint guarantee is retained.",
+      "assumptions": [
+        "constraints are explicit and satisfiable",
+        "all relevant rows are in the checked scope"
+      ],
+      "costs": [
+        "constraint specification",
+        "conflict representation",
+        "external verification effort"
+      ]
+    },
+    {
+      "id": "A1:DB-03",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/2",
+      "source_id": "DB-03",
+      "statement": "Declared dependencies can justify lossless decomposition and reduce particular update anomalies. Dependency preservation, query cost, and reconstruction of the intended information are separate obligations.",
+      "inputs": [
+        "schema",
+        "dependency theory",
+        "decomposition",
+        "query/update workload"
+      ],
+      "outputs": [
+        "lossless-join qualification",
+        "constraint and cost tradeoff"
+      ],
+      "source_ids": [
+        "SRC-DB-04"
+      ],
+      "evidence_ceiling": "Fagin's MVD/lossless-join result is formal; the report does not silently substitute full SQL bag/null semantics or assert every normalization theorem.",
+      "assumptions": [
+        "dependency is a domain constraint, not just an observed correlation",
+        "relational set semantics of the theorem are maintained"
+      ],
+      "costs": [
+        "more joins",
+        "dependency validation",
+        "extra representations or denormalized views"
+      ]
+    },
+    {
+      "id": "A1:DB-04",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/3",
+      "source_id": "DB-04",
+      "statement": "Execution correctness concerns a specified query under a specified language and data model. Set/bag behavior, nulls, keys, joins and operator order must match the intended question before a result is justified.",
+      "inputs": [
+        "query",
+        "collection/null semantics",
+        "input",
+        "intended result specification"
+      ],
+      "outputs": [
+        "query result",
+        "denotation-alignment qualification"
+      ],
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-05",
+        "SRC-DB-13",
+        "SRC-DB-24"
+      ],
+      "evidence_ceiling": "Constructed examples establish possibilities of failure, not prevalence or an implementation defect.",
+      "assumptions": [
+        "language/operator semantics are versioned",
+        "question scope identifies what counts once"
+      ],
+      "costs": [
+        "semantic specification",
+        "edge-case analysis",
+        "potentially more explicit queries"
+      ]
+    },
+    {
+      "id": "A1:DB-05",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/4",
+      "source_id": "DB-05",
+      "statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+      "inputs": [
+        "partial instance",
+        "query",
+        "allowed worlds/mappings",
+        "completeness claim"
+      ],
+      "outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-06",
+        "SRC-DB-16",
+        "SRC-DB-17"
+      ],
+      "evidence_ceiling": "Reiter received at abstract level only; detailed representation and query boundaries are grounded in the other received primary sources and finite model. A true permitted completion makes an asserted negative-entailment warrant FAIL, while the underlying world proposition may remain UNKNOWN.",
+      "assumptions": [
+        "possible-world or completeness semantics is stated",
+        "scope and access ceiling are visible"
+      ],
+      "costs": [
+        "coverage evidence",
+        "possible-world computational cost",
+        "maintaining local completeness assertions"
+      ]
+    },
+    {
+      "id": "A1:DB-06",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/5",
+      "source_id": "DB-06",
+      "statement": "Visibility, atomic commit, serializability and failure recovery have different scopes. Snapshot isolation can admit write skew; recovery preserves logged state transitions rather than correcting false source assertions.",
+      "inputs": [
+        "initial state",
+        "transactions",
+        "schedule",
+        "invariant",
+        "failure model"
+      ],
+      "outputs": [
+        "visibility/invariant/recovery-qualified verdicts"
+      ],
+      "source_ids": [
+        "SRC-DB-07",
+        "SRC-DB-08",
+        "SRC-DB-09"
+      ],
+      "evidence_ceiling": "ARIES mechanisms received only in opening; no implementation prescription or complete recovery-proof audit.",
+      "assumptions": [
+        "schedule model describes read/write sets",
+        "invariant covers application consistency",
+        "recovery assumptions specify storage/failure behavior"
+      ],
+      "costs": [
+        "coordination",
+        "blocking/retries",
+        "logging and retained state"
+      ]
+    },
+    {
+      "id": "A1:DB-07",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/6",
+      "source_id": "DB-07",
+      "statement": "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+      "inputs": [
+        "entity/role key",
+        "valid interval",
+        "recorded time",
+        "context/version",
+        "join predicate"
+      ],
+      "outputs": [
+        "applicable joined evidence or absence of applicable evidence"
+      ],
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-10"
+      ],
+      "evidence_ceiling": "Current applicability is a semantic obligation, not a universal maximum-age rule.",
+      "assumptions": [
+        "context identifiers have meaningful semantics",
+        "valid and recorded time are not conflated",
+        "cross-context transforms are justified"
+      ],
+      "costs": [
+        "additional context fields",
+        "temporal joins",
+        "uncertain validity intervals"
+      ]
+    },
+    {
+      "id": "A1:DB-08",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/7",
+      "source_id": "DB-08",
+      "statement": "A migration preserves only the distinctions retained or reconstructible under its declared mapping. Origin, units and old query meaning may require tags, inverse mappings or explicit loss declarations.",
+      "inputs": [
+        "old/new schema",
+        "mapping",
+        "records",
+        "required questions"
+      ],
+      "outputs": [
+        "qualified preservation statement",
+        "loss declaration or retained origin/inverse"
+      ],
+      "source_ids": [
+        "SRC-DB-11"
+      ],
+      "evidence_ceiling": "Information-loss witness is elementary, not a novel theorem or a claim about every migration. Honest loss disclosure cannot satisfy preservation of the originally required question; a narrower target requires a separately identified evaluation.",
+      "assumptions": [
+        "required historical/future questions are stated",
+        "mapping preconditions are checked"
+      ],
+      "costs": [
+        "residual fields/history",
+        "mapping upkeep",
+        "migration validation"
+      ]
+    },
+    {
+      "id": "A1:DB-09",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/8",
+      "source_id": "DB-09",
+      "statement": "Origin/location, supporting witnesses and derivational algebra answer different questions. Preserve the needed provenance type and operator scope; none alone establishes the truth, independence or authority of the inputs.",
+      "inputs": [
+        "input identifiers",
+        "query/transform",
+        "requested explanation type"
+      ],
+      "outputs": [
+        "typed provenance artifact",
+        "supported and unsupported uses"
+      ],
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-13"
+      ],
+      "evidence_ceiling": "Typed provenance mechanisms are formal within their query domain; their use as evidence warrants is an explicitly analytical transfer.",
+      "assumptions": [
+        "input identities and query are known",
+        "provenance semantics cover actual operators"
+      ],
+      "costs": [
+        "annotation size",
+        "retained input/transformation versions",
+        "interpretation and privacy cost"
+      ]
+    },
+    {
+      "id": "A1:DB-10",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/9",
+      "source_id": "DB-10",
+      "statement": "Negation and aggregation require additional semantics and may conflict with desired algebraic identities. Numeric aggregate-value provenance has a scoped construction; natural-language aggregation requires separate validation of its assumptions.",
+      "inputs": [
+        "query operators",
+        "annotation domain",
+        "aggregation algebra",
+        "expected laws"
+      ],
+      "outputs": [
+        "supported algebraic scope",
+        "counterexample or qualified extension"
+      ],
+      "source_ids": [
+        "SRC-DB-13",
+        "SRC-DB-14",
+        "SRC-DB-15",
+        "SRC-DB-27"
+      ],
+      "evidence_ceiling": "No LLM summarization experiment was run; associativity transfer remains a separately testable boundary.",
+      "assumptions": [
+        "operator laws are explicit",
+        "the chosen semiring/monoid meets the construction's assumptions"
+      ],
+      "costs": [
+        "richer annotations",
+        "possible exponential alternatives",
+        "constraint checking and recomputation"
+      ]
+    },
+    {
+      "id": "A1:DB-11",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/10",
+      "source_id": "DB-11",
+      "statement": "Integrated answers depend on explicit source/global mappings, completeness assumptions and conflict/repair policy. Universal-solution and repair invariance provide distinct, scoped notions of robustness.",
+      "inputs": [
+        "source instances/schemas",
+        "mappings",
+        "constraints",
+        "repair or certain-answer policy",
+        "query"
+      ],
+      "outputs": [
+        "qualified integrated answer",
+        "conflict/uncertainty record"
+      ],
+      "source_ids": [
+        "SRC-DB-16",
+        "SRC-DB-17",
+        "SRC-DB-18"
+      ],
+      "evidence_ceiling": "Formal integration semantics is retained; no field-specific authority hierarchy is inferred by DB machinery.",
+      "assumptions": [
+        "mapping is semantically justified",
+        "constraint and repair rules are explicit",
+        "query class matches the guarantee"
+      ],
+      "costs": [
+        "mapping maintenance",
+        "possible-world/repair complexity",
+        "information loss or overconservatism"
+      ]
+    },
+    {
+      "id": "A1:DB-12",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/11",
+      "source_id": "DB-12",
+      "statement": "A maintained view can remain correct through complete delta/dependency semantics for its operators and update domain. Existing positive witnesses alone can miss future insertions, negation and interpretation changes; equal result values can hide changed support.",
+      "inputs": [
+        "view definition",
+        "base snapshot",
+        "delta stream",
+        "semantic dependencies"
+      ],
+      "outputs": [
+        "new view/warrant",
+        "invalidation set and version linkage"
+      ],
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-19"
+      ],
+      "evidence_ceiling": "Constructed positive/negative controls support the boundary; no actual IMKE dependency completeness or savings evaluated.",
+      "assumptions": [
+        "updates are completely observed",
+        "query and dependency language cover the needed nonmonotone behavior",
+        "view version and base version are aligned"
+      ],
+      "costs": [
+        "dependency and auxiliary state",
+        "change-stream maintenance",
+        "overinvalidation",
+        "missed-change risk"
+      ]
+    },
+    {
+      "id": "A1:DB-13",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/12",
+      "source_id": "DB-13",
+      "statement": "A cost-based selection is conditional on semantic validity, considered alternatives, model estimates and workload. Setup, maintenance, validation, retention and failure/retry costs belong in comparison with direct access.",
+      "inputs": [
+        "candidate plans",
+        "workload",
+        "estimates or observations",
+        "setup/maintenance budget"
+      ],
+      "outputs": [
+        "qualified plan choice and uncertainty",
+        "no-net-benefit outcome when justified"
+      ],
+      "source_ids": [
+        "SRC-DB-19",
+        "SRC-DB-20",
+        "SRC-DB-21",
+        "SRC-DB-26",
+        "SRC-DB-28",
+        "SRC-DB-29"
+      ],
+      "evidence_ceiling": "No external benchmark replication or operational benefit measurement; comparisons remain research-qualified.",
+      "assumptions": [
+        "candidates answer the same qualified question or disclose approximation",
+        "cost horizon and workload are explicit"
+      ],
+      "costs": [
+        "planning/sampling",
+        "indexes/materialization",
+        "retention",
+        "model drift",
+        "validation and failed runs"
+      ]
+    },
+    {
+      "id": "A1:DB-14",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/13",
+      "source_id": "DB-14",
+      "statement": "Reference-relative statistical accuracy, human/domain correctness and end-to-end pipeline quality are separate. Specify model, prompts, reference algorithm, metric, sampling and uncertainty; validate interactions and final task outcomes.",
+      "inputs": [
+        "query",
+        "model/prompt/reference versions",
+        "validation cases",
+        "quality/cost objectives"
+      ],
+      "outputs": [
+        "reference-relative guarantee",
+        "observed task-quality/cost record or NOT_EVALUATED"
+      ],
+      "source_ids": [
+        "SRC-DB-27",
+        "SRC-DB-28",
+        "SRC-DB-29",
+        "SRC-DB-30"
+      ],
+      "evidence_ceiling": "2026 frontier checked; October variance lead remains primary-inaccessible. No universal ranking, causal superiority or native adoption claim.",
+      "assumptions": [
+        "reference algorithm and target metric are specified",
+        "sampling/calibration assumptions hold",
+        "pipeline dependencies are examined"
+      ],
+      "costs": [
+        "LLM calls",
+        "calibration labels/judges",
+        "repeat runs",
+        "interaction testing",
+        "drift maintenance"
+      ]
+    },
+    {
+      "id": "A1:DB-15",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/14",
+      "source_id": "DB-15",
+      "statement": "Derived records can share base events and errors. Combine probabilities only under an explicit dependence model; duplicate evidence may add multiplicity or an alternative derivation without adding independent confirmation.",
+      "inputs": [
+        "base events",
+        "probabilities",
+        "lineage",
+        "dependence model"
+      ],
+      "outputs": [
+        "model-relative probability or unsupported-combination flag"
+      ],
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-13",
+        "SRC-DB-25"
+      ],
+      "evidence_ceiling": "Finite probability counterexample; no general confidence-scoring system is recommended.",
+      "assumptions": [
+        "base events and their dependence assumptions are explicit",
+        "probabilities have a stated interpretation and calibration source"
+      ],
+      "costs": [
+        "lineage tracking",
+        "potentially hard inference",
+        "calibration and dependence modeling"
+      ]
+    },
+    {
+      "id": "A1:DB-16",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/15",
+      "source_id": "DB-16",
+      "statement": "Under the published max-path latency model and ordinary nondominance, a strict local improvement can leave the root metric vector unchanged. A weaker existence-of-equally-good-representative claim may justify pruning under monotone substitutable composition.",
+      "inputs": [
+        "candidate plans",
+        "subplan metrics",
+        "aggregation functions",
+        "dominance definition"
+      ],
+      "outputs": [
+        "counterexample to stronger formulation",
+        "qualified weaker proposition"
+      ],
+      "source_ids": [
+        "SRC-DB-28"
+      ],
+      "evidence_ceiling": "Author-team analytical counterexample, not claimed globally novel or independently accepted. Targeted search found repetition of the theorem, not an inspected correction; absence of a found erratum proves nothing.",
+      "assumptions": [
+        "ordinary weak-all/strict-one Pareto dominance",
+        "branching allowed by max-path model",
+        "substitution preserves feasibility and surrounding metrics"
+      ],
+      "costs": [
+        "additional proof obligation",
+        "potential equivalence bookkeeping"
+      ]
+    },
+    {
+      "id": "A1:IR-01",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/16",
+      "source_id": "IR-01",
+      "statement": "Treat relevance as an item–need–task–assessor–time judgment; preserve topicality, novelty, authority, applicability, usefulness and satisfaction separately when they can change the decision.",
+      "inputs": "Task and current question; candidate content and context",
+      "outputs": "Ranked/selected candidates plus reasons and unresolved dimensions",
+      "source_ids": [
+        "SRC-IR-01",
+        "SRC-IR-03",
+        "SRC-IR-22",
+        "SRC-IR-23",
+        "SRC-IR-24"
+      ],
+      "evidence_ceiling": "Primary theoretical/conceptual support and analytical distinction; human-centered originals partly abstract-access bounded.",
+      "assumptions": [],
+      "costs": "Interpretation and bookkeeping can exceed value for simple searches"
+    },
+    {
+      "id": "A1:IR-02",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/17",
+      "source_id": "IR-02",
+      "statement": "Choose lexical, probabilistic, language-model, dense, reranking or fusion methods against the task, corpus, candidate coverage and total cost; interpret scores only according to demonstrated semantics.",
+      "inputs": "Query, corpus, model/index, budget, judgments",
+      "outputs": "Candidate ranking and calibrated claims about its limits",
+      "source_ids": [
+        "SRC-IR-01",
+        "SRC-IR-02",
+        "SRC-IR-08",
+        "SRC-IR-09",
+        "SRC-IR-11",
+        "SRC-IR-18"
+      ],
+      "evidence_ceiling": "Established mechanisms, historical empirical scopes, executed score-scale counterexample; no current universal winner.",
+      "assumptions": [],
+      "costs": "Index build, embeddings, model training, approximate search, reranking and maintenance; unmeasured here"
+    },
+    {
+      "id": "A1:IR-03",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/18",
+      "source_id": "IR-03",
+      "statement": "Use feedback and reformulation to repair vocabulary or refine the question, while tracing added information and testing for drift; distinguish improving a stable query representation from changing the need.",
+      "inputs": "Previous query, received evidence, feedback and allowed new information",
+      "outputs": "Revised question/representation with rationale and comparison",
+      "source_ids": [
+        "SRC-IR-01",
+        "SRC-IR-03",
+        "SRC-IR-14",
+        "SRC-IR-15"
+      ],
+      "evidence_ceiling": "Known feedback/interaction mechanisms; constructed matched-corpus query contrast, not discovery or competence estimate.",
+      "assumptions": [],
+      "costs": "Additional searches, judging, model calls and drift monitoring; source vocabulary work is real input"
+    },
+    {
+      "id": "A1:IR-04",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/19",
+      "source_id": "IR-04",
+      "statement": "Select evidence by marginal task contribution, allowing both relevant novelty and justified independent corroboration; diversity must retain a relevance constraint and cannot substitute for validity.",
+      "inputs": "Candidates, relevance dimensions, overlap/source dependence, budget",
+      "outputs": "Ordered evidence portfolio with omission reasons",
+      "source_ids": [
+        "SRC-IR-05",
+        "SRC-IR-06"
+      ],
+      "evidence_ceiling": "Established heuristic plus analytical portfolio distinction; finite task-utility witness executed.",
+      "assumptions": [],
+      "costs": "Pairwise comparison and judgment overhead; summarizing risks context loss"
+    },
+    {
+      "id": "A1:IR-05",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/20",
+      "source_id": "IR-05",
+      "statement": "Interpret retrieval scores only with corpus scope, relevance definition, judgment selection, unjudged policy, and uncertainty; incomplete or biased labels may change the apparent method order.",
+      "inputs": "Corpus, qrels, pool formation, rankings, metric specification",
+      "outputs": "Bounded comparison and unresolved-label burden",
+      "source_ids": [
+        "SRC-IR-04",
+        "SRC-IR-06",
+        "SRC-IR-11"
+      ],
+      "evidence_ceiling": "Primary incomplete-label experiments, BEIR direct rejudgment and exact finite rank-reversal probe.",
+      "assumptions": [],
+      "costs": "Judging cost, assessor disagreement, sampling uncertainty; cannot cheaply exhaust open corpus"
+    },
+    {
+      "id": "A1:IR-06",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/21",
+      "source_id": "IR-06",
+      "statement": "Measure missed material evidence and justified task outcomes alongside ranking; attribute gains only to an identified contrast with information, tools, task and resource differences explicit.",
+      "inputs": "Configurations, common task, information-access account, judgments, costs",
+      "outputs": "Task-effect assessment or an explicitly unmeasured hypothesis",
+      "source_ids": [
+        "SRC-IR-07",
+        "SRC-IR-13",
+        "SRC-IR-15",
+        "SRC-IR-16",
+        "SRC-IR-17"
+      ],
+      "evidence_ceiling": "Primary task/benchmark evidence plus constructed endpoint disagreement; actual IMPLEMENTAUDIT gain not evaluated.",
+      "assumptions": [],
+      "costs": "Human/domain assessment, controlled comparison and context costs"
+    },
+    {
+      "id": "A1:IR-07",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/22",
+      "source_id": "IR-07",
+      "statement": "Assess whether received evidence is preserved and supports the output under context, placement, contradiction and truncation constraints; retrieval success is an intermediate event.",
+      "inputs": "Exact received passages/order, context budget, task, output",
+      "outputs": "Support map and qualified conclusion",
+      "source_ids": [
+        "SRC-IR-10",
+        "SRC-IR-12",
+        "SRC-IR-13",
+        "SRC-IR-16",
+        "SRC-IR-17",
+        "SRC-IR-27"
+      ],
+      "evidence_ceiling": "Primary controlled contextual and benchmark observations; general conditional use requirement is analytical.",
+      "assumptions": [],
+      "costs": "Context tokens, reading/checking and tracing; overly compact context can omit premise"
+    },
+    {
+      "id": "A1:IR-08",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/23",
+      "source_id": "IR-08",
+      "statement": "Use semantic similarity to discover candidates, then condition use on relevant time, version and preconditions; temporal questions may require a sequence of complementary evidence rather than one recent document.",
+      "inputs": "Task context, item context, source basis and unknown fields",
+      "outputs": "Conditional precedent or temporally adequate evidence set",
+      "source_ids": [
+        "SRC-IR-01",
+        "SRC-IR-16"
+      ],
+      "evidence_ceiling": "Established contextual relevance plus contemporary temporal benchmark; cross-constituent interface is analytical, no native mapping.",
+      "assumptions": [],
+      "costs": "Context receipt/maintenance and temporal search can be costly; avoid maximal checks on stable trivial facts"
+    },
+    {
+      "id": "A1:IR-09",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/24",
+      "source_id": "IR-09",
+      "statement": "Stop when the task is adequately answered at stated limits, or further inquiry is not proportionate under an explicitly bounded assessment; preserve unresolved material questions, source gaps and reopening triggers. For the developed finite action model, compare STOP with direct reading and contingent resolving inquiry, and retain UNKNOWN when necessary estimates do not support a preference. Distinguish page, query and inquiry termination; neither observed human stopping nor model-relative STOP proves open-world absence.",
+      "inputs": "Task alternatives and consequences; received evidence; covered/uncovered scope; available action and outcome model; cost/estimation basis; policy horizon and uncertainty bounds",
+      "outputs": "Answered/qualified/unresolved disposition; chosen STOP or continuation when warranted; examined action domain, residual burden and reopen route",
+      "source_ids": [
+        "SRC-IR-03",
+        "SRC-IR-04",
+        "SRC-IR-26",
+        "SRC-IR-27",
+        "SRC-IR-28",
+        "SRC-IR-29"
+      ],
+      "evidence_ceiling": "The finite comparison establishes conditional action ordering over its declared policy class. It does not establish a universally optimal inquiry, exhaustive source coverage, the optimizer candidate domain, measured efficacy or required planning machinery.",
+      "assumptions": [],
+      "costs": "For real inquiry, source access, reading, interpretation, parameter acquisition and decision effort can matter. The finite fixture starts with supplied forecasts and charges only D/T costs plus any known prospective information-policy activation charge h; it does not model acquiring missing estimates before deciding whether to STOP. Real parameter-acquisition and decision effort remain unmeasured."
+    },
+    {
+      "id": "A1:IR-10",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/25",
+      "source_id": "IR-10",
+      "statement": "Choose among material information actions by their conditional effect on a stated task decision, their dependencies, uncertainty and full acquisition/interpretation cost. In the developed finite case, compare direct reading, a targeted resolving inquiry, contingent continuation and STOP; a two-step table attains the same choices as full finite-policy evaluation. Preserve unresolved comparisons when the necessary estimates are unavailable.",
+      "inputs": "Need and current evidence; terminal alternatives/consequences; state uncertainty; source identity/version/locator; action outcome and cost models with provenance; available actions/horizon",
+      "outputs": "A selected information action or contingent policy, justified STOP, or bounded unresolved policy set; received observation packet and reopen condition",
+      "source_ids": [
+        "SRC-IR-03",
+        "SRC-IR-05",
+        "SRC-IR-07",
+        "SRC-IR-14",
+        "SRC-IR-16",
+        "SRC-IR-28",
+        "SRC-IR-29"
+      ],
+      "evidence_ceiling": "Retain the bounded constructive decision mechanism and the older qualitative inquiry configuration; reject universal optimum, planner necessity, measured benefits and original scientific novelty. Missing decisive forecasts can yield UNKNOWN rather than a fabricated choice.",
+      "assumptions": [],
+      "costs": "Real formulation, locator recovery, access, reading, scope/currentness checks, interpretation, estimation, decision computation and maintenance remain relevant burdens. The finite comparison already has supplied forecasts; h is a known prospective preparation/activation cost incurred only when D/T begins, not a modeled cost of acquiring unknown forecasts. Real estimate-acquisition costs and efficacy are unmeasured."
+    },
+    {
+      "id": "A1:AR-01",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/26",
+      "source_id": "AR-01",
+      "statement": "Record identity and evidential interpretation depend on its role in a creating/receiving activity and relevant relations; identical content or storage location alone does not establish the same record. Preserve attributable relations and distinguish record from instantiation, while allowing expanded contexts beyond a single institutional fonds.",
+      "inputs": [
+        "Record content/instantiation",
+        "Creation or receipt activity",
+        "Agent/role evidence",
+        "Aggregation and relation evidence"
+      ],
+      "outputs": [
+        "Attributable record identity and contextual routes"
+      ],
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-04",
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Relationships have evidence, not merely plausible labels",
+        "Required context varies with the interpretation",
+        "Not every document is automatically a formal record in every theory"
+      ],
+      "costs": "Description, relationship verification and maintenance; graph richness can increase errors or impose contested categories."
+    },
+    {
+      "id": "A1:AR-02",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/27",
+      "source_id": "AR-02",
+      "statement": "Authenticity, creation reliability, integrity, present usability and correctness of expressed propositions answer different questions. They require separate evidence and can diverge. An authentic record containing an error can be valuable evidence of the error, belief or action.",
+      "inputs": [
+        "Identity/integrity evidence",
+        "Creation procedures and exceptions",
+        "Independent factual evidence",
+        "Receiver task and interpretation dependencies"
+      ],
+      "outputs": [
+        "Separate defeasible quality assessments and warranted use limits"
+      ],
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Quality terms are operationalized within a profile",
+        "Independent factual evidence may be unavailable"
+      ],
+      "costs": "Additional distinctions and factual verification where required; no mandatory universal battery of checks."
+    },
+    {
+      "id": "A1:AR-03",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/28",
+      "source_id": "AR-03",
+      "statement": "Appraisal selects and shapes a documentary population under uncertain future uses, contextual values, responsibilities and resource costs. Retaining all objects cannot be assumed to maximize usable knowledge; defensible selection preserves unique/evidentially consequential context and exposes omissions and tradeoffs.",
+      "inputs": [
+        "Collecting mandate",
+        "Creating functions and records",
+        "Existing holdings/duplication",
+        "Potential questions and uncertainty",
+        "Costs and relevant perspectives"
+      ],
+      "outputs": [
+        "Selection rationale, retained context, disclosed omissions and reappraisal conditions"
+      ],
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-02",
+        "SRC-AR-08",
+        "SRC-AR-09",
+        "SRC-AR-10",
+        "SRC-AR-17",
+        "SRC-AR-19",
+        "SRC-AR-23"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "No complete forecast of all future research",
+        "Mandate and local rights/responsibilities are explicit",
+        "Alternatives include retaining an existing reference or sampling with limits"
+      ],
+      "costs": "Appraisal labor, irreversible loss if disposition occurs, continuing review and coordination; present research authorizes no destruction."
+    },
+    {
+      "id": "A1:AR-04",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/29",
+      "source_id": "AR-04",
+      "statement": "Description is an attributed interpretive layer that selects names, relations and perspectives. It can improve discovery through standards and alternate routes, but consequential assertions and revisions should remain distinguishable from source content and assessable against evidence; standardization or fluent automation does not establish neutrality or correctness.",
+      "inputs": [
+        "Source record",
+        "Existing description",
+        "Attributable alternative interpretation",
+        "Evidence for claims",
+        "User finding task"
+      ],
+      "outputs": [
+        "Traceable revised descriptions and navigable contexts"
+      ],
+      "source_ids": [
+        "SRC-AR-11",
+        "SRC-AR-14",
+        "SRC-AR-15",
+        "SRC-AR-18",
+        "SRC-AR-19",
+        "SRC-AR-24"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Description provenance can be represented without assuming every assertion is true",
+        "Reader can distinguish different layers",
+        "Alternate names do not necessarily mean identical entities"
+      ],
+      "costs": "Research/review and terminology maintenance; overload and assertion contamination risks."
+    },
+    {
+      "id": "A1:AR-05",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/30",
+      "source_id": "AR-05",
+      "statement": "Recordkeeping processes can interact across creation, capture, organization and wider use; decisions made early can determine whether later evidence and context exist. Continuum reasoning exposes these interactions without proving every lifecycle model is false or requiring identical capture effort for every object.",
+      "inputs": [
+        "Creating activities",
+        "Capture decisions",
+        "Present/future use hypotheses",
+        "Organizational context"
+      ],
+      "outputs": [
+        "Earlier identified context requirements and feedback between functions"
+      ],
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Context can sometimes be economically captured early",
+        "Not all tacit knowledge can be fully documented",
+        "Lifecycle remains a possible operational view"
+      ],
+      "costs": "Creator burden, intrusive overcapture, maintenance and selection effects; early capture can itself shape records."
+    },
+    {
+      "id": "A1:AR-06",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/31",
+      "source_id": "AR-06",
+      "statement": "Intelligibility depends on the information objective, representation information and the knowledge available to a specified receiving community. Dependencies may include schemas, units, software and learned practices. Sufficient support for one community/time may fail for another, and no finite metadata checklist guarantees all tacit knowledge or future uses.",
+      "inputs": [
+        "Data object",
+        "Question/objective",
+        "Community knowledge profile",
+        "Representation information and external dependencies"
+      ],
+      "outputs": [
+        "Bounded intelligibility basis and unresolved dependencies"
+      ],
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-19"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Objective is specific enough to test",
+        "Community assumptions are explicit and revisable",
+        "Some knowledge can be external and accessible"
+      ],
+      "costs": "Context production, dependency maintenance, user assessment and drift monitoring; tacit transfer may require teaching/practice."
+    },
+    {
+      "id": "A1:AR-07",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/32",
+      "source_id": "AR-07",
+      "statement": "Preservation may require changed encodings or software environments. A transformation can preserve essential meaning for one objective while losing another; byte fixity and objective-relative informational fidelity must therefore be assessed separately and transformation effects documented.",
+      "inputs": [
+        "Source object",
+        "Transformation or emulated environment",
+        "Required properties",
+        "Receiver knowledge"
+      ],
+      "outputs": [
+        "Derived instantiation with scoped fidelity evidence and stated losses"
+      ],
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-13",
+        "SRC-AR-16"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Essential properties are not chosen merely to guarantee a pass",
+        "Transformation documentation itself remains interpretable"
+      ],
+      "costs": "Conversion/emulation, testing, environment retention, maintenance and residual semantic uncertainty."
+    },
+    {
+      "id": "A1:AR-08",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/33",
+      "source_id": "AR-08",
+      "statement": "A record can retain authentic historical significance while its factual scope, applicability or authority for a new use changes. Preserve past status and the evidence of subsequent changes separately; evaluate current reuse against the current task and receiving authority.",
+      "inputs": [
+        "Original record/status",
+        "Original conditions",
+        "Later changes",
+        "Present task and authority basis"
+      ],
+      "outputs": [
+        "Preserved historical account plus distinct current-use assessment"
+      ],
+      "source_ids": [
+        "SRC-AR-01",
+        "SRC-AR-03",
+        "SRC-AR-05",
+        "SRC-AR-13"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Present task is declared",
+        "Relevant updates can be found; otherwise current applicability remains unknown"
+      ],
+      "costs": "Maintaining change links and currentness review only where needed."
+    },
+    {
+      "id": "A1:AR-09",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/34",
+      "source_id": "AR-09",
+      "statement": "A compact representation is adequate only relative to the questions and admitted source contexts it preserves distinctions for. If two contexts share the representation but require different justified answers, that representation alone cannot answer the target question; a concise packet may still be fully adequate for a narrower question.",
+      "inputs": [
+        "Source context domain",
+        "Projection/summary rule",
+        "Target question",
+        "Available source reopening path"
+      ],
+      "outputs": [
+        "Scoped adequacy or a counterexample identifying lost information"
+      ],
+      "source_ids": [
+        "SRC-AR-02",
+        "SRC-AR-05",
+        "SRC-AR-10",
+        "SRC-AR-13"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "The stated domain includes meaningful alternatives",
+        "Information newly introduced by a receiver is distinguished from retained information",
+        "No claim that all future questions are known"
+      ],
+      "costs": "Choosing scope, storing/retrieving backing context, future reopening and review; no measured optimal size or throughput benefit."
+    },
+    {
+      "id": "A1:AR-10",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/35",
+      "source_id": "AR-10",
+      "statement": "Custody location and preservation/access responsibility are distinct. Distributed or shared arrangements can preserve evidence when responsibilities and dependencies are explicit and sustainable; postcustodial reasoning does not remove custody duties or make references permanently available.",
+      "inputs": [
+        "Record/dependency locations",
+        "Custody/maintenance agreements",
+        "Access needs and horizon",
+        "Failure contingencies"
+      ],
+      "outputs": [
+        "Responsibility map and justified storage/reference arrangement"
+      ],
+      "source_ids": [
+        "SRC-AR-05",
+        "SRC-AR-06",
+        "SRC-AR-07",
+        "SRC-AR-10",
+        "SRC-AR-13",
+        "SRC-AR-19"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Responsibilities are real and executable",
+        "External access is monitored where required",
+        "Local community arrangements may alter appropriate custody"
+      ],
+      "costs": "Coordination, link/access monitoring, agreements and failure recovery; central custody can be simpler in some cases."
+    },
+    {
+      "id": "A1:AR-11",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/36",
+      "source_id": "AR-11",
+      "statement": "Appraisal and description make partial representations shaped by creators, institutions and describers. Relevant subjects and communities can contribute context and challenge omissions; their contributions, disagreements and authority scope should be attributable. Neither official arrangement, majority views nor participation alone guarantees complete or factually correct representation.",
+      "inputs": [
+        "Declared scope",
+        "Creator/institutional context",
+        "Known omissions",
+        "Attributed community/subject contributions and protocols"
+      ],
+      "outputs": [
+        "More assessable plural contexts and explicit unresolved representation limits"
+      ],
+      "source_ids": [
+        "SRC-AR-08",
+        "SRC-AR-09",
+        "SRC-AR-10",
+        "SRC-AR-11",
+        "SRC-AR-12",
+        "SRC-AR-14",
+        "SRC-AR-17",
+        "SRC-AR-19"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Communities are internally diverse",
+        "Participation is appropriate and authorized in context",
+        "The present research does not conduct consultation"
+      ],
+      "costs": "Relationship building, negotiation and review; potential burden, paternalism, exposure or conflicting preferences."
+    },
+    {
+      "id": "A1:AR-12",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/37",
+      "source_id": "AR-12",
+      "statement": "For interactive or dynamic environments, identify whether the record is a captured manifestation, fixed data plus generating rules, or a bounded variable object. Repeating a query string without preserving its relevant data state, rules and interpretation does not by itself identify or reproduce the earlier evidential subject.",
+      "inputs": [
+        "Data state/version",
+        "Rules/software",
+        "Query or event sequence",
+        "Observation time",
+        "Required behavior/context"
+      ],
+      "outputs": [
+        "Identifiable dynamic subject and scoped recreation/preservation basis"
+      ],
+      "source_ids": [
+        "SRC-AR-13",
+        "SRC-AR-14",
+        "SRC-AR-16"
+      ],
+      "evidence_ceiling": {
+        "authorship": "A1 author/coauthor constituent contribution",
+        "independent_review": "PENDING",
+        "target_empirical_evaluation": "NOT_EVALUATED",
+        "novelty": "No established wider-scientific novelty asserted"
+      },
+      "assumptions": [
+        "Bounded variability and objective are explicit",
+        "External states or nondeterminism are accounted for where consequential"
+      ],
+      "costs": "Capturing data/rules/environments and managing versions; some interactive experience cannot be reproduced fully."
+    },
+    {
+      "id": "A1:CI-01",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/38",
+      "source_id": "CI-01",
+      "statement": "When applicability is decidable from adequate context and the fixed candidate order is available, qualifying before truncation or scanning with refill can recover applicable supportive and adverse evidence omitted by truncation-before-qualification. The resulting evidence set still requires faithful receiving and task-level judgment.",
+      "inputs": [
+        "candidate identities and fixed ranking",
+        "task and applicability criterion",
+        "record context with known/unknown status",
+        "selection budget k and scan/refill policy"
+      ],
+      "outputs": [
+        "qualified candidate set",
+        "unresolved applicability items",
+        "supportive/adverse evidence available for the next judgment"
+      ],
+      "source_ids": [
+        "SRC-INT-03"
+      ],
+      "evidence_ceiling": "Algebraic operation-order argument and executed finite selection discriminator; no general retrieval efficacy, external truth or native benefit. The corrected zero-budget boundary is executed on D's exact adverse fixture; the new D/T/stop comparison is a separate authored finite decision model with no measured forecasts.",
+      "assumptions": [
+        "Ranking and applicability refer to the same snapshot and task",
+        "The applicability predicate is justified; unknown is not false",
+        "Refill scans the available fixed ordering until k applicable items or corpus exhaustion",
+        "Candidate completeness and external truth remain independent questions"
+      ],
+      "costs": "Rank construction, metadata acquisition/checking, scan depth, receiving and judgment; fixed example counts 4 refill checks versus 5 prefilter checks, not total cost."
+    },
+    {
+      "id": "A1:CI-02",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/39",
+      "source_id": "CI-02",
+      "statement": "A handoff can support a declared receiving task when its projection preserves the relevant answer distinctions and the receiver has an accessible interpretation/reconstruction route. Formal determination, actual interpretive recovery and economical useful action are separate tests; a narrower question can require much less information.",
+      "inputs": [
+        "history domain H",
+        "projection P",
+        "question family F",
+        "representation dependencies and receiver assumptions",
+        "accessible decoder or source reopening route"
+      ],
+      "outputs": [
+        "question-relative adequacy or collision witness",
+        "received answer/action at stated observation scope",
+        "unresolved interpretation or access burden"
+      ],
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-08",
+        "SRC-INT-09"
+      ],
+      "evidence_ceiling": "Established determinacy ancestry, finite collision/receiving cases, no universally minimal package or generalized cognitive benefit.",
+      "assumptions": [
+        "H and F are explicit enough to admit meaningful contrary histories",
+        "No unrecorded external information is credited to preservation",
+        "Available dependencies/decoder are assessed separately from the existence of some mathematical function",
+        "Future unknown questions and changing receiver knowledge reopen the result"
+      ],
+      "costs": "Capture, selection, retained bytes, maintaining interpretation dependencies, opening/reading and verification; no global minimum or monetary benefit established."
+    },
+    {
+      "id": "A1:CI-03",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/40",
+      "source_id": "CI-03",
+      "statement": "A previously derived evidential answer can be reused or selectively rederived when the update observation and dependence account cover changes that can affect its value, support or applicability. Completeness is relative to query, interpretation and edit domain; new evidence and changed questions are additional inputs, not mere byte edits.",
+      "inputs": [
+        "old answer and support",
+        "query and interpretation versions",
+        "observed edits including negative/predicate context",
+        "scope and permitted edit domain",
+        "new receiving need or source discovery"
+      ],
+      "outputs": [
+        "qualified reuse or recomputation decision",
+        "new answer and support version",
+        "unknown/missed-dependency escalation"
+      ],
+      "source_ids": [
+        "SRC-INT-03",
+        "SRC-INT-05",
+        "SRC-INT-06",
+        "SRC-INT-07"
+      ],
+      "evidence_ceiling": "Analytical transfer of established maintenance and preservation mechanisms plus finite oracle agreement; not a production-safe invalidation system or cost-benefit demonstration.",
+      "assumptions": [
+        "Relevant updates are observed or uncertainty triggers rederivation",
+        "Dependencies cover the declared operators and permitted edits, including absence when used",
+        "Base, view, support and interpretation versions are aligned",
+        "Saved recomputations do not imply net savings after maintenance"
+      ],
+      "costs": "Change observation, indexing, old/new state retention, dependency maintenance, checking, recomputation and receiver revalidation; only declared operation counts measured."
+    },
+    {
+      "id": "A1:CI-04",
+      "canonical_source_locator": "inputs/A1-Information-Science-Author-Subject-v2/A1-Author-Subject-v2/scientific-core/research/integration/CANONICAL-CLAIMS.json#/claims/41",
+      "source_id": "CI-04",
+      "statement": "A retrieval interaction can produce a useful descriptive correction or new question when its assertion, evidence, authoring process and revision remain attributable. Reindexing a derived assertion can improve an access route without creating independent support for its content; actual discovery benefit needs a separate task comparison.",
+      "inputs": [
+        "search question and feedback event",
+        "original record and current description",
+        "proposed descriptive change",
+        "evidential basis and derivational roots",
+        "receiving task"
+      ],
+      "outputs": [
+        "attributed correction/alternate finding route or unresolved claim",
+        "preserved revision relation",
+        "dependence-qualified later evidence use"
+      ],
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-03",
+        "SRC-INT-09",
+        "SRC-INT-10"
+      ],
+      "evidence_ceiling": "Established curation/feedback/provenance configuration and dependence counterexample; no implemented feedback system or causal evidence of improved discovery. An exact authored packet-to-decision transition is now executed; it is not an external description intervention or measured efficacy.",
+      "assumptions": [
+        "Feedback may be wrong and is not independent fact verification",
+        "Description and original record remain distinguishable",
+        "Shared source roots are preserved enough to avoid unsupported independence claims",
+        "Attribution is not an authenticity or truth certificate"
+      ],
+      "costs": "Judging proposed corrections, retaining versions/basis, indexing, correcting drift and checking later use; net benefit unmeasured."
+    },
+    {
+      "id": "A2:FCA-01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/0",
+      "source_id": "FCA-01",
+      "statement": "Closure constructs exact groups and implications relative to a versioned incidence table; a useful discovered abstraction requires an independently specified task interpretation, and transfer requires population/measurement warrant.",
+      "inputs": [
+        "Versioned objects, attributes and binary incidence",
+        "Task and proposed transfer population"
+      ],
+      "outputs": [
+        "Closed groups",
+        "Context-valid implications",
+        "Candidate abstraction with unresolved external interpretation"
+      ],
+      "source_ids": [
+        "SRC-FCA-01",
+        "SRC-FCA-04",
+        "SRC-FCA-08"
+      ],
+      "evidence_ceiling": "Established mathematics plus executed toy enumeration; no receiver productivity or predictive claim.",
+      "assumptions": [
+        "Closure implementation matches the given incidence",
+        "Empty extents and vacuous implication are interpreted explicitly",
+        "No sampling-to-law inference without additional warrant"
+      ],
+      "costs": [
+        "Potentially exponential concept output",
+        "Attribute elicitation and incidence repair",
+        "Interpretation burden"
+      ]
+    },
+    {
+      "id": "A2:FCA-02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/1",
+      "source_id": "FCA-02",
+      "statement": "Over a fixed interpreted attribute language and a versioned universe, exploration maintains warranted implications and actual examples, queries a gap between theory closure and example closure, and accepts valid answers or admissible counterexamples. A total consistent oracle permits a complete implication theory; unknown may leave a partial result. Basis representation, evaluator and workload must be chosen separately, and the procedure does not invent an attribute's meaning or incidence.",
+      "inputs": [
+        "Fixed attribute dictionary and semantic version",
+        "Universe/context version and actual complete or explicitly partial rows",
+        "Known-valid scoped background implications",
+        "Oracle with accept/counterexample/unknown contract",
+        "Required query/theory output and declared setup/query/update workload"
+      ],
+      "outputs": [
+        "Scoped equivalent implication basis or explicitly partial accepted theory",
+        "Actual counterexample rows and unresolved questions",
+        "Certified closure answers for the declared domain/evaluator",
+        "Versioned change effects and affected-cache invalidation",
+        "Evidence that may motivate an externally specified vocabulary refinement; no automatic new-attribute discovery"
+      ],
+      "source_ids": [
+        "SRC-FCA-02",
+        "SRC-FCA-08",
+        "SRC-FCA-11"
+      ],
+      "evidence_ceiling": "Received conditional exploration/basis science plus exact finite incidence-derived construction, complete same-information oracle transcripts and a typed graph guard map. No runtime, human-reliability, external generalization or native implementation claim.",
+      "assumptions": [
+        "Accepted implications actually hold in intended universe",
+        "Counterexamples denote real admissible objects",
+        "Same names identify same objects across experts",
+        "Logical query economy does not equal total human cost",
+        "Direct simultaneous round, ordered in-place sweep and fixed-point evaluation are distinct evaluator contracts",
+        "Each accepted rule is bound to its original universe and vocabulary version",
+        "A valid acceptance followed by a contradicting new row is an explicit scope change or evidence conflict, never silently the same truthful fixed oracle"
+      ],
+      "costs": [
+        "Context and basis preparation",
+        "Rule/literal storage and evaluator/order certification",
+        "Index construction and per-query counters",
+        "Expert answer acquisition and counterexample verification",
+        "Unknown/conflict handling",
+        "Changed-context correction and revalidation"
+      ]
+    },
+    {
+      "id": "A2:FCA-03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/2",
+      "source_id": "FCA-03",
+      "statement": "Keep known presence, known absence and unknown incidence distinct; label implication validity over admissible completions as necessary, possible or unresolved without assigning unearned probability.",
+      "inputs": [
+        "Signed/unknown incidence",
+        "Constraints on admissible completions",
+        "Proposed implication"
+      ],
+      "outputs": [
+        "Necessary/possible validity",
+        "Counter-completion witness",
+        "Targeted missing observation"
+      ],
+      "source_ids": [
+        "SRC-FCA-02",
+        "SRC-FCA-03"
+      ],
+      "evidence_ceiling": "Formal completion semantics and executed two-completion counterexamples.",
+      "assumptions": [
+        "Known positive/negative cells remain fixed",
+        "Completion constraints reflect admitted background knowledge",
+        "No implicit independence or probabilities"
+      ],
+      "costs": [
+        "Up to exponential completion enumeration",
+        "Stronger background constraints require validation"
+      ]
+    },
+    {
+      "id": "A2:FCA-04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/3",
+      "source_id": "FCA-04",
+      "statement": "A scaling/grade interpretation is an explicit measurement choice. Closure-compatible scaling can retain selected distinctions and support navigation among alternatives, but task discrimination and grade semantics require separate checks.",
+      "inputs": [
+        "Source context",
+        "Candidate scale or grade interpretation",
+        "Required distinctions"
+      ],
+      "outputs": [
+        "Closed abstract view",
+        "Lost-distinction record",
+        "Alternative measurement/feature design"
+      ],
+      "source_ids": [
+        "SRC-FCA-04",
+        "SRC-FCA-09"
+      ],
+      "evidence_ceiling": "Selected primary formal results and author-constructed distinguishing example; no field validation of grade assignment.",
+      "assumptions": [
+        "Closure continuity alone is not task adequacy",
+        "Grade order and operations are fixed",
+        "Fuzzy truth, missingness and event probability stay distinct"
+      ],
+      "costs": [
+        "Scale selection",
+        "Interpretability of grades",
+        "Revalidation after threshold/algebra change"
+      ]
+    },
+    {
+      "id": "A2:FCA-05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/4",
+      "source_id": "FCA-05",
+      "statement": "Select a concept view, implication basis and evaluator, or direct table according to the required answers and setup/query/update workload. Support and subset stability remain representation-specific statistics; neither certifies future validity or protects rare critical cases. A minimum-rule basis, a direct basis and an indexed evaluator solve distinct cost questions.",
+      "inputs": [
+        "Context",
+        "Task-required distinction set",
+        "Selection/threshold policy",
+        "Optional sampling error parameters",
+        "Basis representation, evaluator/order and query/update workload"
+      ],
+      "outputs": [
+        "Selected view",
+        "Omitted-case ledger",
+        "Cost comparison"
+      ],
+      "source_ids": [
+        "SRC-FCA-05",
+        "SRC-FCA-06",
+        "SRC-FCA-07",
+        "SRC-FCA-11"
+      ],
+      "evidence_ceiling": "Original metric/estimator and access ceilings preserved; added exact finite operation counts do not constitute timing, human-cost or universal ranking evidence.",
+      "assumptions": [
+        "Selection metric equals intended selection objective",
+        "Any Monte Carlo guarantee is for the computed statistic",
+        "No claim that 64 seeds versus4 rows predicts real runtime",
+        "Operation categories are not converted to a scalar runtime or human cost without measurements",
+        "Published fixed-base timing exclusions are retained when receiving comparisons"
+      ],
+      "costs": [
+        "Metric computation can itself be expensive",
+        "Threshold tuning",
+        "Exceptions maintenance",
+        "Basis and table extraction",
+        "Index/order certification and per-query reset",
+        "Version changes and cache correction"
+      ]
+    },
+    {
+      "id": "A2:FCA-06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/5",
+      "source_id": "FCA-06",
+      "statement": "RCA can construct relational abstractions across object sorts, but termination and interpretability depend on scaling, retained information and reduction semantics; finite inputs alone do not guarantee convergence of every reduced variant.",
+      "inputs": [
+        "Finite sorted contexts and relations",
+        "Scaling operator",
+        "Retention/update rule"
+      ],
+      "outputs": [
+        "Relational concepts",
+        "Fixpoint or cycle witness",
+        "Retained historical extents if needed"
+      ],
+      "source_ids": [
+        "SRC-FCA-07",
+        "SRC-FCA-08"
+      ],
+      "evidence_ceiling": "Selected formal proof/counterexample passages from2026 preprint, not an implementation replication.",
+      "assumptions": [
+        "Object identities/incidence remain fixed during a run",
+        "Relational attributes use fixed extent-based identity",
+        "AOC reduction is not substituted into lattice theorems without a proof"
+      ],
+      "costs": [
+        "Iterative expansion",
+        "Interpretation of historical/dangling references",
+        "Convergence checks",
+        "Potential lattice-size growth"
+      ]
+    },
+    {
+      "id": "A2:ONT-01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/6",
+      "source_id": "ONT-01",
+      "statement": "State the intended conceptual commitments and their task/domain scope; compare rival interpretations and type/role/identity choices before relying on vocabulary or axioms for shared meaning.",
+      "inputs": [
+        "Concept labels and proposed meanings",
+        "Task scenarios",
+        "Identity and temporal criteria"
+      ],
+      "outputs": [
+        "Scoped commitments",
+        "Category alternatives",
+        "Residual disagreement"
+      ],
+      "source_ids": [
+        "SRC-ONT-01",
+        "SRC-ONT-02",
+        "SRC-ONT-08"
+      ],
+      "evidence_ceiling": "Foundational/rival conceptual analyses, no universal empirical preference for upper or task ontologies.",
+      "assumptions": [
+        "Interpretation is not fixed by syntax alone",
+        "OntoClean is a conditional analytic tool, not empirical authority over categories",
+        "Task and domain dependence remain open design choices"
+      ],
+      "costs": [
+        "Negotiation and domain expertise",
+        "Maintaining distinctions across contexts",
+        "Possible overformalization"
+      ]
+    },
+    {
+      "id": "A2:ONT-02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/7",
+      "source_id": "ONT-02",
+      "statement": "Distinguish entailment over interpretations, consistency, graph conformance and intended-world adequacy. Fix the exact language, identity assumptions, data scope, processor and version before transferring a result.",
+      "inputs": [
+        "Axioms/query or graph/shapes",
+        "Logic and entailment regime",
+        "Identity/completeness assumptions"
+      ],
+      "outputs": [
+        "Entailment/non-entailment or undecided result",
+        "Conformance/violation/failure receipt",
+        "Separate adequacy question"
+      ],
+      "source_ids": [
+        "SRC-ONT-03",
+        "SRC-ONT-04",
+        "SRC-ONT-05",
+        "SRC-ONT-06"
+      ],
+      "evidence_ceiling": "Normative definitions plus executed finite witness models; not a full OWL/SHACL conformance test.",
+      "assumptions": [
+        "Consistency checked before using entailment as informative evidence",
+        "Unique names are not implicit",
+        "SHACL graph target and completeness are explicit",
+        "2017 recursive-shape behavior is processor-specific"
+      ],
+      "costs": [
+        "Inference complexity",
+        "Processor/version interoperability",
+        "Observation completeness work"
+      ]
+    },
+    {
+      "id": "A2:ONT-03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/8",
+      "source_id": "ONT-03",
+      "statement": "Use task scenarios and discriminating competency questions to compare candidate ontologies and justify added vocabulary, while keeping question coverage and expected answers independently grounded.",
+      "inputs": [
+        "Independent task scenarios",
+        "Expected distinctions",
+        "Candidate ontology/notation"
+      ],
+      "outputs": [
+        "Adequacy judgment for tested scope",
+        "Missing conceptual relation",
+        "Alternative design or decision to keep simple notation"
+      ],
+      "source_ids": [
+        "SRC-ONT-07",
+        "SRC-FCA-08"
+      ],
+      "evidence_ceiling": "Methodological support and constructed adverse case; no full formal completeness theorem or user study claimed.",
+      "assumptions": [
+        "CQs evaluate choices rather than mechanically generate true commitments",
+        "Answers may legitimately be unknown",
+        "Coverage is versioned and bounded"
+      ],
+      "costs": [
+        "Scenario elicitation",
+        "Independent answer validation",
+        "Regression maintenance"
+      ]
+    },
+    {
+      "id": "A2:ONT-04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/9",
+      "source_id": "ONT-04",
+      "statement": "Treat every mapping as a directed semantic claim with stated relation, scope and lost distinctions. Incoherence repair and confidence filtering can improve a chosen formal objective but cannot establish intended equivalence or full task preservation.",
+      "inputs": [
+        "Versioned source/target ontologies",
+        "Mapping candidates with provenance",
+        "Task questions and constraints"
+      ],
+      "outputs": [
+        "Qualified mapping",
+        "Loss/refutation witness",
+        "Candidate alternative mapping or selective non-alignment"
+      ],
+      "source_ids": [
+        "SRC-ONT-01",
+        "SRC-ONT-10"
+      ],
+      "evidence_ceiling": "Primary translation/repair mechanisms, reported biomedical benchmark with dependencies, constructed loss witness.",
+      "assumptions": [
+        "Confidence values have a stated interpretation and provenance",
+        "Consistency repair does not certify truth",
+        "Reference alignments may be dependent/silver"
+      ],
+      "costs": [
+        "Expert review",
+        "Lost-axiom handling",
+        "Repair search",
+        "Propagation after either side changes"
+      ]
+    },
+    {
+      "id": "A2:ONT-05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/10",
+      "source_id": "ONT-05",
+      "statement": "Choose a module notion for an explicit signature and observation/query class. Formal preservation and net cost depend on the extraction method's language, consistency and query assumptions; different module notions are not interchangeable.",
+      "inputs": [
+        "Versioned ontology/signature",
+        "Required queries",
+        "Extractor assumptions"
+      ],
+      "outputs": [
+        "Module and qualified preservation receipt",
+        "Excluded queries",
+        "Cost comparison"
+      ],
+      "source_ids": [
+        "SRC-ONT-09",
+        "SRC-ONT-14"
+      ],
+      "evidence_ceiling": "Selected formal definitions/proofs and dated reported benchmarks; no universal runtime or full-OWL2 preservation claim.",
+      "assumptions": [
+        "Conservativity is relative to signature/language",
+        "Conditional extraction uses disjoint model union",
+        "All required tasks belong to preserved observation class"
+      ],
+      "costs": [
+        "Extraction",
+        "Proof/checking of applicability",
+        "Signature maintenance",
+        "Loss of unprotected queries"
+      ]
+    },
+    {
+      "id": "A2:ONT-06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/11",
+      "source_id": "ONT-06",
+      "statement": "State which observable must survive each change—instances, query answers, consequences, consistency or intended meaning—and revalidate affected mappings/modules/questions when that observable or its premises change.",
+      "inputs": [
+        "Old/new ontology",
+        "Change purpose",
+        "Preserved/changed observables",
+        "Dependency map"
+      ],
+      "outputs": [
+        "Bounded compatibility result",
+        "Affected receiving routes",
+        "Revised conceptual alternatives"
+      ],
+      "source_ids": [
+        "SRC-ONT-11"
+      ],
+      "evidence_ceiling": "Conceptual preservation framework, no new incremental tool benchmark.",
+      "assumptions": [
+        "Query language/interpretation stays fixed for comparisons unless change is itself declared",
+        "Composite changes evaluated as intended transactions",
+        "Preservation criterion matches receiver task"
+      ],
+      "costs": [
+        "Dependency tracking",
+        "Regression evidence",
+        "Distributed version coordination"
+      ]
+    },
+    {
+      "id": "A2:ONT-07",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/12",
+      "source_id": "ONT-07",
+      "statement": "Use learned terms/types/relations as evidence-bearing candidates; evaluate them by task, ontology provenance and correction effort. Component benchmark scores do not establish autonomous domain-faithful ontology construction or a net engineering gain.",
+      "inputs": [
+        "Text or existing ontology",
+        "Model/prompt/version",
+        "Evaluation reference provenance",
+        "Task-specific review criteria"
+      ],
+      "outputs": [
+        "Candidate vocabulary/relations",
+        "Error/correction profile",
+        "Decision whether assistance is worthwhile"
+      ],
+      "source_ids": [
+        "SRC-ONT-12",
+        "SRC-ONT-13"
+      ],
+      "evidence_ceiling": "Task-bounded reported empirical studies plus scientific critique; net engineering benefit remains examined-unresolved.",
+      "assumptions": [
+        "Benchmark ontology labels are one reference, not unquestionable world truth",
+        "Model/prompt selection protocol is disclosed",
+        "Same source family results are dependent",
+        "No claim about untested2026 models"
+      ],
+      "costs": [
+        "Prompt/model/compute",
+        "Expert correction",
+        "Source checking",
+        "Maintenance and drift"
+      ]
+    },
+    {
+      "id": "A2:MDE-01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/13",
+      "source_id": "MDE-01",
+      "statement": "A representation is reliable only for stated questions and interpretations; language conformance is a distinct structural judgment.",
+      "inputs": [
+        "Domain evidence",
+        "Question class",
+        "Model/language version"
+      ],
+      "outputs": [
+        "Preserved/collapsed/unknown distinction map",
+        "Scoped adequacy judgment"
+      ],
+      "source_ids": [
+        "SRC-MDE-05",
+        "SRC-MDE-06",
+        "SRC-MDE-07"
+      ],
+      "evidence_ceiling": "Conceptual argument plus finite discriminator; external adequacy not proven",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Domain elicitation and validation burden"
+    },
+    {
+      "id": "A2:MDE-02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/14",
+      "source_id": "MDE-02",
+      "statement": "A versioned transformation can preserve a specified observational relation or refinement direction on a declared input class.",
+      "inputs": [
+        "Source model",
+        "Target language",
+        "Mapping",
+        "Semantics relation"
+      ],
+      "outputs": [
+        "Artifact and scoped semantic obligation result"
+      ],
+      "source_ids": [
+        "SRC-MDE-01",
+        "SRC-MDE-04",
+        "SRC-MDE-12"
+      ],
+      "evidence_ceiling": "Formal-contract formulation and bounded examples; no toolchain certification",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Mapping/tool validation and maintenance"
+    },
+    {
+      "id": "A2:MDE-03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/15",
+      "source_id": "MDE-03",
+      "statement": "Chosen synchronization laws constrain update behavior; totality, complement retention, identity and repair policy determine additional obligations.",
+      "inputs": [
+        "Current related models",
+        "Edit",
+        "Correspondence",
+        "Policy"
+      ],
+      "outputs": [
+        "Consistent candidate repair(s) and information-loss account"
+      ],
+      "source_ids": [
+        "SRC-MDE-02",
+        "SRC-MDE-03",
+        "SRC-MDE-04",
+        "SRC-GTS-10"
+      ],
+      "evidence_ceiling": "Selected formal laws and exhaustive finite lens case",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Identity recovery, law checking and policy design"
+    },
+    {
+      "id": "A2:MDE-04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/16",
+      "source_id": "MDE-04",
+      "statement": "Versioned migration and dependency accounting can preserve selected observations while repairing only justified affected artifacts.",
+      "inputs": [
+        "Old/new language",
+        "Changes",
+        "Instances",
+        "Dependencies"
+      ],
+      "outputs": [
+        "Migrated artifacts",
+        "Revised obligations",
+        "Retained evidence scope"
+      ],
+      "source_ids": [
+        "SRC-MDE-08",
+        "SRC-MDE-11"
+      ],
+      "evidence_ceiling": "Mechanism, two published histories, finite selective-repair case",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Dependency discovery, migration authoring and validation"
+    },
+    {
+      "id": "A2:MDE-05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/17",
+      "source_id": "MDE-05",
+      "statement": "Models and learned systems can generate alternatives; format, typing, identity, meaning and practical usefulness require separate admission evidence.",
+      "inputs": [
+        "Constraints",
+        "Design space",
+        "Objectives",
+        "Optional learned context"
+      ],
+      "outputs": [
+        "Candidate set with tradeoffs, rejected/unknown entries and evidence"
+      ],
+      "source_ids": [
+        "SRC-MDE-10",
+        "SRC-MDE-11"
+      ],
+      "evidence_ceiling": "Finite complete constructed space plus selected bounded studies",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Generation, validation, correction and objective elicitation"
+    },
+    {
+      "id": "A2:MDE-06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/18",
+      "source_id": "MDE-06",
+      "statement": "Practical advantage is a contextual comparison including setup, use, integration, revision and correction costs under an equal-information alternative.",
+      "inputs": [
+        "Workload",
+        "Comparator",
+        "Outcome definitions",
+        "Cost observations"
+      ],
+      "outputs": [
+        "Benefit/cost assessment with uncertainty and scope"
+      ],
+      "source_ids": [
+        "SRC-MDE-09"
+      ],
+      "evidence_ceiling": "Contextual empirical synthesis; current deployment advantage remains UNKNOWN",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Empirical study and measurement"
+    },
+    {
+      "id": "A2:MDE-07",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/19",
+      "source_id": "MDE-07",
+      "statement": "Independent bounded validation can detect implementation or semantic-bridge faults; passing evidence remains scoped to coverage and oracle dependencies.",
+      "inputs": [
+        "Translator",
+        "Models/traces",
+        "Reference observations"
+      ],
+      "outputs": [
+        "Counterexample or bounded pass/unknown with excluded features"
+      ],
+      "source_ids": [
+        "SRC-MDE-12"
+      ],
+      "evidence_ceiling": "Primary method/limits and constructed counterexample logic",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Oracle construction, state-space exploration and maintenance"
+    },
+    {
+      "id": "A2:GTS-01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/20",
+      "source_id": "GTS-01",
+      "statement": "Application existence depends on the graph category, typing, matching, deletion and guard semantics; the finite injective DPO case requires dangling admissibility.",
+      "inputs": [
+        "L,K,R",
+        "Match",
+        "Host graph",
+        "Semantic profile"
+      ],
+      "outputs": [
+        "Admissible derivation or obstruction witness"
+      ],
+      "source_ids": [
+        "SRC-GTS-01",
+        "SRC-GTS-02",
+        "SRC-GTS-03",
+        "SRC-GTS-06",
+        "SRC-GTS-07"
+      ],
+      "evidence_ceiling": "Selected formal definitions and one finite dangling discriminator",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Matching and formal-profile implementation"
+    },
+    {
+      "id": "A2:GTS-02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/21",
+      "source_id": "GTS-02",
+      "statement": "Independence must include deletion/use, data reads/writes and forbidden-context effects under the exact rewriting semantics.",
+      "inputs": [
+        "Two steps",
+        "Context",
+        "Guard/data semantics"
+      ],
+      "outputs": [
+        "Independence certificate, conflict witness or unknown"
+      ],
+      "source_ids": [
+        "SRC-GTS-02",
+        "SRC-GTS-03",
+        "SRC-GTS-04"
+      ],
+      "evidence_ceiling": "Formal source-specific results plus finite analogues",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Context and symbolic condition analysis"
+    },
+    {
+      "id": "A2:GTS-03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/22",
+      "source_id": "GTS-03",
+      "statement": "For the selected DPO profile, strong joinability of all relevant critical pairs is a sufficient local-confluence certificate; ordinary joins and failed sufficient checks have weaker implications.",
+      "inputs": [
+        "Rules",
+        "Profile",
+        "Critical pairs",
+        "Join witnesses"
+      ],
+      "outputs": [
+        "Conditional local certificate or unresolved/adverse status"
+      ],
+      "source_ids": [
+        "SRC-GTS-03",
+        "SRC-GTS-04"
+      ],
+      "evidence_ceiling": "Published theorem statements/proof passages, no tool certificate generated",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Critical-pair enumeration and strong-join search"
+    },
+    {
+      "id": "A2:GTS-04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/23",
+      "source_id": "GTS-04",
+      "statement": "Confluence from a restricted domain requires the stated closure and relevant conflict conditions; termination, convergence, progress and usefulness remain distinct.",
+      "inputs": [
+        "D",
+        "Rules",
+        "Closure and termination evidence",
+        "Relevant pairs"
+      ],
+      "outputs": [
+        "Scoped normal-form uniqueness or counterexample/unknown"
+      ],
+      "source_ids": [
+        "SRC-GTS-03"
+      ],
+      "evidence_ceiling": "Conditional theorem plus finite closure discriminator",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Domain proof and reduction analysis"
+    },
+    {
+      "id": "A2:GTS-05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/24",
+      "source_id": "GTS-05",
+      "statement": "Constraint-preserving/guaranteeing construction can prune invalid moves; applicability and progress must be separately established for the intended task.",
+      "inputs": [
+        "Rule",
+        "Hard constraints",
+        "Mode",
+        "Task progress condition"
+      ],
+      "outputs": [
+        "Restricted rule/certificate plus progress status"
+      ],
+      "source_ids": [
+        "SRC-GTS-05"
+      ],
+      "evidence_ceiling": "Selected formal constructions and finite no-progress witness",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Nested-condition reasoning and satisfiability"
+    },
+    {
+      "id": "A2:GTS-06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/25",
+      "source_id": "GTS-06",
+      "statement": "Exact occurrence-based local deltas support match ranking; an explicit search policy or complete global endpoint argument determines the reached repair. Hard move constraints, objective versions and computational resources bound the resulting claim.",
+      "inputs": [
+        "Typed graph and stable node/edge identities",
+        "Candidate rules, matches and hard application conditions",
+        "Exact occurrence predicates and fixed weights",
+        "Explicit allowed moves and endpoint restrictions",
+        "Specified strategy and search/resource envelope"
+      ],
+      "outputs": [
+        "Exact local per-constraint deltas",
+        "Chosen path and endpoint with hard-validity witness",
+        "Complete finite optimum or other certified bound when available",
+        "Context-version and metric-change invalidation conditions"
+      ],
+      "source_ids": [
+        "SRC-GTS-08"
+      ],
+      "evidence_ceiling": "Received local theorem and bounded published comparison; original finite typed graph construction checked exhaustively. No published-tool replication, field-quality or general method-dominance claim.",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Pattern counting, indexing, search and metric validation"
+    },
+    {
+      "id": "A2:GTS-07",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/26",
+      "source_id": "GTS-07",
+      "statement": "Typed triples can define consistency and generated synchronization, with determinism and stronger purity/tightness/policy assumptions required for the respective laws.",
+      "inputs": [
+        "Source/target models",
+        "Correspondence graph",
+        "Updates",
+        "TGG",
+        "Policies"
+      ],
+      "outputs": [
+        "Integrated consistent models and scoped law evidence"
+      ],
+      "source_ids": [
+        "SRC-GTS-09",
+        "SRC-GTS-10"
+      ],
+      "evidence_ceiling": "Selected primary definitions and theorem statements, not independent proof audit",
+      "assumptions": [
+        "The exact mathematical or interpretive conditions in the named profile apply to the stated claim."
+      ],
+      "costs": "Grammar/policy design, identity maintenance and operational analysis"
+    },
+    {
+      "id": "A2:DIA-P01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/27",
+      "source_id": "DIA-P01",
+      "statement": "Preserve the explicit model, fault vocabulary, evidence version and inference contract when interpreting a diagnosis; admissibility is model-relative.",
+      "inputs": [
+        "SD",
+        "component/mode vocabulary",
+        "OBS",
+        "logic/solver contract"
+      ],
+      "outputs": [
+        "Typed candidate set",
+        "explicit excluded/unrepresented possibilities",
+        "scope of inference"
+      ],
+      "source_ids": [
+        "SRC-DIA-01",
+        "SRC-DIA-02",
+        "SRC-DIA-05",
+        "SRC-DIA-15",
+        "SRC-DIA-17"
+      ],
+      "evidence_ceiling": "Formal interpretation plus executed finite counterexample; no field-validation claim.",
+      "assumptions": [
+        "Declared problem boundaries",
+        "meaningful identities",
+        "appropriate satisfaction relation"
+      ],
+      "costs": [
+        "Model elicitation",
+        "identity/version maintenance",
+        "domain adequacy assessment"
+      ]
+    },
+    {
+      "id": "A2:DIA-P02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/28",
+      "source_id": "DIA-P02",
+      "statement": "Choose consistency versus explanatory entailment and weak/strong/mode semantics explicitly; do not generalize upward closure of all diagnoses from minimal-diagnosis duality.",
+      "inputs": [
+        "Behavioral knowledge",
+        "target observations",
+        "normality/mode meaning"
+      ],
+      "outputs": [
+        "Admissible explanations",
+        "declared weak/strong scope",
+        "valid representation of remaining assignments"
+      ],
+      "source_ids": [
+        "SRC-DIA-01",
+        "SRC-DIA-04",
+        "SRC-DIA-05",
+        "SRC-DIA-06",
+        "SRC-DIA-07"
+      ],
+      "evidence_ceiling": "Formal criteria and executed finite examples; full1991spectrum unavailable.",
+      "assumptions": [
+        "Satisfiability separated from entailment",
+        "fault variables have stable meaning",
+        "inconsistent candidates excluded before entailment"
+      ],
+      "costs": [
+        "Fault-behavior acquisition",
+        "mode-space growth",
+        "possible exclusion from misspecification"
+      ]
+    },
+    {
+      "id": "A2:DIA-P03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/29",
+      "source_id": "DIA-P03",
+      "statement": "Use minimal-conflict/hitting-set duality for subset-minimal diagnoses with exact conflict semantics, valid reasoning and an enumeration algorithm whose pruning conditions hold.",
+      "inputs": [
+        "Versioned problem",
+        "conflict oracle",
+        "enumeration policy"
+      ],
+      "outputs": [
+        "Subset-minimal candidates",
+        "coverage status",
+        "conflict evidence"
+      ],
+      "source_ids": [
+        "SRC-DIA-01",
+        "SRC-DIA-03",
+        "SRC-DIA-04",
+        "SRC-DIA-09"
+      ],
+      "evidence_ceiling": "Formal theorem and selected algorithm proof; brute-force family oracle only, not implementation validation.",
+      "assumptions": [
+        "Finite components",
+        "correct logical oracle",
+        "complete conflict characterization for global result",
+        "corrected pruning or restricted minimal-conflict regime"
+      ],
+      "costs": [
+        "Conflict extraction",
+        "combinatorial search",
+        "proof/certificate burden"
+      ]
+    },
+    {
+      "id": "A2:DIA-P04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/30",
+      "source_id": "DIA-P04",
+      "statement": "Keep subset minimality, cardinality, probability and decision loss distinct; probability needs a declared joint/likelihood model and normalization scope.",
+      "inputs": [
+        "Candidate assignments",
+        "preference criterion",
+        "optional prior/likelihood",
+        "normalization universe"
+      ],
+      "outputs": [
+        "Ranked or incomparable alternatives",
+        "probability scope",
+        "sensitivity/unknown status"
+      ],
+      "source_ids": [
+        "SRC-DIA-02",
+        "SRC-DIA-08",
+        "SRC-DIA-11"
+      ],
+      "evidence_ceiling": "Exact constructed calculation plus source model conditions; empirical calibration unresolved.",
+      "assumptions": [
+        "Events represented by hypotheses are explicit",
+        "probability dependence and likelihood justified where claimed"
+      ],
+      "costs": [
+        "Prior/likelihood elicitation",
+        "normalization",
+        "sensitivity analysis"
+      ]
+    },
+    {
+      "id": "A2:DIA-P05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/31",
+      "source_id": "DIA-P05",
+      "statement": "Treat sensor/report uncertainty and model inadequacy as distinct revisable hypotheses when evidence warrants them, preserving their identity and uncertainty rather than silently editing observations.",
+      "inputs": [
+        "Reported/latent observations",
+        "error/dependence model",
+        "revision policy",
+        "operating envelope"
+      ],
+      "outputs": [
+        "Extended candidate space",
+        "qualified exclusions",
+        "retest or revision request"
+      ],
+      "source_ids": [
+        "SRC-DIA-06",
+        "SRC-DIA-08",
+        "SRC-DIA-16",
+        "SRC-DIA-19"
+      ],
+      "evidence_ceiling": "Finite constructed result, formal observation framework and source-reported bounded experiments.",
+      "assumptions": [
+        "Revisable versus fixed evidence explicit",
+        "uncertainty model does not invent calibration",
+        "independent evidence actually independent if used so"
+      ],
+      "costs": [
+        "Added hypotheses",
+        "estimation/calibration",
+        "greater ambiguity",
+        "recomputation"
+      ]
+    },
+    {
+      "id": "A2:DIA-P06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/32",
+      "source_id": "DIA-P06",
+      "statement": "Define exact query/answer meanings, represented candidates and oracle behavior; claim elimination only under that contract, with canonical query-space completeness separately scoped.",
+      "inputs": [
+        "Query language",
+        "leading candidate set with coverage",
+        "oracle contract",
+        "answer/uncertainty"
+      ],
+      "outputs": [
+        "Candidate partition",
+        "licensed exclusions",
+        "next query or unresolved status"
+      ],
+      "source_ids": [
+        "SRC-DIA-01",
+        "SRC-DIA-11",
+        "SRC-DIA-12",
+        "SRC-DIA-13"
+      ],
+      "evidence_ceiling": "Received formal query semantics and scoped method; full2023main article unavailable.",
+      "assumptions": [
+        "Oracle reference and competence explicit",
+        "answer model justified",
+        "query search universe named",
+        "candidate coverage retained"
+      ],
+      "costs": [
+        "Query generation",
+        "human interpretation",
+        "instruments",
+        "possible noisy answers"
+      ]
+    },
+    {
+      "id": "A2:DIA-P07",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/33",
+      "source_id": "DIA-P07",
+      "statement": "Acquire and stop inquiry according to the action or justified epistemic objective it changes and the full cost of learning; unique diagnosis is not universally required.",
+      "inputs": [
+        "Candidate uncertainty",
+        "available actions",
+        "loss/cost model",
+        "query consequences"
+      ],
+      "outputs": [
+        "Worthwhile inquiry",
+        "defer/act/stop decision",
+        "explicit unknown economic value"
+      ],
+      "source_ids": [
+        "SRC-DIA-11",
+        "SRC-DIA-12",
+        "SRC-DIA-13",
+        "SRC-DIA-15"
+      ],
+      "evidence_ceiling": "Conditional decision criterion, received source metrics and exact finite comparator; external efficacy and algorithm-runtime advantage unmeasured.",
+      "assumptions": [
+        "Relevant actions/outcomes represented",
+        "cost units and tradeoffs explicit",
+        "value estimates appropriately qualified"
+      ],
+      "costs": [
+        "Cost/value elicitation",
+        "decision-model maintenance",
+        "measurement side-effect modeling"
+      ]
+    },
+    {
+      "id": "A2:DIA-P08",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/34",
+      "source_id": "DIA-P08",
+      "statement": "Receive resource and completeness guarantees for the actual requested outputs, conflict cache, search representation and reasoner; use a partial answer only where its consumer permits it.",
+      "inputs": [
+        "Required answer class",
+        "algorithm version",
+        "conflict/output counts",
+        "reasoner",
+        "resource limits"
+      ],
+      "outputs": [
+        "Appropriate computation mode",
+        "resource-qualified result",
+        "partial/complete status"
+      ],
+      "source_ids": [
+        "SRC-DIA-03",
+        "SRC-DIA-08",
+        "SRC-DIA-09",
+        "SRC-DIA-10"
+      ],
+      "evidence_ceiling": "Selected formal bound/premises and source evaluation design, no reproduced performance.",
+      "assumptions": [
+        "All theorem premises explicit",
+        "cache/output/solver scopes separated",
+        "algorithm variants not conflated"
+      ],
+      "costs": [
+        "Re-expansion",
+        "solver calls",
+        "implementation complexity",
+        "incomplete leading set"
+      ]
+    },
+    {
+      "id": "A2:DIA-P09",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/35",
+      "source_id": "DIA-P09",
+      "statement": "Separate lasting component condition, per-event manifestation, input activation and observation over time; combine repeated evidence only under a stated dependence/dynamics model.",
+      "inputs": [
+        "Input/observation traces",
+        "fault process",
+        "measurement effects",
+        "state and dependence assumptions"
+      ],
+      "outputs": [
+        "Temporal candidate set",
+        "qualified exoneration",
+        "new discriminating condition"
+      ],
+      "source_ids": [
+        "SRC-DIA-04",
+        "SRC-DIA-05",
+        "SRC-DIA-14",
+        "SRC-DIA-15",
+        "SRC-DIA-16"
+      ],
+      "evidence_ceiling": "Finite masking demonstration and received temporal method premises; no comprehensive dynamic-theory comparison.",
+      "assumptions": [
+        "Time identity",
+        "stationarity/dependence only if justified",
+        "measurement noninvasiveness only if justified"
+      ],
+      "costs": [
+        "Trace acquisition",
+        "state-space growth",
+        "manifestation model estimation"
+      ]
+    },
+    {
+      "id": "A2:DIA-P10",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/36",
+      "source_id": "DIA-P10",
+      "statement": "Use diagnostic alternatives to design repairs and new representations, then evaluate the intended formal and operational outcomes separately from candidate generation.",
+      "inputs": [
+        "Candidate explanations",
+        "repair alternatives",
+        "intended requirements",
+        "costs",
+        "postrepair evidence"
+      ],
+      "outputs": [
+        "Concrete correction design",
+        "outcome assessment",
+        "representation refinement or unresolved result"
+      ],
+      "source_ids": [
+        "SRC-DIA-02",
+        "SRC-DIA-13",
+        "SRC-DIA-15",
+        "SRC-DIA-16"
+      ],
+      "evidence_ceiling": "Constructive model reasoning and source criticism; no native or field repair executed.",
+      "assumptions": [
+        "Action semantics explicit",
+        "intended behavior distinguishable from mere consistency",
+        "verification appropriate to scope"
+      ],
+      "costs": [
+        "Repair design/testing",
+        "regression risk",
+        "intervention disruption",
+        "model maintenance"
+      ]
+    },
+    {
+      "id": "A2:DIA-P11",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/37",
+      "source_id": "DIA-P11",
+      "statement": "Conflict-based approximate component ranking is a reported alternative output mechanism when inspection order is sufficient. Marginals or scores do not by themselves supply a joint diagnosis; estimator, normalization, calibration and conflict-completeness guarantees remain unreceived for the inspected IEEE method.",
+      "inputs": [
+        "Versioned conflicts",
+        "Probability/approximation profile",
+        "Component-ranking objective"
+      ],
+      "outputs": [
+        "Approximate component ranking with unresolved calibration/guarantees",
+        "Different output contract from joint diagnosis"
+      ],
+      "source_ids": [
+        "SRC-DIA-S01"
+      ],
+      "evidence_ceiling": [
+        "Primary-abstract mechanism; theorem/probability guarantees unqualified"
+      ],
+      "assumptions": [
+        "Additional admissibility conditions here are author inference, not claimed statements from the unread methods.",
+        "Unreceived mathematical/algorithmic conditions are explicit unknowns, not silently satisfied."
+      ],
+      "costs": [
+        "Conflict acquisition, incremental processing, calibration/reference computation"
+      ]
+    },
+    {
+      "id": "A2:DIA-P12",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/38",
+      "source_id": "DIA-P12",
+      "statement": "A reported key-node virtual-perturbation method extracts information from multiple pseudo-normal observations, while a separate iterative traversal mitigates recursive-stack failure. Model calculations are not new measurements; observation-scoped functional normality, safe suspect exclusion, total memory and completeness have different conditions, not all received here.",
+      "inputs": [
+        "System and activation/fault model",
+        "Actual/expected observation cases",
+        "Virtual perturbation/key-node procedure",
+        "Traversal/worklist contract"
+      ],
+      "outputs": [
+        "Conditionally reduced suspect population, with pruning soundness unresolved",
+        "Traversal result and declared resource/completeness status"
+      ],
+      "source_ids": [
+        "SRC-DIA-S02"
+      ],
+      "evidence_ceiling": [
+        "Abstract-supported proposed mechanism; no universal safe-pruning theorem",
+        "Specific reported implementation mechanism; no general scalability theorem"
+      ],
+      "assumptions": [
+        "Virtual flips are model calculations, not new physical observations.",
+        "Separate from DKIPNO's evidence-extraction mechanism.",
+        "Unreceived mathematical/algorithmic conditions are explicit unknowns, not silently satisfied."
+      ],
+      "costs": [
+        "Virtual evaluation, model maintenance and exclusion validation",
+        "Explicit state storage and implementation/validation effort"
+      ]
+    },
+    {
+      "id": "A2:DIA-P13",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/39",
+      "source_id": "DIA-P13",
+      "statement": "Multiple generated observations can change a learned diagnostic representation, and a dictionary can reuse computed results. Their contracts are distinct: held-out diagnostic distinctions and simulator dependence govern learning; sufficient context in keys or invalidation governs reuse. The published preview establishes the mechanisms, not general accuracy, independent evidence or cross-context cache soundness.",
+      "inputs": [
+        "Generator/training/validation context",
+        "Observation-to-symbol map",
+        "Diagnostic model and task",
+        "Cache key/version/invalidation policy"
+      ],
+      "outputs": [
+        "Learned diagnostic representation with unresolved external efficacy",
+        "Reused/new diagnosis with result and context provenance"
+      ],
+      "source_ids": [
+        "SRC-DIA-S03"
+      ],
+      "evidence_ceiling": [
+        "Selected primary preview and one described simulation context",
+        "Concrete mechanism from publisher preview; context-safety conditions are author inference"
+      ],
+      "assumptions": [
+        "Source supports learning mechanism, not the full validation contract proposed here.",
+        "A cache hit is not independent confirming evidence.",
+        "Unreceived mathematical/algorithmic conditions are explicit unknowns, not silently satisfied."
+      ],
+      "costs": [
+        "Data generation, training, validation, model correction and ongoing shift detection",
+        "Key construction, lookup, memory, misses and invalidation; reuse rate is material"
+      ]
+    },
+    {
+      "id": "A2:CMP-01",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/40",
+      "source_id": "CMP-01",
+      "statement": "For nonempty H and maps π:H→Z and q:H→Y, an exact reduced evaluator exists on π(H) iff q is constant on every π-fiber. Detection, localization and decision questions can therefore require different representations.",
+      "inputs": [
+        "H",
+        "π",
+        "q",
+        "External interpretation if applied"
+      ],
+      "outputs": [
+        "Question-sufficiency verdict",
+        "Lost distinctions",
+        "Candidate refinement"
+      ],
+      "source_ids": [
+        "SRC-CMP-01",
+        "SRC-CMP-05",
+        "SRC-CMP-06",
+        "SRC-PREV-01"
+      ],
+      "evidence_ceiling": "Analytical proof and exhaustive 240 finite checks; no external performance inference; v3 adds focused receiving of already available finite outputs and an explicitly conditional typed-triple projection derivation, without rerunning the accepted 240 checks.",
+      "assumptions": [
+        "q is specified",
+        "π and q use the same hypothesis identities",
+        "A reduced evaluator need only be defined on π(H)"
+      ],
+      "costs": [
+        "Defining the task and observations",
+        "Potentially large fiber checks",
+        "Maintenance when question or model changes"
+      ]
+    },
+    {
+      "id": "A2:CMP-02",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/41",
+      "source_id": "CMP-02",
+      "statement": "For a nonempty live candidate set H and modeled acceptable-action sets Safe(h), an action valid for every candidate exists iff their intersection is nonempty; unique identification is unnecessary for that action, but can remain necessary for a more selective objective.",
+      "inputs": [
+        "Nonempty H",
+        "Safe(h)",
+        "Task-allowed action class"
+      ],
+      "outputs": [
+        "Common actions",
+        "No-common-action witness within menu"
+      ],
+      "source_ids": [
+        "SRC-PREV-02"
+      ],
+      "evidence_ceiling": "Elementary set criterion and executed finite intersection; not a real intervention certificate",
+      "assumptions": [
+        "No missing candidate is discarded for convenience",
+        "Common action belongs to the required menu",
+        "Empty H is not vacuous success",
+        "The acceptable-action map is total on the exact received H; absent and known-empty menus are distinct.",
+        "Common-action identity is fixed across candidates; no cross-carrier action meaning is inferred."
+      ],
+      "costs": [
+        "Assessing action consequences",
+        "Candidate coverage",
+        "Possible conservatism of common action"
+      ]
+    },
+    {
+      "id": "A2:CMP-03",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/42",
+      "source_id": "CMP-03",
+      "statement": "The executed construction retains its required distinctions and solution using a compact explicit table. This refutes universal five-discipline necessity; richer configurations remain conditional opportunities whose incremental benefit must be investigated for the actual task.",
+      "inputs": [
+        "Task and fixed evidence",
+        "Candidate mechanisms",
+        "Adequate simpler comparator"
+      ],
+      "outputs": [
+        "Sufficient configuration",
+        "Necessity counterexample",
+        "Unmeasured burden dimensions"
+      ],
+      "source_ids": [
+        "SRC-CMP-02",
+        "SRC-PREV-01"
+      ],
+      "evidence_ceiling": "Executed finite equivalence for one task, and a counterexample to universal necessity; no comparative field study",
+      "assumptions": [
+        "Same information and task in comparator",
+        "No hidden stronger oracle",
+        "Extensional equivalence is not usability equivalence"
+      ],
+      "costs": [
+        "Writing and checking both comparators",
+        "Total maintenance and receiving burden remains unmeasured"
+      ]
+    },
+    {
+      "id": "A2:CMP-04",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/43",
+      "source_id": "CMP-04",
+      "statement": "A common composed configuration needs a witness satisfying all participating requirements under the same variable meanings and versions. Pairwise witnesses do not imply such a common witness.",
+      "inputs": [
+        "Common variables and meanings",
+        "All requirements",
+        "Admissible configuration space"
+      ],
+      "outputs": [
+        "Joint witness or bounded inconsistency",
+        "Alternative revisions"
+      ],
+      "source_ids": [],
+      "evidence_ceiling": "Finite counterexample and elementary logic; no broad domain impossibility claim",
+      "assumptions": [
+        "One common interpretation and version",
+        "All material requirements included",
+        "Existence differs from efficient discovery"
+      ],
+      "costs": [
+        "Search can be combinatorial",
+        "Resolving preference conflicts requires a decision outside satisfiability"
+      ]
+    },
+    {
+      "id": "A2:CMP-05",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/44",
+      "source_id": "CMP-05",
+      "statement": "When the layers reuse the same incidence, axiom or oracle, agreement is dependent evidence. A feedback cycle can expose contradictions, but strengthening the external claim requires a new warranted observation or premise whose dependence is recorded.",
+      "inputs": [
+        "Source/observation identities",
+        "Transform and inference dependencies",
+        "Proposed confirmation"
+      ],
+      "outputs": [
+        "Dependence graph",
+        "Unconfirmed premises",
+        "Candidate new observation"
+      ],
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04"
+      ],
+      "evidence_ceiling": "Analytical dependence argument supported by explicit model/observation semantics; no empirical effect estimate",
+      "assumptions": [
+        "Observation and derived prediction distinguished",
+        "Dependency links are complete for the claimed evidence"
+      ],
+      "costs": [
+        "Maintaining premise identities",
+        "Independent evidence can be expensive or unavailable"
+      ]
+    },
+    {
+      "id": "A2:CMP-06",
+      "canonical_source_locator": "inputs/A2-Conceptual-Models-Author-v4/A2-Conceptual-Models-Author-v4/data/registry.json#/properties/45",
+      "source_id": "CMP-06",
+      "statement": "A fixed-language exploration operation can learn a complete finite implication theory using scoped answers and actual counterexamples, compile explicitly interpreted predicates into a receiver guard, and revise affected consequences after a versioned context change. These are concrete conditional mechanisms. External conceptual adequacy and net benefit over competent direct methods remain examined-unresolved.",
+      "inputs": [
+        "Context and meanings",
+        "Commitments and hypothesis set",
+        "Question/oracle profile",
+        "Same-information baseline"
+      ],
+      "outputs": [
+        "Refined candidate abstraction",
+        "Revision trace",
+        "Unresolved net benefit"
+      ],
+      "source_ids": [
+        "SRC-CMP-03",
+        "SRC-CMP-04",
+        "SRC-FCA-02",
+        "SRC-FCA-11",
+        "SRC-GTS-08"
+      ],
+      "evidence_ceiling": "Source-grounded constituent mechanisms, explicit analytic mappings and executed finite constructions; no general integrated-loop benefit, automatic attribute discovery or field validation.",
+      "assumptions": [
+        "Counterexample is valid in the proposed transfer domain",
+        "No prediction counted as an independent observation",
+        "Selective revision has a complete declared dependency map"
+      ],
+      "costs": [
+        "Oracle labor",
+        "Revision and validation",
+        "Potentially exponential contexts/diagnoses",
+        "Receiving and correction"
+      ]
+    }
+  ]
+}

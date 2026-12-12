@@ -1,0 +1,14 @@
+{
+  "rank_then_filter_no_refill": [],
+  "filter_then_rank": [],
+  "rank_filter_refill": [],
+  "refill_metadata_checks": 0,
+  "prefilter_metadata_checks": 5,
+  "constructive_candidate_methods": [],
+  "adverse_evidence": [],
+  "cheap_direct": [
+    "r1"
+  ],
+  "unknown_retained": [],
+  "relation": "zero budget: prefilter and refill both return []; no refill applicability checks; equality does not establish task sufficiency"
+}

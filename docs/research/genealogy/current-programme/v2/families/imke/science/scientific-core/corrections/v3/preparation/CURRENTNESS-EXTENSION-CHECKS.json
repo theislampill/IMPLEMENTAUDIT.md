@@ -1,0 +1,31 @@
+{
+  "role": "BOUNDED_PREPARATION_FINDINGS_ONLY_NOT_TERMINAL_QUALIFICATION",
+  "checked_at_utc": "2026-12-07T07:22:18.885711+00:00",
+  "draft_hashes": {
+    "INPUTS.json": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+    "RESULTS.json": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+    "receiving.py": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+    "SOURCE-RECEIPTS.json": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757"
+  },
+  "native_receipts_checked": 18,
+  "source_mismatches": [],
+  "selected_qualitative_checks": {
+    "all18_native_receipts_exact": true,
+    "DBCASE12_values_exact": true,
+    "ROOTREFRESH_values_exact": true,
+    "AR12_case_exact_and_explicitly_linked": true,
+    "C02_result_exact": true,
+    "CMP05_lineage_role_only": true,
+    "GTS03_unknown_preserved": true,
+    "GTS05_equal_true_value_preserved": true,
+    "GTS05_explicit_value_reuse_supported": true,
+    "DBCASE12_equal_sum_support_collision": true,
+    "ROOTREFRESH_validation_ceiling_preserved": true,
+    "ROOTREFRESH_named_failures_from_actual_pairs": true,
+    "IR08_current_unknown_not_positive": true,
+    "IR08_reverse_excludes_history_keeps_unknown": true,
+    "AR02_only_semantic_usability_claimed": true
+  },
+  "all_selected_checks_pass": true,
+  "scope": "Native value/identity receiving and meaningful source-role/support/unknown distinctions. No whole arithmetic or native experiment campaign repeated."
+}

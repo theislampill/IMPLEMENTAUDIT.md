@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-06",
+  "trigger": "Parent author spot-check under programme §4.1: insufficiency of source for a whole target is not evidence of no material partial contribution.",
+  "fixes": [
+    [
+      "KM-P01",
+      "DSR-P01",
+      "E: A recovered historical outcome and rationale can supply a baseline or counterexample for current fitness comparison; current equivalence, goals and constraints remain independent premises."
+    ],
+    [
+      "KM-P01",
+      "DSR-P02",
+      "E: Recovering an earlier premise or overlooked failure can expose a missing distinction in the current frame; the receiver must establish its present consequence."
+    ],
+    [
+      "KM-P01",
+      "DSR-P03",
+      "E: A recovered decision/evidence trace supplies material to separate utility, mechanism and method claims, even though the retention operation does not perform that separation itself."
+    ],
+    [
+      "KM-P01",
+      "DSR-P05",
+      "E: A recovered comparison, instrument or failure case can supply one evaluation-episode operand, subject to checking its fit to the current question and setting."
+    ],
+    [
+      "KM-P01",
+      "DSR-P06",
+      "E: A recoverable artifact/practice history can supply a version or prior-action component of the situated ensemble; current reciprocal effects require separate observation."
+    ],
+    [
+      "DSR-P07",
+      "KM-P01",
+      "E: The contribution account's nontrivial delta and intended receiver benefit identify what historical content and context merit retention; a recovery route remains independently required."
+    ],
+    [
+      "KM-P02",
+      "DSR-P07",
+      "C: The description/performance distinction constrains whether a claimed contribution changes representation alone or receiver capability; prior-art comparison remains separately required."
+    ],
+    [
+      "DSR-P07",
+      "KM-P02",
+      "E: A contribution account that identifies a new receiving discrimination can focus the examples or enactment probe needed to examine that benefit; originality does not establish learning."
+    ],
+    [
+      "KM-P03",
+      "DSR-P01",
+      "E: An interaction-generated concept or configuration supplies the candidate operand of a fitness comparison; purpose, constraints and outcome evidence must still be supplied independently."
+    ],
+    [
+      "KM-P05",
+      "DSR-P02",
+      "E: A selected available expertise source opens a route to a missing constraint or interpretation that may change the frame; source feedback and its relevance must actually be obtained."
+    ],
+    [
+      "DSR-P02",
+      "KM-P05",
+      "E: A reframing delta changes the problem/topic and therefore the expertise-selection query; source availability and reliability remain independent checks."
+    ],
+    [
+      "KM-P05",
+      "DSR-P07",
+      "E: A reliable route to relevant prior designs or expertise can supply prior-knowledge comparison material, without itself deciding novelty or exhaustiveness."
+    ],
+    [
+      "DSR-P07",
+      "KM-P05",
+      "E: An identified nontrivial delta or unresolved prior-art question specifies the complementary expertise topic to route; classification does not certify the selected source."
+    ],
+    [
+      "KM-P07",
+      "DSR-P07",
+      "E: A revised diagnosis or practice supplies the candidate-change operand for contribution assessment; the receiver must compare it with existing knowledge before claiming novelty."
+    ],
+    [
+      "DSR-P07",
+      "KM-P07",
+      "E: A contribution account's prior-knowledge comparison and specific delta can expose an already-known rival explanation or focus what the practice community must test; classification alone supplies no new observation."
+    ],
+    [
+      "KM-P08",
+      "DSR-P03",
+      "C: A convergence result with explicit model assumptions supplies a bounded mechanism claim and a rival to consensus-as-correctness, while empirical method efficacy remains unestablished."
+    ],
+    [
+      "KM-P08",
+      "DSR-P06",
+      "E: A specified alternative-retention or search policy can supply an intervention component for a situated ensemble; the resulting participant and practice changes must be observed separately."
+    ],
+    [
+      "KM-P10",
+      "DSR-P07",
+      "E: Revised active guidance and its preserved history supply a candidate knowledge delta or boundary case for contribution comparison; removal alone does not establish novelty."
+    ],
+    [
+      "DSR-P07",
+      "KM-P10",
+      "E: A contribution account separates a useful routine lesson from a superseded novelty claim, helping decide what to preserve or deactivate when scholarly status affects active guidance."
+    ],
+    [
+      "KM-P11",
+      "DSR-P06",
+      "E: A specified memory-policy revision supplies the artifact/intervention component of a situated ensemble; benchmark results do not supply the human practice effects, which require separate observation."
+    ],
+    [
+      "KM-P12",
+      "DSR-P07",
+      "E: A scoped assistance effect or distinct learning hypothesis supplies the receiver-benefit and candidate-change operands for contribution assessment; comparative prior knowledge remains necessary."
+    ],
+    [
+      "DSR-P07",
+      "KM-P12",
+      "E: A contribution account that distinguishes durable receiving skill from temporary speed identifies which learning hypothesis needs assessment; it provides no learning-effect evidence by itself."
+    ]
+  ]
+}

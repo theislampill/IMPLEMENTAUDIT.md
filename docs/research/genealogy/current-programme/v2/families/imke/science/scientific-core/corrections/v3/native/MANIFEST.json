@@ -1,0 +1,185 @@
+{
+  "schema": "IMKE-S-v3-integrated-author-evidence-manifest",
+  "role": "AUTHOR_SCIENTIFIC_EVIDENCE_NOT_TERMINAL_QUALIFICATION",
+  "source_checkpoint_manifest": {
+    "schema": "IMKE-S-v3-native-lane-manifest-1",
+    "role": "Author correction working handoff for integrated successor; not independent qualification",
+    "generated_at_utc": "2026-12-07T07:03:59.944198+00:00",
+    "subject": "IMKE-S-v3-native-receiving",
+    "files": [
+      {
+        "path": "AUTHOR-CHECK.json",
+        "bytes": 1959,
+        "sha256": "c35bae82832516179ed24d61a101c88a8f6609751ba0541d80d4374f02c0e527"
+      },
+      {
+        "path": "DIRECTIONAL-DISPOSITIONS.json",
+        "bytes": 1954888,
+        "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+      },
+      {
+        "path": "INPUTS.json",
+        "bytes": 1564983,
+        "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d"
+      },
+      {
+        "path": "PREPARATION-CMP05-CORRECTION.json",
+        "bytes": 2381,
+        "sha256": "70ec2a2ba4fd420bfa818e8582eecc230ba5ef6908ed5486bc7253302fcb8465"
+      },
+      {
+        "path": "PROPAGATION.json",
+        "bytes": 6548,
+        "sha256": "9c57af6710076c786443d1962f4e2b3b4e01f9d41a725f2d2505292e13de6697"
+      },
+      {
+        "path": "REPORT.md",
+        "bytes": 20859,
+        "sha256": "5a70944ec17ba9b82a8838edd15003c0f705df6ef6c219ae2726cbe41ae30fac"
+      },
+      {
+        "path": "RESULTS.json",
+        "bytes": 342583,
+        "sha256": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a"
+      },
+      {
+        "path": "ROOT-OPPOSITE-RECEIPTS.json",
+        "bytes": 39779,
+        "sha256": "b61ea19081fb9b2bcb7a336f902656aeb3ecf3f2bc523570e2494443f2643bcf"
+      },
+      {
+        "path": "SOURCE-FRONTIER.md",
+        "bytes": 23227,
+        "sha256": "ec3663c166373c72a67573baed8b2cd9f81560dce70737ccaff30c51116f4eae"
+      },
+      {
+        "path": "build_dispositions.py",
+        "bytes": 31430,
+        "sha256": "f38bafc01941c966379f3acd51e39be36781ba9323e6af223cc9ae7107d60fc1"
+      },
+      {
+        "path": "build_inputs.py",
+        "bytes": 5228,
+        "sha256": "24189660aed715f00a61bf6f52202b39a64c708052395bcb237b2a460a146f6e"
+      },
+      {
+        "path": "emit_integration.py",
+        "bytes": 4233,
+        "sha256": "7ee5e0fe4fa59c38aa0f667735568fc6a5c15fd42ee792767319ca5d89c91dd8"
+      },
+      {
+        "path": "integration-overlay.json",
+        "bytes": 153397,
+        "sha256": "d01f085a9de793d629b95d6f2e744f63789cb6c2797bcdee20bde4191b46fc6a"
+      },
+      {
+        "path": "new-contracts.json",
+        "bytes": 451150,
+        "sha256": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0"
+      },
+      {
+        "path": "new-material-blocks.json",
+        "bytes": 129341,
+        "sha256": "1d8cefb9872d727cdb47c38cbef6c720945eabb40a2268339255b9646c8578d4"
+      },
+      {
+        "path": "receiving.py",
+        "bytes": 17262,
+        "sha256": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3"
+      }
+    ]
+  },
+  "current_integration": "Reconciled directional status/opposite metadata; actual instruments, inputs and results preserve their source checkpoint bytes.",
+  "files": [
+    {
+      "path": "AUTHOR-CHECK.json",
+      "bytes": 1959,
+      "sha256": "c35bae82832516179ed24d61a101c88a8f6609751ba0541d80d4374f02c0e527"
+    },
+    {
+      "path": "CURRENT-READING.md",
+      "bytes": 656,
+      "sha256": "4ee497d6cfefa2a4516e1ffca7b655432d2b4fe1a797463d8678b40b7b248f1b"
+    },
+    {
+      "path": "DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 2343255,
+      "sha256": "2bd0e1163f0b01f2f63eceb088541e99e3b9dae1929cbfc054b114fd968ed973"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1564983,
+      "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d"
+    },
+    {
+      "path": "PREPARATION-CMP05-CORRECTION.json",
+      "bytes": 2381,
+      "sha256": "70ec2a2ba4fd420bfa818e8582eecc230ba5ef6908ed5486bc7253302fcb8465"
+    },
+    {
+      "path": "PROPAGATION.json",
+      "bytes": 6548,
+      "sha256": "9c57af6710076c786443d1962f4e2b3b4e01f9d41a725f2d2505292e13de6697"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 20859,
+      "sha256": "5a70944ec17ba9b82a8838edd15003c0f705df6ef6c219ae2726cbe41ae30fac"
+    },
+    {
+      "path": "RESULTS.json",
+      "bytes": 342583,
+      "sha256": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a"
+    },
+    {
+      "path": "ROOT-OPPOSITE-RECEIPTS.json",
+      "bytes": 39779,
+      "sha256": "b61ea19081fb9b2bcb7a336f902656aeb3ecf3f2bc523570e2494443f2643bcf"
+    },
+    {
+      "path": "SOURCE-FRONTIER.md",
+      "bytes": 23227,
+      "sha256": "ec3663c166373c72a67573baed8b2cd9f81560dce70737ccaff30c51116f4eae"
+    },
+    {
+      "path": "build_dispositions.py",
+      "bytes": 31430,
+      "sha256": "f38bafc01941c966379f3acd51e39be36781ba9323e6af223cc9ae7107d60fc1"
+    },
+    {
+      "path": "build_inputs.py",
+      "bytes": 5228,
+      "sha256": "24189660aed715f00a61bf6f52202b39a64c708052395bcb237b2a460a146f6e"
+    },
+    {
+      "path": "emit_integration.py",
+      "bytes": 4233,
+      "sha256": "7ee5e0fe4fa59c38aa0f667735568fc6a5c15fd42ee792767319ca5d89c91dd8"
+    },
+    {
+      "path": "integration-overlay.json",
+      "bytes": 153397,
+      "sha256": "d01f085a9de793d629b95d6f2e744f63789cb6c2797bcdee20bde4191b46fc6a"
+    },
+    {
+      "path": "new-contracts.json",
+      "bytes": 451150,
+      "sha256": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0"
+    },
+    {
+      "path": "new-material-blocks.json",
+      "bytes": 129341,
+      "sha256": "1d8cefb9872d727cdb47c38cbef6c720945eabb40a2268339255b9646c8578d4"
+    },
+    {
+      "path": "preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "bytes": 1954888,
+      "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4"
+    },
+    {
+      "path": "receiving.py",
+      "bytes": 17262,
+      "sha256": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3"
+    }
+  ]
+}

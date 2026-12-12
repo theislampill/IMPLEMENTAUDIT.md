@@ -1,0 +1,419 @@
+{
+  "research_date": "2026-12-06",
+  "evaluation_kind": "constructed finite discriminators",
+  "evidence_ceiling": "No native implementation, LLM runs, external benchmark replication, or observed user benefit",
+  "checks": {
+    "DB-CASE-01": true,
+    "DB-CASE-02": true,
+    "DB-CASE-03": true,
+    "DB-CASE-04": true,
+    "DB-CASE-05": true,
+    "DB-CASE-06": true,
+    "DB-CASE-07": true,
+    "DB-CASE-08": true,
+    "DB-CASE-09": true,
+    "DB-CASE-10": true,
+    "DB-CASE-11": true,
+    "DB-CASE-12": true
+  },
+  "cases": [
+    {
+      "id": "DB-CASE-01",
+      "kind": "adverse",
+      "claim_tested": "Entity identity alone suffices for evidence joins",
+      "inputs": {
+        "observations": [
+          {
+            "subject": "component-A",
+            "context": "release-1",
+            "result": "PASS"
+          }
+        ],
+        "requirements": [
+          {
+            "subject": "component-A",
+            "context": "release-2",
+            "criterion": "test-passes"
+          }
+        ]
+      },
+      "observed": {
+        "unqualified_join_rows": 1,
+        "qualified_join_rows": 0,
+        "requested_release_verdict": "UNKNOWN"
+      },
+      "interpretation": "The stored PASS remains true as an observation about release-1. No applicable observation was supplied for release-2.",
+      "evidence_ceiling": "Finite relational counterexample; does not establish any native join is wrong."
+    },
+    {
+      "id": "DB-CASE-02",
+      "kind": "adverse",
+      "claim_tested": "Byte identity suffices for semantic identity",
+      "inputs": {
+        "payload": "{\"duration\":10}",
+        "old_unit": "milliseconds",
+        "new_unit": "seconds"
+      },
+      "observed": {
+        "old_hash": "4d6d09c6fd88797e9ac3c1c829aa0de99369e25a88604140d9b57d73f9800a0f",
+        "new_hash": "4d6d09c6fd88797e9ac3c1c829aa0de99369e25a88604140d9b57d73f9800a0f",
+        "old_seconds": 0.01,
+        "new_seconds": 10.0
+      },
+      "interpretation": "The same bytes answer different duration questions under different schemas; a schema/units dependency is necessary for this use.",
+      "evidence_ceiling": "Constructed interpretation counterexample; hashes are not attacked."
+    },
+    {
+      "id": "DB-CASE-03",
+      "kind": "constructive_and_adverse",
+      "claim_tested": "Arbitrary decomposition preserves query answers",
+      "inputs": {
+        "good_relation": [
+          [
+            "s1",
+            "p1",
+            10
+          ],
+          [
+            "s1",
+            "p2",
+            20
+          ],
+          [
+            "s2",
+            "p1",
+            10
+          ]
+        ],
+        "assumed_dependency": "part -> price",
+        "bad_relation": [
+          [
+            "a",
+            "b1",
+            "c1"
+          ],
+          [
+            "a",
+            "b2",
+            "c2"
+          ]
+        ],
+        "bad_decomposition": [
+          "AB",
+          "AC"
+        ]
+      },
+      "observed": {
+        "good_reconstructs": true,
+        "bad_spurious_tuples": [
+          [
+            "a",
+            "b1",
+            "c2"
+          ],
+          [
+            "a",
+            "b2",
+            "c1"
+          ]
+        ]
+      },
+      "interpretation": "The declared part-to-price dependency supports the first construction; the second creates associations absent from its source.",
+      "evidence_ceiling": "Finite witnesses; agreement on one instance cannot establish a schema dependency over all admissible instances."
+    },
+    {
+      "id": "DB-CASE-04",
+      "kind": "adverse_and_cheap_control",
+      "claim_tested": "A successful join preserves the intended aggregate",
+      "inputs": {
+        "expenditure": [
+          {
+            "id": "e1",
+            "value": 100
+          }
+        ],
+        "labels": [
+          {
+            "id": "e1",
+            "label": "travel"
+          },
+          {
+            "id": "e1",
+            "label": "work"
+          }
+        ]
+      },
+      "observed": {
+        "sum_after_join": 200,
+        "entity_once_total": 100
+      },
+      "interpretation": "Bag multiplicity can be appropriate for label assignments yet wrong for expenditure-once totals; compute the intended aggregate directly when labels are irrelevant.",
+      "evidence_ceiling": "Relational multiplicity witness; DISTINCT is not prescribed universally."
+    },
+    {
+      "id": "DB-CASE-05",
+      "kind": "adverse_and_constructive",
+      "claim_tested": "An incomplete observation determines a Boolean answer",
+      "inputs": {
+        "partial_record": {
+          "id": "r1",
+          "amount": null
+        },
+        "allowed_completions": [
+          0,
+          10
+        ],
+        "predicate": "amount > 5"
+      },
+      "observed": {
+        "certain_true": false,
+        "certain_false": false,
+        "possible_true": true,
+        "world_proposition_status": "UNKNOWN",
+        "asserted_negative_entailment_warrant_status": "FAIL"
+      },
+      "interpretation": "Neither truth nor falsity of amount>5 is entailed, so that proposition remains UNKNOWN. The asserted warrant that evidence entails NOT(amount>5) FAILS because a permitted true completion exists. The finite completion set is explicit, not a claim that all SQL NULLs mean this.",
+      "evidence_ceiling": "Finite possible-world calculation, distinct from SQL engine behavior."
+    },
+    {
+      "id": "DB-CASE-06",
+      "kind": "adverse_and_constructive",
+      "claim_tested": "Consistent individual snapshots and disjoint writes preserve cross-row invariants",
+      "inputs": {
+        "initial": {
+          "alice": 1,
+          "bob": 1
+        },
+        "invariant": "alice + bob >= 1",
+        "schedule": "both read initial; Alice writes own row; Bob writes own row; commit both"
+      },
+      "observed": {
+        "snapshot_final": {
+          "alice": 0,
+          "bob": 0
+        },
+        "snapshot_invariant": false,
+        "serial_final": {
+          "alice": 0,
+          "bob": 1
+        },
+        "serial_invariant": true,
+        "write_sets_disjoint": true
+      },
+      "interpretation": "This write-skew schedule violates the application invariant; sequential guarded execution preserves it in this example.",
+      "evidence_ceiling": "Analytical concurrency model, no implementation or recovery benchmark."
+    },
+    {
+      "id": "DB-CASE-07",
+      "kind": "adverse",
+      "claim_tested": "Two derivations imply two independent confirmations",
+      "inputs": {
+        "shared_base_event_probability": 0.8,
+        "displayed_derivations": [
+          "x",
+          "x"
+        ]
+      },
+      "observed": {
+        "correct_shared_event_probability": 0.8,
+        "false_independent_union": 0.96
+      },
+      "interpretation": "Boolean x OR x equals x. A provenance polynomial multiplicity or two displayed copies does not license independent-probability combination.",
+      "evidence_ceiling": "Elementary probability witness with explicit shared event; no calibrated human belief model claimed."
+    },
+    {
+      "id": "DB-CASE-08",
+      "kind": "adverse_and_constructive",
+      "claim_tested": "Current output tuple witnesses suffice for all future view maintenance",
+      "inputs": {
+        "R": [
+          "a"
+        ],
+        "S": [],
+        "query": "R EXCEPT S",
+        "existing_witnesses": "R:a",
+        "update": "insert a into S"
+      },
+      "observed": {
+        "before": [
+          "a"
+        ],
+        "after": [],
+        "witness_only_invalidation": false,
+        "predicate_relation_dependency_invalidates": true
+      },
+      "interpretation": "The output depended on the absence of an S row; predicate/relation dependencies or equivalent delta semantics can detect the insertion.",
+      "evidence_ceiling": "Finite anti-join counterexample; not a claim against every provenance system."
+    },
+    {
+      "id": "DB-CASE-09",
+      "kind": "constructive_and_cheap_control",
+      "claim_tested": "Complete local delta information can preserve exact view results",
+      "inputs": {
+        "base": [
+          [
+            "a",
+            10
+          ],
+          [
+            "a",
+            20
+          ],
+          [
+            "b",
+            40
+          ],
+          [
+            "b",
+            60
+          ],
+          [
+            "c",
+            3
+          ],
+          [
+            "c",
+            7
+          ]
+        ],
+        "update": {
+          "row": 0,
+          "old": 10,
+          "new": 15
+        },
+        "query": "SUM(value) GROUP BY group"
+      },
+      "observed": {
+        "incremental": {
+          "c": 10,
+          "b": 100,
+          "a": 35
+        },
+        "direct": {
+          "c": 10,
+          "b": 100,
+          "a": 35
+        },
+        "identical": true,
+        "incremental_group_updates": 1,
+        "direct_row_visits": 6,
+        "maintained_groups": 3
+      },
+      "interpretation": "A supplied delta and current group map avoid revisiting unrelated groups. The retained map and update protocol have real costs; one direct query needs no maintained map.",
+      "evidence_ceiling": "Operation counts in this declared toy model; no measured time, token, monetary, production benefit, or universal complexity claim."
+    },
+    {
+      "id": "DB-CASE-10",
+      "kind": "adversarial_formal_check",
+      "claim_tested": "Every subplan of every Pareto-optimal plan is Pareto-optimal under the published independent max-path model",
+      "inputs": {
+        "A": {
+          "quality": 1.0,
+          "cost": 1.0,
+          "latency": 10.0
+        },
+        "B": {
+          "quality": 1.0,
+          "cost": 1.0,
+          "latency": 5.0
+        },
+        "B_prime": {
+          "quality": 1.0,
+          "cost": 1.0,
+          "latency": 4.0
+        },
+        "common_join": {
+          "quality": 1,
+          "cost": 1,
+          "latency": 1
+        },
+        "feasible_plan_space": [
+          "join(A,B)",
+          "join(A,B_prime)"
+        ]
+      },
+      "observed": {
+        "B_dominated_by_B_prime": true,
+        "whole_plans": [
+          {
+            "quality": 1.0,
+            "cost": 3.0,
+            "latency": 11.0
+          },
+          {
+            "quality": 1.0,
+            "cost": 3.0,
+            "latency": 11.0
+          }
+        ],
+        "every_whole_plan_nondominated": true,
+        "root_strictly_improves": false
+      },
+      "interpretation": "A noncritical-path improvement is absorbed by max. A nondominated representative using B-prime still exists; safe pruning may rely on this weaker property.",
+      "evidence_ceiling": "Analytical check of Abacus Eq.(1)/Theorem3.1 under ordinary nondominance and admitted branching. No reproduction or disproof of its measured algorithmic performance; narrower intended conventions require author clarification."
+    },
+    {
+      "id": "DB-CASE-11",
+      "kind": "adverse_and_constructive",
+      "claim_tested": "A schema merge is automatically reversible",
+      "inputs": {
+        "source_states": [
+          {
+            "left": [
+              "x"
+            ],
+            "right": []
+          },
+          {
+            "left": [],
+            "right": [
+              "x"
+            ]
+          }
+        ],
+        "merge": "set union without origin"
+      },
+      "observed": {
+        "merged_states": [
+          [
+            "x"
+          ],
+          [
+            "x"
+          ]
+        ],
+        "distinct_source_states": true,
+        "equal_output_states": true,
+        "query_left_contains_x": [
+          true,
+          false
+        ]
+      },
+      "interpretation": "Value-preserving union can erase which source asserted the fact. Retaining an origin tag or limiting the future query family resolves different needs.",
+      "evidence_ceiling": "Finite information-loss witness; not a theorem that every migration needs all old data."
+    },
+    {
+      "id": "DB-CASE-12",
+      "kind": "adverse",
+      "claim_tested": "Unchanged derived result implies unchanged support",
+      "inputs": {
+        "before_values": [
+          10,
+          20
+        ],
+        "after_values": [
+          15,
+          15
+        ],
+        "query": "SUM"
+      },
+      "observed": {
+        "before_sum": 30,
+        "after_sum": 30,
+        "support_changed": true
+      },
+      "interpretation": "Refreshing a warrant/provenance record can be necessary even when the answer value is unchanged; this depends on the consumer question.",
+      "evidence_ceiling": "Finite distinction between value and support equality; no automatic demand to refresh every historical object."
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "rule": "Influence, adaptation, criticism, convergence and analogy are separate relation types."
+  },
+  "external_reference_nodes": [
+    {
+      "id": "DSR-L01",
+      "identity": "Schön, The Reflective Practitioner (1983)",
+      "access": "CITED_ANTECEDENT_NOT_READ",
+      "basis": "DSR-S04 reference14 and source argument"
+    },
+    {
+      "id": "DSR-L02",
+      "identity": "Maher, Poon and Boulanger, Formalising Design Exploration as Co-evolution (1996)",
+      "access": "CITED_ANTECEDENT_NOT_READ",
+      "basis": "DSR-S04 reference13/model"
+    },
+    {
+      "id": "DSR-L03",
+      "identity": "Bunge (1967) and Pawson–Tilley (1997)",
+      "access": "CITED_ANTECEDENTS_NOT_READ",
+      "basis": "DSR-S17's explicit formulation; not independent verification"
+    },
+    {
+      "id": "DSR-L04",
+      "identity": "Tuunanen, Winter and vom Brocke (2024), Dealing with Complexity in Design Science Research: A Methodology Using Design Echelons",
+      "access": "CITED_ANTECEDENT_NOT_READ",
+      "basis": "DSR-S20 reference21; no claim of independent appraisal"
+    }
+  ],
+  "relations": [
+    {
+      "genealogy_id": "DSR-G01",
+      "from": "DSR-S01",
+      "to": "DSR-S05",
+      "type": "DOCUMENTED_CONCEPTUAL_ADOPTION",
+      "evidence_locus": "DSR-S05 pp.253–255 and Simon reference",
+      "claim": "March–Smith explicitly uses Simon while distinguishing natural/artificial objects from natural/design research objectives.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G02",
+      "from": "DSR-S05",
+      "to": "DSR-S06",
+      "type": "DOCUMENTED_EXTENSION",
+      "evidence_locus": "DSR-S06 pp.76–78",
+      "claim": "Artifact classes and build/evaluate research frame carried into the IS guidelines.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G03",
+      "from": "DSR-S01",
+      "to": "DSR-S07",
+      "type": "DOCUMENTED_ANCESTRY_FROM_ABSTRACT_AND_SUCCESSOR",
+      "evidence_locus": "DSR-S07 abstract; DSR-S08 p.318",
+      "claim": "Walls combines Simon's artificial-science ideas with a theory-specification tradition.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G04",
+      "from": "DSR-S07",
+      "to": "DSR-S08",
+      "type": "EXPLICIT_EXTENSION_AND_CRITICISM",
+      "evidence_locus": "DSR-S08 pp.318–322",
+      "claim": "Gregor–Jones critiques omitted components and revises the specification.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G05",
+      "from": "DSR-S08",
+      "to": "DSR-S15",
+      "type": "EXPLICIT_CRITICISM",
+      "evidence_locus": "DSR-S15 pp.505–506",
+      "claim": "Iivari disputes broad/ambiguous design-theory usage, rather than denying all theory.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G06",
+      "from": "DSR-S12",
+      "to": "DSR-S15",
+      "type": "EXPLICIT_CRITICISM",
+      "evidence_locus": "DSR-S15 pp.504–505",
+      "claim": "Nascent-design-theory terminology is directly questioned.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G07",
+      "from": "DSR-S06",
+      "to": "DSR-S09",
+      "type": "EXPLICIT_SYNTHESIS_INPUT",
+      "evidence_locus": "DSR-S09 manuscript pp.11–14",
+      "claim": "Hevner is one of several inputs to DSRM, not its sole ancestor.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G08",
+      "from": "DSR-S06",
+      "to": "DSR-S10",
+      "type": "CRITICAL_ADAPTATION_WITH_OVERLAP",
+      "evidence_locus": "DSR-S10 pp.37–42",
+      "claim": "ADR challenges stage separation and redefines the ensemble bearer; earlier context and iteration are retained in this account.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G09",
+      "from": "DSR-S10",
+      "to": "DSR-S11",
+      "type": "EXPLICIT_COMPARISON_AND_SYNTHESIS_INPUT",
+      "evidence_locus": "DSR-S11 evaluation literature/discussion",
+      "claim": "FEDS considers action-oriented evaluation among alternative strategies.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G10",
+      "from": "DSR-S11",
+      "to": "DSR-S19",
+      "type": "CONTINUING_RESEARCH_PROGRAMME",
+      "evidence_locus": "Shared authors; DSR-S19 primary abstract and indexed passages",
+      "claim": "The newer paper targets evaluation burden in the same programme; detailed derivation not claimed from inaccessible body.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G11",
+      "from": "DSR-S13",
+      "to": "DSR-S14",
+      "type": "EXPLICIT_REPLY",
+      "evidence_locus": "DSR-S14 p.87",
+      "claim": "Hevner's three-cycle commentary explicitly responds to Iivari's paradigmatic analysis.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G12",
+      "from": "DSR-S14",
+      "to": "DSR-S18",
+      "type": "DOCUMENTED_CONCEPTUAL_ADOPTION",
+      "evidence_locus": "DSR-S18 §3",
+      "claim": "Transparency framework explicitly uses design/relevance/rigor cycles.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G13",
+      "from": "DSR-S01",
+      "to": "DSR-S17",
+      "type": "EXPLICIT_INSPIRATION",
+      "evidence_locus": "DSR-S17 p.225",
+      "claim": "van Aken identifies Simon as inspiration for the explanatory/design distinction.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G14",
+      "from": "DSR-S17",
+      "to": "DSR-S08",
+      "type": "DOCUMENTED_CONCEPTUAL_ADOPTION",
+      "evidence_locus": "DSR-S08 pp.318,321",
+      "claim": "Technological-rule and contextual implementation account informs theory discussion.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G15",
+      "from": "DSR-L01",
+      "to": "DSR-S04",
+      "type": "EXPLICIT_CITATION_AND_ADOPTION",
+      "evidence_locus": "DSR-S04 §§4–5 and reference14",
+      "claim": "Dorst–Cross invokes Schön 1983 for framing and surprise; not a claimed direct citation of the 1992 article.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G16",
+      "from": "DSR-L02",
+      "to": "DSR-S04",
+      "type": "EXPLICIT_MODEL_ADOPTION",
+      "evidence_locus": "DSR-S04 §3 and reference13",
+      "claim": "Dorst–Cross applies Maher/Poon/Boulanger's co-evolution model.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G17",
+      "from": "DSR-S02",
+      "to": "DSR-S03",
+      "type": "CONCEPTUAL_CONVERGENCE_ONLY",
+      "evidence_locus": "Comparison of inspected accounts",
+      "claim": "Both make framing consequential; no direct historical influence has been demonstrated in this inquiry.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G18",
+      "from": "DSR-S03",
+      "to": "DSR-S04",
+      "type": "SAME_TRADITION_NOT_ESTABLISHED_DIRECT_EDGE",
+      "evidence_locus": "DSR-S04 actually cites Schön 1983",
+      "claim": "Reflective conversation and later protocol interpretation are compatible; exact text-to-text transmission is not inferred.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G19",
+      "from": "DSR-L03",
+      "to": "DSR-S17",
+      "type": "EXPLICIT_FOUNDATIONAL_REFERENCE",
+      "evidence_locus": "DSR-S17 pp.228,234–235",
+      "claim": "Bunge's technological rule and Pawson–Tilley's mechanism/context work inform the prescription account; originals not independently read here.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    },
+    {
+      "genealogy_id": "DSR-G20",
+      "from": "DSR-L04",
+      "to": "DSR-S20",
+      "type": "EXPLICIT_METHOD_ADAPTATION",
+      "evidence_locus": "DSR-S20 §1.1 and reference21",
+      "claim": "GeDSR adapts design echelons, without those stages supplying empirical self-design capability.",
+      "claim_limit": "Relation asserted only at this documented conceptual/textual level; no independent empirical confirmation implied."
+    }
+  ],
+  "representation_limits": [
+    "No single linear ancestry imposed on all design traditions.",
+    "Current author overlaps and shared cases are dependence, not independent corroboration.",
+    "Analogies to intelligent engineering retain their own bridge requirements."
+  ]
+}

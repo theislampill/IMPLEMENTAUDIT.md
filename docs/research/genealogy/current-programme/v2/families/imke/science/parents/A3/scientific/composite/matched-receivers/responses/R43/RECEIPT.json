@@ -1,0 +1,52 @@
+{
+  "participant_id": "R43",
+  "role": "Research participant; not reviewer or acceptor",
+  "input_path": "scientific/composite/matched-receivers/inputs/R43.json",
+  "input_sha256": "6eaee9cbe31d747f4aafc3f85626d7a04674f4fc3ae2bc26c6a39fc4f5d72f98",
+  "start_time_utc": "2026-12-06T17:04:53.220192+00:00",
+  "start_time_scope": "First recorded timestamp, immediately after reading the designated input bytes; exact task-dispatch time was not measured.",
+  "end_time_utc": "2026-12-06T17:07:22.933433+00:00",
+  "end_time_scope": "Timestamp after writing RESPONSE.json and immediately before serializing and writing this receipt.",
+  "actual_files_read_explicitly": [
+    "scientific/composite/matched-receivers/inputs/R43.json"
+  ],
+  "actual_files_written": [
+    "scientific/composite/matched-receivers/responses/R43/RESPONSE.json",
+    "scientific/composite/matched-receivers/responses/R43/RECEIPT.json"
+  ],
+  "tools_and_operations_used": [
+    {
+      "tool": "functions.exec",
+      "operation": "Orchestrated two sequential exec_command calls and printed their returned text."
+    },
+    {
+      "tool": "tools.exec_command",
+      "operation": "First call used /bin/bash with login disabled to run Python. Read the designated input once as bytes, computed SHA256 with hashlib, obtained the first UTC timestamp and Python version, and displayed the entire input."
+    },
+    {
+      "tool": "tools.exec_command",
+      "operation": "Second call used /bin/bash with login disabled and a Python heredoc. Constructed the A-H JSON response, performed arithmetic assertions and an in-memory JSON validation, created the requested output directory, wrote RESPONSE.json, obtained an end timestamp, and wrote RECEIPT.json."
+    }
+  ],
+  "calculation_tools": "Python standard library and built-in arithmetic only; no external packages or information sources.",
+  "runtime_information_obtained": {
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "shell_requested": "/bin/bash",
+    "login_shell": false
+  },
+  "unavailable_runtime_or_model_information": [
+    "No independently verified serving-model identifier, model revision, inference settings, sampling seed, token counts, or hardware details were obtained.",
+    "General platform instructions identify the assistant as GPT-6 Astra Pro; this is an instruction-supplied identity, not independent runtime model telemetry.",
+    "Implicit runtime and standard-library dependency file loads were not traced; the actual-files-read list covers explicit file reads performed as part of this task."
+  ],
+  "actual_exposure": {
+    "task_evidence": "Only the complete contents of the designated R43.json input.",
+    "instruction_context": "General system, developer and project instructions, plus the delegation message defining this bounded task, were present.",
+    "other_workspace_evidence_read": false,
+    "internet_access_used": false,
+    "oracle_or_study_protocol_read": false,
+    "other_agent_communications_or_outputs_consulted": false,
+    "feedback_or_retries": "None. The response was produced once, with arithmetic checks before writing.",
+    "boundary_type": "Instructed evidence boundary; no claim of operating-system isolation."
+  }
+}

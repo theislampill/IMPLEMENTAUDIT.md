@@ -1,0 +1,490 @@
+{
+  "id": "AR-STATUS-CLARIFICATION-01",
+  "date": "2026-12-06",
+  "role": "Targeted A1 author correction in response to fresh nonauthor bounded diagnostic; final review disposition belongs to root/adviser",
+  "scope": "Separate genuine absent triggers from successful lower-burden realizations across12property and linked status interfaces; no new research or canonical identity/mechanism change",
+  "changes": [
+    {
+      "record_id": "AR-01",
+      "field": "applicability",
+      "before": {
+        "trigger": "An isolated text loses why it existed, which transaction it participated in, and its position among related records.",
+        "nontrigger": "Keep an adequate original file plus existing catalog/transaction reference when it already identifies the record; no new graph required."
+      },
+      "after": {
+        "trigger": "A record identity, creating/receiving role, aggregation relationship or evidential-context claim is made or relied upon.",
+        "nontrigger": "No archival record-identity or contextual/evidential claim is made or relied upon in the assessed operation, as in a solely byte-level operation. Original-order/aggregation facets are untriggered only when no such relationship is part of the task; an already identified record can satisfy an active identity criterion cheaply.",
+        "adequate_low_burden_realization": "Keep an adequate original file plus existing catalog/transaction reference when it already identifies the record; no new graph required.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-02",
+      "field": "applicability",
+      "before": {
+        "trigger": "A signature, checksum or archive label is promoted into proof of content truth or adequate understanding.",
+        "nontrigger": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task."
+      },
+      "after": {
+        "trigger": "At least one authenticity, creation-reliability, integrity, semantic-usability or factual-correctness judgment is made or relied upon; select the relevant facets explicitly.",
+        "nontrigger": "Determine applicability facet by facet. External factual verification is untriggered when the sole question is what the record says and no truth claim about its referent is made. That does not deactivate authenticity, integrity or interpretation facets used to answer the historical question. Each other facet is untriggered only when its quality claim is neither made nor relied upon; the whole property is untriggered only when none is assessed.",
+        "adequate_low_burden_realization": "For studying what was recorded, retain the original error and its context; do not demand external factual confirmation irrelevant to that task.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-03",
+      "field": "applicability",
+      "before": {
+        "trigger": "Volume, duplicate information, missing perspectives and hidden selection create costly or distorted holdings.",
+        "nontrigger": "Reuse an adequate existing collection/reference and retain only a unique supplement or short appraisal rationale when a new repository adds no material evidence."
+      },
+      "after": {
+        "trigger": "A retention, selection, documentation-scope or reappraisal judgment about a record population and its purposes, uncertainty or costs is being made or assessed.",
+        "nontrigger": "No appraisal, retention/selection, documentation-scope or collection-value judgment is made or assessed. Reading a record without making such a judgment does not activate appraisal; choosing an adequate existing holding in an actual appraisal decision remains an applicable lower-burden realization.",
+        "adequate_low_burden_realization": "Reuse an adequate existing collection/reference and retain only a unique supplement or short appraisal rationale when a new repository adds no material evidence.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-04",
+      "field": "applicability",
+      "before": {
+        "trigger": "Descriptions hide authorship, overwrite earlier categories, or fabricate plausible contexts that later users treat as original evidence.",
+        "nontrigger": "An adequate exact title/identifier and a brief corrective note may suffice; a complete RiC graph is not always warranted."
+      },
+      "after": {
+        "trigger": "A descriptive assertion, name, contextual representation or revision is created, assessed or relied upon to find or interpret records.",
+        "nontrigger": "No descriptive assertion or contextual/naming representation is created, revised, assessed or relied upon in the declared operation. If no revision occurs, only the revision-specific facet is untriggered; accountability for an existing description remains active when it is used. An adequate identifier/title does not by itself deactivate the description criterion.",
+        "adequate_low_burden_realization": "An adequate exact title/identifier and a brief corrective note may suffice; a complete RiC graph is not always warranted.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-05",
+      "field": "applicability",
+      "before": {
+        "trigger": "Context becomes unrecoverable before an archive receives records; discrete departmental stages conceal ongoing dependencies.",
+        "nontrigger": "Use existing contextual records and a minimal creation note when adequate; no universal all-events logging."
+      },
+      "after": {
+        "trigger": "A creating/capturing decision or a claim about timing and cross-stage recordkeeping dependencies could affect the context available for a declared later use.",
+        "nontrigger": "The assessed operation makes no creation/capture-timing or cross-stage dependency decision or claim, and no relevant contextual loss at those stages is at issue. Existing complete context can make further capture unnecessary while still satisfying an active capture/context requirement; it is not by itself absence of the requirement.",
+        "adequate_low_burden_realization": "Use existing contextual records and a minimal creation note when adequate; no universal all-events logging.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-06",
+      "field": "applicability",
+      "before": {
+        "trigger": "Byte-perfect artifacts become undecodable or semantically ambiguous after contextual knowledge disappears.",
+        "nontrigger": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation."
+      },
+      "after": {
+        "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+        "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+        "adequate_low_burden_realization": "Where current community knowledge already suffices, no additional representation information is needed; point to maintained existing documentation.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-07",
+      "field": "applicability",
+      "before": {
+        "trigger": "Technological obsolescence makes unchanged bits unusable; conversion erases required layout, functionality or context.",
+        "nontrigger": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default."
+      },
+      "after": {
+        "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+        "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+        "adequate_low_burden_realization": "Keep a readable current source and a normal access copy when sufficient; no emulation stack by default.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-08",
+      "field": "applicability",
+      "before": {
+        "trigger": "Prior approval or success is reused after environmental change or supersession.",
+        "nontrigger": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice."
+      },
+      "after": {
+        "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+        "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+        "adequate_low_burden_realization": "When the task is solely historical, present authorization checks may be irrelevant; when current scope clearly unchanged, a short explicit comparison can suffice.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-09",
+      "field": "applicability",
+      "before": {
+        "trigger": "Economical summaries conceal conditions, contrary outcomes or meaning needed for a changed question.",
+        "nontrigger": "For 'which method was tried?', 'method A' may be sufficient even when it cannot establish humid-condition success."
+      },
+      "after": {
+        "trigger": "A summary, projection or substituted representation is proposed or assessed for preserving answers to a declared question over an admitted context domain.",
+        "nontrigger": "No projection/summary/substitution adequacy claim is made or assessed. If an identity projection or complete source is explicitly assessed as the representation, the criterion remains applicable and may be straightforwardly satisfied. A short summary that answers a narrow question is a successful scoped case, not INAPPLICABLE.",
+        "adequate_low_burden_realization": "For 'which method was tried?', 'method A' may be sufficient even when it cannot establish humid-condition success.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-10",
+      "field": "applicability",
+      "before": {
+        "trigger": "Central copying duplicates cost yet misses dependencies; distributed links decay without responsibility.",
+        "nontrigger": "Use an existing maintained copy and stable reference rather than copying an entire archive; copy only what the objective and risk justify."
+      },
+      "after": {
+        "trigger": "The declared task and horizon depend on custody, continuing access or maintenance of a record or interpretation resource, or stewardship coverage is asserted for those dependencies.",
+        "nontrigger": "There is demonstrably no ongoing custody/access/maintenance dependency within the declared task horizon and no stewardship-coverage claim is made. An already received artifact used only for an immediate operation can meet that absence condition; using an existing maintained reference for future access still activates stewardship responsibility.",
+        "adequate_low_burden_realization": "Use an existing maintained copy and stable reference rather than copying an entire archive; copy only what the objective and risk justify.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-11",
+      "field": "applicability",
+      "before": {
+        "trigger": "Evidence created about people obscures their perspectives; a single dominant narrative masquerades as complete coverage.",
+        "nontrigger": "A focused attributed correction or omission note can be enough; no universal consultation ceremony for routine neutral material."
+      },
+      "after": {
+        "trigger": "A claim about collection/description representation, omissions or relevant perspectives is made or relied upon, or a materially affected perspective/stewardship relationship needs consideration.",
+        "nontrigger": "Assess representation and participation facets separately. A participation facet is untriggered only when no affected perspective or stewardship relationship is material to the declared question; the label neutral or routine does not establish that absence. Representation/omission accountability remains active whenever a collection or description is used to support such a claim. The whole property is untriggered only when neither facet is assessed.",
+        "adequate_low_burden_realization": "A focused attributed correction or omission note can be enough; no universal consultation ceremony for routine neutral material.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "AR-12",
+      "field": "applicability",
+      "before": {
+        "trigger": "A living database or software service changes while old outputs are treated as reproducible records.",
+        "nontrigger": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service."
+      },
+      "after": {
+        "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+        "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+        "adequate_low_burden_realization": "For a question about a single issued report, preserve that report with sufficient source context rather than the whole live service.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      },
+      "cheap_alternative_preserved": true
+    },
+    {
+      "record_id": "PROFILE-AR-01",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "External factual truth or present authority is not automatically part of this question",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "No historical reconstruction from records is being undertaken. Within an active historical task, an external-factual or present-authority facet can be untriggered only if no such claim is made; the used identity, authenticity and description facets are assessed separately.",
+        "adequate_low_burden_realization": "Use an adequately identified existing record and its relevant context to answer what was recorded; factual verification beyond that historical question is a separate facet.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PROFILE-AR-02",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "Current use identical and already adequately understood can use a short existing reference",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "No earlier evidence is proposed for a present claim/use. If present reuse is assessed, a short reference and known matching scope remain an applicable case; absence of an operational-authority claim deactivates only that authority facet.",
+        "adequate_low_burden_realization": "When all required decisive conditions are known and match and the receiver understands the evidence, a short existing reference can suffice.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PROFILE-AR-03",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "Known current formats and knowledge may require no additional representation information now",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "No preservation objective or horizon is being assessed. Within an active preservation task, transformation fidelity is untriggered only if no transformation/fidelity claim exists; stewardship is untriggered only if no ongoing dependency exists within the declared horizon.",
+        "adequate_low_burden_realization": "Existing formats, knowledge and representation resources can satisfy active understanding requirements without additional metadata; existing responsible custody can satisfy active stewardship requirements.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PROFILE-AR-04",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "An already sufficient exact identifier query need not construct a knowledge graph",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "No discovery/interpretation operation creates, assesses or relies on a descriptive assertion or contextual representation. Absence of a graph or of redescription alone does not deactivate accountability for descriptions actually used.",
+        "adequate_low_burden_realization": "An adequately supported exact identifier/title and brief correction can satisfy the finding/description task without a knowledge graph.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PROFILE-AR-05",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "No retention/destruction action follows from this research record",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "No appraisal, selection, retention or documentation-scope judgment is being made or assessed. Lack of authority to execute disposal does not deactivate scientific assessment of a proposed appraisal rationale.",
+        "adequate_low_burden_realization": "An adequate existing collection can be reused, with only a material unique supplement or a concise selection rationale where the appraisal objective requires it.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PROFILE-AR-06",
+      "field": "nontrigger and facet status interface",
+      "before": {
+        "nontrigger": "A fixed static record need not preserve an entire live service",
+        "missing_semantics": "Missing required evidence yields UNKNOWN, not FAIL or successful nontrigger. INAPPLICABLE requires a documented absent trigger."
+      },
+      "after": {
+        "nontrigger": "Assess components separately: the dynamic facet is untriggered for fixed content with no generating-behavior/state question; stewardship is untriggered only with no ongoing custody/access/maintenance dependency in the declared horizon. Any record-identity claim remains separately applicable.",
+        "adequate_low_burden_realization": "A controlled captured manifestation with sufficient context can answer a bounded question without preserving the entire live service; where used, its identity and ongoing access requirements still apply.",
+        "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial.",
+        "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED."
+      }
+    },
+    {
+      "record_id": "PRED-AR-01",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A record identity, creating/receiving role, aggregation relationship or evidential-context claim is made or relied upon.",
+        "nontrigger": "No archival record-identity or contextual/evidential claim is made or relied upon in the assessed operation, as in a solely byte-level operation. Original-order/aggregation facets are untriggered only when no such relationship is part of the task; an already identified record can satisfy an active identity criterion cheaply.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-02",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "An authenticity/identity-and-essential-integrity judgment is made or relied upon for the identified record.",
+        "nontrigger": "No authenticity/identity-continuity or essential-integrity judgment is made or relied upon. An authentic record used for historical reconstruction remains an applicable successful case even when factual truth is outside the question.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-03",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "The truth of a stated proposition about its referent/domain/time is asserted or relied upon, rather than solely reporting that a record contains the proposition.",
+        "nontrigger": "The task only determines what a record says and makes no assertion of that proposition's factual truth. Missing independent evidence in an actual factual verification task is UNKNOWN, not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-04",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A retention, selection, documentation-scope or reappraisal judgment about a record population and its purposes, uncertainty or costs is being made or assessed.",
+        "nontrigger": "No appraisal, retention/selection, documentation-scope or collection-value judgment is made or assessed. Reading a record without making such a judgment does not activate appraisal; choosing an adequate existing holding in an actual appraisal decision remains an applicable lower-burden realization.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-05",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A descriptive assertion, name, contextual representation or revision is created, assessed or relied upon to find or interpret records.",
+        "nontrigger": "No descriptive assertion or contextual/naming representation is created, revised, assessed or relied upon in the declared operation. If no revision occurs, only the revision-specific facet is untriggered; accountability for an existing description remains active when it is used. An adequate identifier/title does not by itself deactivate the description criterion.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-06",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+        "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-07",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+        "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-08",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+        "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-09",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A summary, projection or substituted representation is proposed or assessed for preserving answers to a declared question over an admitted context domain.",
+        "nontrigger": "No projection/summary/substitution adequacy claim is made or assessed. If an identity projection or complete source is explicitly assessed as the representation, the criterion remains applicable and may be straightforwardly satisfied. A short summary that answers a narrow question is a successful scoped case, not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-10",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "The declared task and horizon depend on custody, continuing access or maintenance of a record or interpretation resource, or stewardship coverage is asserted for those dependencies.",
+        "nontrigger": "There is demonstrably no ongoing custody/access/maintenance dependency within the declared task horizon and no stewardship-coverage claim is made. An already received artifact used only for an immediate operation can meet that absence condition; using an existing maintained reference for future access still activates stewardship responsibility.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-11",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "A claim about collection/description representation, omissions or relevant perspectives is made or relied upon, or a materially affected perspective/stewardship relationship needs consideration.",
+        "nontrigger": "Assess representation and participation facets separately. A participation facet is untriggered only when no affected perspective or stewardship relationship is material to the declared question; the label neutral or routine does not establish that absence. Representation/omission accountability remains active whenever a collection or description is used to support such a claim. The whole property is untriggered only when neither facet is assessed.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "PRED-AR-12",
+      "field": "explicit applicability interface",
+      "before": null,
+      "after": {
+        "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+        "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "record_id": "CASE-AR-08",
+      "field": "outcome",
+      "before": "Genuine nontrigger for further contextual expansion; no universal cost-effectiveness quantified.",
+      "after": "On the stipulated premises, the existing reference and knowledge provide an adequate lower-burden realization of the applicable interpretation and stewardship requirements. Additional expansion is unnecessary; the underlying criteria are not thereby INAPPLICABLE. No empirical benefit or universal cost-effectiveness is quantified."
+    },
+    {
+      "record_id": "CONFIG-AR-02",
+      "field": "AR-11 removal/substitution scope",
+      "before": "For routine factual correction, community participation may be inapplicable; for a missing situated perspective it supplies otherwise absent context.",
+      "after": "The participation facet can be untriggered when no affected perspective or stewardship relationship is material to the question; representation/accountability facets can remain active for a routine correction. A missing situated perspective can instead supply otherwise absent context."
+    },
+    {
+      "record_id": "CONFIG-AR-03",
+      "field": "AR-12 removal/substitution scope",
+      "before": "Inapplicable for a fixed static record; necessary only where dynamic boundary matters.",
+      "after": "The dynamic facet is untriggered for a fixed static artifact only when the question does not concern generating behavior, prior data/rule state or interaction. Record identity and any transformation fidelity remain separately assessable."
+    },
+    {
+      "record_id": "ARCHIVAL-SCIENCE-REPORT",
+      "field": "typed status discussion and dynamic/transformation scope",
+      "before": "Profile-wide absent-trigger shorthand and unspecified static-record wording",
+      "after": "Facet-specific absence, active cheap realizations and explicit no-generating-behavior condition; no new source claim"
+    }
+  ],
+  "prior_file_subjects": [
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "sha256": "c1f3261ce81e656fc4c792dad71dee4ad244192bda3689647c88b678a4e576ad"
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "sha256": "3e38dad79926c89c4098e5742674dac2585476eb84bc58d1ae6cf2544b044895"
+    },
+    {
+      "path": "research/archives/CASES-AND-OBSERVATIONS.json",
+      "sha256": "2f2d075767fa25220b33fa1f419e4d79019c79926d03bb482eaacd09ce841488"
+    },
+    {
+      "path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+      "sha256": "f3eff4d524aca0d794dcc18a0944182880c4170ff30fb7877976c3aa28608fed"
+    },
+    {
+      "path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "sha256": "a45b75ef4437882d943102b782068404b3078023a56e7f93f4026744d0f2c3f8"
+    }
+  ],
+  "corrected_file_subjects": [
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "sha256": "45e43baa23070fc449809e00330040d981aa2ef79f1005c95de565b09e50fe82"
+    },
+    {
+      "path": "research/archives/TYPED-SEMANTICS.json",
+      "sha256": "1117479355bcd2eb8c3863ce7dda7a29694720ab7a82947bf3ba934924d78996"
+    },
+    {
+      "path": "research/archives/CASES-AND-OBSERVATIONS.json",
+      "sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182"
+    },
+    {
+      "path": "research/archives/RELATIONS-CONFIGURATIONS-NOVELTY.json",
+      "sha256": "9a77cdc95fdc6a169ca477f396c7b3d068ebb721a3a25da99b2009e705a24a3a"
+    },
+    {
+      "path": "research/archives/ARCHIVAL-SCIENCE-REPORT.md",
+      "sha256": "6de048125435fd551dc3b3861335149ec42cca26d268e189a987749061f47f2f"
+    }
+  ],
+  "preserved": "All 12 canonical IDs, original/evolved scientific statements, established mechanisms, source links, case premises and original cheap_alternative values are preserved. Four relation classifications—IR-03→AR-10, IR-04→AR-10, IR-09→AR-10 and IR-10→AR-10—were explicitly corrected from scoped negative to conditional material, as recorded in relation_correction_summary and RECEIVING-STATUS-CLARIFICATION.json. All other relation classifications are unchanged. Predicate signatures/criteria are unchanged; explicit applicability interfaces clarify their status interpretation.",
+  "independent_qualification": "PENDING; author correction is not independent acceptance",
+  "cross_receiving_record": "research/archives/RECEIVING-STATUS-CLARIFICATION.json",
+  "relation_correction_summary": {
+    "mechanism": "Four AR-10 partial-input routes corrected after receiving CI-04→AR-10 diagnostic correction",
+    "directions": [
+      "IR-03->AR-10",
+      "IR-04->AR-10",
+      "IR-09->AR-10",
+      "IR-10->AR-10"
+    ],
+    "prior_census": {
+      "material": 222,
+      "scoped_negative": 18,
+      "directed_slots": 240
+    },
+    "successor_census": {
+      "material": 226,
+      "scoped_negative": 14,
+      "directed_slots": 240
+    },
+    "canonical_property_ids_unchanged": true
+  },
+  "validator_update": {
+    "path": "research/archives/validate_archival.py",
+    "before_sha256": "d0acb20b48d79d4bb03848014ad2d11b879f6cfde310e75d85cc5788133a5838",
+    "after_sha256": "f38a8b50d9628673846efbf4851054502cbe162aab55a64b2288d2a8424c50a5",
+    "scope": "Regression check detects the exact prior nontrigger/cheap-alternative substitution and requires explicit facet status semantics; it does not prove natural-language applicability correctness.",
+    "added_corrupted_copy_control": "cheap_success_as_nontrigger"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/data/RELATION-BLOCKS.json",
+  "logical_schema": "IMKE-S-directional-blocks-v3",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "RELATION-BLOCKS.json.gz",
+    "bytes": 2553410,
+    "sha256": "107223216af7bfcfa7830222d49b7a0e8218e074c22a7c64f0e3d065b7e0ee8a",
+    "git_blob_sha1": "94264142c59d730d1ccf933f7ca2f7ca28dddb0f",
+    "uncompressed": {
+      "bytes": 31667515,
+      "sha256": "dad4d14caf88c4e9cc17d2034ac8c13e100a83e81f7ddb285bdb148682a65953",
+      "git_blob_sha1": "f32c56ea0435735f154bffe58b124ca78050938d"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-directional-blocks-v3"
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/blocks",
+    "count": 1436
+  },
+  "record_arrays": [
+    {
+      "array": "/blocks",
+      "count": 1436
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/data/RELATION-BLOCKS.json",
+  "restoration_guide": "../../SCIENTIFIC_DATA.md"
+}

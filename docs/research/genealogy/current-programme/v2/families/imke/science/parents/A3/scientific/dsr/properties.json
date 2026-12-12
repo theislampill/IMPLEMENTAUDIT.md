@@ -1,0 +1,2229 @@
+{
+  "metadata": {
+    "version": "DSR-1.0",
+    "date": "2026-12-06",
+    "status": "AUTHOR_CONTRIBUTION_NOT_INDEPENDENTLY_QUALIFIED",
+    "role": "A3 contributing author",
+    "canonical_population_basis": "Meaningful scoped mechanisms and materially different rejected/unresolved boundaries; no numerical quota.",
+    "population_note": "Canonical representatives preserve the 25 original candidate statements below. Boundaries remain eligible; none is silently deleted or counted as established merely because retained."
+  },
+  "semantic_contract": {
+    "predicate_values": [
+      "TRUE_WITHIN_SCOPE",
+      "FALSE_WITHIN_SCOPE",
+      "UNKNOWN",
+      "NOT_APPLICABLE"
+    ],
+    "separation": "Truth, applicability, evidence strength and action authority are separate. A complete record does not make its claim true.",
+    "authority": "All outputs are scientific descriptions/hypotheses. No normative or implementation authority follows from a source citation or positive model result.",
+    "unknown_policy": "Missing evidence is unknown; inaccessible is not refuted; no test is not a failed test.",
+    "version_policy": "All attributes, claims and evidence retain artifact/context/date identity. Changed premises trigger dependent reassessment.",
+    "evidence_classes": [
+      "PRIMARY_CONCEPTUAL_ARGUMENT",
+      "PRIMARY_EMPIRICAL_STUDY_WITH_SCOPE",
+      "PRIMARY_ABSTRACT_ONLY",
+      "ORIGINAL_ANALYTICAL_MODEL",
+      "UNPERFORMED_EMPIRICAL_PROPOSAL"
+    ]
+  },
+  "properties": [
+    {
+      "property_id": "DSR-P01",
+      "title": "Context-relative artifact fitness",
+      "status": "QUALIFIED",
+      "kind": "conditional evaluative property",
+      "branches": [
+        "DSR-B01",
+        "DSR-B03",
+        "DSR-B11"
+      ],
+      "original_statement": "A useful artifact can be identified by its improved performance.",
+      "evolved_statement": "An artifact is fit only relative to a specified purpose, affected parties, environment and outcome constraints; a measured improvement on one dimension can coexist with overall unfitness.",
+      "problem": "Construction may optimize a readily observed proxy while neglecting the intended consequence or a different stakeholder.",
+      "mechanism": "Specify the decision-relevant outcome vector and hard constraints before comparing candidate and sufficient alternative; examine externalities and the mapping from proxy to purpose. Preserve incomparable tradeoffs instead of inventing a scalar score.",
+      "failure_mechanism": "A faster or more elegant component is promoted as useful when the cost, downstream error or redistributed burden defeats the actual purpose.",
+      "bearer": "An artifact-in-use configuration at a versioned task and context, not the artifact name alone.",
+      "assumptions": [
+        "Affected outcomes can be meaningfully specified or their contestation made explicit.",
+        "Evidence refers to the relevant use configuration.",
+        "Comparator and candidate have comparable opportunities and constraints."
+      ],
+      "triggers": [
+        "Changed task, user, resource constraint or outcome.",
+        "Component improvement claimed as practical improvement."
+      ],
+      "nontriggers": [
+        "A purely formal property with no asserted usefulness.",
+        "A routine choice whose decisive outcome and equal costs are already established."
+      ],
+      "cheaper_sufficient_alternative": "A short task/criterion/comparator statement and direct outcome check can suffice; no mandatory multi-criteria apparatus.",
+      "consumes": [
+        {
+          "type": "PurposeContext",
+          "fields": [
+            "purpose",
+            "affected parties",
+            "task",
+            "environment",
+            "constraint priorities"
+          ]
+        },
+        {
+          "type": "OutcomeComparison",
+          "fields": [
+            "candidate",
+            "baseline",
+            "outcome vector",
+            "uncertainty",
+            "total cost"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "ScopedFitnessJudgment",
+          "fields": [
+            "fit/unfit/unknown/incomparable",
+            "scope",
+            "unmet constraint",
+            "residual externality"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P02 reframing",
+        "DSR-P05 evaluation design",
+        "DSR-P07 contribution",
+        "DSR-P08 selection",
+        "cross-constituent task and use studies"
+      ],
+      "costs_risks_retirement": "Elicitation and outcome measurement consume attention. Excessive criteria can paralyze choice; a dominant party can hide whose utility is being optimized. Retire a criterion when its purpose disappears, retaining why prior judgments differed.",
+      "support": [
+        {
+          "source": "DSR-S01",
+          "locator": "ch.1 pp.6–9"
+        },
+        {
+          "source": "DSR-S05",
+          "locator": "pp.253–256"
+        },
+        {
+          "source": "DSR-S06",
+          "locator": "pp.82–86"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S02",
+          "locator": "pp.158–162",
+          "effect": "A single agreed objective may not exist."
+        },
+        {
+          "source": "DSR-S17",
+          "locator": "pp.238–239",
+          "effect": "Managerial benefit and wider stakeholder benefit cannot be assumed identical."
+        }
+      ],
+      "limits_evidence_ceiling": "A defensible fitness specification is not evidence that an artifact meets it. The worked counterexamples establish non-entailment within stated models, not measured deployment performance.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A01",
+          "bearer": "use configuration",
+          "type": "structured outcome vector",
+          "domain": "Named consequences and thresholds",
+          "unit": "task-specific units",
+          "observation": "Direct task outcome measurement, with affected-party elicitation for valued thresholds",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A02",
+          "bearer": "candidate versus comparator",
+          "type": "cost vector",
+          "domain": "creation/use/error/maintenance/owner effort",
+          "unit": "time or explicitly declared resource units",
+          "observation": "Account for all measured cost components; mark omitted costs",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A03",
+          "bearer": "use configuration",
+          "type": "scope descriptor",
+          "domain": "task/population/context/version",
+          "unit": "categorical",
+          "observation": "Record the actual environment and differences from intended use",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q01",
+        "signature": "Fit(artifact_version, context, purpose, comparator, evidence)",
+        "applicability": "A concrete usefulness claim with a defined purpose and relevant comparison.",
+        "evaluator": "Check all mandatory constraints and the stated improvement/tradeoff rule using outcome evidence; return unknown when missing evidence can reverse the decision.",
+        "positive": "DSR-W01 adaptive routing meets delay and miss constraints.",
+        "adverse": "DSR-W02 faster dispatch raises total correction delay.",
+        "nontrigger": "DSR-W05 single known sufficient choice.",
+        "ceiling": "Task-specific fitness only."
+      },
+      "evaluation_dimensions": [
+        "real outcome attainment",
+        "constraint violations",
+        "stakeholder burden",
+        "total resource cost",
+        "uncertainty"
+      ],
+      "history": [
+        "DSR-C01",
+        "DSR-C02"
+      ],
+      "transfer_status": "TARGET_NEUTRAL_CONDITIONAL; no native adopter or owner identified"
+    },
+    {
+      "property_id": "DSR-P02",
+      "title": "Accountable problem–solution co-evolution",
+      "status": "QUALIFIED",
+      "kind": "constructive discovery mechanism",
+      "branches": [
+        "DSR-B02",
+        "DSR-B05"
+      ],
+      "original_statement": "Problem framing and candidate construction should be allowed to revise one another.",
+      "evolved_statement": "A concrete candidate or use consequence can reveal a missing problem distinction; revising the frame is warranted when the new evidence changes purpose or constraints, while the original objective and its failure remain visible.",
+      "problem": "An initial task description may conceal consequential structure; conversely, opportunistic goal changes can make every failed design look successful.",
+      "mechanism": "Generate a candidate, inspect its consequences, name the surprise, revise the frame and alternatives, and compare both old and revised objectives. Distinguish a newly learned premise from a post-outcome preference change.",
+      "failure_mechanism": "A new criterion is substituted without carrying forward the unsatisfied earlier need, or a fixed frame excludes a useful solution before its implications can be learned.",
+      "bearer": "A sequence of problem-frame/candidate pairs and interpretations, including participants' changing understanding.",
+      "assumptions": [
+        "Some initial problem knowledge is incomplete.",
+        "Constructive consequences are observable enough to constrain reframing.",
+        "A changed goal does not silently erase an existing obligation."
+      ],
+      "triggers": [
+        "A prototype reveals a previously hidden dependency.",
+        "Stakeholders disagree about whose task the proposed solution actually serves."
+      ],
+      "nontriggers": [
+        "Well-defined equation, exhaustive finite task or settled criterion with no new evidence.",
+        "A relabeling whose sole effect is to remove a failed test."
+      ],
+      "cheaper_sufficient_alternative": "Ask one focused clarification or inspect a counterexample before building a prototype.",
+      "consumes": [
+        {
+          "type": "Frame",
+          "fields": [
+            "need",
+            "stakeholders",
+            "assumptions",
+            "objective",
+            "scope"
+          ]
+        },
+        {
+          "type": "ConstructiveFeedback",
+          "fields": [
+            "candidate consequence",
+            "surprise",
+            "contradiction",
+            "source"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "ReframingDelta",
+          "fields": [
+            "old/new frame",
+            "evidence for change",
+            "preserved failed objective",
+            "new solution opportunity",
+            "changed discriminator"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P01 purpose revision",
+        "DSR-P05 question selection",
+        "DSR-P06 situated intervention",
+        "DSR-P08 search",
+        "visual problem representations and knowledge revision"
+      ],
+      "costs_risks_retirement": "Exploration costs and commitment drift can exceed benefit. Preserve rejected frames compactly; retire obsolete candidate work when its premise is disproved, not merely when presentation improves.",
+      "support": [
+        {
+          "source": "DSR-S03",
+          "locator": "pp.138–143"
+        },
+        {
+          "source": "DSR-S04",
+          "locator": "§§2–5"
+        },
+        {
+          "source": "DSR-S16",
+          "locator": "pp.728–731"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S02",
+          "locator": "§III",
+          "effect": "Open societal choices may remain contested, not converge."
+        },
+        {
+          "source": "DSR-S18",
+          "locator": "§4.1",
+          "effect": "Retrospective framing can become rationalization."
+        }
+      ],
+      "limits_evidence_ceiling": "Process evidence supports possible discovery through reframing. It does not establish that requiring an iterative ritual improves all designers or that every task is wicked.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A04",
+          "bearer": "frame transition",
+          "type": "structured delta",
+          "domain": "added/removed constraints and goals",
+          "unit": "categorical plus original units",
+          "observation": "Compare explicit earlier and later frames",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A05",
+          "bearer": "reframing premise",
+          "type": "evidence object",
+          "domain": "observation/argument/preference change",
+          "unit": "evidence kind",
+          "observation": "Identify what was learned and whether it existed before outcome",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A06",
+          "bearer": "old objective",
+          "type": "outcome status",
+          "domain": "met/unmet/unknown/no longer desired",
+          "unit": "categorical",
+          "observation": "Retest or retain original result separately from the revised goal",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q02",
+        "signature": "WarrantedReframe(old_frame, new_frame, feedback, residual_needs)",
+        "applicability": "A material frame change is proposed.",
+        "evaluator": "Determine whether feedback supplies a consequential new premise and whether old unsatisfied needs are honestly retained; preference changes are declared as such.",
+        "positive": "DSR-W01 heterogeneous task cases justify a routing frame.",
+        "adverse": "DSR-W06 failed accuracy target relabeled as a speed success.",
+        "nontrigger": "DSR-W05 fixed one-step transformation.",
+        "ceiling": "Rationale for a particular frame transition; no broad creativity gain."
+      },
+      "evaluation_dimensions": [
+        "new useful distinctions",
+        "retained residual need",
+        "alternative generation",
+        "rework",
+        "stakeholder understanding"
+      ],
+      "history": [
+        "DSR-C03",
+        "DSR-C04",
+        "DSR-C05"
+      ],
+      "transfer_status": "Human reflective practice to agent contexts remains a mechanism analogy requiring actual performance tests."
+    },
+    {
+      "property_id": "DSR-P03",
+      "title": "Separation of artifact, mechanism and knowledge claims",
+      "status": "QUALIFIED",
+      "kind": "epistemic constraint with diagnostic benefit",
+      "branches": [
+        "DSR-B03",
+        "DSR-B04",
+        "DSR-B09"
+      ],
+      "original_statement": "Successful construction and evaluation justify design knowledge.",
+      "evolved_statement": "Evidence can support an artifact's observed utility without identifying its causal mechanism, validating a design method, or establishing transfer of an abstract rule; each stronger claim requires a matching bearer and discriminator.",
+      "problem": "Several distinct inferences are compressed into the word success or theory.",
+      "mechanism": "Type the target claim, enumerate rival explanations, and ask what observation would differ between them. Preserve an artifact result even when explanation or generality remains unresolved.",
+      "failure_mechanism": "Outcome improvement due to training, selection, context or an incidental feature is attributed to a favored principle; a method is validated merely because one good artifact followed it.",
+      "bearer": "A claim/evidence relation over an artifact, causal model, construction method or reusable rule.",
+      "assumptions": [
+        "Claims can be separated semantically.",
+        "Observations and their collection process are identifiable.",
+        "A rival must be compatible with the actual data, not merely imaginable."
+      ],
+      "triggers": [
+        "A demonstration is promoted to method efficacy or causal theory.",
+        "The same outcome is compatible with multiple mechanisms."
+      ],
+      "nontriggers": [
+        "An existence claim supported by its fully specified construction.",
+        "No explanatory or transfer claim is made."
+      ],
+      "cheaper_sufficient_alternative": "Narrow the conclusion to observed utility instead of running a study for an unneeded causal claim.",
+      "consumes": [
+        {
+          "type": "ClaimSet",
+          "fields": [
+            "utility",
+            "mechanism",
+            "method efficacy",
+            "transfer",
+            "novelty"
+          ]
+        },
+        {
+          "type": "EvidenceAndRivals",
+          "fields": [
+            "observations",
+            "design",
+            "alternative causal accounts",
+            "scope"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "ClaimSupportMap",
+          "fields": [
+            "supported claim",
+            "unresolved rival",
+            "needed discriminator",
+            "scope ceiling"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P04 generalization",
+        "DSR-P05 study design",
+        "DSR-P07 novelty",
+        "DSR-P09 communication",
+        "DSR-P11 AI capability claims"
+      ],
+      "costs_risks_retirement": "Rival analysis costs attention and can become unbounded skepticism. Stop when the remaining distinctions cannot change the intended conclusion; retire a causal claim when its necessary mechanism is falsified while preserving useful artifact evidence.",
+      "support": [
+        {
+          "source": "DSR-S05",
+          "locator": "§§2–3"
+        },
+        {
+          "source": "DSR-S06",
+          "locator": "p.88"
+        },
+        {
+          "source": "DSR-S08",
+          "locator": "pp.320–322"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S15",
+          "locator": "pp.503–506",
+          "effect": "Scientific knowledge need not be relabeled theory to count."
+        },
+        {
+          "source": "DSR-S18",
+          "locator": "§4.2",
+          "effect": "Ancillary implementation choices can generate the observed outcome."
+        }
+      ],
+      "limits_evidence_ceiling": "This is an inference boundary and research-design device. It does not by itself choose a philosophical definition of truth or supply a causal identification method.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A07",
+          "bearer": "claim",
+          "type": "nominal type",
+          "domain": "artifact utility/mechanism/method/transfer/theory",
+          "unit": "categorical",
+          "observation": "Parse what bearer and quantifier the conclusion actually concerns",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A08",
+          "bearer": "claim/evidence pair",
+          "type": "discriminated rival set",
+          "domain": "named observationally distinguishable accounts",
+          "unit": "set",
+          "observation": "State each rival's differing prediction and compare with actual evidence",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A09",
+          "bearer": "knowledge claim",
+          "type": "scope set",
+          "domain": "observed case to proposed class",
+          "unit": "context descriptors",
+          "observation": "List observed cases and unobserved scope separately",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q03",
+        "signature": "Supports(evidence, typed_claim, rivals, scope)",
+        "applicability": "A nontrivial inference beyond raw observation.",
+        "evaluator": "Test whether the evidence would also arise under a material contrary explanation and whether observations cover the proposed scope. Unknown is retained for unresolved rivals.",
+        "positive": "DSR-W01 proves finite-model candidate feasibility only.",
+        "adverse": "DSR-W03 two causal accounts fit the same intervention observations.",
+        "nontrigger": "Reporting a measured value with no explanatory extension.",
+        "ceiling": "Support for a specified inference, not absolute certainty."
+      },
+      "evaluation_dimensions": [
+        "rival discrimination",
+        "bearer alignment",
+        "quantifier alignment",
+        "transfer boundary",
+        "method-versus-artifact distinction"
+      ],
+      "history": [
+        "DSR-C06",
+        "DSR-C07",
+        "DSR-C08"
+      ],
+      "transfer_status": "Logical distinctions generalize; whether a particular evidence set meets them is a separate inquiry."
+    },
+    {
+      "property_id": "DSR-P04",
+      "title": "Conditional design knowledge and contextual adaptation",
+      "status": "QUALIFIED",
+      "kind": "reuse and constructive adaptation mechanism",
+      "branches": [
+        "DSR-B04",
+        "DSR-B11"
+      ],
+      "original_statement": "A design principle extracted from a successful artifact can guide later constructions.",
+      "evolved_statement": "A reusable prescription connects a goal, intervention, scope, mechanism and evidence; a receiver must assess consequential differences and construct a local realization rather than assume a successful source artifact is a transferable recipe.",
+      "problem": "Copies preserve a recommendation while losing its enabling assumptions, contextual competence or blocking conditions.",
+      "mechanism": "Abstract the operative relation from the source case, retain evidence and counterexamples, compare receiver conditions, and adapt the realization while testing the proposed mechanism in the receiving task.",
+      "failure_mechanism": "Surface similarity masks a changed bottleneck, unmodifiable cause or missing skill; an abstract principle is too vague to constrain any design.",
+      "bearer": "A conditional prescription together with source evidence and a receiving construction.",
+      "assumptions": [
+        "The proposed mechanism is meaningful at the chosen abstraction.",
+        "Receiver differences relevant to operation can be identified.",
+        "Required capability and control over the intervention are available or explicitly missing."
+      ],
+      "triggers": [
+        "Reuse across tasks, organizations, technologies or actors.",
+        "A successful local result is offered as a principle for a class of cases."
+      ],
+      "nontriggers": [
+        "Exact repetition under verified identical conditions with no new transfer claim.",
+        "A one-off result whose abstraction has no useful receiver."
+      ],
+      "cheaper_sufficient_alternative": "A compact conditional example plus one changed-premise warning may outperform a full design-theory specification.",
+      "consumes": [
+        {
+          "type": "SourceDesignKnowledge",
+          "fields": [
+            "goal",
+            "intervention",
+            "mechanism",
+            "context",
+            "evidence",
+            "limits"
+          ]
+        },
+        {
+          "type": "ReceiverSituation",
+          "fields": [
+            "task differences",
+            "available skills",
+            "controllable variables",
+            "resources"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "AdaptedPrescription",
+          "fields": [
+            "local realization",
+            "retained/changed assumptions",
+            "expected effect",
+            "counterindication",
+            "test requirement"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P02 new framing",
+        "DSR-P07 exaptation",
+        "DSR-P08 recombination",
+        "DSR-P11 bounded AI adaptation",
+        "knowledge-transfer mechanisms"
+      ],
+      "costs_risks_retirement": "Abstraction, retrieval, translation and re-evaluation may cost more than solving anew. Overformalization loses tacit cues; overcontextualization prevents reuse. Narrow or retire a rule after a consequential counterexample, keeping its former valid scope.",
+      "support": [
+        {
+          "source": "DSR-S08",
+          "locator": "pp.320–322/Table 2"
+        },
+        {
+          "source": "DSR-S17",
+          "locator": "pp.227–229,232–235,238–239"
+        },
+        {
+          "source": "DSR-S10",
+          "locator": "formalization of learning"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S03",
+          "locator": "pp.138–143",
+          "effect": "Explicit descriptions do not exhaust professional competence."
+        },
+        {
+          "source": "DSR-S15",
+          "locator": "§3",
+          "effect": "A rule's label and theoretical packaging do not establish its strength."
+        }
+      ],
+      "limits_evidence_ceiling": "Conditional adaptation is an analytical reconstruction. It is not proof that transfer has occurred in human, model or autonomous-agent settings.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A10",
+          "bearer": "prescription",
+          "type": "conditional relation",
+          "domain": "goal/context/action/mechanism/outcome",
+          "unit": "typed relation",
+          "observation": "Identify causal or formal role for each condition",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A11",
+          "bearer": "source-to-receiver transfer",
+          "type": "context difference set",
+          "domain": "enabling/blocking/unknown differences",
+          "unit": "set",
+          "observation": "Inspect receiver task, capability and control relative to source",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A12",
+          "bearer": "adapted prescription",
+          "type": "evidence disposition",
+          "domain": "retained/weakened/invalidated/unexamined",
+          "unit": "categorical",
+          "observation": "Reassess source support under each changed premise",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q04",
+        "signature": "TransferSupported(rule, source_context, receiver_context, realization, evidence)",
+        "applicability": "A concrete receiving use is claimed.",
+        "evaluator": "Check enabling and blocking conditions plus realization competence; demand receiving evidence where source support does not cover the difference.",
+        "positive": "DSR-W01 retention of two case types enables useful recombination.",
+        "adverse": "DSR-W07 a high-accuracy shortcut transferred to ambiguity-sensitive cases fails.",
+        "nontrigger": "Known identical replay with no new conditions.",
+        "ceiling": "Support for stated receiving cases, not unrestricted generality."
+      },
+      "evaluation_dimensions": [
+        "appropriate adaptation",
+        "negative transfer",
+        "receiver capability",
+        "retained rationale",
+        "reuse cost"
+      ],
+      "history": [
+        "DSR-C09",
+        "DSR-C10"
+      ],
+      "transfer_status": "Cross-bearer transfer remains unproven unless its enabling mechanisms are tested."
+    },
+    {
+      "property_id": "DSR-P05",
+      "title": "Question- and risk-matched evaluation episodes",
+      "status": "QUALIFIED",
+      "kind": "study-design mechanism",
+      "branches": [
+        "DSR-B05",
+        "DSR-B06"
+      ],
+      "original_statement": "Design research should evaluate its artifact rigorously.",
+      "evolved_statement": "Choose an evaluation episode for its specific claim, criterion and uncertainty; purpose, setting and timing are distinct dimensions, and a mixture or sequence is justified by what remains unresolved rather than by a universal stage ritual.",
+      "problem": "An impressive test can answer the wrong question, compare unequal opportunities or leave the decisive contextual uncertainty untouched.",
+      "mechanism": "Identify the evaluand and decision-changing uncertainty, choose an analytical/experimental/observational/field method suited to it, and interpret the result at its actual evidential level. Revise the study as the artifact and question change.",
+      "failure_mechanism": "Ex-post testing is assumed summative; naturalistic use is assumed causally controlled; a proof over a model is treated as evidence that the external system belongs to that model.",
+      "bearer": "An evaluation episode or justified sequence applied to an explicit artifact, principle, process or deployment outcome.",
+      "assumptions": [
+        "The criterion operationalizes the intended claim.",
+        "Comparison conditions and uncertainty are declared.",
+        "Human-use claims require relevant participants/settings, not an invented user study."
+      ],
+      "triggers": [
+        "A material uncertainty can change a construction or conclusion.",
+        "Technical failure and human-use failure require different discriminators."
+      ],
+      "nontriggers": [
+        "A decisive proof or observation already resolves the scoped question.",
+        "Additional measurement cannot affect the intended decision."
+      ],
+      "cheaper_sufficient_alternative": "Use a minimal analytical counterexample or small focused observation before a costly broader study when it resolves the actual uncertainty.",
+      "consumes": [
+        {
+          "type": "EvaluationQuestion",
+          "fields": [
+            "claim",
+            "bearer",
+            "criterion",
+            "comparator",
+            "uncertainty",
+            "risk"
+          ]
+        },
+        {
+          "type": "ResourcesAndContext",
+          "fields": [
+            "setting availability",
+            "participants",
+            "cost",
+            "timing"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "EvaluationEpisode",
+          "fields": [
+            "purpose",
+            "setting",
+            "timing",
+            "instrument",
+            "comparison",
+            "result",
+            "inference boundary"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P01 fitness",
+        "DSR-P03 claim support",
+        "DSR-P04 transfer",
+        "DSR-P08 next design move",
+        "DSR-P10 allocation"
+      ],
+      "costs_risks_retirement": "Measurement, recruiting, review and delay consume resources; surrogate optimization and investigator influence can bias conclusions. Retire an episode when its question is resolved or superseded, retaining its genuine finding.",
+      "support": [
+        {
+          "source": "DSR-S11",
+          "locator": "framework, strategies, discussion and limitations"
+        },
+        {
+          "source": "DSR-S09",
+          "locator": "activities 4–5"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S10",
+          "locator": "pp.40–42",
+          "effect": "Context can co-shape the artifact during evaluation."
+        },
+        {
+          "source": "DSR-S11",
+          "locator": "limitations",
+          "effect": "Framework itself has a small validation base."
+        }
+      ],
+      "limits_evidence_ceiling": "Framework-guided choice is a defensible method proposal, not a guarantee of rigor or method efficacy. An author's constructed episode is not independent evaluation.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A13",
+          "bearer": "evaluation episode",
+          "type": "purpose",
+          "domain": "formative/summative/both with stated use",
+          "unit": "categorical",
+          "observation": "Ask how the finding will actually change design or judgment",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A14",
+          "bearer": "evaluation episode",
+          "type": "setting/timing pair",
+          "domain": "artificial/naturalistic/mixed; ex ante/ex post",
+          "unit": "categorical",
+          "observation": "Inspect actual users, problem, system and artifact stage",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A15",
+          "bearer": "evaluation comparison",
+          "type": "information/opportunity alignment",
+          "domain": "matched/differing/unknown conditions",
+          "unit": "structured comparison",
+          "observation": "Compare tasks, evidence, tools, training and allowed actions",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q05",
+        "signature": "DiscriminatingEpisode(episode, claim, criterion, alternatives)",
+        "applicability": "A proposed study is meant to distinguish material claims or candidates.",
+        "evaluator": "Check whether plausible outcomes would change the decision and whether comparison or observation supports that change; report mismatches and uncontrolled rivals.",
+        "positive": "DSR-W01 finite enumeration decides feasibility in its closed model.",
+        "adverse": "DSR-W03 uncontrolled intervention cannot choose the causal account.",
+        "nontrigger": "A second identical check with no residual uncertainty.",
+        "ceiling": "An episode's evidence ceiling, not universal methodological sufficiency."
+      },
+      "evaluation_dimensions": [
+        "question fit",
+        "instrument validity",
+        "comparison fairness",
+        "ecological correspondence",
+        "uncertainty",
+        "risk/cost"
+      ],
+      "history": [
+        "DSR-C11",
+        "DSR-C12",
+        "DSR-C13"
+      ],
+      "transfer_status": "Human, model and deployment evaluations retain separate evidence statuses."
+    },
+    {
+      "property_id": "DSR-P06",
+      "title": "Situated reciprocal shaping",
+      "status": "QUALIFIED",
+      "kind": "organizational constructive learning mechanism",
+      "branches": [
+        "DSR-B05",
+        "DSR-B11"
+      ],
+      "original_statement": "Artifacts and organizational practice can be developed together.",
+      "evolved_statement": "When use materially shapes a socio-technical intervention, artifact versions, participant actions and changing practice jointly bear the observed outcome; reciprocal adaptation can yield situated improvement and conditional lessons, without isolating an artifact's causal effect.",
+      "problem": "An artifact evaluated independently of its implementation may fail in practice; conversely, a successful ensemble may wrongly credit the software alone.",
+      "mechanism": "Interleave building, use, feedback and reflection; trace which technological and organizational changes enabled or blocked the result, and abstract only the relationships supported by that trace.",
+      "failure_mechanism": "Local compromise or researcher effort is hidden as an intrinsic artifact capability; workplace adoption is confused with scientific generality or stakeholder agreement.",
+      "bearer": "A changing artifact–participants–practice ensemble over an intervention episode.",
+      "assumptions": [
+        "Participants can shape actual use.",
+        "Intervention access and a sufficient time horizon exist.",
+        "Different stakeholders and researcher influence are observable enough to inspect."
+      ],
+      "triggers": [
+        "Artifact behavior depends on adoption, roles or organizational routines.",
+        "The intervention changes the context it purports to study."
+      ],
+      "nontriggers": [
+        "A purely technical property can be resolved independently of people.",
+        "No real intervention or participant access is available."
+      ],
+      "cheaper_sufficient_alternative": "For a bounded technical question, controlled testing may suffice; a short contextual inquiry may precede any organizational intervention.",
+      "consumes": [
+        {
+          "type": "SituatedEnsemble",
+          "fields": [
+            "artifact versions",
+            "participant roles",
+            "practice",
+            "interventions",
+            "feedback"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "SituatedLearning",
+          "fields": [
+            "joint changes",
+            "observed outcome",
+            "local explanation candidates",
+            "conditional lesson",
+            "uncontrolled influences"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P02 framing",
+        "DSR-P03 inference boundary",
+        "DSR-P04 conditional transfer",
+        "DSR-P05 naturalistic questions",
+        "knowledge-in-practice inquiry"
+      ],
+      "costs_risks_retirement": "Long engagement, coordination and participant burden; power asymmetry, observer effects and exit dependence. End or narrow intervention when added cycles no longer resolve material uncertainty or participation ceases.",
+      "support": [
+        {
+          "source": "DSR-S10",
+          "locator": "pp.40–42 and formalization"
+        },
+        {
+          "source": "DSR-S16",
+          "locator": "pp.728–731"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S06",
+          "locator": "pp.82–83",
+          "effect": "Artifact-centered research already recognizes context; approaches differ in bearer and method, not simple awareness versus ignorance."
+        },
+        {
+          "source": "DSR-S17",
+          "locator": "pp.233–239",
+          "effect": "Intervention traditions differ in aims, stakeholder commitments and generalization."
+        }
+      ],
+      "limits_evidence_ceiling": "No organizational intervention was conducted in this commission. The claim is a conditional methodological opportunity grounded in original accounts.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A16",
+          "bearer": "ensemble",
+          "type": "change trace",
+          "domain": "technology/practice/roles/context",
+          "unit": "versioned events",
+          "observation": "Observe who changed what and when",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A17",
+          "bearer": "intervention result",
+          "type": "attribution ambiguity",
+          "domain": "named competing contributors",
+          "unit": "set",
+          "observation": "Compare artifact and contextual changes against the observed result",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A18",
+          "bearer": "participation",
+          "type": "role and interest coverage",
+          "domain": "affected groups and missing voices",
+          "unit": "categorical",
+          "observation": "Inspect actual participation rather than claim universal stakeholder representation",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q06",
+        "signature": "SituatedLearningSupported(ensemble_trace, local_claim, alternative_changes)",
+        "applicability": "A real socio-technical use episode is under study.",
+        "evaluator": "Determine which joint changes and consequences are observed and whether a local lesson survives plausible alternative accounts; do not infer isolated causation.",
+        "positive": "A traced role change explains why a candidate becomes usable in a specified setting (illustrative, not performed).",
+        "adverse": "DSR-W03 training and artifact changes coincide.",
+        "nontrigger": "DSR-W01 closed mathematical model has no organization.",
+        "ceiling": "Situated interpretation, not transportable effect size."
+      },
+      "evaluation_dimensions": [
+        "local effectiveness",
+        "participation",
+        "artifact/practice change",
+        "researcher influence",
+        "generalization boundary"
+      ],
+      "history": [
+        "DSR-C14",
+        "DSR-C15"
+      ],
+      "transfer_status": "Human organizational reciprocal shaping does not automatically describe autonomous agents or stored records."
+    },
+    {
+      "property_id": "DSR-P07",
+      "title": "Knowledge-relative contribution and exaptation",
+      "status": "QUALIFIED",
+      "kind": "contribution classification and constructive search lens",
+      "branches": [
+        "DSR-B07"
+      ],
+      "original_statement": "Applying a known solution in a new setting can produce a research contribution.",
+      "evolved_statement": "A contribution is assessed against established problem and solution knowledge; a new setting matters when it creates consequential design or knowledge work. Useful routine application remains valuable without becoming research novelty by relabeling.",
+      "problem": "Novelty is asserted relative to the designer's ignorance, a new product name or a cosmetic context change.",
+      "mechanism": "Compare the problem and candidate mechanism with prior knowledge, identify the nontrivial delta, and articulate what future construction or understanding changes because of it. Treat exaptation as a question to investigate rather than a reward label.",
+      "failure_mechanism": "A standard technique is presented as invention; a changed environment is treated as automatically important; local effectiveness is confused with scientific originality.",
+      "bearer": "A proposed contribution in relation to an explicitly searched problem/solution knowledge base.",
+      "assumptions": [
+        "Relevant prior art can be searched proportionately.",
+        "A material delta can be stated independently of branding.",
+        "Contribution and utility criteria are not conflated."
+      ],
+      "triggers": [
+        "Known principles are recombined or moved to a materially changed use.",
+        "A research novelty or new design-knowledge claim is proposed."
+      ],
+      "nontriggers": [
+        "A routine useful implementation with no novelty claim.",
+        "An author is merely unfamiliar with an established technique."
+      ],
+      "cheaper_sufficient_alternative": "Describe a result as an application or conditional improvement when broader originality is unnecessary.",
+      "consumes": [
+        {
+          "type": "PriorKnowledgeComparison",
+          "fields": [
+            "known problem",
+            "known solution",
+            "search boundary",
+            "candidate change",
+            "unresolved prior art"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "ContributionAccount",
+          "fields": [
+            "type",
+            "nontrivial delta",
+            "receiver benefit",
+            "prior-art limit",
+            "novelty status"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P08 alternative search",
+        "DSR-P04 reusable principle",
+        "DSR-P09 communication",
+        "composite novelty analysis"
+      ],
+      "costs_risks_retirement": "Prior-art recovery can be expensive; prestige incentives can inflate novelty and suppress useful routine work. Reclassify when antecedent knowledge is found; preserve the useful result.",
+      "support": [
+        {
+          "source": "DSR-S12",
+          "locator": "pp.343–347"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S04",
+          "locator": "pp.7,13 manuscript",
+          "effect": "Felt originality and design quality can diverge."
+        },
+        {
+          "source": "DSR-S15",
+          "locator": "pp.504–505",
+          "effect": "A grand theory label is unnecessary to articulate a real contribution."
+        }
+      ],
+      "limits_evidence_ceiling": "Classification is an interpretive, search-bounded argument; this study establishes no world-first mechanism. The examples below are analytical constructions using known ideas.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A19",
+          "bearer": "proposed contribution",
+          "type": "knowledge maturity",
+          "domain": "known/partly known/unknown with evidence",
+          "unit": "categorical",
+          "observation": "Inspect literature and actual baseline practice, not designer familiarity",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A20",
+          "bearer": "candidate versus prior art",
+          "type": "material delta",
+          "domain": "changed constraint/mechanism/outcome/knowledge",
+          "unit": "structured difference",
+          "observation": "Show why the delta changes a construction or inference",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A21",
+          "bearer": "prior-art claim",
+          "type": "search scope",
+          "domain": "queries/sources/date/access bounds",
+          "unit": "text and date",
+          "observation": "Use actual search log and state inaccessible relevant work",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q07",
+        "signature": "ContributionPositioned(candidate, prior_knowledge, material_delta, search_scope)",
+        "applicability": "A research contribution is asserted.",
+        "evaluator": "Check the claimed novelty against inspected antecedents and the consequence of the change. Return unresolved when inaccessible prior art could defeat it.",
+        "positive": "DSR-W01 is a useful recombination in the model, explicitly no world-first claim.",
+        "adverse": "A renamed standard rule with unchanged conditions has no demonstrated new scientific content.",
+        "nontrigger": "An ordinary delivery evaluated only for its usefulness.",
+        "ceiling": "Search-bounded contribution positioning."
+      },
+      "evaluation_dimensions": [
+        "prior-art fidelity",
+        "nontriviality",
+        "new useful knowledge",
+        "utility separately",
+        "novelty uncertainty"
+      ],
+      "history": [
+        "DSR-C16",
+        "DSR-C17"
+      ],
+      "transfer_status": "No new-to-native-target opportunity or implementation novelty is asserted."
+    },
+    {
+      "property_id": "DSR-P08",
+      "title": "Bounded constructive search and recombination",
+      "status": "QUALIFIED",
+      "kind": "constructive mechanism",
+      "branches": [
+        "DSR-B01",
+        "DSR-B08"
+      ],
+      "original_statement": "Generate and test alternatives to discover a better artifact.",
+      "evolved_statement": "Search can improve a design by combining known mechanisms under explicit constraints and using failure to alter the candidate space; stop at a justified sufficient solution when additional expected gain does not warrant its resource burden.",
+      "problem": "A favored first design constrains inquiry, or endless elaboration consumes more value than it creates.",
+      "mechanism": "Expose at least the consequential competing construction, test constraints, reuse compatible partial solutions and let failed comparisons direct the next change. Distinguish feasibility, improvement and global optimality.",
+      "failure_mechanism": "Two individually useful mechanisms interfere when combined; additional search only improves an irrelevant proxy; best-among-tried is called globally optimal.",
+      "bearer": "A resource-bounded candidate-generation and selection process over an explicit feasible space.",
+      "assumptions": [
+        "Partial mechanisms have compatible interfaces or can be adapted.",
+        "Evaluation feedback distinguishes relevant alternatives.",
+        "Search and realization costs are included."
+      ],
+      "triggers": [
+        "The existing solution is inadequate or there is a plausible gain worth its total cost.",
+        "A changed constraint permits a new configuration."
+      ],
+      "nontriggers": [
+        "The sufficient solution is established and no valuable unresolved alternative remains.",
+        "Optimization is cheaply exact; heuristic satisficing offers no advantage."
+      ],
+      "cheaper_sufficient_alternative": "Use the established mechanism directly, or an exact small enumeration, before adding a general search method.",
+      "consumes": [
+        {
+          "type": "ConstructionSpace",
+          "fields": [
+            "available principles",
+            "interfaces",
+            "constraints",
+            "known alternatives"
+          ]
+        },
+        {
+          "type": "SearchFeedback",
+          "fields": [
+            "failure",
+            "comparison",
+            "remaining uncertainty",
+            "budget"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "CandidateConstruction",
+          "fields": [
+            "configuration",
+            "feasibility",
+            "tradeoff",
+            "failed variants",
+            "stopping rationale"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P01 fitness",
+        "DSR-P02 discovery",
+        "DSR-P04 new conditional knowledge",
+        "DSR-P05 evaluation",
+        "composite constructive opportunities"
+      ],
+      "costs_risks_retirement": "Generation, testing and integration costs; combinatorial explosion and favorite-design fixation. Retire branches with a decisive violated constraint or dominated outcome; reopen after the constraint or resource model changes.",
+      "support": [
+        {
+          "source": "DSR-S01",
+          "locator": "ch.5 pp.116–120"
+        },
+        {
+          "source": "DSR-S06",
+          "locator": "pp.88–90"
+        },
+        {
+          "source": "DSR-S04",
+          "locator": "§§3–5"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S02",
+          "locator": "pp.161–162",
+          "effect": "Problem formulation itself may be unsettled."
+        },
+        {
+          "source": "DSR-S09",
+          "locator": "activity 5",
+          "effect": "Iteration feasibility depends on venue and resource constraints."
+        }
+      ],
+      "limits_evidence_ceiling": "A finite constructed model can establish an available combination and its model-relative advantage. It cannot demonstrate broad design competence or guaranteed discovery.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A22",
+          "bearer": "search space",
+          "type": "candidate/constraint set",
+          "domain": "explicit finite set or declared heuristic scope",
+          "unit": "set",
+          "observation": "List actual evaluated and unevaluated alternatives",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A23",
+          "bearer": "search process",
+          "type": "incremental cost/gain",
+          "domain": "nonnegative resource cost and criterion change",
+          "unit": "declared units",
+          "observation": "Record marginal gains and exploration expense",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A24",
+          "bearer": "solution",
+          "type": "optimality status",
+          "domain": "feasible/best observed/proven optimum/unknown",
+          "unit": "categorical",
+          "observation": "Require exhaustive or mathematical argument before optimum label",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q08",
+        "signature": "ConstructiveGain(candidate, baseline, constraints, total_cost, search_scope)",
+        "applicability": "A candidate is proposed as a useful improvement.",
+        "evaluator": "Check feasibility and outcome improvement including realization/search cost against the baseline under equal task information.",
+        "positive": "DSR-W01 routing combines cheap and careful handling to meet two constraints.",
+        "adverse": "DSR-W05 setup overhead dominates savings for a small workload.",
+        "nontrigger": "A direct fixed transformation already meets all needs.",
+        "ceiling": "Declared candidate space and model only."
+      },
+      "evaluation_dimensions": [
+        "new feasible solution",
+        "outcome gain",
+        "compatibility",
+        "total cost",
+        "search termination justification"
+      ],
+      "history": [
+        "DSR-C18",
+        "DSR-C19"
+      ],
+      "transfer_status": "No autonomous search or engineering competence was measured."
+    },
+    {
+      "property_id": "DSR-P09",
+      "title": "Proportionate rationale transparency",
+      "status": "QUALIFIED",
+      "kind": "reconstructibility mechanism",
+      "branches": [
+        "DSR-B09"
+      ],
+      "original_statement": "Transparent reporting makes design research trustworthy and reusable.",
+      "evolved_statement": "Recoverable choices, assumptions, versions, alternatives and evidence let a receiver inspect why a claim was made and locate a changed premise; transparency can reveal defects but does not establish truth, neutrality or practical reuse.",
+      "problem": "Polished retrospective narratives hide unsuccessful candidates, omitted criteria or causal ambiguity.",
+      "mechanism": "Retain consequential rationale at the time it is available; distinguish contemporaneous records from later reconstruction, link claims to evidence and preserve material uncertainty. Scale detail to the receiving question.",
+      "failure_mechanism": "A complete-looking document legitimizes unsupported conclusions; a mandatory exhaustive capture ritual produces overload and conceals decisive evidence.",
+      "bearer": "A claim's reconstructible argument and provenance, not a document count.",
+      "assumptions": [
+        "The recorded history is accurate.",
+        "Receiver can understand the represented distinctions.",
+        "Confidentiality, access and intellectual effort limits are not falsely represented as full transparency."
+      ],
+      "triggers": [
+        "Another person must reassess or reuse a design claim.",
+        "A revised premise could invalidate a downstream conclusion."
+      ],
+      "nontriggers": [
+        "A transient obvious operation with no meaningful future inference.",
+        "Additional narrative adds no ability to inspect a consequential choice."
+      ],
+      "cheaper_sufficient_alternative": "A concise rationale with direct evidence and one countercondition may suffice; reuse ordinary working artifacts.",
+      "consumes": [
+        {
+          "type": "ActualResearchTrace",
+          "fields": [
+            "choices",
+            "versions",
+            "evidence",
+            "failures",
+            "access limits",
+            "retrospective reconstructions"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "ReconstructibleRationale",
+          "fields": [
+            "claim-to-evidence links",
+            "assumption history",
+            "unknowns",
+            "receiver questions",
+            "access boundary"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P02 accountable reframing",
+        "DSR-P03 support assessment",
+        "DSR-P04 conditional reuse",
+        "DSR-P07 contribution",
+        "later scientific receiving"
+      ],
+      "costs_risks_retirement": "Capture, retrieval and review cost; privacy/IP constraints; false confidence and jargon. Retire redundant representations while retaining the shortest sufficient history and material adverse findings.",
+      "support": [
+        {
+          "source": "DSR-S18",
+          "locator": "§§3–4 and conclusion"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S09",
+          "locator": "multiple entry points",
+          "effect": "Retrospective scientific analysis can be legitimate; fabrication of original intent is the fault, not chronology alone."
+        },
+        {
+          "source": "DSR-S15",
+          "locator": "pp.503–505",
+          "effect": "Ritual terminology can obscure the actual contribution."
+        }
+      ],
+      "limits_evidence_ceiling": "Reconstructibility supports inspection; it does not certify a claim's validity or eliminate dependence between authors and evaluators. The transparency commentary does not establish a measured causal benefit.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A25",
+          "bearer": "rationale",
+          "type": "temporal provenance",
+          "domain": "contemporaneous/reconstructed/unknown",
+          "unit": "categorical",
+          "observation": "Inspect dated working evidence and acknowledge reconstructed reasoning",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A26",
+          "bearer": "claim",
+          "type": "receiving traceability",
+          "domain": "specific premise/source/alternative/limit links",
+          "unit": "typed links",
+          "observation": "Attempt to reconstruct the actual inference, not merely open a file",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A27",
+          "bearer": "rationale",
+          "type": "burden and access",
+          "domain": "capture/review effort and access restrictions",
+          "unit": "time plus access status",
+          "observation": "Measure when possible; otherwise declare cost unknown",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q09",
+        "signature": "Reconstructible(claim, trace, receiver_question)",
+        "applicability": "A concrete reassessment or reuse operation is intended.",
+        "evaluator": "Try to recover the claim's scope, consequential premises and evidence, including what remains unavailable; this is a receiving task, not a record-completeness score.",
+        "positive": "DSR-W06 an old unmet accuracy target remains visible after reframing.",
+        "adverse": "A fully documented experiment with a confounded comparator still cannot identify a cause.",
+        "nontrigger": "A self-evident transient arithmetic step with no material handoff.",
+        "ceiling": "Trace-based inspectability only."
+      },
+      "evaluation_dimensions": [
+        "recoverable reasoning",
+        "missing premise detection",
+        "accurate chronology",
+        "review effort",
+        "accessibility"
+      ],
+      "history": [
+        "DSR-C20",
+        "DSR-C21"
+      ],
+      "transfer_status": "A receiving capability still requires an actual receiver test; no cold-successor trial was performed here."
+    },
+    {
+      "property_id": "DSR-P10",
+      "title": "Evaluation economy by consequential uncertainty",
+      "status": "QUALIFIED_ANALYTICAL; CURRENT_METHOD_EFFICACY_UNRESOLVED",
+      "kind": "resource-allocation mechanism",
+      "branches": [
+        "DSR-B06",
+        "DSR-B08",
+        "DSR-B10"
+      ],
+      "original_statement": "Evaluation should be efficient without losing rigor.",
+      "evolved_statement": "Prioritize inquiry that can change a consequential design decision, preserve mandatory constraints, and stop or narrow studies whose additional information cannot justify their cost; the efficiency of a named evaluation methodology still requires comparative evidence.",
+      "problem": "Evaluation grows until it prevents timely useful construction, or apparent efficiency merely omits the difficult uncertainty.",
+      "mechanism": "Map unresolved questions to decision consequences, consider a cheaper discriminator, account for study and delay cost, and preserve explicit re-entry triggers for deferred questions. Cost reduction counts only at unchanged required inferential adequacy.",
+      "failure_mechanism": "Low-cost proxies replace outcomes, convenient criteria are called sufficient, or a saved study cost creates a larger unmeasured error cost.",
+      "bearer": "A portfolio of possible evaluation activities for one decision, with its residual uncertainty and resource budget.",
+      "assumptions": [
+        "The decision and minimum evidential need are explicit.",
+        "Relative study cost and consequence can be at least bounded.",
+        "Deferring a question does not silently assert its favorable answer."
+      ],
+      "triggers": [
+        "Multiple possible studies compete for limited effort.",
+        "A cheaper study can resolve the decisive uncertainty."
+      ],
+      "nontriggers": [
+        "A required unresolved uncertainty can reverse an important decision.",
+        "Every candidate study cost/consequence is unknown; do not fabricate precision."
+      ],
+      "cheaper_sufficient_alternative": "One discriminating model check or targeted observation; use the existing adequate artifact when refinement does not repay its burden.",
+      "consumes": [
+        {
+          "type": "InquiryPortfolio",
+          "fields": [
+            "questions",
+            "decision effects",
+            "study options",
+            "cost bounds",
+            "mandatory constraints",
+            "existing evidence"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "PrioritizedInquiry",
+          "fields": [
+            "chosen study",
+            "omitted study",
+            "sufficiency argument",
+            "residual unknown",
+            "re-entry trigger"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P05 episode selection",
+        "DSR-P08 stopping",
+        "DSR-P09 proportionate records",
+        "composite investigation cost analysis"
+      ],
+      "costs_risks_retirement": "Estimating value of information can itself be costly or falsely precise. Use qualitative dominance when enough; revise a deferred question when stakes, context or feasible methods change.",
+      "support": [
+        {
+          "source": "DSR-S01",
+          "locator": "ch.5 satisfactory action"
+        },
+        {
+          "source": "DSR-S11",
+          "locator": "strategy selection and limitations"
+        },
+        {
+          "source": "DSR-S19",
+          "locator": "primary abstract and indexed passages"
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S18",
+          "locator": "risks/costs and future empirical inquiry",
+          "effect": "More process can increase burden without proved benefit."
+        }
+      ],
+      "limits_evidence_ceiling": "MEDS detailed methods/results were inaccessible. This report retains its economic problem as material but asserts no measured MEDS advantage. Analytical examples establish only scenario-specific cost comparisons.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A28",
+          "bearer": "study option",
+          "type": "cost bound",
+          "domain": "creation/execution/interpretation/delay",
+          "unit": "declared resource units",
+          "observation": "Estimate intervals or record actual effort; retain unmeasured components",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A29",
+          "bearer": "uncertainty",
+          "type": "decision consequence",
+          "domain": "can reverse/can refine/cannot change/unknown",
+          "unit": "categorical",
+          "observation": "Construct alternatives consistent with current evidence and compare decisions",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A30",
+          "bearer": "deferred inquiry",
+          "type": "re-entry condition",
+          "domain": "specific changed premise or stake",
+          "unit": "logical condition",
+          "observation": "Name the observation that would invalidate stopping",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q10",
+        "signature": "EconomicallySufficient(inquiry, decision, constraints, alternatives, cost_bounds)",
+        "applicability": "A bounded decision with competing inquiry options.",
+        "evaluator": "Reject a cheaper option if it leaves a required decision-changing uncertainty; otherwise compare its cost with the extra consequence resolved by more study.",
+        "positive": "DSR-W01 arithmetic resolves a finite feasibility question without participants.",
+        "adverse": "DSR-W02 measuring dispatch time alone omits correction loss.",
+        "nontrigger": "The only unresolved required criterion is unsupported.",
+        "ceiling": "Model or bounded decision adequacy; no universal optimal allocation."
+      },
+      "evaluation_dimensions": [
+        "decision-changing information",
+        "study burden",
+        "residual risk",
+        "timeliness",
+        "comparative adequacy"
+      ],
+      "history": [
+        "DSR-C22",
+        "DSR-C23"
+      ],
+      "transfer_status": "Research-only economical inquiry option; no standing native management layer proposed."
+    },
+    {
+      "property_id": "DSR-P11",
+      "title": "Bounded AI-assisted or self-design hypothesis",
+      "status": "UNRESOLVED_MECHANISM; OVERCLAIM_REJECTED",
+      "kind": "frontier hypothesis and evidence boundary",
+      "branches": [
+        "DSR-B10"
+      ],
+      "original_statement": "A staged design framework enables autonomous, ethically aligned self-improvement.",
+      "evolved_statement": "An AI generator may propose candidate changes inside independently specified constraints, but improvement, explanation fidelity and constraint preservation require actual discriminating evidence; a conceptual stage description cannot supply those capabilities.",
+      "problem": "Methodological vocabulary, self-reports or an illustrative lifecycle are promoted into evidence of autonomous competence.",
+      "mechanism": "Research hypothesis: separate candidate generation from criteria and evaluation, retain versions, test altered-premise and failure cases, and permit rejection of candidate changes. Whether this improves construction economically remains untested here.",
+      "failure_mechanism": "Generator and evaluator share the same misconception; the candidate changes its own criterion; a plausible explanation is mistaken for a faithful causal account.",
+      "bearer": "An actual versioned generator–candidate–evaluator arrangement in a bounded task, not AI systems generally.",
+      "assumptions": [
+        "External task success can be observed.",
+        "Evaluation is not defined by the generated answer.",
+        "Constraints and permitted actions remain fixed enough for comparison."
+      ],
+      "triggers": [
+        "A concrete AI-generated design change can be compared with a sufficient baseline.",
+        "A self-improvement or independent ethical-reasoning claim is made."
+      ],
+      "nontriggers": [
+        "No implemented artifact or actual trial exists.",
+        "The task is cheaper with a deterministic established procedure."
+      ],
+      "cheaper_sufficient_alternative": "Human-guided or deterministic construction with a direct check, or keep the current adequate solution.",
+      "consumes": [
+        {
+          "type": "BoundedDesignTrial",
+          "fields": [
+            "generator version",
+            "task",
+            "baseline",
+            "candidate",
+            "external criteria",
+            "actual observations"
+          ]
+        }
+      ],
+      "produces": [
+        {
+          "type": "CandidateAssessment",
+          "fields": [
+            "measured change",
+            "constraint failures",
+            "evaluator dependence",
+            "unresolved generality",
+            "reject/retain decision"
+          ]
+        }
+      ],
+      "receivers": [
+        "DSR-P03 claim typing",
+        "DSR-P05 actual trial design",
+        "DSR-P08 alternative generation",
+        "future research only"
+      ],
+      "costs_risks_retirement": "Generation/evaluation cost, error correlation, regression and contextual drift. Retire a changed artifact after counterevidence under the declared criteria; do not presume a rollback mechanism exists merely because it is described.",
+      "support": [
+        {
+          "source": "DSR-S20",
+          "locator": "§1/§1.1 method scope and illustrative walkthrough",
+          "role": "Proposal exists; not empirical capability evidence."
+        }
+      ],
+      "contrary": [
+        {
+          "source": "DSR-S20",
+          "locator": "§5/data availability",
+          "effect": "No generated/analyzed datasets; ambitious assurances exceed the demonstrated scope."
+        },
+        {
+          "source": "DSR-S03",
+          "locator": "pp.131–132",
+          "effect": "Functional achievement and resemblance to human design reasoning are distinct."
+        }
+      ],
+      "limits_evidence_ceiling": "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected.",
+      "attributes": [
+        {
+          "attribute_id": "DSR-A31",
+          "bearer": "trial",
+          "type": "independently anchored outcome",
+          "domain": "task-specific output and constraints",
+          "unit": "declared units",
+          "observation": "Use actual external observations; self-description is not the outcome",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A32",
+          "bearer": "generation/evaluation pair",
+          "type": "dependence profile",
+          "domain": "shared model/data/rubric/context/unknown",
+          "unit": "structured relation",
+          "observation": "Expose common failure sources; separate roles alone is insufficient",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        },
+        {
+          "attribute_id": "DSR-A33",
+          "bearer": "candidate change",
+          "type": "regression profile",
+          "domain": "improvement/equivalence/regression/unknown",
+          "unit": "criterion-specific",
+          "observation": "Compare old and changed versions under the same task conditions",
+          "unknown_behavior": "Unknown remains explicit; it is neither zero nor a negative finding.",
+          "currentness": "Version and context bound; re-observe when defining premises change."
+        }
+      ],
+      "predicate": {
+        "id": "DSR-Q11",
+        "signature": "BoundedImprovementObserved(generator, candidate, baseline, independent_criteria, trial)",
+        "applicability": "An actual bounded comparative trial exists.",
+        "evaluator": "Compare external outcomes and failures with unchanged criteria and comparable resources; classify unevaluated broader contexts as unknown.",
+        "positive": "A future controlled construction comparison could support a bounded effect; not observed.",
+        "adverse": "Method scaffold plus self-assurance supplies no observed improvement.",
+        "nontrigger": "Conceptual GeDSR walkthrough alone.",
+        "ceiling": "Only the actual task/version/conditions, if tested."
+      },
+      "evaluation_dimensions": [
+        "external task performance",
+        "constraint preservation",
+        "regressions",
+        "evaluator dependence",
+        "total cost"
+      ],
+      "history": [
+        "DSR-C24",
+        "DSR-C25"
+      ],
+      "transfer_status": "RESEARCH_ONLY_UNRESOLVED; no deployment or native activation authorized or claimed"
+    }
+  ],
+  "candidate_history": [
+    {
+      "candidate_id": "DSR-C01",
+      "original_statement": "Artifact performance should be assessed relative to intended purpose.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P01",
+      "reason": "Preserved with context, stakeholder and comparator semantics.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C02",
+      "original_statement": "An improved surrogate necessarily makes the artifact useful.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P01",
+      "reason": "DSR-W02 refutes implication; broader outcome boundary remains relationally eligible.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C03",
+      "original_statement": "Problem and solution development may inform one another.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P02",
+      "reason": "Retained as constructive mechanism, not universal fixed sequence.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C04",
+      "original_statement": "All problem framing must be fixed before any construction.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P02",
+      "reason": "Primary design episodes and DSR-W01 motivate conditional frame revision.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C05",
+      "original_statement": "Reframing permits calling the original failed objective a success.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P02",
+      "reason": "DSR-W06 preserves original failure and distinct new goal.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C06",
+      "original_statement": "A successful artifact can be a useful scientific result.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P03",
+      "reason": "Specify type and scope; knowledge communication still needed.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C07",
+      "original_statement": "Artifact utility proves the favored causal explanation or design method.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P03",
+      "reason": "DSR-W03 supplies observationally equivalent rivals.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C08",
+      "original_statement": "Every worthwhile DSR result must be an original theory.",
+      "disposition": "REJECTED_UNIVERSAL; TERMINOLOGY_CONTESTED",
+      "canonical_representative": "DSR-P03",
+      "reason": "Preserve Iivari versus broad-theory positions; no forced field-wide definition.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C09",
+      "original_statement": "Conditional design knowledge can guide another construction.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P04",
+      "reason": "Retained with receiver adaptation and evidence.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C10",
+      "original_statement": "A successful design principle transfers as an unchanged recipe.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P04",
+      "reason": "Changed-premise case DSR-W07 limits it.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C11",
+      "original_statement": "Evaluation can be chosen to fit a particular question and risk.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P05",
+      "reason": "Purpose, setting, timing and inference separated.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C12",
+      "original_statement": "Ex-post evaluation is necessarily summative.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P05",
+      "reason": "An implemented prototype can be evaluated to improve it.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C13",
+      "original_statement": "Following six named stages guarantees valid DSR.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P05",
+      "reason": "Method sequence cannot repair an invalid instrument or comparator.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C14",
+      "original_statement": "Artifact and practice can reciprocally change during use.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P06",
+      "reason": "Ensemble bearer retained.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C15",
+      "original_statement": "A successful organizational intervention identifies the software effect.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P06",
+      "reason": "Coincident role/training changes can explain the outcome.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C16",
+      "original_statement": "Known solutions can yield research contribution in a new context.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P07",
+      "reason": "Nontrivial delta and prior knowledge comparison required.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C17",
+      "original_statement": "Every new context makes a known technique novel research.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P07",
+      "reason": "Cosmetic changes supply no demonstrated knowledge delta.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C18",
+      "original_statement": "Recombining known mechanisms can improve feasible constructions.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P08",
+      "reason": "DSR-W01 gives a model witness, not universal gain.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C19",
+      "original_statement": "More search or an optimum claim is always superior to sufficiency.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P08",
+      "reason": "DSR-W05 cost threshold and Simon's bounded-search argument limit it.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C20",
+      "original_statement": "Inspectable rationale supports later reassessment.",
+      "disposition": "QUALIFIED",
+      "canonical_representative": "DSR-P09",
+      "reason": "Receiving operation, not record counts.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C21",
+      "original_statement": "Transparent documentation guarantees correctness and transfer.",
+      "disposition": "REJECTED_ORIGINAL_RETAINED",
+      "canonical_representative": "DSR-P09",
+      "reason": "Confounded reasoning can be fully documented.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C22",
+      "original_statement": "Prioritize consequential uncertainty and economical discriminators.",
+      "disposition": "QUALIFIED_ANALYTICAL",
+      "canonical_representative": "DSR-P10",
+      "reason": "Distinct from P05 episode validity: allocation and stopping across options.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C23",
+      "original_statement": "MEDS has established generally superior evaluation efficiency.",
+      "disposition": "UNRESOLVED; NOT_ADMITTED_AS_FACT",
+      "canonical_representative": "DSR-P10",
+      "reason": "Full methods/results inaccessible; no effect claim received.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C24",
+      "original_statement": "Stage-organized AI self-design guarantees autonomous ethical improvement.",
+      "disposition": "REJECTED_INFERENCE_RETAINED",
+      "canonical_representative": "DSR-P11",
+      "reason": "Conceptual framework cannot supply the empirical premises it calls for.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    },
+    {
+      "candidate_id": "DSR-C25",
+      "original_statement": "Bounded AI-generated construction with independent criteria might improve design.",
+      "disposition": "UNRESOLVED_AFTER_EXAMINATION",
+      "canonical_representative": "DSR-P11",
+      "reason": "Specific comparative trial and evaluator-independence evidence missing.",
+      "origin": "Investigator candidate or adversarial sufficiency probe; not a quotation or attribution that every source author asserted it.",
+      "receiving_route": "Canonical representative retains boundary/counterexample semantics; rejected implication is not an established premise."
+    }
+  ],
+  "aliases": [],
+  "exclusions": [],
+  "neutral_intake": {
+    "exports": [
+      {
+        "property_id": "DSR-P01",
+        "consumes": [
+          {
+            "type": "PurposeContext",
+            "fields": [
+              "purpose",
+              "affected parties",
+              "task",
+              "environment",
+              "constraint priorities"
+            ]
+          },
+          {
+            "type": "OutcomeComparison",
+            "fields": [
+              "candidate",
+              "baseline",
+              "outcome vector",
+              "uncertainty",
+              "total cost"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "ScopedFitnessJudgment",
+            "fields": [
+              "fit/unfit/unknown/incomparable",
+              "scope",
+              "unmet constraint",
+              "residual externality"
+            ]
+          }
+        ],
+        "limit": "A defensible fitness specification is not evidence that an artifact meets it. The worked counterexamples establish non-entailment within stated models, not measured deployment performance."
+      },
+      {
+        "property_id": "DSR-P02",
+        "consumes": [
+          {
+            "type": "Frame",
+            "fields": [
+              "need",
+              "stakeholders",
+              "assumptions",
+              "objective",
+              "scope"
+            ]
+          },
+          {
+            "type": "ConstructiveFeedback",
+            "fields": [
+              "candidate consequence",
+              "surprise",
+              "contradiction",
+              "source"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "ReframingDelta",
+            "fields": [
+              "old/new frame",
+              "evidence for change",
+              "preserved failed objective",
+              "new solution opportunity",
+              "changed discriminator"
+            ]
+          }
+        ],
+        "limit": "Process evidence supports possible discovery through reframing. It does not establish that requiring an iterative ritual improves all designers or that every task is wicked."
+      },
+      {
+        "property_id": "DSR-P03",
+        "consumes": [
+          {
+            "type": "ClaimSet",
+            "fields": [
+              "utility",
+              "mechanism",
+              "method efficacy",
+              "transfer",
+              "novelty"
+            ]
+          },
+          {
+            "type": "EvidenceAndRivals",
+            "fields": [
+              "observations",
+              "design",
+              "alternative causal accounts",
+              "scope"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "ClaimSupportMap",
+            "fields": [
+              "supported claim",
+              "unresolved rival",
+              "needed discriminator",
+              "scope ceiling"
+            ]
+          }
+        ],
+        "limit": "This is an inference boundary and research-design device. It does not by itself choose a philosophical definition of truth or supply a causal identification method."
+      },
+      {
+        "property_id": "DSR-P04",
+        "consumes": [
+          {
+            "type": "SourceDesignKnowledge",
+            "fields": [
+              "goal",
+              "intervention",
+              "mechanism",
+              "context",
+              "evidence",
+              "limits"
+            ]
+          },
+          {
+            "type": "ReceiverSituation",
+            "fields": [
+              "task differences",
+              "available skills",
+              "controllable variables",
+              "resources"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "AdaptedPrescription",
+            "fields": [
+              "local realization",
+              "retained/changed assumptions",
+              "expected effect",
+              "counterindication",
+              "test requirement"
+            ]
+          }
+        ],
+        "limit": "Conditional adaptation is an analytical reconstruction. It is not proof that transfer has occurred in human, model or autonomous-agent settings."
+      },
+      {
+        "property_id": "DSR-P05",
+        "consumes": [
+          {
+            "type": "EvaluationQuestion",
+            "fields": [
+              "claim",
+              "bearer",
+              "criterion",
+              "comparator",
+              "uncertainty",
+              "risk"
+            ]
+          },
+          {
+            "type": "ResourcesAndContext",
+            "fields": [
+              "setting availability",
+              "participants",
+              "cost",
+              "timing"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "EvaluationEpisode",
+            "fields": [
+              "purpose",
+              "setting",
+              "timing",
+              "instrument",
+              "comparison",
+              "result",
+              "inference boundary"
+            ]
+          }
+        ],
+        "limit": "Framework-guided choice is a defensible method proposal, not a guarantee of rigor or method efficacy. An author's constructed episode is not independent evaluation."
+      },
+      {
+        "property_id": "DSR-P06",
+        "consumes": [
+          {
+            "type": "SituatedEnsemble",
+            "fields": [
+              "artifact versions",
+              "participant roles",
+              "practice",
+              "interventions",
+              "feedback"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "SituatedLearning",
+            "fields": [
+              "joint changes",
+              "observed outcome",
+              "local explanation candidates",
+              "conditional lesson",
+              "uncontrolled influences"
+            ]
+          }
+        ],
+        "limit": "No organizational intervention was conducted in this commission. The claim is a conditional methodological opportunity grounded in original accounts."
+      },
+      {
+        "property_id": "DSR-P07",
+        "consumes": [
+          {
+            "type": "PriorKnowledgeComparison",
+            "fields": [
+              "known problem",
+              "known solution",
+              "search boundary",
+              "candidate change",
+              "unresolved prior art"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "ContributionAccount",
+            "fields": [
+              "type",
+              "nontrivial delta",
+              "receiver benefit",
+              "prior-art limit",
+              "novelty status"
+            ]
+          }
+        ],
+        "limit": "Classification is an interpretive, search-bounded argument; this study establishes no world-first mechanism. The examples below are analytical constructions using known ideas."
+      },
+      {
+        "property_id": "DSR-P08",
+        "consumes": [
+          {
+            "type": "ConstructionSpace",
+            "fields": [
+              "available principles",
+              "interfaces",
+              "constraints",
+              "known alternatives"
+            ]
+          },
+          {
+            "type": "SearchFeedback",
+            "fields": [
+              "failure",
+              "comparison",
+              "remaining uncertainty",
+              "budget"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "CandidateConstruction",
+            "fields": [
+              "configuration",
+              "feasibility",
+              "tradeoff",
+              "failed variants",
+              "stopping rationale"
+            ]
+          }
+        ],
+        "limit": "A finite constructed model can establish an available combination and its model-relative advantage. It cannot demonstrate broad design competence or guaranteed discovery."
+      },
+      {
+        "property_id": "DSR-P09",
+        "consumes": [
+          {
+            "type": "ActualResearchTrace",
+            "fields": [
+              "choices",
+              "versions",
+              "evidence",
+              "failures",
+              "access limits",
+              "retrospective reconstructions"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "ReconstructibleRationale",
+            "fields": [
+              "claim-to-evidence links",
+              "assumption history",
+              "unknowns",
+              "receiver questions",
+              "access boundary"
+            ]
+          }
+        ],
+        "limit": "Reconstructibility supports inspection; it does not certify a claim's validity or eliminate dependence between authors and evaluators. The transparency commentary does not establish a measured causal benefit."
+      },
+      {
+        "property_id": "DSR-P10",
+        "consumes": [
+          {
+            "type": "InquiryPortfolio",
+            "fields": [
+              "questions",
+              "decision effects",
+              "study options",
+              "cost bounds",
+              "mandatory constraints",
+              "existing evidence"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "PrioritizedInquiry",
+            "fields": [
+              "chosen study",
+              "omitted study",
+              "sufficiency argument",
+              "residual unknown",
+              "re-entry trigger"
+            ]
+          }
+        ],
+        "limit": "MEDS detailed methods/results were inaccessible. This report retains its economic problem as material but asserts no measured MEDS advantage. Analytical examples establish only scenario-specific cost comparisons."
+      },
+      {
+        "property_id": "DSR-P11",
+        "consumes": [
+          {
+            "type": "BoundedDesignTrial",
+            "fields": [
+              "generator version",
+              "task",
+              "baseline",
+              "candidate",
+              "external criteria",
+              "actual observations"
+            ]
+          }
+        ],
+        "produces": [
+          {
+            "type": "CandidateAssessment",
+            "fields": [
+              "measured change",
+              "constraint failures",
+              "evaluator dependence",
+              "unresolved generality",
+              "reject/retain decision"
+            ]
+          }
+        ],
+        "limit": "No AI-design trial was conducted here. General autonomous improvement, ethical alignment and economic superiority remain unresolved; the logical inference from named stages to those results is rejected."
+      }
+    ],
+    "native_mapping": "DEFERRED_OUTSIDE_A3; no repository owners, consumers, implementation tasks or adoption dispositions inferred."
+  }
+}

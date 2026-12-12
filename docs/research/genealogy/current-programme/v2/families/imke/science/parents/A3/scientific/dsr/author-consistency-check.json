@@ -1,0 +1,30 @@
+{
+  "status": "PASS_AT_DECLARED_MECHANICAL_SCOPE",
+  "json_files": 10,
+  "properties": 11,
+  "candidate_history": 25,
+  "sources": 20,
+  "directional_records": 264,
+  "cross_counts": {
+    "MATERIAL_RELATION": 248,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 5,
+    "UNRESOLVED_AFTER_EXAMINATION": 11
+  },
+  "checks": [
+    "JSON syntax",
+    "unique canonical/source/relationship IDs",
+    "candidate representative and history links",
+    "property source links",
+    "132 complete matrix cells",
+    "264 direction identities",
+    "reverse-pointer consistency",
+    "exact current DSR/VIS input hashes"
+  ],
+  "not_established": [
+    "source truth",
+    "scientific completeness",
+    "correctness of relation judgments",
+    "independent qualification",
+    "real-world efficacy"
+  ]
+}

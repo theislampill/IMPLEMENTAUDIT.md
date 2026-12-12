@@ -1,0 +1,91 @@
+# Information Science and Management
+
+**Account prepared 7 December 2026 from qualified A1 v2 science and the completed L1 formulation.** [Current publication receiving](../../../../../implementaudit/imke/v1/RECEIVING.md), [source status](../../SOURCE_STATUS.md) and [publication review](../../PUBLICATION_REVIEW.json) record actual delivery. Original author-time status inside the scientific edition belongs to that historical subject; it does not override the later completed scientific judgments or the current delivery record. This account is a newly identified publication preparation, not a claim of operative implementation.
+
+Information is useful when an actual receiver can find it, interpret it and use it for the question that matters. Correct stored bytes, an authentic record, a relevant passage and a usable explanation support different parts of that result. None alone proves that the conclusion is true, current or appropriate. L1 brings Database Systems, Information Retrieval and Archival Science together while preserving their different objects and standards of evidence.
+
+The constructive opportunity is equally important. A better question, a useful view, an attributed correction or a small conditional note can improve a decision without requiring a new database, ranker or archive. The [complete A1 research](science/parents/A1/A1-Information-Science-Research-Report.md) and [scientific index](science/parents/A1/README.md) preserve the developed arguments, rival approaches, instruments, adverse results and sources. The complete parent appears once in the family assembly. This explanation leads into that science; it does not replace it. [IMKE-S](IMKE-S.md) has its own composition and accepting scope.
+
+## Three traditions and their different contributions
+
+### Database Systems: specify the question and the answer
+
+A database result depends on its denotation, collection semantics, available information, constraints and relevant state. A tag join can correctly duplicate a row yet double an expenditure that was meant to be counted once. Conversely, deduplication can discard a legitimate repeated occurrence. The right operation follows from the intended unit; correctness of execution cannot choose that unit for the user.
+
+Incomplete information needs an explicit interpretation. A permitted family of completions can support different answers, leaving world truth unknown even when a proposed entailment claim is false. Absence of a row is not automatically evidence of absence. Integrity constraints, transaction guarantees, snapshots and recovery also answer different questions. A structurally consistent record can contain an incorrect assertion, and two individually valid observations may not belong to a compatible time or context.
+
+Database science also provides constructive tools: dependency-based decomposition, explicit query semantics, sufficient views, provenance and selective maintenance. Each has a promise to preserve. A decomposition needs its law and reconstruction target; an annotation needs the facet of provenance it actually means; a value-preserving transformation may lose an answer to a different query. Equality of answer values is weaker than preservation of support identity. The [Database Systems study](science/parents/A1/research/database/Database-Systems-Research.md) develops these distinctions across rival representations, normalization, incomplete information, transactions, time, integration, maintained views and contemporary semantic operators.
+
+### Information Retrieval: decide what reaches the receiver
+
+Retrieval starts with an information need, a candidate population and available actions. Topic similarity, relevance, truth, authority and current applicability are not interchangeable. A highly ranked historical result can displace a lower-ranked current adverse item. A missing hit in an insufficiently covered corpus cannot establish a negative conclusion about the world.
+
+Interaction, vocabulary changes and feedback can reveal a missing condition or a useful alternative. The next action may be a precise known-source read, a bounded scan, a targeted inquiry or a justified stop. Evaluation must follow the actual task. An accurately calculated ranking metric cannot repair biased or incomplete judgments; the retained finite case reverses the apparent ordering of two rankings when the judgment pool changes. That demonstrates a possibility, not its frequency in deployment.
+
+A numerical inquiry planner can be useful when its probabilities, consequences and costs have defensible meanings. An ordinary posterior-aware table is a serious comparator. The [retrieval study](science/parents/A1/research/retrieval/IR-REPORT.md) and [economical inquiry mechanism](science/parents/A1/research/continuation/INQUIRY-DECISION-MECHANISM.md) preserve the useful construction, its cheap alternative and its information limits. Missing model inputs remain missing; abstaining correctly does not make them known.
+
+The finite inquiry construction compares a direct read (D), a targeted inquiry (T) and stopping, including the continuation after each possible outcome. At the stipulated baseline, D followed by T only after a null outcome has modeled gain 2.12 and expected inquiry cost 0.88, versus 1.2 for T first. The complete ordinary table and recursive evaluator agree; a one-step score misses the adaptive continuation. A null can itself change the posterior when resolution depends on the hidden state. Changed costs can make direct reading or stopping sufficient, and interval uncertainty can leave the best first action unknown. These are authored finite calculations, not measured search savings.
+
+A retained current good or bad outcome changes the next branch, while a pointer alone leaves the prior unchanged. Old or omitted condition versions block a current-use inference. A short faithful note is sufficient for that construction. Known prospective activation cost is charged only when inquiry is selected; the cost of acquiring an unknown forecast is a different unresolved question. The corrected missing-input check, informative-null case and preparation-cost timing are retained in the linked study rather than hidden behind an optimizer label.
+
+### Archival Science: preserve situated, intelligible evidence
+
+An archival object belongs to an originating activity and occurrence. A draft, approved text, copy and issued result can contain identical words while having different roles. Creation reliability, authenticity, integrity, intelligibility and factual truth therefore need different evidence. Historical appraisal and description traditions also differ in purpose, institutional setting and community perspective; the science preserves their disagreements rather than proposing a universal metadata checklist.
+
+Preservation is relative to possible future questions and available interpretation. A pointer is not an access commitment. Repeating a query against a changed service is not reproduction of a previous issued result. A short attributed correction can preserve an adverse lesson without rewriting an authentic historical original. Description can improve future discovery while keeping its dependence on the originating source visible.
+
+The [Archival Science study](science/parents/A1/research/archives/ARCHIVAL-SCIENCE-REPORT.md) develops provenance and original order, appraisal, custody, contextual description, representation dependencies, preservation transformations and dynamic records. An accessible, usable explanation is part of the receiving problem; merely retaining bytes does not settle it.
+
+## Four internal constructions
+
+The [internal synthesis](science/parents/A1/research/integration/INTERNAL-SYNTHESIS.md) connects the three traditions through actual operations. Its mechanisms are conditional. It establishes neither universal three-discipline necessity nor original priority for familiar information-loss mathematics.
+
+| Construction | Useful result | Boundary that survives application |
+| --- | --- | --- |
+| **CI-01 — applicability before truncation** | In the five-item fixture, truncating to two and then filtering yields no applicable item; applicable-first selection or fixed-order refill recovers r3/r4. Refill can inspect four items where prefiltering inspects five. | Actual applicability and ranking accuracy remain separate. The corrected zero-budget case returns no items with zero refill checks; it does not prove task sufficiency or zero total effort. A known-item read can suffice. |
+| **CI-02 — question-relative preservation** | A representation is sufficient when histories it makes indistinguishable do not require different answers to the declared question. A usable interpretation route turns that relation into an available receiving possibility. | The corrected compact projection determines authorship on its actual three-history fixture. Do not restore the superseded authorship-loss claim. Determinacy, available decoding and observed receiver success remain distinct. |
+| **CI-03 — selective renewal** | A scoped screen agrees with full recomputation on answer sets across nine single-edit comparisons while requiring five recomputations. | Every edit begins from the same baseline. The result does not establish arbitrary sequential-update coverage, support equivalence, independently correct applicability or total production savings. A positive-witness-only screen misses three changes. |
+| **CI-04 — attributed discovery feedback** | A corrective description or alternate term can expose a useful route and change a later inquiry. | Reindexed descendants remain dependent on their originating source. An authored next-action change does not demonstrate live-source authenticity or field discovery gains. |
+
+For the narrow determinacy question, the condition is `P(h1) = P(h2) ⇒ f(h1) = f(h2)` over the declared histories and question. This is an established information-loss criterion, not a new compression theorem or proof that decoding is economical. The [shared semantics](science/parents/A1/research/integration/SHARED-SEMANTICS.md) keep applicable pass/fail, unknown, inapplicable and not evaluated separate. A cheap adequate method can pass; it is not automatically inapplicable.
+
+Pairwise compatibility also differs from a common joint configuration. Positive local relations can coexist with an empty joint intersection. A useful partial source may supply a question, condition or constraint without supplying the receiver's entire objective, action family or authority. The [complete relation coverage](science/parents/A1/research/integration/PAIR-COVERAGE.md) preserves both useful directions and scoped negatives with their actual reasons.
+
+## Evidence, corrections and claim ceilings
+
+The qualified population contains 42 canonical claims, 76 retained candidate histories and 97 work/version/access records. Its 630 eligible unordered pairs have 1,260 directed judgments: 1,227 conditional material directions and 33 scoped negatives in 387 semantic blocks. These are inventories of defined scientific subjects. They are neither independent experiments nor a measure of effect size or research quality. The [A1 index](science/parents/A1/README.md) supplies the source and recovery routes.
+
+Several discriminators make the boundaries tangible. A repeated 0.8 event does not become 0.96 merely because two descriptions refer to it. The same bytes interpreted in different units can require different answers. A max-path optimizer can improve a noncritical branch without strictly improving total latency. The latter bounds the strong theorem wording examined in the scientific account; it does not show that the implementation, pruning or reported external experiments fail. These original finite discriminators do not reproduce those external empirical studies. [Complete evidence and interpretation](science/parents/A1/A1-Information-Science-Research-Report.md)
+
+Three fresh receiving contexts correctly defer or select the warranted option in underdescribed, compact and longer arms. Those are actual bounded response occurrences, with one response per arm, shared model lineage and author scoring. They do not establish population reliability, procedure causation or that longer context is harmful. Actual receiving and a formal sufficiency proof answer different questions.
+
+The v2 continuation preserves the causes of correction: twelve optimizer-input constructions and their dependencies; a finite inquiry mechanism whose competent cheap table matches it; the zero-budget refill correction; four additional CI-to-optimizer exclusions; and eight operator interfaces. It also retains missing-input, preparation-cost timing and current-versus-predecessor screening corrections. A parent can materially constrain an input or admission rule without becoming owner of the whole downstream objective. These developments are part of the qualified scientific subject, not newly executed publication experiments. [Continuation and complete research](science/parents/A1/A1-Information-Science-Research-Report.md)
+
+Scientific usefulness does not establish wider novelty. The work retains established antecedents, constructive local configurations and inadequate alternatives without claiming a universal new theory, an all-three requirement or native lifecycle savings. A missing stronger comparison remains incomplete; it is not converted into a positive capability or a blanket dismissal of a credible improvement.
+
+## Source access and exact reconstruction
+
+The permitted public A1 parent retains scientific reports, properties, candidates, directed judgments, source records, instruments, observations and correction histories. The public summaries and access explanations identify what is available; they are not the withheld private administrative or reviewer originals. Third-party works are referenced with their actual reading/access limits rather than bundled under an invented redistribution right. [Public boundary and reading index](science/parents/A1/README.md)
+
+The assembly's [storage and reconstruction guide](science/SCIENTIFIC_DATA.md) distinguishes complete logical scientific members from repository storage and reading presentations. Where a member is transported losslessly, the original logical hash applies after reconstruction, not to an index or presentation file. Reconstruct the full logical tree before executing instruments or applying historical patches that require original bytes. Stored and decoded identities must both be received. Publication does not rerun those scientific instruments merely to reproduce their past judgments.
+
+## Application to IMPLEMENTAUDIT
+
+The [application account](../../../../../implementaudit/imke/v1/APPLICATION.md) maps the six L1 opportunities to actual existing owners: applicable supportive/adverse selection; sufficient successor context; economical inquiry or stop; change-sensitive reuse; attributed discovery feedback; and real receiving with total burden. Existing planning, phase, evidence, continuity/currentness, evaluator and effect owners retain their triggers and authority. Source inspection supports scoped proposed adequate-incumbent or `NO_NEW_MECHANISM` baselines; it does not establish every runtime use or empirical defeat of every alternative.
+
+The existing #311 Freehand/Memory U1–U7 work retains its adopted treatments, evidence and accepting route. L1 can supply useful screening and interpretation inputs through that route. This publication adds no trial population, optional amendment or duplicate experiment. A credible distinct improvement may still warrant its first useful discriminator; lack of a known incumbent defect alone is not candidate-specific nonadoption.
+
+L1 supplies source, occurrence, completeness, access and interpretation operands to actual local or family consumers. L2 supplies models, transformations and decoders; L3 supplies purpose, recipient/task and evaluation criteria; CS receives the actual composed S result. A contribution is not ownership of that entire result. A missing premise holds its dependent claim, while unrelated S residuals do not automatically hold a fulfilled local obligation.
+
+## DOC-01–DOC-06 maintained dispositions
+
+| Duty | Substantive treatment and maintained route |
+| --- | --- |
+| **DOC-01 — genealogy and scientific reading** | The three traditions above, [family entry](README.md), versioned programme and portal account lead to the complete A1 parent and correction/source records. Earlier programme populations remain historical. |
+| **DOC-02 — discipline and shared vocabulary** | The discipline sections and shared-semantics route distinguish query meaning, retrieval relevance, authenticity, intelligibility, world truth and actual applicability. No single trust label replaces them. |
+| **DOC-03 — constructive methods and alternatives** | CI-01–CI-04, inquiry and continuation explain useful source selection, sufficient views, selective renewal and feedback, alongside direct reading, scan/refill, compact notes and a competent ordinary table. |
+| **DOC-04 — architecture and receiving** | This application section and the maintained application/S allocation identify actual partial operands and owners. They introduce no mandatory platform, universal pipeline or ownership transfer. |
+| **DOC-05 — capability and evaluation** | The evidence section distinguishes finite oracles, actual response occurrences, external studies and unobserved native outcomes. Counts, storage bytes and mathematical savings are not measured general capability or total burden. |
+| **DOC-06 — status, access and delivery** | Original author history, later qualification, bounded editorial/storage identity and actual source/served publication remain separate. The three linked current receiving authorities record actual delivery; source withholds stay explicit. |
+
+The initial SCI/DOC occurrence earns only its actual received credit. Operative adoption, actual interfaces, promised performance, final constituent acceptance and closure remain separate. Later operative improvements still owe their affected documentation. The root README's version 1 population and unchanged runtime diagrams receive the publication-specific dispositions in the application account.

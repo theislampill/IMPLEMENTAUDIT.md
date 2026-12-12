@@ -1,0 +1,57 @@
+{
+  "schema": "scientific-json-storage-index/1",
+  "logical_path": "scientific-core/corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+  "logical_schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+  "purpose": "Lossless physical storage index. Decompress payload before applying the original scientific schema or identity checks.",
+  "payload": {
+    "href": "DIRECTIONAL-DISPOSITIONS.json.gz",
+    "bytes": 716915,
+    "sha256": "421675db42cc72a308877d1e71009b59816acdfe7dbee77b2d8afb17c461dec2",
+    "git_blob_sha1": "650cd935fb32f7abfd0cced87783fc74a55950a6",
+    "uncompressed": {
+      "bytes": 5815234,
+      "sha256": "3c9cebfb527a5cc0544ece70a2588b69f2fe061c8cdc76262bdc8e9f705776a1",
+      "git_blob_sha1": "d28a78775901f50b4033658a53e5c7801212abb5"
+    }
+  },
+  "original_metadata": {
+    "schema": "IMKE-S-v3-residual-directional-dispositions-v1",
+    "role": "Author correction and explicit reverse assessment; not terminal scientific qualification",
+    "counts": {
+      "directions": 328,
+      "new_material": 178,
+      "preserved_material": 36,
+      "retained_unresolved": 114
+    },
+    "stopping": "All specifically bound native products in the residual class audit receive explicit operations or explicit source-role boundaries. No unknown pair is silently assigned by the positive specifications.",
+    "receipt_resolution": {
+      "active_scientific_core_prefix": "corrections/v3/residual_audit/",
+      "predecessor_snapshot": "IMKE-S-AUTHOR-20261207-v2",
+      "predecessor_path_prefixes": [
+        "scientific-core/",
+        "proposed-public-edition/"
+      ],
+      "predecessor_rule": "These package-root-relative source receipts identify unchanged predecessor bytes at their recorded hashes; they do not point to identically named mutated v3 files.",
+      "author_origin_rule": "Sibling work-v3 dossier references retain the explicitly recorded author file and hash and require the final integration route map."
+    },
+    "current_scientific_role": "Actual receiving evidence and author checkpoint history; final active decisions and independent opposites are reconciled in FINAL-DIRECTIONAL-RECEIVING and the complete explicit register.",
+    "exact_incoming_checkpoint": {
+      "path": "corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "scope": "Exact incoming source-artifact bytes before active metadata reconciliation. Original lane/audit receipt hashes resolve here."
+    }
+  },
+  "original_metadata_scope": "Exact all top-level non-array values, plus each top-level array whose encoded JSON is at most65536 bytes; every field remains in the exact complete payload.",
+  "records": {
+    "array": "/directions",
+    "count": 328
+  },
+  "record_arrays": [
+    {
+      "array": "/directions",
+      "count": 328
+    }
+  ],
+  "relative_reference_base": "Original logical file location: scientific-core/corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+  "restoration_guide": "../../../../SCIENTIFIC_DATA.md"
+}

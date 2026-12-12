@@ -1,0 +1,2480 @@
+{
+  "schema": "IMKE-A2-v4-preservation-index-1",
+  "subject_id": "IMKE-A2-AUTHOR-20261206-v4",
+  "predecessor_subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+  "predecessor_core_manifest_sha256": "ae47dc821450da36516f8d1ca5d249e3666cfaccdfa1c1000906c62ff46d2e9a",
+  "predecessor_public_manifest_sha256": "751d49c74f9eef7b9a6722b6c797f27f4590e76140625ed2800df5e2a6a6e594",
+  "experiment_files": [
+    {
+      "path": "experiments/README.md",
+      "sha256": "31d061dc4110bf17176fe1a4577ac488863eddcb1404121083b78b2847be263b",
+      "bytes": 1531
+    },
+    {
+      "path": "experiments/composite/probe_inputs.json",
+      "sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+      "bytes": 2328
+    },
+    {
+      "path": "experiments/composite/results/generated_solution.json",
+      "sha256": "390c88253b9bb60cf64fa1530be228299917bfbaf57ee4476ec991d3c39aa379",
+      "bytes": 305
+    },
+    {
+      "path": "experiments/composite/results/probe_results.json",
+      "sha256": "555ba2b98d01bd690beb7cc84c8c4e5a60d9efd12223287eef6935a8fb09680a",
+      "bytes": 20939
+    },
+    {
+      "path": "experiments/composite/run_probes.py",
+      "sha256": "78de371c224057f61804bb082a73eaab3d63f50b8fcd0d7d0593cf4528486538",
+      "bytes": 16552
+    },
+    {
+      "path": "experiments/composite_receiving/diagnosis/diagnostic_receiving.py",
+      "sha256": "2270669c32c05d4b8f65814494646aaa6dad1f80f5b2944693da970f1634ee3f",
+      "bytes": 13069
+    },
+    {
+      "path": "experiments/composite_receiving/diagnosis/inputs.json",
+      "sha256": "ef2574ead07f35711754dea36de9cf9466aeb2e81b27a2c472b9b0d4c93f0fb2",
+      "bytes": 14499
+    },
+    {
+      "path": "experiments/composite_receiving/diagnosis/results.json",
+      "sha256": "5daa9aebb4989693f6858702100a639a25f0d3867972a4f3959f211eb3422d26",
+      "bytes": 19748
+    },
+    {
+      "path": "experiments/composite_receiving/graph/graph_receiving.py",
+      "sha256": "eee99e11b0382e4496864fa03d56cf3bb61cfbe4ae3fb746f7b278a91ab86051",
+      "bytes": 13741
+    },
+    {
+      "path": "experiments/composite_receiving/graph/inputs.json",
+      "sha256": "3cb0ffb1f3468d2a9f82ffbdf661667bff3e22afe174a7c83bb63d36181dfde7",
+      "bytes": 22998
+    },
+    {
+      "path": "experiments/composite_receiving/graph/results.json",
+      "sha256": "42edae0e0517e6dd527c4bd1dcd46c3ea11ffe24e2a8185a6d1c035bffd991af",
+      "bytes": 17578
+    },
+    {
+      "path": "experiments/composite_receiving/other_ports/inputs.json",
+      "sha256": "6d1eb2d770b5c1734266ca2bbfc60be9bb87951b47d3c35edc03578b1f3a16ad",
+      "bytes": 52938
+    },
+    {
+      "path": "experiments/composite_receiving/other_ports/other_receiving.py",
+      "sha256": "25bab86c6a8853ab318a0740a6faac42e8cfb749aecf9eb59c974e68bd984cf2",
+      "bytes": 21096
+    },
+    {
+      "path": "experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "bytes": 62091
+    },
+    {
+      "path": "experiments/composite_receiving/results.json",
+      "sha256": "27802e7dfce1d4759a3dca6785a9785d916f231aa2cd5a32addd9fb42cef2eb7",
+      "bytes": 119596
+    },
+    {
+      "path": "experiments/composite_receiving/run_receiving.py",
+      "sha256": "60478ff57576840b51865ec685cc46d59a0bd6d5391a9c4a6eba54fd9275e7d3",
+      "bytes": 2215
+    },
+    {
+      "path": "experiments/concepts_ontology/probe-results.json",
+      "sha256": "f6664f99f9f37a47ccd86fad8c7eccc8ba163a1a3a90ec150a2fd03018c55eea",
+      "bytes": 4420
+    },
+    {
+      "path": "experiments/concepts_ontology/probes.py",
+      "sha256": "920391b4742851a725a218654f775f058f19184623ba8283cebe38ef67cb2707",
+      "bytes": 4976
+    },
+    {
+      "path": "experiments/diagnosis/probe-results.json",
+      "sha256": "97bdb2101a059712c119cce5696a270e2d843c6bfaa12545250bc636f379561c",
+      "bytes": 6434
+    },
+    {
+      "path": "experiments/diagnosis/probes.py",
+      "sha256": "d2efc703d2b2cb0a53720915fe2264888c635596e095c045f97a667a94e3297b",
+      "bytes": 6222
+    },
+    {
+      "path": "experiments/diagnosis_supplement/probe-results.json",
+      "sha256": "1e4da8bb30198ecdd714e9ffc3af50ef17367b4c5f067d9061041b0d5a24973b",
+      "bytes": 1328
+    },
+    {
+      "path": "experiments/diagnosis_supplement/probes.py",
+      "sha256": "b534e9b2524da5d49c52b2f95bfcf3ad383a758cbc4d40cb7192b10b6c466b36",
+      "bytes": 1779
+    },
+    {
+      "path": "experiments/fca_basis/fixture.json",
+      "sha256": "e36458b4de0899afd246c0cad17b9bae6fe8527948319350919d5b20ecbf306c",
+      "bytes": 3104
+    },
+    {
+      "path": "experiments/fca_basis/results.json",
+      "sha256": "7354057767ac0480ab2474c10aba4d7557c3ffd2a48eb7bf638c18df1bec5dae",
+      "bytes": 44608
+    },
+    {
+      "path": "experiments/fca_basis/run_fca.py",
+      "sha256": "8ced33285d7f006c1069b98e91fd3b72a2f339023eaf985c32505e449619bd4b",
+      "bytes": 21764
+    },
+    {
+      "path": "experiments/graph_repair/fixture.json",
+      "sha256": "91ff7c418f5ddc8f4a3697dcacf571f4ed2061840dea71076d0239d09382654b",
+      "bytes": 2541
+    },
+    {
+      "path": "experiments/graph_repair/graph_repair.py",
+      "sha256": "0a3eb510329982651a992b3fd6b9fc48b9ce297f864c933b179e9e9eb2cf7af0",
+      "bytes": 10428
+    },
+    {
+      "path": "experiments/graph_repair/results.json",
+      "sha256": "d191e403423398136513eb351328ea096fd0b2cce275367c73652a48342ac388",
+      "bytes": 28520
+    },
+    {
+      "path": "experiments/models_graphs/discriminator-results.json",
+      "sha256": "eaac554132d42eeafc0cc94510da0350dcdec4ea185aab4d76f7583ce5ac8e04",
+      "bytes": 6120
+    },
+    {
+      "path": "experiments/models_graphs/discriminators.py",
+      "sha256": "39b82b36231189d5f8e8798ef781cad0bfabb97fc8c83c5ca887932c908054db",
+      "bytes": 10025
+    },
+    {
+      "path": "experiments/query_cost/compare_query_policies.py",
+      "sha256": "71b16ae82be99838ac216d8e238b5e0124cb92f3865f6d60d14ef1b3ed182396",
+      "bytes": 6483
+    },
+    {
+      "path": "experiments/query_cost/fixture.json",
+      "sha256": "5099581e63727f9811fcff0ec87a46f30cea5354696cee4e1280dcd1d6dfee65",
+      "bytes": 2328
+    },
+    {
+      "path": "experiments/query_cost/results.json",
+      "sha256": "9aca9dce181229adc7cf2efa008188a54ee49324f565b6db8ac410a2c040a629",
+      "bytes": 28892
+    },
+    {
+      "path": "experiments/receiving_operations/fixture.json",
+      "sha256": "e36458b4de0899afd246c0cad17b9bae6fe8527948319350919d5b20ecbf306c",
+      "bytes": 3104
+    },
+    {
+      "path": "experiments/receiving_operations/results.json",
+      "sha256": "f18d01e74c5d7f9e808d8cdee1310e741ed060f9e37eaf76c1bb694018af54b1",
+      "bytes": 11076
+    },
+    {
+      "path": "experiments/receiving_operations/run_discriminators.py",
+      "sha256": "e3edf2f4b42ebd37b3ff5248bf4b427898b795d79ede4adce75d2d1a6edb1123",
+      "bytes": 15242
+    }
+  ],
+  "accepted_v3_directions": [
+    {
+      "id": "CMP-01=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "513ec800981930a95caa7f9beaa8f897213854d56ebd878c0dd5cbe20df0da1a",
+      "prior_record_sha256": "513ec800981930a95caa7f9beaa8f897213854d56ebd878c0dd5cbe20df0da1a",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-CMP-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP11"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>CMP-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2e3922124f1f2627a8d81baff348458769706e43542eb5cba9909dccf645bbf5",
+      "prior_record_sha256": "2e3922124f1f2627a8d81baff348458769706e43542eb5cba9909dccf645bbf5",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "CMP-03",
+        "reverse_id": "CMP-03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-CMP-03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP12"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>CMP-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "946d657a9729110f0ac13a675f1abf8141f26d559ac0840802b38092a7e6ab97",
+      "prior_record_sha256": "946d657a9729110f0ac13a675f1abf8141f26d559ac0840802b38092a7e6ab97",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "CMP-04",
+        "reverse_id": "CMP-04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-CMP-04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP13"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>CMP-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "8b96fd37ff3c27975a24baa36440fc758366b75f677fa6037563e89c338e8989",
+      "prior_record_sha256": "8b96fd37ff3c27975a24baa36440fc758366b75f677fa6037563e89c338e8989",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "CMP-05",
+        "reverse_id": "CMP-05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-CMP-05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP14",
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>CMP-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2c247331cf1d9a0fafe86035f3f194051bec558af3cf6129055cf8950dbbc00b",
+      "prior_record_sha256": "2c247331cf1d9a0fafe86035f3f194051bec558af3cf6129055cf8950dbbc00b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "CMP-06",
+        "reverse_id": "CMP-06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-CMP-06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "80991ee5ef88e49d9125b06b548e12572ed994b3d63f12a9e89fc75e48ff17d3",
+      "prior_record_sha256": "80991ee5ef88e49d9125b06b548e12572ed994b3d63f12a9e89fc75e48ff17d3",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P01",
+        "reverse_id": "DIA-P01=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-IDENTITY"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b83d17017dbc2c07d0461d5a4ce070f8961af0d8107e11ecf5a99e33184b712d",
+      "prior_record_sha256": "b83d17017dbc2c07d0461d5a4ce070f8961af0d8107e11ecf5a99e33184b712d",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-DOMAIN"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b030d10978c6396a83ed0d63585d20634546b0d5a6a46b605c0a69a100b484e8",
+      "prior_record_sha256": "b030d10978c6396a83ed0d63585d20634546b0d5a6a46b605c0a69a100b484e8",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P03",
+        "reverse_id": "DIA-P03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "7ed34353e5056d667d9668ea9bbbf0ec7ecf779883d6b2ce58197cee2c41d146",
+      "prior_record_sha256": "7ed34353e5056d667d9668ea9bbbf0ec7ecf779883d6b2ce58197cee2c41d146",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P04",
+        "reverse_id": "DIA-P04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-POSTERIOR"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "95d7d05313cd8d1842450ff5010836ba60daef10a138a08ecbeb5d6f802ca7a1",
+      "prior_record_sha256": "95d7d05313cd8d1842450ff5010836ba60daef10a138a08ecbeb5d6f802ca7a1",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P05",
+        "reverse_id": "DIA-P05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-SENSOR"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "6d8f816f6bce181c1612ab6813db2e4656b4e72dfee5ef74b9369ecaa07e7847",
+      "prior_record_sha256": "6d8f816f6bce181c1612ab6813db2e4656b4e72dfee5ef74b9369ecaa07e7847",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P06",
+        "reverse_id": "DIA-P06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-QUERY"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P07",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0323111141f8db841f3a7198ee94351f3964f14efcd96188cb4baa547dc8eed5",
+      "prior_record_sha256": "0323111141f8db841f3a7198ee94351f3964f14efcd96188cb4baa547dc8eed5",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P07",
+        "reverse_id": "DIA-P07=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P07"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-IDENTITY"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P08",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0895158d4616a8ca30340144671e0acef6b2ff58d0738840a58e80c0c0c208d3",
+      "prior_record_sha256": "0895158d4616a8ca30340144671e0acef6b2ff58d0738840a58e80c0c0c208d3",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P08",
+        "reverse_id": "DIA-P08=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P08"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P09",
+      "status": "MATERIAL_RELATION",
+      "sha256": "a10e55daf66b85450bc1866723b8bc6793f35ce505ff0378404cdc9f334ffb22",
+      "prior_record_sha256": "a10e55daf66b85450bc1866723b8bc6793f35ce505ff0378404cdc9f334ffb22",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P09",
+        "reverse_id": "DIA-P09=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P09"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P10",
+      "status": "MATERIAL_RELATION",
+      "sha256": "7bf11a5cf0ecdad910d6405580d2448f8b115caf1816bb32a33971ea78e6a7ff",
+      "prior_record_sha256": "7bf11a5cf0ecdad910d6405580d2448f8b115caf1816bb32a33971ea78e6a7ff",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P10",
+        "reverse_id": "DIA-P10=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P10"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P11",
+      "status": "MATERIAL_RELATION",
+      "sha256": "5288b05d37450bb22aaa2211040718f47b8b9641cebec44327ccdd62720e5663",
+      "prior_record_sha256": "5288b05d37450bb22aaa2211040718f47b8b9641cebec44327ccdd62720e5663",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P11",
+        "reverse_id": "DIA-P11=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P11"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-COMPONENT"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P12",
+      "status": "MATERIAL_RELATION",
+      "sha256": "772ccf83c721cf961a3a64c67e38b6d07409a3e8fde9ec35b751d09c9775c42f",
+      "prior_record_sha256": "772ccf83c721cf961a3a64c67e38b6d07409a3e8fde9ec35b751d09c9775c42f",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P12",
+        "reverse_id": "DIA-P12=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P12"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>DIA-P13",
+      "status": "MATERIAL_RELATION",
+      "sha256": "102ffeb2fe50c00127ed8e200905ccb05b6ff6cf57b31fd0176a72372d6e76f0",
+      "prior_record_sha256": "102ffeb2fe50c00127ed8e200905ccb05b6ff6cf57b31fd0176a72372d6e76f0",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "DIA-P13",
+        "reverse_id": "DIA-P13=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-DIA-P13"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-CACHE"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "edab8ba418d26ef598bfe60bb97e78580b8b60f3bfd67ac5d77d45fafa9754f5",
+      "prior_record_sha256": "edab8ba418d26ef598bfe60bb97e78580b8b60f3bfd67ac5d77d45fafa9754f5",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-01",
+        "reverse_id": "FCA-01=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "c20e77bdaadc1669977c2ae71c8df58b4c72107c096b8e6952bfe8f99ce2e962",
+      "prior_record_sha256": "c20e77bdaadc1669977c2ae71c8df58b4c72107c096b8e6952bfe8f99ce2e962",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-02",
+        "reverse_id": "FCA-02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b65775f74cafea9a11ab2df53b947d3f59e30dae732e42b21277734413087228",
+      "prior_record_sha256": "b65775f74cafea9a11ab2df53b947d3f59e30dae732e42b21277734413087228",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-03",
+        "reverse_id": "FCA-03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP03"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "7cc09355412dc4c4710e2c64b399ad0aea24541436701b71822878396abf1bce",
+      "prior_record_sha256": "7cc09355412dc4c4710e2c64b399ad0aea24541436701b71822878396abf1bce",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-04",
+        "reverse_id": "FCA-04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "fc7bc5de18f4a0a1cbd44a558c73f289cff5f0fbd729371e9fbb02ea76969f06",
+      "prior_record_sha256": "fc7bc5de18f4a0a1cbd44a558c73f289cff5f0fbd729371e9fbb02ea76969f06",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-05",
+        "reverse_id": "FCA-05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02",
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>FCA-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "9a66016a21bdfa40ee4dbf1a10a00a708985c6b75ba87fb410d28e4de391099f",
+      "prior_record_sha256": "9a66016a21bdfa40ee4dbf1a10a00a708985c6b75ba87fb410d28e4de391099f",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "FCA-06",
+        "reverse_id": "FCA-06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-FCA-06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP05"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0dd8eb12f4d07fe16ab30b42cc018f13c4748dfe4384aab3616d7e8f718ab694",
+      "prior_record_sha256": "0dd8eb12f4d07fe16ab30b42cc018f13c4748dfe4384aab3616d7e8f718ab694",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-01",
+        "reverse_id": "GTS-01=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "8ae5285cda40e2a71b2a196d76891b74f3f66721d905c8670fb6819e4e4f7ef0",
+      "prior_record_sha256": "8ae5285cda40e2a71b2a196d76891b74f3f66721d905c8670fb6819e4e4f7ef0",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-02",
+        "reverse_id": "GTS-02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "6685fa1628e503af0eb430b9cded9ec565860d0d3fe84395b999ab97e3764940",
+      "prior_record_sha256": "6685fa1628e503af0eb430b9cded9ec565860d0d3fe84395b999ab97e3764940",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-03",
+        "reverse_id": "GTS-03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-03"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-03"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "07f2fba8d2b2d877ae3902dcf58246fdbb9bd78c2ada5018dd512aac04ea032c",
+      "prior_record_sha256": "07f2fba8d2b2d877ae3902dcf58246fdbb9bd78c2ada5018dd512aac04ea032c",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-04",
+        "reverse_id": "GTS-04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-04"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-04"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "f4b06f17c57c85d0c50320ca988387f4fafebc636563d77164118525d6904c98",
+      "prior_record_sha256": "f4b06f17c57c85d0c50320ca988387f4fafebc636563d77164118525d6904c98",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-05",
+        "reverse_id": "GTS-05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-05"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-05"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "c209d87f94e3ec52d977edfc09896e434e0bb87c8d09b6c99bc73fcc2a183e5c",
+      "prior_record_sha256": "c209d87f94e3ec52d977edfc09896e434e0bb87c8d09b6c99bc73fcc2a183e5c",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-06",
+        "reverse_id": "GTS-06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-06"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-06"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>GTS-07",
+      "status": "MATERIAL_RELATION",
+      "sha256": "55035f93ad7001c8cc7468cdc02d267af14ecc7128e89361d3b4acad29a5439e",
+      "prior_record_sha256": "55035f93ad7001c8cc7468cdc02d267af14ecc7128e89361d3b4acad29a5439e",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "GTS-07",
+        "reverse_id": "GTS-07=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-GTS-07"
+        ],
+        "warrant_class": "ANALYTICAL_PARTIAL_RECEIVING",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-07"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2b9fde5f98ef596a2554101bcae0829a78ca90057febde4c41db944fbbff2101",
+      "prior_record_sha256": "2b9fde5f98ef596a2554101bcae0829a78ca90057febde4c41db944fbbff2101",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-01",
+        "reverse_id": "MDE-01=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP08",
+          "OP12"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b7ecf1cd831986f7711af57e8a6a2a5c622b8a32ac8a907a4def7056569aec88",
+      "prior_record_sha256": "b7ecf1cd831986f7711af57e8a6a2a5c622b8a32ac8a907a4def7056569aec88",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-02",
+        "reverse_id": "MDE-02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2572ea462aee1b712017e62bb9eae44a5f7eb2a33b0f56c7cff4af34dad48961",
+      "prior_record_sha256": "2572ea462aee1b712017e62bb9eae44a5f7eb2a33b0f56c7cff4af34dad48961",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-03",
+        "reverse_id": "MDE-03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP08"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "db9e3c8658ee44c74ca50afb1dd6bf1da8e693e2bf12eea9cc71201e2c5f4b98",
+      "prior_record_sha256": "db9e3c8658ee44c74ca50afb1dd6bf1da8e693e2bf12eea9cc71201e2c5f4b98",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-04",
+        "reverse_id": "MDE-04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "fcfa0b09be7a82788f26535de183397bb1772c6b85d36a74201706dc0cb4f17b",
+      "prior_record_sha256": "fcfa0b09be7a82788f26535de183397bb1772c6b85d36a74201706dc0cb4f17b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-05",
+        "reverse_id": "MDE-05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP10"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "97125ecd0b6e223a8becaf7bb3bfbb6abca0db67917fa8b1af6bc9aff488175b",
+      "prior_record_sha256": "97125ecd0b6e223a8becaf7bb3bfbb6abca0db67917fa8b1af6bc9aff488175b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-06",
+        "reverse_id": "MDE-06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP10"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>MDE-07",
+      "status": "MATERIAL_RELATION",
+      "sha256": "62351057446a7033d9783fe0b3f21a1524c9c849b3569f4cd9102363717ccafe",
+      "prior_record_sha256": "62351057446a7033d9783fe0b3f21a1524c9c849b3569f4cd9102363717ccafe",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "MDE-07",
+        "reverse_id": "MDE-07=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-MDE-07"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09",
+          "OP08"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "aaabddaa05e8fc0f2290903c599875ad342a262011227c3dcc57325c8bef584e",
+      "prior_record_sha256": "aaabddaa05e8fc0f2290903c599875ad342a262011227c3dcc57325c8bef584e",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-01",
+        "reverse_id": "ONT-01=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "a5f5e56d67bba1bda34a6d27cdbd535a60c24e731f6fc5b6e2dc2e6a65ab640a",
+      "prior_record_sha256": "a5f5e56d67bba1bda34a6d27cdbd535a60c24e731f6fc5b6e2dc2e6a65ab640a",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-02",
+        "reverse_id": "ONT-02=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP06"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2a5ad69979ce2d4041eee415c11234fd2857ba90ecddb577a506776eb559f634",
+      "prior_record_sha256": "2a5ad69979ce2d4041eee415c11234fd2857ba90ecddb577a506776eb559f634",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-03",
+        "reverse_id": "ONT-03=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP07"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "463a1881520d679183227b591872821881b7c43e32f00fb31464426044b99b39",
+      "prior_record_sha256": "463a1881520d679183227b591872821881b7c43e32f00fb31464426044b99b39",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-04",
+        "reverse_id": "ONT-04=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "31a0108621a2b1da394e884d4b896744e91da46923e244a869b4e24838214e06",
+      "prior_record_sha256": "31a0108621a2b1da394e884d4b896744e91da46923e244a869b4e24838214e06",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-05",
+        "reverse_id": "ONT-05=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP07"
+        ]
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-06",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "7f5a0c1021c899b01543076c29316fb098b43321bb57b2c769f88601bafbc14a",
+      "prior_record_sha256": "7f5a0c1021c899b01543076c29316fb098b43321bb57b2c769f88601bafbc14a",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-06",
+        "reverse_id": "ONT-06=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": []
+      }
+    },
+    {
+      "id": "CMP-01=>ONT-07",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "79ab2fc3c75f927d372c31253daea84da5a9269338106d38f047da3a00801c83",
+      "prior_record_sha256": "79ab2fc3c75f927d372c31253daea84da5a9269338106d38f047da3a00801c83",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-01",
+        "target_id": "ONT-07",
+        "reverse_id": "ONT-07=>CMP-01",
+        "contract_ids": [
+          "REL-V3-CMP-01-TO-ONT-07"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": []
+      }
+    },
+    {
+      "id": "CMP-02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "e762f97252d1503cfa4677e4f2498f3934057db127b96f67d8d5ce959bf30996",
+      "prior_record_sha256": "e762f97252d1503cfa4677e4f2498f3934057db127b96f67d8d5ce959bf30996",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP11"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>DIA-P02",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "b3e2ca05de6c1b3ba906d1c0db1da8d32cf1488df8e1ff141d8f23d8661efd04",
+      "prior_record_sha256": "b3e2ca05de6c1b3ba906d1c0db1da8d32cf1488df8e1ff141d8f23d8661efd04",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-ACTION"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>DIA-P03",
+      "status": "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE",
+      "sha256": "8a3f93974ec05174fe6ce2583d0d6c426f854fb32cd9da6a3668dce658fe702d",
+      "prior_record_sha256": "8a3f93974ec05174fe6ce2583d0d6c426f854fb32cd9da6a3668dce658fe702d",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "DIA-P03",
+        "reverse_id": "DIA-P03=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-DIA-P03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>DIA-P08",
+      "status": "MATERIAL_RELATION",
+      "sha256": "5d5ed3507ea96ce524c723c8b9cd04778962f4179e35843eb40ec27ff16324f7",
+      "prior_record_sha256": "5d5ed3507ea96ce524c723c8b9cd04778962f4179e35843eb40ec27ff16324f7",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "DIA-P08",
+        "reverse_id": "DIA-P08=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-DIA-P08"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-ACTION"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "c6689205b0d530b2c38338206a88aa9ad383884c21f696bf72c90500d3bcb7fe",
+      "prior_record_sha256": "c6689205b0d530b2c38338206a88aa9ad383884c21f696bf72c90500d3bcb7fe",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-01",
+        "reverse_id": "GTS-01=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "70ba6509de5c96bb31d272d961c233578870358f0e1cc5400ed6473e8d2c050b",
+      "prior_record_sha256": "70ba6509de5c96bb31d272d961c233578870358f0e1cc5400ed6473e8d2c050b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-02",
+        "reverse_id": "GTS-02=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "4b8acec8cc1b819c013d307df0ccc7ef7b60b53bfd0fdb2f8d198010cfac6b02",
+      "prior_record_sha256": "5d59a353f5c929327ecb864af7ee21b935be4323ffac284dbb4dc6452bab7be4",
+      "comparison": "precision_normalized",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-03",
+        "reverse_id": "GTS-03=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-03"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "a9b7d020523d2c17dcb40a9437dcf94b6fa99e7df2e67ad491e96758e167519c",
+      "prior_record_sha256": "a9b7d020523d2c17dcb40a9437dcf94b6fa99e7df2e67ad491e96758e167519c",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-04",
+        "reverse_id": "GTS-04=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-04"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "3ee033128c91938ceec49325432d1ed5ef688b33e6bc209bda7c37d2e56a58de",
+      "prior_record_sha256": "3ee033128c91938ceec49325432d1ed5ef688b33e6bc209bda7c37d2e56a58de",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-05",
+        "reverse_id": "GTS-05=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-05"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "ee372163f616578cf918d6d49bca1cf51e32c4e5168d90d4f80318949e368575",
+      "prior_record_sha256": "ee372163f616578cf918d6d49bca1cf51e32c4e5168d90d4f80318949e368575",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-06",
+        "reverse_id": "GTS-06=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-06"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "CMP-02=>GTS-07",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "93dc95e7c0e6fb8bb0f785528e1f2c60a1af59ec9beca62e0715d0440038d97f",
+      "prior_record_sha256": "93dc95e7c0e6fb8bb0f785528e1f2c60a1af59ec9beca62e0715d0440038d97f",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-02",
+        "target_id": "GTS-07",
+        "reverse_id": "GTS-07=>CMP-02",
+        "contract_ids": [
+          "REL-V3-CMP-02-TO-GTS-07"
+        ],
+        "warrant_class": "EXAMINED_ACTION_IDENTITY_LIMIT",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-TGG-LIMIT"
+        ]
+      }
+    },
+    {
+      "id": "CMP-03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "821fd25671b896bed83a57d6aadee5ca9c6aa8435701a4f2555e7ada1a3db6c7",
+      "prior_record_sha256": "821fd25671b896bed83a57d6aadee5ca9c6aa8435701a4f2555e7ada1a3db6c7",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>CMP-03",
+        "contract_ids": [
+          "REL-V3-CMP-03-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP12"
+        ]
+      }
+    },
+    {
+      "id": "CMP-03=>DIA-P02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d97e4a2df03d241054f076055595b22a24b0fca90c0d9f1002752f05f6b14b5f",
+      "prior_record_sha256": "d97e4a2df03d241054f076055595b22a24b0fca90c0d9f1002752f05f6b14b5f",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-03",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-03",
+        "contract_ids": [
+          "REL-V3-CMP-03-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-TABLE"
+        ]
+      }
+    },
+    {
+      "id": "CMP-04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "3e5badabf2ad81cfbd868d49e0cc6abc08a7f38fb8ed0787b71c37667a98f8eb",
+      "prior_record_sha256": "3e5badabf2ad81cfbd868d49e0cc6abc08a7f38fb8ed0787b71c37667a98f8eb",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>CMP-04",
+        "contract_ids": [
+          "REL-V3-CMP-04-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP13"
+        ]
+      }
+    },
+    {
+      "id": "CMP-04=>DIA-P02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "3fe9449f56d76c635e0ad64cf98837c43c2d43ecadc2b8e1f36b81048f9640f3",
+      "prior_record_sha256": "3fe9449f56d76c635e0ad64cf98837c43c2d43ecadc2b8e1f36b81048f9640f3",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-04",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-04",
+        "contract_ids": [
+          "REL-V3-CMP-04-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-JOINT"
+        ]
+      }
+    },
+    {
+      "id": "CMP-05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "36712abf90c8c3325d47d3cbca149e7ab02ccd71eaebc13bcaef8ae7cc5522a0",
+      "prior_record_sha256": "36712abf90c8c3325d47d3cbca149e7ab02ccd71eaebc13bcaef8ae7cc5522a0",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>CMP-05",
+        "contract_ids": [
+          "REL-V3-CMP-05-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP14",
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-05=>DIA-P02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "58ef598d5b57d02279b7e679353b0b27facb7b346965e71c403b6899f5089e5b",
+      "prior_record_sha256": "58ef598d5b57d02279b7e679353b0b27facb7b346965e71c403b6899f5089e5b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-05",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-05",
+        "contract_ids": [
+          "REL-V3-CMP-05-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-DEPENDENCE"
+        ]
+      }
+    },
+    {
+      "id": "CMP-06=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "18ae893cd0a57e441d81fd1f3ffb9687244575110067ba0c48ee7d559d89e1c7",
+      "prior_record_sha256": "18ae893cd0a57e441d81fd1f3ffb9687244575110067ba0c48ee7d559d89e1c7",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>CMP-06",
+        "contract_ids": [
+          "REL-V3-CMP-06-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "CMP-06=>DIA-P02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "973919151262ba487603bf5c83ce8f990855b80631b795d4137de4c53bab2586",
+      "prior_record_sha256": "973919151262ba487603bf5c83ce8f990855b80631b795d4137de4c53bab2586",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "CMP-06",
+        "target_id": "DIA-P02",
+        "reverse_id": "DIA-P02=>CMP-06",
+        "contract_ids": [
+          "REL-V3-CMP-06-TO-DIA-P02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-REFINEMENT"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P01=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "be390564698131729838f2aaea8b0104a7e967f9536a8b452baa6319e7d7628f",
+      "prior_record_sha256": "be390564698131729838f2aaea8b0104a7e967f9536a8b452baa6319e7d7628f",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P01",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P01",
+        "contract_ids": [
+          "REL-V3-DIA-P01-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-DOMAIN"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "ae5a8100945e7517334e3ae948a1214743320502ef88ba12de7d37ed86f08f30",
+      "prior_record_sha256": "ae5a8100945e7517334e3ae948a1214743320502ef88ba12de7d37ed86f08f30",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-DOMAIN"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "c639c6bc8e449fb388615084ad8857cd1433e14c299397738f0afd26dc60c652",
+      "prior_record_sha256": "c639c6bc8e449fb388615084ad8857cd1433e14c299397738f0afd26dc60c652",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-ACTION"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-03",
+      "status": "MATERIAL_RELATION",
+      "sha256": "53aa45251f71b811bca4896b1873ef3f425345011c343c834c59e85615716dc1",
+      "prior_record_sha256": "53aa45251f71b811bca4896b1873ef3f425345011c343c834c59e85615716dc1",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-03",
+        "reverse_id": "CMP-03=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-03"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-TABLE"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-04",
+      "status": "MATERIAL_RELATION",
+      "sha256": "14984e38fcd18bfd02c3171a90008d1ebd91bb85642d09c630e65d6caf6cb911",
+      "prior_record_sha256": "14984e38fcd18bfd02c3171a90008d1ebd91bb85642d09c630e65d6caf6cb911",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-04",
+        "reverse_id": "CMP-04=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-04"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-JOINT"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-05",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b42d765e2996394d38a74e3890f8bd3beecc9721765dec008d56bb5f15ef8eac",
+      "prior_record_sha256": "b42d765e2996394d38a74e3890f8bd3beecc9721765dec008d56bb5f15ef8eac",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-05",
+        "reverse_id": "CMP-05=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-05"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-DEPENDENCE"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P02=>CMP-06",
+      "status": "MATERIAL_RELATION",
+      "sha256": "70aa2fa5273e57c9b17a39995dd106eac65308611ba221867b776639957f33bf",
+      "prior_record_sha256": "70aa2fa5273e57c9b17a39995dd106eac65308611ba221867b776639957f33bf",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P02",
+        "target_id": "CMP-06",
+        "reverse_id": "CMP-06=>DIA-P02",
+        "contract_ids": [
+          "REL-V3-DIA-P02-TO-CMP-06"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-REFINEMENT"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "635f91f16b6a0b1e04dc8f945bcc81b7d74fa31e2fda1a4ad43582e54b6949e2",
+      "prior_record_sha256": "635f91f16b6a0b1e04dc8f945bcc81b7d74fa31e2fda1a4ad43582e54b6949e2",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P03",
+        "contract_ids": [
+          "REL-V3-DIA-P03-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P03=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "9b86e5ad80a904e4850c67c296a1e87834a3466700f019c5f465e61aeb9a7039",
+      "prior_record_sha256": "9b86e5ad80a904e4850c67c296a1e87834a3466700f019c5f465e61aeb9a7039",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P03",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>DIA-P03",
+        "contract_ids": [
+          "REL-V3-DIA-P03-TO-CMP-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0cf336432c44a8ca3082c1543a7776310d47d8fa92a887efbb1ae5797d1142f1",
+      "prior_record_sha256": "0cf336432c44a8ca3082c1543a7776310d47d8fa92a887efbb1ae5797d1142f1",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P04",
+        "contract_ids": [
+          "REL-V3-DIA-P04-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-POSTERIOR"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2b9098c26d875ac33de09c2ca47771dff7d2890a4595deb6d0a376f6f778c6bf",
+      "prior_record_sha256": "2b9098c26d875ac33de09c2ca47771dff7d2890a4595deb6d0a376f6f778c6bf",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P05",
+        "contract_ids": [
+          "REL-V3-DIA-P05-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-SENSOR"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P06=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "5c700613ebe2c484777011876c6b61040e509d0cf61933a9c7e45595d581a2d9",
+      "prior_record_sha256": "5c700613ebe2c484777011876c6b61040e509d0cf61933a9c7e45595d581a2d9",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P06",
+        "contract_ids": [
+          "REL-V3-DIA-P06-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-QUERY"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P07=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "fb5ce206f3d709f60d309271e982f144d42175a8123ae6836c3f6e30a3470d3b",
+      "prior_record_sha256": "fb5ce206f3d709f60d309271e982f144d42175a8123ae6836c3f6e30a3470d3b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P07",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P07",
+        "contract_ids": [
+          "REL-V3-DIA-P07-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-IDENTITY"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P08=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "3e7cbba463b691957716166342d57b2c652df1bd091da380769a0b448648385e",
+      "prior_record_sha256": "3e7cbba463b691957716166342d57b2c652df1bd091da380769a0b448648385e",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P08",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P08",
+        "contract_ids": [
+          "REL-V3-DIA-P08-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P08=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d7e8ea75f79d72aec59544eb7ed598c60ba4d608e7d51a2c9bac837383a3bee4",
+      "prior_record_sha256": "d7e8ea75f79d72aec59544eb7ed598c60ba4d608e7d51a2c9bac837383a3bee4",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P08",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>DIA-P08",
+        "contract_ids": [
+          "REL-V3-DIA-P08-TO-CMP-02"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MINIMAL"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P09=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "5edde3fb56e8e83f00c3bcbba391c9cda561a5e335dd74f873a21a63ca504d5c",
+      "prior_record_sha256": "5edde3fb56e8e83f00c3bcbba391c9cda561a5e335dd74f873a21a63ca504d5c",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P09",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P09",
+        "contract_ids": [
+          "REL-V3-DIA-P09-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P10=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "f573fb9f4b8d05c8d666c1664fb0e6381076e4150c4e891e92fbe2af85ea695a",
+      "prior_record_sha256": "f573fb9f4b8d05c8d666c1664fb0e6381076e4150c4e891e92fbe2af85ea695a",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P10",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P10",
+        "contract_ids": [
+          "REL-V3-DIA-P10-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P11=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "bcccda70ec388b4ab3f1e03ce7755d6c62d870742ad30cd1cc7812beb42dcb3b",
+      "prior_record_sha256": "bcccda70ec388b4ab3f1e03ce7755d6c62d870742ad30cd1cc7812beb42dcb3b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P11",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P11",
+        "contract_ids": [
+          "REL-V3-DIA-P11-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-COMPONENT"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P12=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d9f59597b233c1b4c47925c80749516903a0bbb2a8d03e21456f4c478736e403",
+      "prior_record_sha256": "d9f59597b233c1b4c47925c80749516903a0bbb2a8d03e21456f4c478736e403",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P12",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P12",
+        "contract_ids": [
+          "REL-V3-DIA-P12-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-MASK"
+        ]
+      }
+    },
+    {
+      "id": "DIA-P13=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "8b742ab55565bf4ff0cbd76b40246843d93176778414bbe648002385e0caeb4b",
+      "prior_record_sha256": "8b742ab55565bf4ff0cbd76b40246843d93176778414bbe648002385e0caeb4b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "DIA-P13",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>DIA-P13",
+        "contract_ids": [
+          "REL-V3-DIA-P13-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "C3-DIAG-CACHE"
+        ]
+      }
+    },
+    {
+      "id": "FCA-01=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "95258f41a265f3854a3756040997fc30455837720d98367ad3c1d80d97b19fe2",
+      "prior_record_sha256": "95258f41a265f3854a3756040997fc30455837720d98367ad3c1d80d97b19fe2",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-01",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-01",
+        "contract_ids": [
+          "REL-V3-FCA-01-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP01"
+        ]
+      }
+    },
+    {
+      "id": "FCA-02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "cdde753e2247129b687207134def7b77de96538563e223cfece19db231e59793",
+      "prior_record_sha256": "cdde753e2247129b687207134def7b77de96538563e223cfece19db231e59793",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-02",
+        "contract_ids": [
+          "REL-V3-FCA-02-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02"
+        ]
+      }
+    },
+    {
+      "id": "FCA-03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0fa5293c3ca1f54562b921487940ece9bd5b4b2fb0afc576e738bc96876eb433",
+      "prior_record_sha256": "0fa5293c3ca1f54562b921487940ece9bd5b4b2fb0afc576e738bc96876eb433",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-03",
+        "contract_ids": [
+          "REL-V3-FCA-03-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP03"
+        ]
+      }
+    },
+    {
+      "id": "FCA-04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "bff7f26e650ea1258170bc0a0614ec1e6b33cfd84c9aef23bf4feb5a984b8d22",
+      "prior_record_sha256": "bff7f26e650ea1258170bc0a0614ec1e6b33cfd84c9aef23bf4feb5a984b8d22",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-04",
+        "contract_ids": [
+          "REL-V3-FCA-04-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "FCA-05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "453a0396e9757a40262dc96ae4cb8033f9099366adb3598a170fbb9c5961f707",
+      "prior_record_sha256": "453a0396e9757a40262dc96ae4cb8033f9099366adb3598a170fbb9c5961f707",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-05",
+        "contract_ids": [
+          "REL-V3-FCA-05-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP02",
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "FCA-06=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "a8c57c00e83de64bde887e09cd74710f62452efe28be80dc5e36f18f1d19c482",
+      "prior_record_sha256": "a8c57c00e83de64bde887e09cd74710f62452efe28be80dc5e36f18f1d19c482",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "FCA-06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>FCA-06",
+        "contract_ids": [
+          "REL-V3-FCA-06-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP05"
+        ]
+      }
+    },
+    {
+      "id": "GTS-01=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "5078f049267cb0fbce023b413534deb704082f3cf2d090eb41b55665357d016a",
+      "prior_record_sha256": "5078f049267cb0fbce023b413534deb704082f3cf2d090eb41b55665357d016a",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-01",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-01",
+        "contract_ids": [
+          "REL-V3-GTS-01-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-01=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b29666adf26eef01fd3595e5ba54d75180a3cb48f88a2bc832d068d70d046ff9",
+      "prior_record_sha256": "b29666adf26eef01fd3595e5ba54d75180a3cb48f88a2bc832d068d70d046ff9",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-01",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-01",
+        "contract_ids": [
+          "REL-V3-GTS-01-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2b6225c5a5f2de38ca4a1abb646fd1a3f235263180256b59e234fa0ae0531f10",
+      "prior_record_sha256": "2b6225c5a5f2de38ca4a1abb646fd1a3f235263180256b59e234fa0ae0531f10",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-02",
+        "contract_ids": [
+          "REL-V3-GTS-02-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-02"
+        ]
+      }
+    },
+    {
+      "id": "GTS-02=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "f36ce2a40d734509b0ab875045c4ebb4797a3fde1b2d748f1210a26941fc5746",
+      "prior_record_sha256": "f36ce2a40d734509b0ab875045c4ebb4797a3fde1b2d748f1210a26941fc5746",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-02",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-02",
+        "contract_ids": [
+          "REL-V3-GTS-02-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "93a5b7262b82126acb3b8ad0f07101b8443cb04df26fcdd2be5b86d97a8b0fa2",
+      "prior_record_sha256": "93a5b7262b82126acb3b8ad0f07101b8443cb04df26fcdd2be5b86d97a8b0fa2",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-03",
+        "contract_ids": [
+          "REL-V3-GTS-03-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-03"
+        ]
+      }
+    },
+    {
+      "id": "GTS-03=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "a060533e233ab678d99e7786084ddf4fe7402554737d83942a7fa731c5c3539b",
+      "prior_record_sha256": "a060533e233ab678d99e7786084ddf4fe7402554737d83942a7fa731c5c3539b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-03",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-03",
+        "contract_ids": [
+          "REL-V3-GTS-03-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "893f8629af24bc10ea604426614a1c8f0ee1d18d16a178514ed28d0f2de1d912",
+      "prior_record_sha256": "893f8629af24bc10ea604426614a1c8f0ee1d18d16a178514ed28d0f2de1d912",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-04",
+        "contract_ids": [
+          "REL-V3-GTS-04-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-04"
+        ]
+      }
+    },
+    {
+      "id": "GTS-04=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "0624901ec18b11e624b89502a98fae57165839e9f879450de5a5b9b372adbae0",
+      "prior_record_sha256": "0624901ec18b11e624b89502a98fae57165839e9f879450de5a5b9b372adbae0",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-04",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-04",
+        "contract_ids": [
+          "REL-V3-GTS-04-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2e1cdf559372a0f69a42cad1f284bd10ed397a5c2946e53dd705f8eaf0c948dc",
+      "prior_record_sha256": "2e1cdf559372a0f69a42cad1f284bd10ed397a5c2946e53dd705f8eaf0c948dc",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-05",
+        "contract_ids": [
+          "REL-V3-GTS-05-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-05"
+        ]
+      }
+    },
+    {
+      "id": "GTS-05=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "2fbdbc76c9b26b636440e727dfbdb375c8539964fce502cc89e5f2c037c45fbc",
+      "prior_record_sha256": "2fbdbc76c9b26b636440e727dfbdb375c8539964fce502cc89e5f2c037c45fbc",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-05",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-05",
+        "contract_ids": [
+          "REL-V3-GTS-05-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-06=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "721c107e21906d5dfd99a38c8c17ffdd09f2e630e11a0cde6e2000dcf6d39c7e",
+      "prior_record_sha256": "721c107e21906d5dfd99a38c8c17ffdd09f2e630e11a0cde6e2000dcf6d39c7e",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-06",
+        "contract_ids": [
+          "REL-V3-GTS-06-TO-CMP-01"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-06"
+        ]
+      }
+    },
+    {
+      "id": "GTS-06=>CMP-02",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d39419fd7f131310ca9c3b3ada954744bc0ee9d7776074490046b53bad47ebb6",
+      "prior_record_sha256": "d39419fd7f131310ca9c3b3ada954744bc0ee9d7776074490046b53bad47ebb6",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-06",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-06",
+        "contract_ids": [
+          "REL-V3-GTS-06-TO-CMP-02"
+        ],
+        "warrant_class": "FINITE_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-01"
+        ]
+      }
+    },
+    {
+      "id": "GTS-07=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "00e4027133abe0875d326f761c12a7e41a14361c7da09c9fbf22b39bda762503",
+      "prior_record_sha256": "00e4027133abe0875d326f761c12a7e41a14361c7da09c9fbf22b39bda762503",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-07",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>GTS-07",
+        "contract_ids": [
+          "REL-V3-GTS-07-TO-CMP-01"
+        ],
+        "warrant_class": "ANALYTICAL_PARTIAL_RECEIVING",
+        "convergence_construction_ids": [
+          "GR-CMP-V3-07"
+        ]
+      }
+    },
+    {
+      "id": "GTS-07=>CMP-02",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "80bc930ff66b93847e1619c15af5a55b14b7bf781538ac33e4f20975f46e6038",
+      "prior_record_sha256": "80bc930ff66b93847e1619c15af5a55b14b7bf781538ac33e4f20975f46e6038",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "GTS-07",
+        "target_id": "CMP-02",
+        "reverse_id": "CMP-02=>GTS-07",
+        "contract_ids": [
+          "REL-V3-GTS-07-TO-CMP-02"
+        ],
+        "warrant_class": "EXAMINED_ACTION_IDENTITY_LIMIT",
+        "convergence_construction_ids": [
+          "GR-CMP2-V3-TGG-LIMIT"
+        ]
+      }
+    },
+    {
+      "id": "MDE-01=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "ac0a879f15d9bd0d31460bf818484e7f72a19d4f5f5f46a4f09636a0d961249e",
+      "prior_record_sha256": "ac0a879f15d9bd0d31460bf818484e7f72a19d4f5f5f46a4f09636a0d961249e",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-01",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-01",
+        "contract_ids": [
+          "REL-V3-MDE-01-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP08",
+          "OP12"
+        ]
+      }
+    },
+    {
+      "id": "MDE-02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "8172d88754c89b2309c45cfe956a0181a0a300ccca0b27523ec9d4521ecb2d59",
+      "prior_record_sha256": "8172d88754c89b2309c45cfe956a0181a0a300ccca0b27523ec9d4521ecb2d59",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-02",
+        "contract_ids": [
+          "REL-V3-MDE-02-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09"
+        ]
+      }
+    },
+    {
+      "id": "MDE-03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "860df1e2d85dd47b6b2012c70337d184a157f2ab8f9272d193e7b9eb2e3aab70",
+      "prior_record_sha256": "860df1e2d85dd47b6b2012c70337d184a157f2ab8f9272d193e7b9eb2e3aab70",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-03",
+        "contract_ids": [
+          "REL-V3-MDE-03-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP08"
+        ]
+      }
+    },
+    {
+      "id": "MDE-04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "938438ec794358c46830bb64fe5804b2007663026cc4480bc555bef72a7d3433",
+      "prior_record_sha256": "938438ec794358c46830bb64fe5804b2007663026cc4480bc555bef72a7d3433",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-04",
+        "contract_ids": [
+          "REL-V3-MDE-04-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09"
+        ]
+      }
+    },
+    {
+      "id": "MDE-05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d9f640dea5b3852f08f2d69bf18a671c93c5609c3c663addfb9e8a6e1212e665",
+      "prior_record_sha256": "d9f640dea5b3852f08f2d69bf18a671c93c5609c3c663addfb9e8a6e1212e665",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-05",
+        "contract_ids": [
+          "REL-V3-MDE-05-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP10"
+        ]
+      }
+    },
+    {
+      "id": "MDE-06=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "b4220f34321635f5f252d9144ddd935067c2bfe1a38f1ee85956fd4b5623e598",
+      "prior_record_sha256": "b4220f34321635f5f252d9144ddd935067c2bfe1a38f1ee85956fd4b5623e598",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-06",
+        "contract_ids": [
+          "REL-V3-MDE-06-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP10"
+        ]
+      }
+    },
+    {
+      "id": "MDE-07=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "d78ab1d795b4104adac109deacfd91784430555ebed5d5239fa4a9e643c8c781",
+      "prior_record_sha256": "d78ab1d795b4104adac109deacfd91784430555ebed5d5239fa4a9e643c8c781",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "MDE-07",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>MDE-07",
+        "contract_ids": [
+          "REL-V3-MDE-07-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP09",
+          "OP08"
+        ]
+      }
+    },
+    {
+      "id": "ONT-01=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "4e71bcc02c82c5a13e5b6bf92907b8789c5556388fffc253f5ed1b06a3bc7100",
+      "prior_record_sha256": "4e71bcc02c82c5a13e5b6bf92907b8789c5556388fffc253f5ed1b06a3bc7100",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-01",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-01",
+        "contract_ids": [
+          "REL-V3-ONT-01-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "ONT-02=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "52ef9136755c13a66bfd27fc0c33c0f94c34913fb7f6c51d30afec5d65934317",
+      "prior_record_sha256": "52ef9136755c13a66bfd27fc0c33c0f94c34913fb7f6c51d30afec5d65934317",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-02",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-02",
+        "contract_ids": [
+          "REL-V3-ONT-02-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP06"
+        ]
+      }
+    },
+    {
+      "id": "ONT-03=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "94c5c9c53e761af656479c90f7596175fb1ce8943b70e3eb5286a83c4a164e24",
+      "prior_record_sha256": "94c5c9c53e761af656479c90f7596175fb1ce8943b70e3eb5286a83c4a164e24",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-03",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-03",
+        "contract_ids": [
+          "REL-V3-ONT-03-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP07"
+        ]
+      }
+    },
+    {
+      "id": "ONT-04=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "e3c70197f4777e42471544963431678bed002a7222ae746ccbd64d5f7e06e598",
+      "prior_record_sha256": "e3c70197f4777e42471544963431678bed002a7222ae746ccbd64d5f7e06e598",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-04",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-04",
+        "contract_ids": [
+          "REL-V3-ONT-04-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP04"
+        ]
+      }
+    },
+    {
+      "id": "ONT-05=>CMP-01",
+      "status": "MATERIAL_RELATION",
+      "sha256": "565a3596a124a2e14d68452532ae257df94671eb2f0902966036f9ea310baa3b",
+      "prior_record_sha256": "565a3596a124a2e14d68452532ae257df94671eb2f0902966036f9ea310baa3b",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-05",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-05",
+        "contract_ids": [
+          "REL-V3-ONT-05-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": [
+          "OP07"
+        ]
+      }
+    },
+    {
+      "id": "ONT-06=>CMP-01",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "083297606d43165ccb89cb94415a0c2ae7b7ba4dc9a3d5793a6eab999e4000d9",
+      "prior_record_sha256": "083297606d43165ccb89cb94415a0c2ae7b7ba4dc9a3d5793a6eab999e4000d9",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-06",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-06",
+        "contract_ids": [
+          "REL-V3-ONT-06-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": []
+      }
+    },
+    {
+      "id": "ONT-07=>CMP-01",
+      "status": "UNRESOLVED_AFTER_EXAMINATION",
+      "sha256": "09a1875a4f5f1f1e096d06ef54ed7f3afa4240fb6db5a1293d3ef7f9f2553a03",
+      "prior_record_sha256": "09a1875a4f5f1f1e096d06ef54ed7f3afa4240fb6db5a1293d3ef7f9f2553a03",
+      "comparison": "exact",
+      "semantic_fields": {
+        "source_id": "ONT-07",
+        "target_id": "CMP-01",
+        "reverse_id": "CMP-01=>ONT-07",
+        "contract_ids": [
+          "REL-V3-ONT-07-TO-CMP-01"
+        ],
+        "warrant_class": "AUTHOR_EXPLICIT_RECEIVING_OF_PRESERVED_OUTPUTS",
+        "convergence_construction_ids": []
+      }
+    }
+  ],
+  "canonical_record_hash_encoding": "UTF-8 json.dumps(ensure_ascii=False, sort_keys=True, separators=(comma,colon)) without terminal newline.",
+  "private_record_hash_boundary": "Hashes bind private canonical direction payloads. Public provenance projection can change a payload hash; public checks use its current semantic fields and unchanged scientific experiment hashes instead.",
+  "accepted_construction_count": 37,
+  "unchanged_disciplinary_chapters": [
+    {
+      "path": "reports/01-FCA-and-Ontology.md",
+      "bytes": 33806,
+      "sha256": "9ba37a1f86ba3feed3b88dae3c005ba370338f944a37e07d203bac274ff9e930"
+    },
+    {
+      "path": "reports/02-MDE-and-Graph-Transformation.md",
+      "bytes": 33905,
+      "sha256": "343c7df2a8ac4ee0c19564003c666d07ef18917f96e8653bb4c23b8753bf13f9"
+    },
+    {
+      "path": "reports/03-Model-Based-Diagnosis.md",
+      "bytes": 38760,
+      "sha256": "1d529af662ad002fe27941410491034e5d87aa77c3493245f3c966449cf28785"
+    },
+    {
+      "path": "reports/04-Diagnosis-Frontier-Supplement.md",
+      "bytes": 16108,
+      "sha256": "fe763c86e633505814a7b1054b8ee88920c8d4b82fcb3c0c0db42b88fcd0f739"
+    },
+    {
+      "path": "reports/08-Source-Register.md",
+      "bytes": 65757,
+      "sha256": "3015561e014fa9a4a820499fc0b92457f786c0fdebc8e2f803ec122a39f8f2d2"
+    },
+    {
+      "path": "reports/10-FCA-Bases-and-Exploration.md",
+      "bytes": 27973,
+      "sha256": "110d81d25ea378924d018dfd1bf13f8577075a695852f433cc3358ae5d7fcd26"
+    },
+    {
+      "path": "reports/11-Graph-Repair-Continuation.md",
+      "bytes": 20546,
+      "sha256": "6405bdaa338c9fcf9229e8b8844aaae4423d2ba6590920c3e5497c4dd52819c3"
+    },
+    {
+      "path": "reports/13-Cost-Aware-Query-Control.md",
+      "bytes": 4871,
+      "sha256": "9f9083b62346a70ba8158f704ca2753de15d4d37c9acd3dd55cadccd8cb84358"
+    }
+  ],
+  "prior_scientific_instruments_executed": 0,
+  "current_new_instrument": "experiments/fca_actions/fca_action_receiving.py"
+}

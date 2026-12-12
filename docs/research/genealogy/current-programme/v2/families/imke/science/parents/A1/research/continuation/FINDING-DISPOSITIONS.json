@@ -1,0 +1,261 @@
+{
+  "id": "A1-L1-V2-FINDING-DISPOSITIONS",
+  "date": "2026-12-06",
+  "role": "Author disposition for D receiving, not a self-issued acceptance",
+  "required_findings": [
+    {
+      "id": "A1-F01",
+      "work_order": "W01",
+      "classification": "Material receiving/admission development",
+      "author_disposition": "SUBSTANTIATED_AT_CONCRETE_CONDITIONAL_SCOPES_AND_CAUSAL_DEPENDENCIES_CORRECTED",
+      "grounds": "All12 questioned source→DB16 maps now specify output, common context, candidate/operation, receiving assessment, changed or absent-input consequence, cheap comparator, nontrigger and uncertainty. IR09 qualifies examined assertion scope through an explicit map while the feasible domain remains independent. The actual121-cell/43-family rule history and formal-receiver siblings are traced; no density target.",
+      "affected_scope": "W01 originating DB work:40blocks/46directions; W02 endpoint refresh:60blocks/64directions; union96storage blocks/106actual affected directions. Root causal work promotes4CI→DB16 constraints and sharpens8DB10↔CI maps. ARIR48 and CI16 IR09/10 interfaces are examined with no further semantic change.",
+      "preserved": "DBX-163-R04 AR05→DB16 and DBX-113-R01 DB10→AR01 remain exact record objects. Original Abacus strictness witness and all independently meaningful reverse directions remain.",
+      "evidence": [
+        "OPTIMIZER-RECEIVING.md",
+        "OPTIMIZER-RECEIVING.json",
+        "W01-RELATION-DISPOSITION.json",
+        "CI-FORMAL-RECEIVING.md",
+        "CI-RELATION-CORRECTIONS.json",
+        "ARIR-INQUIRY-RECEIVING.json"
+      ],
+      "limit": "Conditional analytical receiving, not a metric-complete optimizer, implemented pipeline, empirical benefit or new global theorem. Terminal D judgment pending."
+    },
+    {
+      "id": "A1-F02",
+      "work_order": "W02",
+      "classification": "Material economical-inquiry development",
+      "author_disposition": "DEVELOPED_MECHANISM_AND_SUFFICIENT_CHEAP_COMPARATOR_WITH_EXAMINED_UNCERTAINTY",
+      "grounds": "Received primary action-cost/benefit analysis and an estimation lead at exact access scope. Developed finite D/T/stop decision: adaptive baseline gain53/25; T-first9/5; D-only7/5. Competent posterior-aware table equals finite policy evaluation. Changed costs/prior/signal and activation charge yield direct-only, targeted-first or stopping; admissible r interval yields UNKNOWN unique choice. Serialized current/stale/missing-version outcomes enter actual branches.",
+      "affected_scope": "IR09/10 and predicates/attributes/profiles, BR-IR03/08, source/history/configuration records; CI01/04 interfaces, synthesis/configurations/novelty, DOC03/OI03 and full public counterpart.",
+      "preserved": "IR01–08, source01–27 and all original IR probe inputs/code/results remain unchanged. General qualitative scope/abstention is separate from the optional numerical comparison. No supplied term is credited as autonomous discovery.",
+      "evidence": [
+        "INQUIRY-SOURCE-ANALYSIS.md",
+        "INQUIRY-SEARCH-AND-ACCESS.json",
+        "INQUIRY-DECISION-MECHANISM.md",
+        "inquiry/inputs.json",
+        "inquiry/run_inquiry.py",
+        "inquiry/RESULTS.json",
+        "inquiry/receiving-inputs.json",
+        "inquiry/receiving-results.json",
+        "IR-REVISION-RECORD.json"
+      ],
+      "limit": "All numerical forecasts/costs are authored assumptions. No measured user/model/native efficacy, global search optimum or original priority. Known activation h assumes comparison inputs already supplied; acquiring unknown forecasts is unmodeled. Fuhr original full text remains unreceived."
+    },
+    {
+      "id": "A1-F03",
+      "work_order": "W03",
+      "classification": "Bounded executable-domain correction",
+      "author_disposition": "CORRECTED_ZERO_BUDGET_WITH_ORIGINAL_POSITIVE_RESULTS_PRESERVED",
+      "grounds": "Refill now guards k>0 before any applicability scan or append. Exact D adverse k0/dry case changes refill r1/r2 to[] and checks5to0; prefilter remains[] with5checks. Corrected original k2/humid complete output is byte-identical to frozen v1 RESULTS.json.",
+      "affected_scope": "Operative root probe, exact before/after evidence, METHOD, CI01 property/predicate/profile, configurations and docs/operative intake. Mathematical k>=0 boundary retained; equality remains separate from task sufficiency.",
+      "preserved": "Original author input bytes and complete result bytes; exact D altered input and adverse observation; separate cheap direct result and all unrelated observations.",
+      "evidence": [
+        "ZERO-BUDGET-CORRECTION.md",
+        "ZERO-BUDGET-CORRECTION.json",
+        "zero-budget/"
+      ],
+      "limit": "Two targeted cases only, not a broader benchmark or general retrieval efficacy measurement. Zero refill work does not imply zero total work."
+    },
+    {
+      "id": "A1-W04",
+      "work_order": "W04",
+      "classification": "Complete successor and three-delivery propagation",
+      "author_disposition": "PROPAGATED_COMPLETE_REVIEW_READY_SUCCESSOR; EXACT_MANIFEST_AND_OUTER_FREEZE_BIND_DELIVERY",
+      "grounds": "Stable canonical claims, complete candidate history/source/access records, current originating contracts and regenerated lossless indexes, full narrative, complete unpublished public edition/correspondence, documentation and operative intake carry the corrected science. Prior v1 archive and complete D review packet remain private history/authority evidence.",
+      "affected_scope": "Complete author core and public projection; DOC01–06/OI01–06; S handoff; affected independent checker report/input identities; exact manifests, structural validation and archive readback.",
+      "preserved": "Substantial database/IR/archival bodies, original positive/adverse outcomes, raw private cold responses and public derived-evidence limit, primary source-access limitations, historical diagnostic identities.",
+      "evidence": [
+        "FINDING-DISPOSITIONS.md",
+        "PRESERVATION-AND-CHANGE-RECEIPT.json",
+        "ROOT-PROPAGATION-RECEIPT.json",
+        "independent-check/",
+        "../integration/DOCUMENTATION-DISPOSITIONS.json",
+        "../integration/OPERATIVE-INTAKE.json"
+      ],
+      "limit": "Prepared scientific/public/documentation/operative inputs are not external publication, current maintained documentation changes, native incorporation, terminal scientific qualification or S authorization."
+    }
+  ],
+  "twelve_relation_dispositions": [
+    {
+      "relation_id": "DBX-087-R01",
+      "source": "IR-03",
+      "target": "DB-16",
+      "mechanism": "A changed query is not an equivalent cached subplan",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-IR03"
+    },
+    {
+      "relation_id": "DBX-087-R02",
+      "source": "IR-04",
+      "target": "DB-16",
+      "mechanism": "Portfolio overlap changes a component quality contribution",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-IR04"
+    },
+    {
+      "relation_id": "DBX-087-R03",
+      "source": "IR-07",
+      "target": "DB-16",
+      "mechanism": "A support map detects a lossy context substitution",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-IR07"
+    },
+    {
+      "relation_id": "DBX-087-R04",
+      "source": "IR-08",
+      "target": "DB-16",
+      "mechanism": "Context compatibility bounds a precedent-fetch substitution",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-IR08"
+    },
+    {
+      "relation_id": "DBX-087-R05",
+      "source": "IR-09",
+      "target": "DB-16",
+      "mechanism": "Coverage qualifies the examined optimality assertion, not feasibility",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-IR09"
+    },
+    {
+      "relation_id": "DBX-163-R01",
+      "source": "AR-01",
+      "target": "DB-16",
+      "mechanism": "Record-role identity constrains content deduplication",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR01"
+    },
+    {
+      "relation_id": "DBX-163-R02",
+      "source": "AR-02",
+      "target": "DB-16",
+      "mechanism": "Quality facets prevent an authenticity score replacing factual adequacy",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR02"
+    },
+    {
+      "relation_id": "DBX-163-R03",
+      "source": "AR-04",
+      "target": "DB-16",
+      "mechanism": "Attribution-preserving redescription is a substitution condition",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR04"
+    },
+    {
+      "relation_id": "DBX-163-R05",
+      "source": "AR-06",
+      "target": "DB-16",
+      "mechanism": "A codebook dependency qualifies decoder feasibility",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR06"
+    },
+    {
+      "relation_id": "DBX-163-R06",
+      "source": "AR-08",
+      "target": "DB-16",
+      "mechanism": "Historical approval cannot substitute for current-use assessment",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR08"
+    },
+    {
+      "relation_id": "DBX-163-R07",
+      "source": "AR-11",
+      "target": "DB-16",
+      "mechanism": "An attributed omission changes representation feasibility",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR11"
+    },
+    {
+      "relation_id": "DBX-163-R08",
+      "source": "AR-12",
+      "target": "DB-16",
+      "mechanism": "Rerunning a query at a new state changes the evidential subject",
+      "disposition": "MATERIAL_RELATION",
+      "case_id": "W01-AR12"
+    }
+  ],
+  "additional_consistency_corrections": [
+    {
+      "id": "PUBLIC-EVIDENCE-IDENTITY-01",
+      "independent_finding_id": "F-IC-06",
+      "origin": "Fresh bounded independent checker",
+      "finding": "A public projection replaced the historical COLD-RESULTS filename with COLD-OBSERVATIONS while retaining the raw record hash, creating a false path/hash assertion.",
+      "disposition": "Remove evidence-referent renaming from the projection rule for every affected carrier. Preserve the raw record path/hash as withheld private evidence and add a separate public derived-record path/hash and access boundary. Original author records remain unchanged.",
+      "evidence": [
+        "independent-check/FINAL-REPORT.md",
+        "../../PUBLIC-SOURCE-LIMITS.md"
+      ]
+    },
+    {
+      "id": "IR-STATUS-V2-CORRECTION",
+      "independent_finding_id": "F-IC-05",
+      "origin": "Fresh bounded independent checker",
+      "finding": "Current-looking IR status retained the historical27-source count although current register has31.",
+      "disposition": "Add current v2 population and scientific-state section; label the original full text historical. No source or scientific result changes.",
+      "evidence": [
+        "STATUS-CORRECTION.json",
+        "../retrieval/IR-STATUS.md"
+      ]
+    },
+    {
+      "id": "A1-SELF-F04",
+      "origin": "Root author",
+      "finding": "v1 prose said the scoped projection loses authorship, but original recorded result says it determines authorship on the three-history domain.",
+      "disposition": "Correct CI02 and prose; test vectors are injective on that finite domain. Preserve original input/results. An omitted field alone is not a determinacy counterexample.",
+      "evidence": [
+        "CI-FORMAL-RECEIVING.md",
+        "ROOT-PROPAGATION-RECEIPT.json",
+        "../probes/RESULTS.json"
+      ]
+    },
+    {
+      "id": "F-IC-01",
+      "origin": "Fresh bounded independent checker",
+      "finding": "Initial continuation labeled a missing-prior result without actually exercising absent-input handling; a real absent-prior challenge raised KeyError.",
+      "disposition": "Actual required-field presence checker now precedes policy evaluation; INQ-MISSING deletes the prior and uses that checker. Independent startup challenge returns UNKNOWN and no policy/receiving output. Failed original challenge retained.",
+      "evidence": [
+        "inquiry/run_inquiry.py",
+        "inquiry/RESULTS.json",
+        "independent-check/execution-01/RESULTS.json",
+        "independent-check/execution-02/RESULTS.json"
+      ]
+    },
+    {
+      "id": "F-IC-02",
+      "origin": "Fresh bounded independent checker",
+      "finding": "Initial preparation-cost prose blurred known prospective activation with paying to obtain unknown model inputs.",
+      "disposition": "Define h as known prospective charge payable only when D/T is selected with comparison forecasts already supplied. Real forecast-acquisition metainquiry remains unmodeled; propagate through IR, mechanism, synthesis and intake.",
+      "evidence": [
+        "INQUIRY-DECISION-MECHANISM.md",
+        "IR-FRESH-CORRECTION-RECORD.json",
+        "independent-check/execution-02/RESULTS.json"
+      ]
+    },
+    {
+      "id": "W01-TRACE-01",
+      "independent_finding_id": "F-IC-03",
+      "origin": "Fresh bounded independent checker",
+      "finding": "Family-screen current_operation_examples held predecessor clauses for six revised families.",
+      "disposition": "Retain predecessor_operation_examples and separately populate actual current_operation_examples from final blocks. No science/status change; exact corrected comparison retained.",
+      "evidence": [
+        "w01-evidence/TRACEABILITY-CORRECTION.json",
+        "OPTIMIZER-RECEIVING.json"
+      ]
+    },
+    {
+      "id": "CI-SUM-01",
+      "independent_finding_id": "F-IC-04",
+      "origin": "Fresh bounded independent checker",
+      "finding": "Two machine-readable CI02↔DB10 contracts still listed aggregate/absence alternatives while the prose provided a specific SUM illustration.",
+      "disposition": "Bind both contracts to SUM over [3,7] versus [4,6], total10 versus contributor-list question. Distinguish this enlarged illustrative pair from the unchanged original three-history fixture; retain full input-list and value-only alternatives.",
+      "evidence": [
+        "CI-FORMAL-RECEIVING.md",
+        "CI-RELATION-CORRECTIONS.json"
+      ]
+    }
+  ],
+  "independent_check": "Fresh distinct bounded supporting context saved challenge map before science reads and independently checked affected arithmetic/receiving/relations/propagation; its exact report and limitations are retained. Not either D terminal function.",
+  "terminal_state": "AUTHOR_SUCCESSOR_FOR_REVIEW; CORRECTED-SUBJECT_FIRST_FUNCTION_AND_FRESH_SECOND_FUNCTION_PENDING",
+  "optional_work": "Weaker optimizer frontier theorem, recursive provenance, harder cold receiving, changing archival-needs distribution and native efficacy remain optional unless a stronger dependent claim is proposed.",
+  "authority": "No publication or native implementation performed or authorized by this disposition."
+}

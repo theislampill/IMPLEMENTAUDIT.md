@@ -1,0 +1,87 @@
+[
+  {
+    "id": "VIS-DEP01",
+    "members": [
+      "VIS-S08",
+      "VIS-S09"
+    ],
+    "kind": "shared_author_and_framework",
+    "consequence": "Task/nested agreements are conceptual continuity, not independent empirical replication."
+  },
+  {
+    "id": "VIS-DEP02",
+    "members": [
+      "VIS-S15",
+      "VIS-S16",
+      "VIS-S17",
+      "VIS-S19"
+    ],
+    "kind": "shared_author_and_citation_network",
+    "consequence": "Keep formal, empirical and qualitative evidence separate; repeated citation does not multiply support."
+  },
+  {
+    "id": "VIS-DEP03",
+    "members": [
+      "VIS-S20",
+      "VIS-S21",
+      "VIS-S26"
+    ],
+    "kind": "overlapping_author_team_and_design_framework",
+    "consequence": "Related accessible-visualization contributions with distinct studies; not fully independent corroboration."
+  },
+  {
+    "id": "VIS-DEP04",
+    "members": [
+      "VIS-S23",
+      "VIS-S24"
+    ],
+    "kind": "same_team_related_benchmark_ancestry",
+    "consequence": "No two independent model replications; inspect distinct metrics and source versions."
+  },
+  {
+    "id": "VIS-DEP05",
+    "members": [
+      "VIS-P01",
+      "VIS-P02",
+      "VIS-P03",
+      "VIS-P04",
+      "VIS-P05",
+      "VIS-P06",
+      "VIS-P07",
+      "VIS-P08",
+      "VIS-P09",
+      "VIS-P10",
+      "VIS-P11",
+      "VIS-P12"
+    ],
+    "kind": "single_A3_helper_model_judgment",
+    "consequence": "These records are contributing authorship. Fresh nonauthor review remains necessary."
+  },
+  {
+    "id": "VIS-DEP06",
+    "members": [
+      "VIS-S22",
+      "VIS-S27"
+    ],
+    "kind": "source_chart_reuse",
+    "consequence": "ChartHal samples CharXiv; another question set does not make original image corpus independent."
+  },
+  {
+    "id": "VIS-DEP07",
+    "members": [
+      "VIS-S24",
+      "VIS-S29"
+    ],
+    "kind": "benchmark_evidence_reuse",
+    "consequence": "MisVisAgentBench uses VisDeception and MisleadingChartQA evidence units; action evaluation extends outcome but shares evidence ancestry."
+  },
+  {
+    "id": "VIS-DEP08",
+    "members": [
+      "VIS-S30",
+      "VIS-S26"
+    ],
+    "kind": "adapted_task_and_citation",
+    "consequence": "Benthic reuses grouping/anomaly idea with different navigation, population and study design; no equal-condition effect comparison."
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "VIS-A01",
+    "name": "semantic_mapping",
+    "bearer": "data-to-view specification",
+    "domain": "typed mapping from data relation/scale/unit/status to visual channel",
+    "units": "categorical schema",
+    "status": "inspected/derived",
+    "measurement": "schema plus domain interpretation",
+    "missing": "UNKNOWN if relation meaning unspecified",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A02",
+    "name": "task_signature",
+    "bearer": "reader-task pair",
+    "domain": "goal, input, output, action space and payoff or interpretive goal",
+    "units": "typed record",
+    "status": "elicited/assumed",
+    "measurement": "task specification plus observation",
+    "missing": "UNKNOWN if task or intended reader absent",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A03",
+    "name": "interpretation_error",
+    "bearer": "task response",
+    "domain": "difference from domain-grounded reference answer",
+    "units": "task-dependent error; avoid arbitrary composite score",
+    "status": "observed only in actual trials",
+    "measurement": "record response, reference and judging method",
+    "missing": "unobserved is UNKNOWN",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A04",
+    "name": "expected_utility",
+    "bearer": "decision policy and information state",
+    "domain": "expected payoff under declared state distribution",
+    "units": "declared payoff units",
+    "status": "derived or estimated",
+    "measurement": "sum/integral with explicit distribution; estimates carry uncertainty",
+    "missing": "UNKNOWN for unestablished distribution; zero value is not a failed display",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A05",
+    "name": "uncertainty_description",
+    "bearer": "quantity/relation",
+    "domain": "distribution or bounded qualitative statement with source and dependence",
+    "units": "probability/interval/category as appropriate",
+    "status": "observed/estimated/assumed distinguished",
+    "measurement": "source and model checking",
+    "missing": "unknown, missing, absent and inapplicable distinct",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A06",
+    "name": "total_representation_cost",
+    "bearer": "artifact/session lifecycle",
+    "domain": "construction, reading, interaction, learning, rendering, maintenance and receiving",
+    "units": "minutes/tokens/currency separately unless conversion justified",
+    "status": "measured components plus explicitly unmeasured terms",
+    "measurement": "instrumented timings/cost log",
+    "missing": "unmeasured is UNKNOWN not free",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A07",
+    "name": "reader_access",
+    "bearer": "reader with tools",
+    "domain": "ability to perform needed operations with available modalities",
+    "units": "operation-by-operation categorical result",
+    "status": "observed/assumed",
+    "measurement": "task walkthrough or intended-reader study",
+    "missing": "not visually available is not machine-read success",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A08",
+    "name": "view_state_identity",
+    "bearer": "interactive view at time",
+    "domain": "data version plus transformation/filter/annotation state",
+    "units": "structured identifier",
+    "status": "recorded",
+    "measurement": "state export and replay inspection",
+    "missing": "absent state makes replay UNKNOWN",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  },
+  {
+    "id": "VIS-A09",
+    "name": "provenance_status",
+    "bearer": "displayed assertion",
+    "domain": "origin, scope/version and proposed/established/rejected/unresolved status",
+    "units": "categorical",
+    "status": "recorded",
+    "measurement": "claim/source audit",
+    "missing": "a legitimate source does not prove assertion truth",
+    "uncertainty": "Report measurement/extraction ambiguity separately; no universal precision presumed.",
+    "currentness": "Bound to data, task, reader and instrument version; changes reopen dependent predicates."
+  }
+]

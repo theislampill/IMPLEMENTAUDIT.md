@@ -1,0 +1,76 @@
+{
+  "created": "2026-12-06",
+  "role": "A3 contributing author, not independent reviewer",
+  "branches": [
+    {
+      "id": "DSR-B01",
+      "branch": "Artificial science and satisficing",
+      "provisional_question": "Simon on artifact purpose, inner/outer environments and heuristic search; design knowledge versus natural explanation",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B02",
+      "branch": "Problem framing and reflection",
+      "provisional_question": "Rittel/Webber, Sch\u00f6n and problem/solution coevolution; changed problems versus hidden failure",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B03",
+      "branch": "IS artifact and research activity",
+      "provisional_question": "March/Smith, Hevner; constructs/models/methods/instantiations; build/evaluate/theorize/justify",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B04",
+      "branch": "Design theory and explanatory knowledge",
+      "provisional_question": "Walls, Gregor/Jones; principle validity, kernel/justificatory knowledge, testable design propositions",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B05",
+      "branch": "Research processes and situated intervention",
+      "provisional_question": "Peffers DSRM, Hevner cycles, Sein ADR; process usefulness versus ritualized retrospective narratives",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B06",
+      "branch": "Evaluation and competing explanations",
+      "provisional_question": "FEDS; formative/summative, artificial/naturalistic, ex-ante/ex-post; causal, utility, principle and artifact claims",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B07",
+      "branch": "Knowledge contribution and novelty",
+      "provisional_question": "Gregor/Hevner improvement/exaptation/invention/routine; existing knowledge in new contexts",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B08",
+      "branch": "Constructive search and recombination",
+      "provisional_question": "Mechanism alternatives, design-space exploration, action-driven learning, negative results and economical inquiry",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B09",
+      "branch": "Transparency and criticism",
+      "provisional_question": "Retrospective rationalization, insufficient baselines, prescriptions, generalization and 2024 transparency commentary",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    },
+    {
+      "id": "DSR-B10",
+      "branch": "Current frontier and transfer",
+      "provisional_question": "2025-2026 DSR developments, generative-AI design support, dependence, reproducibility and bounded transfer",
+      "status": "NOT_YET_INVESTIGATED",
+      "established_before_search": true
+    }
+  ]
+}

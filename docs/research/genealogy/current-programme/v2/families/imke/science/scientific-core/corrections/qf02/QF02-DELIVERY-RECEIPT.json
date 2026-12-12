@@ -1,0 +1,36 @@
+{
+  "status": "QF02_AUTHOR_DELIVERY_READY",
+  "finding": "QF02",
+  "baseline_scientific_manifest_sha256": "6dc6b881996e27becc773914bc1460761970dedce6bf84a03484ff3f1fa8def4",
+  "lane_manifest_sha256": "5adbf79186c00f61bc57e5d2a496f54ce9434f0dda7fd7b981538148323668af",
+  "file_count_in_manifest": 24,
+  "material_before": 16,
+  "material_after": 13,
+  "unresolved_after": 3,
+  "withdrawn_separate_credit": [
+    "A3:DSR-P05>A1:DB-15",
+    "A3:KM-P10>A1:DB-15",
+    "A3:KM-P14>A1:DB-15"
+  ],
+  "retained_positive_controls": [
+    "A3:VIS-P06",
+    "A3:KM-P07",
+    "A3:C-P01"
+  ],
+  "opposites_individually_assessed": 16,
+  "opposite_statuses_changed": 0,
+  "affected_checks_passed": 16,
+  "overlay_check": "PASS; idempotent, portable, inherited content preserved",
+  "new_empirical_trials": 0,
+  "constituent_suite_reruns": 0,
+  "integration_entry": "apply_overlay.py: apply_overlay(core)",
+  "portable_replay_entry": "check_qf02.py on writable copy",
+  "historical_preparation_scripts": [
+    "prepare_qf02.py",
+    "patch_and_replay.py"
+  ],
+  "complete_inputs_preserved_by_root": true,
+  "full_core_freeze_owner": "root",
+  "independent_terminal_acceptance": false,
+  "permissions_boundary": "No publication, RLGWO mutation, native implementation, canonical target qualification, merge, engineering acceptance or closure."
+}

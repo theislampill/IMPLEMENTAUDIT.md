@@ -1,0 +1,16 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "fixed_at_utc": "2026-12-07T07:01:24.231471+00:00",
+  "critique_path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/DRAFT-PREPARATION-CRITIQUE.md",
+  "critique_sha256": "70ccfe166091731564db3c018ed5cb6528b04ddbd88c547e5d073bb38f5b8c53",
+  "frozen_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "stage": "actual scientific drafts; complete package propagation pending",
+  "specific_concerns": [
+    {
+      "id": "PREP-V3-C01",
+      "status": "ADDRESSED_IN_CURRENT_AUTHOR_DRAFT"
+    }
+  ],
+  "no_terminal_qualification_issued": true,
+  "no_author_core_mutation": true
+}

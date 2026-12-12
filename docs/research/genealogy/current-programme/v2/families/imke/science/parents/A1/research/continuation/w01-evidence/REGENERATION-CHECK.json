@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "meaning": "Targeted regeneration after the family-screen traceability correction retains exact predecessor/current clauses and is identical at fixed final inputs; no new science or empirical check.",
+  "command": "python research/database/build_cross_blocks.py",
+  "before": {
+    "integration/DB-CROSS-BLOCKS.json": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+    "continuation/OPTIMIZER-RECEIVING.md": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+    "continuation/OPTIMIZER-RECEIVING.json": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+    "continuation/W01-RELATION-DISPOSITION.json": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+    "continuation/w01-evidence/ANALYTICAL-CHECKS.json": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+    "continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde"
+  },
+  "after": {
+    "integration/DB-CROSS-BLOCKS.json": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+    "continuation/OPTIMIZER-RECEIVING.md": "59e30acf50c4220182597fc630865d12c8fd027dea8ab82336a5eded3260a5a4",
+    "continuation/OPTIMIZER-RECEIVING.json": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+    "continuation/W01-RELATION-DISPOSITION.json": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+    "continuation/w01-evidence/ANALYTICAL-CHECKS.json": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+    "continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde"
+  },
+  "historical_regeneration_observation": {
+    "status": "PASS",
+    "meaning": "Original cross constructor routes to W01 continuation and regenerates identical scientific outputs at fixed current source inputs; no empirical or independent qualification.",
+    "command": "python research/database/build_cross_blocks.py",
+    "before": {
+      "integration/DB-CROSS-BLOCKS.json": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "continuation/OPTIMIZER-RECEIVING.md": "d99e6e69b562fc1e770e337636a86534dacbb83444cb76d3edb71d9d4755bb07",
+      "continuation/OPTIMIZER-RECEIVING.json": "b63abb49ac63c830be9fe7bd742bbc5de489676e02d659b041c542bde3f3c4d7",
+      "continuation/W01-RELATION-DISPOSITION.json": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "continuation/w01-evidence/ANALYTICAL-CHECKS.json": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+      "continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde"
+    },
+    "after": {
+      "integration/DB-CROSS-BLOCKS.json": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+      "continuation/OPTIMIZER-RECEIVING.md": "d99e6e69b562fc1e770e337636a86534dacbb83444cb76d3edb71d9d4755bb07",
+      "continuation/OPTIMIZER-RECEIVING.json": "b63abb49ac63c830be9fe7bd742bbc5de489676e02d659b041c542bde3f3c4d7",
+      "continuation/W01-RELATION-DISPOSITION.json": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+      "continuation/w01-evidence/ANALYTICAL-CHECKS.json": "87322880c2c4aad5e75d50a6a98533544187f63da7f41f11e1d20cfc814b5aa2",
+      "continuation/w01-evidence/RECEIVED-CLAIM-SNAPSHOTS.json": "fc0a4b71ef10a19f2c01d11ecc05778da9ce23b09ff04ebee06077fd90a42dde"
+    }
+  }
+}

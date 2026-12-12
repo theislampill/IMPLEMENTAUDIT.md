@@ -1,0 +1,19 @@
+# IMKE S initial scientific branch map
+
+Author: /root, separate S context. Date: 6 December 2026 (owner timezone).
+Status: initial author inquiry, not an adversarial review or accepting judgment.
+Exposure: launch commission, scientific standard, admission guide, D boundaries and inherited programme context. Constituent canonical populations have been inventoried; full substantive receiving is continuing. No S review reasoning exists or has been received.
+
+1. **Question and action sufficiency.** When does an information projection preserve an exact question, a legal option, or a useful action? Test whether the received factorization and common-action foundations compose into a constructive representation choice; preserve nonempty domains, ground actions, independent losses and actual decoders. Rival: the existing finite row table already achieves the whole result.
+2. **Evidence selection changes the possible-world population.** Can archival context, counterevidence and semantic commitments alter which models must be considered before selecting an action? Compare relevance ranking, version/applicability selection and direct inspection on the same source corpus; distinguish missing evidence from falsity. Rival: extra information or an authoritative label produces the gain.
+3. **Question-directed diagnosis and inquiry.** Can model conflicts, retrieval and an explicit use criterion choose a cheaper sufficient inquiry than exact-state identification? Separate each task objective and supplied likelihood/cost from measured benefit. Rival: the competent posterior-aware table already matches the proposed policy.
+4. **Selective reopening and historical preservation.** Under a changed premise, what information permits retaining valid answers while reopening affected use decisions? Investigate dependencies, alternative explanations and temporal/context validity. Rival: a manually maintained dependency list suffices; historical retirement is confused with invalidation.
+5. **Transformation and interpretation order.** When do abstraction, model transformation, retrieval and presentation commute for a protected question? Seek positive commuting cases and an explicit order-dependent failure. Rival: incompatible carriers or a changed question explain the difference.
+6. **Constructive solution reuse.** Can typed experience retrieval constrain or enlarge a useful model/design search space without transferring unsupported fitness? Inspect a construction and substitute cheaper direct generation; distinguish a supplied answer from a newly constructed result.
+7. **Common joint witness.** Can apparently compatible pairwise interfaces fail jointly? Investigate actual action identities, scope, evidence and budgets. Test all purported necessary parents and alternative arities, without requiring every useful result to be three-way.
+8. **Interpretation and consumer evidence.** What can tables, text, visual encodings and interactive inspection actually preserve? Formal discriminability may be tested; human or LLM benefit requires a separate observed instrument. Do not infer reader competence from a correct encoding.
+9. **Recursive receiving and future synthesis.** Can the proposed mechanism improve this investigation's own receiving without circularly certifying science? Preserve source-level losses and nonassociativity questions, and do not perform the separate future nine-to-three-to-one programme.
+
+For every branch retain: actual source routes; claim-bearing operation; contrary discriminator; adequate comparator; actual arity; construction/reading/context/review/maintenance burden; source/access and execution ceilings; and a stopping or re-entry rationale.
+
+Initial claim policy: no worldwide-novelty assertion; no programme-relative novelty without actual preceding-corpus comparison; no new property quota. New derivations, examples, useful scoped mechanisms and constraints remain valuable at their warranted level.

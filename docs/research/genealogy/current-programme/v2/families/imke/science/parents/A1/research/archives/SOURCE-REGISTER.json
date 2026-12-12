@@ -1,0 +1,683 @@
+{
+  "schema_version": "1.0",
+  "research_cutoff": "2026-12-06 America/New_York",
+  "sources": [
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-01",
+      "authors": [
+        "Hilary Jenkinson"
+      ],
+      "title": "A Manual of Archive Administration Including the Problems of War Archives and Archive Making",
+      "date": "1922",
+      "version": "First edition; Clarendon Press",
+      "url": "https://archive.org/download/manualofarchivea00jenk/manualofarchivea00jenk_djvu.txt",
+      "inspected_sections": [
+        "Preface references to Dutch manual (bounded passages)",
+        "Part I §§3–4, printed pp.11–13: definition, impartiality, custody, contrary footnote",
+        "Part III §7, printed pp.128–129: selection and competence"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT_ORIGINAL_OCR",
+      "evidence_kind": "Historical primary theoretical/professional text",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-03",
+        "AR-08"
+      ],
+      "claims_limited": "OCR received, not whole-book close reading. His impartiality claim is conditional on administrative interpretation; the p.12 footnote explicitly identifies incomplete/inaccurate receipt rolls. Do not infer factual truth or endorse all of his exclusionary custody doctrine.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ],
+      "retrieval_notes": "Wikimedia PDF route403; actual Internet Archive original OCR recovered locally. Modern legal rules not inferred.",
+      "received_working_copy_sha256": "e047927b1d7f49f38e344ff00d91fa62113e1be1ae9c549a01864999834c7918",
+      "received_working_copy_bytes": 719057
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-02",
+      "authors": [
+        "T. R. Schellenberg"
+      ],
+      "title": "The Appraisal of Modern Public Records",
+      "date": "1956-10",
+      "version": "Bulletins of the National Archives No.8; NARA official web republication",
+      "url": "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-intro.html",
+      "related_urls": [
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-informational-values.html",
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-evidential-values.html",
+        "https://www.archives.gov/research/alic/reference/archives-resources/appraisal-conclusions.html"
+      ],
+      "inspected_sections": [
+        "Introduction: costs, primary/secondary and evidential/informational values",
+        "Informational values opening: uniqueness, form, importance",
+        "Indexed evidential/conclusion passages"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Historical primary appraisal theory and professional analysis",
+      "claims_supported": [
+        "AR-03",
+        "AR-09"
+      ],
+      "claims_limited": "No empirical universal optimum or modern cost estimate. Evidential/informational are analytical perspectives, not mutually exclusive physical record classes.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-03",
+      "authors": [
+        "Luciana Duranti"
+      ],
+      "title": "Reliability and Authenticity: The Concepts and Their Implications",
+      "date": "1995",
+      "version": "Archivaria39, pp.5–10",
+      "url": "https://archivaria.ca/index.php/archivaria/article/download/12063/13035/13740",
+      "inspected_sections": [
+        "pp.5–9, especially creation form/procedure, transmission and preservation distinction"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Diplomatic/archival theoretical argument",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-08"
+      ],
+      "claims_limited": "Reliability is a trustworthiness assessment tied to creation, not proof of external truth. Universal dismissal of authentic but unreliable records is rejected here for uses studying error/belief. Medieval history is author's reconstruction, not independently verified here.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-04",
+      "authors": [
+        "Luciana Duranti"
+      ],
+      "title": "The Archival Bond",
+      "date": "1997",
+      "version": "Archives and Museum Informatics11, pp.213–218",
+      "doi": "10.1023/A:1009025127463",
+      "url": "https://doi.org/10.1023/A:1009025127463",
+      "related_urls": [
+        "https://interparestrust.org/terminology/citations/758"
+      ],
+      "inspected_sections": [
+        "Primary publisher abstract",
+        "Author project terminology quotation attributed to p.215"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_AND_AUTHOR_QUOTATION_ONLY",
+      "evidence_kind": "Theoretical primary paper; limited access",
+      "claims_supported": [
+        "AR-01"
+      ],
+      "claims_limited": "Original whole article not received. Precise scope of all original argument not assumed; fuller later primary articulation comes from SRC-AR-05/16.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-05",
+      "authors": [
+        "InterPARES Authenticity Task Force"
+      ],
+      "title": "Requirements for Assessing and Maintaining the Authenticity of Electronic Records",
+      "date": "2002-03",
+      "version": "InterPARES1 book Appendix2",
+      "url": "https://www.interpares.org/book/interpares_book_k_app02.pdf",
+      "inspected_sections": [
+        "pp.1–11: identity/integrity; presumption and verification",
+        "Benchmark Requirements A",
+        "Baseline Requirements B1–B3",
+        "Context version example on p.9"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Research-derived professional framework and normative requirements",
+      "claims_supported": [
+        "AR-01",
+        "AR-02",
+        "AR-05",
+        "AR-07",
+        "AR-08",
+        "AR-10",
+        "AR-06",
+        "AR-09"
+      ],
+      "claims_limited": "The proposed controls are defeasible assessment grounds. They neither guarantee external factual truth nor establish a universal effect size. Benchmark and baseline address different transfer situations.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-06",
+      "authors": [
+        "Frank Upward"
+      ],
+      "title": "Structuring the Records Continuum Part One: Post-custodial Principles and Properties",
+      "date": "1996",
+      "version": "Archives and Manuscripts24(2), pp.268–285",
+      "url": "https://publications.archivists.org.au/index.php/asa/article/download/8583/8577",
+      "inspected_sections": [
+        "pp.268–269 introduction",
+        "pp.274–278 model, dimensions and principles"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original conceptual model and theoretical argument",
+      "claims_supported": [
+        "AR-01",
+        "AR-05",
+        "AR-10"
+      ],
+      "claims_limited": "No controlled superiority comparison with lifecycle; author's tentative model and specified theoretical imports, not universal historical progression.",
+      "source_dependence": [
+        "DEP-AR-UPWARD-CONTINUUM"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-07",
+      "authors": [
+        "Frank Upward"
+      ],
+      "title": "Structuring the Records Continuum Part Two: Structuration Theory and Recordkeeping",
+      "date": "1997",
+      "version": "Archives and Manuscripts25(1), pp.10–35",
+      "url": "https://publications.archivists.org.au/index.php/asa/article/download/8613/8607",
+      "inspected_sections": [
+        "pp.10–12: structuration, conceptual framework and recursive routines"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original conceptual development",
+      "claims_supported": [
+        "AR-05",
+        "AR-10"
+      ],
+      "claims_limited": "Selected opening only. Does not independently replicate Part One or prove that physical lifecycle stages are impossible.",
+      "source_dependence": [
+        "DEP-AR-UPWARD-CONTINUUM"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-08",
+      "authors": [
+        "Library and Archives Canada"
+      ],
+      "title": "A Brief History of LAC Macroappraisal Methodology for Government Records",
+      "date": "web page inspected 2026-12-06",
+      "version": "Current official institutional account",
+      "url": "https://www.canada.ca/en/library-archives/services/government/information-disposition/records/methodology.html",
+      "inspected_sections": [
+        "Complete relevant methodology history and principles on short page"
+      ],
+      "access_status": "PRIMARY_INSTITUTIONAL_TEXT",
+      "evidence_kind": "Institution's own account of methodology and historical practice",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "Authoritative for LAC practice and dates, not an independent controlled efficacy study or a replacement for Cook's full theoretical history.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-09",
+      "authors": [
+        "Hans Booms"
+      ],
+      "title": "Society and the Formation of a Documentary Heritage: Issues in the Appraisal of Archival Sources",
+      "date": "1987 English translation; German original1972; expanded1971 address",
+      "version": "Archivaria24, pp.69–107; translators Hermina Joldersma and Richard Klumpenhouwer",
+      "url": "https://assets.pubpub.org/863ssxg1/21_Booms-1987-11706214050021.pdf",
+      "inspected_sections": [
+        "Translators' introduction pp.69–71",
+        "Societal values, public opinion assumptions and provisional retrospective model pp.103–105"
+      ],
+      "access_status": "SELECTED_PRIMARY_AUTHORIZED_TRANSLATION",
+      "evidence_kind": "Appraisal theory, historical-political methodological critique",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "Original German not read. Freely developed public opinion is a premise, not a universal observation; public dominance can omit marginalized positions. Translation and original count as one lineage.",
+      "source_dependence": [
+        "DEP-AR-BOOMS-TRANSLATION"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-10",
+      "authors": [
+        "Helen Willa Samuels"
+      ],
+      "title": "Who Controls the Past",
+      "date": "1986",
+      "version": "The American Archivist49(2), pp.109–124",
+      "url": "https://assets.pubpub.org/q202uo8u/24_Samuels-1986-01706214077140.pdf",
+      "inspected_sections": [
+        "pp.109–112 problem and institutional boundaries",
+        "pp.115–118 documentation strategy, scope and staff costs",
+        "pp.120–124 responsibilities and limits"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Original theoretical/practice-informed documentation strategy",
+      "claims_supported": [
+        "AR-03",
+        "AR-05",
+        "AR-09",
+        "AR-10",
+        "AR-11"
+      ],
+      "claims_limited": "No controlled efficiency gain. Shared strategy need not centralize all holdings or predict all future use. Cover metadata includes epigraph writers; sole article author is Samuels.",
+      "source_dependence": [
+        "DEP-AR-DOCUMENTATION-STRATEGY"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-11",
+      "authors": [
+        "Wendy M. Duff",
+        "Verne Harris"
+      ],
+      "title": "Stories and Names: Archival Description as Narrating Records and Constructing Meanings",
+      "date": "2002",
+      "version": "Archival Science2, pp.263–285",
+      "doi": "10.1007/BF02435625",
+      "url": "https://www.researchgate.net/publication/225333993_Stories_and_Names_Archival_Description_as_Narrating_Records_and_Constructing_Meanings",
+      "inspected_sections": [
+        "pp.263–264 opening",
+        "pp.283–285 accountable description, naming and plurality"
+      ],
+      "access_status": "SELECTED_PRIMARY_AUTHOR_UPLOADED_TEXT",
+      "evidence_kind": "Critical archival theoretical analysis",
+      "claims_supported": [
+        "AR-04",
+        "AR-11"
+      ],
+      "claims_limited": "Author upload by Duff2019; platform journal metadata erroneous, original header used. Standards not simply rejected; no experimental effect size for participatory description.",
+      "source_dependence": [
+        "DEP-AR-CRITICAL-DESCRIPTION"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-12",
+      "authors": [
+        "Michelle Caswell",
+        "Marika Cifor"
+      ],
+      "title": "From Human Rights to Feminist Ethics: Radical Empathy in the Archives",
+      "date": "2016",
+      "version": "Archivaria81, pp.23–43",
+      "url": "https://archivaria.ca/index.php/archivaria/article/download/13557/14916",
+      "inspected_sections": [
+        "Abstract",
+        "pp.31–33: limits of empathy and shifting affective responsibilities",
+        "Four relationships: creators, subjects, users and communities"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT",
+      "evidence_kind": "Normative feminist archival ethics and theoretical critique",
+      "claims_supported": [
+        "AR-11"
+      ],
+      "claims_limited": "Ethical reasoning, not empirical theorem; selfprojection, paternalism and power differences are explicit limits. No single expert may speak for all represented people.",
+      "source_dependence": [
+        "DEP-AR-COMMUNITY-ETHICS"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-13",
+      "authors": [
+        "Consultative Committee for Space Data Systems"
+      ],
+      "title": "Reference Model for an Open Archival Information System (OAIS)",
+      "date": "2024-12",
+      "version": "CCSDS650.0-M-3, Magenta Book, Issue3",
+      "url": "https://ccsds.org/Pubs/650x0m3.pdf",
+      "related_urls": [
+        "https://ccsds.org/publications/magentabooks/",
+        "https://ccsds.org/publications/newbooks/"
+      ],
+      "inspected_sections": [
+        "Cover, foreword, §§1.1–1.4",
+        "§§2.3–2.4 information packages and Preservation Objectives",
+        "§§3.2–3.3.5 responsibilities/understandability",
+        "§4.3.2.3 Representation Information and networks",
+        "§5 migration/transformations overview and software preservation table5-1"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_STANDARD",
+      "evidence_kind": "Normative reference model; current edition verified in official register",
+      "claims_supported": [
+        "AR-02",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10",
+        "AR-12",
+        "AR-08"
+      ],
+      "claims_limited": "Not a certification or implementation mandate. No new archival service inferred. Objective/community-relative testability differs from proof of all future understanding. Illustrative software strategies not experimental guarantees.",
+      "source_dependence": [
+        "DEP-AR-OAIS-STANDARD"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-14",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts—Conceptual Model",
+      "date": "2026-08 on PDF; official release2026-09-30",
+      "version": "RiC-CM1.0.1; tag1.0.1, commit5374d2f",
+      "url": "https://raw.githubusercontent.com/ICA-EGAD/RiC-CM/1.0.1/current-version/RiC-CM-1.0.1.pdf",
+      "related_urls": [
+        "https://github.com/ICA-EGAD/RiC-CM/releases/tag/1.0.1",
+        "https://github.com/ICA-EGAD/RiC-CM"
+      ],
+      "inspected_sections": [
+        "§§1.5.1–1.5.3, pp.5–7",
+        "§1.9, p.16 changes from1.0",
+        "§6.5, p.134 statement verification",
+        "§2.2.2 pp.21–22 and §2.2.2.2 pp.26–27: record/instantiation and contextual identity"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_STANDARD_LOCAL_PDF",
+      "evidence_kind": "Normative descriptive conceptual model",
+      "sha256": "1eaefced74ad4d5601340cfcaade041588c4594cc6bc44b2c2e82552139f0771",
+      "bytes": 1971647,
+      "claims_supported": [
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-11",
+        "AR-12"
+      ],
+      "claims_limited": "Current 1.0.1 supplants seed1.0; source is model proposal not measured gain. Expanded provenance remains incomplete. OWL implementation alignment not independently verified.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-15",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts Ontology",
+      "date": "2025-05-22",
+      "version": "RiC-O1.1",
+      "url": "https://www.ica.org/standards/RiC/RiC-O_1-1.html",
+      "inspected_sections": [
+        "Version metadata and introductory relationship to RiC-CM"
+      ],
+      "access_status": "SELECTED_PRIMARY_CURRENT_ONTOLOGY_DOCUMENTATION",
+      "evidence_kind": "Normative formal vocabulary/implementation documentation",
+      "claims_supported": [
+        "AR-04"
+      ],
+      "claims_limited": "Documentation states compatibility with RiC-CM1.0, not silently1.0.1. Full ontology and reasoner behavior not tested. A model/ontology pair is not two efficacy replications.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-16",
+      "authors": [
+        "Luciana Duranti",
+        "Kenneth Thibodeau"
+      ],
+      "title": "The Concept of Record in Interactive, Experiential and Dynamic Environments: The View of InterPARES",
+      "date": "2006; reprinted2008",
+      "version": "Archival Science6(1), pp.13–68; InterPARES2 book Appendix2",
+      "doi": "10.1007/s10502-006-9021-7",
+      "url": "https://www.interpares.org/display_file/ip2_book_appendix_02.pdf",
+      "inspected_sections": [
+        "Original pp.13–14 problem and study limits",
+        "Original pp.47–49 bounded variability/data/rules",
+        "Original pp.62–63 case-study limitations and recordkeeping systems"
+      ],
+      "access_status": "SELECTED_PRIMARY_TEXT_REPRINT",
+      "evidence_kind": "Conceptual analysis informed by InterPARES exploratory cases",
+      "claims_supported": [
+        "AR-01",
+        "AR-05",
+        "AR-07",
+        "AR-12"
+      ],
+      "claims_limited": "Cases do not establish every dynamic system has separate recordkeeping mechanisms; recommendations not validated as general implemented efficacy. This reprint is not another independent study.",
+      "source_dependence": [
+        "DEP-AR-DURANTI-INTERPARES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-17",
+      "authors": [
+        "Pekka Henttonen",
+        "Saara Packalén"
+      ],
+      "title": "Results of Archival Appraisal: A Study of a Finnish City",
+      "date": "online2023-12-09; volume2024",
+      "version": "Archival Science24, pp.21–39",
+      "doi": "10.1007/s10502-023-09426-6",
+      "url": "https://link.springer.com/article/10.1007/s10502-023-09426-6",
+      "inspected_sections": [
+        "Abstract/introduction/setting",
+        "Methods, findings and limitations",
+        "Conclusion"
+      ],
+      "access_status": "SELECTED_PRIMARY_FULLTEXT_PAGE",
+      "evidence_kind": "Empirical descriptive single-city records-schedule study",
+      "claims_supported": [
+        "AR-03",
+        "AR-11"
+      ],
+      "claims_limited": "16,003 retained rows concern record-type/process associations, not item volume. Does not observe disposed items or validate retention decisions. Residual duplicates and contextual generalizability limits; not causal comparison of theories.",
+      "source_dependence": [
+        "DEP-AR-FINNISH-SINGLE-CITY"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-18",
+      "authors": [
+        "Line Abele",
+        "Gerrit Anders",
+        "Tolgahan Aydın",
+        "Jürgen Buder",
+        "Helen Fischer",
+        "Dominik Kimmel",
+        "Markus Huff"
+      ],
+      "title": "ArchiveGPT: A Human-Centered Evaluation of Using a Vision Language Model for Image Cataloguing",
+      "date": "2026-07-30",
+      "version": "Humanities and Social Sciences Communications13, article1241",
+      "doi": "10.1057/s41599-026-08367-6",
+      "url": "https://www.nature.com/articles/s41599-026-08367-6",
+      "inspected_sections": [
+        "Primary HTML abstract",
+        "Method: materials, template, generation, experiment",
+        "Results: participants/classification; discussion quality ratings",
+        "Limitations"
+      ],
+      "access_status": "SELECTED_PRIMARY_HTML_RECOVERED_LOCALLY",
+      "evidence_kind": "Controlled within-subject description comparison with measured expertise grouping",
+      "claims_supported": [
+        "AR-04"
+      ],
+      "claims_limited": "Forty selected photo cards, 139 participants,29 classified experts of whom23 students; one older model plus human selection/translation pipeline. Perceived quality/detectability are not factual-reuse correctness or deployment cost. Supplements/preregistration/raw data not independently checked; no general statement about all2026 models.",
+      "source_dependence": [
+        "DEP-AR-ARCHIVEGPT-PHOTOCARDS"
+      ],
+      "retrieval_notes": "Web open and targeted search failed; original HTML recovered via local HTTP. DOI verified from original citation_doi HTML metadata.",
+      "received_working_copy_sha256": "6b6c7005df5dae2d1f5e4ad8f210a512fac095420b280f48b3a583e0cb50af7a",
+      "received_working_copy_bytes": 408126
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-19",
+      "authors": [
+        "First Archivists Circle"
+      ],
+      "title": "Protocols for Native American Archival Materials",
+      "date": "version dated2007-04-09; originating meeting2006-04",
+      "version": "4/9/07 text at NAU; current hosted copy retrieved2026-12-06",
+      "url": "https://www2.nau.edu/libnap-p/protocols.html",
+      "related_urls": [
+        "https://in.nau.edu/wp-content/uploads/sites/282/2024/11/PNAAM-Protocols.pdf"
+      ],
+      "inspected_sections": [
+        "Introduction, acknowledgements, preamble",
+        "Striving for Balance in Content and Perspectives",
+        "Accessibility and Use",
+        "Providing Context",
+        "Copying and Repatriation of Records to Native American Communities"
+      ],
+      "access_status": "SELECTED_PRIMARY_COMMUNITY_PROFESSIONAL_PROTOCOL",
+      "evidence_kind": "Originating Native/non-Native professional and community normative protocol",
+      "claims_supported": [
+        "AR-03",
+        "AR-04",
+        "AR-10",
+        "AR-11",
+        "AR-06"
+      ],
+      "claims_limited": "Recommendations are local-community-sensitive; not all Indigenous perspectives or a current legal statement. Explicitly permits reconsidering perpetual preservation and discusses co-custody. We do not infer legal authorization, contact communities, or change holdings.",
+      "source_dependence": [
+        "DEP-AR-PNAAM-ATSILIRN"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-20",
+      "authors": [
+        "Michael R. Bolam"
+      ],
+      "title": "AI-Assisted Metadata Enhancement for Digital Image Collections: A Pilot Study of Vision-Enabled Language Models in Cultural Heritage Description",
+      "date": "2026-10-13",
+      "version": "Journal of Library Metadata, online article",
+      "doi": "10.1080/19386389.2026.2743999",
+      "url": "https://d-scholarship.pitt.edu/concern/generic_works/d3fed140-0720-4975-8aa6-cf5ab2d484d4",
+      "related_urls": [
+        "https://d-scholarship.pitt.edu/downloads/af148ef7-ff28-481c-862c-c8e446a03561?locale=en"
+      ],
+      "inspected_sections": [
+        "Primary institutional abstract"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_ONLY_FULLTEXT_ROUTE_FAILED",
+      "evidence_kind": "Reported empirical pilot, methods not received",
+      "claims_supported": [],
+      "claims_limited": "Discovery and frontier access gap only. Abstract numeric error comparisons and stopping decision not used to establish a comparative property; exact methods/raw outcomes required.",
+      "source_dependence": [
+        "DEP-AR-BOLAM-PILOT"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-21",
+      "authors": [
+        "Terry Cook"
+      ],
+      "title": "What Is Past Is Prologue: A History of Archival Ideas Since1898, and the Future Paradigm Shift",
+      "date": "1997",
+      "version": "Archivaria43, pp.17–63",
+      "url": "https://archivaria.ca/index.php/archivaria/article/view/12175",
+      "related_urls": [
+        "https://archivaria.ca/index.php/archivaria/article/download/12175/13184",
+        "https://www.mybestdocs.com/cook-t-pastprologue-ar43fnl.htm",
+        "https://perma.cc/2DS9-Y9LT"
+      ],
+      "inspected_sections": [
+        "Bibliographic metadata only; full-text recovery attempts failed"
+      ],
+      "access_status": "METADATA_ONLY_FULLTEXT_UNAVAILABLE",
+      "evidence_kind": "Historical/theoretical primary paper not substantively received",
+      "claims_supported": [],
+      "claims_limited": "No whole-field historical claim attributed to unreceived text. Reacquisition can deepen archival fonds genealogy; source-specific gap does not erase directly read Jenkinson/Upward/Booms/Samuels originals.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-22",
+      "authors": [
+        "Samuel Muller",
+        "Johan A. Feith",
+        "Robert Fruin"
+      ],
+      "title": "Handleiding voor het ordenen en beschrijven van archieven / Manual for the Arrangement and Description of Archives",
+      "date": "1898 Dutch original;1940 Arthur H. Leavitt English translation",
+      "version": "Original/translation bibliographic identification",
+      "url": "https://www.nationalarchives.gov.za/node/3782251",
+      "inspected_sections": [
+        "Authoritative bibliographic metadata; original not received",
+        "Jenkinson1922 direct references establish reception, not original propositions"
+      ],
+      "access_status": "METADATA_ONLY_PRIMARY_TEXT_UNAVAILABLE",
+      "evidence_kind": "Foundational source discovery; historical influence received indirectly through explicit citing original",
+      "claims_supported": [],
+      "claims_limited": "Do not attribute exact propositions/pages to original. No claim of independent reading or full nineteenth-century genealogy. Reacquire original scan/authorized translation for deeper textual comparison.",
+      "source_dependence": [
+        "DEP-AR-HISTORICAL-ARCHIVES"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-23",
+      "authors": [
+        "Terry Cook"
+      ],
+      "title": "Macroappraisal in Theory and Practice: Origins, Characteristics, and Implementation in Canada,1950–2000",
+      "date": "volume2005; publisher copyright2006",
+      "version": "Archival Science5, pp.101–161",
+      "doi": "10.1007/s10502-005-9010-2",
+      "url": "https://doi.org/10.1007/s10502-005-9010-2",
+      "inspected_sections": [
+        "Primary abstract and official LAC citation; selected indexed excerpts only"
+      ],
+      "access_status": "PRIMARY_ABSTRACT_AND_INSTITUTIONAL_RECEPTION",
+      "evidence_kind": "Primary retrospective theory/practice paper, bounded access",
+      "claims_supported": [
+        "AR-03"
+      ],
+      "claims_limited": "LAC official text supports institutional methodology; exact full Cook argument and full microappraisal treatment not independently received. No controlled gain asserted.",
+      "source_dependence": [
+        "DEP-AR-COOK-LAC"
+      ]
+    },
+    {
+      "access_date": "2026-12-06",
+      "id": "SRC-AR-24",
+      "authors": [
+        "International Council on Archives, Expert Group on Archival Description"
+      ],
+      "title": "Records in Contexts—Conceptual Model",
+      "date": "2023-11",
+      "version": "RiC-CM1.0 superseded baseline",
+      "url": "https://www.ica.org/app/uploads/2023/12/RiC-CM-1.0.pdf",
+      "inspected_sections": [
+        "Selected contextual introduction and entity/description passages during edition discovery"
+      ],
+      "access_status": "SELECTED_PRIMARY_SUPERSEDED_STANDARD",
+      "evidence_kind": "Normative conceptual model predecessor",
+      "claims_supported": [
+        "AR-01",
+        "AR-04"
+      ],
+      "claims_limited": "Historical seed version retained. Current claims qualified by SRC-AR-14. Neither silence in an older ICA page nor ontology compatibility establishes current CM version.",
+      "source_dependence": [
+        "DEP-AR-RIC-EGAD"
+      ]
+    }
+  ],
+  "policy": "Primary source IDs denote works/versions, not independent confirmations. Only cited inspected scope supports claims. Source caches are temporary and excluded from distribution."
+}

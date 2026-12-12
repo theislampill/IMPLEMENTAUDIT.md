@@ -1,0 +1,328 @@
+{
+  "scope": "All 28 VIS-P09–KM directions plus /870 comparator; all 41 VIS–KM U/N records screened for the same whole-target admission cause.",
+  "finding": "ACCEPT_A3-F02_WITH_OPERATION_AND_OUTCOME_SEPARATION",
+  "baseline_subject": "A3-L3-author-v2",
+  "neighborhood": [
+    {
+      "raw_index": 224,
+      "normalized_index": 1038,
+      "id": "VIS-P09__TO__KM-P01",
+      "before_code": "U-RECOVERY",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "D accepts a partial operation independent of the whole recipient. VIS-P09-E01 supplies a concrete operation, so the old durability/current-use objection cannot defeat its conditional materiality."
+    },
+    {
+      "raw_index": 225,
+      "normalized_index": 458,
+      "id": "KM-P01__TO__VIS-P09",
+      "before_code": "U-RECOVERY",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Independent reverse rationale: actual recovered semantics can constrain a design even though they do not establish its modality-specific success."
+    },
+    {
+      "raw_index": 226,
+      "normalized_index": 1039,
+      "id": "VIS-P09__TO__KM-P02",
+      "before_code": "U-SKILL",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "This primary example supplies a concrete native KM-P02 input. Requiring acquired skill would repeat the v1 whole-target error; the stronger skill/learning claim remains unknown."
+    },
+    {
+      "raw_index": 227,
+      "normalized_index": 484,
+      "id": "KM-P02__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 228,
+      "normalized_index": 1040,
+      "id": "VIS-P09__TO__KM-P03",
+      "before_code": "U-SOCIAL",
+      "proposed_code": "U-SOCIAL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 229,
+      "normalized_index": 510,
+      "id": "KM-P03__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 230,
+      "normalized_index": 1041,
+      "id": "VIS-P09__TO__KM-P04",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M, but make the produced accessible operation (rather than only the source input reader profile) the transported operand."
+    },
+    {
+      "raw_index": 231,
+      "normalized_index": 536,
+      "id": "KM-P04__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 232,
+      "normalized_index": 1042,
+      "id": "VIS-P09__TO__KM-P05",
+      "before_code": "U-ROUTE",
+      "proposed_code": "U-ROUTE",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 233,
+      "normalized_index": 562,
+      "id": "KM-P05__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 234,
+      "normalized_index": 1043,
+      "id": "VIS-P09__TO__KM-P06",
+      "before_code": "U-TRANSFER",
+      "proposed_code": "U-TRANSFER",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 235,
+      "normalized_index": 588,
+      "id": "KM-P06__TO__VIS-P09",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 236,
+      "normalized_index": 1044,
+      "id": "VIS-P09__TO__KM-P07",
+      "before_code": "U-SOCIAL",
+      "proposed_code": "U-SOCIAL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 237,
+      "normalized_index": 614,
+      "id": "KM-P07__TO__VIS-P09",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 238,
+      "normalized_index": 1045,
+      "id": "VIS-P09__TO__KM-P08",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve the alternative input while removing a candidate-to-realized-capability implication in the positive wording."
+    },
+    {
+      "raw_index": 239,
+      "normalized_index": 640,
+      "id": "KM-P08__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 240,
+      "normalized_index": 1046,
+      "id": "VIS-P09__TO__KM-P09",
+      "before_code": "U-ANALOGY",
+      "proposed_code": "U-ANALOGY",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 241,
+      "normalized_index": 666,
+      "id": "KM-P09__TO__VIS-P09",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 242,
+      "normalized_index": 1047,
+      "id": "VIS-P09__TO__KM-P10",
+      "before_code": "M-E",
+      "proposed_code": "M-E",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M while splitting the old candidate-or-demonstrated disjunction into different evidential consequences."
+    },
+    {
+      "raw_index": 243,
+      "normalized_index": 692,
+      "id": "KM-P10__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 244,
+      "normalized_index": 1048,
+      "id": "VIS-P09__TO__KM-P11",
+      "before_code": "N",
+      "proposed_code": "N",
+      "action": "RETAIN",
+      "reason": "No human-accessible-operation to machine-memory-experience transformation is specified; this is a missing direct input, not a whole-target sufficiency demand."
+    },
+    {
+      "raw_index": 245,
+      "normalized_index": 718,
+      "id": "KM-P11__TO__VIS-P09",
+      "before_code": "N",
+      "proposed_code": "N",
+      "action": "RETAIN",
+      "reason": "No human-accessible-operation to machine-memory-experience transformation is specified; this is a missing direct input, not a whole-target sufficiency demand."
+    },
+    {
+      "raw_index": 246,
+      "normalized_index": 1049,
+      "id": "VIS-P09__TO__KM-P12",
+      "before_code": "U-SKILL",
+      "proposed_code": "U-SKILL",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Retain U with a missing-operation reason, replacing the old whole-target performance objection."
+    },
+    {
+      "raw_index": 247,
+      "normalized_index": 744,
+      "id": "KM-P12__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 248,
+      "normalized_index": 1050,
+      "id": "VIS-P09__TO__KM-P13",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve the valid conditional requirement, make its claim level explicit, and avoid an actual-use tautology."
+    },
+    {
+      "raw_index": 249,
+      "normalized_index": 770,
+      "id": "KM-P13__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    },
+    {
+      "raw_index": 250,
+      "normalized_index": 1051,
+      "id": "VIS-P09__TO__KM-P14",
+      "before_code": "M-F",
+      "proposed_code": "M-F",
+      "action": "PROPOSE_CORRECTION",
+      "reason": "Preserve M using an actual named inherited limitation, replacing the unqualified phrase accessibility result."
+    },
+    {
+      "raw_index": 251,
+      "normalized_index": 796,
+      "id": "KM-P14__TO__VIS-P09",
+      "before_code": "M-C",
+      "proposed_code": "M-C",
+      "action": "RETAIN",
+      "reason": "Reverse direction names a specific requirement, profile, distinction or candidate design supplied by the KM operation. It does not assert accessible success; no implicated whole-target burden or evidence promotion found in this bounded reading."
+    }
+  ],
+  "root_additional_dispositions": [
+    {
+      "id": "VIS-P01__TO__KM-P02",
+      "raw_index": 2,
+      "before_code": "U-SKILL",
+      "after_code": "M-E",
+      "root_reason": "Receive the explicit rule and contrasting interpretation as an articulated worked example for KM-P02. It makes the distinction to practice concrete; no human enactment under variation or articulation benefit is asserted.",
+      "evidence_reused": "VIS-X04"
+    },
+    {
+      "id": "VIS-P04__TO__KM-P01",
+      "raw_index": 84,
+      "before_code": "U-RECOVERY",
+      "after_code": "M-E",
+      "root_reason": "KM-P01 can reconstruct why the retained schedule example was classified inconsistent by joining the stored prerequisite and dependent times under the stored predicate. This supplies a specific interpretation step, without guaranteeing continued source availability, truth or current applicability.",
+      "evidence_reused": "VIS-X04"
+    },
+    {
+      "id": "VIS-P05__TO__KM-P02",
+      "raw_index": 114,
+      "before_code": "U-SKILL",
+      "after_code": "M-E",
+      "root_reason": "The explicit filter/compare operation supplies a worked example for practicing the distinction between selected-view and all-observation claims. KM-P02 receives the example and rule, not evidence of acquired or durable skill.",
+      "evidence_reused": "VIS-X05"
+    },
+    {
+      "id": "VIS-P01__TO__KM-P06",
+      "raw_index": 10,
+      "before_code": "U-TRANSFER",
+      "after_code": "U-TRANSFER",
+      "root_reason": "A meaning-preserving display is a possible transfer aid, but this record has no selected source practice/rationale and recipient-side missing distinction to bind to that display. The unresolved question is this specific interpretation interface, not whether the display supplies all capabilities, relationships or local complements.",
+      "evidence_reused": null
+    },
+    {
+      "id": "KM-P05__TO__VIS-P02",
+      "raw_index": 37,
+      "before_code": "U-ROUTE",
+      "after_code": "U-ROUTE",
+      "root_reason": "A routed expert identity or coordination plan does not itself contain the domain observation or task description consumed by VIS-P02. No reached substantive expert contribution is identified here. This missing content, rather than lack of a successful whole abstraction, keeps the bridge unresolved.",
+      "evidence_reused": null
+    },
+    {
+      "id": "VIS-P05__TO__KM-P05",
+      "raw_index": 120,
+      "before_code": "U-ROUTE",
+      "after_code": "U-ROUTE",
+      "root_reason": "This cell has no selected expertise directory, query and interactive operation that exposes the required topic-to-source association. Its prior cost/coordination concerns do not exclude a useful partial selection operation; the present missing common directory operation is the unresolved bridge.",
+      "evidence_reused": null
+    },
+    {
+      "id": "VIS-P05__TO__KM-P06",
+      "raw_index": 122,
+      "before_code": "U-TRANSFER",
+      "after_code": "U-TRANSFER",
+      "root_reason": "No particular source practice/rationale, receiving context gap and permitted exploration operation are jointly specified. Exploration may generate an inquiry candidate, but the concrete context operand for this transfer has not been identified. Missing whole-recipient skills or relationships are independent questions, not the rejection reason.",
+      "evidence_reused": null
+    }
+  ],
+  "preserved_predicates": {
+    "current_VIS_T09_AccessibleTask": "UNKNOWN without actual intended-reader evidence",
+    "current_KM_P01_Recoverable": "NOT_ASSESSED; no local traced recovery latency/performance trial",
+    "current_KM_P01_CurrentlyUsable": "NOT_ASSESSED; historical-content/current-task fit independent",
+    "comparative_benefit": "NOT_ESTABLISHED",
+    "local_human_study": "NONE"
+  },
+  "comparison_870": "M retained for a candidate interpretation aid; no inherited or current observation is fabricated.",
+  "common_object": "Reachable retained record, exact recovery question, labeled quantities/associations, intended modality and specified comparison operation; durability/truth/current use independent.",
+  "source_evidence_route": "scientific/vis/accessible-operation-evidence.json",
+  "scope_limit": "Cause-directed assessment, not a new whole-field or all-positive-cell requalification."
+}

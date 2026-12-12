@@ -1,0 +1,164 @@
+{
+  "id": "AUTHOR-DB-SEMANTIC-CLARIFICATION-01",
+  "date": "2026-12-06",
+  "kind": "Targeted root/coauthor semantic corrections; no new inquiry or claim-ID change",
+  "changes": [
+    {
+      "property_id": "DB-01",
+      "old_nontrigger": "a single known source read whose identity and interpretation are unambiguous needs no general DBMS",
+      "new_nontrigger": "no identity-sensitive use or claim about preserving required answers across a representation/access choice is being assessed; an adequate direct read can instead satisfy an applicable requirement cheaply",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-03",
+      "old_nontrigger": "a small immutable, one-use source has no update anomaly requiring normalization",
+      "new_nontrigger": "no dependency-based decomposition, reconstructed view or update-anomaly-control claim is proposed or relied on; an immutable source is only a cheap control, not an exemption when decomposition is actually used",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-04",
+      "old_nontrigger": "a direct scalar observation has no relevant collection operation",
+      "new_nontrigger": "no query/derived-answer denotation is being claimed or assessed; a direct scalar lookup still has a denotation when used to answer a question",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-05",
+      "old_nontrigger": "a positive assertion with adequate direct evidence does not automatically require proving corpus completeness",
+      "new_nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-06",
+      "old_nontrigger": "a single immutable snapshot read without concurrent mutation needs no transaction framework",
+      "new_nontrigger": "no concurrency, multi-object state-coherence, transactional invariant or failure-recovery guarantee is relied on; a simple immutable read can otherwise satisfy a relevant obligation without a transaction framework",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-07",
+      "old_nontrigger": "all records are demonstrably from one applicable immutable context and the query is not historical",
+      "new_nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-08",
+      "old_nontrigger": "byte-preserving copy with unchanged declared interpretation and no lost context",
+      "new_nontrigger": "no schema/interpretation transformation or migration-preservation claim is involved; a demonstrably unchanged copy is a cheap successful case if preservation is being assessed",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-09",
+      "old_nontrigger": "a short direct quote with a stable pinpoint may need only its source locator and scope",
+      "new_nontrigger": "no origin, traceability, explanation, derivation or maintenance-provenance question is requested or relied on; an adequate precise locator/local derivation can PASS an applicable fit requirement cheaply",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-10",
+      "old_nontrigger": "a query remains within a proven positive fragment and its interpretation assumptions hold",
+      "new_nontrigger": "no negative/aggregate/semantic-reduction or other extension beyond an established operator/domain guarantee is claimed; a supported extension is a successful applicable case",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-11",
+      "old_nontrigger": "one already adequate source answers the question with no integration requirement",
+      "new_nontrigger": "no source integration, schema exchange, mapping or conflict/repair guarantee is used; a single-source answer does not require unrelated integration machinery",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-13",
+      "old_nontrigger": "the exact source can be read once cheaply with adequate semantics",
+      "new_nontrigger": "no optimization/net-benefit comparison or strategy preference requiring a cost claim is being assessed; an exact cheap read remains a valid candidate in an applicable comparison",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-15",
+      "old_nontrigger": "a purely qualitative source list makes no probabilistic combination claim",
+      "new_nontrigger": "no quantitative probability combination or qualitative independent-corroboration claim is made; absence of numbers alone does not exempt an independence assertion",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    },
+    {
+      "property_id": "DB-16",
+      "old_nontrigger": "a strictly monotone metric in every improved coordinate under satisfied assumptions may support the stronger implication",
+      "new_nontrigger": "no composed optimization or Pareto subplan-substitution claim is made for this use",
+      "reason": "Cheap successful satisfaction and favorable applicable assumptions are not absent obligations."
+    }
+  ],
+  "predicate_corrections": [
+    {
+      "id": "PRED-DB-05",
+      "change": "Distinguish FAIL of an asserted negative-entailment warrant from UNKNOWN world proposition in the mixed-completion example."
+    },
+    {
+      "id": "PRED-DB-08",
+      "change": "Required-question preservation and honest loss disclosure are separate components. A narrowed target is separately evaluated."
+    },
+    {
+      "id": "PRED-DB-16",
+      "change": "Strictly sensitive composition is a potentially successful applicable case, not a nontrigger."
+    }
+  ],
+  "wording_correction": "No LLM evaluation calls is scoped to this DB constituent; separately reported A1 cold-receiver observations have their own account.",
+  "relation_correction": "Historical first reconsideration before DIA-02: all 121 initial no-material cells were reconsidered with old/new reasons preserved; 101 were promoted and 20 retained. These are stage-specific historical counts, not the current residual census.",
+  "current_sha256": {
+    "properties.json": "988f8f5972f2f9a1d1e6f8ad634876e9ec895a96e923a2bdc5425a35652afe67",
+    "semantics.json": "12813a8b29029ed099a00eaebba8f1974fa3754c9d2c0e962c2320ba0d92e7ef",
+    "probe-results.json": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+    "Database-Systems-Research.md": "91cd3104ba8bfc6efd469b833495c00c4209cc93d5d7c3afd013932506a4e509",
+    "DIA-02-DISPOSITION.json": "ebc9cc914c97dcd50b401cb90799c944d7748d7154483c349e313cd53e6c60c6",
+    "AR-02-INPUT-CLOSURE-RECEIPT.json": "5b09b3ee89a972aaadc9dfd0688ecfd8d56b8410615967a95113e567e9690d8b"
+  },
+  "qualification": "Author semantic correction only; independent qualification pending.",
+  "relation_correction_historical_text": "All121 initial no-material cells reconsidered with old/new reasons preserved in DB-CROSS-BLOCKS.json;101 repaired to conditional partial relations;20 narrow typed-port negatives retained.",
+  "dia02_relation_disposition": {
+    "path": "research/database/DIA-02-DISPOSITION.json",
+    "sha256": "ebc9cc914c97dcd50b401cb90799c944d7748d7154483c349e313cd53e6c60c6",
+    "corrected_block_ids": [
+      "DBX-113-R01",
+      "DBX-163-R04"
+    ],
+    "changes": [
+      "DB-10 \u2192 AR-01 promoted for query-created record or relation-evidence derivation qualification.",
+      "AR-05 \u2192 DB-16 promoted for early-context-capture feasibility constraints on actual recordkeeping plan substitution."
+    ],
+    "current_census": {
+      "directed_cells": 704,
+      "material": 686,
+      "scoped_negative": 18,
+      "missing": 0,
+      "duplicates": 0
+    },
+    "preserved": "All 121 first-stage reconsideration records and the full 20-negative pre-DIA-02 state remain historical. All other 702 directed cell contracts and all canonical claim/property/predicate IDs are unchanged.",
+    "qualification": "Bounded author interface correction after a bounded nonauthor diagnostic; terminal independent qualification remains pending."
+  },
+  "cross_record_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+  "ar02_attribute_closure_receipt": {
+    "path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+    "sha256": "5b09b3ee89a972aaadc9dfd0688ecfd8d56b8410615967a95113e567e9690d8b"
+  },
+  "w01_relation_disposition": {
+    "id": "A1-F01/W01",
+    "path": "research/continuation/W01-RELATION-DISPOSITION.json",
+    "sha256": "ff4999f4e9b7f7236fd9bdee03b54496ffd94e0505a8f15c3268c2f61dbd5bb8",
+    "current_cross_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+    "changed_blocks": 96,
+    "changed_directed_cells": 106,
+    "expanded_directions_in_changed_blocks": 279,
+    "w01_semantic_blocks": 40,
+    "w01_semantic_directions": 46,
+    "w02_interface_blocks": 60,
+    "w02_interface_directions": 64,
+    "status_changes": 0,
+    "scope": "Twelve source-specific optimizer constructions, nine analogous formal-operator maps, nine grouped optimizer member supplements, sixteen reverse boundary clarifications; both prior useful-partial-input controls unchanged. W02 final IR09/10 endpoint text propagated separately.",
+    "scientific_record": "research/continuation/OPTIMIZER-RECEIVING.json",
+    "scientific_record_sha256": "54fbd0f9de1b4cc72930c19c5dcdd407b4cd422e2919f018d0e1640b0413e0fc",
+    "prior_history": "Original correction and DIA-02/AR-02 receipts retained; unchanged claims and source limits not reinvestigated.",
+    "independent_qualification": "PENDING_TERMINAL_RECEIVING_OF_SUCCESSOR",
+    "traceability_correction": {
+      "id": "W01-TRACE-01",
+      "reason": "Fresh bounded checker identified predecessor clauses mislabeled as current_operation_examples.",
+      "correction": "Retain predecessor_operation_examples and derive current_operation_examples from the final current block objects for every family.",
+      "semantic_change": false,
+      "relation_status_change": false,
+      "check": "research/continuation/w01-evidence/TRACEABILITY-CORRECTION.json"
+    }
+  }
+}

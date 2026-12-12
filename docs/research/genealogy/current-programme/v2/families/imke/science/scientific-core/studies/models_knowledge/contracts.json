@@ -1,0 +1,1071 @@
+{
+  "metadata": {
+    "scope": "A2 46 × A3 40 canonical cross-composite pairs, both directions; no A1 pairs here",
+    "role": "S coauthor scientific research; not independent review/acceptance",
+    "semantics": "Material means a concrete partial analytical receiving contribution, not whole-predicate PASS. Unknown empirical effects and uninstantiated adapters remain explicit. A bounded negative applies only to the named current carrier/task.",
+    "source_subjects": [
+      "IMKE-A2-AUTHOR-20261206-v4",
+      "A3-L3-author-v3"
+    ],
+    "core_manifest_sha256": {
+      "A2": "ef9befa6b741804b173705e4f82720e9eee201d0f8f491a5183d25ba4e5b1e02",
+      "A3": "ed7baeca52fbe6b63431bf7add2a7a24249360234257bc89fa1fd5bf9d430b42"
+    },
+    "pair_count": 1840,
+    "direction_count": 3680,
+    "direction_status_counts": {
+      "material": 919,
+      "examined_unresolved": 2607,
+      "bounded_no_material": 154,
+      "not_examined": 0
+    },
+    "explicit_status_rows": true,
+    "coverage_claim": "Every canonical pair considered through the specific A3 receiver operation and individual A2 semantic binding. No claim to exhaust all possible future adapters, populations or empirical effects.",
+    "review_risk": "General methods have broad partial operand maps. Inspect their member bindings before extending a relation to a stronger current-outcome claim. A source can narrow a claim or supply a task specification while most of the target predicate remains unresolved.",
+    "QF03_correction": {
+      "affected_directions": 19,
+      "withdrawn_old_products": 19,
+      "replacement_material": 11,
+      "examined_unresolved": 8,
+      "evidence": "corrections/qf03/directional-deltas.json"
+    }
+  },
+  "contracts": [
+    {
+      "name": "Common legal and task-acceptable action with constructive support cover",
+      "carrier": "Finite nonempty H; common ground action identity; complete legal menus F and separately supplied acceptance/loss C; observed partition when encoder lacks h.",
+      "forward": "A2 legal menu intersection supplies the concrete candidate domain; A3 actual task acceptance restricts it. On XX/XY move(a,X,Y) is common legal, but +1/−3 deltas defeat every-state nonworsening.",
+      "reverse": "A3 specifies the criterion and available operation set, thereby selecting which A2 menu/query distinctions must survive; it neither changes incidence nor supplies legal transitions.",
+      "new_work": "ACTION-COVER.md; action_cover.py; action-cover-results.json. Exhaustive343 menu systems; theorem proof; actual received A2 legal/nonworsening test.",
+      "negative": "Known-empty versus absent menus; pairwise overlap without global action; illegal unconstrained optimum; constant observation cannot choose two-label refinement; additional state invalidates one codebook without forcing more labels.",
+      "limits": "One decision, complete modeled menus; no physical safety, authority, human competence, dynamic planning or measured savings.",
+      "prior": "A2 CMP01/02/04; A3 C02 and inherited adversarial triangle; Li/Walsh/Littman2006; Tuncel et al2002; no wider novelty.",
+      "id": "MK-C01",
+      "source_property_ids": [
+        "A2:FCA-01",
+        "A2:GTS-06",
+        "A2:CMP-02"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Exact question versus action sufficiency",
+      "carrier": "Actual same-carrier representations and questions: fault flag/detection/localization, HostX/HostY menu fibers, TGG native projections with unspecified L.",
+      "forward": "A2 supplies real collapse/retention witnesses for A3 abstraction and representation-reframing predicates.",
+      "reverse": "A3 task and reader-operation criterion selects the required q or C; changing the question can change sufficiency without invalidating the original theorem.",
+      "negative": "Known state in an author construction does not mean observed state for the encoder; all fibers retained; unspecified ontology update/learned map/TGG language stays unresolved.",
+      "limits": "Semantic adequacy and available operators, not comparative reader benefit.",
+      "id": "MK-C02",
+      "source_property_ids": [
+        "A2:FCA-03",
+        "A2:FCA-04",
+        "A2:FCA-05",
+        "A2:ONT-03",
+        "A2:MDE-01",
+        "A2:MDE-02",
+        "A2:GTS-07",
+        "A2:CMP-01"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Oracle and inquiry meaning",
+      "carrier": "Actual fixed-language exploration answers/counterexample and diagnostic query partitions.",
+      "forward": "A2 accepted/rejected/unknown oracle types and exact exclusions make A3 inquiry and knowledge-creation inputs meaningful.",
+      "reverse": "A3 consequential inquiry/reframing asks which question changes a declared construction, without supplying a truthful answer or independent evidence.",
+      "negative": "Bundle nonentailment is not componentwise negation; generated example/virtual flip is not a measurement; seven-question cheap controller ties.",
+      "limits": "No external oracle reliability or human effort claim.",
+      "id": "MK-C03",
+      "source_property_ids": [
+        "A2:FCA-02",
+        "A2:DIA-P06"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Interpretation and finite relational decoding",
+      "carrier": "Existing configured/responding predicates, directed fault/observation alignment, exact witnessedStep decoder.",
+      "forward": "A2 supplies a typed predicate/relation distinction that a representation or communicated claim must preserve.",
+      "reverse": "A3 required comparison or message identifies an interpretation loss/unsupported implication and sends a specific missing distinction back.",
+      "negative": "Two decoded edges do not discover a new relation, establish RCA convergence, imply physical causation or make one-direction alignment invertible.",
+      "limits": "No domain-semantic agreement from graph syntax; independent meanings remain necessary.",
+      "id": "MK-C04",
+      "source_property_ids": [
+        "A2:FCA-06",
+        "A2:ONT-01",
+        "A2:ONT-02",
+        "A2:ONT-04"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Useful sound partial conflict",
+      "carrier": "Sound conflict C in subtheory M⊆K with fixed B,O and shared component meanings.",
+      "forward": "The source imposes Δ∩C≠∅ on full repair candidates, yielding a concrete partial construction/evaluation input.",
+      "reverse": "A3 receiver criterion asks whether this partial filter is sufficient for its current generation step; whole repair/minimality/rank requirements remain separate.",
+      "negative": "Missing full conflict coverage prevents complete diagnosis/ranking, but does not erase the valid filter.",
+      "limits": "No learned estimator theorem recovered from abstract-only mechanism.",
+      "id": "MK-C05",
+      "source_property_ids": [
+        "A2:ONT-05",
+        "A2:DIA-P03"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Selective update, complement and renewal",
+      "carrier": "Product lens; actual schema rename dependencies; new abc FCA row; diagnostic context and cached result.",
+      "forward": "A2 gives exact changed-premise/affected-answer inputs for A3 selective renewal and recoverability.",
+      "reverse": "A3 separates historical retention from active guidance, selecting recomputation/invalidation while preserving old-context truth.",
+      "negative": "Source-reconstruction differs from view round-trip; incomplete dependency map defeats unchanged-consumer assurance; cache hit supplies no fresh confirmation.",
+      "limits": "No performed ontology version transaction or learned representation is invented; total maintenance benefit unmeasured.",
+      "id": "MK-C06",
+      "source_property_ids": [
+        "A2:ONT-06",
+        "A2:MDE-03",
+        "A2:MDE-04",
+        "A2:DIA-P13",
+        "A2:CMP-06"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Candidate generation and joint realization",
+      "carrier": "Finite placements, typed graph rewrites, critical-fork/closure examples, two-gate repair and joint x=y,y=z,x≠z constraints.",
+      "forward": "A2 supplies actual candidates, failed variants and constraints to constructive search or shared-boundary representation.",
+      "reverse": "A3 returns a concrete goal/joint criterion or criterion-change distinction; legal application, feasible endpoint and useful outcome remain separate.",
+      "negative": "Pairwise witnesses do not supply a common configuration; preservation with no steps can fail progress; ordinary joining does not establish strong joining.",
+      "limits": "Analytical design construction, no field stakeholder agreement or universally optimal method.",
+      "id": "MK-C07",
+      "source_property_ids": [
+        "A2:MDE-05",
+        "A2:GTS-01",
+        "A2:GTS-02",
+        "A2:GTS-03",
+        "A2:GTS-04",
+        "A2:GTS-05",
+        "A2:DIA-P10",
+        "A2:CMP-04"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study.",
+      "qf03_scope_correction": {
+        "retained": "All existing A2-to-A3 candidate/constraint/failed-variant forwards and separately supported uses.",
+        "withdrawn": "The DSR-P08 reverse claim cannot be established by returning the A2 result unchanged.",
+        "replacement": "The eleven distinct reverse products use MK-QF03-R-* contracts; eight target-specific adapters remain unresolved.",
+        "evidence": "corrections/qf03/directional-deltas.json"
+      }
+    },
+    {
+      "name": "Explanation, uncertainty and outcome distinction",
+      "carrier": "Typed diagnosis modes, sensor alternative, posterior example, intermittent event model and full query carrier.",
+      "forward": "A2 delivers actual hypothesis/uncertainty distinctions to A3 representation and evaluation; distributions and unknowns keep their original types.",
+      "reverse": "A3 task/information/decision criterion selects the necessary scope and points back to missing observations rather than declaring a plausible explanation true.",
+      "negative": "Normal output is not component health; cardinality is not probability; marginal ranking is not joint repair; model expansion improves coverage without identifying truth.",
+      "limits": "No actual sensor diagnosis or probability calibration outside constructed model.",
+      "id": "MK-C08",
+      "source_property_ids": [
+        "A2:DIA-P01",
+        "A2:DIA-P02",
+        "A2:DIA-P04",
+        "A2:DIA-P05",
+        "A2:DIA-P09"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Decision-sensitive inquiry and bounded output",
+      "carrier": "Cost-aware finite query control, exact coverage/resource contracts and common-action stopping.",
+      "forward": "A2 provides actual costs/control outcomes and bounded output labels to A3 evaluation economy and exploration.",
+      "reverse": "A3 identifies the consequential stopping question and minimum needed output, leaving probability/loss and measured burden independent.",
+      "negative": "Cheap ratio control ties exact search; unit prices remove claimed increment; incomplete search cannot support all-candidate claims.",
+      "limits": "Stipulated arithmetic only; no universal optimal rule or lifecycle saving.",
+      "id": "MK-C09",
+      "source_property_ids": [
+        "A2:DIA-P07",
+        "A2:DIA-P08"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Evidence types, source ceilings and dependent evaluation",
+      "carrier": "Actual learned-proposal/algorithm access limits, independent translation tests, virtual perturbation, cache/source lineage.",
+      "forward": "A2 supports a precise A3 claim-support boundary using source-reported mechanisms and exact missing guarantees.",
+      "reverse": "A3 tells the A2 use claim which reference, actual receiver or independent observation is missing; useful scoped mechanisms survive without favorable invented outcomes.",
+      "negative": "Separate contexts, tools or formats do not create independence; abstract existence does not certify calibration/sound pruning; conceptual AI-design stages are not trials.",
+      "limits": "No repeated qualified investigation or target-specific empirical outcome.",
+      "id": "MK-C10",
+      "source_property_ids": [
+        "A2:ONT-07",
+        "A2:MDE-07",
+        "A2:DIA-P11",
+        "A2:DIA-P12",
+        "A2:CMP-05"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "name": "Same-information simpler alternatives and resource account",
+      "carrier": "Actual direct tables, equal-information controls, source-specific cost profiles and unmeasured lifecycle components.",
+      "forward": "A2 supplies adequate simple constructions and concrete nonequivalence of component/runtime and total-use outcomes.",
+      "reverse": "A3 cost/fitness criteria retain a useful simple option and constrain stronger method-necessity or benefit claims on the same task.",
+      "negative": "Extra machinery does not become necessary by appearing in a pipeline; setup/maintenance and receiver work are not measured by script runtime.",
+      "limits": "No global recommendation to avoid formal models; scale or repeated use can change the comparison.",
+      "id": "MK-C11",
+      "source_property_ids": [
+        "A2:MDE-06",
+        "A2:CMP-03"
+      ],
+      "status": "author_analytical_contract_not_independent_acceptance",
+      "costs": "Input interpretation, correspondence maintenance, computation/search, independent checks, receiver capability, changed-premise revalidation and opportunity cost; quantified only where the named finite fixture stipulates values.",
+      "cheaper_control": "See the separate per-member cheap_alternative; no larger architecture is required by this contract.",
+      "reentry": "Changed carrier, task, action meaning, source interpretation, evidence or receiver operations; actual target benefit needs a suitable new study."
+    },
+    {
+      "id": "MK-QF03-R-FCA-01",
+      "source": "A3:DSR-P08",
+      "target": "A2:FCA-01",
+      "source_product": "The actual three A3 policy configurations and W01/W05 outcomes, with separate time and expected-miss-rate requirements.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Use literal policy IDs as G and the explicitly interpreted predicates time_ok and expected_miss_rate_ok as M. Form binary incidence from supplied outcomes; compute the joint intent extent.",
+      "receiving_operation": "Use literal policy IDs as G and the explicitly interpreted predicates time_ok and expected_miss_rate_ok as M. Form binary incidence from supplied outcomes; compute the joint intent extent.",
+      "actual_output": {
+        "intent": [
+          "time_ok",
+          "expected_miss_rate_ok"
+        ],
+        "W100_extent": [
+          "typed_routing"
+        ],
+        "W10_extent": [
+          "typed_routing",
+          "uniform_careful"
+        ]
+      },
+      "changed_consequence": "The complete W100 joint extent is {typed_routing}; at W10 it is {uniform_careful,typed_routing}. Closure receives an additional real modeled object/criterion carrier, rather than its old {XX,XY} result being returned.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "Finite policy enumeration and incidence meanings are explicit; completeness covers these three policies only. External population, new classification performance and economical need for a lattice remain independent."
+      ],
+      "cheaper_alternative": "Scan the three source rows for the two predicates.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/0"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/FCA-01",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-FCA-02",
+      "source": "A3:DSR-P08",
+      "target": "A2:FCA-02",
+      "source_product": "uniform_fast in the actual W100 A3 model has time 100 and expected misses 4.9: time_ok=true, expected_miss_rate_ok=false.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "On the new fixed three-policy universe, begin with the incomplete example context containing typed_routing only and empty accepted theory. Ask the unaccepted candidate time_ok=>expected_miss_rate_ok; receive the existing uniform_fast row as counterexample.",
+      "receiving_operation": "On the new fixed three-policy universe, begin with the incomplete example context containing typed_routing only and empty accepted theory. Ask the unaccepted candidate time_ok=>expected_miss_rate_ok; receive the existing uniform_fast row as counterexample.",
+      "actual_output": {
+        "initial_example_universe": [
+          "typed_routing"
+        ],
+        "intended_universe": [
+          "uniform_fast",
+          "uniform_careful",
+          "typed_routing"
+        ],
+        "candidate_implication": {
+          "antecedent": [
+            "time_ok"
+          ],
+          "consequent": [
+            "expected_miss_rate_ok"
+          ]
+        },
+        "status_before": "unaccepted candidate from incomplete example context",
+        "actual_source_counterexamples": [
+          "uniform_fast"
+        ],
+        "status_after": "refuted in supplied full finite universe",
+        "no_new_oracle_observation": true
+      },
+      "changed_consequence": "The offered implication is refuted and that example is added. This is a genuine source-provided rejecting row, not a newly acquired physical observation or an oracle accepting a false rule before a silent universe change.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "Fixed interpreted dictionary, admissible policy identities and the query/theory contract are independent. This single received counterexample does not supply a complete truthful external oracle or complete learned theory."
+      ],
+      "cheaper_alternative": "Inspect the uniform_fast row directly; no exploration controller is needed for one implication.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/1"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/FCA-02",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-FCA-04",
+      "source": "A3:DSR-P08",
+      "target": "A2:FCA-04",
+      "source_product": "A3 supplies the two modeled requirements and outcome values which distinguish feasible typed_routing from time-feasible but error-infeasible uniform_fast.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Scale the W100 context by the time_ok predicate. Its target extents have source-closed preimages (all policies and {uniform_fast,typed_routing}); compare the resulting fiber with the required feasibility question, then refine with expected_miss_rate_ok.",
+      "receiving_operation": "Scale the W100 context by the time_ok predicate. Its target extents have source-closed preimages (all policies and {uniform_fast,typed_routing}); compare the resulting fiber with the required feasibility question, then refine with expected_miss_rate_ok.",
+      "actual_output": {
+        "coarse_time_scale_closed_preimages": [
+          [
+            "typed_routing",
+            "uniform_careful",
+            "uniform_fast"
+          ],
+          [
+            "typed_routing",
+            "uniform_fast"
+          ]
+        ],
+        "continuous_on_declared_context": true,
+        "lost_distinction": {
+          "attributes": [
+            "time_ok"
+          ],
+          "fibers": {
+            "(True,)": [
+              "uniform_fast",
+              "typed_routing"
+            ],
+            "(False,)": [
+              "uniform_careful"
+            ]
+          },
+          "lost_distinctions": [
+            [
+              "uniform_fast",
+              "typed_routing"
+            ]
+          ],
+          "adequate_for_feasible": false
+        },
+        "refined_scale": {
+          "attributes": [
+            "time_ok",
+            "expected_miss_rate_ok"
+          ],
+          "fibers": {
+            "(True, False)": [
+              "uniform_fast"
+            ],
+            "(False, True)": [
+              "uniform_careful"
+            ],
+            "(True, True)": [
+              "typed_routing"
+            ]
+          },
+          "lost_distinctions": [],
+          "adequate_for_feasible": true
+        },
+        "scope": "Crisp predicates of stipulated expected values; no fuzzy truth or event probability grade."
+      },
+      "changed_consequence": "The coarse scale is closure-compatible but loses the F/R feasibility distinction. The two-predicate refinement restores it. Both the source interpretation and an actual lost-distinction witness are supplied.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "The thresholds are crisp predicates of stipulated expectations, not fuzzy grades or event observations. Task adequacy remains separate from continuity; no real measurement validity is imported."
+      ],
+      "cheaper_alternative": "An explicit threshold/lookup table with the three rows suffices.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/3"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/FCA-04",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-FCA-05",
+      "source": "A3:DSR-P08",
+      "target": "A2:FCA-05",
+      "source_product": "Actual A3 constraints specify which policy distinctions must survive: F versus R for expected-miss feasibility and C versus R for time feasibility in W100.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Receive q=joint modeled feasibility and compare all four subsets of the two supplied predicates on the same complete three-policy context.",
+      "receiving_operation": "Receive q=joint modeled feasibility and compare all four subsets of the two supplied predicates on the same complete three-policy context.",
+      "actual_output": {
+        "all_subsets_of_two_predicates": {
+          "empty": {
+            "attributes": [],
+            "fibers": {
+              "()": [
+                "uniform_fast",
+                "uniform_careful",
+                "typed_routing"
+              ]
+            },
+            "lost_distinctions": [
+              [
+                "uniform_fast",
+                "uniform_careful",
+                "typed_routing"
+              ]
+            ],
+            "adequate_for_feasible": false
+          },
+          "time_ok": {
+            "attributes": [
+              "time_ok"
+            ],
+            "fibers": {
+              "(True,)": [
+                "uniform_fast",
+                "typed_routing"
+              ],
+              "(False,)": [
+                "uniform_careful"
+              ]
+            },
+            "lost_distinctions": [
+              [
+                "uniform_fast",
+                "typed_routing"
+              ]
+            ],
+            "adequate_for_feasible": false
+          },
+          "expected_miss_rate_ok": {
+            "attributes": [
+              "expected_miss_rate_ok"
+            ],
+            "fibers": {
+              "(False,)": [
+                "uniform_fast"
+              ],
+              "(True,)": [
+                "uniform_careful",
+                "typed_routing"
+              ]
+            },
+            "lost_distinctions": [
+              [
+                "uniform_careful",
+                "typed_routing"
+              ]
+            ],
+            "adequate_for_feasible": false
+          },
+          "time_ok+expected_miss_rate_ok": {
+            "attributes": [
+              "time_ok",
+              "expected_miss_rate_ok"
+            ],
+            "fibers": {
+              "(True, False)": [
+                "uniform_fast"
+              ],
+              "(False, True)": [
+                "uniform_careful"
+              ],
+              "(True, True)": [
+                "typed_routing"
+              ]
+            },
+            "lost_distinctions": [],
+            "adequate_for_feasible": true
+          }
+        },
+        "minimal_adequate_subset_within_dictionary": [
+          "time_ok",
+          "expected_miss_rate_ok"
+        ],
+        "alternative": "Store the derived feasibility bit or scan three rows; no total cost advantage of the two-attribute representation."
+      },
+      "changed_consequence": "Neither time_ok nor expected_miss_rate_ok alone preserves q; both do. The omitted-case ledger is explicit and minimum adequacy is only within this supplied two-column dictionary.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "Choosing the task, equal inputs and the dictionary are independent. Predicate observation, basis/evaluator burden and future workload costs are not measured. The selected context is not an observation of a deployed policy."
+      ],
+      "cheaper_alternative": "Store the computed feasibility bit or scan the full three-row table; these can be sufficient and less burdensome.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/4"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/FCA-05",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-MDE-05",
+      "source": "A3:DSR-P08",
+      "target": "A2:MDE-05",
+      "source_product": "A3 provides the finite construction space {uniform_fast,uniform_careful,typed_routing}, time/error requirements and quality vectors at W100/W10.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Specify a finite design variable policy_id with literal identity to the supplied configuration, filter by both constraints, and compare time as the declared secondary objective only among feasible policies.",
+      "receiving_operation": "Specify a finite design variable policy_id with literal identity to the supplied configuration, filter by both constraints, and compare time as the declared secondary objective only among feasible policies.",
+      "actual_output": {
+        "design_variable": "policy_id",
+        "domain": [
+          "uniform_fast",
+          "uniform_careful",
+          "typed_routing"
+        ],
+        "interpretation": "Identity on three inherited policy configurations",
+        "feasible_candidates": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "uniform_careful",
+            "typed_routing"
+          ]
+        },
+        "cost_minimal": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "uniform_careful"
+          ]
+        },
+        "not_a_new_routing_policy_or_learned_generator": true
+      },
+      "changed_consequence": "The receiving candidate set is {R} at W100 and {C,R} at W10; within the three candidates, the cost-minimal choice changes R->C. At W10 C also has lower expected misses (.029 versus .11).",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "The finite model and objective order are explicit S receiving choices; no new learned generator, arbitrary routing-to-graph mapping, source candidate discovery, external utility or globally exhaustive design space is claimed."
+      ],
+      "cheaper_alternative": "Enumerate the same three candidate rows directly; the receiving model supplies no demonstrated search advantage.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/17"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/MDE-05",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-DIA-P07",
+      "source": "A3:DSR-P08",
+      "target": "A2:DIA-P07",
+      "source_product": "A3 supplies workload-indexed feasible policy menus and actual stipulated costs: R costs 255/84, while feasible C costs 80 at W10. Thus changing the workload distinction can change the selected policy and saves four modeled units only at W10.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "For the explicitly new S task of choosing before workload identity is revealed, receive H={W100,W10} and literal policy actions. Compare no-query common-feasible R with a stipulated perfect workload query, retaining unknown full query cost c and optional prior p=P(W10).",
+      "receiving_operation": "For the explicitly new S task of choosing before workload identity is revealed, receive H={W100,W10} and literal policy actions. Compare no-query common-feasible R with a stipulated perfect workload query, retaining unknown full query cost c and optional prior p=P(W10).",
+      "actual_output": {
+        "new_S_question": "Choose a policy before the workload identity is revealed, or buy a perfect workload observation.",
+        "information_order": "Policy commitment precedes workload revelation in this new S question; source type labels remain available to every policy when processing occurs.",
+        "feasibility_only_common_policy": [
+          "typed_routing"
+        ],
+        "cost_minimal_policy_requires_distinction": true,
+        "processing_saving_if_W10": {
+          "exact": "4",
+          "decimal": 4.0
+        },
+        "processing_saving_if_W100": 0,
+        "conditional_formula": "p=P(W10); expected processing saving=4*p; net saving=4*p-c; strictly beneficial iff c<4*p.",
+        "formula_scope": "Comparison against fixed common-feasible no-query R on retained H={W100,W10}; c>=0. It is the optimal displayed-policy value comparison when both workloads remain live (for example 0<p<1).",
+        "degenerate_prior_boundary": "If a trusted p=1 or p=0 removes the other workload from the task denominator, its best policy can be chosen without inquiry; perfect information then has zero processing value. Recompute the no-query comparator, not 4*p.",
+        "independent_unknowns": [
+          "p or nonprobabilistic preference profile",
+          "full query cost c in the same resource units",
+          "query availability/reliability",
+          "any extra setup, maintenance or correction burden"
+        ],
+        "ordinal_result": "No positive-cost perfect query gives a strictly lower processing-plus-query cost in every possible workload; W100 has zero processing saving.",
+        "not_an_observed_query_or_measured_saving": true
+      },
+      "changed_consequence": "Feasibility alone already admits R. For a cost-minimal objective, the conditional expected processing saving is 4p; net saving is 4p-c, positive iff c<4p. Without a prior, no positive-cost query strictly improves processing-plus-query cost in both workloads because W100 saves zero.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "The uncertain-workload question and pre-revelation commitment are new S construction, not an inherited source episode. The 4p-c expression compares with fixed common-feasible R while both workloads remain live (e.g. 0<p<1). A trusted degenerate prior that removes a workload permits its best policy without inquiry and has zero processing value of perfect information. Query availability/reliability, any p, full nonnegative cost c and extra realization/maintenance effects remain independent. Type labels remain available to all policies during processing."
+      ],
+      "cheaper_alternative": "Use R when only the modeled common-feasibility question matters, or consult the two-row policy table if workload is already known. A small conditional comparison suffices; no entropy optimizer is needed.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/33"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/DIA-P07",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-CMP-01",
+      "source": "A3:DSR-P08",
+      "target": "A2:CMP-01",
+      "source_product": "A3 independently supplies q=feasibility under its two concrete requirements and policies F/R sharing time_ok=true but with different q.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Set H to the three literal W100 policy IDs, pi to time_ok and q to joint feasibility. Compute q on each pi-fiber and then on the two-predicate refinement.",
+      "receiving_operation": "Set H to the three literal W100 policy IDs, pi to time_ok and q to joint feasibility. Compute q on each pi-fiber and then on the two-predicate refinement.",
+      "actual_output": {
+        "attributes": [
+          "time_ok"
+        ],
+        "fibers": {
+          "(True,)": [
+            "uniform_fast",
+            "typed_routing"
+          ],
+          "(False,)": [
+            "uniform_careful"
+          ]
+        },
+        "lost_distinctions": [
+          [
+            "uniform_fast",
+            "typed_routing"
+          ]
+        ],
+        "adequate_for_feasible": false
+      },
+      "changed_consequence": "The pi=true fiber {F,R} has both false/true q; exact feasibility cannot factor through this time-only view. Adding the supplied expected-miss predicate resolves the collision on this carrier.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "Total maps, shared identities and fixed question are supplied. Model validity, broader policy coverage, available external measurements and any general minimality claim remain independent."
+      ],
+      "cheaper_alternative": "The three-row answer table witnesses the same collision.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/40"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/CMP-01",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-CMP-02",
+      "source": "A3:DSR-P08",
+      "target": "A2:CMP-02",
+      "source_product": "The A3 modeled policy outcome tables supply complete feasible menus within the three named policies: W100 {R}, W10 {C,R}; their cost-optimal menus are {R} and {C}.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "In the explicit new S question of one parameterized policy across both workload possibilities, intersect identical policy choices under first the feasibility criterion and then the cost-minimal criterion.",
+      "receiving_operation": "In the explicit new S question of one parameterized policy across both workload possibilities, intersect identical policy choices under first the feasibility criterion and then the cost-minimal criterion.",
+      "actual_output": {
+        "H": [
+          "W100",
+          "W10"
+        ],
+        "policy_identity": [
+          "uniform_fast",
+          "uniform_careful",
+          "typed_routing"
+        ],
+        "complete_feasible_menus": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        },
+        "complete_cost_optimal_menus": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "uniform_careful"
+          ]
+        },
+        "common_feasible": [
+          "typed_routing"
+        ],
+        "common_cost_optimal": [],
+        "S_N07_received_support_cover": {
+          "feasible": {
+            "action_supports": {
+              "uniform_fast": [],
+              "uniform_careful": [
+                "W10"
+              ],
+              "typed_routing": [
+                "W10",
+                "W100"
+              ]
+            },
+            "minimum_support_cover_size": 1,
+            "minimum_covers": [
+              [
+                "typed_routing"
+              ]
+            ],
+            "encoding_premise": "Label/choice must be available from actual encoder observations; state-informed two-label encoding is not possible from an undistinguished workload alone."
+          },
+          "cost_minimal_within_three": {
+            "action_supports": {
+              "uniform_fast": [],
+              "uniform_careful": [
+                "W10"
+              ],
+              "typed_routing": [
+                "W100"
+              ]
+            },
+            "minimum_support_cover_size": 2,
+            "minimum_covers": [
+              [
+                "typed_routing",
+                "uniform_careful"
+              ]
+            ],
+            "encoding_premise": "Label/choice must be available from actual encoder observations; state-informed two-label encoding is not possible from an undistinguished workload alone."
+          }
+        },
+        "menu_scope": "Three explicitly named parameterized policies only; not all conceivable policies."
+      },
+      "changed_consequence": "The common feasible set is {R}; the common cost-optimal set is empty. Unique workload identification is unnecessary for modeled feasibility but the more selective cost objective requires a distinction or a different stated compromise.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "The policy choice itself is the action; it is not a task-instance event, ground graph move or physical safety authorization. Menus are complete only for three named policies. H, semantics, availability and the criterion are explicit; external execution and global optimum remain separate."
+      ],
+      "cheaper_alternative": "Intersect the two finite menu rows directly.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/41"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/CMP-02",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-CMP-03",
+      "source": "A3:DSR-P08",
+      "target": "A2:CMP-03",
+      "source_product": "A3 provides the same three concrete policy candidates, both workload outcome tables and explicit criteria to the comparison task.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Hold the policy task and all six source rows fixed; compare the context/extent and finite-choice receiving route with a direct six-row feasible/cost-minimum scan.",
+      "receiving_operation": "Hold the policy task and all six source rows fixed; compare the context/extent and finite-choice receiving route with a direct six-row feasible/cost-minimum scan.",
+      "actual_output": {
+        "task": "Return feasible and cost-minimal named policies for each supplied workload",
+        "composed_feasible": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        },
+        "direct_feasible": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "typed_routing",
+            "uniform_careful"
+          ]
+        },
+        "same_information": true,
+        "composed_cost_minimal": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "uniform_careful"
+          ]
+        },
+        "direct_cost_minimal": {
+          "W100": [
+            "typed_routing"
+          ],
+          "W10": [
+            "uniform_careful"
+          ]
+        },
+        "equal_output": true,
+        "direct_row_count": 6,
+        "extra_composition_benefit": "UNMEASURED",
+        "necessity_result": "The lattice/basis/generator stack is unnecessary for this finite output task; no general performance ranking."
+      },
+      "changed_consequence": "Both routes return identical feasible sets and cost-minimal choices. This is an actual sufficient-configuration/necessity counterexample for adding a lattice/basis/generator stack to this task, while its meaning and information are retained.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "Same information and same output contract are essential. Extensional equality is not reader/usability equality; no source claims that a full five-discipline composition was necessary. Relative practical burden remains unmeasured."
+      ],
+      "cheaper_alternative": "The direct six-row table is the competent sufficient configuration.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/42"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/CMP-03",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-CMP-04",
+      "source": "A3:DSR-P08",
+      "target": "A2:CMP-04",
+      "source_product": "A3 actual typed_routing configuration at W100 has total time 255 and expected misses 1.1, satisfying both requirements. Uniform F meets only time; uniform C meets only expected-error requirement.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Use one policy variable with the literal candidate identities and evaluate both predicates on that same assignment. Receive typed_routing as a supplied common witness, retaining the separate failures of F/C.",
+      "receiving_operation": "Use one policy variable with the literal candidate identities and evaluate both predicates on that same assignment. Receive typed_routing as a supplied common witness, retaining the separate failures of F/C.",
+      "actual_output": {
+        "common_assignment_W100": "typed_routing",
+        "all_requirements": [
+          "time <= 300",
+          "expected_misses / n <= .02"
+        ],
+        "separate_uniform_witnesses_do_not_jointly_suffice": true,
+        "uniform_fast": {
+          "policy_id": "uniform_fast",
+          "total_time": {
+            "exact": "100",
+            "decimal": 100.0
+          },
+          "expected_misses": {
+            "exact": "49/10",
+            "decimal": 4.9
+          },
+          "expected_miss_rate": {
+            "exact": "49/1000",
+            "decimal": 0.049
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": false,
+          "feasible": false
+        },
+        "uniform_careful": {
+          "policy_id": "uniform_careful",
+          "total_time": {
+            "exact": "800",
+            "decimal": 800.0
+          },
+          "expected_misses": {
+            "exact": "29/100",
+            "decimal": 0.29
+          },
+          "expected_miss_rate": {
+            "exact": "29/10000",
+            "decimal": 0.0029
+          },
+          "time_ok": false,
+          "expected_miss_rate_ok": true,
+          "feasible": false
+        },
+        "joint_witness": {
+          "policy_id": "typed_routing",
+          "total_time": {
+            "exact": "255",
+            "decimal": 255.0
+          },
+          "expected_misses": {
+            "exact": "11/10",
+            "decimal": 1.1
+          },
+          "expected_miss_rate": {
+            "exact": "11/1000",
+            "decimal": 0.011
+          },
+          "time_ok": true,
+          "expected_miss_rate_ok": true,
+          "feasible": true
+        }
+      },
+      "changed_consequence": "One concrete joint assignment exists although neither uniform policy is a joint witness. This changes the receiver from a merely promised criterion to a computed common configuration; it does not assert that separate witnesses compose.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "The same workload, constraint meanings and policy identity must be used in both predicates. Source model premises, classification capability and cost boundary remain independent; no irreducibly three-lineage result or global design optimum follows."
+      ],
+      "cheaper_alternative": "A three-row joint truth table supplies the witness.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/43"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/CMP-04",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    },
+    {
+      "id": "MK-QF03-R-CMP-06",
+      "source": "A3:DSR-P08",
+      "target": "A2:CMP-06",
+      "source_product": "A3 W01/W05 provide the same policy configurations under two explicitly modeled workload specifications. With the expected-error-rate threshold fixed at .02, only uniform_careful/time_ok changes binary incidence.",
+      "carrier": "Three literal parameterized policies and source workload specifications W100/W10; each target-specific port is stated below.",
+      "interpretation_mapping": "Construct versioned contexts W100 and W10 using the same dictionary; compare all six cells and four subset closures, then re-evaluate feasible and cost-minimal candidate outputs under the changed supplied input.",
+      "receiving_operation": "Construct versioned contexts W100 and W10 using the same dictionary; compare all six cells and four subset closures, then re-evaluate feasible and cost-minimal candidate outputs under the changed supplied input.",
+      "actual_output": {
+        "version_transition": "modeled receiving tasks W100 -> W10",
+        "changed_binary_incidence": [
+          {
+            "policy": "uniform_careful",
+            "attribute": "time_ok",
+            "before": false,
+            "after": true
+          }
+        ],
+        "changed_closure_answers": [
+          {
+            "seed": [],
+            "before": [],
+            "after": [
+              "time_ok"
+            ]
+          },
+          {
+            "seed": [
+              "expected_miss_rate_ok"
+            ],
+            "before": [
+              "expected_miss_rate_ok"
+            ],
+            "after": [
+              "expected_miss_rate_ok",
+              "time_ok"
+            ]
+          }
+        ],
+        "feasibility_of_routing": "true -> true",
+        "cost_minimal_named_policy": "typed_routing -> uniform_careful",
+        "full_recompute_alternative": "Recompute four subset closures or scan the three current rows.",
+        "coverage": "All six binary cells and all four subset closures were compared; no empirical transition or learned semantic revision."
+      },
+      "changed_consequence": "The changed cell is C.time_ok false->true. Closures of empty seed and {expected_miss_rate_ok} gain time_ok. R stays feasible, but the cost-minimal choice changes R->C. A concrete maintenance/feedback component is thus available without a self-improvement inference.",
+      "independent_premises": [
+        "Inherited A3 values are stipulated analytical quantities; expected misses do not bound each realized run.",
+        "Policy identities are fixed parameterized configurations. No policy is identified with an A2 graph node, rule/match, axiom or fault assignment without a further supplied map.",
+        "The new S receiving task specifies its purpose and the literal dictionary; these are not inherited observations or independent terminal qualification.",
+        "Source setup cost 65 and routing cost .2 per item are retained. Real interpretation, integration, acquisition, checking, maintenance, opportunity and owner costs remain unmeasured; no net operational saving follows.",
+        "Enumeration contains exactly three named policies at two source workloads. The 101 inherited type-blind comparisons remain source evidence and are not rerun or expanded into global optimality.",
+        "This is a modeled version transition, not an observed temporal update or new warranted world evidence. Dictionary meaning and full finite dependencies are supplied; learned attribute invention, graph compilation, external conceptual adequacy and net recursive benefit remain unresolved."
+      ],
+      "cheaper_alternative": "Recompute four small closure answers or scan the three current policy rows; selective machinery has no measured cost advantage.",
+      "source_locators": [
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/properties.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/cases.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical-observations.json",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/analytical_probe.py",
+        "inputs/A3-L3-Frozen-Author-v3/A3-L3-author-v3/scientific/dsr/DSR-Research-Report.md",
+        "A2:data/registry.json#/properties/45"
+      ],
+      "source_hash_receipt": "baseline-receipt.json#/files",
+      "evidence": "corrections/qf03/policy-results.json#/CMP-06",
+      "ceiling": "Exact finite conditional model; expected misses are not per-run safety guarantees. No actual classification, field cost, query acquisition, autonomous learning or general scientific novelty is established.",
+      "reentry": "Change in workload, criterion, policy identity, supplied outcome, type-recognition assumption, dictionary, query contract or real total cost requires the affected receiving calculation; unchanged source mathematics remains valid.",
+      "status": "author_analytical_contract_not_independent_acceptance"
+    }
+  ]
+}

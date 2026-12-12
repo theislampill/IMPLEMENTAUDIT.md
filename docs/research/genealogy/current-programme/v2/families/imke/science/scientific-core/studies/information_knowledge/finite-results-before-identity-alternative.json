@@ -1,0 +1,206 @@
+{
+  "schema": "S-IK-finite-author-evidence-v1",
+  "python": "3.12.16",
+  "program_sha256": "0a752c0e737986366233e5724da771b5be871982cf2cfc9a5365d502feeae50e",
+  "evidence_kind": "EXECUTED_STIPULATED_FINITE_CONSTRUCTIONS",
+  "independent_scientific_review": false,
+  "cases": [
+    {
+      "id": "S-IK-X01",
+      "carrier": "12 stipulated common episodes; no participant sample",
+      "full_rows": [
+        {
+          "episode": "e01",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e02",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e03",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e04",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e05",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e06",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e07",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 1
+        },
+        {
+          "episode": "e08",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 0
+        },
+        {
+          "episode": "e09",
+          "condition": "ordinary",
+          "A": 1,
+          "B": 0
+        },
+        {
+          "episode": "e10",
+          "condition": "boundary",
+          "A": 0,
+          "B": 1
+        },
+        {
+          "episode": "e11",
+          "condition": "boundary",
+          "A": 0,
+          "B": 1
+        },
+        {
+          "episode": "e12",
+          "condition": "boundary",
+          "A": 0,
+          "B": 1
+        }
+      ],
+      "complete_episode_rates": {
+        "A": "3/4",
+        "B": "5/6"
+      },
+      "success_selected_rates": {
+        "A": "1",
+        "B": "7/9"
+      },
+      "description_occurrence_rates": {
+        "A": "6/7",
+        "B": "17/21"
+      },
+      "episode_identity_reconstruction_rates": {
+        "A": "3/4",
+        "B": "5/6"
+      },
+      "known_missing_count_intervals": {
+        "A": [
+          "3/4",
+          "1"
+        ],
+        "B": [
+          "7/12",
+          "5/6"
+        ]
+      },
+      "possible_orders_without_missing_outcomes": [
+        "A>B",
+        "B>A",
+        "tie"
+      ],
+      "completion_count": 64,
+      "outcome_value_dedup_rates": {
+        "A": "2/3",
+        "B": "2/3"
+      },
+      "full_scan_visits": 12,
+      "selective_reopening_new_episode_visits": 3,
+      "scope": "Rates are exact descriptive proportions for authored rows, not calibrated deployment success probabilities, causal effects, or 12 independent empirical observations.",
+      "cost_limit": "3 new episode reads versus a 12-row full scan omits preparation, completeness ascertainment, deduplication, retrieval and checking costs; no all-in saving claimed."
+    },
+    {
+      "id": "S-IK-X02",
+      "carrier": [
+        {
+          "id": "h000",
+          "historical": 0,
+          "exception": 0,
+          "catalog": 0
+        },
+        {
+          "id": "h001",
+          "historical": 0,
+          "exception": 0,
+          "catalog": 1
+        },
+        {
+          "id": "h010",
+          "historical": 0,
+          "exception": 1,
+          "catalog": 0
+        },
+        {
+          "id": "h011",
+          "historical": 0,
+          "exception": 1,
+          "catalog": 1
+        },
+        {
+          "id": "h100",
+          "historical": 1,
+          "exception": 0,
+          "catalog": 0
+        },
+        {
+          "id": "h101",
+          "historical": 1,
+          "exception": 0,
+          "catalog": 1
+        },
+        {
+          "id": "h110",
+          "historical": 1,
+          "exception": 1,
+          "catalog": 0
+        },
+        {
+          "id": "h111",
+          "historical": 1,
+          "exception": 1,
+          "catalog": 1
+        }
+      ],
+      "old_projection_determines_old_question": true,
+      "old_projection_determines_new_question": false,
+      "selected_exception_refinement_determines_new_question": true,
+      "arbitrary_catalog_refinement_determines_new_question": false,
+      "fiber_reopening_required": {
+        "0": false,
+        "1": true
+      },
+      "collision": [
+        {
+          "id": "h100",
+          "historical": 1,
+          "exception": 0,
+          "catalog": 0
+        },
+        {
+          "id": "h110",
+          "historical": 1,
+          "exception": 1,
+          "catalog": 0
+        }
+      ],
+      "exact_state_recovery_after_refinement": false,
+      "scope": "Declared finite report histories; new question asks what the record supports, not whether its claims hold in the world. Decoder and field meaning supplied. No receiver performance or automatic discovery of the relevant question is measured.",
+      "countercase": "If the source exception field was never captured, a plausible generated replacement does not recover it. If a receiver cannot interpret the exception, information sufficiency does not establish usable recovery.",
+      "alternative": "Read all three fields directly, or retain the exception originally when the future question is already known. A short conditional note suffices."
+    }
+  ]
+}

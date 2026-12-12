@@ -1,0 +1,952 @@
+[
+  {
+    "adverse_case": "It cannot distinguish A_failed from B_failed for targeted repair.",
+    "boolean_queries": 16,
+    "ceiling": "Exhaustive finite corroboration of the independently stated elementary proof; no external model adequacy or general benefit.",
+    "claim": "Fiber constancy characterizes exact finite query factorization",
+    "coarse_fault_alarm": {
+      "A_failed": "fault",
+      "B_failed": "fault",
+      "both_failed": "fault",
+      "healthy": "healthy"
+    },
+    "comparisons": 240,
+    "factorable_comparisons": 94,
+    "id": "EX-C01",
+    "lost_localization_distinctions": [
+      [
+        "A_failed",
+        "B_failed"
+      ],
+      [
+        "A_failed",
+        "both_failed"
+      ],
+      [
+        "B_failed",
+        "both_failed"
+      ]
+    ],
+    "mismatches": [],
+    "ordinary_case": "The same two-class model exactly answers any-fault detection.",
+    "partitions": 15
+  },
+  {
+    "adverse_unreliable_oracle": {
+      "actual": "A_failed",
+      "false_answer": false,
+      "retained": [
+        "healthy",
+        "B_failed",
+        "both_failed"
+      ],
+      "truth_excluded": true
+    },
+    "assumptions": {
+      "cost_units": "stipulated units, not measured time, money or tokens",
+      "objective": "identify the hypothesis exactly",
+      "observation_costs_include": "fixture query cost only; preparation and maintenance unmeasured",
+      "oracle": "deterministic, total and correct",
+      "prior": "uniform over the four declared hypotheses"
+    },
+    "ceiling": "Exact finite policy comparison under stipulated priors, perfect-oracle and query-cost assumptions; not measured engineering savings.",
+    "equal_cost_control": {
+      "balanced_runs": [
+        {
+          "actual": "healthy",
+          "cost": 2,
+          "queries": [
+            "balanced_expensive",
+            "is_A"
+          ],
+          "retained": [
+            "healthy"
+          ]
+        },
+        {
+          "actual": "A_failed",
+          "cost": 2,
+          "queries": [
+            "balanced_expensive",
+            "is_A"
+          ],
+          "retained": [
+            "A_failed"
+          ]
+        },
+        {
+          "actual": "B_failed",
+          "cost": 2,
+          "queries": [
+            "balanced_expensive",
+            "is_B"
+          ],
+          "retained": [
+            "B_failed"
+          ]
+        },
+        {
+          "actual": "both_failed",
+          "cost": 2,
+          "queries": [
+            "balanced_expensive",
+            "is_B"
+          ],
+          "retained": [
+            "both_failed"
+          ]
+        }
+      ],
+      "balanced_then_singleton": 2.0,
+      "changed_premise": "balanced query cost changed from9 to1",
+      "fixed_singleton_chain": 2.25,
+      "singleton_costs": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "status": "executed same four-case partition under changed cost"
+    },
+    "id": "EX-C02",
+    "ordinary_case": "A singleton candidate needs zero extra queries.",
+    "policies": {
+      "maximum_information_gain": {
+        "all_identified": true,
+        "mean_stipulated_cost": 10.0,
+        "runs": [
+          {
+            "actual": "healthy",
+            "cost": 10,
+            "queries": [
+              "balanced_expensive",
+              "is_A"
+            ],
+            "retained": [
+              "healthy"
+            ]
+          },
+          {
+            "actual": "A_failed",
+            "cost": 10,
+            "queries": [
+              "balanced_expensive",
+              "is_A"
+            ],
+            "retained": [
+              "A_failed"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "cost": 10,
+            "queries": [
+              "balanced_expensive",
+              "is_B"
+            ],
+            "retained": [
+              "B_failed"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "cost": 10,
+            "queries": [
+              "balanced_expensive",
+              "is_B"
+            ],
+            "retained": [
+              "both_failed"
+            ]
+          }
+        ],
+        "worst_stipulated_cost": 10
+      },
+      "minimum_expected_cost": {
+        "all_identified": true,
+        "mean_stipulated_cost": 2.25,
+        "runs": [
+          {
+            "actual": "healthy",
+            "cost": 3,
+            "queries": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ],
+            "retained": [
+              "healthy"
+            ]
+          },
+          {
+            "actual": "A_failed",
+            "cost": 1,
+            "queries": [
+              "is_A"
+            ],
+            "retained": [
+              "A_failed"
+            ]
+          },
+          {
+            "actual": "B_failed",
+            "cost": 2,
+            "queries": [
+              "is_A",
+              "is_B"
+            ],
+            "retained": [
+              "B_failed"
+            ]
+          },
+          {
+            "actual": "both_failed",
+            "cost": 3,
+            "queries": [
+              "is_A",
+              "is_B",
+              "is_both"
+            ],
+            "retained": [
+              "both_failed"
+            ]
+          }
+        ],
+        "worst_stipulated_cost": 3
+      }
+    }
+  },
+  {
+    "adverse_changed_requirement": "If pause is prohibited, this modeled action menu has no common action.",
+    "assessments": {
+      "active_repairs_only": {
+        "common": [],
+        "outcome": "FAIL",
+        "reason": "Intersection over the explicitly nonempty modeled population."
+      },
+      "empty_population": {
+        "common": [],
+        "outcome": "UNKNOWN",
+        "reason": "No live hypotheses; investigate the inconsistent or incomplete problem instead of using vacuous success."
+      },
+      "full_menu": {
+        "common": [
+          "pause"
+        ],
+        "outcome": "PASS",
+        "reason": "Intersection over the explicitly nonempty modeled population."
+      }
+    },
+    "ceiling": "Model-relative common decision, not actual intervention safety or authority.",
+    "common_active_repairs": [],
+    "common_safe_actions": [
+      "pause"
+    ],
+    "empty_population_policy": "UNKNOWN / inconsistent problem; do not use vacuous all-hypotheses success.",
+    "hypotheses": [
+      "A_failed",
+      "B_failed"
+    ],
+    "id": "EX-C03",
+    "unique_diagnosis": false
+  },
+  {
+    "ceiling": "Finite constructive configuration and same-information table equivalence for this exact task; no general superiority, native deployment, throughput or reliability measurement.",
+    "constructive_sequence": [
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 4
+        },
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        },
+        "operation": "baseline"
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        },
+        "operation": "split_resource"
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": true,
+          "representation_nodes": 6
+        },
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        },
+        "operation": "split_monitor"
+      }
+    ],
+    "direct_table_solutions": [
+      [
+        2,
+        "distinct",
+        "individual"
+      ]
+    ],
+    "enumerated": [
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "shared",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "shared",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "distinct",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": true,
+          "fault_states": 2,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 3
+        },
+        "choice": [
+          1,
+          "distinct",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 4
+        },
+        "choice": [
+          2,
+          "shared",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": false,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "choice": [
+          2,
+          "shared",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r0"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 2,
+          "fault_localization_complete": false,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": false,
+          "representation_nodes": 5
+        },
+        "choice": [
+          2,
+          "distinct",
+          "aggregate"
+        ],
+        "model": {
+          "monitors": [
+            "m0"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m0",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        }
+      },
+      {
+        "assessment": {
+          "conforms": true,
+          "distinct_signatures": 4,
+          "fault_localization_complete": true,
+          "fault_states": 4,
+          "independent_writes": true,
+          "meets_task": true,
+          "representation_nodes": 6
+        },
+        "choice": [
+          2,
+          "distinct",
+          "individual"
+        ],
+        "model": {
+          "monitors": [
+            "m0",
+            "m1"
+          ],
+          "observes": [
+            [
+              "m0",
+              "w0"
+            ],
+            [
+              "m1",
+              "w1"
+            ]
+          ],
+          "resources": [
+            "r0",
+            "r1"
+          ],
+          "workers": [
+            "w0",
+            "w1"
+          ],
+          "writes": [
+            [
+              "w0",
+              "r0"
+            ],
+            [
+              "w1",
+              "r1"
+            ]
+          ]
+        }
+      }
+    ],
+    "generated_solutions": [
+      [
+        2,
+        "distinct",
+        "individual"
+      ]
+    ],
+    "id": "EX-C04",
+    "inference": "A conforming baseline admits a new useful configuration; changing resource ownership alone leaves diagnostic ambiguity. A compact table recovers the same solution.",
+    "same_information_extensional_agreement": true,
+    "scope": {
+      "effect_boundary": "JSON artifacts only; no real service or deployment",
+      "model_class": "finite deployment sketches with named worker, resource and monitor nodes",
+      "monitor_mode": [
+        "aggregate",
+        "individual"
+      ],
+      "requirements": [
+        "two independently writable workers",
+        "identify all declared per-worker fault states"
+      ],
+      "resource_mode": [
+        "shared",
+        "distinct"
+      ],
+      "workers": [
+        1,
+        2
+      ]
+    },
+    "table_status": "Analytical comparator from declared resource and observation semantics; not an independent observation of intended meaning or usability."
+  },
+  {
+    "assignments_examined": 8,
+    "ceiling": "Finite counterexample to pairwise-satisfaction implying joint satisfaction; no domain-specific impossibility theorem.",
+    "id": "EX-C05",
+    "joint_witnesses": [],
+    "pair_witnesses": {
+      "x_eq_y+x_ne_z": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ],
+      "x_eq_y+y_eq_z": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "y_eq_z+x_ne_z": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "all_completions_support_claim": false,
+    "ceiling": "Closure enumeration of an authored context and a two-completion counterexample; no evidence of generalization or expert exploration benefit.",
+    "concepts": [
+      {
+        "extent": [
+          "serial_observed",
+          "shared_parallel",
+          "separate_parallel",
+          "separate_parallel_observed"
+        ],
+        "intent": []
+      },
+      {
+        "extent": [
+          "serial_observed",
+          "separate_parallel",
+          "separate_parallel_observed"
+        ],
+        "intent": [
+          "isolated"
+        ]
+      },
+      {
+        "extent": [
+          "shared_parallel",
+          "separate_parallel",
+          "separate_parallel_observed"
+        ],
+        "intent": [
+          "parallel"
+        ]
+      },
+      {
+        "extent": [
+          "serial_observed",
+          "separate_parallel_observed"
+        ],
+        "intent": [
+          "isolated",
+          "observable"
+        ]
+      },
+      {
+        "extent": [
+          "separate_parallel",
+          "separate_parallel_observed"
+        ],
+        "intent": [
+          "isolated",
+          "parallel"
+        ]
+      },
+      {
+        "extent": [
+          "separate_parallel_observed"
+        ],
+        "intent": [
+          "isolated",
+          "observable",
+          "parallel"
+        ]
+      }
+    ],
+    "id": "EX-C06",
+    "initial_propositional_regularity": true,
+    "material_counterexamples": [
+      "separate_parallel",
+      "separate_parallel_observed"
+    ],
+    "partial_completions": [
+      {
+        "A_implies_B": true,
+        "unknown_A_completion": false
+      },
+      {
+        "A_implies_B": false,
+        "unknown_A_completion": true
+      }
+    ],
+    "unknown_as_false_claim": true
+  },
+  {
+    "adverse_boundary": "Adding an invisible self-loop yields infinitely many finite explanations of the same observation. Finite observation alone does not warrant bounded unfolding completeness.",
+    "all_terminal_traces": [
+      [
+        "send",
+        "hidden_fault",
+        "receive_bad"
+      ],
+      [
+        "send",
+        "receive_ok"
+      ],
+      [
+        "send"
+      ]
+    ],
+    "ceiling": "Small acyclic transition-system illustration of observation composition/pruning, not an implementation or reproduction of the graph-grammar unfolding theorem.",
+    "full_explanations": [
+      [
+        "send",
+        "hidden_fault",
+        "receive_bad"
+      ]
+    ],
+    "id": "EX-C07",
+    "prefix_compatible": [
+      [
+        "send",
+        "hidden_fault",
+        "receive_bad"
+      ],
+      [
+        "send"
+      ]
+    ],
+    "removed_incomplete": [
+      [
+        "send"
+      ]
+    ]
+  }
+]

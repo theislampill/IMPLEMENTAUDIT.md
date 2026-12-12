@@ -1,0 +1,321 @@
+[
+  {
+    "id": "C-P01",
+    "title": "Receiver-sensitive conditional design reuse",
+    "discipline_membership": [
+      "Design Science Research",
+      "Knowledge Management"
+    ],
+    "original": "A validated design can be stored and reapplied to solve a similar future problem.",
+    "evolved": "A prior result can contribute to a new solution when its operative assumptions are available to the receiver and the receiver can preserve, check or adapt them. A changed context can motivate a new conditional construction; source validity alone does not establish the receiving result.",
+    "problem": "Historically correct results are transferred as unqualified recommendations, or rejected entirely because the receiving task differs.",
+    "failure_mechanism": "Similarity hides a premise that changes the consequence; recall substitutes for applicability, or the receiver lacks the operation needed for adaptation.",
+    "constructive_mechanism": "Select a source mechanism; expose the conditions controlling its effect; compare them with the receiving task; combine it with an available check or adaptation; evaluate the resulting candidate against a sufficient alternative; retain the changed conditional lesson.",
+    "bearer": "A source-knowledge to receiver-construction episode, including the receiver's available operations",
+    "consumed_inputs": [
+      "source claim, rationale, evidence and scope",
+      "receiving task and changed premises",
+      "available primitives and skills",
+      "criterion and sufficient alternative"
+    ],
+    "produced_outputs": [
+      "adapted candidate and its conditions",
+      "scoped reuse result or unresolved transfer question",
+      "revised conditional lesson preserving the source-valid domain"
+    ],
+    "consumer": "Construction, comparison, later reuse and scoped knowledge renewal",
+    "assumptions": [
+      "The original claim has a valid bounded premise, or is used only as a hypothesis",
+      "The applicability query observes the relevant change before action",
+      "Costs, losses and alternative opportunities are comparable",
+      "A proposal is not credited as measured improvement",
+      "The loss event is specified: the primary finite model penalizes outdated relevant versions; numerical-error loss additionally requires P(incorrect|change). Exact expected query cost assumes neither false positives nor false negatives and a snapshot stable through action."
+    ],
+    "trigger": [
+      "A prior mechanism may solve part of a changed problem",
+      "A later failure suggests an omitted transfer condition"
+    ],
+    "nontrigger": "A stable known fact can be directly used with no consequential context change, or a fresh solution is cheaper and sufficient",
+    "cheap_alternative": "Direct fresh computation or a short conditional note; no mandatory repository or visualization",
+    "costs": [
+      "receiving and adaptation",
+      "applicability query",
+      "source reconstruction",
+      "evaluation and maintenance"
+    ],
+    "source_properties": [
+      "DSR-P04",
+      "DSR-P08",
+      "DSR-P09",
+      "KM-P04",
+      "KM-P06",
+      "KM-P09"
+    ],
+    "support_sources": [
+      "C-S01",
+      "C-S03",
+      "C-S04",
+      "C-S05"
+    ],
+    "criticism": "A representation or record cannot supply missing competence; conditional reuse is established prior art and the finite cache example is not a new algorithm.",
+    "evidence_ceiling": "Literature-grounded mechanism configuration plus exact stipulated arithmetic; no measured general human, agent or native reuse effect",
+    "profiles": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REUSE",
+      "C-PROFILE-ECONOMY"
+    ],
+    "attributes": [
+      "C-A01",
+      "C-A02",
+      "C-A04",
+      "C-A05",
+      "C-A07",
+      "C-A08"
+    ],
+    "predicate": {
+      "id": "C-Q01",
+      "signature": "ReuseContributes(source, receiver, candidate, criterion, evidence)",
+      "quantifier": "Existential for a specified episode; no universal success claim",
+      "modality": "Analytical in finite case, otherwise empirical or interpretive as the claim requires",
+      "assessment": "Check the actual source-to-operation mapping, changed premises and candidate outcome; compare with the declared sufficient alternative",
+      "PASS": "The composed candidate meets the criterion and the retained source mechanism supplies an operative component",
+      "FAIL": "A required premise fails, candidate violates the criterion, or the alleged source contribution is unused",
+      "UNKNOWN": "A consequential applicability or outcome observation is missing",
+      "INAPPLICABLE": "No proposed reuse or claim of its contribution"
+    },
+    "positive_witness": "C-W02: reliable query plus cached/fresh actions costs 4 at p=0.2, versus fresh 6 and unconditional cache 11",
+    "adverse_witness": "C-W02: unsound change query makes the sound-check calculation unavailable; p=0.8 favors fresh computation; numerical-error sensitivity with small P(incorrect|change) can instead favor unconditional reuse",
+    "ordinary_control": "C-W02: immutable case p=0 favors the ordinary cache; extra checking wastes cost",
+    "removal_and_substitution": "Remove the reliable query and the particular checked construction is unavailable; fresh computation still solves the task. This is dependence of one economical derivation, not universal necessity of reuse or all three disciplines.",
+    "retirement_or_reentry": "Narrow or retire the receiving prescription after counterevidence; preserve its historically valid context and re-enter when applicability or costs change",
+    "origin": "L3 internal synthesis with specified constituent membership; no separate composite lineage",
+    "disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "truth": "CONDITIONAL_SUPPORTED_MECHANISM; GENERAL_EFFECT_UNKNOWN",
+    "applicability": "PROFILE_AND_EPISODE_DEPENDENT",
+    "evaluator_state": "AUTHOR_ANALYSIS; finite models executed; original cold response and C-W06 matched receiving observations retained; general comparative effects unestablished",
+    "research_state": "EXAMINED_WITH_STATED_FRONTIERS",
+    "independent_qualification": "PENDING_D",
+    "authority_boundary": "Scientific result only; no native allocation, runtime activation or acceptance",
+    "novelty": "Useful configuration of known mechanisms; wider original novelty not established",
+    "bounded_receiving_evidence": {
+      "case": "C-W06",
+      "record": "matched-receivers/AUTHOR-ASSESSMENT.json",
+      "observation": "Three fresh contexts with content-matched forms; all eight fixed case criteria satisfied; prose has fewer input bytes",
+      "limit": "One occurrence per form, related supplied tasks and shared model-family dependence; no general causal format advantage/equivalence, native effect, owner saving or longitudinal learning inferred"
+    }
+  },
+  {
+    "id": "C-P02",
+    "title": "Representation-assisted constructive reframing",
+    "discipline_membership": [
+      "Design Science Research",
+      "Information Visualization"
+    ],
+    "original": "A faithful visualization reveals the best design and makes the reasoning reusable.",
+    "evolved": "A representation that exposes a task-relevant distinction can reveal a contradiction, dependency or alternative that changes problem framing or candidate construction. Its benefit depends on the actual reader and operations; discovery alone does not validate the new design or establish a graphical advantage.",
+    "problem": "Designers search an impoverished abstraction or repeat a summary that no longer answers the receiving decision.",
+    "failure_mechanism": "A faithful rendering of an inadequate abstraction preserves the error; salience, access barriers or misleading composition distort the resulting inference.",
+    "constructive_mechanism": "Bind the intended decision to the distinctions it needs; choose or construct an accessible external representation; compare alternatives or expose missing information; produce a candidate reframing; discriminate it using independent outcome criteria.",
+    "bearer": "A receiver's task, representation, inference and subsequent construction episode",
+    "consumed_inputs": [
+      "task and decision consequence",
+      "observations and current abstraction",
+      "reader modality and inference operations",
+      "alternative representations and candidate actions"
+    ],
+    "produced_outputs": [
+      "identified information insufficiency or candidate anomaly",
+      "revised frame or new candidate",
+      "explicit distinction needed by the receiving decision"
+    ],
+    "consumer": "Problem framing, construction, evaluation design and later explanation",
+    "assumptions": [
+      "Semantics of the represented facts are preserved",
+      "The receiver can perform the needed operation",
+      "Changed information is separated from changed format",
+      "A generated hypothesis remains distinguishable from confirmed knowledge"
+    ],
+    "trigger": [
+      "A summary may hide distinctions that change an action",
+      "The current frame constrains the available solution space"
+    ],
+    "nontrigger": "An existing direct calculation or table already exposes every decisive distinction at adequate cost",
+    "cheap_alternative": "A small table, explicit condition or direct calculation can replace a graphic or interactive interface",
+    "costs": [
+      "authoring",
+      "reader learning and inspection",
+      "interaction",
+      "accessibility",
+      "confirmatory evaluation"
+    ],
+    "source_properties": [
+      "DSR-P02",
+      "DSR-P08",
+      "VIS-P01",
+      "VIS-P02",
+      "VIS-P04",
+      "VIS-P06",
+      "VIS-P11"
+    ],
+    "support_sources": [
+      "C-S01",
+      "C-S02",
+      "C-S03",
+      "C-S04"
+    ],
+    "criticism": "Prior art already connects representation and discovery. An information-loss demonstration cannot prove a graphic's superiority over equal-information text.",
+    "evidence_ceiling": "Primary mechanism arguments and bounded constituent studies; finite decision-sufficiency construction; C-W06 observes equal assessed accuracy across three fixed model receiving occurrences. No general format superiority, statistical equivalence, human perceptual benefit or population effect is established.",
+    "profiles": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REPRESENTATION",
+      "C-PROFILE-ECONOMY"
+    ],
+    "attributes": [
+      "C-A01",
+      "C-A03",
+      "C-A04",
+      "C-A05",
+      "C-A06",
+      "C-A07",
+      "C-A08"
+    ],
+    "predicate": {
+      "id": "C-Q02",
+      "signature": "RepresentationEnables(frame, representation, receiver, candidate, evidence)",
+      "quantifier": "Existential contribution in a stated episode, not every representation or receiver",
+      "modality": "Finite proof for information insufficiency; observed performance required for a comparative reader-effect claim",
+      "assessment": "Identify the distinction or operation made available, its use in the revised candidate, and a fair sufficient alternative",
+      "PASS": "The newly exposed distinction is operative in a justified changed decision or construction",
+      "FAIL": "The alleged distinction is absent, misleading, inaccessible or unused",
+      "UNKNOWN": "The operation is plausible but actual receiving or outcome has not been observed",
+      "INAPPLICABLE": "No representational contribution is asserted"
+    },
+    "positive_witness": "C-W01: at penalty20 the same means conceal opposite optimal actions; retaining exceedance probabilities permits the correct conditional decisions",
+    "adverse_witness": "C-W01: means-only rendering remains insufficient even if visually polished; equal-information format benefit is unmeasured",
+    "ordinary_control": "C-W01: penalty0 uses the ordinary mean comparison; penalty10 retains a common optimal action despite a tie",
+    "removal_and_substitution": "Remove the decision-relevant tail distinction and the stated two-world decision cannot be uniformly optimal. Substitute a small table for a distributional graphic and the information-sufficiency result remains; graphics are not necessary.",
+    "retirement_or_reentry": "Revisit on a changed objective, distribution, reader, abstraction or observed interpretation failure",
+    "origin": "L3 internal synthesis with specified constituent membership; no separate composite lineage",
+    "disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "truth": "CONDITIONAL_SUPPORTED_MECHANISM; GENERAL_EFFECT_UNKNOWN",
+    "applicability": "PROFILE_AND_EPISODE_DEPENDENT",
+    "evaluator_state": "AUTHOR_ANALYSIS; finite models executed; original cold response and C-W06 matched receiving observations retained; general comparative effects unestablished",
+    "research_state": "EXAMINED_WITH_STATED_FRONTIERS",
+    "independent_qualification": "PENDING_D",
+    "authority_boundary": "Scientific result only; no native allocation, runtime activation or acceptance",
+    "novelty": "Useful configuration of known mechanisms; wider original novelty not established",
+    "bounded_receiving_evidence": {
+      "case": "C-W06",
+      "record": "matched-receivers/AUTHOR-ASSESSMENT.json",
+      "observation": "Three fresh contexts with content-matched forms; all eight fixed case criteria satisfied; prose has fewer input bytes",
+      "limit": "One occurrence per form, related supplied tasks and shared model-family dependence; no general causal format advantage/equivalence, native effect, owner saving or longitudinal learning inferred"
+    }
+  },
+  {
+    "id": "C-P03",
+    "title": "Cost-conditional knowledge renewal",
+    "discipline_membership": [
+      "Design Science Research",
+      "Knowledge Management"
+    ],
+    "original": "More complete capture and continuing review always improve future work.",
+    "evolved": "Retention, correction and retirement are worthwhile only relative to the consequential uncertainty, future use and total burden. Evidence can justify narrowing a current recommendation while retaining the experience that explains its former valid domain; richer capture is optional when a cheaper sufficient route exists.",
+    "problem": "Accumulating records increases stale guidance and receiving costs, while indiscriminate deletion discards useful conditional experience.",
+    "failure_mechanism": "Volume or retrieval frequency becomes a proxy for future value; an unreliable evaluator deletes useful traces or promotes context-bound successes.",
+    "constructive_mechanism": "Link a knowledge item to expected receiving decisions; identify what uncertainty can change those decisions; compare selective capture, correction, retirement and fresh reconstruction; preserve useful boundary information while revising the actionable claim.",
+    "bearer": "A knowledge item or repertoire over a stated use horizon and changing context",
+    "consumed_inputs": [
+      "existing claim and versioned experience",
+      "new outcome or drift evidence",
+      "reuse horizon and receiving demand",
+      "creation, inquiry, use and maintenance costs",
+      "sufficient alternative and constraints"
+    ],
+    "produced_outputs": [
+      "conditional retain, narrow, revise, retire or defer decision",
+      "preserved source-valid history and new re-entry condition",
+      "cost and uncertainty account"
+    ],
+    "consumer": "Future construction, reuse, selective evaluation and maintenance",
+    "assumptions": [
+      "Consequential outcomes and total burdens are stated",
+      "An unknown benefit is not assigned a convenient positive value",
+      "Evaluation quality is adequate for the proposed selection",
+      "Scientific retention is distinguished from actionable recommendation"
+    ],
+    "trigger": [
+      "Repeated use, drift or counterevidence can change the value of a record",
+      "A richer capture or review procedure is proposed"
+    ],
+    "nontrigger": "A one-off settled decision has no material expected reuse or remaining uncertainty",
+    "cheap_alternative": "A short scoped note, direct source reference or fresh derivation; keep no permanent new mechanism when it is not worthwhile",
+    "costs": [
+      "initial capture",
+      "verification",
+      "receiving",
+      "storage/retrieval",
+      "updates",
+      "owner supervision",
+      "lost useful experience"
+    ],
+    "source_properties": [
+      "DSR-P03",
+      "DSR-P09",
+      "DSR-P10",
+      "KM-P08",
+      "KM-P10",
+      "KM-P11",
+      "KM-P14"
+    ],
+    "support_sources": [
+      "C-S02",
+      "C-S04",
+      "C-S05"
+    ],
+    "criticism": "Expected value models depend on estimates; exploration can have option value that simple reuse counts miss. Contemporary agent-memory evidence supports both gains and evaluator-dependent losses, not a universal selection policy.",
+    "evidence_ceiling": "Conditional economic model and source-grounded renewal mechanisms; actual long-term maintenance and owner-effort savings unmeasured here",
+    "profiles": [
+      "C-PROFILE-EPISODE",
+      "C-PROFILE-REUSE",
+      "C-PROFILE-ECONOMY"
+    ],
+    "attributes": [
+      "C-A01",
+      "C-A02",
+      "C-A04",
+      "C-A07",
+      "C-A08"
+    ],
+    "predicate": {
+      "id": "C-Q03",
+      "signature": "RenewalWorthwhile(item, horizon, alternatives, constraints, evidence)",
+      "quantifier": "Relative to stated horizon and feasible alternatives",
+      "modality": "Exact arithmetic for stipulated costs; empirical estimate or qualitative tradeoff otherwise",
+      "assessment": "Compare total consequences of candidate retention/renewal choices; preserve incomparability and uncertainty",
+      "PASS": "The selected change meets mandatory constraints and the stated benefit criterion at justified costs",
+      "FAIL": "It violates a constraint or is dominated under the declared criterion",
+      "UNKNOWN": "A missing horizon, cost, benefit or evaluator error can reverse the choice",
+      "INAPPLICABLE": "No retention/renewal choice or worthwhileness claim is at issue"
+    },
+    "positive_witness": "C-W04: fixed creation+maintenance50 and saving2 yields positive net benefit at26 uses",
+    "adverse_witness": "C-W04: one use yields net−48; zero saving never yields positive return",
+    "ordinary_control": "A sufficient short note with lower fixed cost may dominate rich capture for a small reuse horizon",
+    "removal_and_substitution": "Without maintenance and receiving costs the conclusion can reverse. Reconstructing the needed result on demand can substitute for persistent capture. No universal repository requirement follows.",
+    "retirement_or_reentry": "Reassess at new drift, usage frequency, error evidence, cost or change to the receiver's decision",
+    "origin": "L3 internal synthesis with specified constituent membership; no separate composite lineage",
+    "disposition": "QUALIFIED_COMPOSITE_CONFIGURATION",
+    "truth": "CONDITIONAL_SUPPORTED_MECHANISM; GENERAL_EFFECT_UNKNOWN",
+    "applicability": "PROFILE_AND_EPISODE_DEPENDENT",
+    "evaluator_state": "AUTHOR_ANALYSIS; finite models executed; original cold response and C-W06 matched receiving observations retained; general comparative effects unestablished",
+    "research_state": "EXAMINED_WITH_STATED_FRONTIERS",
+    "independent_qualification": "PENDING_D",
+    "authority_boundary": "Scientific result only; no native allocation, runtime activation or acceptance",
+    "novelty": "Useful configuration of known mechanisms; wider original novelty not established",
+    "bounded_receiving_evidence": {
+      "case": "C-W06",
+      "record": "matched-receivers/AUTHOR-ASSESSMENT.json",
+      "observation": "Three fresh contexts with content-matched forms; all eight fixed case criteria satisfied; prose has fewer input bytes",
+      "limit": "One occurrence per form, related supplied tasks and shared model-family dependence; no general causal format advantage/equivalence, native effect, owner saving or longitudinal learning inferred"
+    }
+  }
+]

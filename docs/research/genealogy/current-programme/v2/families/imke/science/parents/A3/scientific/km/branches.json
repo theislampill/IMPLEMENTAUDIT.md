@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "initial_map": "initial-branch-map.json",
+  "closure_meaning": "Scientific scope closure of material mechanisms and boundaries, not exhaustion of all literature or qualification by paper count.",
+  "branches": [
+    {
+      "id": "KM-B01",
+      "name": "Memory and bearer distinctions",
+      "source_ids": [
+        "KM-S01",
+        "KM-S10",
+        "KM-S18",
+        "KM-S26"
+      ],
+      "property_ids": [
+        "KM-P01",
+        "KM-P05"
+      ],
+      "evolved_finding": "Retained content, its bearer, recovery and useful action remain distinct. Distributed memory is a conceptual framework, not proof that a finite list of storage bins is structurally complete.",
+      "remaining_limits": "Selected primary Walsh pp.61 and81; full scan OCR still unusable. Later original studies carry constructive and adverse mechanisms.",
+      "disposition": "SCOPED_CLOSURE_WITH_ACCESS_LIMIT",
+      "stopping_judgment": "No conclusion requires an exhaustive bin inventory. Reopen if a structural-completeness claim is proposed."
+    },
+    {
+      "id": "KM-B02",
+      "name": "Tacit, explicit, knowing and knowledge creation",
+      "source_ids": [
+        "KM-S02",
+        "KM-S03",
+        "KM-S04",
+        "KM-S05",
+        "KM-S06",
+        "KM-S07"
+      ],
+      "property_ids": [
+        "KM-P02",
+        "KM-P03"
+      ],
+      "evolved_finding": "Literal lossless conversion is not established. Practice, articulation and generation remain constructive even when ontology and causal accounts disagree.",
+      "remaining_limits": "Full selected primary critiques and rival reconstruction received; 2009 reply abstract only. Repository abstract discrepancy documented.",
+      "disposition": "CONTESTED_BUT_USABLE_SCOPED_CLOSURE",
+      "stopping_judgment": "Do not settle the tacit ontology. Reopen full reply if a claim depends on its detailed defense rather than the common conditional operations."
+    },
+    {
+      "id": "KM-B03",
+      "name": "Codification, practice and expertise routes",
+      "source_ids": [
+        "KM-S08",
+        "KM-S09",
+        "KM-S10",
+        "KM-S11",
+        "KM-S14",
+        "KM-S23"
+      ],
+      "property_ids": [
+        "KM-P04",
+        "KM-P05",
+        "KM-P07"
+      ],
+      "evolved_finding": "Codification, direct contact, coordination and community inquiry solve different receiving problems; they may complement or disrupt one another.",
+      "remaining_limits": "Managerial-strategy full text and dating-pair methods beyond p923 are access-limited; mechanism not made dependent on unverifiable details.",
+      "disposition": "SCOPED_CLOSURE",
+      "stopping_judgment": "Positive/ordinary/adverse routing and documentation cases distinguish proposed operations; no universal blend is inferred."
+    },
+    {
+      "id": "KM-B04",
+      "name": "Transfer, absorption and reuse",
+      "source_ids": [
+        "KM-S12",
+        "KM-S13",
+        "KM-S14"
+      ],
+      "property_ids": [
+        "KM-P04",
+        "KM-P06"
+      ],
+      "evolved_finding": "Recipient tasks and prior resources change reuse requirements; successful source practice is not local replication. Root recovery improved Markus to substantive primary receipt.",
+      "remaining_limits": "Szulanski correlational/missing-data/survivor limits retained. Markus is an early synthesis/design-theory contribution, not intervention proof.",
+      "disposition": "SCOPED_CLOSURE",
+      "stopping_judgment": "Material receiving variables and rival incentive-only account exposed. Reopen for population-specific effect estimates or actual deployment."
+    },
+    {
+      "id": "KM-B05",
+      "name": "Learning, exploration and recombination",
+      "source_ids": [
+        "KM-S15",
+        "KM-S16",
+        "KM-S17",
+        "KM-S05"
+      ],
+      "property_ids": [
+        "KM-P08",
+        "KM-P09",
+        "KM-P14"
+      ],
+      "evolved_finding": "Retained differences and cross-domain mechanisms can generate alternatives. New framing, novelty, feasibility and improvement are separable.",
+      "remaining_limits": "March simulation assumptions explicit. Argyris selected primary pages only; Hargadon selected original transcription matched to primary metadata.",
+      "disposition": "SCOPED_CLOSURE",
+      "stopping_judgment": "Enough to generate discriminating analytic cases, insufficient for general organizational intervention efficacy."
+    },
+    {
+      "id": "KM-B06",
+      "name": "Forgetting, unlearning and revision",
+      "source_ids": [
+        "KM-S18",
+        "KM-S19",
+        "KM-S21",
+        "KM-S22"
+      ],
+      "property_ids": [
+        "KM-P10",
+        "KM-P11"
+      ],
+      "evolved_finding": "Loss can help or harm; deliberate retirement, historical retention and active influence are different operations.",
+      "remaining_limits": "Tsang–Zahra abstract-only; de Holan final article received and separated from earlier conference version.",
+      "disposition": "SCOPED_CLOSURE",
+      "stopping_judgment": "No age-only or delete-all recommendation; re-entry triggered by changed conditions, evaluator error or needed rare capability."
+    },
+    {
+      "id": "KM-B07",
+      "name": "Human/AI boundary and contemporary frontier",
+      "source_ids": [
+        "KM-S20",
+        "KM-S21",
+        "KM-S22",
+        "KM-S23",
+        "KM-S25"
+      ],
+      "property_ids": [
+        "KM-P05",
+        "KM-P11",
+        "KM-P12"
+      ],
+      "evolved_finding": "Human assistance, human learning, frozen-model memory reuse and population artifact sharing have different bearers. Positive and adverse recent findings coexist under different regimes.",
+      "remaining_limits": "Final QJE/ACL versions frozen; current MATM v3 checked as of2026-12-06. Hu preprint limited; Wiesenfeld abstract-only.",
+      "disposition": "SCOPED_CURRENT_FRONTIER_CLOSURE",
+      "stopping_judgment": "Not a census of agent memory. New frontier studies matter when they change evaluator reliability, task-shift, receiver or cost conclusions."
+    },
+    {
+      "id": "KM-B08",
+      "name": "Internal composition, constructive comparison and burden",
+      "source_ids": [
+        "KM-S04",
+        "KM-S12",
+        "KM-S13",
+        "KM-S14",
+        "KM-S15",
+        "KM-S18",
+        "KM-S21"
+      ],
+      "property_ids": [
+        "KM-P01",
+        "KM-P04",
+        "KM-P06",
+        "KM-P08",
+        "KM-P09",
+        "KM-P10",
+        "KM-P11",
+        "KM-P14"
+      ],
+      "evolved_finding": "A contribution must reach a receiving operation and alter a design/assessment. Retention and learning benefits must justify capture/retrieval/revision costs.",
+      "remaining_limits": "KM cases are analytical discriminator specifications, not executed empirical tests. Parent separately executes finite formal models.",
+      "disposition": "AUTHOR_ANALYTICAL_CLOSURE",
+      "stopping_judgment": "Use external/independent criteria and ordinary cases where a short note or recomputation suffices; revisit after actual receiver evidence."
+    },
+    {
+      "id": "KM-B09",
+      "name": "Knowledge boundaries and consequential transformation",
+      "source_ids": [
+        "KM-S24",
+        "KM-S12",
+        "KM-S13"
+      ],
+      "property_ids": [
+        "KM-P13"
+      ],
+      "evolved_finding": "New branch discovered while following practice/transfer mechanisms: shared syntax may leave different interests and consequences unresolved; objects must support transformation.",
+      "remaining_limits": "Carlile original methods/case sections read; one-site ethnography limits causal/form generalization.",
+      "disposition": "ADDED_AND_SCOPED_CLOSED",
+      "stopping_judgment": "Material because it changes cross-field composition from display/transfer to joint transformation. No claim that every diagram is a boundary object."
+    }
+  ],
+  "unreceived_ancestry_leads": [
+    {
+      "name": "Argyris and Schön 1974/1978 books",
+      "status": "Cited antecedents in received primary texts; books not read in full",
+      "effect": "No detailed book-specific claims imported."
+    },
+    {
+      "name": "Hedberg 1981",
+      "status": "Antecedent cited by de Holan–Phillips and Szulanski; not separately received",
+      "effect": "No direct claims beyond documented ancestry."
+    },
+    {
+      "name": "Orr 1990 ethnography",
+      "status": "Detailed passages received through Brown–Duguid synthesis, not separate primary monograph",
+      "effect": "Brown–Duguid is credited as synthesis/reanalysis."
+    },
+    {
+      "name": "Nonaka–von Krogh 2009 full response",
+      "status": "Abstract/metadata received only",
+      "effect": "Full controversy adjudication withheld."
+    }
+  ]
+}

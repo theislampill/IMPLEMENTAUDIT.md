@@ -1,0 +1,1196 @@
+{
+  "status": "AUTHOR_RESEARCH_RECORDS; scoped database constituent; no independent acceptance",
+  "properties": [
+    {
+      "id": "DB-01",
+      "title": "Representation, identity and independence are query-relative",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Logical facts can be separated from their physical access representation.",
+      "evolved_statement": "Choose identity and representational distinctions sufficient for the intended queries; a physical rewrite preserves answers only under the declared logical semantics. Relational, navigational, object, semistructured and property-graph choices expose different identities and operations.",
+      "admission_reason": "Storage layout or value equality can be mistaken for domain identity or answer meaning.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "logical schema, representation and physical access plan",
+      "problem": "Storage layout or value equality can be mistaken for domain identity or answer meaning.",
+      "failure_mechanism": "A value-equal copy may represent a different object; a path can connect records without asserting the intended relationship; access-path changes can leak into semantics if preconditions fail.",
+      "constructive_mechanism": "Declare keys, roles and identity; interpret stored data through an explicit schema and language; optimize physical access within answer-preserving transformations.",
+      "applicability": {
+        "trigger": "representation changes, identity-sensitive queries, multiple physical plans or migrations",
+        "nontrigger": "no identity-sensitive use or claim about preserving required answers across a representation/access choice is being assessed; an adequate direct read can instead satisfy an applicable requirement cheaply"
+      },
+      "assumptions": [
+        "desired question family is specified",
+        "identity choices are domain assumptions, not inferred from convenient strings"
+      ],
+      "inputs": [
+        "data",
+        "identity/role schema",
+        "query language",
+        "candidate physical plans"
+      ],
+      "outputs": [
+        "interpreted answer",
+        "explicit equivalence/scope claim"
+      ],
+      "consumer": "query author and answer consumer",
+      "cheap_alternative": "Read the exact source directly with an explicit locator, version and relevant context.",
+      "benefit": "Potential portability and lower physical cost without changing meaning; unmeasured here.",
+      "costs": [
+        "modeling and mapping effort",
+        "identity-resolution maintenance",
+        "representational information loss"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Chen's conceptual-semantic concern and object identity show that relational organization alone does not choose an adequate model; semistructured and graph models remain alternatives. Learned indexes can retain exact correction, so learning in access machinery is not automatically semantic approximation.",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-02",
+        "SRC-DB-03",
+        "SRC-DB-20",
+        "SRC-DB-22",
+        "SRC-DB-23",
+        "SRC-DB-24",
+        "SRC-DB-26"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-04"
+      ],
+      "predicate_ids": [
+        "PRED-DB-01"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-EXACT-READ",
+        "PROFILE-DB-TEMPORAL-RECORD",
+        "PROFILE-DB-FEDERATED-ANSWER",
+        "PROFILE-DB-SEMANTIC-PIPELINE",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "qualification": "Formal independence is conditional; alternative models received unevenly, with semistructured detailed semantics outside the access ceiling.",
+      "change_and_reentry": "Reopen after identity, units, schema, query-family or physical-plan semantics changes.",
+      "open_questions": [
+        "What distinctions does the actual future question family need?",
+        "Does maintaining a separate representation save enough work?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-02",
+      "title": "Integrity is a declared constraint guarantee, not external truth",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "A consistent database provides trustworthy facts.",
+      "evolved_statement": "Constraint satisfaction establishes internal admissibility under supplied rules. A structurally valid database can contain false, obsolete or unauthorized assertions; repair-consistent answers remain policy-relative.",
+      "admission_reason": "A successful key/type/constraint check can be promoted into a factual or authoritative verdict.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "database instance plus constraint and repair specification",
+      "problem": "A successful key/type/constraint check can be promoted into a factual or authoritative verdict.",
+      "failure_mechanism": "The constraint theory omits external facts; several contradictory realities can satisfy the same structural conditions. Combining locally consistent sources can violate a global constraint.",
+      "constructive_mechanism": "State the exact constraints checked, preserve conflicts, and keep separate evidence for external facts, authority and applicability.",
+      "applicability": {
+        "trigger": "a claim is justified by schema validation, integrity checks or repair invariance",
+        "nontrigger": "a presentation-only artifact makes no factual or integrity guarantee"
+      },
+      "assumptions": [
+        "constraints are explicit and satisfiable",
+        "all relevant rows are in the checked scope"
+      ],
+      "inputs": [
+        "instance",
+        "constraints",
+        "proposed external assertion"
+      ],
+      "outputs": [
+        "constraint verdict",
+        "separate external-evidence requirement"
+      ],
+      "consumer": "reviewer and evidence consumer",
+      "cheap_alternative": "For one disputed fact, inspect its primary evidence and scope rather than constructing a global constraint system.",
+      "benefit": "Prevents invalid implication from internal consistency to truth; no measured error-rate reduction.",
+      "costs": [
+        "constraint specification",
+        "conflict representation",
+        "external verification effort"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Consistent-query-answer repair semantics is useful precisely because inconsistent sources can still support some stable answers; rejecting external-truth sufficiency does not reject integrity checking.",
+      "source_ids": [
+        "SRC-DB-03",
+        "SRC-DB-18"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-13",
+        "ATTR-DB-14"
+      ],
+      "predicate_ids": [
+        "PRED-DB-02"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-EXACT-READ",
+        "PROFILE-DB-TEMPORAL-RECORD",
+        "PROFILE-DB-FEDERATED-ANSWER"
+      ],
+      "cases": [
+        "DB-CASE-01"
+      ],
+      "qualification": "The universal integrity-to-truth implication is rejected; the narrower constraint guarantee is retained.",
+      "change_and_reentry": "Reopen on constraint/repair policy, source authority, jurisdiction, date or evidence changes.",
+      "open_questions": [
+        "Which external claims require additional empirical or authoritative evidence?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-03",
+      "title": "Dependency-based decomposition requires a law and a preservation target",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Normalize repeated data to preserve correctness and reduce redundancy.",
+      "evolved_statement": "Declared dependencies can justify lossless decomposition and reduce particular update anomalies. Dependency preservation, query cost, and reconstruction of the intended information are separate obligations.",
+      "admission_reason": "Redundancy and arbitrary splitting can respectively cause inconsistent updates or spurious reconstructed associations.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "relation schema, dependencies and proposed decomposition",
+      "problem": "Redundancy and arbitrary splitting can respectively cause inconsistent updates or spurious reconstructed associations.",
+      "failure_mechanism": "Repeated facts diverge during update; a join of projections can add tuples if the dependency needed for losslessness does not hold.",
+      "constructive_mechanism": "Specify dependencies over admissible instances; prove the chosen lossless reconstruction condition and check which constraints remain locally enforceable; compare workload cost.",
+      "applicability": {
+        "trigger": "repeated facts have update risk or a schema is being decomposed",
+        "nontrigger": "no dependency-based decomposition, reconstructed view or update-anomaly-control claim is proposed or relied on; an immutable source is only a cheap control, not an exemption when decomposition is actually used"
+      },
+      "assumptions": [
+        "dependency is a domain constraint, not just an observed correlation",
+        "relational set semantics of the theorem are maintained"
+      ],
+      "inputs": [
+        "schema",
+        "dependency theory",
+        "decomposition",
+        "query/update workload"
+      ],
+      "outputs": [
+        "lossless-join qualification",
+        "constraint and cost tradeoff"
+      ],
+      "consumer": "schema designer and future query consumer",
+      "cheap_alternative": "Keep one small canonical table and use direct projection if its simplicity and workload justify it.",
+      "benefit": "Can reduce avoidable update anomalies while preserving selected information.",
+      "costs": [
+        "more joins",
+        "dependency validation",
+        "extra representations or denormalized views"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "A normalized design need not minimize total cost. One successful reconstruction does not prove a dependency; DB-CASE-03 includes both a valid conditional example and a lossy alternative.",
+      "source_ids": [
+        "SRC-DB-04"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-03",
+        "ATTR-DB-04",
+        "ATTR-DB-16"
+      ],
+      "predicate_ids": [
+        "PRED-DB-03"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW"
+      ],
+      "cases": [
+        "DB-CASE-03"
+      ],
+      "qualification": "Fagin's MVD/lossless-join result is formal; the report does not silently substitute full SQL bag/null semantics or assert every normalization theorem.",
+      "change_and_reentry": "Reopen on dependency violation, schema change or workload shift.",
+      "open_questions": [
+        "Which redundancy is scientifically harmful rather than merely repeated?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-04",
+      "title": "A query answer is relative to its denotation and collection semantics",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Correct execution of a query produces the correct answer.",
+      "evolved_statement": "Execution correctness concerns a specified query under a specified language and data model. Set/bag behavior, nulls, keys, joins and operator order must match the intended question before a result is justified.",
+      "admission_reason": "Correct computation can answer a different question from the one intended.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "query expression, language version and input instance",
+      "problem": "Correct computation can answer a different question from the one intended.",
+      "failure_mechanism": "Join multiplicity inflates sums; DISTINCT can erase meaningful multiplicity; null comparisons and equality rules alter selection; a path is mistaken for a domain assertion.",
+      "constructive_mechanism": "Record collection and null semantics, identify the counted entity, and validate the query against a small discriminating example or formal specification.",
+      "applicability": {
+        "trigger": "aggregation, joins, duplicates, missing values or rewriting affect the requested answer",
+        "nontrigger": "no query/derived-answer denotation is being claimed or assessed; a direct scalar lookup still has a denotation when used to answer a question"
+      },
+      "assumptions": [
+        "language/operator semantics are versioned",
+        "question scope identifies what counts once"
+      ],
+      "inputs": [
+        "query",
+        "collection/null semantics",
+        "input",
+        "intended result specification"
+      ],
+      "outputs": [
+        "query result",
+        "denotation-alignment qualification"
+      ],
+      "consumer": "query author and downstream aggregation consumer",
+      "cheap_alternative": "Use the narrow direct query that answers the question; do not add irrelevant joins.",
+      "benefit": "Avoids valid-but-misinterpreted computations; workload-specific gains remain unmeasured.",
+      "costs": [
+        "semantic specification",
+        "edge-case analysis",
+        "potentially more explicit queries"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Changing to set semantics is not a universal repair: bags legitimately count events, occurrences and derivations. Probabilistic/graph languages require their own semantics.",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-05",
+        "SRC-DB-13",
+        "SRC-DB-24"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-04"
+      ],
+      "predicate_ids": [
+        "PRED-DB-04"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-EXACT-READ",
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-FEDERATED-ANSWER",
+        "PROFILE-DB-SEMANTIC-PIPELINE",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-04",
+        "DB-CASE-05"
+      ],
+      "qualification": "Constructed examples establish possibilities of failure, not prevalence or an implementation defect.",
+      "change_and_reentry": "Reopen on query, language version, duplicate meaning, null convention or input schema change.",
+      "open_questions": [
+        "Can the intended question be specified more narrowly?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-05",
+      "title": "Absence needs a completeness or possible-world interpretation",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "If a query finds no supporting row, the proposition is false.",
+      "evolved_statement": "Failure to find a tuple supports negation only under an adequate local completeness assumption. Under incomplete information, truth, falsity, possible truth and insufficient evidence are distinct.",
+      "admission_reason": "Unknown information is coerced into a false verdict.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "query, source coverage contract and incomplete-data representation",
+      "problem": "Unknown information is coerced into a false verdict.",
+      "failure_mechanism": "Open or partial sources omit true tuples; marked unknowns can correlate across operations; an empty result can also reflect access or scope failure.",
+      "constructive_mechanism": "Attach explicit coverage/completeness assertions to query predicates and time/scope; use certain-answer reasoning where appropriate; return UNKNOWN when supplied evidence cannot decide.",
+      "applicability": {
+        "trigger": "negative conclusions, missing values, incomplete sources or mappings",
+        "nontrigger": "no negative-entailment, incomplete-value or source-completeness claim is relied on for this use; a well-supported positive assertion need not prove unrelated corpus completeness"
+      },
+      "assumptions": [
+        "possible-world or completeness semantics is stated",
+        "scope and access ceiling are visible"
+      ],
+      "inputs": [
+        "partial instance",
+        "query",
+        "allowed worlds/mappings",
+        "completeness claim"
+      ],
+      "outputs": [
+        "certain/possible answers",
+        "world-proposition epistemic status",
+        "separate validity status of an asserted negative-entailment warrant"
+      ],
+      "consumer": "negative-evidence consumer",
+      "cheap_alternative": "Read a small authoritative complete register directly when that covers the exact question.",
+      "benefit": "Makes negative decisions proportional to their evidential scope.",
+      "costs": [
+        "coverage evidence",
+        "possible-world computational cost",
+        "maintaining local completeness assertions"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Closed-world reasoning is valuable within justified domains; not all absent evidence is permanently unknowable. Universal-solution UCQ results do not extend unchanged to inequalities.",
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-06",
+        "SRC-DB-16",
+        "SRC-DB-17"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-05",
+        "ATTR-DB-06"
+      ],
+      "predicate_ids": [
+        "PRED-DB-05"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-EXACT-READ",
+        "PROFILE-DB-FEDERATED-ANSWER",
+        "PROFILE-DB-SEMANTIC-PIPELINE"
+      ],
+      "cases": [
+        "DB-CASE-05",
+        "DB-CASE-08"
+      ],
+      "qualification": "Reiter received at abstract level only; detailed representation and query boundaries are grounded in the other received primary sources and finite model. A true permitted completion makes an asserted negative-entailment warrant FAIL, while the underlying world proposition may remain UNKNOWN.",
+      "change_and_reentry": "Reopen after source additions, access restoration, new completeness evidence, mapping or query-language change.",
+      "open_questions": [
+        "Where can completeness be established locally at reasonable cost?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-06",
+      "title": "Transactions, snapshots and recovery discharge different obligations",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "A consistent snapshot or committed transaction preserves all relevant invariants.",
+      "evolved_statement": "Visibility, atomic commit, serializability and failure recovery have different scopes. Snapshot isolation can admit write skew; recovery preserves logged state transitions rather than correcting false source assertions.",
+      "admission_reason": "Locally valid observations and disjoint writes can compose into an invalid global state.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "transaction schedule, isolation semantics, invariant and failure model",
+      "problem": "Locally valid observations and disjoint writes can compose into an invalid global state.",
+      "failure_mechanism": "Concurrent decisions depend on a common old snapshot but update different rows; crash recovery and semantic correction are conflated.",
+      "constructive_mechanism": "Specify invariants and conflict/visibility model; use an appropriate serializable schedule, explicit invariant guard or coordination where required; state the durability/failure assumptions separately.",
+      "applicability": {
+        "trigger": "concurrent changes or multi-object invariants, or a guarantee that state survives specified failures",
+        "nontrigger": "no concurrency, multi-object state-coherence, transactional invariant or failure-recovery guarantee is relied on; a simple immutable read can otherwise satisfy a relevant obligation without a transaction framework"
+      },
+      "assumptions": [
+        "schedule model describes read/write sets",
+        "invariant covers application consistency",
+        "recovery assumptions specify storage/failure behavior"
+      ],
+      "inputs": [
+        "initial state",
+        "transactions",
+        "schedule",
+        "invariant",
+        "failure model"
+      ],
+      "outputs": [
+        "visibility/invariant/recovery-qualified verdicts"
+      ],
+      "consumer": "concurrent writer and historical-state consumer",
+      "cheap_alternative": "Use one immutable snapshot or serialize the small operation if that fully meets the need.",
+      "benefit": "Prevents mixed or invalid state under the modeled hazards; no native measurement.",
+      "costs": [
+        "coordination",
+        "blocking/retries",
+        "logging and retained state"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Isolation-level names alone are insufficient; a stronger level can cost more and still does not prove the application transaction is correct.",
+      "source_ids": [
+        "SRC-DB-07",
+        "SRC-DB-08",
+        "SRC-DB-09"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-07"
+      ],
+      "predicate_ids": [
+        "PRED-DB-06"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW"
+      ],
+      "cases": [
+        "DB-CASE-06"
+      ],
+      "qualification": "ARIES mechanisms received only in opening; no implementation prescription or complete recovery-proof audit.",
+      "change_and_reentry": "Reopen on concurrent workload, invariant, isolation configuration or failure-model change.",
+      "open_questions": [
+        "Is the actual workload concurrent, and which invariant needs protection?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-07",
+      "title": "Temporal and context compatibility govern evidence joins",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Matching entity identifiers allow records to be combined.",
+      "evolved_statement": "A join intended to justify a claim must align identity, role, valid-time/context and relevant observation/version scope. Transaction time and valid time answer different historical questions.",
+      "admission_reason": "Individually accurate records can be inapplicable to each other.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "joined records and their entity/context/time dimensions",
+      "problem": "Individually accurate records can be inapplicable to each other.",
+      "failure_mechanism": "An old test is joined to a new requirement by name; time of recording is treated as time of validity; nonoverlapping valid intervals yield a fabricated combined state.",
+      "constructive_mechanism": "Carry sufficient context and time dimensions; join on compatible scope or use explicit temporal overlap/cross-version rules; distinguish prior recorded belief from current reconstructed history.",
+      "applicability": {
+        "trigger": "cross-version, cross-time, cross-role or cross-scope evidence composition",
+        "nontrigger": "no evidence composition, reuse or temporal/context compatibility claim is being assessed; demonstrably compatible records are a successful applicable case, not automatically INAPPLICABLE"
+      },
+      "assumptions": [
+        "context identifiers have meaningful semantics",
+        "valid and recorded time are not conflated",
+        "cross-context transforms are justified"
+      ],
+      "inputs": [
+        "entity/role key",
+        "valid interval",
+        "recorded time",
+        "context/version",
+        "join predicate"
+      ],
+      "outputs": [
+        "applicable joined evidence or absence of applicable evidence"
+      ],
+      "consumer": "claim composer and historical reader",
+      "cheap_alternative": "Attach the relevant version/context to the one observation and read it directly.",
+      "benefit": "Avoids unsupported composed verdicts; preserves multiple legitimate historical questions.",
+      "costs": [
+        "additional context fields",
+        "temporal joins",
+        "uncertain validity intervals"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Requiring exact version equality can be overly strict if a justified compatibility relation exists. A timestamp is not itself proof of currentness.",
+      "source_ids": [
+        "SRC-DB-01",
+        "SRC-DB-10"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-08",
+        "ATTR-DB-09"
+      ],
+      "predicate_ids": [
+        "PRED-DB-07"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-EXACT-READ",
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-TEMPORAL-RECORD",
+        "PROFILE-DB-FEDERATED-ANSWER",
+        "PROFILE-DB-SEMANTIC-PIPELINE"
+      ],
+      "cases": [
+        "DB-CASE-01"
+      ],
+      "qualification": "Current applicability is a semantic obligation, not a universal maximum-age rule.",
+      "change_and_reentry": "Reopen on context changes, retroactive corrections, identity remapping or new validity evidence.",
+      "open_questions": [
+        "Which context dimensions actually affect this claim?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-08",
+      "title": "Schema evolution must preserve the required questions or expose loss",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "A successful format migration preserves the meaning of records.",
+      "evolved_statement": "A migration preserves only the distinctions retained or reconstructible under its declared mapping. Origin, units and old query meaning may require tags, inverse mappings or explicit loss declarations.",
+      "admission_reason": "Syntactically valid conversion erases distinctions needed later.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "schema versions, transformation and query family",
+      "problem": "Syntactically valid conversion erases distinctions needed later.",
+      "failure_mechanism": "Union merges two sources without origins; identical bytes acquire different units; dropped information makes inversion impossible for some questions.",
+      "constructive_mechanism": "Version the interpretation and transform; inspect loss/invertibility; preserve necessary residual information or narrow the promised future question family.",
+      "applicability": {
+        "trigger": "schema evolution, record conversion, merge or meaning-changing field reuse",
+        "nontrigger": "no schema/interpretation transformation or migration-preservation claim is involved; a demonstrably unchanged copy is a cheap successful case if preservation is being assessed"
+      },
+      "assumptions": [
+        "required historical/future questions are stated",
+        "mapping preconditions are checked"
+      ],
+      "inputs": [
+        "old/new schema",
+        "mapping",
+        "records",
+        "required questions"
+      ],
+      "outputs": [
+        "qualified preservation statement",
+        "loss declaration or retained origin/inverse"
+      ],
+      "consumer": "migration designer and later reader",
+      "cheap_alternative": "Keep the small original with a schema note and direct reference if migration adds no benefit.",
+      "benefit": "Preserves answerability for declared uses without pretending full invertibility.",
+      "costs": [
+        "residual fields/history",
+        "mapping upkeep",
+        "migration validation"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "PRISM includes noninvertible operations and practical workarounds; preservation is not guaranteed by naming an operator. Retaining all history can be unnecessary for a narrow use.",
+      "source_ids": [
+        "SRC-DB-11"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-10"
+      ],
+      "predicate_ids": [
+        "PRED-DB-08"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-TEMPORAL-RECORD"
+      ],
+      "cases": [
+        "DB-CASE-02",
+        "DB-CASE-11"
+      ],
+      "qualification": "Information-loss witness is elementary, not a novel theorem or a claim about every migration. Honest loss disclosure cannot satisfy preservation of the originally required question; a narrower target requires a separately identified evaluation.",
+      "change_and_reentry": "Reopen on mapping, schema, units or promised query-family change.",
+      "open_questions": [
+        "Is a cheaper preservation sufficient for the selected questions?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-09",
+      "title": "Provenance must declare which explanation it supplies",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Attach provenance and the output becomes justified.",
+      "evolved_statement": "Origin/location, supporting witnesses and derivational algebra answer different questions. Preserve the needed provenance type and operator scope; none alone establishes the truth, independence or authority of the inputs.",
+      "admission_reason": "One generic provenance field is asked to answer incompatible explanation, verification and maintenance questions.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "derived datum and typed provenance artifact",
+      "problem": "One generic provenance field is asked to answer incompatible explanation, verification and maintenance questions.",
+      "failure_mechanism": "Where a cell was copied from differs from which tuples support an answer; a derivation polynomial preserves combinations/multiplicity but not arbitrary external causation or truth.",
+      "constructive_mechanism": "Select where/why/how or other explicitly defined lineage; preserve identifiers and transformations adequate for the consumer's question; keep evidence judgments separate.",
+      "applicability": {
+        "trigger": "derived answers need traceability, explanation, deletion analysis or support comparison",
+        "nontrigger": "no origin, traceability, explanation, derivation or maintenance-provenance question is requested or relied on; an adequate precise locator/local derivation can PASS an applicable fit requirement cheaply"
+      },
+      "assumptions": [
+        "input identities and query are known",
+        "provenance semantics cover actual operators"
+      ],
+      "inputs": [
+        "input identifiers",
+        "query/transform",
+        "requested explanation type"
+      ],
+      "outputs": [
+        "typed provenance artifact",
+        "supported and unsupported uses"
+      ],
+      "consumer": "reviewer, maintainer and explanation consumer",
+      "cheap_alternative": "Use a precise source locator and explicit local derivation when that suffices.",
+      "benefit": "Allows answer-specific traceability and detects shared support; benefit conditional on actual use.",
+      "costs": [
+        "annotation size",
+        "retained input/transformation versions",
+        "interpretation and privacy cost"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Where-provenance may vary with rewriting; why-provenance is easier than complete future maintenance. A bare source list does not reconstruct a computation.",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-13"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-01",
+        "ATTR-DB-02",
+        "ATTR-DB-11",
+        "ATTR-DB-12"
+      ],
+      "predicate_ids": [
+        "PRED-DB-09"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-TEMPORAL-RECORD",
+        "PROFILE-DB-SEMANTIC-PIPELINE",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-07",
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "qualification": "Typed provenance mechanisms are formal within their query domain; their use as evidence warrants is an explicitly analytical transfer.",
+      "change_and_reentry": "Reopen when query language, provenance semantics, identifiers or consumer question changes.",
+      "open_questions": [
+        "Which provenance question is worth its retention cost?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-10",
+      "title": "Algebraic provenance does not extend unchanged to every operator",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "The positive provenance algebra composes through difference, aggregation and summarization.",
+      "evolved_statement": "Negation and aggregation require additional semantics and may conflict with desired algebraic identities. Numeric aggregate-value provenance has a scoped construction; natural-language aggregation requires separate validation of its assumptions.",
+      "admission_reason": "A valid theorem is reused beyond its operator and annotation domain.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "annotated query algebra and aggregation/difference operators",
+      "problem": "A valid theorem is reused beyond its operator and annotation domain.",
+      "failure_mechanism": "Difference interacts with monus axioms that fail for some semirings; tuple-only tags miss how an aggregate value changes; a nonassociative summarizer is treated as a commutative monoid.",
+      "constructive_mechanism": "State operator laws and annotation domain; use an applicable extension or preserve richer computation; test disputed order/grouping behavior or retain the full inputs.",
+      "applicability": {
+        "trigger": "negation, difference, aggregate values, nested aggregates or semantic summarization",
+        "nontrigger": "no negative/aggregate/semantic-reduction or other extension beyond an established operator/domain guarantee is claimed; a supported extension is a successful applicable case"
+      },
+      "assumptions": [
+        "operator laws are explicit",
+        "the chosen semiring/monoid meets the construction's assumptions"
+      ],
+      "inputs": [
+        "query operators",
+        "annotation domain",
+        "aggregation algebra",
+        "expected laws"
+      ],
+      "outputs": [
+        "supported algebraic scope",
+        "counterexample or qualified extension"
+      ],
+      "consumer": "query rewriter and summary/provenance consumer",
+      "cheap_alternative": "Recompute a small aggregate directly with exact arithmetic and its input list.",
+      "benefit": "Prevents invalid compositional inference while retaining valid richer provenance constructions.",
+      "costs": [
+        "richer annotations",
+        "possible exponential alternatives",
+        "constraint checking and recomputation"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "The negative result is an incompatibility among chosen axioms, not impossibility of every negation provenance. LOTUS's operator definition does not prove arbitrary text summarizers satisfy associativity.",
+      "source_ids": [
+        "SRC-DB-13",
+        "SRC-DB-14",
+        "SRC-DB-15",
+        "SRC-DB-27"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-04",
+        "ATTR-DB-11",
+        "ATTR-DB-12"
+      ],
+      "predicate_ids": [
+        "PRED-DB-10"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-SEMANTIC-PIPELINE",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-08",
+        "DB-CASE-12"
+      ],
+      "qualification": "No LLM summarization experiment was run; associativity transfer remains a separately testable boundary.",
+      "change_and_reentry": "Reopen on new operators, annotation structure, aggregate implementation or reference algorithm.",
+      "open_questions": [
+        "Can the exact intended aggregate be represented by an applicable algebra at acceptable cost?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-11",
+      "title": "Integration and conflict resolution are mapping- and policy-relative",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Integrating individually valid sources yields one consistent answer.",
+      "evolved_statement": "Integrated answers depend on explicit source/global mappings, completeness assumptions and conflict/repair policy. Universal-solution and repair invariance provide distinct, scoped notions of robustness.",
+      "admission_reason": "Terminological alignment or local validity is mistaken for a unique global truth.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "sources, mapping, global constraints and answer semantics",
+      "problem": "Terminological alignment or local validity is mistaken for a unique global truth.",
+      "failure_mechanism": "One key identifies incompatible source assertions; source coverage differs; many target instances satisfy mappings; different repairs support different answers.",
+      "constructive_mechanism": "Declare mapping directions and semantics; retain conflicts; select and expose certain-answer or repair-based policy with its language/complexity limits.",
+      "applicability": {
+        "trigger": "multiple independently modeled sources or exchange into another schema",
+        "nontrigger": "no source integration, schema exchange, mapping or conflict/repair guarantee is used; a single-source answer does not require unrelated integration machinery"
+      },
+      "assumptions": [
+        "mapping is semantically justified",
+        "constraint and repair rules are explicit",
+        "query class matches the guarantee"
+      ],
+      "inputs": [
+        "source instances/schemas",
+        "mappings",
+        "constraints",
+        "repair or certain-answer policy",
+        "query"
+      ],
+      "outputs": [
+        "qualified integrated answer",
+        "conflict/uncertainty record"
+      ],
+      "consumer": "integration user and downstream fact consumer",
+      "cheap_alternative": "Consult both conflicting source passages directly when automatic integration would obscure the disagreement.",
+      "benefit": "Enables useful answers without arbitrarily choosing a contradictory row.",
+      "costs": [
+        "mapping maintenance",
+        "possible-world/repair complexity",
+        "information loss or overconservatism"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Certain answers can be too conservative for a decision; repairs encode a preference notion rather than discovering truth. UCQ guarantees fail for naive inequality extensions.",
+      "source_ids": [
+        "SRC-DB-16",
+        "SRC-DB-17",
+        "SRC-DB-18"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-03",
+        "ATTR-DB-05",
+        "ATTR-DB-06",
+        "ATTR-DB-13",
+        "ATTR-DB-14"
+      ],
+      "predicate_ids": [
+        "PRED-DB-11"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-FEDERATED-ANSWER"
+      ],
+      "cases": [
+        "DB-CASE-01",
+        "DB-CASE-11"
+      ],
+      "qualification": "Formal integration semantics is retained; no field-specific authority hierarchy is inferred by DB machinery.",
+      "change_and_reentry": "Reopen on source schema, mapping, completeness, conflict policy or query extension.",
+      "open_questions": [
+        "Which ambiguity must remain visible to the human decision maker?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-12",
+      "title": "Maintenance requires update-sensitive dependencies, including absence",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Current answer provenance identifies everything that must be refreshed.",
+      "evolved_statement": "A maintained view can remain correct through complete delta/dependency semantics for its operators and update domain. Existing positive witnesses alone can miss future insertions, negation and interpretation changes; equal result values can hide changed support.",
+      "admission_reason": "Selective refresh silently leaves a view or its warrant stale.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "materialized view, dependency description and update stream",
+      "problem": "Selective refresh silently leaves a view or its warrant stale.",
+      "failure_mechanism": "An anti-join result has no existing blocker tuple to track; changes to schema/context affect meaning; cancelling updates preserve output bytes while changing its derivation.",
+      "constructive_mechanism": "Track relation/predicate and contextual dependencies adequate for admitted updates; apply validated delta rules; compare with full recomputation on discriminating cases; refresh the particular consumer's result or warrant.",
+      "applicability": {
+        "trigger": "reused derived views over changing data or interpretation",
+        "nontrigger": "a one-time direct read has no maintained derived state"
+      },
+      "assumptions": [
+        "updates are completely observed",
+        "query and dependency language cover the needed nonmonotone behavior",
+        "view version and base version are aligned"
+      ],
+      "inputs": [
+        "view definition",
+        "base snapshot",
+        "delta stream",
+        "semantic dependencies"
+      ],
+      "outputs": [
+        "new view/warrant",
+        "invalidation set and version linkage"
+      ],
+      "consumer": "maintainer and recurring answer consumer",
+      "cheap_alternative": "Recompute the small view directly or reread the exact primary source.",
+      "benefit": "Potentially avoids revisiting unrelated inputs; toy operation counts demonstrate a mechanism only.",
+      "costs": [
+        "dependency and auxiliary state",
+        "change-stream maintenance",
+        "overinvalidation",
+        "missed-change risk"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "A universal provenance-to-refresh equivalence is rejected. DBToaster provides powerful fragments but auxiliary materialization/search has cost and not every query/update mix is favorable.",
+      "source_ids": [
+        "SRC-DB-12",
+        "SRC-DB-19"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-10",
+        "ATTR-DB-11",
+        "ATTR-DB-12",
+        "ATTR-DB-15",
+        "ATTR-DB-16"
+      ],
+      "predicate_ids": [
+        "PRED-DB-12"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-08",
+        "DB-CASE-09",
+        "DB-CASE-12"
+      ],
+      "qualification": "Constructed positive/negative controls support the boundary; no actual IMKE dependency completeness or savings evaluated.",
+      "change_and_reentry": "Reopen on query/operator, update domain, schema/context, dependency source or frequency changes.",
+      "open_questions": [
+        "Is direct recomputation cheaper at the actual reuse rate?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-13",
+      "title": "Optimization needs a valid plan space, cost model and cheaper control",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "The optimized or materialized plan is the best way to answer.",
+      "evolved_statement": "A cost-based selection is conditional on semantic validity, considered alternatives, model estimates and workload. Setup, maintenance, validation, retention and failure/retry costs belong in comparison with direct access.",
+      "admission_reason": "A formal optimizer or observed maximum speedup is treated as a universal benefit warrant.",
+      "retention_status": "ADMITTED_SCOPED",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "query/maintenance workload and candidate physical plans",
+      "problem": "A formal optimizer or observed maximum speedup is treated as a universal benefit warrant.",
+      "failure_mechanism": "Bad cardinality/quality estimates choose poor plans; setup dominates a small task; stored state creates upkeep; uncounted retries or sampling bias distort comparison.",
+      "constructive_mechanism": "Separate correctness from cost; state the candidate space and objective; include a direct baseline and end-to-end overhead; measure the intended workload before a benefit claim.",
+      "applicability": {
+        "trigger": "multiple materially different execution or maintenance choices with repeated/nontrivial cost",
+        "nontrigger": "no optimization/net-benefit comparison or strategy preference requiring a cost claim is being assessed; an exact cheap read remains a valid candidate in an applicable comparison"
+      },
+      "assumptions": [
+        "candidates answer the same qualified question or disclose approximation",
+        "cost horizon and workload are explicit"
+      ],
+      "inputs": [
+        "candidate plans",
+        "workload",
+        "estimates or observations",
+        "setup/maintenance budget"
+      ],
+      "outputs": [
+        "qualified plan choice and uncertainty",
+        "no-net-benefit outcome when justified"
+      ],
+      "consumer": "resource allocator and repeated-workflow owner",
+      "cheap_alternative": "Direct source read, simple scan or full recomputation, with no persistent index/view.",
+      "benefit": "Potential reduction of total work subject to explicit quality/coverage constraints.",
+      "costs": [
+        "planning/sampling",
+        "indexes/materialization",
+        "retention",
+        "model drift",
+        "validation and failed runs"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "JOB exposes estimator sensitivity in its tested setting; learned indexes with correction and semantic operators pose different correctness questions. No general preference for either learned or conventional access follows.",
+      "source_ids": [
+        "SRC-DB-19",
+        "SRC-DB-20",
+        "SRC-DB-21",
+        "SRC-DB-26",
+        "SRC-DB-28",
+        "SRC-DB-29"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-16",
+        "ATTR-DB-18",
+        "ATTR-DB-20"
+      ],
+      "predicate_ids": [
+        "PRED-DB-13"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-MAINTAINED-VIEW",
+        "PROFILE-DB-SEMANTIC-PIPELINE"
+      ],
+      "cases": [
+        "DB-CASE-09",
+        "DB-CASE-10"
+      ],
+      "qualification": "No external benchmark replication or operational benefit measurement; comparisons remain research-qualified.",
+      "change_and_reentry": "Reopen on workload, model, prices/latency, update rates, failure behavior or candidate-space changes.",
+      "open_questions": [
+        "What is the total cost over the actual horizon, including maintaining the evidence itself?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-14",
+      "title": "Semantic-operator guarantees need a versioned reference and end-to-end validation",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "An accuracy-guaranteed semantic operator provides a correct final factual answer.",
+      "evolved_statement": "Reference-relative statistical accuracy, human/domain correctness and end-to-end pipeline quality are separate. Specify model, prompts, reference algorithm, metric, sampling and uncertainty; validate interactions and final task outcomes.",
+      "admission_reason": "Approximation guarantees or benchmark quality are promoted into factual truth or a release decision.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "primary framework/benchmark methods; analytical transfer; operational evidence absent",
+      "bearer": "semantic operator or composite AI query plan",
+      "problem": "Approximation guarantees or benchmark quality are promoted into factual truth or a release decision.",
+      "failure_mechanism": "A reference is itself wrong; downstream input depends on upstream errors; estimates or LLM judges do not match actual task quality; backend/model changes invalidate calibration.",
+      "constructive_mechanism": "Declare the reference and failure probability; preserve calibration data/protocol; evaluate end-to-end tasks and relevant repeat variability; compare with direct evidence reading.",
+      "applicability": {
+        "trigger": "LLMs decide map/filter/join/rank/aggregate meaning or approximations replace reference evaluations",
+        "nontrigger": "a learned physical locator is followed by exact verified access and does not decide semantic truth"
+      },
+      "assumptions": [
+        "reference algorithm and target metric are specified",
+        "sampling/calibration assumptions hold",
+        "pipeline dependencies are examined"
+      ],
+      "inputs": [
+        "query",
+        "model/prompt/reference versions",
+        "validation cases",
+        "quality/cost objectives"
+      ],
+      "outputs": [
+        "reference-relative guarantee",
+        "observed task-quality/cost record or NOT_EVALUATED"
+      ],
+      "consumer": "semantic-query user and decision consumer",
+      "cheap_alternative": "Read the few relevant primary records directly with exact computation where available.",
+      "benefit": "Potential affordable bulk semantic processing; not an observed benefit in this commission.",
+      "costs": [
+        "LLM calls",
+        "calibration labels/judges",
+        "repeat runs",
+        "interaction testing",
+        "drift maintenance"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "LOTUS itself defines the reference-relative scope; Abacus acknowledges correlated operators; SemBench exposes evaluation/control costs. Sema is a distinct contemporary integration route received at abstract level only.",
+      "source_ids": [
+        "SRC-DB-27",
+        "SRC-DB-28",
+        "SRC-DB-29",
+        "SRC-DB-30"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-02",
+        "ATTR-DB-04",
+        "ATTR-DB-17",
+        "ATTR-DB-18",
+        "ATTR-DB-20"
+      ],
+      "predicate_ids": [
+        "PRED-DB-14"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-SEMANTIC-PIPELINE"
+      ],
+      "cases": [],
+      "qualification": "2026 frontier checked; October variance lead remains primary-inaccessible. No universal ranking, causal superiority or native adoption claim.",
+      "change_and_reentry": "Reopen after model/provider/prompt/reference, data distribution, quality metric, query composition or budget change.",
+      "open_questions": [
+        "What reference errors matter for the user's task?",
+        "Are sampling and quality-composition assumptions supported here?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-15",
+      "title": "Shared derivations require explicit probability dependence",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Multiple derivations or sources increase support as independent evidence.",
+      "evolved_statement": "Derived records can share base events and errors. Combine probabilities only under an explicit dependence model; duplicate evidence may add multiplicity or an alternative derivation without adding independent confirmation.",
+      "admission_reason": "Repetition and common ancestry create false confidence.",
+      "retention_status": "ADMITTED_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "formal primary support plus analytical transfer",
+      "bearer": "probabilistic query result or evidence combination",
+      "problem": "Repetition and common ancestry create false confidence.",
+      "failure_mechanism": "Naive multiplication/union treats correlated derived tuples as independent, even when base tuples were independent; duplicated text repeats one base event.",
+      "constructive_mechanism": "Preserve event identity/lineage and calculate under an applicable probabilistic model; distinguish formal query probability from calibrated belief in external claims.",
+      "applicability": {
+        "trigger": "probabilities or confidence are combined across derived or overlapping evidence",
+        "nontrigger": "no quantitative probability combination or qualitative independent-corroboration claim is made; absence of numbers alone does not exempt an independence assertion"
+      },
+      "assumptions": [
+        "base events and their dependence assumptions are explicit",
+        "probabilities have a stated interpretation and calibration source"
+      ],
+      "inputs": [
+        "base events",
+        "probabilities",
+        "lineage",
+        "dependence model"
+      ],
+      "outputs": [
+        "model-relative probability or unsupported-combination flag"
+      ],
+      "consumer": "uncertainty and evidence consumer",
+      "cheap_alternative": "Count distinct original evidence routes and report dependence qualitatively when numeric calibration is unavailable.",
+      "benefit": "Avoids manufactured confidence from repeated support.",
+      "costs": [
+        "lineage tracking",
+        "potentially hard inference",
+        "calibration and dependence modeling"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "Knowing lineage alone does not give probabilities; a probabilistic DB formalism does not supply human trust calibration. Repeated observations can add information when the event/error model actually differs.",
+      "source_ids": [
+        "SRC-DB-05",
+        "SRC-DB-13",
+        "SRC-DB-25"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-11",
+        "ATTR-DB-19"
+      ],
+      "predicate_ids": [
+        "PRED-DB-15"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-FEDERATED-ANSWER",
+        "PROFILE-DB-SEMANTIC-PIPELINE",
+        "PROFILE-DB-PROVENANCE"
+      ],
+      "cases": [
+        "DB-CASE-07"
+      ],
+      "qualification": "Finite probability counterexample; no general confidence-scoring system is recommended.",
+      "change_and_reentry": "Reopen on source ancestry, dependence, calibration or query change.",
+      "open_questions": [
+        "Can independence be justified, or should uncertainty remain qualitative?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    },
+    {
+      "id": "DB-16",
+      "title": "Monotone metric composition does not imply strict Pareto improvement",
+      "disciplines": [
+        "Database Systems"
+      ],
+      "original_statement": "Every subplan of a Pareto-optimal plan is Pareto-optimal under independent operator metrics.",
+      "evolved_statement": "Under the published max-path latency model and ordinary nondominance, a strict local improvement can leave the root metric vector unchanged. A weaker existence-of-equally-good-representative claim may justify pruning under monotone substitutable composition.",
+      "admission_reason": "A proof replaces a local strict inequality with a strict global inequality without strict sensitivity.",
+      "retention_status": "ADMITTED_ADVERSARIAL_BOUNDARY",
+      "research_status": "EXAMINED_AUTHOR_DRAFT_COMPLETE_WITH_STATED_LIMITS",
+      "runtime_evaluation_status": "NOT_EVALUATED",
+      "evidence_strength": "exact primary premises plus executable finite analytical counterexample",
+      "bearer": "Pareto plan space, substitutable subplan and metric aggregation functions",
+      "problem": "A proof replaces a local strict inequality with a strict global inequality without strict sensitivity.",
+      "failure_mechanism": "Faster noncritical path is absorbed by max while other metrics stay equal; independence alone does not remove the plateau.",
+      "constructive_mechanism": "Check the aggregator's monotonicity and strictness separately; state whether the goal preserves every plan, every frontier outcome, or existence of an optimal representative.",
+      "applicability": {
+        "trigger": "compositional multiobjective optimization, especially max/min or saturated metrics",
+        "nontrigger": "no composed optimization or Pareto subplan-substitution claim is made for this use"
+      },
+      "assumptions": [
+        "ordinary weak-all/strict-one Pareto dominance",
+        "branching allowed by max-path model",
+        "substitution preserves feasibility and surrounding metrics"
+      ],
+      "inputs": [
+        "candidate plans",
+        "subplan metrics",
+        "aggregation functions",
+        "dominance definition"
+      ],
+      "outputs": [
+        "counterexample to stronger formulation",
+        "qualified weaker proposition"
+      ],
+      "consumer": "optimizer theorist and proof/guarantee consumer",
+      "cheap_alternative": "Enumerate a tiny candidate set or retain equivalent representatives; no new optimizer is needed for the witness.",
+      "benefit": "Clarifies what a composition proof actually warrants; no measured runtime effect.",
+      "costs": [
+        "additional proof obligation",
+        "potential equivalence bookkeeping"
+      ],
+      "authority_boundary": "Research qualification does not authorize a native implementation, operational release, record deletion, or external factual assertion.",
+      "criticism_or_contrary_evidence": "The finite witness does not show Abacus fails to find a useful plan. Restricting to strictly sensitive chains or quotienting equal outcomes could change the intended statement; author clarification and independent examination remain appropriate.",
+      "source_ids": [
+        "SRC-DB-28"
+      ],
+      "attribute_ids": [
+        "ATTR-DB-20"
+      ],
+      "predicate_ids": [
+        "PRED-DB-16"
+      ],
+      "profile_ids": [
+        "PROFILE-DB-SEMANTIC-PIPELINE"
+      ],
+      "cases": [
+        "DB-CASE-10"
+      ],
+      "qualification": "Author-team analytical counterexample, not claimed globally novel or independently accepted. Targeted search found repetition of the theorem, not an inspected correction; absence of a found erratum proves nothing.",
+      "change_and_reentry": "Reopen on corrected theorem, intended plan restrictions/dominance conventions, or a proof of the weaker pruning result.",
+      "open_questions": [
+        "Does the implementation require every optimal plan, only frontier outcomes, or existence?"
+      ],
+      "relationship_eligibility": "ELIGIBLE: scoped mechanism and retained boundary/counterexample"
+    }
+  ]
+}

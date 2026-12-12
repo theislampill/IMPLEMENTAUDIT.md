@@ -1,0 +1,115 @@
+[
+  {
+    "id": "PROFILE-IR-COVERAGE",
+    "purpose": "Corpus/source coverage",
+    "required_attributes": [
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-JUDGMENTS"
+    ],
+    "assumptions": "Searchable universe is declared; judged set and access gaps remain distinct.",
+    "positive_witness": "Closed fixture enumerates every item; open search instead states bounded source families.",
+    "adverse_witness": "Search failure labeled no relevant knowledge exists.",
+    "evidence_ceiling": "Coverage of declared universe or route, not open-world exhaustiveness.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-NEED",
+    "purpose": "Need, query and relevance",
+    "required_attributes": [
+      "ATTR-IR-NEED",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-RELEVANCE"
+    ],
+    "assumptions": "Need and judgment dimensions can be stated sufficiently for the current decision; uncertainty may persist.",
+    "positive_witness": "Question changes after evidence with recorded reason.",
+    "adverse_witness": "Exact phrase match treated as satisfaction of a changing task.",
+    "evidence_ceiling": "Interpretive adequacy under stated rubric, not universal relevance.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-RANKING",
+    "purpose": "Ranking/selection procedure",
+    "required_attributes": [
+      "ATTR-IR-RANKER",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-COST"
+    ],
+    "assumptions": "Procedure and candidate set are identifiable; scores have explicitly declared semantics.",
+    "positive_witness": "Literal-ID lookup or lexical baseline wins its task/cost test.",
+    "adverse_witness": "Cosine/BM25 score reported as a calibrated probability of truth.",
+    "evidence_ceiling": "Ranking under declared representation; calibration requires separate evidence.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-INTERACTION",
+    "purpose": "Interaction and feedback",
+    "required_attributes": [
+      "ATTR-IR-FEEDBACK",
+      "ATTR-IR-QUERY",
+      "ATTR-IR-NEED"
+    ],
+    "assumptions": "Feedback origin, supervision and information additions can be traced.",
+    "positive_witness": "A source's terminology suggests an explicitly conditional query extension.",
+    "adverse_witness": "Top result repeatedly seeds the same misleading expansion.",
+    "evidence_ceiling": "Episode-specific discovery or controlled comparative effect; no implied general agent reasoning.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-STOP",
+    "purpose": "Stopping and abstention",
+    "required_attributes": [
+      "ATTR-IR-STOP",
+      "ATTR-IR-CORPUS",
+      "ATTR-IR-COST",
+      "ATTR-IR-OUTCOME"
+    ],
+    "assumptions": "Task adequacy, constraints and residual uncertainty are stated. A numerical action comparison additionally declares its outcome, utility, cost and horizon assumptions; cheap qualitative sufficiency remains admissible.",
+    "positive_witness": "Adequate direct lookup or finite-model STOP; bounded unresolved termination carries the exact unmet condition and reentry.",
+    "adverse_witness": "Empty retrieval becomes global absence, or a parameter-contingent policy is presented as an unqualified optimum.",
+    "evidence_ceiling": "Scoped termination; conditional optimality only over the declared finite policy class; exhaustive source coverage requires separate closed-universe evidence.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-TASK",
+    "purpose": "Task-level evaluation",
+    "required_attributes": [
+      "ATTR-IR-OUTCOME",
+      "ATTR-IR-JUDGMENTS",
+      "ATTR-IR-COST",
+      "ATTR-IR-FEEDBACK"
+    ],
+    "assumptions": "Endpoint, information available to each arm and held-out conditions stated before interpreting improvement.",
+    "positive_witness": "Missed adverse evidence and justification assessed alongside rank metric.",
+    "adverse_witness": "Generated gold-derived reasoning credited as unaided reasoning improvement.",
+    "evidence_ceiling": "Identified finite causal contrast only when controls and allocation support it.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  },
+  {
+    "id": "PROFILE-IR-USE",
+    "purpose": "Evidence integration under context limits",
+    "required_attributes": [
+      "ATTR-IR-CONTEXT",
+      "ATTR-IR-APPLICABILITY",
+      "ATTR-IR-OUTCOME"
+    ],
+    "assumptions": "Passage fidelity, task context and consumer are identifiable.",
+    "positive_witness": "Both sides of a contradiction retained and conclusion stays qualified.",
+    "adverse_witness": "Document retrieved but truncated, ignored or synthesized beyond its support.",
+    "evidence_ceiling": "Traceable episode use; available passage is not proof of understanding.",
+    "unknown_semantics": "Missing essential attribute returns UNKNOWN for dependent assessment; no vacuous PASS.",
+    "currentness": "Invalidate affected assessment when any required attribute's version changes.",
+    "authority_boundary": "Scientific assessment only; no decision-making authority or native approval inferred."
+  }
+]

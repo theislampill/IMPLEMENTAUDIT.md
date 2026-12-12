@@ -1,0 +1,131 @@
+{
+  "scope": "A1↔A2 directional scientific interface investigation, bounded finite constructions and proportionate novelty search.",
+  "initial_map": "INITIAL-BRANCH-MAP.md",
+  "branches": [
+    {
+      "id": "S12-I01",
+      "question": "Does qualified ranked refill provide a sufficient implication oracle, and what does the implication contribute back?",
+      "disposition": "BOUNDED_RESOLVED_WITH_COUNTEREXAMPLE_AND_CONSTRUCTIVE_REVERSE",
+      "evidence": [
+        "S12-C01",
+        "S12-C02",
+        "S12-K08",
+        "S12-K09",
+        "S12-K10"
+      ],
+      "remaining": "External population membership, attribute measurement, no-hit completeness and acquisition cost.",
+      "cheap_control": "Four-row scan or one missing-cell inspection."
+    },
+    {
+      "id": "S12-I02",
+      "question": "Can a diagnostic assumption repair preserve the historical record and duplicated-source dependence?",
+      "disposition": "BOUNDED_CONSTRUCTIVE_COMPOSITION",
+      "evidence": [
+        "S12-C03",
+        "S12-C07",
+        "S12-K14",
+        "S12-K15",
+        "S12-K16",
+        "S12-K17",
+        "S12-K18",
+        "S12-K19"
+      ],
+      "remaining": "True physical cause, selected repair criterion, outcome, complete conflicts beyond the finite carrier and likelihood calibration.",
+      "cheap_control": "Four valuations, eight subsets, direct root map."
+    },
+    {
+      "id": "S12-I03",
+      "question": "Which role distinctions survive compact representation or lawful synchronization?",
+      "disposition": "BOUNDED_POSITIVE_PRESERVATION_AND_ADVERSE_EVENT_INFERENCE",
+      "evidence": [
+        "S12-C04",
+        "S12-K01",
+        "S12-K02",
+        "S12-K03",
+        "S12-K04",
+        "S12-K05"
+      ],
+      "remaining": "Independent historical role/authenticity evidence and future questions.",
+      "cheap_control": "Two attributed record rows or one-direction export."
+    },
+    {
+      "id": "S12-I04",
+      "question": "Does mathematical determinacy supply an available correctly interpreted decoder?",
+      "disposition": "DISTINCTION_ESTABLISHED_ON_EXPLICIT_CODEBOOKS",
+      "evidence": [
+        "S12-C08",
+        "S12-K06",
+        "S12-K07"
+      ],
+      "remaining": "Recovery of a genuinely missing historical interpretation.",
+      "cheap_control": "Retain the two-entry codebook or original role field."
+    },
+    {
+      "id": "S12-I05",
+      "question": "Can an otherwise correct model operation inherit a relational association error?",
+      "disposition": "BOUNDED_COUNTEREXAMPLE_AND_SPECIFIC_REVERSE_DISCRIMINATOR",
+      "evidence": [
+        "S12-C05",
+        "S12-K11",
+        "S12-K12",
+        "S12-K13"
+      ],
+      "remaining": "Real acquisition fault causes, warranted general dependencies and external model adequacy.",
+      "cheap_control": "Keep the original two-row relation."
+    },
+    {
+      "id": "S12-I06",
+      "question": "How do semantic feasibility and non-strict root cost combine in a design choice?",
+      "disposition": "BOUNDED_SCOPED_COMPOSITION_NO_EMPIRICAL_GAIN",
+      "evidence": [
+        "S12-C06",
+        "S12-K20",
+        "S12-K21",
+        "S12-K22",
+        "S12-K23"
+      ],
+      "remaining": "Actual workload/cost calibration, other outcomes and total lifecycle benefit.",
+      "cheap_control": "Three-plan table and one named-query scan."
+    },
+    {
+      "id": "S12-I07",
+      "question": "What actual changed model operands can A1 currentness receive?",
+      "disposition": "INHERITED_OPERANDS_RECEIVED_WITH_NEW_CROSS_LINEAGE_CONTRACTS",
+      "evidence": [
+        "S12-K24",
+        "S12-K25",
+        "S12-K26"
+      ],
+      "remaining": "Unknown edits, arbitrary sequence closure, evidence-loss polarity and language changes. Root owns the stronger three-way work.",
+      "cheap_control": "Direct closure or four-endpoint recomputation."
+    },
+    {
+      "id": "S12-I08",
+      "question": "Which remaining canonical pair directions have an actual native receiving map?",
+      "disposition": "COMPLETE_SOURCE_SPECIFIC_INTERFACE_CHALLENGE_ACCOUNTING_WITH_EXPLICIT_UNRESOLVED_FRONTIER",
+      "evidence": [
+        "pair-accounting.json",
+        "blocks.json",
+        "contracts.json",
+        "corrections.json"
+      ],
+      "remaining": "Each residual block records native outputs/inputs, a proposed partial route and exact reentry discriminator. No unresolved direction is treated as a no-relation theorem.",
+      "cheap_control": "A single actual partial operand and corresponding consequence can resolve one direction; no blanket rerun or whole-target proof is demanded."
+    }
+  ],
+  "novelty_search": {
+    "source_log": "search-log.json",
+    "access_and_attribution": "sources.json",
+    "result": "Close prior art found for generic exploration/retrieval and database repair/diagnosis; known mathematical ancestry retained. Wider novelty is unclaimed.",
+    "bound": "A proportionate targeted search for the claims actually advanced, not an exhaustive priority proof."
+  },
+  "stopping_reason": "The eight finite scientific questions have decisive calculations or a clearly delimited open premise; further benchmarks would not support a claim currently advanced. Residual pair interfaces retain concrete successor routes rather than being declared absent.",
+  "review_boundary": "Author challenges and validation do not replace D-coordinated independent S functions or their same-final-core judgments.",
+  "focused_v2_receiving": {
+    "finding": "QF01",
+    "current_science": "corrections/qf01/REPORT.md",
+    "current_counts": "405 material /3,459 unresolved",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

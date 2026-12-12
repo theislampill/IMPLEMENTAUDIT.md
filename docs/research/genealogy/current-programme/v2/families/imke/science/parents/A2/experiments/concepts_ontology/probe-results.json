@@ -1,0 +1,219 @@
+{
+  "metadata": {
+    "date": "2026-12-06",
+    "evidence_type": "executed_constructed_finite_enumeration",
+    "scope": "toy contexts and finite interpretations only",
+    "performance_claim": false
+  },
+  "CASE-FCA-01": {
+    "objects": {
+      "local_snapshot": [
+        "local",
+        "offline",
+        "reversible",
+        "snapshot"
+      ],
+      "remote_snapshot": [
+        "remote",
+        "reversible",
+        "snapshot"
+      ],
+      "local_stream": [
+        "local",
+        "offline",
+        "stream"
+      ],
+      "remote_stream": [
+        "remote",
+        "stream"
+      ]
+    },
+    "attributes": [
+      "local",
+      "offline",
+      "remote",
+      "reversible",
+      "snapshot",
+      "stream"
+    ],
+    "concepts": [
+      {
+        "extent": [],
+        "intent": [
+          "local",
+          "offline",
+          "remote",
+          "reversible",
+          "snapshot",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot"
+        ],
+        "intent": [
+          "local",
+          "offline",
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "local_stream"
+        ],
+        "intent": [
+          "local",
+          "offline",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "remote_snapshot"
+        ],
+        "intent": [
+          "remote",
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "remote_stream"
+        ],
+        "intent": [
+          "remote",
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "local_stream"
+        ],
+        "intent": [
+          "local",
+          "offline"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "remote_snapshot"
+        ],
+        "intent": [
+          "reversible",
+          "snapshot"
+        ]
+      },
+      {
+        "extent": [
+          "local_stream",
+          "remote_stream"
+        ],
+        "intent": [
+          "stream"
+        ]
+      },
+      {
+        "extent": [
+          "remote_snapshot",
+          "remote_stream"
+        ],
+        "intent": [
+          "remote"
+        ]
+      },
+      {
+        "extent": [
+          "local_snapshot",
+          "local_stream",
+          "remote_snapshot",
+          "remote_stream"
+        ],
+        "intent": []
+      }
+    ],
+    "new_group": {
+      "extent": [
+        "local_snapshot",
+        "remote_snapshot"
+      ],
+      "intent": [
+        "reversible",
+        "snapshot"
+      ]
+    },
+    "snapshot_implies_reversible_before": true,
+    "after_material_counterexample": false,
+    "refined_rule_with_declared_verified_attribute": true,
+    "direct_selected_rule_row_checks": 4,
+    "exhaustive_closure_seed_count": 64,
+    "unique_concept_count": 10,
+    "warning": "Verification incidence is stipulated. Refined rule validity is local, not established general efficacy of snapshot verification."
+  },
+  "CASE-FCA-02": {
+    "unknown_antecedent_completion_results": [
+      true,
+      false
+    ],
+    "possible": true,
+    "certain": false,
+    "missing_as_absent_result": true,
+    "unknown_consequent_completion_results": [
+      false,
+      true
+    ],
+    "consequent_missing_as_absent_result": false,
+    "warning": "Completion possibilities are unweighted; no probability assigned."
+  },
+  "CASE-ONT-01": {
+    "models_of_sensor_device_assertions": [
+      {
+        "Sensor_s": true,
+        "Device_s": true,
+        "Fault_s": false
+      },
+      {
+        "Sensor_s": true,
+        "Device_s": true,
+        "Fault_s": true
+      }
+    ],
+    "Fault_s_entailed": false,
+    "not_Fault_s_entailed": false,
+    "mapping_models": [
+      {
+        "component_fault": false,
+        "observation_invalid": false
+      },
+      {
+        "component_fault": true,
+        "observation_invalid": true
+      }
+    ],
+    "wrong_equivalence_satisfiable": true,
+    "name_interpretations": [
+      {
+        "a": 0,
+        "b": 0
+      },
+      {
+        "a": 0,
+        "b": 1
+      },
+      {
+        "a": 1,
+        "b": 0
+      },
+      {
+        "a": 1,
+        "b": 1
+      }
+    ],
+    "names_forced_distinct": false,
+    "warning": "Finite illustrations witness non-entailment for these formulas only; no completeness claim for full OWL or benchmark of reasoners."
+  }
+}

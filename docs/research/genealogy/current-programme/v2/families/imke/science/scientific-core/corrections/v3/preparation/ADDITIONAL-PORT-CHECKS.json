@@ -1,0 +1,40 @@
+{
+  "role": "BOUNDED_PREPARATION_NATIVE_FACET_CHECK_NOT_TERMINAL_QUALIFICATION",
+  "checked_at_utc": "2026-12-07T07:07:43.743990+00:00",
+  "inputs_sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a",
+  "results_sha256": "7dd12886003818d512ff919045386dc6e6fe668f08741ce4e513295569e9f967",
+  "native_source_receipts": [
+    {
+      "path": "studies/information_models/construction-inputs.json",
+      "expected_sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "actual_sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec"
+    },
+    {
+      "path": "studies/information_models/construction-results.json",
+      "expected_sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "actual_sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50"
+    }
+  ],
+  "checks": {
+    "input_C04_exact": true,
+    "input_C04_results_exact": true,
+    "input_C05_results_exact": true,
+    "input_C06_results_exact": true,
+    "input_C08_results_exact": true,
+    "two_complete_occurrence_rows_no_unknown_invented": true,
+    "known_draft_refutes_both_modal_claims": true,
+    "original_join_rows_preserved": true,
+    "spurious_rows_not_original_observations": true,
+    "Dry_PASS_original_true_reconstructed_false": true,
+    "two_tagged_joint_witnesses": true,
+    "root_plateau_retained": true,
+    "fixed_Approved_expectations_precede_tested_codebooks": true,
+    "CMP01_actual_collision_and_role_preserving_control": true
+  },
+  "all_checks_pass": true,
+  "interpretive_limits": [
+    "FCA03 complete-data branch is a known-cell/admissibility input and degenerate completion boundary; no uncertainty-sensitive method benefit is established.",
+    "The root equation holds on all three supplied assignments; the semantic criterion supplies the actual restriction. No new threshold or pairwise/joint inconsistency is inferred.",
+    "These five operations are not independent observations or extra discoveries."
+  ]
+}

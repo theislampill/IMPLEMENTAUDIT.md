@@ -1,0 +1,67 @@
+{
+  "schema": "IMKE.FCA.continuation.fixture.v1",
+  "case_id": "CASE-FCA-V2-01",
+  "scope": "An explicitly finite authored incidence context; no empirical population claim.",
+  "attributes": ["a", "b", "c", "d"],
+  "attribute_meanings": {
+    "a": "Membership in the supplied finite A incidence column.",
+    "b": "Membership in the supplied finite B incidence column, extensionally equivalent to A in version 1.",
+    "c": "Membership in the supplied finite C incidence column.",
+    "d": "Membership in the supplied finite D incidence column."
+  },
+  "context_version": "K1",
+  "objects": [
+    {"id": "u0", "attributes": []},
+    {"id": "u_c", "attributes": ["c"]},
+    {"id": "u_d", "attributes": ["d"]},
+    {"id": "u_ab", "attributes": ["a", "b"]},
+    {"id": "u_cd", "attributes": ["c", "d"]},
+    {"id": "u_abd", "attributes": ["a", "b", "d"]},
+    {"id": "u_abcd", "attributes": ["a", "b", "c", "d"]}
+  ],
+  "background_implications": [{"premise": ["a"], "conclusion": ["b"]}],
+  "initial_example_ids": ["u0", "u_abcd"],
+  "D_comparison_theory": [
+    {"premise": ["a"], "conclusion": ["b"]},
+    {"premise": ["b"], "conclusion": ["a"]},
+    {"premise": ["a", "c"], "conclusion": ["d"]}
+  ],
+  "update": {
+    "new_version": "K2",
+    "operation": "add_actual_object",
+    "object": {"id": "u_abc", "attributes": ["a", "b", "c"]},
+    "scope": "The exact new finite universe is the original seven objects plus this row; attribute meanings and other rows are unchanged."
+  },
+  "unknown_policy": {"premise": ["b"], "conclusion": ["a"], "action": "pause_and_return_partial"},
+  "workloads": {
+    "all_seeds": "Every one of the 16 subsets, once, in increasing cardinality then attribute-mask order.",
+    "one_query": [["a", "c"]],
+    "repeated_query": {"seeds": [["a", "c"], ["b", "c"]], "repetitions": 50}
+  },
+  "source_D_basis_example": {
+    "source": "Baixeries and Napoli arXiv:2404.12229v2, Example 5.1, PDF page 13",
+    "rules_in_tested_order": [
+      {"premise": ["d"], "conclusion": ["c"]},
+      {"premise": ["b", "c"], "conclusion": ["a"]},
+      {"premise": ["a", "d"], "conclusion": ["b"]},
+      {"premise": ["a", "b"], "conclusion": ["c"]},
+      {"premise": ["b", "c"], "conclusion": ["d"]},
+      {"premise": ["a", "b"], "conclusion": ["d"]}
+    ]
+  },
+  "graph_receiver": {
+    "case_id": "CASE-GTS-V2-01",
+    "graph_version": "G1",
+    "attributes": ["Host_a_X", "Host_a_Y", "Host_b_X", "Host_b_Y", "ScoreZero"],
+    "states": [
+      {"id": "XX", "host_a": "X", "host_b": "X", "score": 2},
+      {"id": "YX", "host_a": "Y", "host_b": "X", "score": 3},
+      {"id": "XY", "host_a": "X", "host_b": "Y", "score": 3},
+      {"id": "YY", "host_a": "Y", "host_b": "Y", "score": 0}
+    ],
+    "changed_graph_version": "G2_remove_a_to_c",
+    "changed_scores": {"XX": 1, "YX": 5, "XY": 2, "YY": 2},
+    "transition": "Move exactly one of a,b to the other host; c remains at Y.",
+    "objective_provenance": "Exact typed graph and violation-count evaluator are owned by continuation-v2/graph; this FCA port consumes the supplied score vectors and explicit host predicates."
+  }
+}

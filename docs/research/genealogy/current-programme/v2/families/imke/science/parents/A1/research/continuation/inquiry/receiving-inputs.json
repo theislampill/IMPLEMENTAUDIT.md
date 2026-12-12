@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "evidence_kind": "AUTHORED_SERIALIZED_FINITE_TRANSITION_INPUTS_NOT_EXTERNAL_RECORDS",
+  "model_case": "INQ-BASE",
+  "expected_task": "condition-sensitive-choice",
+  "expected_condition_version": "cond-v2",
+  "records": [
+    {"id": "REC-POINTER", "task": "condition-sensitive-choice", "condition_version": "cond-v2", "kind": "description_pointer", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "2", "locator": "condition-report", "assertion_basis": "authored locator only", "observation": null, "D_performed": false, "remaining_actions": ["D", "T"]},
+    {"id": "REC-GOOD", "task": "condition-sensitive-choice", "condition_version": "cond-v2", "kind": "received_outcome", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "2", "locator": "condition-report", "assertion_basis": "stipulated faithful/current read under the finite signal model", "observation": "good", "D_performed": true, "remaining_actions": ["T"]},
+    {"id": "REC-BAD", "task": "condition-sensitive-choice", "condition_version": "cond-v2", "kind": "received_outcome", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "2", "locator": "condition-report", "assertion_basis": "stipulated faithful/current read under the finite signal model", "observation": "bad", "D_performed": true, "remaining_actions": ["T"]},
+    {"id": "REC-NULL", "task": "condition-sensitive-choice", "condition_version": "cond-v2", "kind": "received_outcome", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "2", "locator": "condition-report", "assertion_basis": "stipulated null read outcome under the state-independent finite signal model", "observation": "null", "D_performed": true, "remaining_actions": ["T"]},
+    {"id": "REC-STALE", "task": "condition-sensitive-choice", "condition_version": "cond-v1", "kind": "received_outcome", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "1", "locator": "condition-report", "assertion_basis": "old condition; no transition model supplied", "observation": "good", "D_performed": true, "remaining_actions": ["T"]},
+    {"id": "REC-STRIPPED", "task": "condition-sensitive-choice", "kind": "received_outcome", "source_id": "SRC-CONDITION-ILLUSTRATION", "source_version": "2", "locator": "condition-report", "assertion_basis": "condition version absent from projection", "observation": "good", "D_performed": true, "remaining_actions": ["T"]}
+  ],
+  "retention_scope": "These fields suffice to replay the declared receiving transition under an already received model. They are not claimed to be a universally minimal archive, a guarantee of truth, or a new cold receiver experiment."
+}

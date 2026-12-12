@@ -1,0 +1,364 @@
+{
+  "role": "NONAUTHOR_PREPARATION_ONLY",
+  "readback_at_utc": "2026-12-07T08:03:05.066783+00:00",
+  "initial_sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+  "corrected_dispositions_sha256": "4e071f7ab3651dbb9c98310468a698dbabf94c56d96ddee18bd9e79710f7b9aa",
+  "source_binding_script_sha256": "9a0845d207ac0ea9c202a4c4a23864d168407dece55d189e9a86d1ac083ee3aa",
+  "named_failure_readback": {
+    "V3A-D020": {
+      "source": "A2:MDE-01",
+      "target": "A1:DB-05",
+      "actual_source_product": {
+        "source_id": "A2:MDE-01",
+        "construction_ids": [
+          "S12-C04"
+        ],
+        "source_owned_value": {
+          "retained_content_equal": true,
+          "collapsed_role_distinction": [
+            [
+              "draft-event",
+              "approval-event"
+            ]
+          ],
+          "role_preserving_observation": true
+        },
+        "source_role": "Existing S12-C04 source role: retained/collapsed distinction map",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/70/source_bindings/7",
+            "value": {
+              "source": "A2:MDE-01",
+              "binding": "Export the exact preserved/collapsed distinction map for these two occurrences.",
+              "contract": "S12-K02"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The two activity-defined occurrence identities and their distinct draft/approval roles are independently supplied S12-C04 inputs.",
+        "Content equality, actual role interpretation and the Approved question are fixed.",
+        "A lawful modeled role edit does not establish that a new approval activity was observed."
+      ]
+    },
+    "V3A-D021": {
+      "source": "A2:MDE-02",
+      "target": "A1:DB-05",
+      "actual_source_product": {
+        "source_id": "A2:MDE-02",
+        "construction_ids": [
+          "S12-C04"
+        ],
+        "source_owned_value": {
+          "pi0_preserves_Approved": false,
+          "pi0_counterexample": [
+            [
+              "draft-event",
+              "approval-event"
+            ]
+          ],
+          "pi1_preserves_Approved": true
+        },
+        "source_role": "Existing S12-C04 source role: failed content-only and successful role-preserving observation contract",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/70/source_bindings/11",
+            "value": {
+              "source": "A2:MDE-02",
+              "binding": "Export the failed pi0 preservation obligation and successful pi1 obligation on the declared finite domain.",
+              "contract": "S12-K04"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The two activity-defined occurrence identities and their distinct draft/approval roles are independently supplied S12-C04 inputs.",
+        "Content equality, actual role interpretation and the Approved question are fixed.",
+        "A lawful modeled role edit does not establish that a new approval activity was observed."
+      ]
+    },
+    "V3A-D022": {
+      "source": "A2:CMP-01",
+      "target": "A1:DB-05",
+      "actual_source_product": {
+        "source_id": "A2:CMP-01",
+        "construction_ids": [
+          "S12-C04"
+        ],
+        "source_owned_value": {
+          "pi0_factorable": false,
+          "pi0_lost_pairs": [
+            [
+              "draft-event",
+              "approval-event"
+            ]
+          ],
+          "pi1_factorable": true,
+          "pi1_lost_pairs": []
+        },
+        "source_role": "Existing S12-C04 source role: actual content-only loss witness and tagged factorization certificate",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/70/source_bindings/8",
+            "value": {
+              "source": "A2:CMP-01",
+              "binding": "Export the fiber counterexample to factorization under pi0 and the finite success under pi1.",
+              "contract": "S12-K02"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The two activity-defined occurrence identities and their distinct draft/approval roles are independently supplied S12-C04 inputs.",
+        "Content equality, actual role interpretation and the Approved question are fixed.",
+        "A lawful modeled role edit does not establish that a new approval activity was observed."
+      ]
+    },
+    "V3A-D025": {
+      "source": "A2:ONT-02",
+      "target": "A1:DB-02",
+      "actual_source_product": {
+        "source_id": "A2:ONT-02",
+        "construction_ids": [
+          "S12-C05"
+        ],
+        "source_owned_value": {
+          "original_humid_observations": [
+            "FAIL"
+          ],
+          "rejoined_humid_observations": [
+            "FAIL",
+            "PASS"
+          ],
+          "one_outcome_background": "Independently supplied; both PASS and FAIL under the same humid condition are inconsistent with it."
+        },
+        "source_role": "S12-C05 one-outcome background and contradictory reconstructed facts.",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/71/source_bindings/5",
+            "value": {
+              "source": "A2:ONT-02",
+              "binding": "Export the extra humid PASS modeled fact and, under the independently supplied one-outcome background, the contradiction with humid FAIL.",
+              "contract": "S12-K12"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The original two tuples and the projection/rejoin are the exact S12-C05 carrier.",
+        "Method, condition and outcome retain their supplied meanings; method alone is not original-row identity.",
+        "The one-outcome background, where used, is the independently supplied C05 premise; no universal physical law is added."
+      ]
+    },
+    "V3A-D026": {
+      "source": "A2:MDE-03",
+      "target": "A1:DB-02",
+      "actual_source_product": {
+        "source_id": "A2:MDE-03",
+        "construction_ids": [
+          "S12-C04"
+        ],
+        "source_owned_value": {
+          "law_results": {
+            "get_put": true,
+            "put_get": true,
+            "put_put": true
+          },
+          "actual_constructed_edit": {
+            "before": [
+              "same text",
+              "draft",
+              "note0"
+            ],
+            "formal_after": [
+              "same text",
+              "approved",
+              "note0"
+            ],
+            "new_approval_event_observed": false
+          }
+        },
+        "source_role": "Actual lawful S12-C04 view edit with the historical-event boundary.",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/70/source_bindings/12",
+            "value": {
+              "source": "A2:MDE-03",
+              "binding": "Export the actual get/put edit from (same text,draft,note0) to (same text,approved,note0), its preserved notes complement and finite law results.",
+              "contract": "S12-K05"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The two activity-defined occurrence identities and their distinct draft/approval roles are independently supplied S12-C04 inputs.",
+        "Content equality, actual role interpretation and the Approved question are fixed.",
+        "A lawful modeled role edit does not establish that a new approval activity was observed."
+      ]
+    },
+    "V3A-D086": {
+      "source": "A2:MDE-03",
+      "target": "A1:AR-04",
+      "actual_source_product": {
+        "source_id": "A2:MDE-03",
+        "construction_ids": [
+          "S12-C04"
+        ],
+        "source_owned_value": {
+          "law_results": {
+            "get_put": true,
+            "put_get": true,
+            "put_put": true
+          },
+          "actual_constructed_edit": {
+            "before": [
+              "same text",
+              "draft",
+              "note0"
+            ],
+            "formal_after": [
+              "same text",
+              "approved",
+              "note0"
+            ],
+            "new_approval_event_observed": false
+          }
+        },
+        "source_role": "S12-C04 actual original role record and lawful edited view",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/70/source_bindings/12",
+            "value": {
+              "source": "A2:MDE-03",
+              "binding": "Export the actual get/put edit from (same text,draft,note0) to (same text,approved,note0), its preserved notes complement and finite law results.",
+              "contract": "S12-K05"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "The two activity-defined occurrence identities and their distinct draft/approval roles are independently supplied S12-C04 inputs.",
+        "Content equality, actual role interpretation and the Approved question are fixed.",
+        "A lawful modeled role edit does not establish that a new approval activity was observed."
+      ]
+    },
+    "V3A-D111": {
+      "source": "A2:FCA-02",
+      "target": "A1:DB-05",
+      "actual_source_product": {
+        "source_id": "A2:FCA-02",
+        "construction_ids": [
+          "S12-C02"
+        ],
+        "source_owned_value": {
+          "typed_question": "Snapshot\u2192Reversible at current represented scope",
+          "counterexample_shape": {
+            "snapshot": true,
+            "reversible": false
+          },
+          "C02_known_negative_witnesses": []
+        },
+        "source_role": "Existing C02 typed implication question and admissible answer/counterexample condition",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/68/source_bindings/5",
+            "value": {
+              "source": "A2:FCA-02",
+              "binding": "Export its unresolved implication and the exact antecedent/negative-consequent shape of an admissible counterexample.",
+              "contract": "S12-K10"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "C01 uses the literal fixed ranking, version2 scope, budget2 and Snapshot\u2192Reversible question.",
+        "C02 removes access to r3 while reversible(r5) remains unknown; missing evidence is not proof that the underlying fact is absent.",
+        "Context-local/sample validity, warranted original-scope answer and external-world truth remain different."
+      ]
+    },
+    "V3A-D112": {
+      "source": "A2:CMP-06",
+      "target": "A1:DB-05",
+      "actual_source_product": {
+        "source_id": "A2:CMP-06",
+        "construction_ids": [
+          "S12-C02"
+        ],
+        "source_owned_value": {
+          "fixed_language_question": "Snapshot\u2192Reversible",
+          "C01_received_counterexample": [
+            "r3"
+          ],
+          "C02_question_state": "UNKNOWN",
+          "C02_unknown_cell": "reversible(r5)"
+        },
+        "source_role": "Existing C02 attributed fixed-language unknown/refinement state",
+        "actual_binding_receipts": [
+          {
+            "path": "scientific-core/corrections/qf01/operand-inventory.json",
+            "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+            "json_pointer": "/producers_and_constructions/68/source_bindings/8",
+            "value": {
+              "source": "A2:CMP-06",
+              "binding": "Export the attributed fixed-language refinement question and current example/unknown state.",
+              "contract": "S12-K10"
+            }
+          }
+        ],
+        "other_supplied_arguments": "Exact carrier, interpretation and reference values remain separately supplied in INPUTS.json /cases. The receiver output is in receiving_output, not attributed to this source."
+      },
+      "source_premises_preserved": [
+        "C01 uses the literal fixed ranking, version2 scope, budget2 and Snapshot\u2192Reversible question.",
+        "C02 removes access to r3 while reversible(r5) remains unknown; missing evidence is not proof that the underlying fact is absent.",
+        "Context-local/sample validity, warranted original-scope answer and external-world truth remain different."
+      ]
+    }
+  },
+  "bounded_contrasts": [
+    "V3A-D081",
+    "V3A-D098",
+    "V3A-D102"
+  ],
+  "S_records_checked": 99,
+  "S_receipts_checked": 132,
+  "source_receipt_errors": [],
+  "checks": {
+    "original_defect_snapshot_preserved_exact": true,
+    "same_direction_ids": true,
+    "all_statuses_unchanged": true,
+    "all_result_pointers_unchanged": true,
+    "results_unchanged": true,
+    "all8_named_construction_bindings_correct": true,
+    "CMP01_owns_certificate_not_receiver_envelope": true,
+    "DB05_reverse_owns_new_envelope": true,
+    "MDE02_distinct_OP09_contrast_retained": true,
+    "CMP05_lineage_contrast_not_numeric": true,
+    "C04_guards_not_uppercase": true,
+    "missing_binding_errors_not_default": true,
+    "all_S_source_binding_receipts_match_exact_inventory": true
+  },
+  "all_checks_pass": true,
+  "status": "PREP_V3_R02_ADDRESSED_IN_AUTHOR_DRAFT_PENDING_FINAL_PACKAGE",
+  "scope": "Source ownership and guards at named failures plus distinct native migration, qualitative lineage and A1 envelope contrasts; exact S binding receipt identity check, no scientific rerun."
+}

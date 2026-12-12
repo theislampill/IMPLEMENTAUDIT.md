@@ -1,0 +1,79 @@
+[
+  {
+    "id": "SEARCH-MG-01",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Douglas Schmidt 2006 Model Driven Engineering Guest Editor introduction GEI pdf",
+      "Foster Greenwald Moore Pierce Schmitt 2007 Combinators for bidirectional tree transformations lens laws pdf",
+      "Whittle Hutchinson Rouncefield State of the practice model driven engineering 2014 empirical study failure",
+      "Campbell Plump Confluence up to garbage graph transformation 2021 full text"
+    ],
+    "purpose": "Foundations, synchronization laws, empirical criticism and graph confluence; returned author/institutional full-text routes.",
+    "selected": [
+      "https://www.dre.vanderbilt.edu/~schmidt/PDF/GEI.pdf",
+      "https://www.cis.upenn.edu/~bcpierce/papers/lenses-full.pdf",
+      "https://eprints.whiterose.ac.uk/176055/7/CampbellPlump.TCS.21.pdf",
+      "https://research.lancaster-university.uk/en/publications/model-driven-engineering-practices-in-industry-social-organizatio/"
+    ]
+  },
+  {
+    "id": "SEARCH-MG-02",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "Habel Müller Plump Double pushout graph transformation revisited 2001 pdf York",
+      "Ehrig Pfender Schneider Graph grammars algebraic approach 1973 origin graph transformation",
+      "Hutchinson Whittle Rouncefield 2014 model driven engineering practices industry 144 161 pdf",
+      "Object Management Group QVT 1.3 specification MOF 2.5.1 2026"
+    ],
+    "purpose": "Verify foundational graph source, recover empirical full text and authoritative versioned normative specifications"
+  },
+  {
+    "id": "SEARCH-MG-03",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "site.arxiv.org model driven engineering 2025 2026 model transformations verification metamodel evolution",
+      "site.arxiv.org graph transformation 2025 2026 critical pairs attributed application conditions",
+      "Stevens 2010 bidirectional model transformations QVT relations semantics issues pdf",
+      "Habel Pennemann 2009 Correctness of high level transformation systems relative nested conditions pdf"
+    ],
+    "purpose": "Contemporary frontier and serious technical criticism beyond seed sources; invariant proof conditions."
+  },
+  {
+    "id": "SEARCH-MG-04",
+    "date": "2026-12-06",
+    "engine": "system2",
+    "queries": [
+      "Thomas Kühne Matters of Meta Modeling 2006 pdf token type models",
+      "Herrmannsdoerfer Benz Juergens COPE Automating Coupled Evolution Metamodels Models 2009 pdf",
+      "Schürr 1994 specification graph translators triple graph grammars pdf",
+      "Löwe 1993 algebraic approach single pushout graph transformation pdf"
+    ],
+    "purpose": "Backward/bridge tracing: abstraction versus conformance, coupled evolution, triple graph grammars and SPO alternative."
+  },
+  {
+    "id": "SEARCH-MG-05",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Single-Pushout\" \"Löwe\" \"pdf\"",
+      "\"Specification of Graph Translators\" \"pdf\" Schürr",
+      "\"triple graph grammars\" \"synchronization\" \"correctness\" Ehrig Hermann Orejas 2011 pdf",
+      "\"negative application conditions\" \"critical pairs\" graph transformation pdf"
+    ],
+    "purpose": "Recover SPO load-bearing mechanics and graph/MDE bridge formalism; check NAC conditions beyond plain graph overlaps."
+  },
+  {
+    "id": "SEARCH-MG-06",
+    "date": "2026-12-06",
+    "engine": "system1",
+    "queries": [
+      "\"Correctness of Model Synchronization Based on Triple Graph Grammars\" pdf Hermann 2011",
+      "\"Specification of Graph Translators with Triple Graph Grammars\" Schuerr 1994 RWTH pdf",
+      "\"Correctness of high-level transformation systems relative to nested conditions\" 2009 DOI"
+    ],
+    "purpose": "Recover inaccessible original TGG full proof through alternate institutional route and verify exact historical bibliography"
+  }
+]

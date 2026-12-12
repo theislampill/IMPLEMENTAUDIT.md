@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-06",
+  "tool": "system2_search_query",
+  "queries": [
+    {
+      "q": "Jim Gray 1981 transaction concept virtues limitations pdf"
+    },
+    {
+      "q": "Mohan ARIES 1992 recovery method fine granularity locking partial rollbacks write ahead logging pdf"
+    },
+    {
+      "q": "Dalvi Suciu efficient query evaluation probabilistic databases 2004 pdf independent tuples"
+    },
+    {
+      "q": "Kraska learned index structures 2018 paper pdf SIGMOD"
+    }
+  ],
+  "branch": "transaction recovery, uncertainty dependence and learned access",
+  "purpose": "Complete physical-cost and correctness boundaries; primary techniques not software recommendations"
+}

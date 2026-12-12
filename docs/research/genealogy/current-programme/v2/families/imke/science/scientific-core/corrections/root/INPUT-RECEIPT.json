@@ -1,0 +1,38 @@
+{
+  "status": "EXACT_REVIEW_AND_V1_RECEIVED",
+  "subject": "IMKE-S-AUTHOR-20261206-v1",
+  "v1_core_manifest_sha256": "6dc6b881996e27becc773914bc1460761970dedce6bf84a03484ff3f1fa8def4",
+  "v1_archive_sha256": "73f144b7d632674a2c2cd111d3bb506b0c78e37f0dc5cf8312a3fce3cc8eae4b",
+  "v1_payload_files_verified": 723,
+  "qualification_archive_sha256": "14f0e43f22002be4755085c5d522355fbc120559a0bccdd740ff0b379e982f9d",
+  "qualification_payload_files_verified": 110,
+  "main_report_attachment_byte_equal": true,
+  "essential_input_mismatch": null,
+  "root_full_readings": [
+    {
+      "role": "continuation_order",
+      "path": "received-qualification/qualification-s-v1/directional/IMKE-S-Focused-Continuation-Order.md",
+      "sha256": "11829b7958527d0407aded4853967561bc500e51428d8980ea66ede9809beaa9",
+      "scope": "FULL_TEXT_ACTUALLY_READ"
+    },
+    {
+      "role": "first_terminal",
+      "path": "received-qualification/qualification-s-v1/first/IMKE-S-First-Scientific-Judgment.md",
+      "sha256": "a7cce8cd84ba5e2bd478418e637e7a14b2152b4b52a5a4de6f6a4971d87bb542",
+      "scope": "FULL_TEXT_ACTUALLY_READ"
+    },
+    {
+      "role": "adversarial_terminal",
+      "path": "received-qualification/qualification-s-v1/adversary/IMKE-S-Adversarial-Scientific-Judgment.md",
+      "sha256": "a774be7ff3a54e9417058624b15464f87bea53700477b6b0af420ce481f9e8e1",
+      "scope": "FULL_TEXT_ACTUALLY_READ"
+    },
+    {
+      "role": "directional_contribution",
+      "path": "received-qualification/qualification-s-v1/directional/DIRECTIONAL-FIRST-FUNCTION-CONTRIBUTION.md",
+      "sha256": "9d1b3ee54e8a2995f1aaaccab56d4fd29d094f83b8d790ad8d5ed626ad1655b4",
+      "scope": "FULL_TEXT_ACTUALLY_READ"
+    }
+  ],
+  "independence": "S author receives both actual independent v1 judgments as adverse evidence. Root and three correction lanes are author contexts; they do not issue either independent v2 terminal judgment."
+}

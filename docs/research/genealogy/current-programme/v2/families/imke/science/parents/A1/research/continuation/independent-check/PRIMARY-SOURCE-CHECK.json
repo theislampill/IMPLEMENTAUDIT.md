@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-06T18:43:21.933379+00:00",
+  "purpose": "Narrow verification of consequential source attribution, not repeated field research",
+  "source_title": "An Analysis of the Cost and Benefit of Search Interactions",
+  "authors": "Leif Azzopardi and Guido Zuccon",
+  "year": 2016,
+  "doi": "10.1145/2970398.2970412",
+  "url": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+  "retrieval_refs": [
+    "[ephemeral retrieval handle omitted]",
+    "[ephemeral retrieval handle omitted]",
+    "[ephemeral retrieval handle omitted]",
+    "[ephemeral retrieval handle omitted]"
+  ],
+  "actual_read_focus": "PDF text in §§3.2–3.3 (lines 299–345), §5.1 (lines 651–676), and §6 (lines 854–880); surrounding returned abstract/introduction and contextual extracts also exposed. No full-paper audit claimed.",
+  "finding": "The cited common-unit comparison, equal-benefit condition in equation 13, and warning that parameter estimation remains further work are supported in the selected primary passages.",
+  "limits": "No source parameter imported into the construction; no independent check of Tran 2017, inaccessible Fuhr 2008, or a literature-completeness claim. No primary full text redistributed."
+}

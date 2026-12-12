@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Root receiving of coauthor-identified contemporary sources before integrated claims, no separate empirical replication",
+  "request": {
+    "open": [
+      {
+        "ref_id": "https://www.vldb.org/pvldb/vol19/p1060-russo.pdf"
+      },
+      {
+        "ref_id": "https://aclanthology.org/2026.findings-acl.129.pdf"
+      },
+      {
+        "ref_id": "https://aclanthology.org/2026.emnlp-main.291.pdf"
+      }
+    ],
+    "response_length": "long"
+  }
+}

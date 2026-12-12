@@ -1,0 +1,69 @@
+{
+  "case": "S-V2-R02",
+  "schema": "IMKE-S-v2-task-relative-currentness",
+  "status": "EXECUTED_S_RECEIVING_ON_INHERITED_CONSTRUCTED_VALUES",
+  "input_sha256": "c4d5375978de4231c2e3d9e111090c83343bd88eb65c647972741965629cf59b",
+  "script_sha256": "28136333edca518832a409ff79ab53e3ee2551a3c02d2580974fe874da858ae8",
+  "diagnosis": {
+    "same_observation": 1,
+    "answers_by_version": {
+      "v1": [
+        "a"
+      ],
+      "v2": [
+        "b"
+      ]
+    },
+    "consequence": "The old answer is not current under the changed model. Adding a version discriminator distinguishes these two cases only; sufficiency of a general cache schema is unproved."
+  },
+  "migration": {
+    "mathematical_factorization": true,
+    "old_decoder_status": {
+      "p1": "UNDEFINED",
+      "p2": "UNDEFINED"
+    },
+    "available_repaired_decoder_answers": {
+      "p1": "ADA",
+      "p2": "LIN"
+    },
+    "affected_receipt": [
+      "models",
+      "renderer",
+      "snapshot"
+    ],
+    "conditionally_unaffected_receipt": [
+      "billing"
+    ],
+    "consequence": "The answer remains determined but the old decoder is undefined on every migrated row. The actual repaired decoder restores the same answer. The supplied affected list is a conditional dependency receipt, not an independently proved complete graph."
+  },
+  "policy": {
+    "feasible_100": [
+      "typed_routing"
+    ],
+    "feasible_10": [
+      "typed_routing",
+      "uniform_careful"
+    ],
+    "cost_best_100": [
+      "typed_routing"
+    ],
+    "cost_best_10": [
+      "uniform_careful"
+    ],
+    "common_feasible": [
+      "typed_routing"
+    ],
+    "common_cost_best": [],
+    "routing_to_careful_cost_saving_at_10": "4",
+    "consequence": "The retained routing policy remains feasible at both supplied workloads but loses cost-optimality at ten tasks. Currentness depends on the declared criterion, not only an unchanged policy name."
+  },
+  "interpretation": "The three carriers remain separate. This receiving compares which validity predicate changes; it neither identifies faults with policies nor manufactures a shared empirical population.",
+  "partial_decoder_proposition": "For the reached represented carrier r(m(X)), an available partial decoder d must be defined there and satisfy d(r(m(x)))=q(x). Existence of some total factorization is insufficient to validate the particular available decoder. This is a direct finite criterion, not a new general theorem.",
+  "cheap_alternatives": [
+    "Compare the two supplied diagnosis rows directly.",
+    "Rename the field in the two-row renderer and check ADA/LIN.",
+    "Use the three-policy table and stated workload; no FCA lattice or learned selector is necessary."
+  ],
+  "evidence_ceiling": "Finite inherited stipulated models and a new S comparison. No measured policy outcome, native cache implementation, real migration dependency completeness, cold receiver, or general net research improvement.",
+  "all_checks_pass": true
+}

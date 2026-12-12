@@ -1,0 +1,32 @@
+{
+  "schema": "IMKE-S-v3-native-author-check-1",
+  "role": "PROPORTIONATE_AUTHOR_PREPARATION_NOT_SCIENTIFIC_ACCEPTANCE",
+  "timestamp_utc": "2026-12-07T07:01:29.207231+00:00",
+  "checks": {
+    "predecessor_core_manifest_unchanged": true,
+    "bounded_receiving_repeat_identical": true,
+    "unique_direction_ids": true,
+    "unique_new_contracts": true,
+    "new_pairs_have_exact_unresolved_predecessors": true,
+    "complete_DB01_source_frontier": true,
+    "complete_DB01_opposite_frontier": true,
+    "CMP05_actual_qualitative_operation": true,
+    "GTS07_specific_language_unresolved": true,
+    "ONT06_07_specific_product_boundaries": true,
+    "four_external_opposite_links_explicit": true,
+    "no_QF02_QF03_changes_in_overlay": true,
+    "four_external_opposite_links_received": true,
+    "all_opposites_have_actual_disposition": true
+  },
+  "scope": "New bounded receiving, source-role adapter correction and exact overlay/predecessor consistency only. No repeated qualified A or accepted QF02/QF03 suite.",
+  "limitation": "The four root-owned opposite scientific operations are received and linked to their explicit dossiers; root installs those directions once. Global final integration and terminal qualification remain separate.",
+  "current_artifact_hashes": {
+    "INPUTS.json": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+    "RESULTS.json": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a",
+    "DIRECTIONAL-DISPOSITIONS.json": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+    "new-contracts.json": "9eb2264574b01259b246cefb3d9298e36a66ed6a7a5956b0cc7c10392ea916e0",
+    "new-material-blocks.json": "1d8cefb9872d727cdb47c38cbef6c720945eabb40a2268339255b9646c8578d4",
+    "integration-overlay.json": "d01f085a9de793d629b95d6f2e744f63789cb6c2797bcdee20bde4191b46fc6a",
+    "ROOT-OPPOSITE-RECEIPTS.json": "b61ea19081fb9b2bcb7a336f902656aeb3ecf3f2bc523570e2494443f2643bcf"
+  }
+}

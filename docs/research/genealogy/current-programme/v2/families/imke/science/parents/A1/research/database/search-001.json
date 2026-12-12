@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-06",
+  "tool": "system2_search_query",
+  "queries": [
+    {
+      "q": "E F Codd 1970 A relational model data large shared data banks pdf IBM"
+    },
+    {
+      "q": "Charles Bachman 1973 Programmer as Navigator ACM paper pdf"
+    },
+    {
+      "q": "Peter Chen 1976 entity relationship model unified view data pdf"
+    },
+    {
+      "q": "Codd 1972 further normalization data base relational model functional dependency lossless decomposition"
+    }
+  ],
+  "branch": "data models and normalization",
+  "purpose": "Recover originals, not textbook-only histories",
+  "result_status": "returned; selected sources to inspect next"
+}

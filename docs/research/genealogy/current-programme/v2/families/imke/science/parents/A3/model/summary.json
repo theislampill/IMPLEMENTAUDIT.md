@@ -1,0 +1,22 @@
+{
+  "subject_id": "A3-L3-author-v3",
+  "canonical_properties": 40,
+  "candidate_records": 88,
+  "source_records": 83,
+  "profiles": 34,
+  "predicates": 55,
+  "attribute_definitions": 107,
+  "eligible_unordered_pairs": 568,
+  "directed_slots": 1136,
+  "direction_status_counts": {
+    "MATERIAL_RELATION": 1068,
+    "NOT_YET_EXAMINED": 0,
+    "NO_MATERIAL_RELATION_WITHIN_DECLARED_SCOPE": 8,
+    "UNRESOLVED_AFTER_EXAMINATION": 60
+  },
+  "counts_are_not_completion_proof": true,
+  "wide_original_scientific_novelty_admitted": 0,
+  "formal_D_qualification": "PENDING",
+  "public_delivery": "UNPUBLISHED",
+  "native_effects": "NONE"
+}

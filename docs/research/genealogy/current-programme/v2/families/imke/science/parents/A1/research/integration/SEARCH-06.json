@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Verify final RDA version versus earlier flyer, original Higgins article and current PROV status",
+  "request": {
+    "click": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "id": 9
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "id": 8
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "id": 0
+      }
+    ],
+    "open": [
+      {
+        "ref_id": "https://www.ijdc.net/article/view/69/48"
+      },
+      {
+        "ref_id": "https://www.w3.org/TR/prov-dm/"
+      }
+    ],
+    "response_length": "long"
+  }
+}

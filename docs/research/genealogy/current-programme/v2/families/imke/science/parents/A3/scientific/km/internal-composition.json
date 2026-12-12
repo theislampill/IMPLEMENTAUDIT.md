@@ -1,0 +1,220 @@
+{
+  "schema_version": "1.0",
+  "scope": "Within-KM material relationships and coherent configurations, not an all-pairs completeness claim.",
+  "relations": [
+    {
+      "id": "KM-R01",
+      "from": "KM-P01",
+      "to": "KM-P04",
+      "type": "enables",
+      "mechanism": "Recovered historical premises and rationale become material for receiver-specific selection; missing context remains missing.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R02",
+      "from": "KM-P04",
+      "to": "KM-P06",
+      "type": "enables",
+      "mechanism": "Receiver-oriented explanations/examples supply material for local assimilation and replication; skill and resources still require assessment.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R03",
+      "from": "KM-P06",
+      "to": "KM-P04",
+      "type": "conditions",
+      "mechanism": "Identified recipient gaps change what should be explained, demonstrated or routed to an expert.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R04",
+      "from": "KM-P05",
+      "to": "KM-P06",
+      "type": "enables",
+      "mechanism": "Relevant source selection opens a communication route to resolve a consequential causal or capability gap.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R05",
+      "from": "KM-P02",
+      "to": "KM-P03",
+      "type": "constrains_and_constructs",
+      "mechanism": "Distinguishing descriptions from performance permits productive inquiry without asserting lossless content conversion.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R06",
+      "from": "KM-P03",
+      "to": "KM-P09",
+      "type": "enables",
+      "mechanism": "Newly articulated mechanisms supply candidates for cross-domain mapping; generation is not validation.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R07",
+      "from": "KM-P09",
+      "to": "KM-P03",
+      "type": "enables",
+      "mechanism": "Cross-domain components create an interaction from which new concepts or ways of acting may emerge.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R08",
+      "from": "KM-P07",
+      "to": "KM-P14",
+      "type": "enables",
+      "mechanism": "Tested anomalies and incompatible accounts identify which governing assumption merits inquiry.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R09",
+      "from": "KM-P14",
+      "to": "KM-P10",
+      "type": "conditions",
+      "mechanism": "A disconfirmed governing premise can justify reducing old guidance's active influence; normative authority is separate.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R10",
+      "from": "KM-P08",
+      "to": "KM-P10",
+      "type": "tension",
+      "mechanism": "Pruning can erase alternatives valuable under future change; exploration can also preserve expensive unusable material.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R11",
+      "from": "KM-P10",
+      "to": "KM-P08",
+      "type": "tension_and_enables",
+      "mechanism": "Removing harmful active guidance can reopen search, but loss of rare alternatives can reduce future adaptation.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R12",
+      "from": "KM-P11",
+      "to": "KM-P10",
+      "type": "evidence_boundary",
+      "mechanism": "Technical retained/deleted utility tests illustrate conditional selection, without proving human organizational unlearning.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R13",
+      "from": "KM-P12",
+      "to": "KM-P02",
+      "type": "evidence_boundary",
+      "mechanism": "On-tool and off-tool human outcomes help distinguish assistance from acquired enactment; one workplace does not settle tacit ontology.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R14",
+      "from": "KM-P13",
+      "to": "KM-P06",
+      "type": "conditions",
+      "mechanism": "Specified local differences/dependencies identify why a transfer needs adaptation instead of identical copying.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R15",
+      "from": "KM-P13",
+      "to": "KM-P09",
+      "type": "enables",
+      "mechanism": "Jointly represented constraints permit recombination of locally useful components into a jointly feasible candidate.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R16",
+      "from": "KM-P04",
+      "to": "KM-P01",
+      "type": "constrains",
+      "mechanism": "Receiver/task need limits which context and access paths merit capture; universal rich retention can become burden.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R17",
+      "from": "KM-P10",
+      "to": "KM-P01",
+      "type": "conditions",
+      "mechanism": "Active status and recoverable history distinguish retiring guidance from losing historical memory.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    },
+    {
+      "id": "KM-R18",
+      "from": "KM-P01",
+      "to": "KM-P10",
+      "type": "enables",
+      "mechanism": "Recovered context reveals that an old result remains true only under its original premise and guides selective renewal.",
+      "independent_premises": "A named receiver/task and an independent criterion are required; neither source property supplies missing truth, authority or empirical performance.",
+      "status": "A3 analytical reconstruction, source-grounded but not target-validated"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "KM-CFG01",
+      "title": "Small stable reuse",
+      "properties": [
+        "KM-P01",
+        "KM-P04"
+      ],
+      "construction": "A short conditional note and recovery route are sufficient when the receiver already understands the task and conditions remain stable.",
+      "burden": "Do not add community practice, adaptive curation or a complete knowledge model without consequential need.",
+      "failure": "Changed assumptions or an unfamiliar receiver require reassessment."
+    },
+    {
+      "id": "KM-CFG02",
+      "title": "Unfamiliar receiver adaptation",
+      "properties": [
+        "KM-P04",
+        "KM-P06",
+        "KM-P05",
+        "KM-P02"
+      ],
+      "construction": "Provide selected rationale/examples, test a representative local action and route the unresolved gap to appropriate expertise.",
+      "burden": "Training/contact/capture are justified only by the gap and expected reuse.",
+      "failure": "Well-packaged instructions still fail when skills/resources or source availability are absent."
+    },
+    {
+      "id": "KM-CFG03",
+      "title": "Constructive improvement",
+      "properties": [
+        "KM-P08",
+        "KM-P09",
+        "KM-P03",
+        "KM-P13"
+      ],
+      "construction": "Keep meaningful alternatives, map a mechanism across contexts and use a shared constraint-bearing object to construct and compare a new configuration.",
+      "burden": "Stop when further search cannot change a consequential decision at acceptable cost.",
+      "failure": "Surface analogies, hidden stakeholder constraints or premature consensus yield invalid apparent improvement."
+    },
+    {
+      "id": "KM-CFG04",
+      "title": "Changed conditions and renewal",
+      "properties": [
+        "KM-P14",
+        "KM-P10",
+        "KM-P11",
+        "KM-P01"
+      ],
+      "construction": "Expose the changed governing premise, distinguish historical truth from active guidance and assess a targeted memory policy under reliable criteria.",
+      "burden": "Prefer conditional deactivation to irreversible loss where recovery matters; evaluator and maintenance cost count.",
+      "failure": "Weak evaluators or hidden old-task losses make curation harmful."
+    }
+  ]
+}

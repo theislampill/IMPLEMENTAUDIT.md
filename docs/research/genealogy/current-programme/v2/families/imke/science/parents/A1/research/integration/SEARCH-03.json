@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-06",
+  "purpose": "Locate formal provenance entity/derivation, citation principles 5-8 and full original curation article",
+  "request": {
+    "find": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "fixed"
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "5.2.1"
+      },
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "pattern": "Recommendation Title"
+      }
+    ],
+    "open": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "lineno": 160
+      }
+    ],
+    "click": [
+      {
+        "ref_id": "[ephemeral retrieval handle omitted]",
+        "id": 52
+      }
+    ],
+    "response_length": "long"
+  }
+}

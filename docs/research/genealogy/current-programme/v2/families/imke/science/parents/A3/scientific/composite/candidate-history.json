@@ -1,0 +1,124 @@
+[
+  {
+    "id": "C-H01",
+    "original": "A validated design can be stored and reapplied to any similar future problem.",
+    "disposition": "NARROWED",
+    "canonical_representative": "C-P01",
+    "rationale": "Similarity does not preserve the premise controlling the result; reliable contextual checking enables a useful narrower construction.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H02",
+    "original": "Changing the context invalidates all earlier design knowledge.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "C-P01",
+    "rationale": "The original immutable-case result remains valid and contributes to a checked mutable-case procedure.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H03",
+    "original": "A faithful visualization identifies the best design.",
+    "disposition": "NARROWED",
+    "canonical_representative": "C-P02",
+    "rationale": "Faithfulness to inadequate means does not preserve tail-sensitive action; reader performance is a separate empirical question.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H04",
+    "original": "Representation contributes only presentation, never a new construction.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "C-P02",
+    "rationale": "A changed available distinction can change framing and construction; historical primary arguments and finite witnesses support the conditional mechanism.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H05",
+    "original": "All three constituent disciplines are irreducibly necessary for every useful composite.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "C-P02",
+    "rationale": "The table substitution and direct-computation alternative defeat universal necessity; the qualified representative preserves contingent contribution and its removal limits.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H06",
+    "original": "More complete capture and continuing review always help.",
+    "disposition": "NARROWED",
+    "canonical_representative": "C-P03",
+    "rationale": "Fixed burden and evaluator errors can outweigh reuse benefit; selective retention has conditional value.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true,
+    "subsequent_evidence": "C-W06 adds three matched observed occurrences, all8/8 with prose smallest by encoded input size. This narrows neither the rejection of universal extra-capture benefit nor the rejection of general efficacy from sparse receiving observations. It does not create a new canonical property."
+  },
+  {
+    "id": "C-H07",
+    "original": "A stale current recommendation should erase the original experience.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "C-P03",
+    "rationale": "Its valid historical domain can remain useful even after the actionable recommendation is narrowed or retired.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H08",
+    "original": "Pairwise-compatible components guarantee a feasible joint configuration.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "C-P02",
+    "rationale": "C-W03 has all pair intersections nonempty and empty triple intersection. Joint configuration remains an explicit guard, not a new universal property.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H09",
+    "original": "Any unfamiliar DSR–VIS–KM combination establishes wider scientific novelty.",
+    "disposition": "REJECTED_UNIVERSAL_SCOPED_REPRESENTATIVE",
+    "canonical_representative": "DSR-P07",
+    "rationale": "Established ADR–visualization and knowledge-visualization prior art defeats this inference. Useful local configuration remains possible; canonical C-P01–03 do not depend on novelty. The contribution/novelty boundary is already represented by DSR-P07.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H10",
+    "original": "The exact decision-sufficiency argument is an original new theorem.",
+    "disposition": "REJECTED_NOVELTY_ONLY",
+    "canonical_representative": "C-P02",
+    "rationale": "Elementary finite common-action reasoning reconstructs an established idea; retain the proof as a discriminator and the scientific mechanism in C-P02, exclude only the novelty assertion.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  },
+  {
+    "id": "C-H11",
+    "original": "A single cold model recipient proves the packet improves engineering intelligence.",
+    "disposition": "REJECTED_CAUSAL_SUFFICIENCY",
+    "canonical_representative": "C-P01",
+    "rationale": "No randomized or paired equal-information counterfactual, replication or native outcome is available. An actual occurrence can establish only what that receiver did; this evidence ceiling is retained within C-P01.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true,
+    "subsequent_evidence": "C-W06 adds three matched observed occurrences, all8/8 with prose smallest by encoded input size. This narrows neither the rejection of universal extra-capture benefit nor the rejection of general efficacy from sparse receiving observations. It does not create a new canonical property."
+  },
+  {
+    "id": "C-H12",
+    "original": "The proposed configurations yield economical general autonomous improvement.",
+    "disposition": "UNRESOLVED_AS_BROAD_EFFECT",
+    "canonical_representative": "DSR-P11",
+    "rationale": "Native and sustained comparative evidence are absent; C-P01–03 are narrower. The unresolved generated-design mechanism is retained as DSR-P11. Re-entry requires a bounded task, adequate baseline, actual changed outcomes and total costs.",
+    "origin": "Author reconstruction of candidates and adversarial sufficiency probes from the recorded inquiry; not a source quotation or claimed pre-search timestamp",
+    "rejected_statement_used_as_true_premise": false,
+    "relationship_history_retained": true
+  }
+]

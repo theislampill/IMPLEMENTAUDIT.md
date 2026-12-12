@@ -1,0 +1,96 @@
+{
+  "evidence_kind": "AUTHORED_SERIALIZED_FINITE_TRANSITION_INPUTS_NOT_EXTERNAL_RECORDS",
+  "receiving_inputs_sha256": "f19995a0dfaed08fbedbe59e50eb6f1b4615930c34a346e0389b4fb8b83d9101",
+  "model_inputs_sha256": "68881ba245705ee54784b64bcf98674c3a43c5cd8d52db02b193fa19cd57d483",
+  "script_sha256": "9c6d4e87a1bcfba5135dca806cf884b6963c6379145165e7d9cc32fbf85bbe43",
+  "actual_operation": "JSON serialization retained in receiving-inputs.json, loaded by this program, scoped/version-checked, then consumed by the finite decision procedure.",
+  "transitions": [
+    {
+      "record_id": "REC-POINTER",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "2",
+      "status": "EVALUATED_WITHIN_DECLARED_MODEL",
+      "posterior_bad": "1/4",
+      "next_choices": [
+        "D"
+      ],
+      "terminal_actions_if_stop": [
+        "B"
+      ],
+      "remaining_actions": [
+        "D",
+        "T"
+      ],
+      "current_cost_convention": "Past D cost, if any, is sunk; future comparison charges only remaining actions."
+    },
+    {
+      "record_id": "REC-GOOD",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "2",
+      "status": "EVALUATED_WITHIN_DECLARED_MODEL",
+      "posterior_bad": "0",
+      "next_choices": [
+        "STOP"
+      ],
+      "terminal_actions_if_stop": [
+        "A"
+      ],
+      "remaining_actions": [
+        "T"
+      ],
+      "current_cost_convention": "Past D cost, if any, is sunk; future comparison charges only remaining actions."
+    },
+    {
+      "record_id": "REC-BAD",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "2",
+      "status": "EVALUATED_WITHIN_DECLARED_MODEL",
+      "posterior_bad": "1",
+      "next_choices": [
+        "STOP"
+      ],
+      "terminal_actions_if_stop": [
+        "B"
+      ],
+      "remaining_actions": [
+        "T"
+      ],
+      "current_cost_convention": "Past D cost, if any, is sunk; future comparison charges only remaining actions."
+    },
+    {
+      "record_id": "REC-NULL",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "2",
+      "status": "EVALUATED_WITHIN_DECLARED_MODEL",
+      "posterior_bad": "1/4",
+      "next_choices": [
+        "T"
+      ],
+      "terminal_actions_if_stop": [
+        "B"
+      ],
+      "remaining_actions": [
+        "T"
+      ],
+      "current_cost_convention": "Past D cost, if any, is sunk; future comparison charges only remaining actions."
+    },
+    {
+      "record_id": "REC-STALE",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "1",
+      "status": "UNKNOWN_CURRENT_APPLICABILITY",
+      "next_choices": [],
+      "reason": "Missing or old condition/version is not a current state observation; refresh/qualify context before using this result. No current-state transition probability was supplied."
+    },
+    {
+      "record_id": "REC-STRIPPED",
+      "source_id": "SRC-CONDITION-ILLUSTRATION",
+      "source_version": "2",
+      "status": "UNKNOWN_CURRENT_APPLICABILITY",
+      "next_choices": [],
+      "reason": "Missing or old condition/version is not a current state observation; refresh/qualify context before using this result. No current-state transition probability was supplied."
+    }
+  ],
+  "retention_scope": "These fields suffice to replay the declared receiving transition under an already received model. They are not claimed to be a universally minimal archive, a guarantee of truth, or a new cold receiver experiment.",
+  "limits": "These are executed authored analytical cases, not new human/model cold responses, real archive changes, empirical truth verification or measured receiving efficacy."
+}

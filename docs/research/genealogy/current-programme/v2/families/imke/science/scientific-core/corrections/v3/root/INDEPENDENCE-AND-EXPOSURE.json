@@ -1,0 +1,278 @@
+{
+  "schema": "IMKE-S-v3-continuing-independent-exposure-receipt",
+  "role": "SOURCE_RECEIPT_NOT_NEW_REVIEW",
+  "records": [
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/first/FIRST-FUNCTION-RECEIPT.json",
+      "sha256": "f06820433d35519da764fd1cd290877dc57353fecc43dbf396a916e5c53e2b78",
+      "actual_record": {
+        "role": "FIRST_TERMINAL_AFFECTED_SCIENTIFIC_JUDGMENT",
+        "reviewer": "D /root with existing first-function contributors",
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "freeze": "IMKE-S-AUTHOR-20261207-v2-459e2bf54c2e",
+        "core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+        "public_subject": "IMKE-S-PUBLIC-PROPOSED-20261207-v2",
+        "public_core_manifest_sha256": "85c0f392490fa63cb2c3bec095e128736e5a30ede6d465947dd53056a2a99148",
+        "public_payload_manifest_sha256": "a005edae0ac171bc653f684164bb670d59db8fff91f8503e5dfa22c65d934130",
+        "judgment": "REVISE_ONE_RESIDUAL_MATERIAL_SCIENTIFIC_RECEIVING_CAUSE",
+        "material_finding": "IMKE-S-V2-QF01-R",
+        "QF02": "RESOLVED_AT_STATED_SCOPE",
+        "QF03": "RESOLVED_AT_STATED_SCOPE",
+        "supported_QF01_additions": 74,
+        "supported_QF01_supplements": 9,
+        "qualified_S_recommendation": false,
+        "release_final_shared_S_dependent_B_hold_recommended": false,
+        "fixed_at_utc": "2026-12-07T06:22:25.298402+00:00",
+        "file": "first/FIRST-FUNCTION-JUDGMENT.md",
+        "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+        "exact_core_payload_recheck": {
+          "count": 200,
+          "mismatches": []
+        },
+        "exposure": {
+          "original_independent_functions_preserved": true,
+          "adversary_v2_preterminal_sha256": "4b016a257a3902f17467466bc4693d8973a32f87127ee2fce9ab7757f1049d8a",
+          "D_received_preterminal_before_first_fixing": true,
+          "first_directional_contribution_then_exposed_reconsideration": "directional/POST-PRETERMINAL-RECEIPT.json",
+          "no_new_first_scientific_reasoning_sent_to_adversary_before_this_fixing": true,
+          "complete_blindness_claimed": false
+        },
+        "core_modified": false,
+        "author_corrections_written_by_reviewers": false,
+        "scope_note": "Material native receiving exclusion and inconsistent already performed currentness; no new mandatory general theorem or empirical campaign."
+      }
+    },
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/first/READ-SCOPE.json",
+      "sha256": "b6e375d889dcdb6cb528c73c75cbe6e824f8d57c12ff385a1c091ffbce800649",
+      "actual_record": {
+        "role": "D first-function truthful receiving scope; constituent qualifications reused",
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "full_root_receiving": [
+          "Owner final affected directive and author handback",
+          "Standalone focused continuation handback",
+          "Root developmental reconsideration",
+          "QF02 and QF03 reports, including recovered truncated sections",
+          "QF02 db15_receiving.py and check_qf02.py",
+          "QF03 policy-inputs.json and policy_receiving.py",
+          "Root dependence_question.py and currentness_receiving.py",
+          "QF01 constructive_receiving.py",
+          "methods/replay_affected.py",
+          "First-function QF01 contribution and public/intake report",
+          "Adversary fixed preterminal, with recovered middle passages",
+          "Directional post-preterminal reconsideration, with recovered migration paragraph",
+          "Existing qualification/B-receiving governing section and preserved prior governing receipt"
+        ],
+        "selected_root_receiving": [
+          "All changed synthesis passages against preserved fully received v1 paragraphs",
+          "All16 QF02 member receiving/disposition/opposite fields; original historical copied products preserved",
+          "All19 QF03 current receiving/consequence/specific-premise/opposite-product fields and full report",
+          "All16 candidate,11 configuration,10 bridge and8 inquiry continuation fields",
+          "Native AR08 full body and exact residual AR08 examples; native DB01/AR01 complete bodies and FCA02 scientific receiver fields",
+          "Exact OP02/OP05/OP09 native values, DSR analytic observations and C-P03 matched-receiver source fields",
+          "Current QF01 screen generator source inventory/selected-recipient fallback and causal stopping classes"
+        ],
+        "complete_first_function_contributor_receiving": {
+          "directional": "See directional/QF01-FIRST-FUNCTION-CONTRIBUTION.md and source receipts; full74 gains,9 supplements/opposites, all504/3533 structural screen,45-producer AR08 challenge,134 exact receipts,95/49 finite tables",
+          "public_intakes": "See public-intakes/READ-SCOPE.json; complete correspondence and full8 DOC/16 candidate/11 configuration/10 bridge/8 inquiry scientific records;128 inherited field preservation"
+        },
+        "independent_execution": {
+          "new_affected_author_instruments": "One successful replay on each private/public writable byte-copy after a recorded read-only staging-mode failure; five instruments/six saved results and current QF01 accounting",
+          "reviewer_code": "independent_affected_checks.py; no author modules, seven exact source files and exact rational derivations",
+          "additional_residual_discriminator": "Literal two-row FCA closure and counterexample against provided context; this is a reviewer falsification, not an authored S correction"
+        },
+        "not_claimed": [
+          "No full prose reading of all3533 remaining-screen members or all10904 global positions at equal depth",
+          "No new full primary-paper reading or new literature/novelty search",
+          "No full independent audit of every historical private preparation script",
+          "No complete source-secret/redistribution-rights audit",
+          "No A study, unchanged S study or raw participant trial rerun",
+          "No scientific author correction or native implementation"
+        ],
+        "prior_reading": "Reuse exact unchanged qualified A science, v1 unaffected scientific results, primary/extract/secondary source-access distinctions and full governing commissions. Original records and allsix A judgments are preserved.",
+        "compaction_and_output_limits": "Large records were read via bounded named scientific fields; truncated outputs were not treated as full reading. Necessary missing passages were recovered or explicitly left selected.",
+        "exposure": "D received the independently fixed v2 adversarial preterminal before freezing first judgment. Directional contributor reconsidered B1/B2 after that fixed report. Original reports remain unchanged. No wholly reciprocal blindness is claimed.",
+        "recorded_at_utc": "2026-12-07T06:24:27.456999+00:00"
+      }
+    },
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/adversary/CHALLENGE-SUPPLEMENT-FIXING.json",
+      "sha256": "6135e98d84eed33959cfa6969d8931ad914e932864606f3c55b14dc86bbad256",
+      "actual_record": {
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+        "fixed_at_utc": "2026-12-07T05:58:50.303925+00:00",
+        "supplement_sha256": "ca238ad984e850f40b94d2f756414624c3c7bdfd54969d30cc01b026e27a46cc",
+        "new_first_function_v2_reasoning_received": false,
+        "original_independence_chain_preserved": true,
+        "author_handback_read": true
+      }
+    },
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/adversary/PRETERMINAL-FIXING.json",
+      "sha256": "99b6dc1f4e57b7e7db9ae1b564b60ab538dbb9d31ae4c976b5cd7f2dcb389e30",
+      "actual_record": {
+        "role": "continuing independent nonauthor adversarial SCIENCE function /root/s_v1_adversary",
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "freeze": "IMKE-S-AUTHOR-20261207-v2-459e2bf54c2e",
+        "core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+        "public_manifest_sha256": "a005edae0ac171bc653f684164bb670d59db8fff91f8503e5dfa22c65d934130",
+        "fixed_at_utc": "2026-12-07T06:14:49.780557+00:00",
+        "artifacts": {
+          "PRETERMINAL-FINDINGS.md": "4b016a257a3902f17467466bc4693d8973a32f87127ee2fce9ab7757f1049d8a",
+          "AFFECTED-CHALLENGE-SUPPLEMENT.md": "ca238ad984e850f40b94d2f756414624c3c7bdfd54969d30cc01b026e27a46cc",
+          "CHALLENGE-SUPPLEMENT-FIXING.json": "6135e98d84eed33959cfa6969d8931ad914e932864606f3c55b14dc86bbad256",
+          "affected_controls.py": "36ba777c44cdb6a15084f0a6ddf0880e5234db6d82e2edf2c7bc5826e125d341",
+          "AFFECTED-CONTROLS.json": "8578cd9226d3dc9563c6ab650bae62186172466910119be8dc7a6d269375bcdc",
+          "TARGETED-PROPAGATION-RECEIPT.json": "339f03581b49f2f0c846dd2e8e11a48102b576ba29700f9a43356a4e9690441d",
+          "REMAINING-CENSUS-EVIDENCE.json": "4d73c854639bb9a13b5ae34dda2692c5377cab8fdeeea2fde22718df2d7f65e0"
+        },
+        "exposure": {
+          "original_v1_chain": "preserved without reset; full first v1 judgment already received in prior ordered terminal review",
+          "v2_before_supplement": "root assignment/identity/scope and inventory plus full author handback",
+          "v2_after_supplement": "frozen current author science, own targeted independent controls, parent status-only request to notify fixing",
+          "new_v2_first_function_reasoning_received": false,
+          "other_v2_reviewer_findings_received": false
+        },
+        "provisional_disposition": "INCOMPLETE: narrow residual QF01 available-operand binding cause; QF02/QF03 and new bounded calculations supported",
+        "terminal_pending": "Full written first v2 scientific judgment and own ordered reconsideration on unchanged core"
+      }
+    },
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/adversary/POST-FIRST-RECEIVING.json",
+      "sha256": "bf02bab99c6859f7a5ac019e3dec8711bfe467fc0ca6d18093e391be26eac0d8",
+      "actual_record": {
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+        "own_preterminal": {
+          "file": "adversary/PRETERMINAL-FINDINGS.md",
+          "sha256": "4b016a257a3902f17467466bc4693d8973a32f87127ee2fce9ab7757f1049d8a",
+          "fixed_at_utc": "2026-12-07T06:14:49.780557+00:00"
+        },
+        "first_judgment": {
+          "file": "first/FIRST-FUNCTION-JUDGMENT.md",
+          "sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+          "fixed_at_utc": "2026-12-07T06:22:25.298402+00:00",
+          "full_reading_started_at_utc": "2026-12-07T06:22:40.453239+00:00",
+          "access": "FULL 3607-word written judgment plus fixing receipt; complete output read"
+        },
+        "subsequent_received_records": {
+          "first/MATERIAL-FINDING-EVIDENCE.json": {
+            "sha256": "7668e43dd5b07933842ad951db14d7aa8ab3eca641ab78d481125d6b5a182bdc",
+            "scope": "Selected exact nine positions, six currentness producer/witness/gap/opposite fields and role limits; oversized initial output reopened with projections"
+          },
+          "directional/POST-PRETERMINAL-RECONSIDERATION.md": {
+            "sha256": "ccad7f69c74427064ceb73411713b718a64b8889e0a1b432bf0b3d37ef1d5128",
+            "scope": "FULL exposed reconsideration; not treated as blind corroboration"
+          },
+          "public-intakes/PUBLIC-INTAKE-RECEIVING.md": {
+            "sha256": "344e598c96e91be63b614ac507f06ca049f1b4d98de358aeb927743be7d9f491",
+            "scope": "FULL first-function contribution, exhaustive correspondence attributed to contributor"
+          },
+          "public-intakes/EDITORIAL-INTAKE-NAVIGATION.json": {
+            "sha256": "aa2292f75a2ef9fe839cce511148ca2fd6d055c431be0ef87788568a184e32a1",
+            "scope": "FULL nine-supplement nonblocking finding"
+          }
+        },
+        "own_native_reopening": [
+          "Actual full native A1:AR-08 record",
+          "Actual OP01 original/changed context values",
+          "Existing OP02/OP09 values and currentness results, within already checked finite scope",
+          "Exact private core manifest and all 200 payload hashes/sizes; exact two public manifest identities"
+        ],
+        "assessment": {
+          "own_preterminal_B1_B2": "AFFIRMED after first receipt and contrary-reading reconsideration",
+          "six_AR08_cases": "ACCEPTED as reconciliation of already performed scientific receiving; attributed first-function lead, not independent pre-exposure discovery",
+          "nine_supplement_navigation": "ACCEPTED NONBLOCKING; own earlier presence check was not complete navigation check",
+          "QF02": "RESOLVED_AT_STATED_SCOPE",
+          "QF03": "RESOLVED_AT_STATED_SCOPE",
+          "first_terminal_decision": "AGREE; one residual material cause",
+          "substantive_disagreement": null
+        },
+        "recorded_after_receiving_at_utc": "2026-12-07T06:26:26.965440+00:00",
+        "no_author_correction": true,
+        "no_core_mutation": true,
+        "no_new_v2_browsing": true
+      }
+    },
+    {
+      "restored_path": "qualification-v2/qualification-s-v2/adversary/TERMINAL-RECEIPT.json",
+      "sha256": "513a3da8e6d854a49245610f7492503e88cb0b18133c3285ad457dc50418d76a",
+      "actual_record": {
+        "role": "SECOND_TERMINAL_AFFECTED_SCIENTIFIC_JUDGMENT",
+        "reviewer": "/root/s_v1_adversary",
+        "subject": "IMKE-S-AUTHOR-20261207-v2",
+        "freeze": "IMKE-S-AUTHOR-20261207-v2-459e2bf54c2e",
+        "core_manifest_sha256": "459e2bf54c2e84b6097cd37d0f8b59ff604b4b72905d29f85bf89d0eb3d4e4cf",
+        "public_core_manifest_sha256": "85c0f392490fa63cb2c3bec095e128736e5a30ede6d465947dd53056a2a99148",
+        "public_payload_manifest_sha256": "a005edae0ac171bc653f684164bb670d59db8fff91f8503e5dfa22c65d934130",
+        "terminal_decision": "REVISE",
+        "material_cause": "IMKE-S-V2-QF01-R",
+        "fixed_at_utc": "2026-12-07T06:26:26.965440+00:00",
+        "full_first_received_before_terminal": true,
+        "first_judgment_sha256": "a7fda45b59b7e0c7119735e9e003e36175994388695a46d36cbbab26a39389df",
+        "artifacts": {
+          "IMKE-S-v2-Adversarial-Scientific-Judgment.md": {
+            "bytes": 24986,
+            "sha256": "1a3f19b00525a90c90283aa588aa3f49acef755e8ec3b6ba3da37e582d8ce917"
+          },
+          "ADVERSARIAL-JUDGMENT.json": {
+            "bytes": 4827,
+            "sha256": "6f1cbcfe5e7834c666840a131c1c2518d77faf51d52230556c105d826e1e6b83"
+          },
+          "POST-FIRST-RECEIVING.json": {
+            "bytes": 2834,
+            "sha256": "bf02bab99c6859f7a5ac019e3dec8711bfe467fc0ca6d18093e391be26eac0d8"
+          },
+          "TERMINAL-IDENTITY-CHECK.json": {
+            "bytes": 569,
+            "sha256": "9cc77fb0a95135af9e0b340a0ba4489302a1e2b0402ef6a0195080c39f9c2fcb"
+          },
+          "READ-SCOPE.md": {
+            "bytes": 5126,
+            "sha256": "71790691b5894a67ae5ba9de50c281735a6801c037407a9290017945047f78aa"
+          },
+          "AFFECTED-CHALLENGE-SUPPLEMENT.md": {
+            "bytes": 9375,
+            "sha256": "ca238ad984e850f40b94d2f756414624c3c7bdfd54969d30cc01b026e27a46cc"
+          },
+          "CHALLENGE-SUPPLEMENT-FIXING.json": {
+            "bytes": 413,
+            "sha256": "6135e98d84eed33959cfa6969d8931ad914e932864606f3c55b14dc86bbad256"
+          },
+          "PRETERMINAL-FINDINGS.md": {
+            "bytes": 19398,
+            "sha256": "4b016a257a3902f17467466bc4693d8973a32f87127ee2fce9ab7757f1049d8a"
+          },
+          "PRETERMINAL-FIXING.json": {
+            "bytes": 1941,
+            "sha256": "99b6dc1f4e57b7e7db9ae1b564b60ab538dbb9d31ae4c976b5cd7f2dcb389e30"
+          },
+          "affected_controls.py": {
+            "bytes": 13785,
+            "sha256": "36ba777c44cdb6a15084f0a6ddf0880e5234db6d82e2edf2c7bc5826e125d341"
+          },
+          "AFFECTED-CONTROLS.json": {
+            "bytes": 50644,
+            "sha256": "8578cd9226d3dc9563c6ab650bae62186172466910119be8dc7a6d269375bcdc"
+          },
+          "TARGETED-PROPAGATION-RECEIPT.json": {
+            "bytes": 617,
+            "sha256": "339f03581b49f2f0c846dd2e8e11a48102b576ba29700f9a43356a4e9690441d"
+          },
+          "REMAINING-CENSUS-EVIDENCE.json": {
+            "bytes": 41173,
+            "sha256": "4d73c854639bb9a13b5ae34dda2692c5377cab8fdeeea2fde22718df2d7f65e0"
+          }
+        },
+        "self_excluded": true,
+        "original_v1_chain_preserved": true,
+        "received_source_mutations": false
+      }
+    }
+  ],
+  "v3_terminal_functions": "Same two existing independent D functions; their original v1 and continued v2 contexts/exposure persist.",
+  "new_preparation_context": "Separate nonauthor preparation context; fixed its map before v3 author reasoning, with actual subsequent exposure. It is not either terminal function.",
+  "no_retroactive_blindness": "First-function receipt includes actual exposure to fixed adversarial preterminal. Adversary received first judgment after its own preterminal. These actual histories are preserved, not recast as wholly reciprocal blindness.",
+  "scientific_acceptance": false
+}

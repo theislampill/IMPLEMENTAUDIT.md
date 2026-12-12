@@ -1,0 +1,974 @@
+{
+  "schema_version": "1.0",
+  "properties": [
+    {
+      "id": "CI-01",
+      "title": "Applicability-qualified selection under a finite evidence budget",
+      "disciplines": [
+        "Database Systems",
+        "Information Retrieval",
+        "Archival Science"
+      ],
+      "membership_basis": "DB supplies query/order semantics; IR supplies finite-budget selection and need; AR supplies record purpose, condition and historical/current distinction. These are substantive interacting mechanisms, not three independent confirmations.",
+      "original_statement": "Combining relevant retrieval and preserved context guarantees a justified current decision.",
+      "evolved_statement": "When applicability is decidable from adequate context and the fixed candidate order is available, qualifying before truncation or scanning with refill can recover applicable supportive and adverse evidence omitted by truncation-before-qualification. The resulting evidence set still requires faithful receiving and task-level judgment.",
+      "bearer": "Selection workflow on one finite candidate corpus, task context and evidence budget",
+      "problem": "A finite selected set may omit applicable adverse evidence and a supported alternative because qualification occurs after irreversible truncation.",
+      "failure_mechanism": "Top two dry-condition successes followed by filtering without refill yield an empty set; an unverified condition remains UNKNOWN.",
+      "constructive_mechanism": "DB supplies query/order semantics; IR supplies finite-budget selection and need; AR supplies record purpose, condition and historical/current distinction. These are substantive interacting mechanisms, not three independent confirmations.",
+      "inputs": [
+        "candidate identities and fixed ranking",
+        "task and applicability criterion",
+        "record context with known/unknown status",
+        "selection budget k and scan/refill policy"
+      ],
+      "outputs": [
+        "qualified candidate set",
+        "unresolved applicability items",
+        "supportive/adverse evidence available for the next judgment"
+      ],
+      "consumer": "Finite evidence selection for a receiver deciding which declared humid-condition method has qualifying observations.",
+      "assumptions": [
+        "Ranking and applicability refer to the same snapshot and task",
+        "The applicability predicate is justified; unknown is not false",
+        "Refill scans the available fixed ordering until k applicable items or corpus exhaustion",
+        "Candidate completeness and external truth remain independent questions"
+      ],
+      "applicability": {
+        "trigger": "A truncated discovery set can be consumed as current evidence and applicability differs among candidates.",
+        "nontrigger": "A known, directly readable record already answers the exact question and its applicability is explicit."
+      },
+      "cheap_alternative": "Scan with refill; or one known-item direct lookup. No dedicated applicability index required.",
+      "costs": "Rank construction, metadata acquisition/checking, scan depth, receiving and judgment; fixed example counts 4 refill checks versus 5 prefilter checks, not total cost.",
+      "source_ids": [
+        "SRC-INT-03"
+      ],
+      "parent_property_ids": [
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "IR-01",
+        "IR-04",
+        "IR-07",
+        "IR-08",
+        "IR-10",
+        "AR-01",
+        "AR-06",
+        "AR-08"
+      ],
+      "attribute_ids": [
+        "ATTR-CI-01"
+      ],
+      "predicate_ids": [
+        "PRED-CI-01"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-01"
+      ],
+      "positive_witness": "Root selection probe returns r3 (adverse A) and r4 (supportive B), enabling a candidate B assessment.",
+      "adverse_witness": "Top two dry-condition successes followed by filtering without refill yield an empty set; an unverified condition remains UNKNOWN.",
+      "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+      "open_questions": [
+        "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+        "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+        "Which newly received evidence or changed context would invalidate the present scope?"
+      ],
+      "case_ids": [
+        "ROOT-SELECTION",
+        "ROOT-SELECTION-ZERO-D-ADVERSE",
+        "INQ-RECEIVING"
+      ],
+      "change_reentry": "Task, corpus, score order, predicate/context, k, authority basis or item version changes.",
+      "evidence_ceiling": "Algebraic operation-order argument and executed finite selection discriminator; no general retrieval efficacy, external truth or native benefit. The corrected zero-budget boundary is executed on D's exact adverse fixture; the new D/T/stop comparison is a separate authored finite decision model with no measured forecasts.",
+      "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+      "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+      "empirical_deployment_status": "NOT_EVALUATED",
+      "independent_review": "PENDING",
+      "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+      "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+      "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+      "continuation_evidence": [
+        "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "instrument_boundary": "Nonnegative integer k. Corrected refill returns [] before scanning at k=0. Original k=2 outputs are byte-identical; D adverse input is preserved. Zero refill checks are not zero total work.",
+      "inquiry_interface": "When selected context leaves the consequential condition unresolved, pass that exact condition/status and available source locator to IR-09/10. The separate finite inquiry model compares D/T/stop; selection equality alone supplies neither probabilities nor task benefit."
+    },
+    {
+      "id": "CI-02",
+      "title": "Recoverable question-relative handoff with an explicit receiving route",
+      "disciplines": [
+        "Database Systems",
+        "Information Retrieval",
+        "Archival Science"
+      ],
+      "membership_basis": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+      "original_statement": "A universally sufficient short memory can replace full histories for every later receiver.",
+      "evolved_statement": "A handoff can support a declared receiving task when its projection preserves the relevant answer distinctions and the receiver has an accessible interpretation/reconstruction route. Formal determination, actual interpretive recovery and economical useful action are separate tests; a narrower question can require much less information.",
+      "bearer": "Preserved handoff, question family, admissible histories and specified receiving context",
+      "problem": "A later receiver may lack distinctions or an interpretation/access route needed for its question, despite receiving a readable compact package.",
+      "failure_mechanism": "The same short success summary arises from histories requiring different humid answers. The summary also loses authorship. The scoped test projection determines authorship on the three-history domain through distinct test vectors, although it omits the author field and supplies no general reconstruction guarantee.",
+      "constructive_mechanism": "The database determinacy condition identifies lost distinctions; archival objectives/community dependencies identify what interpretation needs; IR need/use analysis fixes the receiving question and checks actual receipt. AR-09 already includes source reopening and receiving conditions. The distinct workflow bearer here joins that preserved-information criterion to an explicit operational receiving contract and a named outcome assessment; it is not a stronger information theorem.",
+      "inputs": [
+        "history domain H",
+        "projection P",
+        "question family F",
+        "representation dependencies and receiver assumptions",
+        "accessible decoder or source reopening route"
+      ],
+      "outputs": [
+        "question-relative adequacy or collision witness",
+        "received answer/action at stated observation scope",
+        "unresolved interpretation or access burden"
+      ],
+      "consumer": "Cold receiver asked to choose an eligible humid-condition method or identify missing evidence; historical identity questions are a distinct profile.",
+      "assumptions": [
+        "H and F are explicit enough to admit meaningful contrary histories",
+        "No unrecorded external information is credited to preservation",
+        "Available dependencies/decoder are assessed separately from the existence of some mathematical function",
+        "Future unknown questions and changing receiver knowledge reopen the result"
+      ],
+      "applicability": {
+        "trigger": "A compact or transformed package is expected to support a later question without the author present.",
+        "nontrigger": "The known receiver already has the exact source and sufficient knowledge for a simple question."
+      },
+      "cheap_alternative": "For which method was tried, a method identifier suffices; use an existing maintained source link when actual receiving access is adequate.",
+      "costs": "Capture, selection, retained bytes, maintaining interpretation dependencies, opening/reading and verification; no global minimum or monetary benefit established.",
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-08",
+        "SRC-INT-09"
+      ],
+      "parent_property_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-08",
+        "IR-01",
+        "IR-06",
+        "IR-07",
+        "IR-09",
+        "AR-03",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10"
+      ],
+      "attribute_ids": [
+        "ATTR-CI-02"
+      ],
+      "predicate_ids": [
+        "PRED-CI-02"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-02"
+      ],
+      "positive_witness": "Scoped method/test records distinguish humid PASS, FAIL and UNKNOWN; compact sufficient and over-retained cold arms are evaluated separately in COLD-RESULTS.json.",
+      "adverse_witness": "The same short success summary arises from histories requiring different humid answers. The summary also loses authorship. The scoped test projection determines authorship on the three-history domain through distinct test vectors, although it omits the author field and supplies no general reconstruction guarantee.",
+      "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+      "open_questions": [
+        "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+        "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+        "Which newly received evidence or changed context would invalidate the present scope?"
+      ],
+      "case_ids": [
+        "ROOT-PRESERVATION"
+      ],
+      "change_reentry": "Change to H, F, projection, source access, schema/units, preservation objective or receiver knowledge.",
+      "evidence_ceiling": "Established determinacy ancestry, finite collision/receiving cases, no universally minimal package or generalized cognitive benefit.",
+      "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+      "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+      "empirical_deployment_status": "NOT_EVALUATED",
+      "independent_review": "PENDING",
+      "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+      "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+      "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+      "finite_projection_correction": "In the original three-history fixture, the scoped test vectors are distinct, so the scoped projection determines all three tested questions, including historical_author. Omission of the author field does not refute determinacy on that injective finite domain. The summary loses humid outcome and authorship; no original data/results changed."
+    },
+    {
+      "id": "CI-03",
+      "title": "Change-sensitive reuse of evidence and its interpretation",
+      "disciplines": [
+        "Database Systems",
+        "Information Retrieval",
+        "Archival Science"
+      ],
+      "membership_basis": "Database maintenance supplies query/delta obligations; archival preservation supplies interpretation and historical-status dependencies; retrieval supplies changed questions and newly found evidence that can require reselection. DB-12 already covers interpretation changes and changed support under equal values. This is a workflow-level specialization joining that complete maintenance obligation to changed information needs, new discovery and a named receiving outcome; it does not strengthen the parent theorem.",
+      "original_statement": "An unchanged answer or its original positive witnesses suffice for safe reuse after any change.",
+      "evolved_statement": "A previously derived evidential answer can be reused or selectively rederived when the update observation and dependence account cover changes that can affect its value, support or applicability. Completeness is relative to query, interpretation and edit domain; new evidence and changed questions are additional inputs, not mere byte edits.",
+      "bearer": "Versioned derived evidence answer together with a receiving question and change screen",
+      "problem": "A reused answer may have changed value, support or applicability after edits outside its old positive witnesses.",
+      "failure_mechanism": "Positive witnesses miss new humid candidate, withdrawal insertion and a record newly entering scope; equal sum can conceal changed support.",
+      "constructive_mechanism": "Database maintenance supplies query/delta obligations; archival preservation supplies interpretation and historical-status dependencies; retrieval supplies changed questions and newly found evidence that can require reselection. DB-12 already covers interpretation changes and changed support under equal values. This is a workflow-level specialization joining that complete maintenance obligation to changed information needs, new discovery and a named receiving outcome; it does not strengthen the parent theorem.",
+      "inputs": [
+        "old answer and support",
+        "query and interpretation versions",
+        "observed edits including negative/predicate context",
+        "scope and permitted edit domain",
+        "new receiving need or source discovery"
+      ],
+      "outputs": [
+        "qualified reuse or recomputation decision",
+        "new answer and support version",
+        "unknown/missed-dependency escalation"
+      ],
+      "consumer": "Receiver reuses the eligible-method result after one declared edit; both evidence value and support questions have explicit, potentially different equivalence tests.",
+      "assumptions": [
+        "Relevant updates are observed or uncertainty triggers rederivation",
+        "Dependencies cover the declared operators and permitted edits, including absence when used",
+        "Base, view, support and interpretation versions are aligned",
+        "Saved recomputations do not imply net savings after maintenance"
+      ],
+      "applicability": {
+        "trigger": "A derived result is reused after observed source, context, interpretation or question changes.",
+        "nontrigger": "One small current query can simply be recomputed or its primary source reread."
+      },
+      "cheap_alternative": "Full recomputation or exact current-source read; preserve only the context material to this consumer.",
+      "costs": "Change observation, indexing, old/new state retention, dependency maintenance, checking, recomputation and receiver revalidation; only declared operation counts measured.",
+      "source_ids": [
+        "SRC-INT-03",
+        "SRC-INT-05",
+        "SRC-INT-06",
+        "SRC-INT-07"
+      ],
+      "parent_property_ids": [
+        "DB-05",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-09",
+        "AR-04",
+        "AR-06",
+        "AR-08",
+        "AR-12"
+      ],
+      "attribute_ids": [
+        "ATTR-CI-03"
+      ],
+      "predicate_ids": [
+        "PRED-CI-03"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-03"
+      ],
+      "positive_witness": "The scoped root screen matches full recomputation for all nine declared cases while recomputing five times.",
+      "adverse_witness": "Positive witnesses miss new humid candidate, withdrawal insertion and a record newly entering scope; equal sum can conceal changed support.",
+      "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+      "open_questions": [
+        "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+        "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+        "Which newly received evidence or changed context would invalidate the present scope?"
+      ],
+      "case_ids": [
+        "ROOT-REFRESH"
+      ],
+      "change_reentry": "New operator/edit class, unobserved change, query/context/schema change, changed equivalence criterion or incomplete stream.",
+      "evidence_ceiling": "Analytical transfer of established maintenance and preservation mechanisms plus finite oracle agreement; not a production-safe invalidation system or cost-benefit demonstration.",
+      "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+      "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+      "empirical_deployment_status": "NOT_EVALUATED",
+      "independent_review": "PENDING",
+      "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+      "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+      "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts."
+    },
+    {
+      "id": "CI-04",
+      "title": "Attributable discovery and description feedback without false corroboration",
+      "disciplines": [
+        "Database Systems",
+        "Information Retrieval",
+        "Archival Science"
+      ],
+      "membership_basis": "Retrieval supplies vocabulary/need feedback, archival description distinguishes source and interpretive layer, database provenance/versioning identifies shared derivation and update effects. No requirement for a database server or graph follows.",
+      "original_statement": "Adding retrieved/generated descriptions to memory automatically improves later discovery and adds corroboration.",
+      "evolved_statement": "A retrieval interaction can produce a useful descriptive correction or new question when its assertion, evidence, authoring process and revision remain attributable. Reindexing a derived assertion can improve an access route without creating independent support for its content; actual discovery benefit needs a separate task comparison.",
+      "bearer": "Versioned cycle from inquiry through description revision to later discovery and use",
+      "problem": "An untraceable descriptive correction can mislead later discovery, and reindexing can make one source appear to provide multiple confirmations.",
+      "failure_mechanism": "Generated erroneous description is copied, reindexed and cited as a new witness; two visible routes share one erroneous root.",
+      "constructive_mechanism": "Retrieval supplies vocabulary/need feedback, archival description distinguishes source and interpretive layer, database provenance/versioning identifies shared derivation and update effects. No requirement for a database server or graph follows.",
+      "inputs": [
+        "search question and feedback event",
+        "original record and current description",
+        "proposed descriptive change",
+        "evidential basis and derivational roots",
+        "receiving task"
+      ],
+      "outputs": [
+        "attributed correction/alternate finding route or unresolved claim",
+        "preserved revision relation",
+        "dependence-qualified later evidence use"
+      ],
+      "consumer": "A later receiver discovers a record through an earlier attributed correction and assesses what evidential weight that route adds.",
+      "assumptions": [
+        "Feedback may be wrong and is not independent fact verification",
+        "Description and original record remain distinguishable",
+        "Shared source roots are preserved enough to avoid unsupported independence claims",
+        "Attribution is not an authenticity or truth certificate"
+      ],
+      "applicability": {
+        "trigger": "A failed or productive search suggests a term, relation or contextual correction that may affect future discovery.",
+        "nontrigger": "Exact title/identifier already locates a sufficient source; no revision is needed."
+      },
+      "cheap_alternative": "A short corrective note or alternate title pointing to the original; no persistent ontology or full graph required.",
+      "costs": "Judging proposed corrections, retaining versions/basis, indexing, correcting drift and checking later use; net benefit unmeasured.",
+      "source_ids": [
+        "SRC-INT-01",
+        "SRC-INT-02",
+        "SRC-INT-03",
+        "SRC-INT-09",
+        "SRC-INT-10"
+      ],
+      "parent_property_ids": [
+        "DB-08",
+        "DB-09",
+        "DB-11",
+        "DB-12",
+        "DB-15",
+        "IR-01",
+        "IR-03",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-10",
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-11"
+      ],
+      "attribute_ids": [
+        "ATTR-CI-04"
+      ],
+      "predicate_ids": [
+        "PRED-CI-04"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-04"
+      ],
+      "positive_witness": "An attributed alternate term or recovered condition can make a previously missed relevant record discoverable; this is an analytical capability, with related finite vocabulary probe in IR.",
+      "adverse_witness": "Generated erroneous description is copied, reindexed and cited as a new witness; two visible routes share one erroneous root.",
+      "criticism": "The configuration is useful only if its concrete interfaces and common premises hold. Parent mechanisms already contain substantial receiving/support semantics; this workflow does not gain originality by understating them.",
+      "open_questions": [
+        "Does this configuration improve the specified real receiving task over its cheap sufficient alternative?",
+        "Which input acquisition, interpretation, judgment and maintenance costs dominate under the actual workload?",
+        "Which newly received evidence or changed context would invalidate the present scope?"
+      ],
+      "case_ids": [
+        "DB-CASE-07",
+        "INQ-BASE",
+        "INQ-DEPENDENT",
+        "INQ-UNCERTAIN",
+        "INQ-RECEIVING"
+      ],
+      "change_reentry": "New contrary record, corrected identity, changed vocabulary/task, description revision or new dependence evidence.",
+      "evidence_ceiling": "Established curation/feedback/provenance configuration and dependence counterexample; no implemented feedback system or causal evidence of improved discovery. An exact authored packet-to-decision transition is now executed; it is not an external description intervention or measured efficacy.",
+      "retention_status": "RETAINED_SCOPED_COMPOSITE_CLAIM",
+      "research_status": "AUTHOR_EXAMINED_WITH_STATED_LIMITS",
+      "empirical_deployment_status": "NOT_EVALUATED",
+      "independent_review": "PENDING",
+      "novelty": "USEFUL_COMPOSITION_OF_ESTABLISHED_MECHANISMS; no original scientific priority claimed",
+      "necessity": "All three substantive contributions are represented; all-three necessity is NOT claimed. Lower-arity/direct alternatives are explicit.",
+      "authority_boundary": "Does not authorize implementation, deletion, release or accepting acts.",
+      "continuation_evidence": [
+        "research/continuation/inquiry/receiving-inputs.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "inquiry_interface": "An attributed locator creates access to D, not a condition observation. The authored serialized current good/bad/null outcomes and task/version are consumed by the finite inquiry model; stale or missing condition version yields UNKNOWN. No real description update, discovery gain or new cold response is asserted."
+    }
+  ],
+  "attributes": [
+    {
+      "id": "ATTR-CI-01",
+      "name": "Applicability-qualified selection under a finite evidence budget observation state",
+      "bearer": "Selection workflow on one finite candidate corpus, task context and evidence budget",
+      "type": "Tuple(corpus_version:ID, task_scope:structured condition, ordered_items:list<ID>, scores:ordinal ranking values, applicability:map<ID,{TRUE,FALSE,UNKNOWN}>, k:nonnegative integer, selected:list<ID>, adverse_support:map<ID,qualified claim>)",
+      "domain_units": "As specified by tuple: IDs and version labels are nominal; ranks ordinal; counts/bytes integers. No undeclared probability scale.",
+      "epistemic_status": "Supplied/observed/derived/assumed is recorded per component; finite case inputs are stipulated, outputs computed or actually received.",
+      "observation_map": "Read the declared JSON corpus and context; ranking scores are stipulated; execute selection operators; inspect r3/r4 and unknown variant. Score magnitudes have no probability meaning.",
+      "uncertainty": "Unknown context, completeness, costs or source roots are explicit; no conversion to false, empty or zero.",
+      "missing_semantics": "UNKNOWN = needed but undetermined; INAPPLICABLE = task trigger shown absent; NOT_EVALUATED = evaluation not performed.",
+      "version_currentness": "Task, corpus, score order, predicate/context, k, authority basis or item version changes.",
+      "receiver": "Finite evidence selection for a receiver deciding which declared humid-condition method has qualifying observations.",
+      "continuation_evidence": [
+        "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "instrument_boundary": "Nonnegative integer k. Corrected refill returns [] before scanning at k=0. Original k=2 outputs are byte-identical; D adverse input is preserved. Zero refill checks are not zero total work.",
+      "inquiry_interface": "When selected context leaves the consequential condition unresolved, pass that exact condition/status and available source locator to IR-09/10. The separate finite inquiry model compares D/T/stop; selection equality alone supplies neither probabilities nor task benefit."
+    },
+    {
+      "id": "ATTR-CI-02",
+      "name": "Recoverable question-relative handoff with an explicit receiving route observation state",
+      "bearer": "Preserved handoff, question family, admissible histories and specified receiving context",
+      "type": "Tuple(H:list<structured history> or declared domain, P:function/version, F:set<question>, receiver:identity/context, dependencies:list<versioned reference>, available_inputs:list<ID>, decoded_answers:map<question,value-or-UNKNOWN>, payload_bytes:nonnegative integer)",
+      "domain_units": "As specified by tuple: IDs and version labels are nominal; ranks ordinal; counts/bytes integers. No undeclared probability scale.",
+      "epistemic_status": "Supplied/observed/derived/assumed is recorded per component; finite case inputs are stipulated, outputs computed or actually received.",
+      "observation_map": "Enumerate equal-projection/different-answer collisions in the finite JSON histories; record exact fresh receiver exposure and response without using later research context. Byte count measures payload only.",
+      "uncertainty": "Unknown context, completeness, costs or source roots are explicit; no conversion to false, empty or zero.",
+      "missing_semantics": "UNKNOWN = needed but undetermined; INAPPLICABLE = task trigger shown absent; NOT_EVALUATED = evaluation not performed.",
+      "version_currentness": "Change to H, F, projection, source access, schema/units, preservation objective or receiver knowledge.",
+      "receiver": "Cold receiver asked to choose an eligible humid-condition method or identify missing evidence; historical identity questions are a distinct profile.",
+      "finite_projection_correction": "In the original three-history fixture, the scoped test vectors are distinct, so the scoped projection determines all three tested questions, including historical_author. Omission of the author field does not refute determinacy on that injective finite domain. The summary loses humid outcome and authorship; no original data/results changed."
+    },
+    {
+      "id": "ATTR-CI-03",
+      "name": "Change-sensitive reuse of evidence and its interpretation observation state",
+      "bearer": "Versioned derived evidence answer together with a receiving question and change screen",
+      "type": "Tuple(base_version:ID, query_version:ID, interpretation_version:ID, update:typed edit, observed_update_domain:set<edit type>, dependence_scope:structured rule, equivalence_rule:map<{value,support,applicability},declared criterion or NOT_EVALUATED>, old_answer:value, new_answer:value-or-UNKNOWN, old_support:observation-or-NOT_EVALUATED, new_support:observation-or-NOT_EVALUATED, old_applicability:observation-or-NOT_EVALUATED, new_applicability:observation-or-NOT_EVALUATED, recompute_count:nonnegative integer)",
+      "domain_units": "As specified by tuple: IDs and version labels are nominal; ranks ordinal; counts/bytes integers. No undeclared probability scale.",
+      "epistemic_status": "Supplied/observed/derived/assumed is recorded per component; finite case inputs are stipulated, outputs computed or actually received.",
+      "observation_map": "The full-query reference evaluates the edited complete state without consulting the screen. Triggered recomputations use the same query implementation, so this instrument checks the screen rather than independently testing that query implementation. Nine edits each start from the same baseline. The executed equivalence is set equality of eligible-method answer values only; support identity and independent applicability observations are NOT_EVALUATED. Record trigger, returned answer and equality; the conservative screen requests full recomputation for an unknown edit type, but the fixture mutator rejects unsupported operations; no unknown-operation execution was observed. This value-only probe does not certify the full workflow obligation for a receiver requiring support/history equality.",
+      "uncertainty": "Unknown context, completeness, costs or source roots are explicit; no conversion to false, empty or zero.",
+      "missing_semantics": "UNKNOWN = needed but undetermined; INAPPLICABLE = task trigger shown absent; NOT_EVALUATED = evaluation not performed.",
+      "version_currentness": "New operator/edit class, unobserved change, query/context/schema change, changed equivalence criterion or incomplete stream.",
+      "receiver": "Receiver reuses the eligible-method result after one declared edit; both evidence value and support questions have explicit, potentially different equivalence tests."
+    },
+    {
+      "id": "ATTR-CI-04",
+      "name": "Attributable discovery and description feedback without false corroboration observation state",
+      "bearer": "Versioned cycle from inquiry through description revision to later discovery and use",
+      "type": "Tuple(original_record:ID, old_description:ID, revised_assertion:structured proposition, assertor:ID, feedback_event:ID, basis:set<ID>, derivation_roots:set<ID-or-UNKNOWN>, revision_relation:typed edge, finding_route:ID, task_outcome:observed-or-NOT_EVALUATED)",
+      "domain_units": "As specified by tuple: IDs and version labels are nominal; ranks ordinal; counts/bytes integers. No undeclared probability scale.",
+      "epistemic_status": "Supplied/observed/derived/assumed is recorded per component; finite case inputs are stipulated, outputs computed or actually received.",
+      "observation_map": "Inspect attribution and dependence paths; finite shared-event calculation distinguishes duplicate routes from independent events. No real description-update intervention was executed.",
+      "uncertainty": "Unknown context, completeness, costs or source roots are explicit; no conversion to false, empty or zero.",
+      "missing_semantics": "UNKNOWN = needed but undetermined; INAPPLICABLE = task trigger shown absent; NOT_EVALUATED = evaluation not performed.",
+      "version_currentness": "New contrary record, corrected identity, changed vocabulary/task, description revision or new dependence evidence.",
+      "receiver": "A later receiver discovers a record through an earlier attributed correction and assesses what evidential weight that route adds.",
+      "continuation_evidence": [
+        "research/continuation/inquiry/receiving-inputs.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "inquiry_interface": "An attributed locator creates access to D, not a condition observation. The authored serialized current good/bad/null outcomes and task/version are consumed by the finite inquiry model; stale or missing condition version yields UNKNOWN. No real description update, discovery gain or new cold response is asserted."
+    }
+  ],
+  "predicates": [
+    {
+      "id": "PRED-CI-01",
+      "name": "Applicability-qualified selection under a finite evidence budget",
+      "signature": "(ATTR-CI-01, PROFILE-CI-01) -> map<component,Evaluation(status,basis)>",
+      "evaluation_domain": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "INAPPLICABLE",
+        "NOT_EVALUATED"
+      ],
+      "evaluation_components": {
+        "formal_selection_equality": "May PASS on empty C or k=0; mathematical equality alone is not task sufficiency.",
+        "applicability_known": "Evaluate each candidate independently; unresolved context is UNKNOWN.",
+        "task_evidence_sufficient": "Empty or inadequate evidence may be UNKNOWN/FAIL as the task rubric specifies; never inherit formal equality PASS.",
+        "justified_receiving_outcome": "Assessed separately from candidate availability; NOT_EVALUATED if no receiver/output rubric."
+      },
+      "criterion": "For finite C, fixed order r, Boolean known applicability A and k>=0, scan-with-refill(C,r,A,k) equals take-k(filter-A(sort-r(C))); truncating first without refill need not equal them. Report UNKNOWN separately when A is unresolved.",
+      "quantifiers": "All finite C and deterministic fixed orders under the stated predicate; executed witness is the five-item corpus only. No assertion about unknown-corpus recall.",
+      "modality": "Conditional analytical consequence or bounded observed task result, not operational permission.",
+      "temporal_scope": "One declared snapshot/episode/update domain; changed version or task triggers reassessment.",
+      "applicability": "A truncated discovery set can be consumed as current evidence and applicability differs among candidates.",
+      "positive_witness": "Root selection probe returns r3 (adverse A) and r4 (supportive B), enabling a candidate B assessment.",
+      "adverse_witness": "Top two dry-condition successes followed by filtering without refill yield an empty set; an unverified condition remains UNKNOWN.",
+      "observation_evidence_map": "Read the declared JSON corpus and context; ranking scores are stipulated; execute selection operators; inspect r3/r4 and unknown variant. Score magnitudes have no probability meaning.",
+      "evaluator": "A1 author analytical/code assessment; cold responses separately attributed; independent scientific review pending.",
+      "decidability_approximation": "Finite supplied inputs executable where specified. Universal adequacy, unknown-corpus completeness and arbitrary human/model usefulness are not claimed decidable here.",
+      "vacuity_risk": "Preserve component identity. An empty-domain formal implication may be true; it does not establish evidential sufficiency, actual receiving or useful action. A missing antecedent never silently becomes success of another component.",
+      "invalidation": "Task, corpus, score order, predicate/context, k, authority basis or item version changes.",
+      "cost": "Rank construction, metadata acquisition/checking, scan depth, receiving and judgment; fixed example counts 4 refill checks versus 5 prefilter checks, not total cost.",
+      "evidence_ceiling": "Algebraic operation-order argument and executed finite selection discriminator; no general retrieval efficacy, external truth or native benefit. The corrected zero-budget boundary is executed on D's exact adverse fixture; the new D/T/stop comparison is a separate authored finite decision model with no measured forecasts.",
+      "attribute_ids": [
+        "ATTR-CI-01"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-01"
+      ],
+      "continuation_evidence": [
+        "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "instrument_boundary": "Nonnegative integer k. Corrected refill returns [] before scanning at k=0. Original k=2 outputs are byte-identical; D adverse input is preserved. Zero refill checks are not zero total work.",
+      "inquiry_interface": "When selected context leaves the consequential condition unresolved, pass that exact condition/status and available source locator to IR-09/10. The separate finite inquiry model compares D/T/stop; selection equality alone supplies neither probabilities nor task benefit."
+    },
+    {
+      "id": "PRED-CI-02",
+      "name": "Recoverable question-relative handoff with an explicit receiving route",
+      "signature": "(ATTR-CI-02, PROFILE-CI-02) -> map<component,Evaluation(status,basis)>",
+      "evaluation_domain": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "INAPPLICABLE",
+        "NOT_EVALUATED"
+      ],
+      "evaluation_components": {
+        "information_determination": "Equal-projection/equal-answer condition on declared H,F.",
+        "interpretation_route_available": "Check actual dependencies/access; formal existence is insufficient.",
+        "receiver_action_correct": "Correct abstention can PASS even when information determination for choosing a method FAILS.",
+        "economical_use": "Requires declared total-cost comparison; NOT_EVALUATED here."
+      },
+      "criterion": "Information condition: for all h1,h2 in H, P(h1)=P(h2) implies f(h1)=f(h2) for every f in F. Receiving condition: the named receiver, using declared available inputs, recovers the task answer/action under a declared rubric; do not infer this from information determination alone.",
+      "quantifiers": "Universal over declared H and F for the formal condition; finite enumeration on three constructed histories. Actual receiving observations are per named cold context only, not universal or population claims.",
+      "modality": "Conditional analytical consequence or bounded observed task result, not operational permission.",
+      "temporal_scope": "One declared snapshot/episode/update domain; changed version or task triggers reassessment.",
+      "applicability": "A compact or transformed package is expected to support a later question without the author present.",
+      "positive_witness": "Scoped method/test records distinguish humid PASS, FAIL and UNKNOWN; compact sufficient and over-retained cold arms are evaluated separately in COLD-RESULTS.json.",
+      "adverse_witness": "The same short success summary arises from histories requiring different humid answers. The summary also loses authorship. The scoped test projection determines authorship on the three-history domain through distinct test vectors, although it omits the author field and supplies no general reconstruction guarantee.",
+      "observation_evidence_map": "Enumerate equal-projection/different-answer collisions in the finite JSON histories; record exact fresh receiver exposure and response without using later research context. Byte count measures payload only.",
+      "evaluator": "A1 author analytical/code assessment; cold responses separately attributed; independent scientific review pending.",
+      "decidability_approximation": "Finite supplied inputs executable where specified. Universal adequacy, unknown-corpus completeness and arbitrary human/model usefulness are not claimed decidable here.",
+      "vacuity_risk": "Preserve component identity. An empty-domain formal implication may be true; it does not establish evidential sufficiency, actual receiving or useful action. A missing antecedent never silently becomes success of another component.",
+      "invalidation": "Change to H, F, projection, source access, schema/units, preservation objective or receiver knowledge.",
+      "cost": "Capture, selection, retained bytes, maintaining interpretation dependencies, opening/reading and verification; no global minimum or monetary benefit established.",
+      "evidence_ceiling": "Established determinacy ancestry, finite collision/receiving cases, no universally minimal package or generalized cognitive benefit.",
+      "attribute_ids": [
+        "ATTR-CI-02"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-02"
+      ],
+      "finite_projection_correction": "In the original three-history fixture, the scoped test vectors are distinct, so the scoped projection determines all three tested questions, including historical_author. Omission of the author field does not refute determinacy on that injective finite domain. The summary loses humid outcome and authorship; no original data/results changed."
+    },
+    {
+      "id": "PRED-CI-03",
+      "name": "Change-sensitive reuse of evidence and its interpretation",
+      "signature": "(ATTR-CI-03, PROFILE-CI-03) -> map<component,Evaluation(status,basis)>",
+      "evaluation_domain": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "INAPPLICABLE",
+        "NOT_EVALUATED"
+      ],
+      "evaluation_components": {
+        "answer_value_equivalence": "Executed nine-edit comparison uses set equality of eligible-method answers.",
+        "support_equivalence": "NOT_EVALUATED by the nine-edit oracle; evaluate only if this receiver requires it.",
+        "applicability_equivalence": "NOT_EVALUATED as an independent paired observation by the nine-edit oracle, although current scope enters the query.",
+        "total_cost_benefit": "NOT_EVALUATED; counts exclude setup/maintenance and time."
+      },
+      "criterion": "For each permitted update u, if screen(u)=REUSE, the task-relevant answer/support/applicability of Q(u(state)) equals that of the retained result under the declared equivalence. If coverage or interpretation is unknown, return UNKNOWN/recompute instead of asserting equality.",
+      "quantifiers": "Conditional implication over the declared edit domain; the executed oracle comparison covers nine single edits from one baseline, not arbitrary sequences.",
+      "modality": "Conditional analytical consequence or bounded observed task result, not operational permission.",
+      "temporal_scope": "One declared snapshot/episode/update domain; changed version or task triggers reassessment.",
+      "applicability": "A derived result is reused after observed source, context, interpretation or question changes.",
+      "positive_witness": "The scoped root screen matches full recomputation for all nine declared cases while recomputing five times.",
+      "adverse_witness": "Positive witnesses miss new humid candidate, withdrawal insertion and a record newly entering scope; equal sum can conceal changed support.",
+      "observation_evidence_map": "The full-query reference evaluates the edited complete state without consulting the screen. Triggered recomputations use the same query implementation, so this instrument checks the screen rather than independently testing that query implementation. Nine edits each start from the same baseline. The executed equivalence is set equality of eligible-method answer values only; support identity and independent applicability observations are NOT_EVALUATED. Record trigger, returned answer and equality; the conservative screen requests full recomputation for an unknown edit type, but the fixture mutator rejects unsupported operations; no unknown-operation execution was observed. This value-only probe does not certify the full workflow obligation for a receiver requiring support/history equality.",
+      "evaluator": "A1 author analytical/code assessment; cold responses separately attributed; independent scientific review pending.",
+      "decidability_approximation": "Finite supplied inputs executable where specified. Universal adequacy, unknown-corpus completeness and arbitrary human/model usefulness are not claimed decidable here.",
+      "vacuity_risk": "Preserve component identity. An empty-domain formal implication may be true; it does not establish evidential sufficiency, actual receiving or useful action. A missing antecedent never silently becomes success of another component.",
+      "invalidation": "New operator/edit class, unobserved change, query/context/schema change, changed equivalence criterion or incomplete stream.",
+      "cost": "Change observation, indexing, old/new state retention, dependency maintenance, checking, recomputation and receiver revalidation; only declared operation counts measured.",
+      "evidence_ceiling": "Analytical transfer of established maintenance and preservation mechanisms plus finite oracle agreement; not a production-safe invalidation system or cost-benefit demonstration.",
+      "attribute_ids": [
+        "ATTR-CI-03"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-03"
+      ]
+    },
+    {
+      "id": "PRED-CI-04",
+      "name": "Attributable discovery and description feedback without false corroboration",
+      "signature": "(ATTR-CI-04, PROFILE-CI-04) -> map<component,Evaluation(status,basis)>",
+      "evaluation_domain": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN",
+        "INAPPLICABLE",
+        "NOT_EVALUATED"
+      ],
+      "evaluation_components": {
+        "description_attribution": "Trace proposed assertion to its basis and revision.",
+        "independence_claim_justified": "Check common derivation; shared roots do not supply independent confirmation.",
+        "discovery_or_task_gain": "NOT_EVALUATED without an actual task contrast.",
+        "total_cost_benefit": "NOT_EVALUATED without complete cost evidence."
+      },
+      "criterion": "For each consequential revised assertion used later, identify its source/derivation and revision relative to prior description; do not count a descendant of the same base assertion as independent confirmation absent an explicit dependence model. Whether the revision improves a task is NOT_EVALUATED unless a defined contrast is observed.",
+      "quantifiers": "Per consequential assertion within a declared description/receiving episode; no universal gain claim.",
+      "modality": "Conditional analytical consequence or bounded observed task result, not operational permission.",
+      "temporal_scope": "One declared snapshot/episode/update domain; changed version or task triggers reassessment.",
+      "applicability": "A failed or productive search suggests a term, relation or contextual correction that may affect future discovery.",
+      "positive_witness": "An attributed alternate term or recovered condition can make a previously missed relevant record discoverable; this is an analytical capability, with related finite vocabulary probe in IR.",
+      "adverse_witness": "Generated erroneous description is copied, reindexed and cited as a new witness; two visible routes share one erroneous root.",
+      "observation_evidence_map": "Inspect attribution and dependence paths; finite shared-event calculation distinguishes duplicate routes from independent events. No real description-update intervention was executed.",
+      "evaluator": "A1 author analytical/code assessment; cold responses separately attributed; independent scientific review pending.",
+      "decidability_approximation": "Finite supplied inputs executable where specified. Universal adequacy, unknown-corpus completeness and arbitrary human/model usefulness are not claimed decidable here.",
+      "vacuity_risk": "Preserve component identity. An empty-domain formal implication may be true; it does not establish evidential sufficiency, actual receiving or useful action. A missing antecedent never silently becomes success of another component.",
+      "invalidation": "New contrary record, corrected identity, changed vocabulary/task, description revision or new dependence evidence.",
+      "cost": "Judging proposed corrections, retaining versions/basis, indexing, correcting drift and checking later use; net benefit unmeasured.",
+      "evidence_ceiling": "Established curation/feedback/provenance configuration and dependence counterexample; no implemented feedback system or causal evidence of improved discovery. An exact authored packet-to-decision transition is now executed; it is not an external description intervention or measured efficacy.",
+      "attribute_ids": [
+        "ATTR-CI-04"
+      ],
+      "profile_ids": [
+        "PROFILE-CI-04"
+      ],
+      "continuation_evidence": [
+        "research/continuation/inquiry/receiving-inputs.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "inquiry_interface": "An attributed locator creates access to D, not a condition observation. The authored serialized current good/bad/null outcomes and task/version are consumed by the finite inquiry model; stale or missing condition version yields UNKNOWN. No real description update, discovery gain or new cold response is asserted."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "PROFILE-CI-01",
+      "bearer": "Selection workflow on one finite candidate corpus, task context and evidence budget",
+      "actual_observation": "Read the declared JSON corpus and context; ranking scores are stipulated; execute selection operators; inspect r3/r4 and unknown variant. Score magnitudes have no probability meaning.",
+      "intended_receiver": "Finite evidence selection for a receiver deciding which declared humid-condition method has qualifying observations.",
+      "assumptions": [
+        "Ranking and applicability refer to the same snapshot and task",
+        "The applicability predicate is justified; unknown is not false",
+        "Refill scans the available fixed ordering until k applicable items or corpus exhaustion",
+        "Candidate completeness and external truth remain independent questions"
+      ],
+      "trigger": "A truncated discovery set can be consumed as current evidence and applicability differs among candidates.",
+      "nontrigger": "A known, directly readable record already answers the exact question and its applicability is explicit.",
+      "attribute_ids": [
+        "ATTR-CI-01"
+      ],
+      "predicate_ids": [
+        "PRED-CI-01"
+      ],
+      "dependency_property_ids": [
+        "DB-04",
+        "DB-05",
+        "DB-07",
+        "IR-01",
+        "IR-04",
+        "IR-07",
+        "IR-08",
+        "IR-10",
+        "AR-01",
+        "AR-06",
+        "AR-08"
+      ],
+      "unmeasured": "Total human/model effort, real workload net benefit and native deployment.",
+      "authority": "Private scientific analysis only; no release, adoption, deletion, approval or accepting act.",
+      "continuation_evidence": [
+        "research/continuation/ZERO-BUDGET-CORRECTION.json",
+        "research/continuation/inquiry/RESULTS.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "instrument_boundary": "Nonnegative integer k. Corrected refill returns [] before scanning at k=0. Original k=2 outputs are byte-identical; D adverse input is preserved. Zero refill checks are not zero total work.",
+      "inquiry_interface": "When selected context leaves the consequential condition unresolved, pass that exact condition/status and available source locator to IR-09/10. The separate finite inquiry model compares D/T/stop; selection equality alone supplies neither probabilities nor task benefit."
+    },
+    {
+      "id": "PROFILE-CI-02",
+      "bearer": "Preserved handoff, question family, admissible histories and specified receiving context",
+      "actual_observation": "Enumerate equal-projection/different-answer collisions in the finite JSON histories; record exact fresh receiver exposure and response without using later research context. Byte count measures payload only.",
+      "intended_receiver": "Cold receiver asked to choose an eligible humid-condition method or identify missing evidence; historical identity questions are a distinct profile.",
+      "assumptions": [
+        "H and F are explicit enough to admit meaningful contrary histories",
+        "No unrecorded external information is credited to preservation",
+        "Available dependencies/decoder are assessed separately from the existence of some mathematical function",
+        "Future unknown questions and changing receiver knowledge reopen the result"
+      ],
+      "trigger": "A compact or transformed package is expected to support a later question without the author present.",
+      "nontrigger": "The known receiver already has the exact source and sufficient knowledge for a simple question.",
+      "attribute_ids": [
+        "ATTR-CI-02"
+      ],
+      "predicate_ids": [
+        "PRED-CI-02"
+      ],
+      "dependency_property_ids": [
+        "DB-01",
+        "DB-04",
+        "DB-08",
+        "IR-01",
+        "IR-06",
+        "IR-07",
+        "IR-09",
+        "AR-03",
+        "AR-06",
+        "AR-07",
+        "AR-09",
+        "AR-10"
+      ],
+      "unmeasured": "Total human/model effort, real workload net benefit and native deployment.",
+      "authority": "Private scientific analysis only; no release, adoption, deletion, approval or accepting act.",
+      "finite_projection_correction": "In the original three-history fixture, the scoped test vectors are distinct, so the scoped projection determines all three tested questions, including historical_author. Omission of the author field does not refute determinacy on that injective finite domain. The summary loses humid outcome and authorship; no original data/results changed."
+    },
+    {
+      "id": "PROFILE-CI-03",
+      "bearer": "Versioned derived evidence answer together with a receiving question and change screen",
+      "actual_observation": "The full-query reference evaluates the edited complete state without consulting the screen. Triggered recomputations use the same query implementation, so this instrument checks the screen rather than independently testing that query implementation. Nine edits each start from the same baseline. The executed equivalence is set equality of eligible-method answer values only; support identity and independent applicability observations are NOT_EVALUATED. Record trigger, returned answer and equality; the conservative screen requests full recomputation for an unknown edit type, but the fixture mutator rejects unsupported operations; no unknown-operation execution was observed. This value-only probe does not certify the full workflow obligation for a receiver requiring support/history equality.",
+      "intended_receiver": "Receiver reuses the eligible-method result after one declared edit; both evidence value and support questions have explicit, potentially different equivalence tests.",
+      "assumptions": [
+        "Relevant updates are observed or uncertainty triggers rederivation",
+        "Dependencies cover the declared operators and permitted edits, including absence when used",
+        "Base, view, support and interpretation versions are aligned",
+        "Saved recomputations do not imply net savings after maintenance"
+      ],
+      "trigger": "A derived result is reused after observed source, context, interpretation or question changes.",
+      "nontrigger": "One small current query can simply be recomputed or its primary source reread.",
+      "attribute_ids": [
+        "ATTR-CI-03"
+      ],
+      "predicate_ids": [
+        "PRED-CI-03"
+      ],
+      "dependency_property_ids": [
+        "DB-05",
+        "DB-07",
+        "DB-08",
+        "DB-09",
+        "DB-10",
+        "DB-12",
+        "IR-01",
+        "IR-03",
+        "IR-08",
+        "IR-09",
+        "AR-04",
+        "AR-06",
+        "AR-08",
+        "AR-12"
+      ],
+      "unmeasured": "Total human/model effort, real workload net benefit and native deployment.",
+      "authority": "Private scientific analysis only; no release, adoption, deletion, approval or accepting act."
+    },
+    {
+      "id": "PROFILE-CI-04",
+      "bearer": "Versioned cycle from inquiry through description revision to later discovery and use",
+      "actual_observation": "Inspect attribution and dependence paths; finite shared-event calculation distinguishes duplicate routes from independent events. No real description-update intervention was executed.",
+      "intended_receiver": "A later receiver discovers a record through an earlier attributed correction and assesses what evidential weight that route adds.",
+      "assumptions": [
+        "Feedback may be wrong and is not independent fact verification",
+        "Description and original record remain distinguishable",
+        "Shared source roots are preserved enough to avoid unsupported independence claims",
+        "Attribution is not an authenticity or truth certificate"
+      ],
+      "trigger": "A failed or productive search suggests a term, relation or contextual correction that may affect future discovery.",
+      "nontrigger": "Exact title/identifier already locates a sufficient source; no revision is needed.",
+      "attribute_ids": [
+        "ATTR-CI-04"
+      ],
+      "predicate_ids": [
+        "PRED-CI-04"
+      ],
+      "dependency_property_ids": [
+        "DB-08",
+        "DB-09",
+        "DB-11",
+        "DB-12",
+        "DB-15",
+        "IR-01",
+        "IR-03",
+        "IR-04",
+        "IR-05",
+        "IR-06",
+        "IR-07",
+        "IR-10",
+        "AR-01",
+        "AR-04",
+        "AR-05",
+        "AR-11"
+      ],
+      "unmeasured": "Total human/model effort, real workload net benefit and native deployment.",
+      "authority": "Private scientific analysis only; no release, adoption, deletion, approval or accepting act.",
+      "continuation_evidence": [
+        "research/continuation/inquiry/receiving-inputs.json",
+        "research/continuation/inquiry/receiving-results.json"
+      ],
+      "inquiry_interface": "An attributed locator creates access to D, not a condition observation. The authored serialized current good/bad/null outcomes and task/version are consumed by the finite inquiry model; stale or missing condition version yields UNKNOWN. No real description update, discovery gain or new cold response is asserted."
+    }
+  ],
+  "candidate_history": [
+    {
+      "id": "CAND-CI-01",
+      "original_statement": "Combining relevant retrieval and preserved context guarantees a justified current decision.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-01"
+      ],
+      "reason": "Algebraic operation-order argument and executed finite selection discriminator; no general retrieval efficacy, external truth or native benefit.",
+      "material_content_preserved": "Strong-form failure, narrower capability, assumptions and cheaper alternatives remain in this canonical record.",
+      "excluded": false
+    },
+    {
+      "id": "CAND-CI-02",
+      "original_statement": "A universally sufficient short memory can replace full histories for every later receiver.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-02"
+      ],
+      "reason": "Established determinacy ancestry, finite collision/receiving cases, no universally minimal package or generalized cognitive benefit.",
+      "material_content_preserved": "Strong-form failure, narrower capability, assumptions and cheaper alternatives remain in this canonical record.",
+      "excluded": false
+    },
+    {
+      "id": "CAND-CI-03",
+      "original_statement": "An unchanged answer or its original positive witnesses suffice for safe reuse after any change.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-03"
+      ],
+      "reason": "Analytical transfer of established maintenance and preservation mechanisms plus finite oracle agreement; not a production-safe invalidation system or cost-benefit demonstration.",
+      "material_content_preserved": "Strong-form failure, narrower capability, assumptions and cheaper alternatives remain in this canonical record.",
+      "excluded": false
+    },
+    {
+      "id": "CAND-CI-04",
+      "original_statement": "Adding retrieved/generated descriptions to memory automatically improves later discovery and adds corroboration.",
+      "disposition": "REJECTED_UNIVERSAL_RETAINED_SCOPED_CONSTRUCTIVE_CLAIM",
+      "canonical_ids": [
+        "CI-04"
+      ],
+      "reason": "Established curation/feedback/provenance configuration and dependence counterexample; no implemented feedback system or causal evidence of improved discovery.",
+      "material_content_preserved": "Strong-form failure, narrower capability, assumptions and cheaper alternatives remain in this canonical record.",
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-05",
+      "original_statement": "Equal bytes establish equal meaning.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-01",
+        "DB-08",
+        "AR-06",
+        "AR-07"
+      ],
+      "reason": "The unchanged-bytes/changed-unit case changes the answer; exact mathematical content is retained in scoped constituent records, not excluded.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-06",
+      "original_statement": "Authenticity, correct query and relevant retrieval together establish external truth.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-02",
+        "IR-07",
+        "AR-02"
+      ],
+      "reason": "Independent sensor-error countermodel; conjunctive guarantee is rejected while each scoped guarantee survives.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-07",
+      "original_statement": "Pairwise-compatible contexts always admit a joint configuration.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "reason": "Finite context intersections are pairwise nonempty and jointly empty; joint-context obligation qualifies every composed claim.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-08",
+      "original_statement": "Question-relative preservation is an original general theorem of this project.",
+      "disposition": "REJECTED_PRIORITY_CLAIM",
+      "canonical_ids": [
+        "AR-09",
+        "CI-02"
+      ],
+      "reason": "View determinacy supplies close established formal ancestry; workflow recovery and cost remain separate.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-09",
+      "original_statement": "Every useful information episode needs all three disciplines and all four configurations.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "CI-01",
+        "CI-02",
+        "CI-03",
+        "CI-04"
+      ],
+      "reason": "Known-item lookup, simple source preservation and full recomputation are adequate lower-complexity alternatives.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-10",
+      "original_statement": "A local strict improvement always strictly improves a monotone composed metric.",
+      "disposition": "REJECTED",
+      "canonical_ids": [
+        "DB-16"
+      ],
+      "reason": "Abacus max-path analytical counterexample, with a weaker representative/pruning possibility preserved.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-11",
+      "original_statement": "Maintained dependencies necessarily save total work.",
+      "disposition": "UNRESOLVED_NET_BENEFIT",
+      "canonical_ids": [
+        "DB-13",
+        "CI-03"
+      ],
+      "reason": "Five versus nine recomputations exclude initialization and upkeep; total workload benefit is unmeasured.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-12",
+      "original_statement": "Preserving more bytes necessarily improves later decisions.",
+      "disposition": "REJECTED_UNIVERSAL",
+      "canonical_ids": [
+        "AR-03",
+        "AR-09",
+        "CI-02"
+      ],
+      "reason": "More bytes can omit decisive interpretation or add irrelevant material; finite cold contrasts do not establish population burden.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-13",
+      "original_statement": "A general inquiry planner is necessary to outperform isolated next-action scoring in the developed finite task.",
+      "disposition": "REJECTED_NECESSITY_RETAINED_SCOPED_ADAPTIVE_MECHANISM",
+      "canonical_ids": [
+        "IR-09",
+        "IR-10",
+        "CI-01",
+        "CI-04"
+      ],
+      "reason": "The competent posterior-aware two-step decision table exactly matches finite policy evaluation. One-step scoring differs at baseline; direct reading, targeted inquiry, stopping and an unresolved interval are all preserved.",
+      "material_content_preserved": true,
+      "excluded": false
+    },
+    {
+      "id": "CAND-INT-14",
+      "original_statement": "Omission of the author field proves that the scoped test projection loses authorship in the original three-history fixture.",
+      "disposition": "REJECTED_BY_RETAINED_EXACT_RESULT",
+      "canonical_ids": [
+        "AR-09",
+        "CI-02"
+      ],
+      "reason": "The three scoped test vectors are distinct, so all tested questions are determined on that finite domain. Original result already says true. Correct prose without inventing another run or changing input histories.",
+      "material_content_preserved": true,
+      "excluded": false
+    }
+  ],
+  "identity_note": "Workflow bearers and predicates distinguish CI claims from their parents. A parent supplies partial inputs/boundaries; neither repeated ancestry nor three memberships counts as independent evidence. All candidates map to preserved canonical content; no status-only exclusions.",
+  "continuation_status": "W01/W02/W03 affected author correction; stable canonical identities; terminal D receiving pending on the final successor.",
+  "public_evidence_boundary": {
+    "withheld_original": {
+      "path": "research/probes/COLD-RESULTS.json",
+      "sha256": "3afc41ff147c16d53a3a6cbee3cd2c613c25c0b64edf88b7e748eb0cd26c59db",
+      "status": "WITHHELD_PRIVATE_VERBATIM_RECEIVING_RECORD"
+    },
+    "available_derived_record": {
+      "path": "research/probes/COLD-OBSERVATIONS.json",
+      "sha256": "5c255162e354375d37e7a2e5dec2f437cca4ca37b8e1c8c4a1ffde6fbeba51d6",
+      "status": "PUBLIC_AUTHOR_DERIVED_OBSERVATION; NOT_IDENTICAL_TO_OR_SUBSTITUTED_FOR_RAW_EVIDENCE"
+    },
+    "identity_rule": "Historical raw-record paths/hashes retain their original referent. The derived record has its own path and hash; it cannot verify exact private historical wording."
+  }
+}

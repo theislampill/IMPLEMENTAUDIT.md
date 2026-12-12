@@ -1,0 +1,724 @@
+{
+  "schema_version": "1.0",
+  "evaluation_vocabulary": {
+    "PASS": "Declared scoped criterion satisfied with named evidence/instrument; not global truth or action permission",
+    "FAIL": "Relevant criterion tested and contradicted",
+    "UNKNOWN": "Criterion relevant but evidence/instrument cannot determine",
+    "INAPPLICABLE": "Relevant component/facet trigger demonstrably absent in the declared task/horizon; not a successful trial or a cheaper adequate realization.",
+    "NOT_EVALUATED": "Relevant evaluation not performed"
+  },
+  "separate_axes": [
+    "candidate retention",
+    "applicability",
+    "evidence availability",
+    "evaluated result",
+    "authority to act",
+    "investigation progress",
+    "independent qualification"
+  ],
+  "attributes": [
+    {
+      "id": "ATTR-AR-01",
+      "name": "Record and instantiation identity",
+      "bearer": "record resource and particular manifestation",
+      "type": "Structured tuple(record_id, instantiation_id, identity_basis, source)",
+      "units_or_interpretation": "No physical units; identifiers are names within a declared scheme",
+      "observation_map": "Observe identifier plus evidence of activity and relation; byte equality alone does not settle record identity",
+      "currentness_invalidation": "New manifestation does not silently create new record; changed identity claim requires reassessment",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-02",
+      "name": "Activity, agent and archival-bond context",
+      "bearer": "record/record aggregation",
+      "type": "Directed typed relations with agent role, activity, records, time and asserted-by/source",
+      "units_or_interpretation": "Relations have declared role/meaning; not arbitrary graph proximity",
+      "observation_map": "Read contemporaneous recordkeeping evidence or later attributed reconstruction",
+      "currentness_invalidation": "New provenance, corrected actor/role or aggregation changes affected interpretations",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-03",
+      "name": "Distinct temporal roles",
+      "bearer": "event or assertion",
+      "type": "Partial interval<DateTime> plus role ∈ {creation, receipt, capture, transfer, description, assessment, effective}",
+      "units_or_interpretation": "UTC or declared calendar/timezone; approximation explicit",
+      "observation_map": "Read source dates and ambiguity, not file modification time as automatic creation time",
+      "currentness_invalidation": "Source corrections or change of evaluated temporal scope invalidate derived currentness",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-04",
+      "name": "Integrity observations",
+      "bearer": "instantiation or specified information property",
+      "type": "Set(observed_property, comparator, instrument, time, outcome)",
+      "units_or_interpretation": "Hash algorithm for byte fixity; declared semantics for content/form comparisons",
+      "observation_map": "Run/receive a scoped comparison; preserve baseline source and method",
+      "currentness_invalidation": "Changed bytes, representation, comparator, property selection or tool version can require new comparison",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-05",
+      "name": "Creation reliability grounds",
+      "bearer": "record claim in creation process",
+      "type": "Evidence set(procedure, completeness, control, competence, known error, uncertainty)",
+      "units_or_interpretation": "Qualitative defeasible assessment; no universal numeric reliability scale",
+      "observation_map": "Read production documentation and contrary evidence; independently verify facts if that is the question",
+      "currentness_invalidation": "New evidence about procedures, exceptions or creation error",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-06",
+      "name": "Authenticity assessment",
+      "bearer": "identified record and preservation history",
+      "type": "Assessment(identity evidence, integrity evidence, custody/control evidence, doubts, reviewer, time)",
+      "units_or_interpretation": "Defeasible conclusion; authenticated/contested/unknown with reasons, separate from evaluation status",
+      "observation_map": "Interpret identity and continuity grounds; cryptographic checks are limited sub-observations",
+      "currentness_invalidation": "Broken provenance, disputed identity, uncovered alteration, changed essentials",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-07",
+      "name": "Factual correctness for a proposition",
+      "bearer": "a proposition expressed in a record",
+      "type": "Tuple(proposition, world/time/domain, supporting and adverse evidence, determination)",
+      "units_or_interpretation": "True/false/unknown within declared evidential basis; not a record-wide scalar",
+      "observation_map": "Compare the proposition with suitable independent evidence; may remain unknown",
+      "currentness_invalidation": "Changed referent, new independent evidence or corrected instrument",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-08",
+      "name": "Appraisal judgment and basis",
+      "bearer": "record population under a collecting mandate",
+      "type": "Tuple(scope, purposes, criteria, retain/defer/reappraise proposal, uncertainties, decision maker, date)",
+      "units_or_interpretation": "Disposition proposal separate from actual authority; no deletion executed",
+      "observation_map": "Inspect functions, existing holdings, prospective uses and alternatives",
+      "currentness_invalidation": "New mandate, community concern, cost, unique evidence or changed intended use",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-09",
+      "name": "Representation and omission coverage",
+      "bearer": "collection/schedule/description relative to an explicit scope",
+      "type": "Map of known included perspectives/functions, known omissions, unobserved territory and evidence",
+      "units_or_interpretation": "Completeness always relative to scope; unknown omissions are not zero",
+      "observation_map": "Compare declared population and sampled evidence; label inability to observe absent records",
+      "currentness_invalidation": "New records or discovery of selection/description bias",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-10",
+      "name": "Attributed descriptive assertion",
+      "bearer": "description statement about a resource or context",
+      "type": "Tuple(subject,predicate,value,assertor,date,source,basis,certainty,revision relation)",
+      "units_or_interpretation": "A descriptive claim has its own provenance; distinct from original record content",
+      "observation_map": "Read description and evidence; if generated, preserve tool and verification origin",
+      "currentness_invalidation": "Changed source, correction, contested naming or new community interpretation",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-11",
+      "name": "Preservation objective",
+      "bearer": "record/information package for a receiving use",
+      "type": "Set(question, meaningful outcome, required informational/formal properties, acceptable loss)",
+      "units_or_interpretation": "Task-relative, evaluable criterion; not vague 'preserve everything'",
+      "observation_map": "Negotiate/document objective and examine whether evidence can test it",
+      "currentness_invalidation": "New question, required behavior, significance or tolerance",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-12",
+      "name": "Designated community knowledge",
+      "bearer": "specified receiver class at an assessment time",
+      "type": "Structured profile(assumed/demonstrated capabilities, background knowledge, dependencies, assessment evidence)",
+      "units_or_interpretation": "Not demographic stereotype; assumptions and demonstrated skills separate",
+      "observation_map": "Observe a task or state explicit untested assumption; no user trial performed here",
+      "currentness_invalidation": "Receiver change, knowledge drift, unavailable expertise",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-13",
+      "name": "Representation dependencies",
+      "bearer": "data object relative to objective and community",
+      "type": "Typed dependency graph(format, schema, units, codebook, software, rules, tacit capability, source)",
+      "units_or_interpretation": "Resolved/assumed/unresolved/not-required states with versioned edges",
+      "observation_map": "Trace steps needed to interpret specified information and identify accessible dependencies",
+      "currentness_invalidation": "Dependency/version removal, format obsolescence or changed community/objective",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-14",
+      "name": "Transformation record",
+      "bearer": "source-to-target instantiations",
+      "type": "Tuple(operation, versions, source/target ids, changed properties, preserved properties, verification, date)",
+      "units_or_interpretation": "Operation-specific comparisons; conversion is not identical to preservation",
+      "observation_map": "Inspect migration/emulation/logical transformation with objective-specific checks",
+      "currentness_invalidation": "New transformation/version or revised required property",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-15",
+      "name": "Historical status and present use",
+      "bearer": "record assertion relative to proposed use at time t",
+      "type": "Tuple(past scope/status, present scope match, supersession, authority basis, currentness evidence)",
+      "units_or_interpretation": "Four independent facets; historical-validity does not equal present permission",
+      "observation_map": "Read original approval/result plus later applicability and current authority source",
+      "currentness_invalidation": "New domain, supersession, expiry, controlling decision or intended action",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-16",
+      "name": "Custody and stewardship responsibilities",
+      "bearer": "distributed record/dependency set",
+      "type": "Set(holder, task, authority basis, duration, accessibility, failure response, handoff evidence)",
+      "units_or_interpretation": "Physical location and responsibility distinct",
+      "observation_map": "Inspect agreements/practices; no assumption that central custody proves all controls",
+      "currentness_invalidation": "Holder/contract/access change, broken link or failed duty",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-17",
+      "name": "Total resource costs",
+      "bearer": "candidate preservation/description/reuse option",
+      "type": "Map(stage -> quantity, unit, measurement method, uncertainty)",
+      "units_or_interpretation": "Creation, selection, storage, context, retrieval, inference, coordination, review, maintenance; missing not zero",
+      "observation_map": "Observe actual effort or label estimate; current study does not quantify total costs",
+      "currentness_invalidation": "Changed workload, retrieval demand, staff availability or tool",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-18",
+      "name": "Summary or projection map",
+      "bearer": "source contexts and compact representation",
+      "type": "Function P on declared domain plus retained fields and known collisions",
+      "units_or_interpretation": "Information loss relative to target questions, not compression ratio alone",
+      "observation_map": "Manually/executably compare distinct contexts projected to same representation",
+      "currentness_invalidation": "Changed source domain, projection or question",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-19",
+      "name": "Dynamic variability boundary",
+      "bearer": "interactive/dynamic record candidate",
+      "type": "Tuple(data state/version, generating rules/version, allowed variability, query/events, observation time)",
+      "units_or_interpretation": "Bounded variability under fixed constraints differs from unconstrained mutable state",
+      "observation_map": "Read/retain data and generating conditions needed to distinguish outputs",
+      "currentness_invalidation": "Changed rules/data, new nondeterminism or omitted state",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    },
+    {
+      "id": "ATTR-AR-20",
+      "name": "Participation and stewardship perspective",
+      "bearer": "appraisal/description/use decision",
+      "type": "Tuple(affected party, role, contribution, authority scope, disagreement, consent/protocol evidence)",
+      "units_or_interpretation": "Contribution ≠ authority for every factual or operational judgment",
+      "observation_map": "Attribute perspectives and local agreements; do not infer uniform community position",
+      "currentness_invalidation": "New stakeholder, conflicting claim, revised agreement or previously omitted subject",
+      "missing_semantics": "Unknown or not observed is explicit; never coerced to false, empty evidence, or zero cost.",
+      "temporal_scope": "Versioned at declared observation/effective time",
+      "provenance": "Source or evaluator and method recorded with each value",
+      "receiver": "Selected by named PROFILE-AR-*; applicability varies."
+    }
+  ],
+  "predicates": [
+    {
+      "id": "PRED-AR-01",
+      "name": "RecordIdentitySupported",
+      "signature": "(record, activity_context, identity_basis) -> Evaluation",
+      "criterion": "A declared identity has evidence linking record to its creating/receiving activity and necessary relations",
+      "assumptions_and_ceiling": "Defeasible archival interpretation, not universal content hash equivalence",
+      "attribute_ids": [
+        "ATTR-AR-01",
+        "ATTR-AR-02",
+        "ATTR-AR-03"
+      ],
+      "witness_or_counterexample": "A byte-identical draft and approved copy can differ in role and identity; an isolated uncontextualized file leaves UNKNOWN.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A record identity, creating/receiving role, aggregation relationship or evidential-context claim is made or relied upon.",
+        "nontrigger": "No archival record-identity or contextual/evidential claim is made or relied upon in the assessed operation, as in a solely byte-level operation. Original-order/aggregation facets are untriggered only when no such relationship is part of the task; an already identified record can satisfy an active identity criterion cheaply.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-02",
+      "name": "AuthenticitySupported",
+      "signature": "(record, preservation_history, identity_integrity_criteria) -> Evaluation",
+      "criterion": "Evidence supports that the identified record is what it purports to be and remains complete in essential respects",
+      "assumptions_and_ceiling": "Requires source-specific controls and doubt assessment; PASS means assessed grounds met, not factual truth",
+      "attribute_ids": [
+        "ATTR-AR-04",
+        "ATTR-AR-06",
+        "ATTR-AR-16"
+      ],
+      "witness_or_counterexample": "An authentic lab log may report a mistaken reading; no inconsistency in authenticity PASS and content correctness FAIL.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "An authenticity/identity-and-essential-integrity judgment is made or relied upon for the identified record.",
+        "nontrigger": "No authenticity/identity-continuity or essential-integrity judgment is made or relied upon. An authentic record used for historical reconstruction remains an applicable successful case even when factual truth is outside the question.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-03",
+      "name": "FactualClaimSupported",
+      "signature": "(proposition, domain, independent_evidence) -> Evaluation",
+      "criterion": "Specified proposition meets declared factual verification criterion",
+      "assumptions_and_ceiling": "No circular checking against the same record presented as independent evidence",
+      "attribute_ids": [
+        "ATTR-AR-05",
+        "ATTR-AR-07"
+      ],
+      "witness_or_counterexample": "A checksum of the record cannot verify a physical measurement.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "The truth of a stated proposition about its referent/domain/time is asserted or relied upon, rather than solely reporting that a record contains the proposition.",
+        "nontrigger": "The task only determines what a record says and makes no assertion of that proposition's factual truth. Missing independent evidence in an actual factual verification task is UNKNOWN, not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-04",
+      "name": "AppraisalDefensibleForScope",
+      "signature": "(population, mandate, purposes, alternatives, costs, perspectives) -> Evaluation",
+      "criterion": "Stated selection rationale addresses declared scope, relevant evidence and tradeoffs",
+      "assumptions_and_ceiling": "Normative judgment, not proof of optimality or permission to destroy",
+      "attribute_ids": [
+        "ATTR-AR-08",
+        "ATTR-AR-09",
+        "ATTR-AR-17",
+        "ATTR-AR-20"
+      ],
+      "witness_or_counterexample": "Indiscriminate retention may consume resources without preserving unique context; unknown future uses prevent universal optimum.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A retention, selection, documentation-scope or reappraisal judgment about a record population and its purposes, uncertainty or costs is being made or assessed.",
+        "nontrigger": "No appraisal, retention/selection, documentation-scope or collection-value judgment is made or assessed. Reading a record without making such a judgment does not activate appraisal; choosing an adequate existing holding in an actual appraisal decision remains an applicable lower-burden realization.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-05",
+      "name": "DescriptionTraceable",
+      "signature": "(assertion, evidential_basis, revision_history) -> Evaluation",
+      "criterion": "Receiver can distinguish original content from later description and trace consequential claims",
+      "assumptions_and_ceiling": "Traceability not truth, neutrality or complete representation",
+      "attribute_ids": [
+        "ATTR-AR-10",
+        "ATTR-AR-20",
+        "ATTR-AR-03"
+      ],
+      "witness_or_counterexample": "A transparent machine-generated mistake passes origin traceability but fails corroboration; two tests remain separate.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A descriptive assertion, name, contextual representation or revision is created, assessed or relied upon to find or interpret records.",
+        "nontrigger": "No descriptive assertion or contextual/naming representation is created, revised, assessed or relied upon in the declared operation. If no revision occurs, only the revision-specific facet is untriggered; accountability for an existing description remains active when it is used. An adequate identifier/title does not by itself deactivate the description criterion.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-06",
+      "name": "ObjectiveUnderstandable",
+      "signature": "(data, representation_dependencies, community, objective) -> Evaluation",
+      "criterion": "Specified receiver can recover required meaning for stated objective under available knowledge and dependencies",
+      "assumptions_and_ceiling": "No actual cold-reader trial here; modelled resolution only and tacit knowledge may remain missing",
+      "attribute_ids": [
+        "ATTR-AR-11",
+        "ATTR-AR-12",
+        "ATTR-AR-13"
+      ],
+      "witness_or_counterexample": "Numeric120 without units cannot distinguish120ms from120µs; known current units can make additional metadata unnecessary.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "The task requires a specified receiver or community to recover semantic meaning from an artifact for a declared objective, whether or not additional explanation is needed.",
+        "nontrigger": "No semantic interpretation or intelligibility claim is made for a receiver/objective, as in a solely byte-level copy/comparison task whose meaning is demonstrably immaterial. A knowledgeable receiver and already sufficient representation information can satisfy the active criterion without additional metadata; that is not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-07",
+      "name": "TransformationPreservesObjective",
+      "signature": "(source, target, transformation, community, objective) -> Evaluation",
+      "criterion": "Meaning/behavior required by objective survives the transformation with inspectable basis",
+      "assumptions_and_ceiling": "Not bit identity; content-only comparison insufficient when layout or behavior is essential",
+      "attribute_ids": [
+        "ATTR-AR-04",
+        "ATTR-AR-11",
+        "ATTR-AR-14"
+      ],
+      "witness_or_counterexample": "Text extraction preserves words for textual quotation but can lose column relations for interpreting a table.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A source-to-target transformation is proposed, performed or assessed, or a claim is made that such a transformation preserves objective-relevant properties.",
+        "nontrigger": "No transformation is proposed, performed or assessed and no transformation-fidelity claim is made. A straightforward access-copy transformation remains applicable when its fidelity is assessed, even if it satisfies the objective cheaply.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-08",
+      "name": "PresentUseJustified",
+      "signature": "(historical_record, present_task, t, current_authority_basis) -> Evaluation",
+      "criterion": "Evidence supports proposed reuse at present scope and authority, distinct from historical status",
+      "assumptions_and_ceiling": "No authorization inferred from archive availability or historical signature",
+      "attribute_ids": [
+        "ATTR-AR-03",
+        "ATTR-AR-07",
+        "ATTR-AR-15"
+      ],
+      "witness_or_counterexample": "Old approved result retains historical role after supersession; whether it supports today's action remains a different evaluation.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A historical record is proposed as evidence for a present claim/use, or a current applicability/authority assertion is made from that record.",
+        "nontrigger": "The current-transfer facet is untriggered when the task is solely historical and makes no present-use or current-applicability claim. The operational-authority facet is untriggered when no action/authority claim is made, even if present factual applicability still needs assessment. Historical identity/interpretation facets remain active when used; known matching current conditions are success grounds, not absence of a trigger.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-09",
+      "name": "QuestionDeterminedByProjection",
+      "signature": "(P, Q, admitted_context_domain) -> Evaluation",
+      "criterion": "For every x,y in the declared domain, P(x)=P(y) implies Q(x)=Q(y)",
+      "assumptions_and_ceiling": "Finite constructed case can show failure or bounded success; no universal minimum packet or human-performance theorem",
+      "attribute_ids": [
+        "ATTR-AR-11",
+        "ATTR-AR-18"
+      ],
+      "witness_or_counterexample": "Dry-only versus dry+humid records collapse to same 'A passed' summary but disagree on humidity applicability.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A summary, projection or substituted representation is proposed or assessed for preserving answers to a declared question over an admitted context domain.",
+        "nontrigger": "No projection/summary/substitution adequacy claim is made or assessed. If an identity projection or complete source is explicitly assessed as the representation, the criterion remains applicable and may be straightforwardly satisfied. A short summary that answers a narrow question is a successful scoped case, not INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-10",
+      "name": "StewardshipResponsibilitiesCovered",
+      "signature": "(record_and_dependencies, responsibility_map, objective, horizon) -> Evaluation",
+      "criterion": "Every required custody/access/maintenance obligation has a named responsible receiver and evidence",
+      "assumptions_and_ceiling": "Responsibility coverage not evidence that duty actually performed; distributed holdings can qualify",
+      "attribute_ids": [
+        "ATTR-AR-13",
+        "ATTR-AR-16",
+        "ATTR-AR-17"
+      ],
+      "witness_or_counterexample": "A central copy lacking a codebook is insufficient; a maintained external codebook may suffice.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "The declared task and horizon depend on custody, continuing access or maintenance of a record or interpretation resource, or stewardship coverage is asserted for those dependencies.",
+        "nontrigger": "There is demonstrably no ongoing custody/access/maintenance dependency within the declared task horizon and no stewardship-coverage claim is made. An already received artifact used only for an immediate operation can meet that absence condition; using an existing maintained reference for future access still activates stewardship responsibility.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-11",
+      "name": "RepresentationLimitsDisclosed",
+      "signature": "(scope, selected_evidence, asserted_perspectives, known_omissions) -> Evaluation",
+      "criterion": "Reader can identify consequential selection/description limits and whose perspective is represented",
+      "assumptions_and_ceiling": "No universal completeness/fairness score, majority vote or blanket veto inference",
+      "attribute_ids": [
+        "ATTR-AR-09",
+        "ATTR-AR-10",
+        "ATTR-AR-20"
+      ],
+      "witness_or_counterexample": "Naming an excluded perspective makes a limitation visible but does not repair the missing evidence.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "A claim about collection/description representation, omissions or relevant perspectives is made or relied upon, or a materially affected perspective/stewardship relationship needs consideration.",
+        "nontrigger": "Assess representation and participation facets separately. A participation facet is untriggered only when no affected perspective or stewardship relationship is material to the declared question; the label neutral or routine does not establish that absence. Representation/omission accountability remains active whenever a collection or description is used to support such a claim. The whole property is untriggered only when neither facet is assessed.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    },
+    {
+      "id": "PRED-AR-12",
+      "name": "DynamicSubjectBounded",
+      "signature": "(record_candidate, data_state, rules, query, allowed_variability) -> Evaluation",
+      "criterion": "Sufficiently fixed data/rules or documented instantiations identify what the claimed record is",
+      "assumptions_and_ceiling": "Bounded variability is a scoped archival model, not a guarantee that every recomputation reproduces a past display",
+      "attribute_ids": [
+        "ATTR-AR-01",
+        "ATTR-AR-19",
+        "ATTR-AR-14"
+      ],
+      "witness_or_counterexample": "Same query over changed data does not identify identical evidence merely because the query string matches.",
+      "evaluation_domain": "PASS/FAIL/UNKNOWN/INAPPLICABLE/NOT_EVALUATED",
+      "evaluator": "A1 author conceptual assessment; constructed cases explicitly labelled. Target receiving institution/user evaluation not performed.",
+      "quantifiers": "As stated in criterion; no implicit universal expansion beyond profile/domain",
+      "modality": "Conditional support or bounded analytical consequence, not authorized action",
+      "vacuity_proxy_risk": "Test the stated objective and actually observed evidence; empty dependencies, circular source agreement, or an easier proxy can create vacuous PASS.",
+      "actual_evaluator_status": "NOT_EVALUATED for deployment or empirical receiver effectiveness",
+      "applicability": {
+        "trigger": "The task identifies, preserves or reproduces evidence whose subject depends on changing data, rules, interaction or allowed variability, including choosing a captured manifestation for that question.",
+        "nontrigger": "The artifact is fixed/static and the declared question concerns only that fixed content, with no generating-behavior, prior-state, interaction or dynamic-identity question. Record-identity or stewardship facets may still apply. Capturing a fixed output as a solution to an active dynamic-record inquiry is a lower-burden realization, not retroactive INAPPLICABLE.",
+        "status_rule": "Decide applicability for the declared task and facet before assessing sufficiency. An adequate low-burden realization may satisfy an applicable criterion when evidenced; it is not an absent trigger. Missing decisive evidence for an active criterion yields UNKNOWN; an unperformed evaluation remains NOT_EVALUATED. Demonstrable absence of the relevant trigger permits INAPPLICABLE only for that facet."
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "id": "PROFILE-AR-01",
+      "name": "Historical reconstruction",
+      "receiver": "Researcher interpreting what actors recorded/did/believed in a specified historical setting",
+      "task": "Reconstruct an event or administrative action; preserve content error as evidence when relevant",
+      "required_attributes": [
+        "ATTR-AR-01",
+        "ATTR-AR-02",
+        "ATTR-AR-03",
+        "ATTR-AR-05",
+        "ATTR-AR-06",
+        "ATTR-AR-10"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01",
+        "PRED-AR-02",
+        "PRED-AR-05"
+      ],
+      "nontrigger": "No historical reconstruction from records is being undertaken. Within an active historical task, an external-factual or present-authority facet can be untriggered only if no such claim is made; the used identity, authenticity and description facets are assessed separately.",
+      "invalidation": "Changed attribution, relation, contextual theory or disputed source",
+      "evidence_ceiling": "Historical/interpretive assessment; no new archive-user study",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "Use an adequately identified existing record and its relevant context to answer what was recorded; factual verification beyond that historical question is a separate facet.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    },
+    {
+      "id": "PROFILE-AR-02",
+      "name": "Current scoped evidence reuse",
+      "receiver": "Scientist or engineer judging whether an earlier record supports a specified present claim",
+      "task": "Recover result, conditions, meaning, contrary evidence and scope before relying on it",
+      "required_attributes": [
+        "ATTR-AR-07",
+        "ATTR-AR-11",
+        "ATTR-AR-12",
+        "ATTR-AR-13",
+        "ATTR-AR-15",
+        "ATTR-AR-18"
+      ],
+      "predicate_ids": [
+        "PRED-AR-03",
+        "PRED-AR-06",
+        "PRED-AR-08",
+        "PRED-AR-09"
+      ],
+      "nontrigger": "No earlier evidence is proposed for a present claim/use. If present reuse is assessed, a short reference and known matching scope remain an applicable case; absence of an operational-authority claim deactivates only that authority facet.",
+      "invalidation": "Changed task, instrument, units, environment, evidence or authority",
+      "evidence_ceiling": "Analytical scenario, not measured transfer productivity",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "When all required decisive conditions are known and match and the receiver understands the evidence, a short existing reference can suffice.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    },
+    {
+      "id": "PROFILE-AR-03",
+      "name": "Long-term information preservation",
+      "receiver": "Specified future community under a preservation objective",
+      "task": "Maintain meaning and required behavior across representation/dependency change",
+      "required_attributes": [
+        "ATTR-AR-04",
+        "ATTR-AR-11",
+        "ATTR-AR-12",
+        "ATTR-AR-13",
+        "ATTR-AR-14",
+        "ATTR-AR-16"
+      ],
+      "predicate_ids": [
+        "PRED-AR-06",
+        "PRED-AR-07",
+        "PRED-AR-10"
+      ],
+      "nontrigger": "No preservation objective or horizon is being assessed. Within an active preservation task, transformation fidelity is untriggered only if no transformation/fidelity claim exists; stewardship is untriggered only if no ongoing dependency exists within the declared horizon.",
+      "invalidation": "Community/dependency/objective/representation changes",
+      "evidence_ceiling": "OAIS normative model and examples; no certification",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "Existing formats, knowledge and representation resources can satisfy active understanding requirements without additional metadata; existing responsible custody can satisfy active stewardship requirements.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    },
+    {
+      "id": "PROFILE-AR-04",
+      "name": "Accountable discovery and description",
+      "receiver": "User finding records through descriptions and optional attributed alternate names/contexts",
+      "task": "Navigate records and distinguish descriptions from source assertions",
+      "required_attributes": [
+        "ATTR-AR-02",
+        "ATTR-AR-09",
+        "ATTR-AR-10",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01",
+        "PRED-AR-05",
+        "PRED-AR-11"
+      ],
+      "nontrigger": "No discovery/interpretation operation creates, assesses or relies on a descriptive assertion or contextual representation. Absence of a graph or of redescription alone does not deactivate accountability for descriptions actually used.",
+      "invalidation": "Corrected name, new source, community account or misleading generated assertion",
+      "evidence_ceiling": "Theoretical/normative mechanism; one bounded2026 perceived-quality study is not universal benefit",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "An adequately supported exact identifier/title and brief correction can satisfy the finding/description task without a knowledge graph.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    },
+    {
+      "id": "PROFILE-AR-05",
+      "name": "Selective appraisal and documentation",
+      "receiver": "Archivist/appraisal group under a collecting mandate",
+      "task": "Choose a defensible retention/documentation scope and expose omission/resource tradeoffs",
+      "required_attributes": [
+        "ATTR-AR-08",
+        "ATTR-AR-09",
+        "ATTR-AR-17",
+        "ATTR-AR-20"
+      ],
+      "predicate_ids": [
+        "PRED-AR-04",
+        "PRED-AR-11"
+      ],
+      "nontrigger": "No appraisal, selection, retention or documentation-scope judgment is being made or assessed. Lack of authority to execute disposal does not deactivate scientific assessment of a proposed appraisal rationale.",
+      "invalidation": "New mandate, evidence gap, subject concern, cost or plausible future use",
+      "evidence_ceiling": "Plural appraisal traditions; no globally optimal selection proof",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "An adequate existing collection can be reused, with only a material unique supplement or a concise selection rationale where the appraisal objective requires it.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    },
+    {
+      "id": "PROFILE-AR-06",
+      "name": "Dynamic records and distributed stewardship",
+      "receiver": "Archive/research user identifying a stable evidential subject in a changing system",
+      "task": "Locate controlled data/rules or captured manifestation, with explicit maintenance responsibility",
+      "required_attributes": [
+        "ATTR-AR-01",
+        "ATTR-AR-13",
+        "ATTR-AR-14",
+        "ATTR-AR-16",
+        "ATTR-AR-19"
+      ],
+      "predicate_ids": [
+        "PRED-AR-01",
+        "PRED-AR-10",
+        "PRED-AR-12"
+      ],
+      "nontrigger": "Assess components separately: the dynamic facet is untriggered for fixed content with no generating-behavior/state question; stewardship is untriggered only with no ongoing custody/access/maintenance dependency in the declared horizon. Any record-identity claim remains separately applicable.",
+      "invalidation": "Changed query semantics, data/rules, nondeterminism, custody/access or required behavior",
+      "evidence_ceiling": "InterPARES bounded variability model; no claim of universal recreation",
+      "evaluator_status": "NOT_EVALUATED for target use",
+      "missing_semantics": "Missing decisive evidence for an applicable facet yields UNKNOWN. INAPPLICABLE requires a demonstrated absent trigger for that facet. Correctly reporting an unknown or failure does not turn it into PASS; a nonperformed assessment remains NOT_EVALUATED.",
+      "adequate_low_burden_realization": "A controlled captured manifestation with sufficient context can answer a bounded question without preserving the entire live service; where used, its identity and ongoing access requirements still apply.",
+      "facet_evaluation_rule": "This profile groups task-sensitive facets; it does not assign one blanket status merely because one component is absent. Determine which listed predicates/ports the declared task requires. Mark an absent facet and its reason explicitly; do not invent evidence for it or count it as a successful trial."
+    }
+  ],
+  "status_interface_revision": "AR-STATUS-CLARIFICATION-01; evaluate compound properties/profile facets separately"
+}

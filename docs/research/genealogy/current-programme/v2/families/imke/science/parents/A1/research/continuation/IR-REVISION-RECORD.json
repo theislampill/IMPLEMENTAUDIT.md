@@ -1,0 +1,1064 @@
+{
+  "id": "A1-W02-IR-REVISION",
+  "date": "2026-12-06",
+  "role": "A1 scientific author continuation, not independent review",
+  "finding": "A1-F02",
+  "preservation": "Original v1 is immutable; exact altered old/new JSON values are retained below. Unaffected entries retain identity and content.",
+  "files": [
+    {
+      "file": "research/retrieval/properties.json",
+      "before_sha256": "91e88e9f763424c38439fa089a8a2c2c7e4ce9d575a4376383706ee7291da0f6",
+      "after_sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "changes": [
+        {
+          "pointer": "/8/assessment_modes",
+          "old_absent": true,
+          "new": {
+            "general": "Qualitative scope/coverage and justified stopping or abstention; may qualify the examined evidence for another claim.",
+            "quantitative_example": "Finite D/T/STOP comparison; its extra probability, utility and horizon premises apply only when that numerical conclusion is invoked."
+          }
+        },
+        {
+          "pointer": "/8/assumptions_dependencies",
+          "old": "Consequences and remaining leads can be assessed qualitatively; numeric value-of-information requires justified probabilities",
+          "new": "General qualitative branch: a stated question/task, identifiable examined scope and outstanding leads, an explicit stopping/constraint reason, and preserved residual uncertainty/reentry. This branch requires no probability model or D/T horizon. Optional quantitative branch: utility, uncertainty, outcome and cost assumptions are defensible or explicitly stipulated in common units. The baseline closed form assumes state-independent unresolved outcomes; the posterior-aware table also handles the examined state-dependent variant. Faithful/current resolution and a one-D/one-T horizon constrain that finite example only."
+        },
+        {
+          "pointer": "/8/benefit",
+          "old": "Economical inquiry with recoverable uncertainty",
+          "new": "A specific task-relative termination or continuation decision with recoverable uncertainty; measured net benefit is not established."
+        },
+        {
+          "pointer": "/8/cases/adverse",
+          "old": "Zero hits used to claim no adverse evidence exists.",
+          "new": "A source-access failure or unsupported point estimate is used to claim no further material evidence or a globally optimal STOP."
+        },
+        {
+          "pointer": "/8/cases/cheap",
+          "old": "Known record answers task; stop immediately.",
+          "new": "A known record settles the task; stop. If not, the explicit two-step table can equal a general planner."
+        },
+        {
+          "pointer": "/8/cases/positive",
+          "old": "No answer in declared archive; unresolved external source identified.",
+          "new": "The declared finite model can select STOP when maximum attainable information benefit is below all inquiry costs; the conclusion is model-relative."
+        },
+        {
+          "pointer": "/8/cheap_alternative",
+          "old": "One direct lookup or targeted missing-source acquisition",
+          "new": "Stop after an adequate known-source lookup; when a conditional extra inquiry matters, a handwritten two-step decision table is sufficient for the developed finite model."
+        },
+        {
+          "pointer": "/8/constructive_mechanism",
+          "old": "Maintain branch/coverage account and a task-relative stopping reason; use a bounded UNKNOWN when evidence cannot answer.",
+          "new": "Preserve task/coverage and residual uncertainty and give a proportionate qualitative sufficiency, constraint or bounded-unknown reason. Where a numerical action comparison is claimed, compare terminal task value with conditional information consequences and full cost under an explicitly declared model. Neither branch turns examined scope into exhaustive global coverage."
+        },
+        {
+          "pointer": "/8/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+            "research/continuation/inquiry/RESULTS.json",
+            "research/continuation/inquiry/receiving-results.json"
+          ]
+        },
+        {
+          "pointer": "/8/costs",
+          "old": "Review of leads and documentation; false precision in expected value avoided",
+          "new": "For real inquiry, source access, reading, interpretation, parameter acquisition and decision effort can matter. The finite fixture starts with supplied forecasts and charges only D/T costs plus any known prospective information-policy activation charge h; it does not model acquiring missing estimates before deciding whether to STOP. Real parameter-acquisition and decision effort remain unmeasured."
+        },
+        {
+          "pointer": "/8/criticism_contrary_evidence",
+          "old": "Berrypicking describes evolving search, not a universal stopping theorem; complete corpus enumeration sometimes permits stronger bounded negatives. Primary stopping studies use simulations grounded in human logs; fitted simple depth baselines are competitive, and descriptive fit is not a normative sufficiency rule.",
+          "new": "Berrypicking describes evolving search, not a universal stopping theorem; complete corpus enumeration sometimes permits stronger bounded negatives. Primary stopping studies use simulations grounded in human logs; fitted simple depth baselines are competitive, and descriptive fit is not a normative sufficiency rule. The developed two-step table matches exhaustive finite-policy comparison. Missing estimates can leave policy choice unresolved; certainty about stopping cannot be inferred from an arbitrary parameter point."
+        },
+        {
+          "pointer": "/8/evaluator_state",
+          "old": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+          "new": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED"
+        },
+        {
+          "pointer": "/8/evidence_strength",
+          "old": "Analytical open-world/finite-world distinction and proportionate design principle; optimal stopping policy not empirically established.",
+          "new": "Open-world/finite-world distinction plus exact finite action-choice derivation and competent cheap-equivalent decision table; no empirical optimal-stopping or native-benefit claim."
+        },
+        {
+          "pointer": "/8/evolved_statement",
+          "old": "Stop when the task is adequately answered at stated limits or further inquiry is not proportionate; preserve unresolved material questions, source gaps and reopening triggers, never equating failed search with global nonexistence. Distinguish abandoning a results page, stopping a query and ending the inquiry; observed human stopping behavior does not itself establish adequate scientific stopping.",
+          "new": "Stop when the task is adequately answered at stated limits, or further inquiry is not proportionate under an explicitly bounded assessment; preserve unresolved material questions, source gaps and reopening triggers. For the developed finite action model, compare STOP with direct reading and contingent resolving inquiry, and retain UNKNOWN when necessary estimates do not support a preference. Distinguish page, query and inquiry termination; neither observed human stopping nor model-relative STOP proves open-world absence."
+        },
+        {
+          "pointer": "/8/inputs",
+          "old": "Coverage, unanswered alternatives, costs, consequences",
+          "new": "Task alternatives and consequences; received evidence; covered/uncovered scope; available action and outcome model; cost/estimation basis; policy horizon and uncertainty bounds"
+        },
+        {
+          "pointer": "/8/open_questions",
+          "old": "How much residual uncertainty is tolerable for this task, and which next source could materially change it?",
+          "new": "For a real use, which outcome probabilities, consequences and costs are supported, and do their admitted ranges change the preferred policy?"
+        },
+        {
+          "pointer": "/8/outputs",
+          "old": "Answered/qualified/unknown disposition and reopen route",
+          "new": "Answered/qualified/unresolved disposition; chosen STOP or continuation when warranted; examined action domain, residual burden and reopen route"
+        },
+        {
+          "pointer": "/8/qualification",
+          "old": "Analytical open-world/finite-world distinction and proportionate design principle; optimal stopping policy not empirically established. Primary stopping-strategy methods and limitations inspected; no universal optimal policy inferred.",
+          "new": "The finite comparison establishes conditional action ordering over its declared policy class. It does not establish a universally optimal inquiry, exhaustive source coverage, the optimizer candidate domain, measured efficacy or required planning machinery."
+        },
+        {
+          "pointer": "/8/research_status",
+          "old": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+          "new": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE"
+        },
+        {
+          "pointer": "/8/source_ids/4",
+          "old_absent": true,
+          "new": "SRC-IR-28"
+        },
+        {
+          "pointer": "/8/source_ids/5",
+          "old_absent": true,
+          "new": "SRC-IR-29"
+        },
+        {
+          "pointer": "/9/applicability/nontrigger",
+          "old": "Task is settled by a cheap definitive lookup; no material alternative remains",
+          "new": "No inquiry/action-choice assessment is asserted and no material uncertainty remains. A direct read or justified STOP can be the adequate cheap choice in an active comparison; simplicity alone is not INAPPLICABLE."
+        },
+        {
+          "pointer": "/9/applicability/trigger",
+          "old": "At least one plausible unresolved alternative would change action, explanation or solution design",
+          "new": "At least one consequential unresolved alternative remains and available information actions or STOP must be compared."
+        },
+        {
+          "pointer": "/9/assumptions_dependencies",
+          "old": "Alternative is material, evidence can discriminate it and benefit can exceed inquiry/checking cost",
+          "new": "General qualitative configuration: the unresolved alternative is consequential, proposed evidence can discriminate it, its acquisition route and costs are stated, and an adequate cheap read/STOP is considered. The developed finite quantitative example adds one attempt of D and T, faithful/current resolved observations, fully resolving T and common-unit utilities/costs. State independence supports its simple closed form; the posterior-aware table handles the state-dependent null variant. Those example premises do not govern every qualitative inquiry."
+        },
+        {
+          "pointer": "/9/bearer",
+          "old": "Adaptive inquiry configuration",
+          "new": "Task-scoped adaptive inquiry decision and its evidence/outcome packet"
+        },
+        {
+          "pointer": "/9/benefit",
+          "old": "Constructive discovery of overlooked mechanisms and better solutions, alongside error detection",
+          "new": "Makes an actual conditional next-action decision and exposes when extra inquiry is unnecessary or unresolved. No measured economic superiority, autonomous term discovery or original general priority is asserted."
+        },
+        {
+          "pointer": "/9/cases/adverse",
+          "old": "Ritual adversarial queries add irrelevant novelty and delay clear answer.",
+          "new": "A state-independent failure calculation is transferred to state-dependent access failure, or source arrival is treated as accurate resolution."
+        },
+        {
+          "pointer": "/9/cases/cheap",
+          "old": "Open known adverse record directly.",
+          "new": "Raise T cost and D alone is preferred; nearly settled state uncertainty makes STOP preferable; missing forecasts leave UNKNOWN."
+        },
+        {
+          "pointer": "/9/cases/positive",
+          "old": "Search for failure under a specific condition reveals disabling fact and changes design question.",
+          "new": "D-first with T only after unresolved D beats T-first under the stated cost/resolution threshold; the cheap decision table obtains the same policy."
+        },
+        {
+          "pointer": "/9/cheap_alternative",
+          "old": "Read an identified dissent or decisive precondition directly",
+          "new": "Directly read the identified decisive source. When contingent continuation matters, use the three-entry decision table for STOP, T, and D followed by T only if unresolved and worthwhile; it exactly matches the full finite comparison under its assumptions."
+        },
+        {
+          "pointer": "/9/constructive_mechanism",
+          "old": "State competing explanations or solution conditions; formulate targeted adverse/surprising-evidence query; update evidence portfolio and stop when marginal inquiry no longer matters.",
+          "new": "Define terminal alternatives, information consequences and available actions; consider direct reading and STOP. Compare contingent policies using warranted or explicitly stipulated forecasts, charge modeled access/interpretation and known prospective activation costs, and carry a resolved condition or explicit unresolved outcome into the next branch. Missing forecasts and the cost of acquiring them remain a separate, unmodeled metainquiry rather than free model inputs."
+        },
+        {
+          "pointer": "/9/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+            "research/continuation/inquiry/RESULTS.json",
+            "research/continuation/inquiry/receiving-results.json"
+          ]
+        },
+        {
+          "pointer": "/9/costs",
+          "old": "Question formulation, access, assessment and maintenance costs; opportunities need not justify infrastructure",
+          "new": "Real formulation, locator recovery, access, reading, scope/currentness checks, interpretation, estimation, decision computation and maintenance remain relevant burdens. The finite comparison already has supplied forecasts; h is a known prospective preparation/activation cost incurred only when D/T begins, not a modeled cost of acquiring unknown forecasts. Real estimate-acquisition costs and efficacy are unmeasured."
+        },
+        {
+          "pointer": "/9/criticism_contrary_evidence",
+          "old": "Known active search/feedback/diversification ideas explain composition; no original novelty or inevitable gain established.",
+          "new": "A competent two-step table matches the full finite planner, so general planning infrastructure is unnecessary here. Ranking relevance does not supply action value; supplied vocabulary is not discovery; myopic comparison can miss contingent cost savings, while unsupported forecasts can invalidate the adaptive preference."
+        },
+        {
+          "pointer": "/9/evaluator_state",
+          "old": "NOT_EVALUATED_FOR_REAL_TASK_GAIN; see finite probe for executed instances",
+          "new": "EXECUTED_EXACT_CONDITIONAL_ACTION_COMPARISON_AND_SERIALIZED_RECEIVING_TRANSITIONS; real-task efficacy and parameter validity NOT_EVALUATED"
+        },
+        {
+          "pointer": "/9/evidence_strength",
+          "old": "Useful analytical configuration with finite constructive witness; discovery efficacy and net benefit remain hypotheses.",
+          "new": "Primary action-economics receiving and exact conditional policy comparison; one-step scoring can differ from contingent choice, but the strongest cheap table matches the finite planner. Real discovery and net benefit remain unmeasured."
+        },
+        {
+          "pointer": "/9/evolved_statement",
+          "old": "Choose a next inquiry that discriminates a consequential alternative or fills a material evidence gap; combine need revision, complementary selection, contextual applicability and stopping without presuming all components always necessary.",
+          "new": "Choose among material information actions by their conditional effect on a stated task decision, their dependencies, uncertainty and full acquisition/interpretation cost. In the developed finite case, compare direct reading, a targeted resolving inquiry, contingent continuation and STOP; a two-step table attains the same choices as full finite-policy evaluation. Preserve unresolved comparisons when the necessary estimates are unavailable."
+        },
+        {
+          "pointer": "/9/inputs",
+          "old": "Need, current portfolio, candidate alternatives, context and cost",
+          "new": "Need and current evidence; terminal alternatives/consequences; state uncertainty; source identity/version/locator; action outcome and cost models with provenance; available actions/horizon"
+        },
+        {
+          "pointer": "/9/open_questions",
+          "old": "Can candidate next questions be generated and judged with less cost than the error or opportunity they address?",
+          "new": "Are the task-specific outcome/cost/utility forecasts warranted, including state-dependent access failure and misinterpretation; does their acquisition cost exceed the attainable benefit?"
+        },
+        {
+          "pointer": "/9/outputs",
+          "old": "Discriminating question and potentially better justified solution",
+          "new": "A selected information action or contingent policy, justified STOP, or bounded unresolved policy set; received observation packet and reopen condition"
+        },
+        {
+          "pointer": "/9/qualification",
+          "old": "Useful analytical configuration with finite constructive witness; discovery efficacy and net benefit remain hypotheses.",
+          "new": "Retain the bounded constructive decision mechanism and the older qualitative inquiry configuration; reject universal optimum, planner necessity, measured benefits and original scientific novelty. Missing decisive forecasts can yield UNKNOWN rather than a fabricated choice."
+        },
+        {
+          "pointer": "/9/research_status",
+          "old": "EXAMINED_AND_DISPOSITIONED_WITH_STATED_EVIDENCE_LIMITS",
+          "new": "SUBSTANTIVELY_DEVELOPED_AFTER_A1_F02_WITH_BOUNDED_ANALYTICAL_EVIDENCE"
+        },
+        {
+          "pointer": "/9/source_ids/5",
+          "old_absent": true,
+          "new": "SRC-IR-28"
+        },
+        {
+          "pointer": "/9/source_ids/6",
+          "old_absent": true,
+          "new": "SRC-IR-29"
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/predicates.json",
+      "before_sha256": "a246f1fcbded24d6dd026da93a200e9de6aecf111ee51a8618b2f41fd27167f6",
+      "after_sha256": "9550816fce35e47a139b809100b26ccf76e75e46a9dc268c165d9e28c015f9a7",
+      "changes": [
+        {
+          "pointer": "/8/adverse_witness",
+          "old": "Consequential accessible contrary lead omitted or silence called absence",
+          "new": "Admitted parameter values cross the action threshold but one point estimate is presented as an established optimum."
+        },
+        {
+          "pointer": "/8/assessment_modes",
+          "old_absent": true,
+          "new": {
+            "general_qualitative": "Assess task answerability, examined scope, material residual burden, stopping/constraint reason and reentry; no numerical cost/probability model is compulsory.",
+            "optional_quantitative": "When a numerical preference is asserted, also assess its action/outcome/utility/cost model and declared horizon."
+          }
+        },
+        {
+          "pointer": "/8/claim",
+          "old": "Stopping preserves scope and unresolved burden and is proportionate to the task.",
+          "new": "Termination preserves scope and unresolved burden and has a supported task/cost reason; any optimality statement is confined to the declared action model and horizon."
+        },
+        {
+          "pointer": "/8/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+            "research/continuation/inquiry/RESULTS.json",
+            "research/continuation/inquiry/receiving-results.json"
+          ]
+        },
+        {
+          "pointer": "/8/cost",
+          "old": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+          "new": "Account for access, reading, verification and interpretation at the claimed scope. The finite comparison has already supplied forecasts; h is a known prospective information-policy activation charge, paid only if D/T starts. Acquiring unknown utility/outcome/cost estimates is a separate unmodeled and unmeasured metainquiry. No elapsed-time or native-cost measurement is inferred."
+        },
+        {
+          "pointer": "/8/current_evaluator_state",
+          "old": "DEFINED; only explicitly named finite probe instances EXECUTED",
+          "new": "DEFINED_AND_EXECUTED_FOR_EXACT_FINITE_CASES_AND_SERIALIZED_TRANSITIONS; empirical input validity and real-task efficacy NOT_EVALUATED"
+        },
+        {
+          "pointer": "/8/evaluation_dimensions",
+          "old_absent": true,
+          "new": {
+            "scope_and_uncertainty": "Reasoned task/evidence assessment",
+            "conditional_action_order": "Exact arithmetic for declared finite models",
+            "input_warrant": "Stipulated in the finite discriminator; independently required for real transfer",
+            "empirical_benefit": "NOT_EVALUATED"
+          }
+        },
+        {
+          "pointer": "/8/evaluator",
+          "old": "Assess material unexamined leads and value of next inquiry qualitatively or with justified estimates; no arbitrary paper quota.",
+          "new": "Assess evidence adequacy separately from conditional cost-optimality. A bounded unresolved termination can be warranted by explicit constraints without passing an unsupported optimal-policy claim."
+        },
+        {
+          "pointer": "/8/evidence_ceiling",
+          "old": "Reasoned stopping decision, not open-world absence theorem",
+          "new": "Scoped termination assessment and conditional finite-model comparison; no open-world absence theorem or automatic mathematical candidate-domain certificate."
+        },
+        {
+          "pointer": "/8/observation_evidence_map",
+          "old": "Assess material unexamined leads and value of next inquiry qualitatively or with justified estimates; no arbitrary paper quota.",
+          "new": "Inspect remaining material leads, task consequences and input provenance. Compare STOP with warranted direct/contingent actions in the finite model, or use a justified qualitative sufficiency/constraint assessment. Preserve uncertainty when action ranking cannot be established."
+        },
+        {
+          "pointer": "/8/outcomes/FAIL",
+          "old": "Consequential accessible contrary lead omitted or silence called absence",
+          "new": "A material available lead is silently omitted, residual uncertainty is suppressed, or a STOP/absence/optimality claim exceeds the evidence or declared model."
+        },
+        {
+          "pointer": "/8/outcomes/INAPPLICABLE",
+          "old": "Explicit antecedent does not hold",
+          "new": "No inquiry termination or stopping assessment is asserted."
+        },
+        {
+          "pointer": "/8/outcomes/NOT_EVALUATED",
+          "old": "Assessment not performed; no implied success",
+          "new": "Stopping assessment was not performed; no implied success."
+        },
+        {
+          "pointer": "/8/outcomes/PASS",
+          "old": "Task answered at stated limits or bounded unknown with reopening trigger",
+          "new": "Adequate answer or explicitly justified bounded unresolved termination, with scope, residual burden and reentry; any asserted finite-model action comparison is correct under its declared assumptions."
+        },
+        {
+          "pointer": "/8/outcomes/UNKNOWN",
+          "old": "Applicable but missing/contested decisive evidence prevents judgment",
+          "new": "The episode is applicable but evidence or necessary outcome/cost assumptions do not warrant the asserted stopping or comparative claim."
+        },
+        {
+          "pointer": "/8/positive_witness",
+          "old": "Task answered at stated limits or bounded unknown with reopening trigger",
+          "new": "The finite near-settled-state case selects STOP; a separate cheap adequate lookup can also justify stopping without a numerical model."
+        },
+        {
+          "pointer": "/8/signature",
+          "old": "StopJustified(episode,residual,cost,next_inquiry)",
+          "new": "StopJustified(episode,task,evidence,actions,outcome_model,cost,horizon,residual)"
+        },
+        {
+          "pointer": "/9/adverse_witness",
+          "old": "More searches generate only redundant confirmation or consume cost without material test",
+          "new": "A one-step score is called globally optimal despite a cheaper contingent policy, or the finite-policy result is transferred without its resolution and cost assumptions."
+        },
+        {
+          "pointer": "/9/applicability",
+          "old": "At least one consequential unresolved alternative remains",
+          "new": "A task-scoped choice among information actions and/or STOP is asserted while consequential uncertainty remains."
+        },
+        {
+          "pointer": "/9/claim",
+          "old": "Next inquiry is tied to a material unresolved alternative and plausibly changes the decision at proportionate cost.",
+          "new": "The selected action or contingent policy follows from its warranted information consequences and full cost at the declared scope; a missing decisive estimate produces unresolved comparison."
+        },
+        {
+          "pointer": "/9/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md",
+            "research/continuation/inquiry/RESULTS.json",
+            "research/continuation/inquiry/receiving-results.json"
+          ]
+        },
+        {
+          "pointer": "/9/cost",
+          "old": "Receipt and assessment effort is task-dependent; bounded arithmetic costs only measured in probe",
+          "new": "Account for access, reading, verification and interpretation at the claimed scope. The finite comparison has already supplied forecasts; h is a known prospective information-policy activation charge, paid only if D/T starts. Acquiring unknown utility/outcome/cost estimates is a separate unmodeled and unmeasured metainquiry. No elapsed-time or native-cost measurement is inferred."
+        },
+        {
+          "pointer": "/9/current_evaluator_state",
+          "old": "DEFINED; only explicitly named finite probe instances EXECUTED",
+          "new": "DEFINED_AND_EXECUTED_FOR_EXACT_FINITE_CASES_AND_SERIALIZED_TRANSITIONS; empirical input validity and real-task efficacy NOT_EVALUATED"
+        },
+        {
+          "pointer": "/9/evaluation_dimensions",
+          "old_absent": true,
+          "new": {
+            "scope_and_uncertainty": "Reasoned task/evidence assessment",
+            "conditional_action_order": "Exact arithmetic for declared finite models",
+            "input_warrant": "Stipulated in the finite discriminator; independently required for real transfer",
+            "empirical_benefit": "NOT_EVALUATED"
+          }
+        },
+        {
+          "pointer": "/9/evaluator",
+          "old": "Compare a specific counterevidence question, redundant search and cheapest direct lookup; evaluate discoveries separately from intervention claims.",
+          "new": "Use the explicit finite decision table or an equivalently correct bounded policy calculation. Test robustness over admitted assumptions, distinguish source locator from observed condition, and assess empirical input warrant separately from conditional arithmetic."
+        },
+        {
+          "pointer": "/9/evidence_ceiling",
+          "old": "Analytical decision support; no numeric information-gain optimum without defensible distribution",
+          "new": "A conditional policy ordering and honest uncertainty region, not autonomous discovery, universal optimum, calibrated forecasts, measured benefit or necessity of general planning."
+        },
+        {
+          "pointer": "/9/observation_evidence_map",
+          "old": "Compare a specific counterevidence question, redundant search and cheapest direct lookup; evaluate discoveries separately from intervention claims.",
+          "new": "Compare direct reading, targeted resolving inquiry, contingent continuation and STOP over the finite declared class; compare the result with the competent two-step table and one-step scoring. Record source/cost of each input and vary the resolution/cost/state assumption that changes choice."
+        },
+        {
+          "pointer": "/9/outcomes/FAIL",
+          "old": "More searches generate only redundant confirmation or consume cost without material test",
+          "new": "A claimed preference ignores a consequential available alternative/dependency, treats relevance as utility, suppresses preparation cost, or claims empirical/whole-session superiority from the finite calculation."
+        },
+        {
+          "pointer": "/9/outcomes/INAPPLICABLE",
+          "old": "Explicit antecedent does not hold",
+          "new": "No material uncertainty or action-choice claim activates this assessment."
+        },
+        {
+          "pointer": "/9/outcomes/NOT_EVALUATED",
+          "old": "Assessment not performed; no implied success",
+          "new": "No comparison was performed; a future comparison plan is not a completed action-choice assessment."
+        },
+        {
+          "pointer": "/9/outcomes/PASS",
+          "old": "Question targets decisive uncertainty and stopping condition",
+          "new": "The action/STOP choice or conditional policy is correct and scoped under supported or explicitly stipulated assumptions, with the direct-reading/table comparator and input costs disclosed."
+        },
+        {
+          "pointer": "/9/outcomes/UNKNOWN",
+          "old": "Applicable but missing/contested decisive evidence prevents judgment",
+          "new": "Necessary input warrant is absent or admitted assumptions favor different policies, so no asserted unqualified preference is established."
+        },
+        {
+          "pointer": "/9/positive_witness",
+          "old": "Question targets decisive uncertainty and stopping condition",
+          "new": "At the baseline stipulated model, D with conditional T improves over T-first; the inexpensive decision table matches exhaustive finite-policy evaluation."
+        },
+        {
+          "pointer": "/9/signature",
+          "old": "NextInquiryUseful(question,portfolio,alternatives,cost)",
+          "new": "InquiryActionChoice(task,evidence,actions,outcomes,costs,horizon,assumption_set)"
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/attributes.json",
+      "before_sha256": "face700c9d3e14ff1f459603cc254ef9568c37d247e2655c9fc8d96b994dbcfd",
+      "after_sha256": "1cf7a516459b5e727889cc94a87a620697dfec6e0e1b2b3765693ae521bf483a",
+      "changes": [
+        {
+          "pointer": "/8/measurement_or_extraction",
+          "old": "Judge with task-specific external criteria, not retrieval score alone",
+          "new": "Judge with task-specific criteria, not retrieval score alone; for action choice, retain resolved condition or explicit unresolved status with source/version and applicability. Predicted task utility remains separate from observed receiver success."
+        },
+        {
+          "pointer": "/9/meaning",
+          "old": "Costs of choosing a retrieval configuration across the relevant horizon",
+          "new": "Costs of information actions and decision preparation across the declared task horizon"
+        },
+        {
+          "pointer": "/9/measurement_or_extraction",
+          "old": "Record measured units separately from assumed qualitative costs",
+          "new": "Record origin, timing and uncertainty of each cost; cancel shared costs only if both methods incur them. Separate known prospective information-policy activation, costs already sunk and the unmodeled acquisition of missing forecasts. INQ-OVERHEAD supplies its forecasts before comparing D/T with STOP; it is not an estimate-acquisition experiment."
+        },
+        {
+          "pointer": "/9/type_domain",
+          "old": "record(setup,query,reading,checking,maintenance,error,recovery)",
+          "new": "record(setup,formulation,access,reading,checking,interpretation,estimation,decision,maintenance,error,recovery,basis)"
+        },
+        {
+          "pointer": "/9/uncertainty",
+          "old": "Tiny-probe operations not operational timing or lifecycle expense",
+          "new": "Tiny-probe operations and stipulated decision costs are not measured native latency or lifecycle expense; missing decisive costs may leave preference unresolved."
+        },
+        {
+          "pointer": "/9/units",
+          "old": "time, tokens, storage, queries, money only when actually measured",
+          "new": "Explicit measured units, supported estimates or separately labeled stipulated abstract common units; no silent conversion among time/tokens/money/task utility"
+        },
+        {
+          "pointer": "/11/measurement_or_extraction",
+          "old": "Material branch disposition and expected value of further inquiry, where defensibly estimated",
+          "new": "Material branch disposition plus supported qualitative sufficiency/cost reasoning or explicit conditional action comparison; an epistemic examination scope does not define an optimizer plan domain."
+        },
+        {
+          "pointer": "/11/type_domain",
+          "old": "record(answerability,coverage,unresolved,stop_reason,reopen_trigger)",
+          "new": "record(answerability,coverage,examined_action_domain,horizon,unresolved,stop_reason,comparison_scope,reopen_trigger)"
+        },
+        {
+          "pointer": "/11/uncertainty",
+          "old": "No finite open search proves global absence; no invented probabilities",
+          "new": "Open search does not prove global absence; uncertainty ranges crossing the action threshold leave the unqualified comparative claim UNKNOWN."
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/profiles.json",
+      "before_sha256": "47d75430b31722ebc957f014df085b9aaa57ba5b4bd1e543d620a41bf65d1af9",
+      "after_sha256": "170bd3e0cd1631cc10d506cc86caec13ac0f4c7affee3debaf6b5ff67091729f",
+      "changes": [
+        {
+          "pointer": "/4/adverse_witness",
+          "old": "Empty result converted to a negative scientific finding.",
+          "new": "Empty retrieval becomes global absence, or a parameter-contingent policy is presented as an unqualified optimum."
+        },
+        {
+          "pointer": "/4/assumptions",
+          "old": "Task tolerates a declared residual uncertainty or requests further inquiry.",
+          "new": "Task adequacy, constraints and residual uncertainty are stated. A numerical action comparison additionally declares its outcome, utility, cost and horizon assumptions; cheap qualitative sufficiency remains admissible."
+        },
+        {
+          "pointer": "/4/evidence_ceiling",
+          "old": "Honest termination decision; completeness only for a verified closed universe.",
+          "new": "Scoped termination; conditional optimality only over the declared finite policy class; exhaustive source coverage requires separate closed-universe evidence."
+        },
+        {
+          "pointer": "/4/positive_witness",
+          "old": "Bounded unknown with specific reopening event.",
+          "new": "Adequate direct lookup or finite-model STOP; bounded unresolved termination carries the exact unmet condition and reentry."
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/coverage.json",
+      "before_sha256": "fdae84fd5e6417ffb8d65fb911bf94b70466a9c71458ef01cb88ef7c013b4971",
+      "after_sha256": "10821a5b2f6762c261f7e2ce6a40435b1712b33033e2ade2a7ae1b5c6df982df",
+      "changes": [
+        {
+          "pointer": "/2/actual_search_routes/4",
+          "old_absent": true,
+          "new": "SEARCH-IR-13"
+        },
+        {
+          "pointer": "/2/actual_search_routes/5",
+          "old_absent": true,
+          "new": "SEARCH-IR-14"
+        },
+        {
+          "pointer": "/2/actual_search_routes/6",
+          "old_absent": true,
+          "new": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+        },
+        {
+          "pointer": "/2/actual_search_routes/7",
+          "old_absent": true,
+          "new": "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+        },
+        {
+          "pointer": "/2/finding",
+          "old": "Need evolution differs from fixed-need feedback; drift and supervision provenance bound constructive use. Dedicated author review prompted primary stopping-model inquiry; distinguish page/query/session levels, model fitting and normative sufficiency.",
+          "new": "Primary action-cost comparison received and extended to a bounded adaptive D/T/STOP construction. One-step scoring and contingent choice can differ; the competent two-step table equals full finite-policy comparison. Direct-only, STOP, T-first and unresolved cases are exposed by changed assumptions."
+        },
+        {
+          "pointer": "/2/remaining_burden",
+          "old": "Optimal next-query/stopping efficacy remains unmeasured; finite probe not actual discovery.",
+          "new": "Real utility, outcome/resolution and cost forecasts are not calibrated. Their acquisition is a separate unmodeled metainquiry; INQ-OVERHEAD only varies a known prospective information-policy activation charge with forecasts already supplied. No native efficacy, autonomous discovery, universal optimum or wider novelty claimed. Fuhr2008 and the2015 comparison remain access-limited and are not theorem premises."
+        },
+        {
+          "pointer": "/2/reopen_trigger",
+          "old": "Controlled task study or material new feedback mechanism changes cheapest adequate inquiry",
+          "new": "A real task requests efficacy or numerical preference; a source/condition/version, outcome-dependence, cost, policy horizon or material alternative changes the decision; an inaccessible theorem becomes a premise."
+        },
+        {
+          "pointer": "/2/source_ids/6",
+          "old_absent": true,
+          "new": "SRC-IR-28"
+        },
+        {
+          "pointer": "/2/source_ids/7",
+          "old_absent": true,
+          "new": "SRC-IR-29"
+        },
+        {
+          "pointer": "/2/status",
+          "old": "EXAMINED_AND_DISPOSITIONED",
+          "new": "SUBSTANTIVELY_DEVELOPED_AND_DISPOSITIONED_AFTER_A1_F02"
+        },
+        {
+          "pointer": "/2/stop_ground",
+          "old": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+          "new": "The commissioned action-choice mechanism, strong cheap alternative, decisive assumption change, exact bounded uncertainty and actual receiving transition are developed. A calibrated operational trial or recovery of an unused named theorem is not needed for these conditional conclusions."
+        },
+        {
+          "pointer": "/7/actual_search_routes/1",
+          "old_absent": true,
+          "new": "SEARCH-IR-13"
+        },
+        {
+          "pointer": "/7/actual_search_routes/2",
+          "old_absent": true,
+          "new": "SEARCH-IR-14"
+        },
+        {
+          "pointer": "/7/actual_search_routes/3",
+          "old_absent": true,
+          "new": "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+        },
+        {
+          "pointer": "/7/actual_search_routes/4",
+          "old_absent": true,
+          "new": "research/continuation/INQUIRY-DECISION-MECHANISM.md"
+        },
+        {
+          "pointer": "/7/finding",
+          "old": "Counterevidence/next inquiry configuration has useful discriminating purpose with cheap-path and adverse cases.",
+          "new": "Primary action-cost comparison received and extended to a bounded adaptive D/T/STOP construction. One-step scoring and contingent choice can differ; the competent two-step table equals full finite-policy comparison. Direct-only, STOP, T-first and unresolved cases are exposed by changed assumptions."
+        },
+        {
+          "pointer": "/7/remaining_burden",
+          "old": "Net discovery improvement and original scientific novelty not established; no native implementation recommendation.",
+          "new": "Real utility, outcome/resolution and cost forecasts are not calibrated. Their acquisition is a separate unmodeled metainquiry; INQ-OVERHEAD only varies a known prospective information-policy activation charge with forecasts already supplied. No native efficacy, autonomous discovery, universal optimum or wider novelty claimed. Fuhr2008 and the2015 comparison remain access-limited and are not theorem premises."
+        },
+        {
+          "pointer": "/7/reopen_trigger",
+          "old": "Evidence of lower-cost competing mechanism or actual task trial changes benefit claim",
+          "new": "A real task requests efficacy or numerical preference; a source/condition/version, outcome-dependence, cost, policy horizon or material alternative changes the decision; an inaccessible theorem becomes a premise."
+        },
+        {
+          "pointer": "/7/source_ids/5",
+          "old_absent": true,
+          "new": "SRC-IR-28"
+        },
+        {
+          "pointer": "/7/source_ids/6",
+          "old_absent": true,
+          "new": "SRC-IR-29"
+        },
+        {
+          "pointer": "/7/status",
+          "old": "EXAMINED_AND_DISPOSITIONED_AS_ANALYTICAL_HYPOTHESIS",
+          "new": "SUBSTANTIVELY_DEVELOPED_AND_DISPOSITIONED_AFTER_A1_F02"
+        },
+        {
+          "pointer": "/7/stop_ground",
+          "old": "Material mechanism, strongest received countercase and cheaper alternative dispositioned at stated scope; no paper-count stopping.",
+          "new": "The commissioned action-choice mechanism, strong cheap alternative, decisive assumption change, exact bounded uncertainty and actual receiving transition are developed. A calibrated operational trial or recovery of an unused named theorem is not needed for these conditional conclusions."
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/sources.json",
+      "before_sha256": "9b9ef2fa2890b4de56586568c0bcab19df6f8c1c9ee7e88f74f70787b1ede3ea",
+      "after_sha256": "70256826ffc9fd1f6d605c28e3ca5da5b2ab29d26654f958f5b834ea558c9d40",
+      "changes": [
+        {
+          "pointer": "/27",
+          "old_absent": true,
+          "new": {
+            "id": "SRC-IR-28",
+            "authors": "Leif Azzopardi; Guido Zuccon",
+            "title": "An Analysis of the Cost and Benefit of Search Interactions",
+            "date_version": "ICTIR 2016; repository PDF with proceedings DOI/front matter",
+            "url": "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+            "doi": "10.1145/2970398.2970412",
+            "access_date": "2026-12-06",
+            "access_status": "SELECTED_FULL_TEXT",
+            "inspected_sections": "Introduction/ancestry; complete §§3.2–3.3,4.3,5.1–5.3,6; selected surrounding passages; page7 screenshot checked equation16 typography. Not a complete-paper reading.",
+            "evidence_kind": "Primary theoretical action-cost models",
+            "claims_supported": "Conditional action comparison and explicit parameter burden; see INQUIRY-SOURCE-ANALYSIS.md.",
+            "limitations": "No IMKE parameter estimates or measured efficacy imported.",
+            "source_dependence": "Related search-economic line with shared authors; not independent empirical replication."
+          }
+        },
+        {
+          "pointer": "/28",
+          "old_absent": true,
+          "new": {
+            "id": "SRC-IR-29",
+            "authors": "Vu Tran; David Maxwell; Norbert Fuhr; Leif Azzopardi",
+            "title": "Personalised Search Time Prediction using Markov Chains",
+            "date_version": "ICTIR 2017 author manuscript; Glasgow repository deposit24 October2017, distinct from publisher version",
+            "url": "https://eprints.gla.ac.uk/149219/1/149219.pdf",
+            "doi": "10.1145/3121050.3121085",
+            "access_date": "2026-12-06",
+            "access_status": "SELECTED_FULL_TEXT",
+            "inspected_sections": "Abstract/introduction; model/data and §§3–6 including estimation, validation, limitations; no empirical reproduction or full bibliography receiving.",
+            "evidence_kind": "Primary estimation study",
+            "claims_supported": "Concrete estimation-data burden and transfer limits; not a current action policy.",
+            "limitations": "No task-benefit or action-specific forecasts for this inquiry.",
+            "source_dependence": "Shared search-economic ancestry and author overlap with SRC-IR-28."
+          }
+        },
+        {
+          "pointer": "/29",
+          "old_absent": true,
+          "new": {
+            "id": "SRC-IR-30",
+            "authors": "Norbert Fuhr",
+            "title": "A probability ranking principle for interactive information retrieval",
+            "date_version": "Information Retrieval11,251–265 (2008); discovered publication identity only",
+            "url": "https://doi.org/10.1007/s10791-008-9045-0",
+            "doi": "10.1007/s10791-008-9045-0",
+            "access_date": "2026-12-06",
+            "access_status": "DISCOVERED_PRIMARY_SEARCH_EXCERPT_FULL_TEXT_BLOCKED",
+            "inspected_sections": "Primary-paper indexed abstract/first-page excerpt; institutional PDF open failed.",
+            "evidence_kind": "Discovery lead only",
+            "claims_supported": "No theorem or proof used.",
+            "limitations": "Original full-text model/proof remains unreceived through attempted route.",
+            "source_dependence": "Named ancestry in received later works; not independent support for their theorem claims."
+          }
+        },
+        {
+          "pointer": "/30",
+          "old_absent": true,
+          "new": {
+            "id": "SRC-IR-31",
+            "authors": "Leif Azzopardi; Guido Zuccon",
+            "title": "An Analysis of Theories of Search and Search Behavior",
+            "date_version": "ICTIR2015,81–90; publisher/repository metadata and abstract only",
+            "url": "https://eprints.gla.ac.uk/110908/",
+            "doi": "10.1145/2808194.2809447",
+            "access_date": "2026-12-06",
+            "access_status": "ABSTRACT_AND_METADATA_ONLY",
+            "inspected_sections": "Publisher search result and complete Glasgow landing page; repository says full text not currently available.",
+            "evidence_kind": "Competing-theory discovery lead only",
+            "claims_supported": "No equivalence theorem imported.",
+            "limitations": "Full original models and conditions not received.",
+            "source_dependence": "Same authors as SRC-IR-28; not independent replication."
+          }
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/source-claim-map.json",
+      "before_sha256": "99a2f5f2898050d3c025ae6c67084a19038763936d0f21f9e3e6239339397dbd",
+      "after_sha256": "a175900692dc2a267ab9efe79f29c78a4597b60323d525e5862ca5fd5332742d",
+      "changes": [
+        {
+          "pointer": "/27",
+          "old_absent": true,
+          "new": {
+            "source_id": "SRC-IR-28",
+            "property_ids": [
+              "IR-09",
+              "IR-10"
+            ],
+            "support_scope": "Conditional action comparison and explicit parameter burden; see INQUIRY-SOURCE-ANALYSIS.md.",
+            "limit": "No IMKE parameter estimates or measured efficacy imported.",
+            "access_ceiling": "SELECTED_FULL_TEXT",
+            "metadata_only_not_premise": false
+          }
+        },
+        {
+          "pointer": "/28",
+          "old_absent": true,
+          "new": {
+            "source_id": "SRC-IR-29",
+            "property_ids": [
+              "IR-09",
+              "IR-10"
+            ],
+            "support_scope": "Concrete estimation-data burden and transfer limits; not a current action policy.",
+            "limit": "No task-benefit or action-specific forecasts for this inquiry.",
+            "access_ceiling": "SELECTED_FULL_TEXT",
+            "metadata_only_not_premise": false
+          }
+        },
+        {
+          "pointer": "/29",
+          "old_absent": true,
+          "new": {
+            "source_id": "SRC-IR-30",
+            "property_ids": [],
+            "support_scope": "No theorem or proof used.",
+            "limit": "Original full-text model/proof remains unreceived through attempted route.",
+            "access_ceiling": "DISCOVERED_PRIMARY_SEARCH_EXCERPT_FULL_TEXT_BLOCKED",
+            "metadata_only_not_premise": true
+          }
+        },
+        {
+          "pointer": "/30",
+          "old_absent": true,
+          "new": {
+            "source_id": "SRC-IR-31",
+            "property_ids": [],
+            "support_scope": "No equivalence theorem imported.",
+            "limit": "Full original models and conditions not received.",
+            "access_ceiling": "ABSTRACT_AND_METADATA_ONLY",
+            "metadata_only_not_premise": true
+          }
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/search-log.json",
+      "before_sha256": "a74c37b5747a396677a86f07b5d3dcf2f9625ea9ed1a66a489e4e810ac70c083",
+      "after_sha256": "fecdcf2b4075f8f46ea8e4048ca469b5bf942bc553a6257b959dd900186ef37b",
+      "changes": [
+        {
+          "pointer": "/12",
+          "old_absent": true,
+          "new": {
+            "id": "SEARCH-IR-13",
+            "date": "2026-12-06",
+            "engine": "direct primary-source opens and passage receiving",
+            "queries": [],
+            "urls": [
+              "https://strathprints.strath.ac.uk/58952/1/Azzopardi_Zuccon_ICTIR2016_An_analysis_of_the_cost_and_benefit_of_search_interactions.pdf",
+              "https://eprints.gla.ac.uk/149219/1/149219.pdf"
+            ],
+            "selection_rule": "D supplied directly relevant leads; receive load-bearing action models, assumptions, comparators and estimation limits.",
+            "result_disposition": "Selected original text received; exact passage requests and screenshot in research/continuation/INQUIRY-SEARCH-AND-ACCESS.json.",
+            "actual_access": "SRC-IR-28 and29 selected full text; original empirical observations not reproduced."
+          }
+        },
+        {
+          "pointer": "/13",
+          "old_absent": true,
+          "new": {
+            "id": "SEARCH-IR-14",
+            "date": "2026-12-06",
+            "engine": "system1",
+            "queries": [
+              "Fuhr 2008 probability ranking principle interactive information retrieval pdf uni duisburg",
+              "Azzopardi Zuccon 2015 analysis theories search behavior information foraging interactive probability ranking principle paper"
+            ],
+            "selection_rule": "Check strongest material rival/ancestry routes; no mandatory paper quota or reliance on an unread theorem.",
+            "result_disposition": "Fuhr institutional mirror open failed; 2015 Glasgow landing says no full text. Metadata/abstracts only, not theorem premises.",
+            "actual_access": "SRC-IR-30 and31; sufficient received action-comparison route retained through SRC-IR-28."
+          }
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/candidate-history.json",
+      "before_sha256": "dedf6d1b476ffcdf154efb9b2d4daf7ff760a1f97790d975aa44a0c25b25b336",
+      "after_sha256": "44e29f95534c5af77acd24a44dfb4e65aff050124ff01f2a5fcd16b9e7b307fa",
+      "changes": [
+        {
+          "pointer": "/15/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/15/disposition",
+          "old": "RETAINED_CONDITIONAL_HYPOTHESIS",
+          "new": "RETAINED_SCOPED_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED"
+        },
+        {
+          "pointer": "/15/examined_conjectures",
+          "old_absent": true,
+          "new": [
+            {
+              "statement": "One-step net benefit always chooses the best policy in the declared D/T class.",
+              "disposition": "REJECTED_BY_CONDITIONAL_COUNTEREXAMPLE",
+              "reason": "Trying D can avoid T cost on its resolving outcomes."
+            },
+            {
+              "statement": "A general finite planner is necessary to realize that benefit.",
+              "disposition": "REJECTED_IN_THIS_CLASS",
+              "reason": "The explicit two-step table obtains the same optimum."
+            },
+            {
+              "statement": "The same numerical choice is warranted without supported cost/outcome/utility inputs.",
+              "disposition": "REJECTED",
+              "reason": "Admitted inputs can favor different policies; unsupported transfer remains UNKNOWN."
+            }
+          ]
+        },
+        {
+          "pointer": "/15/history_reason",
+          "old": "Mechanism plausible and related established methods; net discovery benefit not measured.",
+          "new": "A1-F02 continuation develops an exact finite adaptive action comparison. A two-step cheap table matches full finite-policy evaluation; direct-only, T-first and STOP can be preferred, and parameter uncertainty can leave no uniform choice. The broader real-task benefit hypothesis remains unmeasured."
+        },
+        {
+          "pointer": "/15/relational_content",
+          "old": "Within-field composition may reveal more useful solutions; cheap lookup is an explicit competitor.",
+          "new": "IR-10 supplies a scoped action/contingent-policy choice and received outcome packet; IR-09 preserves examined scope and unresolved burden. General planning machinery and independent corroboration do not follow."
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/canonical-map.json",
+      "before_sha256": "4705c98eed5648f0eef6ee2f6d06420d24fce5e008de2dec6441253b294b3387",
+      "after_sha256": "909172c12938a675131efad5777c080267479cb1c627c3474287369926723fe4",
+      "changes": [
+        {
+          "pointer": "/mapping/15/disposition",
+          "old": "RETAINED_CONDITIONAL_HYPOTHESIS",
+          "new": "RETAINED_SCOPED_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED"
+        }
+      ]
+    },
+    {
+      "file": "research/retrieval/internal-composition.json",
+      "before_sha256": "f4c728b6de3824cc29eeff6276adcae380cdb389d51b7632795660e79b2af962",
+      "after_sha256": "a68495bca7fb2090228edac8b045202abe50961bd83407cb948b36899ecb58b0",
+      "changes": [
+        {
+          "pointer": "/configurations/0/addition",
+          "old": "Shows lower-complexity adequate retrieval without dense index, feedback or diversity.",
+          "new": "Retains the lower-complexity adequate route. The new decision comparison can select direct-only; where continuation is material a short decision table suffices without a general planner."
+        },
+        {
+          "pointer": "/configurations/3/addition",
+          "old": "Potentially discovers better solution conditions and not only catches errors.",
+          "new": "Makes an actual conditional next-action choice. A competent two-step table equals full finite-policy comparison; the adaptive choice can differ from one-step scoring."
+        },
+        {
+          "pointer": "/configurations/3/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/configurations/3/cost",
+          "old": "Generation, access, judgment and maintenance included; net benefit unknown.",
+          "new": "D/T action costs and a known prospective information-policy activation charge are explicit assumptions. The forecasts already exist at decision time. Real estimation/acquisition and decision effort remain unmeasured separate metainquiry burdens; fixture numbers are not native expense observations."
+        },
+        {
+          "pointer": "/configurations/3/countercase",
+          "old": "No discriminating source exists; unknown remains. Known adverse record makes query machinery unnecessary.",
+          "new": "Direct-only or STOP can be preferred. A locator is not a resolved observation; unsupported forecasts or state-dependent unresolved outcomes invalidate an unqualified transfer."
+        },
+        {
+          "pointer": "/configurations/3/mechanism",
+          "old": "A material competing explanation selects targeted query; adverse result changes portfolio and task interpretation; stop when no proportionate unresolved test remains.",
+          "new": "Compare direct source D, resolving inquiry T, contingent D→T and STOP under a declared task/outcome/cost model; consume a resolved condition or explicit unresolved outcome, then choose the next branch."
+        },
+        {
+          "pointer": "/configurations/3/status",
+          "old": "CONDITIONAL_CONSTRUCTIVE_HYPOTHESIS",
+          "new": "DEVELOPED_CONDITIONAL_ANALYTICAL_MECHANISM_EMPIRICAL_GAIN_UNRESOLVED"
+        },
+        {
+          "pointer": "/cross_constituent_interfaces/return_to_other_constituents",
+          "old": "Task-sensitive relevance, newly discovered sources, missed evidence and scope gaps identify what must be stored/received or reexamined; no storage/admission authority conferred.",
+          "new": "Task-sensitive relevance, newly discovered sources, missed evidence and scope gaps identify what must be stored/received or reexamined; no storage/admission authority conferred. IR-09 exports examined scope and unresolved burden, not a mathematical optimizer plan domain. IR-10 exports a condition/unresolved observation packet and scoped action choice; descriptions supply locators rather than independent corroboration or automatic state resolution."
+        },
+        {
+          "pointer": "/genealogy/11",
+          "old_absent": true,
+          "new": {
+            "id": "H-IR-12",
+            "from": "explicit search-action economics and estimation research",
+            "to": "bounded adaptive inquiry choice with a cheap decision-table equivalent",
+            "relation_type": "RECEIVED_MODEL_AND_ANALYTICAL_EXTENSION_NOT_ORIGINAL_PRIORITY",
+            "basis": [
+              "SRC-IR-28",
+              "SRC-IR-29"
+            ],
+            "claim": "A1 receives action-cost comparison and examines the information needed to apply it; its finite D/T/STOP construction is elementary decision analysis, not a new general theory or a transferred empirical benefit."
+          }
+        },
+        {
+          "pointer": "/typed_relations/17/activation",
+          "old": "Costs and unresolved consequences known enough",
+          "new": "A task-relative stopping comparison is asserted and required inputs are supplied or qualified."
+        },
+        {
+          "pointer": "/typed_relations/17/adverse_or_limit",
+          "old": "Numeric optimality not available without model.",
+          "new": "Relevance and human stopping frequency do not supply task utility. Unsupported input estimates leave the comparison UNKNOWN."
+        },
+        {
+          "pointer": "/typed_relations/17/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/typed_relations/17/contribution",
+          "old": "Task loss and justified outcome establish proportionate stopping.",
+          "new": "The task alternatives and consequence model determine the maximum benefit of further condition information; compare that with warranted action costs before selecting STOP."
+        },
+        {
+          "pointer": "/typed_relations/18/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/typed_relations/18/contribution",
+          "old": "Competing explanation suggests discriminating query.",
+          "new": "The action comparison can select a targeted resolving query or reject it in favor of a known-source read or STOP; any query vocabulary retains its origin and acquisition cost."
+        },
+        {
+          "pointer": "/typed_relations/19/adverse_or_limit",
+          "old": "No discovery efficacy established by supplied synonym.",
+          "new": "Supplied synonyms do not establish discovery efficacy. A source locator or improved query exposes a possible action; actual state resolution requires receiving and interpreting the identified source."
+        },
+        {
+          "pointer": "/typed_relations/19/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/typed_relations/22/activation",
+          "old": "Material uncertainty persists",
+          "new": "A finite or otherwise explicitly scoped action comparison has been performed."
+        },
+        {
+          "pointer": "/typed_relations/22/adverse_or_limit",
+          "old": "No all-mechanism requirement on cheap lookup.",
+          "new": "An optimal policy within a declared model does not prove source completeness or global absence."
+        },
+        {
+          "pointer": "/typed_relations/22/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/typed_relations/22/contribution",
+          "old": "Explicit unresolved alternatives define next source and stop/reopen conditions.",
+          "new": "The next-action comparison can select STOP, direct reading or contingent inquiry and exports its examined action domain, unresolved branch and reentry condition."
+        },
+        {
+          "pointer": "/typed_relations/23/activation",
+          "old": "Task can already be answered",
+          "new": "The task may already be adequately answered or remaining information value may be below action costs."
+        },
+        {
+          "pointer": "/typed_relations/23/adverse_or_limit",
+          "old": "More inquiry is not always better.",
+          "new": "An unresolved termination does not make the missing evidence irrelevant or establish an optimizer candidate domain."
+        },
+        {
+          "pointer": "/typed_relations/23/continuation_evidence",
+          "old_absent": true,
+          "new": [
+            "research/continuation/INQUIRY-DECISION-MECHANISM.md",
+            "research/continuation/INQUIRY-SOURCE-ANALYSIS.md"
+          ]
+        },
+        {
+          "pointer": "/typed_relations/23/contribution",
+          "old": "Counterevidence search must justify marginal cost.",
+          "new": "Residual uncertainty, stopping constraints and the remaining task value bound which further actions are worth comparing; in the finite model STOP is an explicit alternative."
+        }
+      ]
+    }
+  ],
+  "report_revision": {
+    "file": "research/retrieval/IR-REPORT.md",
+    "before_sha256": "94a5bd1b903d9b19042e503be3a42d3642c31ba1342646da2e8ec5e1b1b6d3fa",
+    "after_sha256": "97329b189a7567b83d3d0011e3ebb8a34b774ca00ab0fd354b5cae4894e55738",
+    "exact_old_new_lines": "research/continuation/IR-REPORT-REVISION.patch"
+  },
+  "fresh_consistency_correction": "research/continuation/IR-FRESH-CORRECTION-RECORD.json",
+  "receipt_recovery": {
+    "event": "A write encountered shared-workspace ENOSPC during refresh.",
+    "recovery": "Regenerated complete receipt from immutable v1 and current scientific files, validated JSON and hashes, then atomically replaced the truncated current receipt.",
+    "scientific_loss": "None; scientific files and pre-correction history were preserved."
+  }
+}

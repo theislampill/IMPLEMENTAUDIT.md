@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "checks": [
+    "properties identifiers unique",
+    "sources identifiers unique",
+    "attributes identifiers unique",
+    "predicates identifiers unique",
+    "profiles identifiers unique",
+    "property references resolve; assumptions, cheap controls and evaluation ceilings present",
+    "candidate history retains semantic content and canonical mappings",
+    "profile references resolve",
+    "all executed finite discriminator checks passed",
+    "negative-entailment and world truth components; preservation and disclosure components remain distinct",
+    "704 assigned directed cross-cells covered exactly once: current 686 material and 18 scoped negative",
+    "All 121 first-stage reconsiderations and the historical 20-negative state preserved; exactly two historical DIA-02 promotions with complete before/after contracts; other 702 contracts unchanged at that historical stage",
+    "cross-record inputs match their bound SHA-256 receipts",
+    "AR-02 receiving closure adds only two existing attribute links; reversing that field recovers prior properties; all 704 DB cross contracts unchanged at that historical stage",
+    "W01 exact before/after receipt validates 40 semantic blocks/46 directed contracts; W02 refreshes 64 endpoint directions in 60 blocks, with 4 overlapping directions: 106 affected directions stored in 96 blocks. Twelve optimizer cases, nine operator siblings, nine grouped optimizer members, sixteen reverse boundaries, statuses and two controls preserved",
+    "Current report, semantic records and DIA-02 disposition match the author correction receipts; current and historical censuses remain separate",
+    "W01 source-specific continuation and current report bind to the exact corrected originating cross record"
+  ],
+  "current_cross_census": {
+    "directed_cells": 704,
+    "material": 686,
+    "scoped_negative": 18,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "historical_first_reconsideration": {
+    "reviewed_cells": 121,
+    "promoted": 101,
+    "retained_negative": 20
+  },
+  "dia02_disposition": {
+    "promoted": 2,
+    "block_ids": [
+      "DBX-113-R01",
+      "DBX-163-R04"
+    ]
+  },
+  "w01_continuation": {
+    "semantic_changed_blocks": 40,
+    "semantic_changed_directed_cells": 46,
+    "w02_interface_blocks": 60,
+    "w02_interface_directions": 64,
+    "total_changed_blocks": 96,
+    "total_affected_directions": 106,
+    "status_changes": 0,
+    "required_cases": 12,
+    "operator_siblings": 9,
+    "grouped_optimizer_members": 9,
+    "reverse_boundaries": 16
+  },
+  "input_receipts": [
+    {
+      "path": "research/database/properties.json",
+      "sha256": "988f8f5972f2f9a1d1e6f8ad634876e9ec895a96e923a2bdc5425a35652afe67",
+      "received_scope": "Canonical statements, mechanisms, typed input/output ports and assumptions received; targeted applicability correction receipts received without repeating field inquiry."
+    },
+    {
+      "path": "research/retrieval/properties.json",
+      "sha256": "420879f4c4056fc7f0bec4574207eea569e736ac26bbfee690b55595432a22bf",
+      "received_scope": "Canonical statements, mechanisms, typed input/output ports and assumptions received; targeted applicability correction receipts received without repeating field inquiry. W01 receives the current IR-09/10 interface at the recorded hash: stopping disposition/coverage remains distinct from mathematical feasibility; economical action-choice additions do not supply optimizer metrics."
+    },
+    {
+      "path": "research/archives/PROPERTY-REGISTER.json",
+      "sha256": "bc6c3150403d515df99e86c1dd72da48c42509df3fadfaf674cdd8ed88bc80b4",
+      "received_scope": "Canonical statements, mechanisms, typed input/output ports and assumptions received; targeted applicability correction receipts received without repeating field inquiry. Targeted AR-02 attribute_ids closure received from DIA-03 frozen input: existing ATTR-AR-12 and ATTR-AR-13 added; reversal recovers the entire prior property register; scientific relation contracts unchanged.",
+      "closure_receipt": {
+        "path": "research/database/AR-02-INPUT-CLOSURE-RECEIPT.json",
+        "sha256": "5b09b3ee89a972aaadc9dfd0688ecfd8d56b8410615967a95113e567e9690d8b"
+      }
+    }
+  ],
+  "cross_record_sha256": "00a858918e7bfe9b22096ab86688a46c1ee6a69a5d82bb257874d94bbe68989d",
+  "evidence_ceiling": "Author record/semantic consistency and finite-coverage check only; not independent scientific acceptance or operational property evaluation."
+}

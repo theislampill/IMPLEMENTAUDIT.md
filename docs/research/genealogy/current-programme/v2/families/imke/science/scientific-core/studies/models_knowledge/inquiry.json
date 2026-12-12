@@ -1,0 +1,172 @@
+{
+  "role": "S author inquiry, not independent scientific acceptance",
+  "date_context": "2026-12-06 commission date; exact per-search wall-clock times not captured",
+  "initial_branch_map": "INITIAL-BRANCH-MAP.md written before detailed source receiving",
+  "questions": [
+    {
+      "question": "Does set-valued acceptable action yield the same unique coarsest representation as exact q?",
+      "disposition": "Resolved within finite one-decision semantics: no; inherited triangle plus new all-partition analysis and cover proof."
+    },
+    {
+      "question": "Can actual formal legality be consumed as task-optimal or uniformly nonworsening action?",
+      "disposition": "Resolved counterexample on actual A2 supplied move and+1/−3 deltas; separate legal-first optimum discriminator."
+    },
+    {
+      "question": "Can encoder use a state distinction it does not observe?",
+      "disposition": "No under r=f∘o; observation-class intersection is necessary."
+    },
+    {
+      "question": "Does a support cover prove economical, accessible or competent receiving?",
+      "disposition": "No; operation availability and total costs remain independent, actual-reader effects unmeasured."
+    },
+    {
+      "question": "Is the construction a new wider foundation?",
+      "disposition": "No such claim; direct primary action-abstraction and coding-cover antecedents received."
+    }
+  ],
+  "search_events": [
+    {
+      "order": 1,
+      "engine": "system2",
+      "queries": [
+        "zero error information theory action sets hypergraph entropy set cover decision sufficient statistic",
+        "state abstraction reinforcement learning optimal action preservation policy irrelevant abstraction Li Walsh Littman 2006"
+      ],
+      "purpose": "Find direct action-preservation and support-cover antecedents"
+    },
+    {
+      "order": 2,
+      "engine": "system1",
+      "queries": [
+        "\"set-valued\" \"zero-error\" \"source coding\"",
+        "\"optimal action\" \"set cover\" \"state abstraction\""
+      ],
+      "purpose": "Verify primary coverage and challenge a broad novelty reading"
+    },
+    {
+      "order": 3,
+      "operation": "primary open/find",
+      "sources": [
+        "https://thomasjwalsh.net/pub/aima06Towards.pdf",
+        "https://proceedings.mlr.press/v108/abel20a.html"
+      ],
+      "purpose": "Read common optimal-action criterion, planning/learning distinction and broader state-action route"
+    },
+    {
+      "order": 4,
+      "engine": "system2",
+      "queries": [
+        "zero error source coding distortion hypergraph covering sets action acceptable reproduction",
+        "minimum state abstraction policy abstraction set cover optimal actions"
+      ],
+      "purpose": "Focused additional cover/hypergraph prior-art challenge requested by root"
+    },
+    {
+      "order": 5,
+      "engine": "system1",
+      "queries": [
+        "\"Zero-error Source Coding with Maximum Distortion Criterion\" Tuncel 2002",
+        "\"Hypergraph-based Source Codes\" maximal distortion Basu 2022"
+      ],
+      "purpose": "Verify exact primary antecedents and versions"
+    },
+    {
+      "order": 6,
+      "operation": "primary open/find",
+      "sources": [
+        "https://scl.ece.ucsb.edu/sites/default/files/publications/d02_1_0.pdf",
+        "https://arxiv.org/abs/2204.02586",
+        "https://arxiv.org/html/2204.02586v2"
+      ],
+      "purpose": "Read scalar admissible-neighborhood/codebook correspondence and hypergraph functional-compression introduction"
+    }
+  ],
+  "sources": [
+    {
+      "id": "MK-SRC-01",
+      "title": "Li, Walsh and Littman2006, Towards a Unified Theory of State Abstraction for MDPs",
+      "url": "https://thomasjwalsh.net/pub/aima06Towards.pdf",
+      "access": "primary author-hosted full PDF available; §§3.2–3.4 and3.6 substantively received",
+      "used_for": "Common-action preservation ancestry and limit on inference to planning/learning in aggregate models",
+      "not_used_for": "A dynamic guarantee for the S one-decision support cover; no independent replication",
+      "effect_on_claim": "Reject broad new-foundation claim"
+    },
+    {
+      "id": "MK-SRC-02",
+      "title": "Abel et al2020, Value Preserving State-Action Abstractions",
+      "url": "https://proceedings.mlr.press/v108/abel20a.html",
+      "access": "primary abstract and metadata only",
+      "used_for": "Bounded related-work route",
+      "not_used_for": "Detailed theorem assumptions or any S premise",
+      "effect_on_claim": "Keep broader dynamic/state-action literature visible without importing guarantees"
+    },
+    {
+      "id": "MK-SRC-03",
+      "title": "Tuncel, Koulgi, Regunathan and Rose2002, Zero-error Source Coding with Maximum Distortion Criterion",
+      "url": "https://scl.ece.ucsb.edu/sites/default/files/publications/d02_1_0.pdf",
+      "access": "primary author-institution PDF; abstract, introduction and §2 through scalar/codebook formulation received",
+      "used_for": "Direct cover/codebook antecedent",
+      "not_used_for": "Omitted unequal-alphabet extension proofs, asymptotic rates or scalar-optimality theorem",
+      "effect_on_claim": "Support cover is known mathematical territory; no new information-theoretic foundation"
+    },
+    {
+      "id": "MK-SRC-04",
+      "title": "Basu, Seo and Varshney2022, Hypergraph-based Source Codes for Function Computation Under Maximal Distortion",
+      "url": "https://arxiv.org/html/2204.02586v2",
+      "access": "primary v2 28December2022 abstract/introduction and institutional bibliographic verification",
+      "used_for": "Hypergraph functional-compression ancestry",
+      "not_used_for": "Detailed side-information/distributed coding rates or optimality guarantees",
+      "effect_on_claim": "Broader prior art retained; no detailed equivalence or priority assertion"
+    }
+  ],
+  "adversarial_development": [
+    {
+      "event": "Initial same lead shared with parent",
+      "consequence": "Not independent corroboration."
+    },
+    {
+      "event": "Exact triangle discovered in received A3 terminal-review evidence",
+      "consequence": "Corrected ancestry; inherited discriminator explicitly separated from S extension."
+    },
+    {
+      "event": "Root challenged generic material receiving rows",
+      "consequence": "Explicitly selected concrete material members; generic evaluand/document/cost ports remain unresolved. Exact correction history retained."
+    }
+  ],
+  "new_executions": [
+    {
+      "script": "action_cover.py",
+      "evidence": "action-cover-results.json",
+      "purpose": "New bounded S theorem discriminator and actual A2-source receiving; not source-suite qualification",
+      "result": "343/343 partition/cover minima agree; triangle four feasible partitions/three maximal two-cell coarsenings; actual A2 common nonworsening empty; encoder/legality/receiver/missing-menu adverse cases retained"
+    },
+    {
+      "script": "build_accounting.py",
+      "evidence": [
+        "pair-accounting.json",
+        "blocks.json",
+        "contracts.json",
+        "a2-semantic-bindings.json",
+        "row-summary.json",
+        "quantitative-candidate-inputs.json"
+      ],
+      "purpose": "Expand explicitly authored dispositions and verify exact census structure; not scientific automation or an independent review"
+    }
+  ],
+  "stopping_reason": "The bounded proof/countercases and prior-art ceiling answer the current scientific claim. No external effectiveness, priority or dynamic-policy claim survives that would justify a broader campaign.",
+  "reentry": [
+    "Named concrete receiver requiring state discrimination or an action unavailable under the present profile",
+    "Unreceived legal/menu/interpretation/observation correspondence",
+    "Actual empirical outcome or lifecycle superiority claim",
+    "Dynamic continuation/planning claim",
+    "A stronger wider novelty claim requiring broader antecedent inspection"
+  ],
+  "resource_scope": "No provider-token, human-minute, owner-effort or field-performance savings measured. Stipulated costs and encoded sizes retain their own units. Direct finite tables remain adequate competitors.",
+  "focused_v2_receiving": {
+    "finding": "QF03",
+    "current_science": "corrections/qf03/REPORT.md",
+    "current_counts": "919 material /2,607 unresolved /154 bounded no-material",
+    "original_validation_scope": "Any preceding validation/output fields refer to their original v1 payload and are reusable only for unchanged evidence. Final v2 checks are outside the scientific core in verification/.",
+    "terminal_acceptance": false
+  }
+}

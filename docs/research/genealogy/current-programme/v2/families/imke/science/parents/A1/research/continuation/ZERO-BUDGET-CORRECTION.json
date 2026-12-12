@@ -1,0 +1,387 @@
+{
+  "record_id": "A1-W03-ZERO-BUDGET-CORRECTION",
+  "finding_ids": [
+    "A1-F03"
+  ],
+  "work_order": "IMKE-A1-Scientific-Continuation.md W03",
+  "record_date": "2026-12-06",
+  "role": "A1 coauthor correction and bounded verification; not an independent qualification judgment",
+  "status": "CORRECTED_AND_TARGETED_REPLAY_CONFIRMED",
+  "classification": "AUTHOR_CONSTRUCTED_FINITE_BOUNDARY_REPLAY",
+  "execution_scope": {
+    "cases": [
+      "exact received D zero_budget_first_applicable (k=0, scope=dry, first ranked item applicable)",
+      "original author fixture (k=2, scope=humid)"
+    ],
+    "program_versions_per_case": [
+      "before",
+      "after"
+    ],
+    "executions": 4,
+    "isolated_copies": true,
+    "expanded_benchmark": false,
+    "runtime_python": "3.12.16",
+    "network_or_native_implementation": false,
+    "execution_records": "continuation/zero-budget/execution-records.json"
+  },
+  "program": {
+    "before_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+    "after_sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6",
+    "operative_path": "probes/run_discriminators.py",
+    "diff_path": "continuation/zero-budget/instrument-change.diff",
+    "change": "Guard the refill scan with k > 0; derive the explanation from observed equality and order-sensitivity, with a specific k=0 statement."
+  },
+  "input_provenance": {
+    "author_k2_input_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+    "D_k2_input_sha256": "0bc95699129a24ecabf8336ee3dabbc7f8784d7d3d37952bed75d7be45a174f8",
+    "D_k0_input_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+    "author_k2_vs_D_k2_parsed_equal": true,
+    "author_k2_vs_D_k2_difference": "Whitespace formatting only; the report inputs_sha256 field therefore differs.",
+    "D_k2_vs_author_v1_output_changed_json_pointers": [
+      "/inputs_sha256"
+    ],
+    "author_k2_vs_D_k0_changed_input_json_pointers": [
+      "/retrieval/k",
+      "/retrieval/scope"
+    ],
+    "D_k0_before_replay_equals_received_observed_bytes": true,
+    "D_case_question_text": "The received natural-language question still says humid; the exact reproducer is retained unchanged and the selection predicate uses its explicit scope=dry field."
+  },
+  "observations": [
+    {
+      "case_id": "zero_budget_first_applicable",
+      "k": 0,
+      "scope": "dry",
+      "input_path": "continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+      "input_sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8",
+      "before_output_path": "continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+      "after_output_path": "continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+      "before_output_sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707",
+      "after_output_sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74",
+      "before_selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [],
+        "rank_filter_refill": [
+          "r1",
+          "r2"
+        ],
+        "refill_metadata_checks": 5,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [],
+        "adverse_evidence": [],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "after_selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [],
+        "rank_filter_refill": [],
+        "refill_metadata_checks": 0,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [],
+        "adverse_evidence": [],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [],
+        "relation": "zero budget: prefilter and refill both return []; no refill applicability checks; equality does not establish task sufficiency"
+      },
+      "changed_output_json_pointers": [
+        "/selection/rank_filter_refill",
+        "/selection/refill_metadata_checks",
+        "/selection/relation"
+      ],
+      "all_output_bytes_unchanged": false,
+      "all_nonselection_fields_unchanged": true
+    },
+    {
+      "case_id": "original_k2",
+      "k": 2,
+      "scope": "humid",
+      "input_path": "continuation/zero-budget/cases/original_k2/after/inputs.json",
+      "input_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "before_output_path": "continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+      "after_output_path": "continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+      "before_output_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "after_output_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "before_selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [
+          "r3",
+          "r4"
+        ],
+        "rank_filter_refill": [
+          "r3",
+          "r4"
+        ],
+        "refill_metadata_checks": 4,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [
+          "B"
+        ],
+        "adverse_evidence": [
+          "r3"
+        ],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [
+          {
+            "id": "r3",
+            "applicability": "UNKNOWN"
+          },
+          {
+            "id": "r4",
+            "applicability": "APPLICABLE"
+          }
+        ],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "after_selection": {
+        "rank_then_filter_no_refill": [],
+        "filter_then_rank": [
+          "r3",
+          "r4"
+        ],
+        "rank_filter_refill": [
+          "r3",
+          "r4"
+        ],
+        "refill_metadata_checks": 4,
+        "prefilter_metadata_checks": 5,
+        "constructive_candidate_methods": [
+          "B"
+        ],
+        "adverse_evidence": [
+          "r3"
+        ],
+        "cheap_direct": [
+          "r1"
+        ],
+        "unknown_retained": [
+          {
+            "id": "r3",
+            "applicability": "UNKNOWN"
+          },
+          {
+            "id": "r4",
+            "applicability": "APPLICABLE"
+          }
+        ],
+        "relation": "order-sensitive at k; refill restores the fixed-ranking answer"
+      },
+      "changed_output_json_pointers": [],
+      "all_output_bytes_unchanged": true,
+      "all_nonselection_fields_unchanged": true
+    }
+  ],
+  "mechanistic_reason": "The old loop checked len(refill)==k only after a possible append. In D's zero-budget case the first applicable record increased the size from 0 to 1 before the test, so the zero target was missed; the scan reached the end and retained r1/r2. The corrected guard skips the refill loop entirely for k=0, leaving the selected set empty and the refill applicability-check counter at zero. Other root-probe computations still execute.",
+  "mathematical_boundary": {
+    "domain": "finite candidate corpus C; one deterministic fixed ranking with scores independent of filtering; known Boolean applicability A; nonnegative integer k",
+    "unchanged_claim": "scan-with-refill(C,r,A,k) = take-k(filter-A(sort-r(C)))",
+    "zero_case": "Both ranked-selection results are the empty sequence; task sufficiency is not inherited from formal equality.",
+    "positive_case_reason": "The refill scan appends applicable records in the fixed order and stops after the kth such record or corpus exhaustion, exactly the order of filter then take-k.",
+    "unknown_applicability": "The separate UNKNOWN-retention variant is preserved. A known-Boolean selection equality is not a rule to discard unknown applicability.",
+    "empirical_boundary": "Only the original five-item k2 fixture and the exact D k0 variant were replayed. No general retrieval efficacy or cost superiority is measured."
+  },
+  "cost_and_control_boundary": {
+    "k0_refill_applicability_checks": 0,
+    "k0_prefilter_applicability_checks": 5,
+    "other_work": "Ranking, prefiltering, the separate direct-lookup control and the other existing probes still execute. Zero refill checks does not mean zero total cost.",
+    "cheap_direct": "The unchanged direct-lookup control returns r1 for its different dry known-item question; it is not governed by the ranked-selection budget and does not establish task sufficiency for k=0.",
+    "k2": "Four refill applicability checks versus five prefilter checks survives exactly; neither counter is elapsed time or total upkeep."
+  },
+  "preservation": {
+    "original_v1_files": [
+      {
+        "original_v1_path": "scientific-core/research/probes/run_discriminators.py",
+        "retained_path": "continuation/zero-budget/author-v1/run_discriminators.py",
+        "original_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+        "retained_sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264",
+        "bytes_equal": true
+      },
+      {
+        "original_v1_path": "scientific-core/research/probes/inputs.json",
+        "retained_path": "continuation/zero-budget/author-v1/inputs.json",
+        "original_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "retained_sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+        "bytes_equal": true
+      },
+      {
+        "original_v1_path": "scientific-core/research/probes/RESULTS.json",
+        "retained_path": "continuation/zero-budget/author-v1/RESULTS.json",
+        "original_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "retained_sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+        "bytes_equal": true
+      }
+    ],
+    "main_input_bytes_preserved": true,
+    "main_RESULTS_bytes_preserved": true,
+    "corrected_k2_output_equals_original_all_bytes": true,
+    "historical_bad_code_is_evidence": "Files under author-v1, review-received and cases/*/before deliberately retain the old defect; only probes/run_discriminators.py and the after case copies are corrected."
+  },
+  "downstream_required_propagation": [
+    {
+      "target": "probes/METHOD-AND-FINDINGS.md / Root selection case: CI-01",
+      "change": "Record A1-F03, the exact k0 adverse replay and corrected equality; keep original k2 observations, formal-equality/task-sufficiency separation and metadata-only cost ceiling."
+    },
+    {
+      "target": "integration/COMPOSITE-CLAIMS.json / CI-01, PRED-CI-01 and PROFILE-CI-01; generated CANONICAL-CLAIMS.json and SEMANTICS-INDEX.json",
+      "change": "Retain the nonnegative-integer mathematical boundary; add zero-budget evidence and instrument correction to evidence/observation mapping, distinguish original k2 witness from k0 boundary, and propagate copied records consistently."
+    },
+    {
+      "target": "CI-01 source, configuration and case evidence records; internal synthesis; public edition; documentation intake; operative intake",
+      "change": "Point dependent claims to this correction and exact retained evidence. State that k0 gives formal empty-set equality with no substantive sufficiency claim; preserve original positive and adverse findings and lack of implementation authorization."
+    },
+    {
+      "target": "author/public correspondence, manifests and final finding disposition",
+      "change": "Carry corrected source and evidence into the complete successor; preserve v1 and D challenge history; record hashes as identity evidence only and disposition A1-F03 as a bounded instrument correction subject to the required independent review."
+    }
+  ],
+  "limitations": [
+    "No expanded benchmark or new disciplinary investigation.",
+    "No population, performance, task-success, external-truth or deployment claim from this correction.",
+    "The mathematical argument is conditional and distinct from the two finite replay observations.",
+    "No independent final-science review is represented by this coauthor receipt."
+  ],
+  "artifact_identity": [
+    {
+      "path_relative_to_research": "continuation/zero-budget/author-v1/RESULTS.json",
+      "bytes": 8773,
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/author-v1/inputs.json",
+      "bytes": 2941,
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/author-v1/run_discriminators.py",
+      "bytes": 7560,
+      "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/after/RESULTS.json",
+      "bytes": 8773,
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/after/inputs.json",
+      "bytes": 2941,
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/after/run_discriminators.py",
+      "bytes": 8195,
+      "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/before/RESULTS.json",
+      "bytes": 8773,
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/before/inputs.json",
+      "bytes": 2941,
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/original_k2/before/run_discriminators.py",
+      "bytes": 7560,
+      "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/after/RESULTS.json",
+      "bytes": 8599,
+      "sha256": "cf7fbb08786c93ddd8fcbb01157cedddc9fabc5795a014269d813bcfb9264b74"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/after/inputs.json",
+      "bytes": 4119,
+      "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/after/run_discriminators.py",
+      "bytes": 8195,
+      "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/before/RESULTS.json",
+      "bytes": 8563,
+      "sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/before/inputs.json",
+      "bytes": 4119,
+      "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/cases/zero_budget_first_applicable/before/run_discriminators.py",
+      "bytes": 7560,
+      "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/execution-records.json",
+      "bytes": 3379,
+      "sha256": "e7a9254a7eee6afd4a5c3cebb7c71f50a1d0aa4cd9c5190e663bdd941e2cb77b"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/instrument-change.diff",
+      "bytes": 2424,
+      "sha256": "a26fb3f814090b2fb282dd5a02b1dc2c0804849159ab90dfc86cef141b32908e"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/frozen_fixture/inputs.json",
+      "bytes": 4121,
+      "sha256": "0bc95699129a24ecabf8336ee3dabbc7f8784d7d3d37952bed75d7be45a174f8"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/frozen_fixture/observed.json",
+      "bytes": 8773,
+      "sha256": "b0dbbf358a745444800edc4e7d31a94388ccc7f5d0b730f8c89bacdbdd4df6bf"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/frozen_fixture/run_discriminators.py",
+      "bytes": 7560,
+      "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/selection-summary.json",
+      "bytes": 1337,
+      "sha256": "5fb2c94515c6e87103008bf859899a12c63dd4faf5f1896d293406655baa1fe1"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/zero_budget_first_applicable/inputs.json",
+      "bytes": 4119,
+      "sha256": "e8a5383de8d828ce0b76281d08905bea7b2b2217c001e64c183a8ba22b092da8"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/zero_budget_first_applicable/observed.json",
+      "bytes": 8563,
+      "sha256": "c79a5da3e159410b8b4ff2ac0a34c9ba6c48c18b23e3494eb7492827eb372707"
+    },
+    {
+      "path_relative_to_research": "continuation/zero-budget/review-received/zero_budget_first_applicable/run_discriminators.py",
+      "bytes": 7560,
+      "sha256": "49c8274c3f6f71d263942f9e72a89debd72a09bff93bbc358ae3048aa3d2b264"
+    },
+    {
+      "path_relative_to_research": "probes/run_discriminators.py",
+      "bytes": 8195,
+      "sha256": "ae34622cd32e1d452789aac317e3ef9f9d10a539c83a0764338e0919bdab32f6"
+    },
+    {
+      "path_relative_to_research": "probes/inputs.json",
+      "bytes": 2941,
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6"
+    },
+    {
+      "path_relative_to_research": "probes/RESULTS.json",
+      "bytes": 8773,
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423"
+    }
+  ]
+}

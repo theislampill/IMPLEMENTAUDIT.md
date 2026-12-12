@@ -1,0 +1,227 @@
+{
+  "groups": {
+    "FCA-standard-definitions": [
+      "SRC-FCA-01"
+    ],
+    "FCA-incomplete-exploration": [
+      "SRC-FCA-02"
+    ],
+    "FCA-incomplete-possibility": [
+      "SRC-FCA-03"
+    ],
+    "FCA-scaling": [
+      "SRC-FCA-04"
+    ],
+    "FCA-stability": [
+      "SRC-FCA-05"
+    ],
+    "FCA-iceberg": [
+      "SRC-FCA-06"
+    ],
+    "FCA-RCA-AOC": [
+      "SRC-FCA-07"
+    ],
+    "FCA-ONT-known-integration": [
+      "SRC-FCA-08",
+      "SRC-FCA-10"
+    ],
+    "FCA-graded": [
+      "SRC-FCA-09"
+    ],
+    "ONT-knowledge-sharing": [
+      "SRC-ONT-01"
+    ],
+    "ONT-conceptualization-debate": [
+      "SRC-ONT-02"
+    ],
+    "W3C-OWL2": [
+      "SRC-ONT-03",
+      "SRC-ONT-04"
+    ],
+    "W3C-SHACL": [
+      "SRC-ONT-05",
+      "SRC-ONT-06"
+    ],
+    "ONT-competency-method": [
+      "SRC-ONT-07"
+    ],
+    "ONT-OntoClean": [
+      "SRC-ONT-08"
+    ],
+    "ONT-modular-reuse": [
+      "SRC-ONT-09",
+      "SRC-ONT-14"
+    ],
+    "OAEI-biomedical-repair": [
+      "SRC-ONT-10"
+    ],
+    "ONT-evolution": [
+      "SRC-ONT-11"
+    ],
+    "LLMs4OL-programme": [
+      "SRC-ONT-12",
+      "SRC-ONT-13"
+    ],
+    "Schmidt-MDE-2006": [
+      "SRC-MDE-01"
+    ],
+    "Foster-lenses": [
+      "SRC-MDE-02"
+    ],
+    "Stevens-bx; cites Foster-lenses": [
+      "SRC-MDE-03"
+    ],
+    "OMG-QVT-1.3": [
+      "SRC-MDE-04"
+    ],
+    "OMG-MOF-2.5.1": [
+      "SRC-MDE-05"
+    ],
+    "Kuehne-Hesse-debate": [
+      "SRC-MDE-06",
+      "SRC-MDE-07"
+    ],
+    "COPE-2009": [
+      "SRC-MDE-08"
+    ],
+    "Hutchinson-Whittle-Rouncefield-MDE-practice": [
+      "SRC-MDE-09"
+    ],
+    "Tinnes-RaMc": [
+      "SRC-MDE-10"
+    ],
+    "Zhang-grammar-adaptation-2026": [
+      "SRC-MDE-11"
+    ],
+    "Adam-Micskei-transform-validation": [
+      "SRC-MDE-12"
+    ],
+    "EPS-algebraic-1973": [
+      "SRC-GTS-01"
+    ],
+    "Habel-Mueller-Plump-DPO": [
+      "SRC-GTS-02"
+    ],
+    "Campbell-Plump-garbage; conference/preprint/final same study": [
+      "SRC-GTS-03"
+    ],
+    "Lambers-Ehrig-Orejas-NAC": [
+      "SRC-GTS-04"
+    ],
+    "Habel-Pennemann-nested": [
+      "SRC-GTS-05"
+    ],
+    "Loewe-SPO": [
+      "SRC-GTS-06",
+      "SRC-GTS-07"
+    ],
+    "Fritsche-repair-ranking; preprint/final same study": [
+      "SRC-GTS-08"
+    ],
+    "Schuerr-TGG-origins": [
+      "SRC-GTS-09"
+    ],
+    "Hermann-TGG-sync; extended/conference same work; related to Stevens and graph algebra": [
+      "SRC-GTS-10"
+    ],
+    "DIA-Reiter-foundation": [
+      "SRC-DIA-01"
+    ],
+    "DIA-GDE-and-corrected-version": [
+      "SRC-DIA-02"
+    ],
+    "DIA-Reiter-algorithm-correction": [
+      "SRC-DIA-03"
+    ],
+    "DIA-general-diagnosis-characterization": [
+      "SRC-DIA-04"
+    ],
+    "DIA-Poole-normality": [
+      "SRC-DIA-05"
+    ],
+    "DIA-Console-incomplete-model-lineage": [
+      "SRC-DIA-06",
+      "SRC-DIA-07"
+    ],
+    "DIA-Cazes-Kalech-uncertain-observations": [
+      "SRC-DIA-08",
+      "SRC-DIA-19"
+    ],
+    "DIA-Rodler-memory-journal-preprint-reprint": [
+      "SRC-DIA-09",
+      "SRC-DIA-10"
+    ],
+    "DIA-Rodler-sequential-2017-2023": [
+      "SRC-DIA-11",
+      "SRC-DIA-12",
+      "SRC-DIA-20"
+    ],
+    "DIA-Rodler-singleton-query-lineage": [
+      "SRC-DIA-13"
+    ],
+    "DIA-deKleer-intermittent": [
+      "SRC-DIA-14"
+    ],
+    "DIA-Pill-deKleer-evaluation": [
+      "SRC-DIA-15"
+    ],
+    "DIA-Jung-Westny-ensemble-residual": [
+      "SRC-DIA-16"
+    ],
+    "DIA-Genesereth-antecedent": [
+      "SRC-DIA-17"
+    ],
+    "DIA-Davis-antecedent": [
+      "SRC-DIA-18"
+    ],
+    "Ouyang-Huang-Chi-Zhang-Zhao IEEE2026; related low-cost-identification letter discovered, relation not verified from full IEEE text": [
+      "SRC-DIA-S01"
+    ],
+    "Tai-Ouyang-Li-Zhou-Zhang DKIPNO; shared authors/institution with SRC-DIA-S03, not independent replication": [
+      "SRC-DIA-S02"
+    ],
+    "Tai-Ouyang-Zhang2025; extends cited Discret2Di rather than independent replication; author/institution overlap with SRC-DIA-S02": [
+      "SRC-DIA-S03"
+    ],
+    "Provan-hybrid-abstraction-2009": [
+      "SRC-CMP-01"
+    ],
+    "Baldan-Chatain-Haar-Konig-2008-2010": [
+      "SRC-CMP-02"
+    ],
+    "ontology-debugging-Shchekotykhin-Rodler-2010-2014": [
+      "SRC-CMP-03"
+    ],
+    "DICE-Schlobach-Cornet-2003": [
+      "SRC-CMP-04"
+    ],
+    "Elimelech-Stern-Kalech-2018": [
+      "SRC-CMP-05"
+    ],
+    "Chittaro-Ranon-hierarchical-2001-2004": [
+      "SRC-CMP-06"
+    ],
+    "SPR-EPLT-C0003": [
+      "SRC-PREV-01"
+    ],
+    "SPR-ESI-RT10": [
+      "SRC-PREV-02"
+    ],
+    "FCA-basis-closure-algorithm": [
+      "SRC-FCA-11"
+    ]
+  },
+  "shared_authoring": "Root and continuation contributors are A2 coauthors, not independent terminal reviewers. Finite examples are authored calculations; separate conversations and repeated extraction do not make independent empirical evidence.",
+  "external_source_overlap": "Publication variants and shared authors/benchmarks remain dependent. The complete received D packet is preserved as review evidence, not an additional empirical replication of the cited science.",
+  "receiver_rule": "Do not multiply records or representations into confidence. Receive every exact source-access ceiling and actual independent premise.",
+  "convergence_receiving": {
+    "subject_id": "IMKE-A2-AUTHOR-20261206-v3",
+    "actual_dependence": "The new receiving calculations reuse the preserved v2 observations, model laws and source outputs. They do not independently corroborate those premises.",
+    "examples": [
+      "Strong H and its factorization share the buffer law and stipulated observation.",
+      "The closure evaluator and changed-context decoder share the original incidence and supplied added row.",
+      "A graph composite calculation reuses the declared rule/step table."
+    ],
+    "independent_functions": "Both existing review functions remain separate from the authors; their affected judgments must bind the same final core."
+  }
+}

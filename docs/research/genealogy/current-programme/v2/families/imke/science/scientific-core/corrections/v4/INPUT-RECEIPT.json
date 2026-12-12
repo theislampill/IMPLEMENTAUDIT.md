@@ -1,0 +1,39 @@
+{
+  "schema": "IMKE-S-v4-focused-input-receiving",
+  "subject": "IMKE-S-AUTHOR-20261207-v4",
+  "finding": "IMKE-S-V3-QF01-R",
+  "baseline_subject": "IMKE-S-AUTHOR-20261207-v3",
+  "baseline_freeze": "IMKE-S-AUTHOR-20261207-v3-1d8f5c7d87ef",
+  "private_core_manifest_sha256": "1d8f5c7d87efd85a3a3f5127c949309746ccef334e755d4a42e25ea1a7df5627",
+  "public_core_manifest_sha256": "36352f58387beb08ae299619308e617558ba2123bed49d02f65e65a520718162",
+  "archives": [
+    {
+      "path": "dependencies/IMKE-S-Author-Package-20261207-v3.zip",
+      "sha256": "6908e6bae4ddf98beef5a4866736c2956f7663f764ef3033bc8ac5bb3470c3ab",
+      "bytes": 214186710
+    },
+    {
+      "path": "dependencies/IMKE-S-v3-Qualification-Evidence.zip",
+      "sha256": "33b2f5720aadb6a1f994a65387b0d392b8e19bcec4222f8258c8715044996f3e",
+      "bytes": 3193050
+    }
+  ],
+  "first_judgment": {
+    "path": "qualification-s-v3/first/FIRST-FUNCTION-JUDGMENT.md",
+    "sha256": "4ef3ed56d2672a432dea0cecd8a21ab2f65738519e45d1dfda251d16a25e1b80",
+    "verdict": "REVISE_ONE_BOUNDED_RECEIVING_CAUSE"
+  },
+  "second_judgment": {
+    "path": "qualification-s-v3/adversary/IMKE-S-v3-Adversarial-Scientific-Judgment.md",
+    "sha256": "e673e1d8410600aa688b6793b8be2ffc5d34e4dbc1491ac6c10a9df2b171ea24",
+    "verdict": "REVISE_SAME_CAUSE_AFTER_FULL_FIRST_RECEIVING"
+  },
+  "focused_order_sha256": "28277d130bd430a841846a19c035749ff3b3db5bc0bb09ba6c134154ca466109",
+  "source_result_predecessor_sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+  "independence": "Both existing terminal contexts and their original maps/exposure histories remain in the exact qualification packet. Author-support and preparation criticism do not replace either function.",
+  "input_mismatches": [],
+  "new_experiment_or_population_reassessment_authorized_or_needed": false,
+  "qualification_inventory_payloads_verified": 257,
+  "qualified_v3_handback_attachment_matches": true,
+  "reading_scope": "Full focused order and both actual v3 terminal reports; targeted complete DB05/GTS03 native bodies, GTS03 currentness and extension operations, current contradictory receiving paths, affected propagation passages and public/source-restoration helpers. Existing accepted source-access and scientific ceilings are inherited, not newly claimed as full-paper reading."
+}

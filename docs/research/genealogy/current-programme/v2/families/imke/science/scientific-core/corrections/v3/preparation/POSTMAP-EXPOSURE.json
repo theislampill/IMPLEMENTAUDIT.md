@@ -1,0 +1,1166 @@
+{
+  "role": "NONAUTHOR_PREPARATION_CRITIC_NOT_TERMINAL_FUNCTION",
+  "first_v3_author_exposure_at_utc": "2026-12-07T06:55:24.226053+00:00",
+  "frozen_map_sha256": "86e6a0c3f5882c798a706f282db954fb7b84df1ee0ef3b6bac87d1a330b4ab92",
+  "parent_message_exposure": "Parent supplied current v3 draft paths and proposed causal extension: native H/pi/q bindings at DB04; pi→q fidelity at AR07; decoder/collision at AR06/CI02; no relationship statuses in root finite-port instrument; source-specific roles/independent premises and CMP05 numeric attribution boundaries stated.",
+  "reads": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/REPORT.md",
+      "sha256": "059df7a1fd019c5af8ccf5f0a10b7f444a1d62b305bb1d22c86602268f8bcde5",
+      "read_at_utc": "2026-12-07T06:55:24.226645+00:00",
+      "scope": "entire text"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/directional-deltas.json",
+      "sha256": "96a5df7fe9dc9fef8f6a96ad7b42bd00d19219df538a2bc854a217136a2e14d7",
+      "read_at_utc": "2026-12-07T06:55:24.232586+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "05709965b9bca5fb01ec8c561496d0f47125c2de3170ca653e8435f90fc17829",
+      "read_at_utc": "2026-12-07T06:55:24.259809+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/receiving-results.json",
+      "sha256": "c6786444dae693747dc78dd56bf938f4b8d21d4e7654d3dd65aa081e446a2cbd",
+      "read_at_utc": "2026-12-07T06:55:24.260580+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/currentness_receiving.py",
+      "sha256": "6bbe972888ffca90d64546bc3d1fb863c300f71643024700e98b3be4d63bbb0e",
+      "read_at_utc": "2026-12-07T06:55:24.260660+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/INPUTS.json",
+      "sha256": "3045dec8ef2ae9a835e6901e3e362d869a6c19799471162eec2871f90f8a14ab",
+      "read_at_utc": "2026-12-07T06:55:24.275629+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/RESULTS.json",
+      "sha256": "f0c0db0cec21b844ba903fa1d3e66274ddee005a14ea152f4d9ed589a65e43ca",
+      "read_at_utc": "2026-12-07T06:55:24.279482+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/receiving.py",
+      "sha256": "8aba42b98afb01677b6b3a80e1a4ade9c6b9cff0e33520aea78d63e36fb24c66",
+      "read_at_utc": "2026-12-07T06:55:24.279591+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite_ports.py",
+      "sha256": "6aa56b96842bede2cf07d8bc77dac8891a85c2c2f8c782d9fcee2d53afcb6c48",
+      "read_at_utc": "2026-12-07T06:55:24.279630+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite-port-inputs.json",
+      "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+      "read_at_utc": "2026-12-07T06:55:24.288685+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite-port-results.json",
+      "sha256": "5e50f861dc31965995aa1fad42963a636eb1f2c7a97a309b9b1c987e338982f4",
+      "read_at_utc": "2026-12-07T06:55:24.294247+00:00",
+      "scope": "JSON schema / code line count only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite_ports.py",
+      "sha256": "6aa56b96842bede2cf07d8bc77dac8891a85c2c2f8c782d9fcee2d53afcb6c48",
+      "read_at_utc": "2026-12-07T06:55:38.111959+00:00",
+      "scope": "entire code"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/currentness_receiving.py",
+      "sha256": "6bbe972888ffca90d64546bc3d1fb863c300f71643024700e98b3be4d63bbb0e",
+      "read_at_utc": "2026-12-07T06:55:38.112779+00:00",
+      "scope": "entire code"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite-port-results.json",
+      "sha256": "5e50f861dc31965995aa1fad42963a636eb1f2c7a97a309b9b1c987e338982f4",
+      "read_at_utc": "2026-12-07T06:55:38.132681+00:00",
+      "scope": "top-level fields; first three source records truncated to first 5000 rendered characters"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/directional-deltas.json",
+      "sha256": "96a5df7fe9dc9fef8f6a96ad7b42bd00d19219df538a2bc854a217136a2e14d7",
+      "read_at_utc": "2026-12-07T06:55:59.182074+00:00",
+      "scope": "selected science/operation/disposition fields and collection summaries displayed in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "05709965b9bca5fb01ec8c561496d0f47125c2de3170ca653e8435f90fc17829",
+      "read_at_utc": "2026-12-07T06:55:59.206021+00:00",
+      "scope": "selected science/operation/disposition fields and collection summaries displayed in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite-port-inputs.json",
+      "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+      "read_at_utc": "2026-12-07T06:55:59.216972+00:00",
+      "scope": "selected science/operation/disposition fields and collection summaries displayed in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/RESULTS.json",
+      "sha256": "f0c0db0cec21b844ba903fa1d3e66274ddee005a14ea152f4d9ed589a65e43ca",
+      "read_at_utc": "2026-12-07T06:55:59.222264+00:00",
+      "scope": "selected science/operation/disposition fields and collection summaries displayed in this call"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T06:56:07.700523+00:00",
+      "scope": "selected operational/assumption/qualification fields of DB-04,AR-07,CI-02"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "05709965b9bca5fb01ec8c561496d0f47125c2de3170ca653e8435f90fc17829",
+      "read_at_utc": "2026-12-07T06:56:07.712224+00:00",
+      "scope": "all currentness status/decision/stopping/opposite fields; selected source-role/map/operation/limits of four additional leads,CMP05 and reverse"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/directional-deltas.json",
+      "sha256": "96a5df7fe9dc9fef8f6a96ad7b42bd00d19219df538a2bc854a217136a2e14d7",
+      "read_at_utc": "2026-12-07T06:56:07.715159+00:00",
+      "scope": "all currentness status/decision/stopping/opposite fields; selected source-role/map/operation/limits of four additional leads,CMP05 and reverse"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/receiving-inputs.json",
+      "sha256": "d27e624ac0932b5e94e7b0290ba0b51b810ee50202bd91aee1de440c6b4cdf7d",
+      "read_at_utc": "2026-12-07T06:56:34.856798+00:00",
+      "scope": "top-level metadata and nested schemas/first-entry previews"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/source-receipts.json",
+      "sha256": "1255544490809da7ef0ae4b86c4b3f81dbb11c2c7d8734955775423f692a7622",
+      "read_at_utc": "2026-12-07T06:56:34.865275+00:00",
+      "scope": "top-level metadata and nested schemas/first-entry previews"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/INPUTS.json",
+      "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+      "read_at_utc": "2026-12-07T06:56:35.044855+00:00",
+      "scope": "top-level metadata and nested schemas/first-entry previews"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/receiving.py",
+      "sha256": "a2cfdfa265b74f88773a71dfd6701ad8ac259531b23dbc606497bb8b41cdbd5e",
+      "read_at_utc": "2026-12-07T06:56:35.045165+00:00",
+      "scope": "entire code"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/INPUTS.json",
+      "sha256": "5979c0230f2a844e322fea90c20f8ed67ccd7f8211b39760aed1c41eed1dac4d",
+      "read_at_utc": "2026-12-07T06:56:47.575532+00:00",
+      "scope": "CMP05 DB01 frontier source role and actual numerical table routes"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/RESULTS.json",
+      "sha256": "eab516fccb77487ec05954f438d01049033661b247d3b8a22204ee956276befd",
+      "read_at_utc": "2026-12-07T06:56:47.578783+00:00",
+      "scope": "CMP05 DB01 frontier source role and actual numerical table routes"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "e74581c9d8357fa2e8f7c909393845868a8e717d0588239d47b541fff4dacbd0",
+      "read_at_utc": "2026-12-07T06:56:47.597714+00:00",
+      "scope": "schema only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "e74581c9d8357fa2e8f7c909393845868a8e717d0588239d47b541fff4dacbd0",
+      "read_at_utc": "2026-12-07T06:56:58.907540+00:00",
+      "scope": "summary,scope/stopping; CMP05 directions and non-DB01 direction selected science fields; first-entry schema"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "e74581c9d8357fa2e8f7c909393845868a8e717d0588239d47b541fff4dacbd0",
+      "read_at_utc": "2026-12-07T06:57:19.140407+00:00",
+      "scope": "CMP05 directed disposition full science fields, excluding long native-record receipts"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70",
+      "read_at_utc": "2026-12-07T06:57:19.150351+00:00",
+      "scope": "all 27 incoming U examined_source_role and decision_basis; truncation recovery of bounded negative reasons"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70",
+      "read_at_utc": "2026-12-07T06:57:27.571216+00:00",
+      "scope": "four full incoming U operational entries excluding historical/native/opposite bodies: FCA03,DIAP02,ONT06,MDE05"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/finite-port-inputs.json",
+      "sha256": "2b63373a4e6d792cfde190b735c6a84d6ad1ca638202af7b75ad0f460da8ba69",
+      "read_at_utc": "2026-12-07T06:57:47.958287+00:00",
+      "scope": "selected full first finite-table metadata / first2000characters DIAP02,ONT03,MDE07"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness/causal-population.json",
+      "sha256": "775f00119e13704c27a36e455c62003188a54588b0acaac575926caaa6f5ac70",
+      "read_at_utc": "2026-12-07T06:57:47.959146+00:00",
+      "scope": "all 27 incoming U source_values_acknowledged and unestablished_binding; prior truncation recovery"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T06:58:32.009344+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/registry.json",
+      "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "read_at_utc": "2026-12-07T06:58:32.030049+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+      "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+      "read_at_utc": "2026-12-07T06:58:32.061335+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/graph/inputs.json",
+      "sha256": "3cb0ffb1f3468d2a9f82ffbdf661667bff3e22afe174a7c83bb63d36181dfde7",
+      "read_at_utc": "2026-12-07T06:58:32.061948+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/composite-receiving-audit.json",
+      "sha256": "3706260e7e31e7260ecad12902d3f9e389b4ab56dd52127f9b0bb1c533379785",
+      "read_at_utc": "2026-12-07T06:58:32.075149+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "read_at_utc": "2026-12-07T06:58:32.078840+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "read_at_utc": "2026-12-07T06:58:32.079048+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/experiments/composite_receiving/diagnosis/results.json",
+      "sha256": "5daa9aebb4989693f6858702100a639a25f0d3867972a4f3959f211eb3422d26",
+      "read_at_utc": "2026-12-07T06:58:32.103964+00:00",
+      "scope": "mechanical JSON-pointer comparison of exact native values, not complete narrative reading"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/corrections/qf01/operand-inventory.json",
+      "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "read_at_utc": "2026-12-07T06:59:02.411222+00:00",
+      "scope": "prior v2 operand-inventory schema to locate exact available decoder provenance"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/corrections/qf01/operand-inventory.json",
+      "sha256": "8ad15119921a5617b3719c908374f63d755051e831b0c57796bafd780297b588",
+      "read_at_utc": "2026-12-07T06:59:09.501541+00:00",
+      "scope": "exact GTS03/GTS04/GTS06 materialized decoder entries"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/receiving.py",
+      "sha256": "008567775b5f2f3d82d1dce2b729da85abf005c90889f7047751c7c09a4023d3",
+      "read_at_utc": "2026-12-07T06:59:54.072626+00:00",
+      "scope": "bounded CMP05 repair readback fields; no new general review"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/RESULTS.json",
+      "sha256": "91a5d4dc353ce9663a06885b388baea56d4a8e97a12bba567150887cc9c5c84a",
+      "read_at_utc": "2026-12-07T06:59:54.073933+00:00",
+      "scope": "bounded CMP05 repair readback fields; no new general review"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/native_receiving/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "f880899d557c559dd023336e80d1f0d3a5bab373e984ba63ec0ac9d0ba515b99",
+      "read_at_utc": "2026-12-07T06:59:54.078868+00:00",
+      "scope": "bounded CMP05 repair readback fields; no new general review"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/additional_receiving.py",
+      "sha256": "0fb6409dec82d433d51c2278b67acb93f291c1554999f73bf07544c6839fb640",
+      "read_at_utc": "2026-12-07T07:05:39.552240+00:00",
+      "scope": "entire code"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/additional-inputs.json",
+      "sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a",
+      "read_at_utc": "2026-12-07T07:05:39.552444+00:00",
+      "scope": "top-level metadata and collection schemas"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/additional-results.json",
+      "sha256": "7dd12886003818d512ff919045386dc6e6fe668f08741ce4e513295569e9f967",
+      "read_at_utc": "2026-12-07T07:05:39.552842+00:00",
+      "scope": "entire JSON"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+      "read_at_utc": "2026-12-07T07:05:39.724816+00:00",
+      "scope": "top-level metadata and collection schemas"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+      "read_at_utc": "2026-12-07T07:05:47.142408+00:00",
+      "scope": "last17 directed dossiers science fields, source roles, premises, limits and opposite assessments; not all180 dossiers"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/registry.json",
+      "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "read_at_utc": "2026-12-07T07:05:47.156614+00:00",
+      "scope": "selected native operative fields FCA03,CMP04,ONT03,CMP01"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/ROOT-DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "b5bf3bd2f2927fb603f443e63beeca6b11a39a0b93a340dab3bc1002e4696d01",
+      "read_at_utc": "2026-12-07T07:06:46.899400+00:00",
+      "scope": "all17 source identifiers/products/cheap alternatives and D173-D174 science fields; truncation recovery"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/additional-inputs.json",
+      "sha256": "a5fb8b4aebd3a4e42797ca89de750fd1adfb90e57b64c2f23498ac71582fe96a",
+      "read_at_utc": "2026-12-07T07:06:46.904428+00:00",
+      "scope": "exact2 source receipt paths/hashes"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "read_at_utc": "2026-12-07T07:07:24.291917+00:00",
+      "scope": "exact C04,C05,C06 inputs"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "read_at_utc": "2026-12-07T07:07:24.292096+00:00",
+      "scope": "C04/C05/C06/C08 read mechanically for field equality; C05 original/spurious visible"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/contracts.json",
+      "sha256": "94aa78e2483fc6fed2fe03688af7f02b9801b706b0a42408b30b566a5115e0f2",
+      "read_at_utc": "2026-12-07T07:07:24.311342+00:00",
+      "scope": "selected source/target/source_bindings of S12K01,K11,K12,K20,K21"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/constructions.py",
+      "sha256": "52f67d3061d3f1f6ffac841b8bca038e7f284c201eba0e1ed41362623ac43d1e",
+      "read_at_utc": "2026-12-07T07:07:24.311832+00:00",
+      "scope": "C06 and root_latency code windows only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/RESULTS.json",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+      "read_at_utc": "2026-12-07T07:19:22.103598+00:00",
+      "scope": "schema/top-level metadata"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/INPUTS.json",
+      "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+      "read_at_utc": "2026-12-07T07:19:22.115811+00:00",
+      "scope": "schema/top-level metadata"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/receiving.py",
+      "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+      "read_at_utc": "2026-12-07T07:19:22.116207+00:00",
+      "scope": "entire text"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T07:19:42.140363+00:00",
+      "scope": "selected native receiver facets DB12,CI03,AR12,IR08,AR02"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/receiving.py",
+      "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+      "read_at_utc": "2026-12-07T07:19:42.140696+00:00",
+      "scope": "code lines81-175; truncation recovery of AR12 receiving and primary reverse classes"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/INPUTS.json",
+      "sha256": "13922902d30d676fd506984d3603c75ce42c5243a516f1990fdca875ceeadc17",
+      "read_at_utc": "2026-12-07T07:19:54.454578+00:00",
+      "scope": "native source case bindings; complete AR12_cases and DBCASE12; root-input/schema preview and root-refresh scope"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/SOURCE-RECEIPTS.json",
+      "sha256": "84cb10cd76132db03f9a8283560b4b3cf5f4c55d8be6d24c8d1c631a27ce2757",
+      "read_at_utc": "2026-12-07T07:19:54.456080+00:00",
+      "scope": "all source receipt path/hash/pointer metadata"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/receiving.py",
+      "sha256": "2318e13897665b76f8ba85ca20383326441747fd4bd66754253d8df251d365e7",
+      "read_at_utc": "2026-12-07T07:20:47.755345+00:00",
+      "scope": "AR12 receiving code65-81 truncation recovery"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/RESULTS.json",
+      "sha256": "f755576f35d24a1a73a99e17e557d518e5595cb2d17d89fcb264a18b631db40e",
+      "read_at_utc": "2026-12-07T07:20:47.761185+00:00",
+      "scope": "six exact representative incoming operations and four independent reverse results across all qualitative classes"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A2/data/registry.json",
+      "sha256": "f403e9a0e03dfe0830127092d51a0e4552773a93e67aedd3dc197eb934b86532",
+      "read_at_utc": "2026-12-07T07:21:14.467658+00:00",
+      "scope": "native reverse-receiver facets FCA05,FCA06,MDE01,MDE02,MDE07"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/integration/CANONICAL-CLAIMS.json",
+      "sha256": "ccfbbffcbc6317ae02085549c0dcac19a51707be8ddb3cbb9b075138ba36206d",
+      "read_at_utc": "2026-12-07T07:22:18.888900+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/database/probe-results.json",
+      "sha256": "77a2dbe484be57126c696a00117827d13f2280247d6f8c0c83080448da681f68",
+      "read_at_utc": "2026-12-07T07:22:18.890561+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/archives/CASES-AND-OBSERVATIONS.json",
+      "sha256": "1f07211246bd0b7cae07a8376db05fb1972ab1f298f90e185f32b554d35ad182",
+      "read_at_utc": "2026-12-07T07:22:18.890997+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/probes/inputs.json",
+      "sha256": "c6542726554e6572b26ea25ee66183ba956351a5a1deb6ec8ab3dd64877d1bc6",
+      "read_at_utc": "2026-12-07T07:22:18.891290+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/proposed-public-edition/parents/A1/research/probes/RESULTS.json",
+      "sha256": "d7a1cbf50e9c2882564d3f68bf89e8223cb6740e9b64f666725595a2e9307423",
+      "read_at_utc": "2026-12-07T07:22:18.891581+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-inputs.json",
+      "sha256": "6a5af5dbd583440987f1c7953ace720c2a593c03a4e442b338328523f1e6feec",
+      "read_at_utc": "2026-12-07T07:22:18.891672+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/construction-results.json",
+      "sha256": "19b6e738500b840c1d12ddd99c5b47cbb50a377a86058e5a68f2608a26e67f50",
+      "read_at_utc": "2026-12-07T07:22:18.891824+00:00",
+      "scope": "mechanical pointer/hash receiving for currentness extension sources; selected source-value reading only"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "e301647d7edf6aaf0e700ed5dc83e819589eac9470f214f9c5ebdf7d93bba8a8",
+      "read_at_utc": "2026-12-07T07:22:56.744226+00:00",
+      "scope": "summary/schema; selected support/unknown/hard-validity and independent reverse-class disposition limits"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/currentness_extension/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "0e09cb2f4b2206dd088c03adf6af499d24bfd7226579f2084254b67726a67d57",
+      "read_at_utc": "2026-12-07T07:26:58.600589+00:00",
+      "scope": "Recovered schema/counts and seven selected records: CMP05/GTS03/GTS05→CI03; DB12/CI03→MDE07; AR12→FCA06; IR08→FCA03. Prior attempted full output was truncated."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "88fcc0cc68865da6f5dd0c787065801057baf93b59d254130462c7f53cd22181",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "sha256": "a82b1dbd0e36890d6a26c77d14c61229d0ad590e6afc12ea341a47a11bafe17a",
+      "read_at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "scope": "Metadata and schema only at first residual-scientific-draft boundary; content reads follow."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "88fcc0cc68865da6f5dd0c787065801057baf93b59d254130462c7f53cd22181",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "Full code recovered in two bounded reads; inspect envelope nonvacuity, source dispatch, C05 joint witnesses, C01 reference scope, and facet limits. No execution."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "b65d00decebba10548b32633c557a2f4f34e8708bd2f60a928738f82a3e8178e",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "Selected native receiver facets; producer ownership; eight native case receipts verified against exact frozen sources."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "5df0b434a9dfa0e86589678c5e2843715dc438a80f7ddd8e2ca933ea5711286a",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "DB05 possible-answer classes; C05/AR02/C03 and C01 view distinctions; qualitative boundary checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "d999df00f2eac1c54ad30b1180fe68cff139969e76e009aa972d6f6739f60798",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "Selected DB05 incoming/reverse, C05-family operations, source-attribution defects and three illustrative unresolved grounds; no full residual screen judgment."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/SEMANTIC-USABILITY-DISPOSITIONS.json",
+      "sha256": "7fc45938886c5ac9b2d614053f8ba8784330cf7f237b2056d57d6a76feaff1ac",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "Selected executed interpreter outputs and AR02 native facet; all41 character-split limits detected and corrected complete-string readback verified."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v2/scientific-core/studies/information_models/contracts.json",
+      "sha256": "94aa78e2483fc6fed2fe03688af7f02b9801b706b0a42408b30b566a5115e0f2",
+      "read_at_utc": "2026-12-07T07:57:22.708903+00:00",
+      "scope": "S12-K01/K02/K04 and K11/K12 source-role/guard bindings only."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "ee5584b98eef1832c4aaeb284e0e90427b244efba39ae19b1a96e0c19771e062",
+      "read_at_utc": "2026-12-07T07:59:22.840524+00:00",
+      "scope": "First48-class draft schema boundary; parent explicitly identifies10 pending CMP01 exceptions, no final stop yet."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "c94a3ee033122cbf387e48608c956c61fcfe8688e35c65237ff60cf8fb685cd4",
+      "read_at_utc": "2026-12-07T08:06:08.547717+00:00",
+      "scope": "All48 stopping premises; targeted FCA05 C05 and CMP05 DB04 remaining members/native facets; illustrative retrieval/cost/provenance controls. Current draft has no pending entries after separately authored context_view receipt incorporation; that receipt has not yet been reviewed by this critic."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/REPORT.md",
+      "sha256": "fd9f78cff41612490baa5831cea94f0caa70f0bfa99e28b2855fc41e486c5aaa",
+      "read_at_utc": "2026-12-07T08:06:08.547717+00:00",
+      "scope": "Full residual author report, including repair and bounded stopping claims."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/source_binding.py",
+      "sha256": "9a0845d207ac0ea9c202a4c4a23864d168407dece55d189e9a86d1ac083ee3aa",
+      "read_at_utc": "2026-12-07T08:06:08.547717+00:00",
+      "scope": "Dispatch structure, missing-binding errors and targeted corrected ownership/guard routes."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "4e071f7ab3651dbb9c98310468a698dbabf94c56d96ddee18bd9e79710f7b9aa",
+      "read_at_utc": "2026-12-07T08:06:08.547717+00:00",
+      "scope": "Eight named attribution repairs plus OP09 migration, DB05 envelope ownership and CMP05 lineage contrasts;132 S binding receipts checked."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-inputs.json",
+      "sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-results.json",
+      "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative_packet.py",
+      "sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/INPUTS.json",
+      "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/RESULTS.json",
+      "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/REPORT.md",
+      "sha256": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f",
+      "read_at_utc": "2026-12-07T08:13:16.940721+00:00",
+      "scope": "First qualitative-packet/context-view schema exposure; targeted content read follows."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative_packet.py",
+      "sha256": "e7652c3d81d80efcc83c7afb78f67007c76a84b6c4819f04b2a4e319d313b151",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-inputs.json",
+      "sha256": "d0fd7403ec8f7d0fb2e1c6a2771e2359f6dda4ae804dd27dffb3d121ee8dde00",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/qualitative-packet-results.json",
+      "sha256": "646e4842005affd91965020e36a2b514a19c87346c976f852534a49f299b511f",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/QUALITATIVE-PACKET-DISPOSITIONS.json",
+      "sha256": "72d95317ad9c9487a35b7517b5732b020d6f3f8480aa371cb674d0fdf7b2c8df",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/INPUTS.json",
+      "sha256": "313b523c00e4c1674eb72abb70d172ec0274b4ae6740262e1a636fc72109e796",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/RESULTS.json",
+      "sha256": "b8dc46f9f0654ebf69159de8f1e545d2016a4e401f5b066039945dbcccb2d735",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/receiving.py",
+      "sha256": "aed1664c0769393058543dea0cf66e9ccf5d32bb691cd6ec792f310d6f64c549",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "ba7a86363ce0a1ac1bf9d16c457200f1258b33c8407fef7d257c375be8c634c6",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/context_view/REPORT.md",
+      "sha256": "22e544eb647953d966e73dc305390939c86429d3c475000833eb49a28319f93f",
+      "read_at_utc": "2026-12-07T08:16:31.588407+00:00",
+      "scope": "Qualitative root dictionary/packet or context-view actual carrier, native source bindings, selected reverse/facet limits; see fixed critique and checks."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "741aecdfbe11ca13de86b28b3057a6650b3ce7a60d45027e365e7fb493351dc2",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "56ce1ef64b2ed3d3540bb36412e04a96413e8852345222ce79604adc3e731818",
+      "read_at_utc": "2026-12-07T08:21:13.822335+00:00",
+      "scope": "First G01/G02 scientific-resolution readback; route-prefix metadata update disclosed by author, final identity receipt forthcoming."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/INPUTS.json",
+      "sha256": "0cba44bab5e220f9b8e020e8deda17a3e6ff466a272f4a6379c29222d45bd82f",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "Nine native receipts and literal S12-K11 binding verified."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/RESULTS.json",
+      "sha256": "74fc828deba12b593607fa357ec31fc4bb1d444e34d329d31f40790a948efc9b",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "G01 C05 inclusion/closed-preimage/source-witness distinction and G02 typed root denotations."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/receiving.py",
+      "sha256": "c37f77724dc5a99c1bf8de96609eecd1571fe8222e72080b35a368b1aa5e64bd",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "Only newly added nominal scale/preimage and OP14 ancestor query code inspected; no writer execution."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "G01/G02 source/reverse roles and all20 C05 source ownership correction readback."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "Revised DB04 and FCA stopping premises; explicit partition and specific concern resolution."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+      "read_at_utc": "2026-12-07T08:25:56.992008+00:00",
+      "scope": "Schema/assembly rule and exact current remaining-member direction set; not all member narrative requalification."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/INTEGRATED-PREPARATION-SNAPSHOT.json",
+      "sha256": "dd2de302d4965d9d57ad5e5068db00a5f468867ece8c6e8c54700968fbb7ab36",
+      "read_at_utc": "2026-12-07T08:28:00.100636+00:00",
+      "scope": "Selected-file snapshot, not yet file-content inspection."
+    },
+    {
+      "at_utc": "2026-12-07T08:30:29.552155+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/INTEGRATED-PREPARATION-SNAPSHOT.json",
+      "sha256": "debb24d12d3dc51525cb8d3a68acf166d5a5a5333bc425f32d82d707a83e8092",
+      "scope": "Revised integrated preparation snapshot: metadata and file listing; core content inspection follows separately."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "59c4b94c9c28567f55af08bb8c8603d2e346bf681207a64d80a12017ed9463a7",
+      "scope": "Parsed schema, all reconciliation pairs, selected currentness primary/source/output/limit fields; full-array metadata comparisons planned."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "69e151babb9ea428a9a96c9d81e5c6734ac0666e86258f93cea79820224e20a4",
+      "scope": "Parsed schema and admission/stopping metadata; mechanism read from source."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/BEFORE-AFTER.json",
+      "sha256": "7f8ed3a8f49dad21a33f3cb6b45d02c714e4455b9b44a0dcc9d41e3a78db022d",
+      "scope": "Parsed schema and counts/propagation shape."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/CURRENT-DOSSIER-RECONCILIATION.json",
+      "sha256": "eaebf24db2b6cf08f3d9e0453cc40dd016bf6dd38d092555c29f1f6aa9ed8bed",
+      "scope": "Parsed schema and rule."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/AUTHOR-DRAFT-RECONCILIATION.json",
+      "sha256": "c0fa75839316d47550e32e0c4a41348588df152f1981d70e6d5c278fd310d1d4",
+      "scope": "All22 reconciliation entries: direction, kind, primary locator, prior boundary and current consequence."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "17e188fbaeb072d282e8495e4e0020417a03bb7741fda96832e4d2b77e9fc03f",
+      "scope": "Sections1-8 with two oversized prints; most narrative visible; subsection5 middle recovered separately later."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/methods/receiving_registry.py",
+      "sha256": "53713e24e698a9ecee940a3ec3ddf0bd6148c304dd157ee021e5a590bdabbc04",
+      "scope": "Full runtime validation and missing/stale-record discriminator source read."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/build_gap_audit.py",
+      "sha256": "689bcec06959e2057a24f1562994d69f526955b10c4a8b3ffc7f88baeced6408",
+      "scope": "Assembly/control lines1-56 and110-134, plus selected rg grounds; previous48-ground scientific read remains separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "5a6e2ab1700ebefdf46d171d00d539e04eb9277a3a0c6c8bb035dfabe4db36a6",
+      "scope": "Schema/governance/resources/final continuation and selected DB05/CMP05/MDE01/ONT03/S05/S15 fields; long affected lists partly elided."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8689c55d974c1f74b9736b436f387a871b16e789ba0cda8eed8687b5a49ecf3e",
+      "scope": "Schema, first three actual dispositions and propagation source for all8."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/S-v3-Final-Receiving-Instructions.md",
+      "sha256": "fed01f5e03d8ce71c642b2bf10f192bf2e7f6112af3b73f3966646dfb1413661",
+      "scope": "Full document."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/PLANNER-B1-B3-INTAKE.md",
+      "sha256": "d6a5f8402afe07938c95e52beeef60a88dffd77b57c9cca575529b45706ab505",
+      "scope": "Full document."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SOURCE-BOUNDARIES-v3.md",
+      "sha256": "5d277d0daca72b11362d7afb955e33e9b65d41a13ec315edb79e0dead0d28573",
+      "scope": "Full document except truncated middle transformation table; recovered later."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SOURCE-DIGEST-ROUTES-v3.json",
+      "sha256": "d1e9878f53c4315a640262f1a545cc80ba6eb4c3236e2c8ff1a487bb00ef8e77",
+      "scope": "Schema, scope, counts, first sample route and metadata; not all88 narrative references reread."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SOURCE-SEMANTIC-BINDINGS-v3.json",
+      "sha256": "fb02b5efd78bdb128c5e2c017ccc973b1048ab1459791f74e3f09e14dee8efbd",
+      "scope": "Schema, semantic algorithm, counts, first two native sample bindings and metadata."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "sha256": "4e654783e7b0753f6c7ee9e970dbf0e5a29b2ac729742bf9813ca89294b5bc59",
+      "scope": "Schema, support roles, selected instrument commands and metadata."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/currentness/directional-deltas.json",
+      "sha256": "ad5d61f0667576c9e944d95a8ba74ddc10bc405f3fcd6ee4a29b3372f4a15c11",
+      "scope": "Three selected MDE currentness primary records fully relevant fields."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/currentness/receiving-results.json",
+      "sha256": "a319910470c1560b9aa86f371abfb6fc3566f1b97edb6cdc5f105c019215e329",
+      "scope": "Schema and full MDE02 actual result."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/integrate_v3.py",
+      "sha256": "862561a756bd253ddcb368532367ad6ee5c3f51cebe0c87aa55e0ba369d212a8",
+      "scope": "Source lines1-260: collection, normalization, scoped noncredit, contracts, register assembly and active blocks."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/build_receiving_register.py",
+      "sha256": "bfc8b78907aa608fc22343f04a05c0ddbcc8bfc423044d65d54a118f2904b76c",
+      "scope": "Full source."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/complete_routes.py",
+      "sha256": "398c71908e6b7c900ec912ad8db38e2fd9115a4e4e43717f4cbd2ab58eab9cc9",
+      "scope": "Source lines35-146 current wrappers/history/metadata reconciliation."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/propagate_v3.py",
+      "sha256": "96d9d0e8a8777a479828df40834354aad1d5afd8e7820f018187d254f14c572f",
+      "scope": "Full source."
+    },
+    {
+      "at_utc": "2026-12-07T08:33:46.772592+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/public_preparation/project_public.py",
+      "sha256": "6af6683892c04b0cc12998ee527b1b5a9c06dd3cf2553eab45ccb6f99ff8add6",
+      "scope": "Full source; read only, not executed."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/FINAL-DIRECTIONAL-RECEIVING.json",
+      "sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/CAUSAL-RECEIVING-REGISTER.json",
+      "sha256": "1578ba3ea6b5c5aea9fd28c60be3f8f96fdbac0a4bbc20dfaeb9cc867a00e2e4",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/BEFORE-AFTER.json",
+      "sha256": "7f8ed3a8f49dad21a33f3cb6b45d02c714e4455b9b44a0dcc9d41e3a78db022d",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/SCIENTIFIC-RECONCILIATION.md",
+      "sha256": "17e188fbaeb072d282e8495e4e0020417a03bb7741fda96832e4d2b77e9fc03f",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/methods/receiving_registry.py",
+      "sha256": "53713e24e698a9ecee940a3ec3ddf0bd6148c304dd157ee021e5a590bdabbc04",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/NEUTRAL-INTAKE.json",
+      "sha256": "5668a00bb9a709b89e57472ae9c118211116690dd4775665031bca41c7e616c0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DIRECTIONAL-CONTRACTS.json",
+      "sha256": "3db7b342fbf49d54d4e71a4de9973d8a281209f6b168d14933f5ffbd9c28acd0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/RELATION-BLOCKS.json",
+      "sha256": "95fc1c181ecec26dee778bdfaaeeae5b1a02f729e19edae71668ac048288f34a",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/PAIR-ACCOUNTING.json",
+      "sha256": "4e049f789457633a4fd675803ca0ac3c6c1b44f86d48360a7c5f822519cc906d",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/GAP-CLASS-AUDIT.json",
+      "sha256": "c80817af1e27106bbb68b22bf594eea6e9c1de2f99263785d1b05bed8f0f96b0",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/REVIEWED-NEGATIVE-MEMBERS.json",
+      "sha256": "7c141a24321d0dab8bc0e4b7f7e3a819b9d96ed45575a5690cc64acd89086072",
+      "scope": "Final integrated selected-file hash readback; final dossier/register/intake fields mechanically compared as stated in final preparation checks. Prior bounded scientific readings remain separately recorded."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/INTEGRATION-PREPARATION-REPAIR.json",
+      "sha256": "45ee3838864e86e35b3c9a38bd6dc38c037c97014132715628ef9ac2b28c2b62",
+      "scope": "Full repair schema, before/after field populations and declared scope; actual reported repairs independently compared."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/AUTHOR-DRAFT-RECONCILIATION.json",
+      "sha256": "c0fa75839316d47550e32e0c4a41348588df152f1981d70e6d5c278fd310d1d4",
+      "scope": "All22 reconciliation entries,14local noncredits versus8superseded U, with exact current routes."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/AUTHOR-CHECKPOINT-ROUTES.json",
+      "sha256": "c7bab093fcf4e99c11e911af51698bbcbf88ec0dfbc0872e157265db5960be24",
+      "scope": "Eight original author receipt paths/hashes mechanically checked by current-route validator."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "cea8da9b4832ebf4e43ba6d51ff8f3276f655005facf20a4aa66847d6d1d490c",
+      "scope": "Exact prior scientific hash and20 corrected C05 role fields with actual primary/additional routes."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/residual_audit/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "3c9cebfb527a5cc0544ece70a2588b69f2fe061c8cdc76262bdc8e9f705776a1",
+      "scope": "The20 cited current C05 role products compared with exact incoming counterparts."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/corrections/v3/native/preintegration_history/DIRECTIONAL-DISPOSITIONS.json",
+      "sha256": "0c8dd35cf1774cb98d06df634aa1990cc5cbaf857e236caf5539f73f69c824f4",
+      "scope": "Bounded alternatives V3N-D072/D075 preserved S12-K08 and V3N-D078 condition-indexed validation reference, native operation/independent premises/limits."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/methods/validate_current_receiving.py",
+      "sha256": "7031a960bc433ecd2b1b58433180f04288a36cc9efbcd0ce726a26fd9cd4f82f",
+      "scope": "Current recursive result-route logic, checkpoint, opposite and intake checks; executed read-only with receipt written in preparation."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/studies/information_models/build_accounting.py",
+      "sha256": "8cec886d9d8a20287b15ce2092605ae47c7a39ce6c81d6af06ab9be3ed29e89c",
+      "scope": "Full current wrapper source; consumes explicit registry; not executed."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/receiving/PUBLIC-SCRIPT-SUPPORT-v3.json",
+      "sha256": "f167679295a172bba04222a38d2371147c44469d2cdf1215404dc6a33a258136",
+      "scope": "Full relevant support/CLI/history/current-guidance fields and resolved stale task note."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/DOCUMENTATION-DISPOSITIONS.json",
+      "sha256": "8689c55d974c1f74b9736b436f387a871b16e789ba0cda8eed8687b5a49ecf3e",
+      "scope": "All8 final disposition/authority/delivery fields."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/S-CANDIDATES.json",
+      "sha256": "0c79642af4fe2f4b730d6541e7a7e336ee37b2c06dc9b0dad04fd615e8efd293",
+      "scope": "All16 current-note presence plus propagation source; not a new full scientific review."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/CONFIGURATIONS.json",
+      "sha256": "817f1845cc7fd1c297f20b4175847a51b6afa9ba04a6e83135ea57276b2ad7f3",
+      "scope": "All11 current-note presence plus propagation source; not a new full scientific review."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/INQUIRY-COVERAGE.json",
+      "sha256": "864b52d3960d13aef453612561aeb84b47d7f1cca18930d0b5d84e94194f2cbf",
+      "scope": "All8 current-note presence plus bounded stopping source."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/deliverables/IMKE-S-AUTHOR-20261207-v3/scientific-core/data/SEMANTIC-BRIDGE.json",
+      "sha256": "0d290bc46d11daff757a04629fb415368cb1afc98e7b0366deb3f720e577a912",
+      "scope": "All10 current-note presence plus propagation source."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/integrate_v3.py",
+      "sha256": "035b3134dcdd084535a519bd36408a3f8304cc53b9e8866428287ac5acd5e75c",
+      "scope": "Final moved-result route binder and normalization read; source resolution changes location, not values."
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/root/propagate_v3.py",
+      "sha256": "a981660214be52cf73b740a6388f9e7d8ba9b5372c1bfb0b96ee9a40cb34610f",
+      "scope": "Final current-subject metadata updates at intake after earlier full propagation read."
+    }
+  ],
+  "checks": [
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/DRAFT-NATIVE-CHECKS.json",
+      "sha256": "567bf53a6c546e80dce9199cac657cf6943f6eb8f3e73f9ffc54adac1838b651",
+      "scope": "independent source-identity/table-value checks and selected finite consequences"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/DRAFT-NATIVE-CHECKS.json",
+      "sha256": "a12a215113ac465a93e13fb0cba87c3bec9dedf6e58dad6be4860650bc13690a",
+      "scope": "receipt nesting correction, Boolean/numeric/list reduced-answer normalization; no source mutation"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/DRAFT-NATIVE-CHECKS.json",
+      "sha256": "5f2c2c33bdfb776c39f4935483954bcceefd95d49961273f7f6494645b319d79",
+      "scope": "completed decoder provenance comparison"
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/CURRENTNESS-EXTENSION-CHECKS.json",
+      "sha256": "cc5dd0b74fb012a1af17681ff6b5f088883c9987c392d24d0083e61d60d0734e",
+      "scope": "Native value/identity receiving and meaningful source-role/support/unknown distinctions. No whole arithmetic or native experiment campaign repeated."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/CURRENTNESS-EXTENSION-CRITIQUE.md",
+      "sha256": "1196a68da06a92835d6417f576df5e1105eccac15f5873c0b115a0e8f1cc5df1",
+      "scope": "Actual scoped incoming operations and meaningful independent A1 reverse classes; selected disposition readback, not complete final causal screen, propagation or terminal qualification."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SCIENTIFIC-CHECKS.json",
+      "sha256": "f5baa09c0a269551a35cc36a426226946228c09da0dea3623d23e4f65d6e4a3b",
+      "scope": "Eight exact native case receipts and fifteen selected qualitative boundary checks; no complete arithmetic or native suite rerun."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/RESIDUAL-SOURCE-BINDING-READBACK.json",
+      "sha256": "bf40ff1366121af4d2e80b41f5f5b347815a33d88dcbe3027213f7e6af495323",
+      "scope": "Exact repair readback and bounded contrasts; no scientific suite rerun."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/QUALITATIVE-CONTEXT-CHECKS.json",
+      "sha256": "19ed34d33b145ff6139eb654bad384d1ddbc1285c730520e383a520c53117131",
+      "scope": "Seventeen exact native source/role and scientific-boundary checks; no native rerun."
+    },
+    {
+      "path": "/workspace/scratch/7547a8aa813d/work-v3/preparation/G01-G02-RESOLUTION-READBACK.json",
+      "sha256": "c8d354fe75a0859f16b2ba5be2b473510bf434017962558a27a7bf1d3a245b7c",
+      "scope": "Scientific G01/G02 readback plus bounded metadata/source ownership correction and synchronized negative-membership coverage; final integrated package remains separate."
+    },
+    {
+      "at_utc": "2026-12-07T08:39:48.214112+00:00",
+      "scope": "First repaired integrated snapshot a620...: registry four fail-closed discriminators and current routes passed; source equality expectation corrected for three legitimate alternate primary constructions; core reads paused on author rebuild notice.",
+      "receipts": [
+        "INTEGRATED-REGISTER-CHECK.json",
+        "INTEGRATED-INTAKE-ROUTE-CHECK.json",
+        "INTEGRATED-READBACK-FIRST-ATTEMPT.json"
+      ],
+      "native_science_rerun": false
+    },
+    {
+      "at_utc": "2026-12-07T08:43:30.676396+00:00",
+      "scope": "Final integrated snapshot and13 focused checks pass; current registry/route checks pass; allwrites remain preparation.",
+      "snapshot_sha256": "0ebcb6e1fa84efb4aeb8f3e718218a5d97d0558432cb3b6206ca5bf162018f91",
+      "dossier_sha256": "c5dd678baa57c907e5b5b92d6d994a3875d9866fd80dd22599c3ac16bc26b782",
+      "receipts": [
+        "INTEGRATED-FINAL-PREPARATION-CHECKS.json",
+        "INTEGRATED-FINAL-REGISTER-CHECK.json",
+        "INTEGRATED-FINAL-INTAKE-ROUTE-CHECK.json"
+      ],
+      "native_science_rerun": false,
+      "terminal_qualification": false
+    }
+  ],
+  "additional_root_draft_first_exposure_at_utc": "2026-12-07T07:05:39.551820+00:00",
+  "parent_message_exposures": [
+    {
+      "at_utc": "2026-12-07T07:05:39.551820+00:00",
+      "content_scope": "Five additional root ports: C04→FCA03, C05→FCA03, C04/C06→CMP04, C08→ONT03, C04 CMP01→DB04; final seventeen dossiers supplied. No broad review or qualification role."
+    },
+    {
+      "at_utc": "2026-12-07T07:19:22.101448+00:00",
+      "content_scope": "Additional scope-indexed DB07/DB12/CI03/AR12, C01/C02→IR08, MDE02/04/07→AR02; roughly51 incoming and20reverse proposals. Source-role and qualitative opposite classes only; no terminal role."
+    },
+    {
+      "at_utc": "2026-12-07T07:53:07.695471+00:00",
+      "content_scope": "Parent supplies in-progress residual operations and root semantic-usability dispositions; final gap-class screen still pending. DB05 envelope/reverse, exact ownership, symbolic AR02, C05 original/rejoin and joint-witness criticism only."
+    }
+  ],
+  "currentness_extension_first_exposure_at_utc": "2026-12-07T07:19:22.101448+00:00",
+  "exposure_caveats": [
+    "Currentness-extension receiving.py whole-code output was truncated; initial source dispatch and DB07/DB12/CI03 were visible and lines65-174 were subsequently recovered. Selected native facets and exact representative result classes were separately read. No complete narrative reading of every51 incoming/21reverse record is claimed.",
+    "Residual pass: initial large native/disposition prints were truncated. Selected native facets, full receiving.py in two chunks, compact DB05 reverse operations, C05 routes and exact source-binding mismatches were recovered separately. No complete narrative reading of all312 dispositions is claimed.",
+    "Qualitative/context pass initial combined disposition output was oversized and truncated. All qualitative receiving/consequence/limit fields and selected context ownership/reverse fields were recovered in a compact read; full native records were not reread wholesale. Context receiving logic was inspected, without executing its writer.",
+    "Initial integrated snapshot print at 08:28 UTC exceeded output context; exact initial hash retained in INTEGRATED-FIRST-EXPOSURE.json; revised snapshot metadata recovered in bounded read after author rebuild.",
+    "Integrated readback used bounded printed fields and mechanical comparisons. Oversized narrative prints were partially truncated; relevant scientific reconciliation section5/public transformation-table content was recovered in targeted reads. No claim of complete narrative rereading of every873 dossier or2914 U member is made. Prior all48premise reading and exact unchanged GAP hash support continuity. Hashes captured after bounded reads are identified by capture time; selected snapshots distinguish author rebuilds. Two local checker assumptions/errors were corrected openly and their unsuccessful attempts retained, without attributing them to author science."
+  ],
+  "context_boundaries": [
+    {
+      "recorded_at_utc": "2026-12-07T07:26:58.600589+00:00",
+      "kind": "host-reported-compaction",
+      "controller_probe": "claim-run.sh --current-controller",
+      "probe_exit_code": 128,
+      "probe_result": "Scratch workspace is not a Git repository. No controller receipt fabricated or state mutated. Parent notified. Continued only the explicit delegated preparation scope; parent remains governor."
+    },
+    {
+      "at_utc": "2026-12-07T08:30:29.552183+00:00",
+      "boundary": "host-reported-compaction",
+      "controller_probe_exit": 128,
+      "controller_probe_result": "not a git repository; no controller or governor receipt claimed",
+      "scope": "Continue explicit nonauthor delegated task with writes confined to preparation."
+    }
+  ],
+  "residual_scientific_draft_first_exposure_at_utc": "2026-12-07T07:53:07.695471+00:00",
+  "gap_class_first_exposure_at_utc": "2026-12-07T07:59:22.840524+00:00",
+  "qualitative_packet_and_context_view_first_exposure_at_utc": "2026-12-07T08:13:16.940721+00:00",
+  "g01_g02_resolution_first_exposure_at_utc": "2026-12-07T08:21:13.822335+00:00",
+  "integrated_v3_first_exposure_at_utc": "2026-12-07T08:28:00.100636+00:00"
+}

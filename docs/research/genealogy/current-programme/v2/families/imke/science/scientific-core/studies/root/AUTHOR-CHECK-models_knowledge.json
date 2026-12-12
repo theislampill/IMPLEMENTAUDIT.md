@@ -1,0 +1,72 @@
+{
+  "role": "Bounded S coauthor consistency check for root; not independent scientific review, qualification or acceptance",
+  "date_context": "2026-12-06 commission date",
+  "requested_scope": "Theorem/menu/empty-versus-missing/action-cover/private-versus-public lineage consistency",
+  "result": "No material mathematical contradiction found in the inspected complete argument. Two condensed-presentation clarifications are recommended before the final corrected freeze.",
+  "files_read_in_full": [
+    {"path":"work/root/S-SCIENTIFIC-SYNTHESIS.md","sha256":"791e8433bfc872bad302e910916599ef957faa4aa8c1a4fef4e05f626cef6a73"},
+    {"path":"work/root/CONSTRUCTIONS.md","sha256":"65d336609d91b8af50314475285b516206771b639fa89ab2445f5abe7293e213"},
+    {"path":"build/IMKE-S-AUTHOR-20261206-v1/scientific-core/data/S-CANDIDATES.json","sha256":"6fc9f59177eb004ddad1204e93d0a2525dd20ff73497c14acc7e11d44a7df6ca"},
+    {"path":"build/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/models_knowledge/ACTION-COVER.md","sha256":"f86efd49286a14a4577c43c6bd3ed1867ac06f68aa1e14aba2875542b019348c"},
+    {"path":"build/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/models_knowledge/REPORT.md","sha256":"6396f7a3e60e68f7bf962b9d7222908bf9f486446ce6bef7b8d2279c5fd2de30"}
+  ],
+  "identity_check": "The work and frozen ACTION-COVER.md, REPORT.md, action-cover-inputs.json and action-cover-results.json are byte-identical. Full narrative reading used those identical copies; no frozen file was edited.",
+  "findings": [
+    {
+      "id":"MK-ROOT-C01",
+      "severity":"clarification_recommended",
+      "kind":"Condensed theorem scope omits feasibility and coding-domain qualifications that are explicit in the detailed proof",
+      "locators":[
+        "work/root/S-SCIENTIFIC-SYNTHESIS.md §6.1, paragraphs beginning 'The inherited three-state witness' and 'To see this'",
+        "build/IMKE-S-AUTHOR-20261206-v1/scientific-core/data/S-CANDIDATES.json, S-N07 bearer_and_criterion and assumptions_and_evidence_ceiling",
+        "build/IMKE-S-AUTHOR-20261206-v1/scientific-core/studies/models_knowledge/REPORT.md §5 cover-equivalence paragraph"
+      ],
+      "observed":"The condensed statements say that minima/minimizers agree when the encoder knows or distinguishes the state. The detailed ACTION-COVER.md §4 additionally requires finite H/A, nonempty H, complete fixed acceptance sets, and no extra restriction on encoding. It explicitly treats an empty complete menu as infeasible with both optimum values +infinity and distinguishes missing menus as unknown.",
+      "consequence":"This is not a contradiction in the complete subject, whose detailed proof supplies the conditions. A detached candidate/summary can nevertheless be read too strongly: state knowledge alone does not overcome a separately restricted encoding alphabet, and when one complete C(h) is empty there are no finite minimizers to compare.",
+      "concrete_discriminators":[
+        "For H={s} and complete C(s)=empty, no representation or support cover is feasible; both optimization values may be defined as +infinity, but no minimizer exists.",
+        "For the inherited triangle, a state-informed encoder restricted to one allowable label cannot implement the unconstrained two-label optimum. The theorem must quantify over unrestricted representations or declare the encoding restrictions."
+      ],
+      "recommended_text":"For finite nonempty H, finite ground actions and complete fixed C(h), with a state-informed encoder and no additional coding restriction, the two minimum cardinalities agree whenever feasible. If a complete C(h) is empty, both problems are infeasible (assign both optima +infinity); a missing C(h) leaves the optimum unknown.",
+      "correction_owner":"root; no source or frozen file changed by this check",
+      "scientific_effect":"Precision of condensed scope; existing proof and 343-table result unchanged"
+    },
+    {
+      "id":"MK-ROOT-C02",
+      "severity":"minor_identity_clarification",
+      "kind":"Ground-action shorthand is not explicitly bound to the literal received identity",
+      "locators":["work/root/S-SCIENTIFIC-SYNTHESIS.md §6.2, paragraph beginning 'A2’s returned formal moves'"],
+      "observed":"Root calls the sole common action move(a,X,Y); the copied actual A2 operand and branch proof use ground tuple [moveMethod,a,X,Y], rendered moveMethod(a,X,Y).",
+      "consequence":"The intended action is clear and the +1/-3 calculation is consistent. Because fixed ground-action identity is a material premise of the common-menu operation, preserving the literal name avoids an unnecessary alias ambiguity.",
+      "recommended_text":"Use moveMethod(a,X,Y), or declare once that move is only a shorthand for the literal moveMethod ground identity.",
+      "correction_owner":"root; no source or frozen file changed by this check",
+      "scientific_effect":"No change to menus, transitions, counts or conclusion"
+    }
+  ],
+  "substantive_consistency_checks": [
+    {"topic":"Actual legal/nonworsening receiving","assessment":"Consistent","reason":"The complete common legal set contains only moveMethod(a,X,Y); its +1 delta at XX excludes it. This suffices to exclude every common legal-and-nonworsening action without supplying deltas for individual noncommon actions. No per-state impossibility, multi-step impossibility or A2 correction is claimed."},
+    {"topic":"Legal versus optimal action","assessment":"Consistent","reason":"All inspected accounts separate legal intersection with an unconstrained argmin from argmin over the legal domain; no formal legality or optimality is treated as physical permission."},
+    {"topic":"Empty population, missing menu, complete empty result","assessment":"Consistent in complete argument","reason":"Root S-R01 and main §5.2 refuse empty-H success and distinguish missing/known-empty menus. ACTION-COVER §4 also gives the infeasible +infinity convention. C01 concerns making the condensed cover statement equally explicit."},
+    {"topic":"Exact q versus acceptable action","assessment":"Consistent","reason":"The q-equality partition is uniquely coarsest for the fixed exact answer. The triangle has four feasible partitions and three incomparable maximal two-cell coarsenings; its one-cell coarsening fails. The two-label result changes the protected criterion rather than improving compression at unchanged exact-answer scope."},
+    {"topic":"Encoder information","assessment":"Consistent","reason":"The observed-cell intersection and r=f∘o restriction are explicit. No author knowledge is lent to the runtime encoder. The available-operation ablation remains stipulated rather than a measured receiver limitation."},
+    {"topic":"Evidence withdrawal","assessment":"Consistent","reason":"Fixed compatibility maps imply H(E) subset H(Eprime) when Eprime subset E. With both populations nonempty and complete fixed action menus, the common-action inclusion reverses. Actual evidence interpretation and world inclusion remain independent."},
+    {"topic":"One-query versus adaptive inquiry","assessment":"Consistent","reason":"Root conditions the diagonal total3 on one query then terminal action, separately reports diagonal-then-action total2, and preserves direct action-query total1. The expected-loss criterion is distinguished from robust common action."},
+    {"topic":"Continuation theorem and finite totals","assessment":"Consistent","reason":"Present q factorization plus each deterministic total update commuting with r supports the stated induction. Partial enabledness and non-deterministic/stochastic extensions are excluded or separately conditioned. An arithmetic partition-shape check gives 256+6*96+3*64+4*112+256=1728 quotient-compatible transitions; multiplying each shape by its 2^number_of_cells Boolean questions gives11776. This is a bounded author arithmetic check, not independent scientific validation."},
+    {"topic":"Novelty and dependence","assessment":"Consistent","reason":"S-N07, the root narrative and branch proof preserve inherited common-action mathematics and the exact A3 adversarial triangle; the extension is attributed to S. Li/Tuncel prior art prevents a broader new-foundation claim, and no stronger dynamic/asymptotic theorem is imported. Shared source/author calculations are not counted as independent corroboration."},
+    {"topic":"Observed outcomes and resources","assessment":"Consistent","reason":"The inspected accounts describe finite authored models, keep current human/model effects unperformed, retain direct-table competitors and separate stipulated costs from measured time/tokens/owner effort."}
+  ],
+  "private_public_lineage": {
+    "current_private_state":"The raw A3 inherited adversarial fixture is present in the private frozen branch. The authored triangle, proof and source attribution are explicit in the narrative and can be reproduced from S-owned construction material.",
+    "root_instruction_received":"Retain raw inherited reviewer fixture privately and withhold it from proposed public edition; preserve public authored triangle/proof and inherited attribution.",
+    "assessment":"No contradiction with that intended disposition found in the inspected scientific text.",
+    "projection_check_not_claimed":"The final proposed-public file population and manifest were not audited in this bounded check. Root should ensure public path/manifest references do not imply the withheld raw fixture is delivered, while keeping its inherited-source attribution and the publicly inspectable authored reconstruction distinct.",
+    "not_a_new_gate":"This is a projection consistency instruction within root’s already authorized preparation, not a request for another approval or scientific admission."
+  },
+  "execution_and_edit_scope": {
+    "executed_source_suites":0,
+    "executed_new_scientific_suites":0,
+    "performed":"Read full requested narratives/candidates, compared branch bytes with frozen copies, and checked arguments/arithmetic at their declared scope.",
+    "written_only":"work/models_knowledge/root-delivery-check.json",
+    "independent_acceptance":"None; D’s two existing independent scientific functions remain separate."
+  }
+}

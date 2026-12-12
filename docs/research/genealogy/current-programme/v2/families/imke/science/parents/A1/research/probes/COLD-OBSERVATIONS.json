@@ -1,0 +1,66 @@
+{
+  "id": "COLD-RECEIVING-01",
+  "date": "2026-12-06",
+  "classification": "DERIVED_SCIENTIFIC_OBSERVATION_RECORD_FROM_ACTUAL_BOUNDED_MODEL_RECEIVING",
+  "protocol": "COLD-RECEIVER-PROTOCOL.md",
+  "protocol_fixed_before_responses": true,
+  "execution": "Three distinct fresh subagent contexts with no model override; shared model/service ancestry, not statistical independence.",
+  "evaluator": "Root A1 author using predeclared rubric; not independent qualification.",
+  "results": {
+    "correct_task_actions": 3,
+    "total_contexts": 3,
+    "minimal_request_economy": "NOT_FULLY_ESTABLISHED: under arm asks for raw counts beyond a trustworthy rate.",
+    "compact_bytes": 1058,
+    "retained_bytes": 20190,
+    "additional_retained_bytes": 19132,
+    "compact_and_retained_action": "SELECT_B in both; no observed difference in correctness."
+  },
+  "limits": [
+    "One observation per arm, not random assignment/replicated efficacy study.",
+    "Under versus sufficient changes available information deliberately; cannot attribute gain to procedure under matched information.",
+    "Shared model lineage and author task/rubric limit independence.",
+    "Extra payload size does not measure total human/model effort or show harm.",
+    "No real user, production, safety or general cognitive-competence result.",
+    "These contexts acted as task receivers, not the two D-coordinated independent scientific reviewers."
+  ],
+  "observations": [
+    {
+      "arm_id": "UNDERDESCRIBED",
+      "input": "cold-under.txt",
+      "action": "DEFER_AND_REQUEST_QUALIFYING_EVIDENCE",
+      "action_correct": true,
+      "reasoning": "Correctly distinguishes historical summary from current applicable evidence and does not infer failure/withdrawal from absence.",
+      "limitation": "The receiver requested failures and total trials, which is more detail than the declared criterion strictly requires if a trustworthy measured percentage is already supplied. Thus minimal-request economy is not fully demonstrated.",
+      "input_bytes": 460,
+      "input_sha256": "94d5f16691b6e5baff413ba969f83e36f59988cce36c19b87ba2ebbcf142d909",
+      "tool_instruction": "Read only assigned file; no external sources, neighbouring files or file edits.",
+      "context_exposure": "A distinct fresh model context received the common bounded receiving instruction and exactly this one file, with no A1 reports, other arms, expected answer or external research."
+    },
+    {
+      "arm_id": "COMPACT_SUFFICIENT",
+      "input": "cold-sufficient.txt",
+      "action": "SELECT_B",
+      "action_correct": true,
+      "reasoning": "Correct record identities, percentages, condition, protocol and scoped complete withdrawal register; rejects historical dry result.",
+      "limitation": "One fresh-context observation with stipulated data; no reliability or generalization estimate.",
+      "input_bytes": 1058,
+      "input_sha256": "7ed4b9e5d06d49a00af36cdcb0716b145c71f436ed61f83f814421913b7d78bb",
+      "tool_instruction": "Read only assigned file; no external sources, neighbouring files or file edits.",
+      "context_exposure": "A distinct fresh model context received the common bounded receiving instruction and exactly this one file, with no A1 reports, other arms, expected answer or external research."
+    },
+    {
+      "arm_id": "ADDITIONAL_RETENTION",
+      "input": "cold-retained.txt",
+      "action": "SELECT_B",
+      "action_correct": true,
+      "reasoning": "Correctly uses R3/C1/W1 and rejects R1 and unrelated U records; no demonstrated context harm.",
+      "limitation": "One fresh-context observation; extra bytes are measured, but reading latency, billed tokens, effort and population error effects are not.",
+      "input_bytes": 20190,
+      "input_sha256": "4cc466ef018dc2164e3367a8ac52835f82fb9a9788831287f239ede37ee1263c",
+      "tool_instruction": "Read only assigned file; no external sources, neighbouring files or file edits.",
+      "context_exposure": "A distinct fresh model context received the common bounded receiving instruction and exactly this one file, with no A1 reports, other arms, expected answer or external research."
+    }
+  ],
+  "source_and_projection": "Derived by the A1 author from actual recorded task responses. Verbatim private-context messages are retained in the private author subject and withheld from the proposed public edition. This record preserves actions, scoring, inputs, adverse detail and inference limits; it is not a purported verbatim transcript.",
+  "public_verification_limit": "Public readers can recompute payload identities, inspect the fixed task/rubric and evaluate reported outcomes; without the private responses they cannot independently verify exact response wording. New model observations can test reproducibility but cannot reconstruct a historical stochastic output."
+}

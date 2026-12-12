@@ -1,0 +1,97 @@
+{
+  "metadata": {
+    "date": "2026-12-06",
+    "task": "Bounded author supplement for three exact diagnosis DOI records",
+    "initial_questions": [
+      "Can exact methods be read from lawful public primary text?",
+      "Which mechanisms remain supported at abstract/preview depth?",
+      "Which hypothesis and evaluation gaps prevent theorem/efficacy promotion?",
+      "How should mechanisms map into existing diagnosis properties?"
+    ]
+  },
+  "searches": [
+    {
+      "id": "SEARCH-DIAS-01",
+      "date": "2026-12-06",
+      "engine": "system1",
+      "queries": [
+        "\"10.1109/TSMC.2025.3649682\"",
+        "\"10.1016/j.neunet.2025.107185\"",
+        "\"10.1007/s11704-025-50555-1\""
+      ],
+      "purpose": "Verify exact DOI publication identities and find primary accessible text; compare publisher records for status."
+    },
+    {
+      "id": "SEARCH-DIAS-02",
+      "date": "2026-12-06",
+      "engine": "system1",
+      "queries": [
+        "\"Effective Fault Identification Approach for Model-Based Diagnosis\" pdf",
+        "\"Enhancing model-based diagnosis with multiple pseudo-normal observations\" pdf",
+        "\"Two algorithms for improving model-based diagnosis using multiple observations and deep learning\" pdf"
+      ],
+      "purpose": "Recover full author/publisher PDFs or detailed indexed primary sections for the three exact studies."
+    },
+    {
+      "id": "SEARCH-DIAS-03",
+      "date": "2026-12-06",
+      "engine": "system2",
+      "queries": [
+        "\"11345820\" authors \"Effective\" diagnosis",
+        "\"DKIPNO\" pdf key nodes",
+        "\"Discret2DiMO\" github",
+        "\"Effective Fault Identification\" \"BAMHS\""
+      ],
+      "purpose": "Find author identities, algorithm-level indexed text and author code/preprints; attempt alternative public publisher full-text routes."
+    },
+    {
+      "id": "SEARCH-DIAS-04",
+      "date": "2026-12-06",
+      "engine": "system1",
+      "queries": [
+        "site:ieeexplore.ieee.org \"11345820\" \"Authors\" \"Ouyang\"",
+        "\"10.1109/TSMC.2025.3649682\" \"BAMHS\" \"probability\"",
+        "site:sciencedirect.com/science/article/pii/S0893608025000644 \"dictionary\" \"observations\""
+      ],
+      "purpose": "Last bounded primary search for IEEE author/method details and exact publisher-preview dictionary-cache mechanism."
+    }
+  ],
+  "retrievals": [
+    {
+      "sequence": 1,
+      "route": "Three parent-provided publisher URLs",
+      "result": "HEP abstract available; IEEE/ScienceDirect direct opens inaccessible"
+    },
+    {
+      "sequence": 2,
+      "route": "Springer counterpart, HEP PDF icon/highlights and PubMed",
+      "result": "Springer subscription preview; icon image only; highlights inaccessible; indexed PubMed abstract available"
+    },
+    {
+      "sequence": 3,
+      "route": "HEP /EN/PDF/ DOI endpoint",
+      "result": "No-download-permission response; stopped this route"
+    },
+    {
+      "sequence": 4,
+      "route": "IEEE /document URL",
+      "result": "JavaScript anti-bot page; stopped this route"
+    },
+    {
+      "sequence": 5,
+      "route": "ScienceDirect /abs/pii alternate",
+      "result": "Direct open failed; primary indexed preview read"
+    },
+    {
+      "sequence": 6,
+      "route": "Related HEP low-cost-identification page",
+      "result": "Metadata inspected only; identical generic change-history boilerplate observed"
+    },
+    {
+      "sequence": 7,
+      "route": "Crossref API web open then direct public urllib GET",
+      "result": "Web tool open failed; publisher-deposited author and bibliographic metadata successfully obtained; staging content link not followed"
+    }
+  ],
+  "stopping_judgment": "Exact DOI/title/algorithm and author/repository/code searches plus primary public routes were tried. Full methods remained behind observed barriers or unrecovered. Retain mechanism at actual depth; do not exclude for access alone; no speculative theorem premises or universal performance claims."
+}

@@ -1,0 +1,173 @@
+{
+  "schema": "IMKE-S-v3-qualitative-packet-input",
+  "actual_OP14": {
+    "name": "Actual premise lineage received at the external-interpretation boundary",
+    "analytical_dependency_graph": {
+      "K1_incidence": {
+        "kind": "author_stipulated_context",
+        "parents": []
+      },
+      "DG_basis_and_answers": {
+        "kind": "derived",
+        "parents": [
+          "K1_incidence"
+        ]
+      },
+      "CDUB_basis_and_answers": {
+        "kind": "derived",
+        "parents": [
+          "K1_incidence"
+        ]
+      },
+      "old_closure_answer_agreement": {
+        "kind": "derived",
+        "parents": [
+          "DG_basis_and_answers",
+          "CDUB_basis_and_answers"
+        ]
+      },
+      "CMP01_old_answer_factorization": {
+        "kind": "derived",
+        "parents": [
+          "old_closure_answer_agreement"
+        ]
+      },
+      "u_abc_received_row": {
+        "kind": "author_stipulated_context_delta",
+        "parents": []
+      },
+      "CMP01_changed_answer_factorization": {
+        "kind": "derived",
+        "parents": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      }
+    },
+    "leaf_dependencies": {
+      "K1_incidence": [
+        "K1_incidence"
+      ],
+      "DG_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "CDUB_basis_and_answers": [
+        "K1_incidence"
+      ],
+      "old_closure_answer_agreement": [
+        "K1_incidence"
+      ],
+      "CMP01_old_answer_factorization": [
+        "K1_incidence"
+      ],
+      "u_abc_received_row": [
+        "u_abc_received_row"
+      ],
+      "CMP01_changed_answer_factorization": [
+        "K1_incidence",
+        "u_abc_received_row"
+      ]
+    },
+    "shared_context_premise": [
+      "K1_incidence"
+    ],
+    "independent_empirical_observation_leaves": [],
+    "receiving_slot": "CMP-01 input: External interpretation if applied",
+    "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+    "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+    "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+  },
+  "task": "For each of the seven named OP14 derivation nodes, recover exactly the source-root identities and their supplied author-stipulated kinds. This is the root-genealogy question already meaningful in CMP05; it is not the numerical closure question or a full derivation-path/physical independence query.",
+  "source_receipt": {
+    "path": "proposed-public-edition/parents/A2/experiments/composite_receiving/other_ports/results.json",
+    "sha256": "5c47fd1277f8e9026c75805d595573e64f42ac1c5fc83fd7407a6a507eb862e2",
+    "json_pointer": "/constructions/OP14",
+    "value": {
+      "name": "Actual premise lineage received at the external-interpretation boundary",
+      "analytical_dependency_graph": {
+        "K1_incidence": {
+          "kind": "author_stipulated_context",
+          "parents": []
+        },
+        "DG_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "CDUB_basis_and_answers": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence"
+          ]
+        },
+        "old_closure_answer_agreement": {
+          "kind": "derived",
+          "parents": [
+            "DG_basis_and_answers",
+            "CDUB_basis_and_answers"
+          ]
+        },
+        "CMP01_old_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "old_closure_answer_agreement"
+          ]
+        },
+        "u_abc_received_row": {
+          "kind": "author_stipulated_context_delta",
+          "parents": []
+        },
+        "CMP01_changed_answer_factorization": {
+          "kind": "derived",
+          "parents": [
+            "K1_incidence",
+            "u_abc_received_row"
+          ]
+        }
+      },
+      "leaf_dependencies": {
+        "K1_incidence": [
+          "K1_incidence"
+        ],
+        "DG_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "CDUB_basis_and_answers": [
+          "K1_incidence"
+        ],
+        "old_closure_answer_agreement": [
+          "K1_incidence"
+        ],
+        "CMP01_old_answer_factorization": [
+          "K1_incidence"
+        ],
+        "u_abc_received_row": [
+          "u_abc_received_row"
+        ],
+        "CMP01_changed_answer_factorization": [
+          "K1_incidence",
+          "u_abc_received_row"
+        ]
+      },
+      "shared_context_premise": [
+        "K1_incidence"
+      ],
+      "independent_empirical_observation_leaves": [],
+      "receiving_slot": "CMP-01 input: External interpretation if applied",
+      "mathematical_factorization_change": "NONE: the finite theorem and computed fiber verdicts stand",
+      "consequence": "The actual basis/evaluator/factorization outputs reuse K1 and supply no independent empirical observation. They establish the stated finite answer relation; world adequacy remains a distinct premise. The v2 u_abc row adds a stipulated context delta, not a measured field observation.",
+      "limit": "This is a premise-identity ledger, not a statistical independence model or a new inference that all evidence is dependent."
+    }
+  },
+  "new_S_constructive_choices": {
+    "count_only_candidate": "Root count is an authored cheap proposed packet, evaluated against the fixed identity/kind task; no claim that the native source proposed it.",
+    "root_id_packet": "Use the already supplied root-ID sets and explicit two-root kind information from the same source DAG.",
+    "missing_dictionary": "Author deliberately withholds the dictionary as an interpretation-dependence control; no historical event is asserted."
+  },
+  "independent_premises": [
+    "The graph edges and node/root kinds have the supplied source semantics.",
+    "The finite symbolic receiver is explicitly given the root-kind dictionary for the positive branch.",
+    "The direct graph is retained as the adequate comparator."
+  ]
+}
