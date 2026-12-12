@@ -27,8 +27,9 @@ COMPOSED_PROFILE = "DOCS_PORTAL_TEST_V2"
 PRIOR_PROFILE = "DOCS_PORTAL_TEST_V3"
 CLAIM_PROFILE = "DOCS_PORTAL_TEST_V4"
 LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V6"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, CURRENT_PROFILE)
+RELEASE_PROFILE = "DOCS_PORTAL_TEST_V6"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V7"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -62,8 +63,13 @@ SOURCE_CONTRACTS[LICENSE_PROFILE] = SOURCE_CONTRACTS[CLAIM_PROFILE] | {
 }
 # V6 changes only the docs-portal test: runtime 0.4.1 identity, publication-state-aware
 # label checks and the v0.4.1.0 fixture. Its 49 portal invocations are unchanged.
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[LICENSE_PROFILE] | {
+SOURCE_CONTRACTS[RELEASE_PROFILE] = SOURCE_CONTRACTS[LICENSE_PROFILE] | {
     'tests/docs-portal.test.sh': '32870277a91405535ef1b79f4fea90f0348e72e269c495b21acf83ea91cfb048',
+}
+# V7 binds the paired scanner and language-control changes to the same event plan.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[RELEASE_PROFILE] | {
+    'tests/docs-portal.test.sh': '83cb71fe7983af6f1117569c4fd48d797a21df5b31e8e81d8b19b9ba6129020b',
+    'scripts/check-public-claim-boundaries.sh': 'f9d1c30bdc03eac14df91065c7fc6743999ea6a24537489db27cc7ca57e47731',
 }
 LIMITS = dict(events=64, entries=4096, depth=32, file_bytes=16 * 1024 * 1024,
               tree_bytes=64 * 1024 * 1024, stream_bytes=8 * 1024 * 1024,

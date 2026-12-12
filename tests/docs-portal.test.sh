@@ -1333,6 +1333,23 @@ with tempfile.TemporaryDirectory(prefix="claim-language-") as directory:
         elif not allowed and (relative not in result.stderr or reason not in result.stderr):
             failures.append((number, "wrong failure boundary", result.stderr))
         fixture.unlink()
+
+    # Keep rule-major diagnostics even when raw matches occur out of order.
+    relative = "docs/reviews/claim-language-mixed.md"
+    third = "current release-gate-verified public release is " + chr(96) + "v0.3.3.0" + chr(96)
+    sixth = "live public " + "v0.2.9.0 release"
+    mit, apache = "MIT " + "License", "Apache " + "License"
+    (fixture_root / relative).write_text(
+        f"{sixth}\nordinary text\n{third}\n{mit} and {apache}\n", encoding="utf-8")
+    result = subprocess.run(["bash", "scripts/check-public-claim-boundaries.sh"],
+                            cwd=fixture_root, capture_output=True, text=True)
+    license_reason = "license claim requires a LICENSE file or owner-selected license evidence"
+    expected = (
+        f"{relative}:3: current release claim must not pin the superseded v0.3.3.0 public release: {third}\n"
+        f"{relative}:1: current release install example must not point at the prior public release: {sixth}\n"
+        f"{relative}:4: {license_reason}: {mit.lower()}\n"
+        f"{relative}:4: {license_reason}: {apache.lower()}\n")
+    assert (result.returncode, result.stdout, result.stderr) == (1, "", expected), result
 assert not failures, failures
 print(f"public claim language controls: {len(checks)} passed")
 PY
@@ -1348,7 +1365,11 @@ from pathlib import Path
 
 Path(sys.argv[1]).write_text("Local installs do not " + "auto-" + "update.\n", encoding="utf-8")
 PY
+# Both adjacent assertions concern the same unmodified benign fixture.
+unset benign_claim_scan_ok
+benign_claim_scan_ok=0
 if bash scripts/check-public-claim-boundaries.sh >/dev/null 2>&1; then
+  benign_claim_scan_ok=1
   ok "check-public-claim-boundaries.sh allows negative local install update context"
 else
   fail_check "check-public-claim-boundaries.sh rejected negative local install update context"
@@ -1356,7 +1377,7 @@ fi
 
 if grep -Fq 'S³E held-out source mutation false-passed' \
      scripts/check-public-claim-boundaries.sh &&
-   bash scripts/check-public-claim-boundaries.sh >/dev/null 2>&1; then
+   [ "$benign_claim_scan_ok" = 1 ]; then
   ok "public-claim acceptance guards S³E title/no-mode/cheap-path held-outs"
 else
   fail_check "public-claim acceptance lacks S³E source-coupled held-outs"

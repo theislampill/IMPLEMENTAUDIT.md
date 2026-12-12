@@ -1006,7 +1006,7 @@ def portal_capture_cases(directory):
     assert record["schema"] == "implementaudit.verifier-run.v4"
     portal = record["portal_events"]
     assert portal["complete"] and portal["coverage"] == "FINITE_PORTAL_INVOCATIONS_COMPLETE"
-    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V6"
+    assert portal["request"]["profile"] == "DOCS_PORTAL_TEST_V7"
     assert len(portal["events"]) == 49
     events = [json.loads((output / "portal-events" / name / "event.json").read_bytes())
               for name in portal["events"]]
