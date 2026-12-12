@@ -390,33 +390,42 @@ def check_commands():
         return item, {}
 
 
-    rows = {item: command_row(item) for item in items}
-    mandatory_rows = [(item, rows[item][1]) for item in items]
-    for item, fields in mandatory_rows:
+    covered = []
+    tagged = []
+    for item in items:
+        command, fields = command_row(item)
         if "property" in fields or "coverage" in fields:
             if not usable(fields.get("expected")):
                 die("tagged mandatory command needs expected success shape: " + item)
         elif not re.search(r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|last ~?10 lines)\b", item, re.I):
             die("mandatory command needs expected success shape: " + item)
-
-    def bank(key, label, warning, required):
-        tagged = [row for row in mandatory_rows if key in row[1]]
-        if not tagged:
-            print(f"validate-phase: WARNING legacy {warning} - new commands require {required}", file=sys.stderr)
-        elif len(tagged) != len(items):
-            missing = [i for i, fields in mandatory_rows if key not in fields]
-            die(f"## Mandatory commands mixes {label} and untagged items; require {required}: " + "; ".join(missing[:3]))
-        return tagged
-
-    for item, fields in bank("property", "tagged", "spec", "property and scope"):
-        if fields["property"].casefold() not in {"structural", "behavioral", "provenance"}:
-            die("invalid evidence property tag (allowed: structural / behavioral / provenance; authorization is a separate gate, not a property): " + item)
-        if not usable(fields.get("scope")):
-            die("property-tagged command lacks `scope:` (what this check tests): " + item)
-
-    for item, fields in mandatory_rows:
         require_coverage_shape(item, fields)
-    covered = bank("coverage", "coverage-tagged", "coverage bank", "coverage: full|partial and a capture file")
+        if "coverage" in fields:
+            covered.append((item, command, fields))
+        if "property" not in fields:
+            continue
+        tagged.append(item)
+        kind = fields["property"].casefold()
+        if kind not in {"structural", "behavioral", "provenance"}:
+            die("invalid evidence property tag (authorization is a separate gate): " + item)
+        if not usable(fields.get("scope")):
+            die("property-tagged command lacks `scope:`: " + item)
+        if kind == "behavioral":
+            acceptance = fields.get("acceptance", "").casefold()
+            if not acceptance:
+                die("missing `acceptance:`: " + item)
+            if acceptance not in {"free-text", "non-textual"}:
+                die("bad `acceptance:`: " + item)
+            if acceptance == "free-text":
+                for key in CONTROL_FIELDS:
+                    if not usable(fields.get(key)):
+                        die(f"missing `{key}:`: " + item)
+
+    for group, label, legacy in ((tagged, "tagged", "spec"), (covered, "coverage-tagged", "coverage bank")):
+        if not group:
+            print(f"validate-phase: WARNING legacy {legacy} - new commands require property, scope and coverage", file=sys.stderr)
+        elif len(group) != len(items):
+            die(f"## Mandatory commands mixes {label} and untagged items")
 
     WHOLE_CAPTURE = re.compile(
         r"(?<!\S)(?P<operator>1?>|&>)[ \t]*"
@@ -450,10 +459,10 @@ def check_commands():
         return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
 
 
+    root = Path(sys.argv[1]).absolute().parent.parent
     captures = set()
-    for item, fields in covered:
+    for item, command, fields in covered:
         value = fields["coverage"].casefold()
-        command = rows[item][0]
         # Mask literal punctuation for operator checks only. Always match
         # the capture target against the original bytes at the same offsets.
         syntax = re.sub(r"""(?<!\S)(?:'[^']*'|"[^"$\\\x60]*")(?=\s|$)""",
@@ -464,7 +473,7 @@ def check_commands():
         if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
             die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
         target = capture_value.strip("'\"")
-        key = os.path.normcase(os.path.normpath(target.removeprefix("<run-root>/")))
+        key = os.path.normcase(os.path.normpath(root / target.removeprefix("<run-root>/")))
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)
@@ -491,19 +500,29 @@ def check_commands():
         # Bind the producer, before any filter. The run-root placeholder is data.
         tee = capture.re is TEE_CAPTURE
         redirects = 1 if tee or capture["operator"] == "&>" else 2
-        prefix = command[start:capture.start()]
+        producer = command[start:capture.start()]
         try:
-            producer = prefix
             if tee:
                 producer = re.sub(r"2>&1\s*\|\s*$", "", producer)
             producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
             if re.match(r"!(?=\s|$)", producer):
                 die("negation inverts the producer exit authority")
-            words = shlex.split(producer)
-            # A leading assignment or redirect cannot be the executable.
-            executable = next((w for w in words if not re.match(
-                r"[A-Za-z_]\w*(?:\[.*\])?\+?=", w)), "")
-            if not executable or re.match(r"\d*<", executable):
+            # Admit simple prefixes only. Never split a compound assignment
+            # into an apparent executable, or credit an input operand.
+            words = iter(shlex.split(producer))
+            for word in words:
+                assignment = re.match(r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?=", word)
+                if assignment:
+                    if re.search(r"[()\x60]", word[assignment.end():]):
+                        die("full capture requires a verification producer outside compound assignments")
+                elif re.fullmatch(r"\d*<", word):
+                    next(words, None)
+                elif re.match(r"\d*<", word):
+                    if "<<" in word:
+                        die("full capture requires a verification producer with simple stdin")
+                elif word:
+                    break
+            else:
                 die("full capture requires a verification producer")
             commented = shlex.split(command, comments=True) != shlex.split(command)
         except ValueError:
@@ -639,25 +658,6 @@ def check_commands():
         if members is None and not MECHANICAL.search(source):
             die("census `enumeration_source:` must name a mechanical command or "
                 "explicit list")
-
-    free_text = []
-    for item, fields in mandatory_rows:
-        if fields.get("property", "").casefold() != "behavioral":
-            continue
-        acceptance = fields.get("acceptance", "").casefold()
-        if not acceptance:
-            die('missing `acceptance:`: ' + item)
-        if acceptance not in {"free-text", "non-textual"}:
-            die('bad `acceptance:`: ' + item)
-        if acceptance == "free-text":
-            free_text.append((item, fields))
-    for field in CONTROL_FIELDS:
-        missing = [item for item, fields in free_text if not usable(fields.get(field))]
-        if missing:
-            sys.stderr.write(
-                f"validate-phase: missing `{field}:`: "
-                + "; ".join(missing[:3]) + "\n")
-            raise SystemExit(1)
 
 def check_steps():
     VAGUE = re.compile(

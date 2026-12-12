@@ -1500,6 +1500,15 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+- The structural and portable owners use the same recursive phase
+  population and logical capture paths. Run-local evidence takes
+  precedence over legacy repository notation. Distinct spellings can
+  alias a destination. Storage identity still needs physical receiving.
+- Terminal disposition requires matching completed or deferred status
+  families. Changed work counts as done. Deferral needs an owner
+  decision. Repeated DONE or Status records are ambiguous. Test with
+  tests/turn-disposition-cases.py and tests/run-root-validation.test.sh.
+
 - Portable disposition collects the same declarations as DONE even for
   final capture fields. A quoted argument does not name a dependency.
   Repeated status after DONE refuses. The two owners keep their separate
@@ -2395,6 +2404,12 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Phase admission accepts simple leading input redirection followed by a
+producer. Compound assignment prefixes are outside its supported grammar.
+This check does not run a shell. The direct review population includes
+dot-prefixed Markdown, excluding nested fixtures from successor decisions.
+See tests/lossless-evidence-capture.test.sh and tests/run-root-validation.test.sh.
 
 The declaration needs an actual producer before the redirect or first tee.
 Setup and assignments alone cannot establish it. Each mandatory command

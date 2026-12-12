@@ -360,6 +360,28 @@ def main():
         case('yield-quoted-capture-argument', 'NONTERMINAL_YIELD', True,
             lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n',
                 "## Mandatory commands\n- producer --label 'note; capture: ../outside; text' - property: structural; capture: evidence/future.log; expected: exit 0\n"))
+        def terminal_pair(r,p,road,local,decision,crlf=False):
+            replace(r/'ROADMAP.md','| done |','| '+road+' |')
+            phase=r/'phases/phase-1.md'
+            replace(phase,'Status: done','Status: '+local+('\nOwner decision: defer reviewed criterion' if decision else ''))
+            if crlf: phase.write_bytes(phase.read_text().replace('\n','\r\n').encode())
+        for name,road,local,decision,crlf,accepted in (
+            ('changed','done','changed',False,False,True),
+            ('crlf','done','done',False,True,True),
+            ('deferral','deferred','deferred',True,False,True),
+            ('unowned','deferred','deferred',False,False,False),
+            ('cross-done','done','deferred',False,False,False),
+            ('cross-defer','deferred','done',True,True,False),
+            ('false-prefix','deferredXYZ','deferred',True,False,False),
+        ):
+            case('closure-family-'+name,'TERMINAL_CLOSURE',accepted,
+                 lambda r,p:terminal_pair(r,p,road,local,decision,crlf))
+        def nested_capture(root,record):
+            child=root/'phases/archive'
+            child.mkdir()
+            (child/'phase-8.md').write_text(f'## Mandatory commands\n- true; capture: {tmp.as_posix()}/outside.log\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n')
+        case('yield-nested-external-capture','NONTERMINAL_YIELD',False,
+             nested_capture,contains='unsupported external read dependency',expected_exit=3)
         case('closure-contradictory-status', 'TERMINAL_CLOSURE', False,
             lambda r,p: replace(r/'phases/phase-1.md', 'Status: done', 'Status: open\nStatus: done'))
         case('yield-leading-external-capture', 'NONTERMINAL_YIELD', False,

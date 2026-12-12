@@ -23,7 +23,24 @@ phase_parser() {
   cat <<'PY'
 import os,re,shlex,sys
 
-def phase_captures(source):
+from pathlib import Path
+
+def phase_status(text):
+    parts=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",text)
+    values=re.findall(r"(?m)^Status:[ \t]*(.*)$",parts[-1]) if len(parts)>1 else []
+    if len(parts)>2 or len(values)>1:
+        raise ValueError("ambiguous phase status")
+    return values[0].strip().lower() if values else ""
+
+def family(status):
+    if re.match(r"^(done|changed|verified|pass|focused pass|complete|completed|closed)( |$)|^complete;",status):
+        return "done"
+    if re.match(r"^deferred\b",status):
+        return "deferred"
+    if status in "open ready ready_to_dispatch in_phase paused blocked interrupted pending dispatchable finding_closure_pending audit_handoff handoff unverified".split() or re.match(r"in[ _]progress( |$)",status):
+        return "open"
+
+def phase_captures(source,root):
     rows=[]
     active=False
     for line in source.splitlines():
@@ -56,11 +73,24 @@ def phase_captures(source):
             if match and not (match[1] and capture):
                 raise ValueError("expected output line requires capture and literal")
             if capture:
-                key=os.path.normcase(os.path.normpath(capture.removeprefix("<run-root>/")))
+                local=capture.removeprefix("<run-root>/")
+                target=os.path.join(root,local)
+                if capture.startswith("$") and not match:
+                    target=None  # legacy unresolved variable
+                elif capture.startswith(root.as_posix()+"/"):
+                    target=capture
+                elif not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")):
+                    repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
+                    if sep and ".IMPLEMENTAUDIT/" in capture:
+                        target=repo+"/.IMPLEMENTAUDIT/"+capture.split(".IMPLEMENTAUDIT/",1)[1]
+                key=os.path.normcase(os.path.abspath(target or capture))
                 if key in seen:
                     raise ValueError("duplicate capture")
                 seen.add(key)
-                yield capture,match[1] if match else ""
+                if match and (not local.startswith("evidence/") or
+                              any(x in ("",".","..") for x in local.split("/"))):
+                    raise ValueError("expected output requires canonical run-local evidence")
+                yield capture,target,match[1] if match else ""
             break
 PY
 }
@@ -350,12 +380,12 @@ try:
             try:review_owner_before=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))
             if ahead and review_first!=[review_owner_before]:refuse('unsupported repository review owner changed during disposition validation')
-        for phase in (root/'phases').glob('phase-*.md'):
+        for phase in (root/'phases').rglob('phase-*.md'):
             # Check dependencies here; their owner decides DONE captures.
             contained(phase)
             phase_text=safe_read(phase)[0].decode('utf-8')
-            for raw, _ in phase_captures(phase_text):
-                contained(raw.replace('<run-root>/',str(root)+'/'),optional=True)
+            for raw,target,_ in phase_captures(phase_text,root):
+                contained(target or raw,optional=True)
         if args.disposition!='NONTERMINAL_YIELD':
             repo=run(['git','rev-parse','--show-toplevel']).stdout.strip()
             git_identity=lambda:tuple(run(command).stdout for command in (['git','-C',repo,'rev-parse','HEAD'],['git','-C',repo,'rev-parse','--abbrev-ref','HEAD'],['git','-C',repo,'status','--porcelain']))
@@ -426,13 +456,10 @@ try:
                 phase=contained('phases/phase-'+number+'.md');phase_text=safe_read(phase)[0].decode('utf-8')
                 if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
                 run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                deferred=row['Status'].lower().startswith('deferred')
-                if row['Status'].lower() not in {'done','verified','pass','complete','completed','closed'} and not deferred:refuse('nonterminal declared phase')
-                tail=re.split(r'(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$',phase_text)
-                if len(tail)!=2:refuse('phase lacks terminal DONE evidence')
-                tail=tail[1]
-                if not re.search(r'(?m)^Status:[ \t]*(?i:(done|verified|pass|complete|completed|closed|deferred)( |$)|complete;)',tail):refuse('phase lacks terminal DONE evidence')
-                if deferred:
+                status=family(row["Status"].lower())
+                if status not in ("done","deferred"):refuse("nonterminal declared phase")
+                if status!=family(phase_status(phase_text)):refuse("phase lacks matching terminal DONE evidence")
+                if status=="deferred":
                     if not concrete(fields(phase_text).get('Owner decision')):refuse('deferred phase lacks owner decision')
                 elif re.search(r'(?m)^\s*- \[ \]',phase_text):refuse('phase has unverified required criterion')
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
@@ -1106,80 +1133,38 @@ check_background_chains() {
 }
 
 check_done_phase_captures() {
-  local phase="$1" status phase_n capture target repo_prefix expected_line snapshot
-  status="$(awk '
-    /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { if(done++) exit 1; next }
-    done && /^Status:/ {
-      if(found++) exit 1
-      sub(/^Status:[[:space:]]*/, ""); print tolower($0)
-    }
-  ' "$phase")" || { err "ambiguous phase status: $phase"; return; }
-  case "$status" in
-    open|ready|ready_to_dispatch|in_phase|in\ progress|in\ progress\ *|in_progress|in_progress\ *|paused|blocked|interrupted|pending|dispatchable|finding_closure_pending|audit_handoff|handoff) return ;;
-  esac
-  local terminal='^((done|verified|pass|focused pass|complete|completed|closed)( |$)|complete;)'
-  if ! [[ "$status" =~ $terminal ]]; then
-    [ -f "$roadmap" ] || return 0
-    phase_n="$(basename "$phase" | sed -n 's/^phase-\([0-9][0-9]*\)\.md$/\1/p')"
-    status="$(awk -F'|' -v n="$phase_n" '
-      function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
-      /^\|/ {
-        if (!phase_table) {
-          first=tolower(trim($2)); second=tolower(trim($3)); status_col=0
-          if (first == "phase" || (first == "#" && second == "phase")) {
-            for (i=2; i<NF; i++) if (tolower(trim($i)) == "status") status_col=i
-            if (status_col) phase_table=1
-          }
-          next
-        }
-        if (trim($2) == n) { print tolower(trim($status_col)); exit }
-        next
-      }
-      phase_table && NF && $0 !~ /^[ \t]*$/ { phase_table=0 }
-    ' "$roadmap")"
-    [[ "$status" =~ $terminal ]] || return 0
-  fi
-  repo_prefix=""
-  case "$run_root" in
-    */.IMPLEMENTAUDIT/*) repo_prefix="${run_root%%/.IMPLEMENTAUDIT/*}" ;;
-    .IMPLEMENTAUDIT/*) repo_prefix="." ;;
-  esac
-  # Join the same mandatory list items as validate-phase before matching
-  # evidence. A quoted command argument is not an evidence declaration.
-  local declarations
-  declarations="$(
-    { phase_parser; cat <<'PY'
-from pathlib import Path
-for capture, literal in phase_captures(Path(sys.argv[1]).read_text(encoding="utf-8")):
-    sys.stdout.buffer.write(f"{capture};{literal}\n".encode())
+  local phase capture target expected_line snapshot
+  { phase_parser; cat <<'PY'
+root,roadmap=map(Path,sys.argv[1:])
+fallback={}
+column=None
+if roadmap.is_file():
+    for line in roadmap.read_text(encoding="utf-8").splitlines():
+        if not line.startswith("|"):
+            if line.strip():column=None
+            continue
+        cells=[c.strip().lower() for c in line.split("|")[1:-1]]
+        if not cells:continue
+        if cells[0]=="phase" or cells[:2]==["#","phase"]:
+            column=cells.index("status") if "status" in cells else None
+        elif column is not None and column<len(cells):
+            fallback.setdefault(cells[0],family(cells[column]))
+for phase in sorted((root/"phases").rglob("phase-*.md")):
+    if not phase.is_file() or phase.is_symlink():continue
+    text=phase.read_text(encoding="utf-8")
+    state=family(phase_status(text)) or fallback.get(phase.stem[6:])
+    if state!="done":continue
+    for capture,target,literal in phase_captures(text,root):
+        if target:
+            for value in (phase.name,capture,target,literal):
+                if "\0" in value:raise ValueError("invalid phase evidence")
+                sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-    } | "${reader_py[@]}" - "$phase"
-  )" || { err "invalid phase evidence: $phase"; return; }
-  while IFS=';' read -r capture expected_line; do
-    [ -n "$capture" ] || continue
-    case "$capture" in
-      '<run-root>') target="$run_root" ;;
-      '<run-root>/'*) target="$run_root/${capture#<run-root>/}" ;;
-      /*|[A-Za-z]:*) target="$capture" ;;
-      "$run_root"/*) target="$capture" ;;
-      *.IMPLEMENTAUDIT/*)
-        capture=".IMPLEMENTAUDIT/${capture#*.IMPLEMENTAUDIT/}"
-        target="${repo_prefix:+$repo_prefix/}$capture"
-        ;;
-      evidence/*) target="$run_root/$capture" ;;
-      ./evidence/*) target="$run_root/${capture#./}" ;;
-      *)
-        [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
-        continue ;;
-    esac
+  } | "${reader_py[@]}" - "$run_root" "$roadmap" > "$validation_snapshots/captures" ||
+    { err "invalid phase evidence"; return; }
+  while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
+        IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
     if [ -n "$expected_line" ]; then
-      case "$capture" in
-        '<run-root>/evidence/'*|evidence/*) ;;
-        *) err "DONE phase $(basename "$phase") expected output requires a run-local evidence capture"; continue ;;
-      esac
-      case "/$capture/" in
-        */../*|*/./*|*//*) err "DONE phase $(basename "$phase") expected output capture path is not canonical"; continue ;;
-      esac
       snapshot="$validation_snapshots/phase-output-line"
       if [ "$nonterminal_yield" = yes ]; then
         yield_track_dependency --capture "$target" "$snapshot" || { err "yield read-set DONE capture failed: $capture"; continue; }
@@ -1199,7 +1184,7 @@ PY
     elif ! has_non_whitespace "$target"; then
       err "DONE phase $(basename "$phase") declared capture is blank: $capture"
     fi
-  done <<< "$declarations"
+  done < "$validation_snapshots/captures"
 }
 
 mode=full
@@ -1597,8 +1582,8 @@ else
 fi
 
 if [ "$mode" = full ] && [ -d "$run_root/phases" ]; then
-  while IFS= read -r phase; do check_done_phase_captures "$phase"; done \
-    < <(find "$run_root/phases" -type f -name 'phase-*.md' -print | sort)
+  check_done_phase_captures
+
 fi
 
 if [ -f "$state" ]; then
@@ -2034,8 +2019,8 @@ fi
 # retain their own custody and must not activate the current root's parser.
 # Installed consumers without the repo checker still fail closed for an actual
 # direct live row instead of silently treating the contract as optional.
-if grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)' \
-  "$canonical_record_root"/*.md 2>/dev/null; then
+if (shopt -s dotglob; grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)' \
+  "$canonical_record_root"/*.md 2>/dev/null); then
   validator_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." 2>/dev/null && pwd || true)"
   live_cold_checker="$validator_repo_root/scripts/check-cold-review-contract.sh" # source repo checker; absent from installed skill by design
   if [ -z "$validator_repo_root" ] || [ ! -f "$live_cold_checker" ] || [ -L "$live_cold_checker" ]; then

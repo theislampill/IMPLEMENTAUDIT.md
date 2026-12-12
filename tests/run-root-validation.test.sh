@@ -237,6 +237,28 @@ bash "$helper" "$tmp/smoke-b-result"
   done
 )
 
+# Evidence subdirectories do not redirect lookup to repository metadata.
+(
+  root="$tmp/local-path"
+  cp -r "$tmp/good" "$root"
+  mkdir -p "$root/evidence/.IMPLEMENTAUDIT" "$tmp/.IMPLEMENTAUDIT"
+  log=evidence/.IMPLEMENTAUDIT/sample.log
+  spec="$root/phases/phase-1.md"
+  write_capture_phase "$spec" done "$log"
+  helper="$PWD/$helper"
+  cd "$tmp"
+  printf 'foreign\n' > .IMPLEMENTAUDIT/sample.log
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'declared capture is missing'* ]]; then
+    echo 'unrelated evidence satisfied local requirement' >&2; exit 1
+  fi
+  mv .IMPLEMENTAUDIT/sample.log "$root/$log"
+  bash "$helper" "$root"
+  sed -i "/^- true/{p;s@evidence/@$root/evidence/@g;}" "$spec"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'duplicate capture'* ]]; then
+    echo 'absolute capture alias not discriminated' >&2; exit 1
+  fi
+)
+
 mkdir -p "$tmp/done-capture-missing"
 cp -r "$tmp/good/." "$tmp/done-capture-missing/"
 write_capture_phase "$tmp/done-capture-missing/phases/phase-1.md" done \
@@ -1141,6 +1163,12 @@ expect_cold_review_fail "$live_deterministic" \
   expect_cold_review_fail "$live_deterministic" "owner bytes are not qualified" "stale repository checker"
   mv "$tmp/mixed/scripts/check-cold-review-contract.sh" "$tmp/mixed/retained.sh"
   expect_cold_review_fail "$live_deterministic" "require the repository cold-review checker" "absent repository checker"
+)
+
+(
+  root="$(review_case hidden-successor)"
+  grep '^successor-review:' "$live_deterministic/STATE.md" > "$root/.current-review.md"
+  expect_cold_review_fail "$root" "live successor/non-verdict contract failed" "hidden direct successor"
 )
 
 live_dropped_findings="$(review_case live-dropped-findings)"

@@ -109,6 +109,9 @@ cases = {
     "no-first-stage": s.replace(before, "2>&1 | tee evidence/build.log; exit ${PIPESTATUS[0]}"),
     "assignment-only": s.replace(before, "X=1 > evidence/build.log 2>&1"),
     "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
+    "no-array": s.replace("npm run build", "X=(one two)"),
+    "no-array-append": s.replace("npm run build", "X+=(one two)"),
+    "valid-leading": s.replace("npm run build", "< input.txt producer"),
     "no-append": s.replace("npm run build", "X+=1"),
     "no-index": s.replace("npm run build", "X[0]=ok"),
     "no-stdin": s.replace("npm run build", "< input.txt"),
@@ -137,7 +140,7 @@ cases = {
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
