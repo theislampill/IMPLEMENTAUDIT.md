@@ -1464,8 +1464,8 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = '9dc859572afbda7177b8e4b3d089ed95beafac1820971eacc850fc6fa79886ff'
-_NATIVE_STATIC_OWNER_BYTES = 475650
+_NATIVE_STATIC_OWNER_SHA256 = '92ea012171782a6df54a3fd863d947403517b15a5f370cce212cd6812d43d649'
+_NATIVE_STATIC_OWNER_BYTES = 477815
 def _profile_sizes(rows):
     return {digest: int(size) for digest, size in (row.split() for row in rows.splitlines() if row)}
 
@@ -1476,6 +1476,7 @@ de6148fcf88276b5f0258ed54663f49d6b20018a3bdef1d53b7d606039cf1150 471819
 109c46e79add37b48f8c48767573188ac8eb62cab4f46eef9008e98d6da3e54e 473096
 1ae70eba31e6b48053123b0c00f86d485d446138fdf0226577d8e2766563110d 474373
 9dc859572afbda7177b8e4b3d089ed95beafac1820971eacc850fc6fa79886ff 475650
+92ea012171782a6df54a3fd863d947403517b15a5f370cce212cd6812d43d649 477815
 e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4 446781
 d6bce82752917ee44569e28d0e9747f1d48547ef41af07869685d0edc87027a0 457239
 9b393a197644f0cab8a7165a06b00589c24eadce076b428a1bb6ffd493648934 454405

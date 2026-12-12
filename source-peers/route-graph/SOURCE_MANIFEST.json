@@ -173,8 +173,8 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 258474,
-      "sha256": "a684b42d3a941befb6647d1f9b44f8c7dbdc39f21427f8dab5f5b0a63b3ab8ce",
+      "bytes": 258546,
+      "sha256": "3a2dc0d43a167644dbdfbe93c38f335b80b9976b05d7ea608652badbbfc2c620",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
@@ -338,6 +338,10 @@
       "dg18_bracket_preimage": {
         "bytes": 258330,
         "sha256": "737f33b412ba42c7b0e1d4d1900f03df38834cdc0f154c002f989cf1771639f6"
+      },
+      "operational_evidence_population_preimage": {
+        "bytes": 258474,
+        "sha256": "a684b42d3a941befb6647d1f9b44f8c7dbdc39f21427f8dab5f5b0a63b3ab8ce"
       }
     }
   ],

@@ -465,7 +465,12 @@ REPOSITORY_MAX_FILES = 4096
 REPOSITORY_MAX_FILE_BYTES = 16 * 1024 * 1024
 REPOSITORY_MAX_TOTAL_BYTES = 128 * 1024 * 1024
 REPOSITORY_MAX_PYTHON_BYTES = 1024 * 1024
+# Opt-in repository-only scan. Count every readable byte on each of the
+# four physical passes. Only bounded parser inputs survive the first pass.
+REPOSITORY_LARGE_MAX_FILES = 8192
+REPOSITORY_LARGE_MAX_TOTAL_BYTES = 1024 * 1024 * 1024
 SECURE_FILE_MAX_BYTES = 16 * 1024 * 1024
+SNAPSHOT_INSPECTION_MAX_BYTES = 16 * 1024 * 1024
 GIT_METADATA_MAX_FILES = 4096
 GIT_METADATA_MAX_BYTES = 128 * 1024 * 1024
 
@@ -1053,13 +1058,14 @@ def _physical_file_row(relative, data=None, file_type=None):
 
 def _require_repository_snapshot_stable(
         root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded=None,
-        read_repository=None):
+        read_repository=None, *, large=False):
     if excluded is None:
         excluded = {}
     if _repository_exclusions(root, paths) != excluded:
         _error("OE_REPOSITORY_CHANGED_DURING_SCAN", "$repository",
                "repository input policy changed during collection")
     observed_file_rows = []
+    observed_bytes = 0
     for index, relative in enumerate(paths):
         pure = _safe_relative_path(relative, f"$repository.files[{index}]")
         path = root.joinpath(*pure.parts)
@@ -1069,8 +1075,12 @@ def _require_repository_snapshot_stable(
         try:
             data, file_type = (read_repository(path) if read_repository is not None
                                else _read_repository_path(path, root=root))
+            observed_bytes += len(data)
+            if large and observed_bytes > REPOSITORY_LARGE_MAX_TOTAL_BYTES:
+                _error("OE_REPOSITORY_LIMIT", "$repository.files", "revalidation byte ceiling exceeded")
             observed_file_rows.append(
                 _physical_file_row(relative, data, file_type))
+            del data
         except (OSError, UnicodeError):
             observed_file_rows.append(_physical_file_row(relative))
     observed_commit = _run_git(
@@ -3350,7 +3360,7 @@ def _collect_repository_observation_v1(root):
         return _collect_repository_observation_scoped_v1(root, read_repository)
 
 
-def _collect_repository_observation_scoped_v1(root, read_repository):
+def _collect_repository_observation_scoped_v1(root, read_repository, *, large=False):
     """Acquire one live result and a transaction-local fresh-byte reobserver.
 
     The closure owns immutable result bytes and its physical/Git input census.
@@ -3377,7 +3387,7 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
         _error("OE_REPOSITORY_PATH", "$repository.files",
                "tracked paths must be valid UTF-8")
     paths = sorted(path for path in path_values if path)
-    if len(paths) > REPOSITORY_MAX_FILES:
+    if len(paths) > (REPOSITORY_LARGE_MAX_FILES if large else REPOSITORY_MAX_FILES):
         _error("OE_REPOSITORY_LIMIT", "$repository.files", "tracked path ceiling exceeded")
     portable_names = [unicodedata.normalize("NFC", path).casefold() for path in paths]
     if len(portable_names) != len(set(portable_names)):
@@ -3393,7 +3403,9 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
     file_rows = []
     physical_file_rows = []
     file_bytes = {}
-    file_types = {}
+    package_path = "package/implementaudit-package.json"
+    readable = {}
+    retained_bytes = 0
     file_error = False
     total_bytes = 0
     for index, relative in enumerate(paths):
@@ -3423,13 +3435,18 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
             })
             continue
         total_bytes += len(data)
-        if total_bytes > REPOSITORY_MAX_TOTAL_BYTES:
+        if total_bytes > (REPOSITORY_LARGE_MAX_TOTAL_BYTES if large else REPOSITORY_MAX_TOTAL_BYTES):
             _error("OE_REPOSITORY_LIMIT", "$repository.files", "total byte ceiling exceeded")
-        digest = hashlib.sha256(data).hexdigest()
-        physical_file_rows.append(
-            _physical_file_row(relative, data, file_type))
-        file_bytes[relative] = data
-        file_types[relative] = file_type
+        row = _physical_file_row(relative, data, file_type)
+        physical_file_rows.append(row)
+        readable[relative] = row
+        digest = row["sha256"]
+        if relative == package_path or (file_type == "file" and relative.endswith(".py")
+                                        and len(data) <= REPOSITORY_MAX_PYTHON_BYTES):
+            retained_bytes += len(data)
+            if retained_bytes > REPOSITORY_MAX_TOTAL_BYTES:
+                _error("OE_REPOSITORY_LIMIT", "$repository.files", "retained byte ceiling exceeded")
+            file_bytes[relative] = data
         file_rows.append({"path": relative, "bytes": len(data), "sha256": digest})
         facts.append({
             "kind": "FILE", "path": relative, "sha256": digest,
@@ -3440,13 +3457,14 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
                 "commit": commit, "tree": tree,
             },
         })
+        del data
 
     _require_repository_snapshot_stable(
-        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository)
+        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository, large=large)
     input_file_set_sha256 = hashlib.sha256(
         canonical_json_v1(file_rows)).hexdigest()
 
-    regular_paths = [path for path in file_bytes if file_types[path] == "file"]
+    regular_paths = [path for path, row in readable.items() if row["file_type"] == "file"]
     modules = _python_module_map(regular_paths)
     python_paths = sorted(path for path in regular_paths if path.endswith(".py"))
     collector_signature = _repository_collector_signature_v1(bool(python_paths))
@@ -3465,12 +3483,12 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
     static_invocations = []
     parser_error = False
     for relative in python_paths:
-        digest = hashlib.sha256(file_bytes[relative]).hexdigest()
+        digest = readable[relative]["sha256"]
         static_invocations.append({
             "collector": "python_ast", "input_path": relative,
             "input_sha256": digest, **ast_provenance,
         })
-        if len(file_bytes[relative]) > REPOSITORY_MAX_PYTHON_BYTES:
+        if readable[relative]["bytes"] > REPOSITORY_MAX_PYTHON_BYTES:
             parser_error = True
             diagnostics["errors"].append(f"python-parser-limit:{relative}")
             facts.append({
@@ -3534,7 +3552,6 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
                     f"{getattr(node, 'col_offset', 0)}")
 
     package_state = "NOT_APPLICABLE"
-    package_path = "package/implementaudit-package.json"
     if package_path in file_bytes:
         package_state = "SUPPORTED"
         try:
@@ -3559,7 +3576,7 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
                     declared, f"$package.shared_resource_roots[{index}]")
                 prefix = pure.as_posix().rstrip("/") + "/"
                 if any(path == pure.as_posix() or path.startswith(prefix)
-                       for path in file_bytes):
+                       for path in readable):
                     facts.append({
                         "kind": "PACKAGE_ROOT", "package_name": package_name,
                         "path": pure.as_posix(), "state": "CURRENT",
@@ -3587,10 +3604,10 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
             })
 
     registry_path = "scripts/verify-package.sh"
-    if registry_path in file_bytes:
+    if registry_path in readable:
         facts.append({
             "kind": "REGISTRY_FILE", "path": registry_path,
-            "sha256": hashlib.sha256(file_bytes[registry_path]).hexdigest(),
+            "sha256": readable[registry_path]["sha256"],
             "state": "UNSUPPORTED", "provenance": {
                 "method": "exact-file-fact-only",
                 "reason": "shell-registry-parser-not-admitted",
@@ -3632,7 +3649,7 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
          "reason_code": registry_reason},
     ]
     _require_repository_snapshot_stable(
-        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository)
+        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository, large=large)
     facts.sort(key=lambda row: canonical_json_v1(row))
     static_invocations.sort(key=lambda row: canonical_json_v1(row))
     for values in diagnostics.values():
@@ -3661,14 +3678,14 @@ def _collect_repository_observation_scoped_v1(root, read_repository):
                    "repository collector source or runtime changed during collection")
         with _repository_read_scope_v1(root) as fresh_reader:
             _require_repository_snapshot_stable(
-                root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, fresh_reader)
+                root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, fresh_reader, large=large)
         return observed_result
 
     if _repository_collector_signature_v1(bool(python_paths)) != collector_signature:
         _error("OE_REPOSITORY_CHANGED_DURING_SCAN", "$repository",
                "repository collector source or runtime changed during collection")
     _require_repository_snapshot_stable(
-        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository)
+        root, paths, commit, tree, raw_paths, status, physical_file_rows, excluded, read_repository, large=large)
     return immutable_result, reobserve
 
 
@@ -7240,7 +7257,7 @@ def export_snapshot(
 
 def _load_diff_snapshot_file_v1(path: pathlib.Path, label: str) -> dict:
     try:
-        raw = _native_file(path, label, 16 * 1024 * 1024)
+        raw = _native_file(path, label, SNAPSHOT_INSPECTION_MAX_BYTES)
         value = _snapshot_decode_canonical_object_v1(raw, "OE_DIFF_SNAPSHOT_INVALID")
     except OperationalEvidenceError as exc:
         if exc.code == "OE_DIFF_SNAPSHOT_INVALID":
@@ -7745,13 +7762,29 @@ def _repository_snapshot_missing_v1(collection):
     return sorted(missing, key=canonical_json_v1)
 
 
-def observe_repository_snapshot_v1(root: pathlib.Path) -> dict:
+def _repository_input_profile_v1(large):
+    profile = {"max_files": REPOSITORY_MAX_FILES,
+               "max_file_bytes": REPOSITORY_MAX_FILE_BYTES,
+               "max_total_bytes": REPOSITORY_MAX_TOTAL_BYTES,
+               "max_python_bytes": REPOSITORY_MAX_PYTHON_BYTES}
+    if large:
+        profile.update(max_files=REPOSITORY_LARGE_MAX_FILES,
+                       max_total_bytes=REPOSITORY_LARGE_MAX_TOTAL_BYTES,
+                       max_retained_bytes=REPOSITORY_MAX_TOTAL_BYTES)
+    return profile
+
+
+def observe_repository_snapshot_v1(root: pathlib.Path, *, large=False) -> dict:
     """Explicit repository observation; no native owner, run or CURRENT pointer.
 
     This separate scope is useful before native acquisition is available. It
     cannot be consumed as a native C03/C06 snapshot or restore any currentness.
     """
-    collection = collect_repository(root)
+    if large:
+        with _repository_read_scope_v1(root) as reader:
+            collection = _collect_repository_observation_scoped_v1(root, reader, large=True)[0]
+    else:
+        collection = collect_repository(root)
     script = pathlib.Path(__file__)
     schema_path = script.parent.parent / "docs/operational-evidence-schema.json"
     compiler_raw, _ = _read_repository_path(script)
@@ -7762,10 +7795,7 @@ def observe_repository_snapshot_v1(root: pathlib.Path) -> dict:
         "compiler_sha256": hashlib.sha256(compiler_raw).hexdigest(),
         "query_policy_sha256": _QUERY_POLICY_MODULE_SHA256,
         "collection_sha256": hashlib.sha256(canonical_json_v1(collection)).hexdigest(),
-        "input_profile": {"max_files": REPOSITORY_MAX_FILES,
-                          "max_file_bytes": REPOSITORY_MAX_FILE_BYTES,
-                          "max_total_bytes": REPOSITORY_MAX_TOTAL_BYTES,
-                          "max_python_bytes": REPOSITORY_MAX_PYTHON_BYTES}}
+        "input_profile": _repository_input_profile_v1(large)}
     identity = hashlib.sha256(canonical_json_v1(manifest)).hexdigest()
     value = {
         "schema_version": REPOSITORY_SNAPSHOT_SCHEMA,
@@ -7777,6 +7807,8 @@ def observe_repository_snapshot_v1(root: pathlib.Path) -> dict:
             "value": collection, "sha256": manifest["collection_sha256"]}}}
     # Reuse the closed producer grammar used by diff/export. Observation metadata
     # is semantically bound but cannot authenticate the acquisition of a file.
+    if large and len(canonical_json_v1(value)) > SNAPSHOT_INSPECTION_MAX_BYTES:
+        _error("OE_REPOSITORY_LIMIT", "$snapshot", "repository snapshot exceeds inspection ceiling")
     return _parse_repository_snapshot_v1(value, "$snapshot")[0]
 
 
@@ -7804,8 +7836,12 @@ def _parse_repository_snapshot_value_v1(value, path):
         _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository-only scope was widened")
     for key in ("schema_sha256", "compiler_sha256", "query_policy_sha256", "collection_sha256"):
         _snapshot_diff_digest_v1(manifest[key], path + ".input_manifest." + key)
-    profile = _snapshot_diff_exact_object_v1(manifest["input_profile"], {
-        "max_files", "max_file_bytes", "max_total_bytes", "max_python_bytes"}, path + ".input_profile")
+    declared = manifest["input_profile"]
+    large = type(declared) is dict and "max_retained_bytes" in declared
+    expected = _repository_input_profile_v1(large)
+    profile = _snapshot_diff_exact_object_v1(declared, set(expected), path + ".input_profile")
+    if large and profile != expected:
+        _error("OE_DIFF_SNAPSHOT_INVALID", path, "large repository input profile differs")
     if any(type(number) is not int or number <= 0 for number in profile.values()):
         _error("OE_DIFF_SNAPSHOT_INVALID", path, "input profile must declare positive bounds")
     identity = hashlib.sha256(canonical_json_v1(manifest)).hexdigest()
@@ -7946,6 +7982,8 @@ def build_cli_parser_v1() -> argparse.ArgumentParser:
         command.add_argument("input", type=pathlib.Path)
     scan = commands.add_parser("scan", help="emit a repository-only observation; no native selection or publication")
     scan.add_argument("repository", type=pathlib.Path)
+    scan.add_argument("--large", action="store_true",
+                      help="repository-only: 8192 paths, 1 GiB per pass, 128 MiB retained parser input")
     capture = commands.add_parser("capture", help="decode an explicit captured owner file as UNVERIFIED observations")
     capture.add_argument("kind", choices=_query_policy_module.CAPTURE_KINDS)
     capture.add_argument("input", type=pathlib.Path)
@@ -8116,7 +8154,7 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "scan":
-            sys.stdout.buffer.write(canonical_json_v1(observe_repository_snapshot_v1(args.repository)))
+            sys.stdout.buffer.write(canonical_json_v1(observe_repository_snapshot_v1(args.repository, large=args.large)))
             return 0
         if args.command == "capture":
             sys.stdout.buffer.write(canonical_json_v1(observe_captured_snapshot_v1(args.kind, args.input)))

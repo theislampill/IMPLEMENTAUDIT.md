@@ -2317,3 +2317,14 @@ refuses. Absence of signals does not establish authorship. Owner/source and
 actual inputs, writes and checks resolve the next edit under separate authority.
 See tests/summarize-repo.test.sh. The pin-chain walk remains advisory and
 line-local, with ordered graph controls in tests/evidence-anchoring.test.sh.
+
+## R0038 portable population admission
+
+The default scanner refuses a tracked census above 4,096 before exclusions.
+The explicit repository-only large profile in scripts/operational-evidence.py
+bounds both work per pass and retained inputs. Discarding a file body after
+hashing never exempts its path from the original three physical rechecks.
+A changed observation invalidates the scan. An admitted result may still be
+degraded, with explicit unavailable members. Reacquire after change, never
+promote a frozen inspection to live authority. See docs/operational-evidence.md
+and the large-scan controls in fixtures/operational-evidence/portable-regressions.py.
