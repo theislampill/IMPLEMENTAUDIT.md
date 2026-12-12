@@ -1,6 +1,6 @@
 {
   "schema": "IMKE-publication-receiving/1",
-  "record_kind": "PRIMARY_PREPARATION",
+  "record_kind": "PRIMARY_DELIVERY_RECEIPT",
   "prepared_date": "2026-12-08",
   "scientific_judgments": [
     {
@@ -84,38 +84,240 @@
     }
   ],
   "source_and_served_delivery": {
-    "state": "NOT_RECORDED_IN_PRIMARY_PREPARATION",
-    "primary_pr": null,
-    "reviewed_source_commit": null,
-    "main_merge_commit": null,
-    "ci": null,
-    "automatic_pages": null,
-    "independent_main_receiving": null,
-    "independent_served_receiving": null
+    "state": "ACTUAL_PRIMARY_SOURCE_AND_SERVED_SCI_DOC_DELIVERED",
+    "repository": {
+      "full_name": "theislampill/IMPLEMENTAUDIT.md",
+      "id": 1243475954
+    },
+    "primary_pr": {
+      "number": 349,
+      "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/349",
+      "head_ref": "docs/imke-sci-doc-20261207",
+      "head_commit": "56226a90a546f7ee87af81c08698c821df635a15",
+      "base_ref": "main",
+      "base_commit": "4023939bb23e7e1712f431b64750bd8149bb6d51",
+      "merged_at": "2026-12-12T12:39:37Z",
+      "state": "closed",
+      "draft": false,
+      "merged": true,
+      "auto_merge": null,
+      "changed_files": 1015
+    },
+    "reviewed_source_commit": "56226a90a546f7ee87af81c08698c821df635a15",
+    "reviewed_source_tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+    "main_merge_commit": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+    "main_merge_tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+    "ci": {
+      "runs": [
+        {
+          "id": 48952893992,
+          "run_number": 845,
+          "workflow_id": 290094242,
+          "event": "pull_request",
+          "head_sha": "56226a90a546f7ee87af81c08698c821df635a15",
+          "head_branch": "docs/imke-sci-doc-20261207",
+          "status": "completed",
+          "conclusion": "success",
+          "run_started_at": "2026-12-12T08:33:42Z",
+          "updated_at": "2026-12-12T11:34:46Z",
+          "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/48952893992",
+          "attempt": 1,
+          "workflow_path": ".github/workflows/validate.yml",
+          "required_jobs": [
+            {
+              "id": 150564047067,
+              "name": "package",
+              "html_url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/48952893992/job/150564047067",
+              "head_sha": "56226a90a546f7ee87af81c08698c821df635a15",
+              "status": "completed",
+              "conclusion": "success",
+              "started_at": "2026-12-12T08:33:45Z",
+              "completed_at": "2026-12-12T11:34:45Z",
+              "run_attempt": 1,
+              "labels": [
+                "ubuntu-24.04"
+              ]
+            }
+          ]
+        }
+      ],
+      "execution_checkouts": [
+        {
+          "run_id": 48952893992,
+          "job_id": 150564047067,
+          "commit": "b7a2aa1a97a243db10a526e4e802d304628fce5c",
+          "tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+          "ordered_parents": [
+            "4023939bb23e7e1712f431b64750bd8149bb6d51",
+            "56226a90a546f7ee87af81c08698c821df635a15"
+          ],
+          "proof": "Complete execution log git checkout/HEAD and git log -1 output, independently fetched native Git commit, retained native complete immutable tree identity."
+        }
+      ],
+      "receiving_sha256": "17e8d43ed90c08cc630a101c68df3c40ad9ce0d7a9a375172424e27741283cd7",
+      "source_applicability": {
+        "same_native_tree": true,
+        "same_ordered_parents": true,
+        "same_reviewed_candidate_and_received_main_base": true,
+        "canonical_workflow_and_script_identity_carried": true,
+        "regular_leaves": 6987,
+        "approved_payload_paths": 1014,
+        "approved_distinct_blobs": 960,
+        "all_payload_and_three_receipt_preimages_exact_by_retained_complete_tree_identity": true,
+        "scope": "Previously received canonical source-property result applies to this exact incorporated source tree and same ordered base/candidate composition. Actual CI845 execution remains on b7a2aa1; no execution on the main merge41 is inferred.",
+        "receiving_sha256": "122261b919217c1ea7fe6d169cc1156e1dcd914eefb2599766f13ea623085c73"
+      },
+      "qualification_limits": [
+        "CI845 native/platform skips, C5 UNQUALIFIED/native_admission false and all scoped limitations remain in force.",
+        "CI842 remains historical failure; no contrary execution is erased.",
+        "No new scientific judgment, native continuity PASS or authority grant."
+      ],
+      "separate_automatic_main_execution": {
+        "run_id": 48975272869,
+        "run_number": 851,
+        "attempt": 1,
+        "status": "in_progress",
+        "conclusion": null,
+        "head_sha": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "scope": "Separate automatic push occurrence; terminal outcome not claimed."
+      }
+    },
+    "automatic_pages": {
+      "run": {
+        "id": 48975272870,
+        "number": 188,
+        "attempt": 1,
+        "head_sha": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "workflow_id": 291153181,
+        "workflow_path": ".github/workflows/pages.yml",
+        "event": "push",
+        "status": "completed",
+        "conclusion": "success",
+        "repository_id": 1243475954,
+        "url": "https://github.com/theislampill/IMPLEMENTAUDIT.md/actions/runs/48975272870",
+        "updated_at": "2026-12-12T12:40:29Z",
+        "build_job": 150635194082,
+        "deploy_job": 150635361740
+      },
+      "source": {
+        "commit": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+        "execution_checkout": {
+          "commit": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+          "tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+          "proof": "Actual build job git log -1 output joined to independent complete native commit/tree identity; deploy job consumes the built artifact rather than checking out separate source."
+        },
+        "receiving_sha256": "acd4d2f1d04d5eb2a660965cf5112e971661689d7b07da0cb6287e5d3f740fd3"
+      },
+      "artifacts": [
+        {
+          "id": 16616664517,
+          "run_id": 48975272870,
+          "name": "github-pages",
+          "received_archive_sha256": "42e311e27dae6943bab1492c37150501c9dbfc9ce73d62f9e739dbd6af322e38",
+          "archive_bytes": 3506666,
+          "provider_digest": "sha256:42e311e27dae6943bab1492c37150501c9dbfc9ce73d62f9e739dbd6af322e38",
+          "metadata_member": "docs-metadata.json",
+          "actual_archive_member": "artifact.tar!./docs-metadata.json",
+          "tar_members": 149,
+          "tar_regular_files": 74,
+          "tar_directories": 75,
+          "publication_metadata": {
+            "bytes": 92512,
+            "sha256": "0ba2f726835e9ceca05c70a71752d3dd6b5653d2269ecab63dd9c89873ef6c85",
+            "literal_head_commit_sha": "41c81bc",
+            "page_count": 71,
+            "declared_source_files": 422,
+            "worktree_state": "clean"
+          }
+        }
+      ],
+      "deployment": {
+        "id": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "id_kind": "ACTUAL_PAGES_BUILD_VERSION_SHA",
+        "sha": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "environment": "github-pages",
+        "state": "success",
+        "environment_url": "https://theislampill.github.io/IMPLEMENTAUDIT.md/",
+        "reported_success_at": "2026-12-12T12:40:27.7891531Z",
+        "proof": "Complete actual deploy-pages log: payload artifact_id16616664517/pages_build_version41c81bcc; created deployment ID is literal full source SHA, Reported success, evaluated environment URL. Environment name comes from the actual immutable workflow. No numeric environment-deployment identifier is inferred."
+      },
+      "site": {
+        "url": "https://theislampill.github.io/IMPLEMENTAUDIT.md/",
+        "observed_at": "2026-12-12T12:44:56.509403+00:00",
+        "observed_started_at": "2026-12-12T12:44:38.618053+00:00",
+        "metadata_source_commit": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "metadata_source_tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+        "literal_served_head_commit_sha": "41c81bc",
+        "full_source_resolution": "Actual full native commit/tree, received Pages run/checkout/deployment and exact received artifact metadata; abbreviation agreement is necessary only.",
+        "metadata_sha256": "0ba2f726835e9ceca05c70a71752d3dd6b5653d2269ecab63dd9c89873ef6c85",
+        "metadata_bytes": 92512,
+        "metadata_before_after_stable": true,
+        "metadata_exact_received_artifact": true
+      }
+    },
+    "independent_main_receiving": {
+      "sha256": "122261b919217c1ea7fe6d169cc1156e1dcd914eefb2599766f13ea623085c73",
+      "bytes": 5445,
+      "observer": "/root/publication_receiver",
+      "function": "IMKE-primary-incorporation-and-source-qualification-receiving/1",
+      "observed_at": "2026-12-12T12:41:08.668597+00:00",
+      "bounded_result": "AFFIRMATIVE_ACTUAL_PRIMARY_INCORPORATION_AND_SOURCE_QUALIFICATION_BRIDGE",
+      "subjects": {
+        "reviewed_head": "56226a90a546f7ee87af81c08698c821df635a15",
+        "base": "4023939bb23e7e1712f431b64750bd8149bb6d51",
+        "merge": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+        "ci_run": 48952893992,
+        "actual_ci_checkout": "b7a2aa1a97a243db10a526e4e802d304628fce5c",
+        "source_property_scope": "Previously received canonical source-property result applies to this exact incorporated source tree and same ordered base/candidate composition. Actual CI845 execution remains on b7a2aa1; no execution on the main merge41 is inferred."
+      }
+    },
+    "independent_served_receiving": {
+      "sha256": "1f90679f186dcfee8c04a4452da46a6e54bf8d2c636b9e6133dd3a23e595f683",
+      "bytes": 287245,
+      "observer": "/root/publication_receiver",
+      "function": "IMKE-actual-served-sparse-source-receiving/4",
+      "observed_at": "2026-12-12T12:44:56.509403+00:00",
+      "observed_started_at": "2026-12-12T12:44:38.618053+00:00",
+      "bounded_result": "AFFIRMATIVE_ACTUAL_SOURCE_AND_SERVED_BYTE_CONTAINER_CORRESPONDENCE",
+      "subjects": {
+        "pages_run": 48975272870,
+        "artifact": 16616664517,
+        "deployment": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "site": "https://theislampill.github.io/IMPLEMENTAUDIT.md/",
+        "source_commit": "41c81bcc78377c77fedfa44ddbaa200cc99e9970",
+        "source_tree": "11a250a709b735bae57c45797a06cb6d13cfe226",
+        "publication_metadata_sha256": "0ba2f726835e9ceca05c70a71752d3dd6b5653d2269ecab63dd9c89873ef6c85",
+        "publication_metadata_bytes": 92512,
+        "literal_served_head_commit_sha": "41c81bc"
+      },
+      "scope": "Actual HTTP/source-byte/native-container and full served-to-artifact correspondence, not pixel or interaction attestation."
+    }
   },
   "four_scopes": [
     {
       "scope": "L1",
-      "SCI_delivery": "NOT_YET_RECORDED",
-      "DOC_delivery": "NOT_YET_RECORDED",
+      "SCI_delivery": "ACTUAL SCI DELIVERY: the unchanged qualified A1/parent scientific identity and retained prior judgments are incorporated in the exact public source and reachable through the received L1 account. No new scientific judgment or operative acceptance.",
+      "DOC_delivery": "ACTUAL INITIAL DOC DELIVERY: the complete supplied L1 account and six-topic application treatment, portal body, navigation and relevant current reading routes are incorporated and served at the received source.",
       "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
     },
     {
       "scope": "L2",
-      "SCI_delivery": "NOT_YET_RECORDED",
-      "DOC_delivery": "NOT_YET_RECORDED",
+      "SCI_delivery": "ACTUAL SCI DELIVERY: the exact A2 editorial successor, ED01/ED02 derivation, five-view correspondence, original identity and public inverse are preserved in the incorporated scientific payload and received L2 account.",
+      "DOC_delivery": "ACTUAL INITIAL DOC DELIVERY: the complete supplied L2 account and ten-topic application treatment, including admissible reading, parent/correspondence and withhold distinctions, are incorporated and served at the received source.",
       "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
     },
     {
       "scope": "L3",
-      "SCI_delivery": "NOT_YET_RECORDED",
-      "DOC_delivery": "NOT_YET_RECORDED",
+      "SCI_delivery": "ACTUAL SCI DELIVERY: the unchanged A3/parent scientific identity and retained prior judgments are preserved in the incorporated payload and received L3 account, separately from S.",
+      "DOC_delivery": "ACTUAL INITIAL DOC DELIVERY: the complete supplied L3 account and seven-topic application treatment are incorporated and served, retaining separate L3/S identities and current-source/historical-scope distinctions.",
       "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
     },
     {
       "scope": "S",
-      "SCI_delivery": "NOT_YET_RECORDED",
-      "DOC_delivery": "NOT_YET_RECORDED",
+      "SCI_delivery": "ACTUAL SCI DELIVERY: S remains a separate full scientific study and parent, with complete allocation and payload, unchanged core and full enclosing logical manifest preserved in the incorporated source and received S account.",
+      "DOC_delivery": "ACTUAL INITIAL DOC DELIVERY: the complete S account and six-topic application treatment are incorporated and served, preserving four-scope symmetry, source-specific withholds, exact recovery and separate research purpose.",
       "OPERATIVE": "NOT_PERFORMED_BY_THIS_PUBLICATION"
     }
   ],
@@ -135,5 +337,8 @@
     "reference_index": "Four matching cards and programme label/description; all existing links and ordering preserved.",
     "capture_profile": "V6 admits the exact revised navigation test; V1–V5, finite event plan, resource ceilings and verification requirements preserved.",
     "scientific_or_operative_credit": false
-  }
+  },
+  "primary_delivery_recorded_at": "2026-12-12T12:45:54.896719+00:00",
+  "receipt_record_scope": "This record reports independently received primary publication only. The actual integration of this receipt-only update is reported in the external final receiving record, without a self-referential commit or recursive status edit.",
+  "source_base_scope": "Historical primary-candidate preparation base; actual reviewed PR base/head/merge are recorded separately in source_and_served_delivery."
 }
