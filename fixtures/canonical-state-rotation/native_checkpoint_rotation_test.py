@@ -38,6 +38,10 @@ spec = importlib.util.spec_from_file_location('_native_checkpoint_rotation_compo
 P = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = P
 spec.loader.exec_module(P)
+CHILD_PATH = Path(__file__).with_name('owner_operation_child.py')
+_child_spec = importlib.util.spec_from_file_location('_owner_operation_child', CHILD_PATH)
+CHILD = importlib.util.module_from_spec(_child_spec)
+_child_spec.loader.exec_module(CHILD)
 
 
 def digest(raw):
@@ -71,7 +75,7 @@ class NativeCheckpointRotation(unittest.TestCase):
         for role, raw in self.original_pair.items():
             self.retain('preimage-' + role + '.md', raw)
         self.assertGreaterEqual(sum(map(len, self.original_pair.values())), 131072)
-        self.artifacts = {name: (self.subject.run / name).read_bytes() for name in P.F.TYPED.NATIVE_OWNED_FILES}
+        self.artifacts = {name: (self.subject.run / name).read_bytes() for name in P.F.NATIVE_RUN_FILES}
         self.pending_path = self.native.cap.P.state_path(self.native.cap.store, self.native.cap.session)
         self.pending = self.pending_path.read_bytes()
         self.report_value = {'scope': 'CONSTRUCTED_ELIGIBLE_HISTORY_LEGACY_UNARMED_BYTE_ROUTE_NO_NATIVE_CREDIT',
@@ -116,6 +120,28 @@ raise SystemExit(result.returncode)
                               'measurement': 'FRESH_PARENT_SOLE_CHILD_RAW_RUSAGE_CHILDREN',
                               **json.loads(metrics.read_bytes())})
             return result
+
+    def owner_operation(self, mode, **values):
+        """One fresh-exec actual owner operation; its raw whole-process peak must meet the frozen bound."""
+        scripts = self.subject.scripts
+        packet = {'mode': mode, 'repo': str(self.subject.repo), 'scripts': str(scripts), 'controller': P.F.CONTROLLER,
+                  'module_name': 'typed_claim_' + self.subject.repo.name.replace('-', '_'),
+                  'source_files': [CHILD.descriptor(scripts / name) for name in (
+                      'claim-run-rotation.py', 'rotate-canonical-state.py', 'canonical_hot_projection.py',
+                      'canonical_typed_pair.py', 'compile-work-graph.py')], **values}
+        with tempfile.TemporaryDirectory(prefix='owner-operation-') as directory:
+            packet_path, result_path = Path(directory) / 'packet.json', Path(directory) / 'result.json'
+            packet_path.write_text(json.dumps(packet, sort_keys=True))
+            run = subprocess.run([sys.executable, '-B', str(CHILD_PATH), '--packet', str(packet_path),
+                                  '--result', str(result_path)], capture_output=True, timeout=120)
+            self.assertTrue(result_path.is_file(), run.stderr.decode())
+            record = json.loads(result_path.read_bytes())
+        self.costs.append({'operation': mode, 'returncode': record['returncode'],
+                           'measurement': 'FRESH_EXEC_CHILD_RAW_RUSAGE_SELF', 'max_rss_kib': record['raw_peak_rss_kib'],
+                           'wall_seconds': record['wall_seconds']})
+        self.assertEqual(record['returncode'], 0, record.get('error', record))
+        self.assertLessEqual(record['raw_peak_rss_kib'], 65536, record)
+        return record['value']
 
     def receive(self, published):
         result = self.claim('--resolve-canonical-generation', P.F.CONTROLLER)
@@ -186,24 +212,12 @@ raise SystemExit(result.returncode)
         self.report_value['after_source_retirement_and_git_gc_received'] = True
 
     def test_real_post_cas_failure_recovers_prior_native_artifacts_and_keeps_D_pending(self):
-        owner = self.subject.owner()
-        helper = owner.projection_helper()
-        original = helper.read_canonical_generation
-        armed = True
-        def fail_once(repo, run_root, pointer):
-            nonlocal armed
-            context = owner.discover(P.F.CONTROLLER)
-            current = owner.read_ref(repo, context['pointer_ref'])
-            oid = owner.write_blob(context, owner.canonical(pointer))
-            if current == oid and armed:
-                armed = False
-                raise RuntimeError('CONSTRUCTED_POST_CAS_NATIVE_CHECKPOINT_READBACK_FAILURE')
-            return original(repo, run_root, pointer)
-        with self.native.inside(), mock.patch.object(helper, 'read_canonical_generation', side_effect=fail_once):
-            context = owner.discover(P.F.CONTROLLER)
-            result = owner.run_canonical_rotation_v1(context, self.subject.run / 'owner-map.json',
-                                                      helper.calibration_contract_v1())
-        self.assertFalse(armed, 'the actual post-CAS readback point did not execute')
+        # The actual owner runs in a fresh interpreter: the fixture harness's
+        # residency is excluded from the frozen process-lifetime peak bound,
+        # never subtracted from it. The constructed seam is unchanged.
+        child = self.owner_operation('rotation-post-cas-failure', owner_map=str(self.subject.run / 'owner-map.json'))
+        result = child['result']
+        self.assertTrue(child['post_cas_point_executed'], 'the actual post-CAS readback point did not execute')
         self.assertEqual(result['status'], 'RECOVERED_PRIOR')
         self.retain('recovered.json', json.dumps(result, sort_keys=True).encode() + b'\n')
         resolved = self.receive(result)

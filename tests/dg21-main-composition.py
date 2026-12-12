@@ -3,7 +3,8 @@ from pathlib import Path
 import hashlib, runpy, subprocess, types
 ROOT=Path(__file__).resolve().parents[1]
 MAIN='4023939bb23e7e1712f431b64750bd8149bb6d51'
-DG='e08d66009b876d24f35df20a54ebfb465eb2ff4e'
+DG='c76652192d5bd0d4d19232ff2391b86b0f6d7be1'
+assert subprocess.check_output(['git','-C',str(ROOT),'rev-parse',DG+'^{tree}']).decode().strip()=='9e33d50b575500b2c35f8a6d927bcab95df17477'
 CORE='skills/implementaudit/scripts/'
 C=CORE+'compile-work-graph.py'
 def blob(rev,path):return subprocess.check_output(['git','--no-replace-objects','-C',str(ROOT),'show',rev+':'+path])
@@ -37,7 +38,14 @@ def main():
             old_comp=load(path,rev);new_comp=load(path)
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
-    assert transport.SOURCE_PROFILES_V1==expected
+    selected = dict(transport.SOURCE_PROFILES_V1)
+    successor = selected.pop('dg18-window-v2-projection-v1')
+    assert selected==expected
+    assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1153585
+    for name, size, digest, mode in successor:
+        data=(ROOT/CORE/name).read_bytes()
+        assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
     for rev,version in ((MAIN,loader.R5_COMMISSION03_EVENT_WAIT_SOURCE_REVISION),
                         ('cfd7a65',loader.R5_COMMISSION03_POSIX_POPULATION_SOURCE_REVISION),
                         (DG,loader.R5_DG18_LIFECYCLE_SOURCE_REVISION)):

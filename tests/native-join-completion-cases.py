@@ -80,10 +80,12 @@ class SourceAdmissionCases(unittest.TestCase):
         cls.pre_compatibility_peer = subprocess.check_output(
             ['git', '-C', str(ROOT), 'show', '97c075fac3f28d7056f851ce01fb611369a1f84f:' +
              'source-peers/route-graph/' + cls.compiler_path])
-        cls.parent_currents = tuple(subprocess.check_output(
-            ['git', '-C', str(ROOT), 'show', parent + ':' + cls.compiler_path])
-            for parent in ('5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985',
-                           '1d0c64bf25bd2b01094f64353e06713198288133'))
+        from runpy import run_path
+        retained = run_path(str(ROOT/'tests/dg21_retained_parents.py'))['retained_parent']
+        cls.parent_currents = (
+            retained(ROOT, '5e4f639a3b4e15fa457f4b7ec91295e1dc1a2985', cls.compiler_path),
+            subprocess.check_output(['git', '-C', str(ROOT), 'show',
+                '1d0c64bf25bd2b01094f64353e06713198288133:' + cls.compiler_path]))
         assert hashlib.sha256(cls.old_compiler).hexdigest() == '4870ebd8f3b223af65962cf11c01f7264780f8d751845fa302b9dfd6f64f2265'
         assert hashlib.sha256(cls.old_reader).hexdigest() == '63419d0e40f3ec28702f494db3c5fe5656d22b1a097afb6a8f34089317f46229'
         assert (len(cls.former_current), hashlib.sha256(cls.former_current).hexdigest()) == (

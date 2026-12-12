@@ -10,11 +10,14 @@ retention, lease, ref/CAS, admission or resource guard is replaced.
 from __future__ import annotations
 import argparse
 import contextlib
+import copy
 import hashlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 import types
@@ -139,7 +142,7 @@ def posix_git_routing(owner, source, context):
                 active._native_ref_custody = old
 
 
-def selected_owner(repo, controller, nominations):
+def selected_owner(repo, controller, nominations, *, producer=False):
     """Actual fixed owner capture, then named acquisition seams only."""
     owner = load('_dg18_bridge_actual_claim', repo / 'skills/implementaudit/scripts/claim-run-rotation.py')
     context = owner.discover(controller)
@@ -165,8 +168,100 @@ def selected_owner(repo, controller, nominations):
         return actual
 
     source._np_module = module
-    install_process_and_event_nominations(owner, nominations)
+    install_process_and_event_nominations(owner, nominations, producer=producer)
     return owner, context, source, loaded
+
+
+def _produce_health(owner, context, source, packet):
+    """Actual one-shot producer/issuer and fixed v5 READY publication in a fresh interpreter."""
+    nominations = packet['nominations']
+    host = object.__new__(subprocess.Popen)
+    host.pid, host.args = 101, [nominations['image'], 'app-server', '--listen', 'stdio://']
+    host.stdin, host.stdout, host.stderr = io.BytesIO(), io.BytesIO(), None
+    host.returncode, host._child_created = None, False
+    host.poll = lambda: None
+    host.terminate = lambda: None
+    preparation = owner.NativeInputPreparationV1(context, host)
+    preparation._owned_observation = True
+    loop = types.SimpleNamespace()
+    producer = types.SimpleNamespace(claim=owner, loop=loop,
+        source_owner=source, process=host, check=lambda: None)
+    loop._live_producer = producer
+    preparation._producer = producer
+    try:
+        registered = preparation.register()
+        if registered['status'] != 'INERT_REGISTERED_NO_INPUT_OR_CURRENTNESS':
+            raise RuntimeError('Unexpected registration status: ' + str(registered))
+        selected = source._np_selection()
+        custody = source.selected_custody_v1(selected)
+        protocol = source._np_module(selected['runtime_helpers']['bounded_native_reader.py'],
+                                     'bounded_native_reader.py', custody)
+        helper = source._np_module(selected['runtime_helpers']['bounded_source_owner.py'],
+                                   'bounded_source_owner.py', custody)
+        protocol.custody = helper.custody = custody
+        runtime = (selected, types.SimpleNamespace(held_file=lambda path, *a, **kw: open(path, 'rb')),
+                   protocol, helper, None)
+        pending = helper.load_dg18_pending_owner_v1((selected, custody), owner, source)
+        completion_box = [None]
+        helper.read_dg18_health_completion_v1 = lambda *args: copy.deepcopy(completion_box[0])
+        source._np_runtime = lambda *args: runtime
+        if packet.get('live') is not None:
+            live = packet['live']
+            source._as_capture_v1 = lambda *args: copy.deepcopy(live)
+            source._as_provider_guard_v1 = lambda *args: contextlib.nullcontext()
+        episode = copy.deepcopy(packet['episode'])
+        source._np_episode = lambda *args: copy.deepcopy(episode)
+        Path(packet['registered_path']).write_text(
+            json.dumps({'reservation_id': preparation.reservation_id}, sort_keys=True) + '\n')
+        accepted = preparation.wait_request()
+        nomination = owner._issue_prepared_window_v2(preparation, episode['binding_digest'][7:])
+        binding = dict(nomination, turn_id='constructed-bridge-health-turn')
+        native = owner.projection_helper().native_inputs_module_v1()
+        state = native.WindowStateV2(binding)
+        while time.time_ns() // 1000000 <= preparation.accepted_at[0]:
+            time.sleep(.001)
+        usage = {'inputTokens': 450000, 'outputTokens': 5, 'totalTokens': 450005,
+                 'cachedInputTokens': 0, 'cacheWriteInputTokens': 0, 'reasoningOutputTokens': 0}
+        state.observe({'method': 'rawResponse/completed', 'params': {
+            'threadId': binding['thread_id'], 'turnId': binding['turn_id'],
+            'responseId': 'resp_constructed_bridge_health', 'usage': usage}})
+        state.observe({'method': 'thread/tokenUsage/updated', 'params': {
+            'threadId': binding['thread_id'], 'turnId': binding['turn_id'],
+            'tokenUsage': {'last': dict(usage), 'total': dict(usage), 'modelContextWindow': 475000}}})
+        state.observe({'method': 'turn/completed', 'params': {
+            'threadId': binding['thread_id'],
+            'turn': {'id': binding['turn_id'], 'status': 'completed', 'items': []}}})
+        grant = owner.decode_json(preparation._window_issued)
+        reservation = source.OwnedStdioRotationReservationV1(runtime, state, host, owner, context, grant)
+        wire = pending.canonical({'id': 61, 'method': 'turn/start', 'params': {
+            'threadId': packet['session'], 'model': binding['host']['model'],
+            'input': [{'type': 'text', 'text': 'constructed bounded health request'}]}})
+        with pending.hold_selected_dg18_health_request_v1(deadline=time.monotonic() + 20):
+            spent = pending.spend_selected_dg18_health_once_v1(wire,
+                operation_id=packet['operation_id'],
+                selection_sha256=packet['selection_sha256'], lifetime=packet['lifetime'])
+            completion_box[0] = {'schema': 'implementaudit.dg18-owned-health-completion.v1',
+                'operation_id': packet['operation_id'], 'selection_sha256': packet['selection_sha256'],
+                'k3_pin': packet['k3_pin'], 'lifetime': packet['lifetime'],
+                'request': spent['health_spend']['request'], 'thread_id': packet['session'],
+                'turn_id': binding['turn_id'], 'start_reply': {'id': 61, 'result': {'turn': {'id': binding['turn_id']}}},
+                'terminal': copy.deepcopy(state._terminal_receipt), 'closing_read_sha256': 'a' * 64,
+                'closing_read_ordinal': 7, 'raw_epoch': 8, 'authority_ceiling': 'NONE'}
+            reservation.publish_ready()
+            proved = pending.record_selected_dg18_health_proved_v1(runtime, producer,
+                source, owner, preparation, deadline=time.monotonic() + 15)
+        consumer_done = Path(packet['consumer_done_path'])
+        deadline = time.monotonic() + 60
+        while not consumer_done.exists():
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Constructed producer receiver wait expired')
+            time.sleep(.01)
+        return {'request': accepted, 'health': proved, 'ready_oid': owner.read_ref(
+            context['repo'], owner.native_input_revision_refs_v1(context)['source']),
+            'context_health_bp': state._health(), 'source_tokens': binding['source_tokens'],
+            'source_bytes': binding['source_bytes'], 'reservation_id': preparation.reservation_id}
+    finally:
+        preparation.close()
 
 
 def execute(packet):
@@ -176,10 +271,13 @@ def execute(packet):
     for expected in packet['source_files']:
         if descriptor(Path(expected['path'])) != expected:
             raise RuntimeError('Bridge child source preimage changed: ' + expected['path'])
-    owner, context, source, pending_modules = selected_owner(repo, packet['controller'], packet['nominations'])
+    mode = packet['mode']
+    owner, context, source, pending_modules = selected_owner(
+        repo, packet['controller'], packet['nominations'], producer=(mode == 'produce-health'))
     try:
-        mode = packet['mode']
-        if mode in ('rotate', 'rotate-after-pointer-cut'):
+        if mode == 'produce-health':
+            result = _produce_health(owner, context, source, packet)
+        elif mode in ('rotate', 'rotate-after-pointer-cut'):
             if mode == 'rotate-after-pointer-cut':
                 original_update = owner.update_refs
                 def after_pointer(*args, **kwargs):

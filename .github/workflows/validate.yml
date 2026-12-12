@@ -55,7 +55,7 @@ jobs:
       - name: Install validation dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes ripgrep
+          sudo apt-get install --yes ripgrep python3-pip python3-requests
           python -m pip install --disable-pip-version-check --no-deps --requirement requirements-release.txt
           rg --version
 
@@ -79,7 +79,7 @@ jobs:
           test "$(stat -c %s "$encoding")" = 1681126
           printf '%s  %s\n' 223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7 "$encoding" | sha256sum --check --strict
           chmod 0444 "$encoding"
-          /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0"; import tiktoken'
+          /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
 
       - name: Validate whitespace
         run: git diff --check HEAD^ HEAD

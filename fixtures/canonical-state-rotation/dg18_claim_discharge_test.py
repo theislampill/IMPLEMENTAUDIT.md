@@ -54,7 +54,14 @@ if __name__ == '__main__' and not OPTIONS.isolated_child and not any(
             argv += ['--evidence-directory', str(OPTIONS.evidence_directory)]
         if OPTIONS.retain_failed_subjects:
             argv += ['--retain-failed-subjects']
-        result = subprocess.run([*argv, 'PublicDischarge.' + method, '-v'], check=False)
+        # Keep the complete caller and every real import in the measured child.
+        # On Linux return large temporary compiler allocations to the OS promptly.
+        # The kernel high-water mark includes startup and all transient allocations.
+        environment = os.environ.copy()
+        if sys.platform.startswith('linux'):
+            environment.update(PYTHONMALLOC='malloc', MALLOC_MMAP_THRESHOLD_='65536',
+                               MALLOC_TRIM_THRESHOLD_='65536')
+        result = subprocess.run([*argv, 'PublicDischarge.' + method, '-v'], check=False, env=environment)
         failures += result.returncode != 0
     print(json.dumps({'scope': 'CLAIM_DISCHARGE_FRESH_PROCESSES_NO_PEAK_SUBTRACTION',
                       'methods': len(METHODS), 'failed_processes': failures}, sort_keys=True), flush=True)
@@ -148,6 +155,7 @@ class PublicDischarge(unittest.TestCase):
                 return actual
             source._np_module = selected_module
         nominate_scanner(self.bridge.case.source)
+        self.bridge.case.scanner_cli_version = '0.153.4'
         original_owner = self.bridge.case.owner
         def versioned_owner(**options):
             owner, context = original_owner(**options)
@@ -279,9 +287,13 @@ class PublicDischarge(unittest.TestCase):
                       'test_dg18_maintenance_audit_tail.py', 'test_dg18_maintenance_discharge.py',
                       'test_episode_export.py')], **values}
         packet_path.write_text(json.dumps(packet, sort_keys=True, indent=2) + '\n')
-        with log_path.open('xb') as stream:
-            completed = subprocess.run([sys.executable, '-B', str(consumer), '--packet', str(packet_path),
-                                        '--result', str(result_path)], stdout=stream, stderr=subprocess.STDOUT, timeout=240)
+        argv = [sys.executable, '-B', str(consumer), '--packet', str(packet_path),
+                '--result', str(result_path)]
+        if B.LAUNCHER is not None:
+            returncode = B.LAUNCHER.run(argv, log_path=log_path, timeout=240)['returncode']
+        else:
+            with log_path.open('xb') as stream:
+                returncode = subprocess.run(argv, stdout=stream, stderr=subprocess.STDOUT, timeout=240).returncode
         self.assertTrue(result_path.is_file(), log_path.read_text())
         record = json.loads(result_path.read_bytes())
         self.terminal_children.append(record)
@@ -292,9 +304,9 @@ class PublicDischarge(unittest.TestCase):
                 target = directory / path.name
                 self.assertFalse(target.exists())
                 target.write_bytes(path.read_bytes())
-        if completed.returncode:
+        if returncode:
             self.bridge.retain_failure(record.get('error', record))
-        self.assertEqual(completed.returncode, 0, record.get('error', record))
+        self.assertEqual(returncode, 0, record.get('error', record))
         self.assertIs(type(record['raw_peak_rss_kib']), int)
         self.assertGreater(record['raw_peak_rss_kib'], 0)
         self.assertLessEqual(record['raw_peak_rss_kib'], 65536)
@@ -310,9 +322,11 @@ class PublicDischarge(unittest.TestCase):
         self.assertNotEqual(result['terminal_oid'], self.original_denial)
         self.assertEqual(result['first_five_effects'], self.original_effects)
         self.terminal_oid, self.discharge_result = result['terminal_oid'], result
-        preparation = self.actual.get('preparation', getattr(self.bridge, 'preparation', None))
-        if preparation is not None:
-            preparation.close()
+        # The producer child closes the real preparation in its finally block.
+        # Its joined result must bind the registration observed by the consumer.
+        self.assertEqual(self.bridge.produced['returncode'], 0)
+        self.assertEqual(self.bridge.produced['result']['reservation_id'],
+                         self.actual['preparation'].reservation_id)
         self.case.retire_optional_owner(self.owner)
         self.pending_before_retirement = self.case.pending_path.read_bytes()
         retired = self.cap.store.with_name(self.cap.store.name + '-retired-after-D')

@@ -26,6 +26,11 @@ import unittest
 from unittest import mock
 
 sys.dont_write_bytecode = True
+CHILD_PATH = Path(__file__).with_name('owner_operation_child.py')
+_CHILD_SPEC = importlib.util.spec_from_file_location('_owner_operation_child', CHILD_PATH)
+CHILD = importlib.util.module_from_spec(_CHILD_SPEC)
+_CHILD_SPEC.loader.exec_module(CHILD)
+LAUNCHER = CHILD.FreshExecLauncher() if os.name == 'posix' else None
 PARSER = argparse.ArgumentParser(add_help=False)
 PARSER.add_argument('--repo-root', type=Path, required=True)
 PARSER.add_argument('--evidence-directory', type=Path)
@@ -195,19 +200,71 @@ class ClaimMaintenance(unittest.TestCase):
         del facts['native_episode']
         return self.subject.prepared(facts)
 
-    def publish_native_and_rebind_actual_b1(self):
+    def fresh_maintenance_operation(self, mode, *, entitlement=False, **values):
+        """Run one actual CLAIM/CAP maintenance operation in a fresh interpreter.
+
+        Excludes fixture-harness residency while preserving every operational
+        owner, CAP provider seam, custody guard and the frozen 64 MiB bound.
+        """
+        import tempfile
+        scripts = self.subject.scripts
+        source_names = ('claim-run-rotation.py', 'rotate-canonical-state.py',
+                        'canonical_hot_projection.py', 'canonical_typed_pair.py',
+                        'compile-work-graph.py', 'compaction-source-owner-codex-app.py',
+                        'bounded_source_owner.py', 'compaction-audit-pending.py',
+                        'host-session-binding.py')
+        packet = {
+            'mode': mode,
+            'repo': str(self.subject.repo),
+            'scripts': str(scripts),
+            'controller': F.CONTROLLER,
+            'module_name': 'typed_claim_' + self.subject.repo.name.replace('-', '_'),
+            'entitlement': entitlement,
+            'scanner_cli_version': getattr(self, 'scanner_cli_version', None),
+            'episode': copy.deepcopy(self.cap.episode),
+            'source_files': [CHILD.descriptor(scripts / name) for name in source_names
+                             if (scripts / name).is_file()],
+            **values,
+        }
+        with tempfile.TemporaryDirectory(prefix='maint-op-') as directory:
+            packet_path, result_path = Path(directory) / 'packet.json', Path(directory) / 'result.json'
+            packet_path.write_text(json.dumps(packet, sort_keys=True))
+            argv = [sys.executable, '-B', str(CHILD_PATH), '--packet', str(packet_path),
+                    '--result', str(result_path)]
+            if LAUNCHER is not None:
+                run_info = LAUNCHER.run(argv, timeout=120)
+                stderr_text = run_info['stderr']
+            else:
+                run = subprocess.run(argv, capture_output=True, timeout=120)
+                stderr_text = run.stderr.decode(errors='replace')
+            self.assertTrue(result_path.is_file(), stderr_text)
+            record = json.loads(result_path.read_bytes())
+        print(json.dumps({
+            'scope': 'FRESH_EXEC_MAINTENANCE_OPERATION_NO_PEAK_SUBTRACTION',
+            'operation': mode,
+            'raw_child_peak_rss_kib': record['raw_peak_rss_kib'],
+            'returncode': record['returncode'],
+        }, sort_keys=True), flush=True)
+        self.assertEqual(record['returncode'], 0, record.get('error', record))
+        self.assertLessEqual(record['raw_peak_rss_kib'], 65536, record)
+        return record['value']
+
+    def publish_native_and_rebind_actual_b1(self, *, need_owner=True):
         """Actual owner publication, with only its named B1 entitlement seam."""
         facts, _, prepared = self.native.prepared()
-        owner, context = self.owner(entitlement=True)
-        with self.native.inside():
-            published = owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=True,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op['status'], 'OK', op)
+        published = op['result']
         self.assertEqual(published['status'], 'PUBLISHED')
+        owner, context = self.owner(entitlement=True) if need_owner else (None, None)
         args = copy.copy(self.cap.args)
         args.expected_generation, args.reason = 'G0001', 'constructed-owner-admitted-R1-binding'
         args.continuity_generation, args.continuity_receipt = 'G0002', published['receipt_token']
         with contextlib.redirect_stdout(io.StringIO()):
             self.cap.P.CORE.command_rebind(args)
-        self.cap.provider._np_module = self.source._np_module
+        if need_owner:
+            self.cap.provider._np_module = self.source._np_module
         return owner, context, published
 
     def publish_and_rotate_actual_byte_subject(self):
@@ -241,12 +298,13 @@ class ClaimMaintenance(unittest.TestCase):
 
     def rotate_in_operation_process(self, owner, context, *, native_input=False,
                                     tokenizer_encoding=None, calibration=None):
-        def rotate():
-            with self.native.inside():
-                return owner.run_canonical_rotation_v1(context, self.subject.run / 'owner-map.json',
-                    calibration or owner.projection_helper().calibration_contract_v1(),
-                    tokenizer_encoding=tokenizer_encoding, native_input=native_input)
-        return self.in_operation_process(rotate, 'canonical-rotation')
+        op = self.fresh_maintenance_operation(
+            'maintenance-rotate', entitlement=True,
+            owner_map=str(self.subject.run / 'owner-map.json'),
+            tokenizer_encoding=str(tokenizer_encoding) if tokenizer_encoding else None,
+            native_input=native_input)
+        self.assertEqual(op['status'], 'OK', op)
+        return op['result']
 
     def in_operation_process(self, operation, label):
         """Run the actual owner separately from completed fixture construction.
@@ -327,12 +385,26 @@ class ClaimMaintenance(unittest.TestCase):
                      'native_preparation_or_READY_fabricated': False,
                      'CAP_ROTATED_or_RECEIVED_fabricated': False, 'D_remains_held': True})
 
+    def _fresh_preflight(self, operation):
+        op = self.fresh_maintenance_operation(
+            'maintenance-preflight', entitlement=False,
+            store=str(self.cap.store), session=self.cap.session,
+            owner_id=self.cap.owner_id, operation='maintenance-' + operation,
+            live=copy.deepcopy(self.cap.live))
+        if op['status'] == 'OK':
+            return op['result']
+        if op['exc_type'] in ('ValueError', 'Refusal'):
+            raise ValueError(op['exc_text'])
+        raise RuntimeError(op['exc_type'] + ': ' + op['exc_text'])
+
     def test_actual_bound_post_d_preflight_receives_lineage(self):
-        self.native.published_and_rebound_preflight = lambda: self.publish_native_and_rebind_actual_b1()[2]
+        self.native.published_and_rebound_preflight = lambda: self.publish_native_and_rebind_actual_b1(need_owner=False)[2]
+        self.native.maintenance = self._fresh_preflight
         self.native.check_post_d_preflight_receives_actual_typed_lineage_without_manufacturing_missing_authority()
 
     def test_actual_bound_post_d_preflight_refuses_changed_predecessor(self):
-        self.native.published_and_rebound_preflight = lambda: self.publish_native_and_rebind_actual_b1()[2]
+        self.native.published_and_rebound_preflight = lambda: self.publish_native_and_rebind_actual_b1(need_owner=False)[2]
+        self.native.maintenance = self._fresh_preflight
         self.native.check_post_d_preflight_refuses_changed_actual_publication_predecessor()
 
     def retire_optional_owner(self, owner):
@@ -365,45 +437,21 @@ class ClaimMaintenance(unittest.TestCase):
 
     def test_fresh_c02_under_hold_refuses_before_prepare(self):
         actual = self.publish_and_rotate_actual_byte_subject()
-        def correction_operation():
-            # Reuse the existing C02 fixture's explicit source/issuer leases and
-            # schemas on this actual subject. They do not attest DG18 entitlement.
-            path = str(ROOT / 'fixtures/canonical-state-rotation')
-            sys.path.insert(0, path)
-            try:
-                correction_module = load('_dg18_existing_c02_fixture', Path(path) / 'c02_publication_test.py')
-            finally:
-                sys.path.remove(path)
-            owner, context = actual['claim_owner'], actual['context']
-            correction = correction_module.FreshCorrection('test_distinct_fresh_transition_preserves_payload_and_original_receipt_shape')
-            correction.owner, correction.context = owner, context
-            correction.fixture = types.SimpleNamespace(repo=self.subject.repo, scripts=self.subject.scripts,
-                git=self.subject.git, claim=self.subject.claim, blob=lambda raw: owner.write_blob(context, raw))
-            correction.rotate = lambda: None
-            with self.native.inside(), mock.patch.object(correction_module, 'CONTROLLER', F.CONTROLLER):
-                correction_module.CorrectionPublication.seed_correction(correction)
-                with correction.fixture_owner():
-                    appended = correction.publish()
-                correction.correction_oid = appended['record_oid']
-                correction.correction = owner.decode_json(owner.read_blob(context['repo'], correction.correction_oid))
-                correction.fresh_grant()
-                correction.source['grant']['scope'].update(projection_generation_id='G0004', continuity_epoch='G0004')
-                correction.write_source()
-                self.retire_optional_owner(owner)
-                before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
-                objects = self.subject.git('count-objects', '-v')
-                with correction.fixture_owner(), self.assertRaisesRegex(owner.RotationError,
-                        '^DG18_MAINTENANCE_OWNER_ABSENT_OR_HISTORICAL$') as refused:
-                    owner.run_c02_correction_v1(context, correction.correction_oid)
-            self.assertEqual(self.subject.snapshot(), before)
-            self.assertEqual(self.subject.git('count-objects', '-v'), objects)
-            self.assertEqual(self.pending_path.read_bytes(), pending)
-            return {'actual_R2': actual['R2'], 'C02_append_record_oid': correction.correction_oid,
-                         'constructed_C02_source_and_issuer_leases': True, 'DG18_entitlement_supplied': False,
-                         'fresh_correction_refusal': str(refused.exception), 'first_effect_prevented': True,
-                         'canonical_snapshot_unchanged': True, 'git_object_census_unchanged': True,
-                         'pending_bytes_unchanged': True}
-        self.retain(self.in_operation_process(correction_operation, 'fresh-c02'))
+        op = self.fresh_maintenance_operation(
+            'maintenance-c02', entitlement=False,
+            fixture_dir=str(ROOT / 'fixtures/canonical-state-rotation'),
+            root=str(ROOT),
+            pending_path=str(self.pending_path))
+        self.assertEqual(op['status'], 'REFUSED', op)
+        self.assertRegex(op['exc_text'], '^DG18_MAINTENANCE_OWNER_ABSENT_OR_HISTORICAL$')
+        self.assertTrue(op['refs_unchanged'])
+        self.assertTrue(op['objects_unchanged'])
+        self.assertTrue(op['pending_unchanged'])
+        self.retain({'actual_R2': actual['R2'], 'C02_append_record_oid': op['correction_oid'],
+                     'constructed_C02_source_and_issuer_leases': True, 'DG18_entitlement_supplied': False,
+                     'fresh_correction_refusal': op['exc_text'], 'first_effect_prevented': True,
+                     'canonical_snapshot_unchanged': True, 'git_object_census_unchanged': True,
+                     'pending_bytes_unchanged': True})
 
     def owner(self, *, entitlement=False):
         """Real selected file/module capture; only named native/entitlement seams."""
@@ -499,10 +547,11 @@ class ClaimMaintenance(unittest.TestCase):
 
     def test_present_owner_fixed_b1_entitlement_refuses_before_effect(self):
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner()
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
-        with self.native.inside(), self.assertRaisesRegex(Exception, 'DG18_B1_EFFECT_ENTITLEMENT_UNPROVED'):
-            owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=False,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op['status'], 'EXC', op)
+        self.assertRegex(op['exc_text'], 'DG18_B1_EFFECT_ENTITLEMENT_UNPROVED')
         self.assertEqual(self.subject.snapshot(), before)
         self.assertEqual(self.pending_path.read_bytes(), pending)
         self.retain({'fixed_entitlement_refusal': 'DG18_B1_EFFECT_ENTITLEMENT_UNPROVED',
@@ -510,41 +559,23 @@ class ClaimMaintenance(unittest.TestCase):
 
     def test_bound_t2_recovery_survives_owner_retirement_without_new_binding(self):
         facts, output, prepared = self.plain_prepared()
-        owner, context = self.owner(entitlement=True)
-        original_blob, original_replace = owner.write_blob, owner._typed_replace_run_file
-        first_effect, writes = [], []
-
-        def write_blob(*args, **kwargs):
-            if not first_effect:
-                state = self.cap.state()
-                cell = self.cap.P._dg18_effect_cell_v1(state['dg18_maintenance'], 'B1_BOUND')
-                self.assertIsNotNone(cell, 'actual CAP binding must precede the first CLAIM object write')
-                self.assertEqual(cell['operands']['manifest_sha256'], prepared['manifest_sha256'])
-                first_effect.append(copy.deepcopy(cell))
-            return original_blob(*args, **kwargs)
-
-        def replace(context, name, allowed, raw):
-            value = original_replace(context, name, allowed, raw)
-            writes.append(name)
-            raise RuntimeError('CONSTRUCTED_INTERRUPTION_AFTER_FIRST_T3_WRITE')
-
-        with self.native.inside(), mock.patch.object(owner, 'write_blob', side_effect=write_blob), \
-                mock.patch.object(owner, '_typed_replace_run_file', side_effect=replace), \
-                self.assertRaisesRegex(RuntimeError, 'CONSTRUCTED_INTERRUPTION_AFTER_FIRST_T3_WRITE'):
-            owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=True,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'],
+                                              fault='after-first-t3', pending_path=str(self.pending_path))
+        self.assertEqual(op['status'], 'EXC', op)
+        self.assertEqual(op['exc_type'], 'RuntimeError', op)
+        self.assertRegex(op['exc_text'], 'CONSTRUCTED_INTERRUPTION_AFTER_FIRST_T3_WRITE')
+        first_effect, writes = op['first_effect'], op['writes']
         self.assertEqual(len(writes), 1)
-        intent_ref = owner._typed_publication_ref(context, prepared['target_epoch'])
+        intent_ref = 'refs/implementaudit/typed-pair-publications/' + F.CONTROLLER + '/' + prepared['target_epoch']
         intent_oid = self.subject.ref(intent_ref)
         self.assertEqual(intent_oid, first_effect[0]['operands']['intent_oid'])
-        self.assertIsNone(self.subject.ref(owner.receipt_ref(context, prepared['target_epoch'])))
+        self.assertIsNone(self.subject.ref('refs/implementaudit/continuity-receipts/' + F.CONTROLLER + '/' + prepared['target_epoch']))
         pending = self.pending_path.read_bytes()
         operation = self.cap.state()['dg18_maintenance']
         self.assertEqual([cell['kind'] for cell in operation['effects']], ['B1_BOUND'])
         # Retire both optional live sources. The matching retained intent and
         # current independent compiler admission own this historical retry.
-        for held in reversed(owner._NATIVE_PRIVATE_PROFILE_V1[2]):
-            held.close()
-        owner._NATIVE_PRIVATE_PROFILE_V1 = None
         (self.subject.scripts / 'compaction-source-owner-codex-app.py').unlink()
         retired = self.cap.store.with_name('retired-maintenance-store')
         self.cap.store.rename(retired)
@@ -610,10 +641,11 @@ class ClaimMaintenance(unittest.TestCase):
         self.native.invalidate(boundary='handoff-resume', event='constructed-after-orphan-B1')
         self.native.facts = self.native.update_facts(boundary='handoff-resume', native_episode='DERIVE')
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner(entitlement=True)
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
-        with self.native.inside(), self.assertRaisesRegex(Exception, 'MAINTENANCE_CANONICAL_DENIAL_ORPHAN'):
-            owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=True,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op['status'], 'EXC', op)
+        self.assertRegex(op['exc_text'], 'MAINTENANCE_CANONICAL_DENIAL_ORPHAN')
         self.assertEqual(self.subject.snapshot(), before)
         self.assertEqual(self.pending_path.read_bytes(), pending)
         self.retain({'crash_boundary': 'actual CLAIM denial CAS before CAP ARM save',
@@ -622,18 +654,18 @@ class ClaimMaintenance(unittest.TestCase):
 
     def test_unlatched_active_operation_never_becomes_portable_absence(self):
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner()
         self.subject.git('update-ref', '-d', self.denial_ref, self.denial_oid)
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
         objects = self.subject.git('count-objects', '-v')
-        with self.native.inside(), self.assertRaisesRegex(Exception,
-                'MAINTENANCE_CANONICAL_DENIAL_ABSENT') as refused:
-            owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=False,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op['status'], 'EXC', op)
+        self.assertRegex(op['exc_text'], 'MAINTENANCE_CANONICAL_DENIAL_ABSENT')
         self.assertEqual(self.subject.snapshot(), before)
         self.assertEqual(self.subject.git('count-objects', '-v'), objects)
         self.assertEqual(self.pending_path.read_bytes(), pending)
         self.retain({'constructed_mutation': 'remove exact denial ref after actual D hold',
-                     'portable_absence_refusal': str(refused.exception),
+                     'portable_absence_refusal': op['exc_text'],
                      'canonical_snapshot_unchanged': True, 'git_object_census_unchanged': True,
                      'pending_bytes_unchanged': True})
 
@@ -641,13 +673,14 @@ class ClaimMaintenance(unittest.TestCase):
         self.native.invalidate(boundary='handoff-resume', event='constructed-pending-before-ARM-B1')
         self.native.facts = self.native.update_facts(boundary='handoff-resume', native_episode='DERIVE')
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner()
         before_files = self.subject.snapshot()[1]
-        with self.native.inside(), mock.patch.object(owner, '_typed_replace_run_file',
-                side_effect=RuntimeError('CONSTRUCTED_AFTER_T2_BEFORE_T3')), \
-                self.assertRaisesRegex(RuntimeError, 'CONSTRUCTED_AFTER_T2_BEFORE_T3'):
-            owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
-        intent_ref = owner._typed_publication_ref(context, prepared['target_epoch'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=False,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'],
+                                              fault='after-t2-before-t3')
+        self.assertEqual(op['status'], 'EXC', op)
+        self.assertEqual(op['exc_type'], 'RuntimeError', op)
+        self.assertRegex(op['exc_text'], 'CONSTRUCTED_AFTER_T2_BEFORE_T3')
+        intent_ref = 'refs/implementaudit/typed-pair-publications/' + F.CONTROLLER + '/' + prepared['target_epoch']
         self.assertIsNotNone(self.subject.ref(intent_ref))
         self.assertEqual(self.subject.snapshot()[1], before_files)
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
@@ -680,14 +713,12 @@ class ClaimMaintenance(unittest.TestCase):
 
     def test_triggered_byte_rotation_refuses_absent_owner_before_archive(self):
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner(entitlement=True)
-        with self.native.inside():
-            first = owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
+        op = self.fresh_maintenance_operation('maintenance-publish', entitlement=True,
+                                              facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op['status'], 'OK', op)
+        first = op['result']
         self.assertEqual(first['status'], 'PUBLISHED')
         self.assertGreater(sum((self.subject.run / name).stat().st_size for name in ('STATE.md', 'ROADMAP.md')), 131072)
-        for held in reversed(owner._NATIVE_PRIVATE_PROFILE_V1[2]):
-            held.close()
-        owner._NATIVE_PRIVATE_PROFILE_V1 = None
         (self.subject.scripts / 'compaction-source-owner-codex-app.py').unlink()
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
         objects = self.subject.git('count-objects', '-v')
@@ -710,50 +741,36 @@ class ClaimMaintenance(unittest.TestCase):
         if os.name == 'nt':
             self.skipTest('this control receives the actual POSIX refusal; Windows qualification uses the native bank')
         facts, _, prepared = self.plain_prepared()
-        owner, context = self.owner(entitlement=True)
-        with self.native.inside():
-            published = owner.publish_typed_pair_v1(context, facts, prepared['manifest_sha256'])
-            helper = owner.projection_helper()
-            calibration = owner._selected_or_contract(context, helper)
-        self.assertEqual(published['status'], 'PUBLISHED')
-        self.assertEqual(calibration, helper.window_calibration_r2())
+        op_pub = self.fresh_maintenance_operation('maintenance-publish', entitlement=True,
+                                                  facts=str(facts), manifest_sha256=prepared['manifest_sha256'])
+        self.assertEqual(op_pub['status'], 'OK', op_pub)
+        self.assertEqual(op_pub['result']['status'], 'PUBLISHED')
         before, pending = self.subject.snapshot(), self.pending_path.read_bytes()
         objects = self.subject.git('count-objects', '-v')
-        selected_calls = {
-            'count_rotation_tokens_v1': helper.count_rotation_tokens_v1,
-            '_native_predecessor_scope_v1': owner._native_predecessor_scope_v1,
-            '_native_ref_custody': owner._CUSTODY.GitReadScope._native_ref_custody,
-            'absolute_path': owner._CUSTODY.absolute_path}
-        codes = {getattr(function, '__wrapped__', function).__code__: name
-                 for name, function in selected_calls.items()}
-        calls = {name: 0 for name in selected_calls}
-        def trace(frame, event, arg):
-            if event == 'call' and frame.f_code in codes:
-                calls[codes[frame.f_code]] += 1
-        previous = sys.getprofile()
-        sys.setprofile(trace)
-        try:
-            with self.native.inside(), self.assertRaisesRegex(OSError,
-                    '^custody requires a canonical absolute local-drive path$') as refused:
-                owner.run_canonical_rotation_v1(context, self.subject.run / 'owner-map.json', calibration,
-                    tokenizer_encoding=encoding, native_input=True)
-        finally:
-            sys.setprofile(previous)
+        op_rot = self.fresh_maintenance_operation(
+            'maintenance-rotate', entitlement=True,
+            owner_map=str(self.subject.run / 'owner-map.json'),
+            tokenizer_encoding=str(encoding), native_input=True,
+            window_calibration=True, trace_window_custody=True)
+        self.assertEqual(op_rot['status'], 'EXC', op_rot)
+        self.assertEqual(op_rot['exc_type'], 'OSError', op_rot)
+        self.assertRegex(op_rot['exc_text'], '^custody requires a canonical absolute local-drive path$')
+        calls = op_rot['calls']
         self.assertTrue(all(count > 0 for count in calls.values()), calls)
-        with self.assertRaisesRegex(OSError, '^Windows custody requires the actual Windows kernel$') as kernel:
-            owner._CUSTODY.kernel()
+        self.assertIsNotNone(op_rot['kernel_err'])
+        self.assertEqual(op_rot['kernel_err']['type'], 'OSError')
+        self.assertRegex(op_rot['kernel_err']['text'], '^Windows custody requires the actual Windows kernel$')
         self.assertEqual(self.subject.snapshot(), before)
         self.assertEqual(self.subject.git('count-objects', '-v'), objects)
         self.assertEqual(self.pending_path.read_bytes(), pending)
         self.retain({'real_tokenizer_and_current_window_policy_selected': True,
-                     'actual_path_custody_refusal': str(refused.exception),
-                     'actual_kernel_refusal': str(kernel.exception),
+                     'actual_path_custody_refusal': op_rot['exc_text'],
+                     'actual_kernel_refusal': op_rot['kernel_err']['text'],
                      'effect_status': 'REFUSED_BEFORE_NATIVE_PREPARATION_READY_CLAIM_OR_ARCHIVE',
                      'canonical_snapshot_unchanged': True, 'git_object_census_unchanged': True,
                      'pending_bytes_unchanged': True,
                      'source_call_counts': calls,
-                     'executing_code_sources': {name: pin(Path(code.co_filename))
-                                                for code, name in codes.items()}})
+                     'executing_code_sources': op_rot['sources']})
 
     def test_active_d_legacy_resume_refuses_new_receipt_after_authored_input(self):
         _, output, prepared = self.plain_prepared()

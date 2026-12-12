@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = Path("skills/implementaudit/scripts")
 CORE = ROOT / SCRIPTS
-CURRENT = "dg18-lifecycle-v1"
+CURRENT = "dg18-window-v2-projection-v1"
 PREVIOUS = "dg18-ordinary-progress-final-integration-v1"
 OLD = "dg18-final-admission-final-integration-v1"
 
@@ -40,7 +40,10 @@ class SealedContinuity(unittest.TestCase):
         self.assertEqual(t.source_budget_v1((previous,)), 1154766)
         previous = t.SOURCE_PROFILES_V1["dg18-receiving-v1"]
         self.assertEqual(t.source_budget_v1((previous,)), 1153340)
+        previous = t.SOURCE_PROFILES_V1["dg18-lifecycle-v1"]
+        self.assertEqual(t.source_budget_v1((previous,)), 1152879)
         profile = t.SOURCE_PROFILES_V1[CURRENT]
+        self.assertEqual(t.source_budget_v1((profile,)), 1153585)
         self.assertEqual(len(profile), 9)
         self.assertEqual(profile[-2][0], "canonical_typed_pair.py")
         self.assertEqual(t.source_budget_v1((profile,)), sum(r[1] for r in profile))
@@ -100,8 +103,8 @@ class SealedContinuity(unittest.TestCase):
                         with self.assertRaises(graph.WorkGraphError):
                             graph._native_static_file_v1(owner, scripts/name, length, budget)
                 for version, commit in (
-                    (OLD, "7a56b41ac8ede32ce2b6c0bf3d40007c62b51395"),
-                    (PREVIOUS, "1d9210dfba00a1fcea007612ab5a67befa043c9f"),
+                    (OLD, "54a125bc70b680c0656bf0a2ed95169a2e55100a"),
+                    (PREVIOUS, "6b2e9a6e642792389aa0570e8a6aaf8c5a68d906"),
                 ):
                     historical = self.transport.SOURCE_PROFILES_V1[version]
                     for name, length, digest, _ in historical:

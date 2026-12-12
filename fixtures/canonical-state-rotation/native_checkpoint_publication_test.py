@@ -306,7 +306,7 @@ raise SystemExit(result.returncode)
             'process_peak_rss_kib': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss if resource is not None else None,
             'observed_child_peak_rss_kib': resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss if resource is not None else None,
             'actual_cli_costs': self.command_costs,
-            'run_file_bytes': {name: (self.subject.run / name).stat().st_size for name in F.TYPED.NATIVE_OWNED_FILES},
+            'run_file_bytes': {name: (self.subject.run / name).stat().st_size for name in F.NATIVE_RUN_FILES},
             'published': published['receipt_token'], 'manifest_sha256': prepared['manifest_sha256']}, sort_keys=True))
 
     def test_partial_publication_recovers_from_retained_blobs_after_source_store_retirement(self):

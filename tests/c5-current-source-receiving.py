@@ -2701,11 +2701,15 @@ if __name__=='__main__':
   assert (len(raw),sha(raw))==(size,digest),name
   V38_SOURCE_BYTES[name]=raw
  V38_QUALIFIER_BYTES=_history_reader['_git'](CHECKOUT,'show','a17e4f065e8d44e1fb7ddf1a69c0e9790063f5f0:scripts/qualify-work-graph-c5-setup.py')
+ parent_inputs=run_path(str(CHECKOUT/'tests/dg21_retained_parents.py'))
  _subject_cache={}
  def SUBJECT_BYTES(commit,name):
   # Merge-parent subjects are read before the dispatch fence; tests only consume the retained bytes.
   if (commit,name) not in _subject_cache:
-   _subject_cache[commit,name]=_history_reader['_git'](CHECKOUT,'show',commit+':'+name)
+   if commit+':'+name in parent_inputs['MEMBERS']:
+    _subject_cache[commit,name]=parent_inputs['retained_parent'](CHECKOUT,commit,name)
+   else:
+    _subject_cache[commit,name]=_history_reader['_git'](CHECKOUT,'show',commit+':'+name)
   return _subject_cache[commit,name]
  def V41_SUBJECT_BYTES(name):
   return SUBJECT_BYTES('1d0c64bf25bd2b01094f64353e06713198288133',name)

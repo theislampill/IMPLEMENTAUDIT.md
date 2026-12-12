@@ -624,6 +624,23 @@ PPV = _ReferenceModule(lambda: load("protected_projection_reference", HERE / "pr
 FIXTURE = json.loads((HERE / "v2" / "source.json").read_text(encoding="utf-8"))
 
 
+# Literal facts vocabulary shared by every subject helper. The pure control
+# test_fixture_facts_vocabulary_equals_the_reference_owner binds each value to TYPED.
+FACTS_SCHEMA = "implementaudit.typed-pair-facts.v1"
+RUN_OWNED_FILES = ("WORK_GRAPH.json", "owner-map.json", "ROADMAP.md", "STATE.md")
+RUN_HINT_FILES = (".claimed", ".controller")
+STATE_FACT_GROUPS = ("instructions", "authorisations", "terminal", "andons", "original_reds", "non_verdicts",
+                     "evidence_ceilings", "steers", "rollback", "pending_boundaries", "continuation")
+ROADMAP_FACT_GROUPS = ("obligations", "deferrals", "dependencies", "compensations", "planning")
+NATIVE_RUN_FILES = tuple("native-" + name.lower() + ".json" for name in ("export", "capture", "facts", "W0", "K1", "K2", "K3"))
+
+
+def following_epoch(epoch):
+    """Fixture-authored target epoch for a valid current epoch."""
+    assert re.fullmatch(r"G(?!0000)[0-9A-F]{4}", epoch) and int(epoch[1:], 16) < 0xFFFF, epoch
+    return "G%04X" % (int(epoch[1:], 16) + 1)
+
+
 def _identity_json(value):
     """The compiler's canonical_json_v1 admission rules, without loading a compiler copy."""
     if value is None or type(value) is bool:
@@ -671,13 +688,13 @@ def fixture_graph():
 
 def fixture_groups():
     bodies = FIXTURE["bodies"]
-    return {"STATE": {name: copy.deepcopy(bodies["STATE"]["payload"][name]["value"]) for name in TYPED.STATE_GROUPS},
+    return {"STATE": {name: copy.deepcopy(bodies["STATE"]["payload"][name]["value"]) for name in STATE_FACT_GROUPS},
             "ROADMAP": {name: copy.deepcopy(bodies["ROADMAP"]["payload"][name]["value"])
-                        for name in TYPED.ROADMAP_GROUPS}}
+                        for name in ROADMAP_FACT_GROUPS}}
 
 
 def initial_facts(**overrides):
-    facts = {"schema": TYPED.FACTS_SCHEMA, "controller": "typed-run", "kind": "INITIAL",
+    facts = {"schema": FACTS_SCHEMA, "controller": "typed-run", "kind": "INITIAL",
              "expected": {"claim_id": "claim-1", "run_root_identity": ".IMPLEMENTAUDIT/runs/typed-run",
                           "head": "a" * 40, "tree": "b" * 40, "controller_oid": "c" * 40,
                           "activation_binding_oid": "d" * 40, "invalidation_oid": None,
@@ -797,8 +814,15 @@ class FactsSchema(unittest.TestCase):
 
 
 class WorkGraphAndNative(unittest.TestCase):
+    def test_fixture_facts_vocabulary_equals_the_reference_owner(self):
+        self.assertEqual((FACTS_SCHEMA, RUN_OWNED_FILES, RUN_HINT_FILES, NATIVE_RUN_FILES, STATE_FACT_GROUPS, ROADMAP_FACT_GROUPS),
+                         (TYPED.FACTS_SCHEMA, TYPED.OWNED_FILES, TYPED.HINT_FILES, TYPED.NATIVE_OWNED_FILES,
+                          TYPED.STATE_GROUPS, TYPED.ROADMAP_GROUPS))
+        for epoch in ("G0001", "G0009", "G000F", "G00FF", "GFFFE"):
+            self.assertEqual(following_epoch(epoch), TYPED.next_epoch(epoch))
+
     def test_fixture_canonical_bytes_equal_the_reference_compiler(self):
-        for value in (fixture_graph(), initial_facts(), {"z": [1, -(2 ** 63), None, True, "é"]}):
+        for value in (fixture_graph(), initial_facts(), {"z": [1, -(2 ** 63), None, True, "ÃƒÂ©"]}):
             self.assertEqual(canonical(value), CWG.canonical_json_v1(value))
         for value in ({"x": 1.0}, ["\ud800"], {"x": 2 ** 63}):
             with self.assertRaises(ValueError):
@@ -952,7 +976,7 @@ class TypedRepo:
         rows = []
         for path in sorted(self.run.rglob("*")):
             relative = path.relative_to(self.run).as_posix()
-            if not path.is_file() or relative in set(TYPED.OWNED_FILES) | set(TYPED.HINT_FILES):
+            if not path.is_file() or relative in set(RUN_OWNED_FILES) | set(RUN_HINT_FILES):
                 continue
             identifier = re.sub(r"[^A-Za-z0-9]+", "-", relative.removesuffix(".md")).strip("-").lower()
             rows.append({"artifact_id": identifier, "owner": "ROADMAP.md" if relative.startswith("phases/") else "STATE.md",
@@ -978,7 +1002,7 @@ class TypedRepo:
 
     def initial_facts(self, boundary="new-session", **over):
         invalidation = self.ref("refs/implementaudit/continuity-invalidations/" + CONTROLLER)
-        facts = {"schema": TYPED.FACTS_SCHEMA, "controller": CONTROLLER, "kind": "INITIAL",
+        facts = {"schema": FACTS_SCHEMA, "controller": CONTROLLER, "kind": "INITIAL",
                  "expected": {"claim_id": self.claim_id, "run_root_identity": self.run.relative_to(self.repo).as_posix(),
                               "head": self.git("rev-parse", "HEAD"), "tree": self.git("rev-parse", "HEAD^{tree}"),
                               "controller_oid": self.ref("refs/implementaudit/controllers/" + CONTROLLER),
@@ -1146,7 +1170,7 @@ class UpdateHelpers:
         state = self.body("STATE")
         lines = state["payload"]["native_guards"]["value"]["lines"]
         epoch = state["continuity"]["continuity_epoch"]
-        target = TYPED.next_epoch(epoch)
+        target = following_epoch(epoch)
         receipt = "refs/implementaudit/continuity-receipts/" + CONTROLLER + "/" + epoch
         head, tree = s.git("rev-parse", "HEAD"), s.git("rev-parse", "HEAD^{tree}")
         last = max(index for index, line in enumerate(lines) if re.match(r"^\| G[0-9A-F]{4} \|", line))
@@ -1160,7 +1184,7 @@ class UpdateHelpers:
             edits.append({"op": "replace", "index": check, "expected_line": lines[check],
                           "line": "| Last check | instruction-1 satisfied |"})
         instruction = state["payload"]["instructions"]["value"][0]
-        facts = {"schema": TYPED.FACTS_SCHEMA, "controller": CONTROLLER, "kind": "UPDATE",
+        facts = {"schema": FACTS_SCHEMA, "controller": CONTROLLER, "kind": "UPDATE",
                  "expected": {"claim_id": s.claim_id, "run_root_identity": s.run.relative_to(s.repo).as_posix(),
                               "head": head, "tree": tree,
                               "controller_oid": s.ref("refs/implementaudit/controllers/" + CONTROLLER),
@@ -1695,6 +1719,18 @@ class AdmissionRetryControls(RealGitCase):
             self.assertEqual(compilers, [])
             self.assertLessEqual(len(helpers), 1)
         return result
+
+    def test_retry_spy_refuses_forbidden_compiler_execution(self):
+        subject = self.subject
+        path, _, prepared, _ = subject.publish_initial()
+        owner = subject.owner()
+        def forbidden(*args, **kwargs):
+            owner._exec_typed_module("_claim_owned_typed_compiler_control",
+                                     subject.scripts / "compile-work-graph.py", None)
+        with mock.patch.object(subject, "owner", return_value=owner), \
+                mock.patch.object(owner, "publish_typed_pair_v1", side_effect=forbidden):
+            with self.assertRaisesRegex(AssertionError, "compiler executed before retry discrimination"):
+                self.no_compiler_retry(path, prepared["manifest_sha256"])
 
     def test_unchanged_landed_retry_executes_no_compiler_and_has_no_effect(self):
         s = self.subject

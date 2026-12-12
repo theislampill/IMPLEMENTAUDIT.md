@@ -83,8 +83,8 @@ def reused_observation_methods(packet):
     return type('ExistingDObservationMethods', (), methods), records
 
 
-def prepare_d_observations(packet, owner, context, source, pending, bridge):
-    tail_class, reused = reused_observation_methods(packet)
+def prepare_d_observations(packet, owner, context, source, pending, bridge, *, reused_pair=None):
+    tail_class, reused = reused_pair if reused_pair is not None else reused_observation_methods(packet)
     tail = tail_class()
     selected = source._np_selection()
     pointer = selected['pending_owner']
@@ -105,6 +105,9 @@ def prepare_d_observations(packet, owner, context, source, pending, bridge):
     require(binding['applicable_continuity_receipt'] == tail.receipt, 'actual HSB R2 binding changed')
     original_loader = source._np_module
     def observed_actual_module(pin, basename, custody=None):
+        # Collect only unreachable prior invocation cycles before a fresh load.
+        import gc
+        gc.collect()
         actual = original_loader(pin, basename, custody)
         if basename == 'route-transaction.py' and not getattr(actual, '_dg18_control_timed', False):
             # Transparent timers return the actual loaded module. No route
@@ -162,7 +165,7 @@ def prepare_d_observations(packet, owner, context, source, pending, bridge):
 
 
 def execute(packet, bridge):
-    if packet['mode'] in ('rotate', 'rotate-after-pointer-cut', 'ROTATED', 'RECEIVED', 'recover', 'reconcile'):
+    if packet['mode'] in ('produce-health', 'rotate', 'rotate-after-pointer-cut', 'ROTATED', 'RECEIVED', 'recover', 'reconcile'):
         return bridge.execute(packet)
     repo = Path(packet['repo']).resolve(strict=True)
     os.chdir(repo)
@@ -172,10 +175,15 @@ def execute(packet, bridge):
     try:
         mode = packet['mode']
         if mode in ('finish-d', 'release'):
+            import gc
+            reused_pair = reused_observation_methods(packet)
+            gc.collect()
             owner, context, source, pending_modules = bridge.selected_owner(repo, packet['controller'], packet['nominations'])
+            gc.collect()
             helper = source._np_module(source._np_selection()['runtime_helpers']['bounded_source_owner.py'],
                 'bounded_source_owner.py', source.selected_custody_v1(None))
             pending = helper.load_dg18_pending_owner_v1((source._np_selection(), source.selected_custody_v1(None)), owner, source)
+            gc.collect()
             producer_path = Path(packet['route_producer']['path'])
             require(descriptor(producer_path) == packet['route_producer'], 'actual route producer changed')
             route_producer = load('_dg18_terminal_actual_route_producer', producer_path)
@@ -190,10 +198,10 @@ def execute(packet, bridge):
                 require(packet['actual_route_completion']['terminal_record']['route_state'] == 'SATISFIED',
                         'actual completed route receipt required')
             actual_select, timed_claims = pending._dg18_selected_claim_v1, set()
-            def selected_claim(*args, **kwargs):
+            def selected_claim(ctx, claim_owner=None):
                 started = time.monotonic()
                 try:
-                    value = actual_select(*args, **kwargs)
+                    value = actual_select(ctx, claim_owner)
                     selected_claim_owner = value[0]
                     if id(selected_claim_owner) not in timed_claims:
                         for name in ('require_current_generation_join_v1', 'verify_generation', 'archive_retention_guards'):
@@ -204,8 +212,16 @@ def execute(packet, bridge):
                     bridge.TIMINGS.append({'function': '_dg18_selected_claim_v1',
                                            'seconds': time.monotonic() - started})
             pending._dg18_selected_claim_v1 = selected_claim
+            # Use CAP's explicit in-process CLAIM path for this selected caller.
+            # Standalone CAP acquisitions keep their own independent loader.
+            advance = pending.advance_selected_dg18_d_audit_v1
+            def advance_from_claim(stage, **options):
+                options.setdefault('claim_owner', owner)
+                return advance(stage, **options)
+            pending.advance_selected_dg18_d_audit_v1 = advance_from_claim
             bridge.timed(pending, 'advance_selected_dg18_d_audit_v1')
-            tail, reused = prepare_d_observations(packet, owner, context, source, pending, bridge)
+            tail, reused = prepare_d_observations(packet, owner, context, source, pending, bridge, reused_pair=reused_pair)
+            gc.collect()
             if mode == 'finish-d':
                 tail.finish_d()
                 route_complete = route_producer.return_and_complete_constructed(*route_args,
@@ -285,8 +301,8 @@ def main():
     require(packet['constructed_scanner_cli_version'] == '0.153.4',
             'only the declared old observation fixture dialect is supported')
     original_selected = bridge.selected_owner
-    def selected_with_original_observation_shape(*args):
-        owner, context, source, modules = original_selected(*args)
+    def selected_with_original_observation_shape(*args, **kwargs):
+        owner, context, source, modules = original_selected(*args, **kwargs)
         original_loader = source._np_module
         def module(pin, basename, custody=None):
             actual = original_loader(pin, basename, custody)

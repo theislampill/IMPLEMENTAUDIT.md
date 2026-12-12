@@ -239,6 +239,17 @@ class RetainedMaintenanceDischarge(T.MaintenanceAuditTail):
         oldpath=value['custody']['source_cutoffs']['child']['path']
         newpath=str(self.cap.sessions/('rollout-'+self.child+'.jsonl'))
         Path(newpath).write_bytes(Path(oldpath).read_bytes())
+        # Relocate the original BIND witness along with its occurrence, including
+        # independently deserialized copies. Refuse disagreement before relocation.
+        history = value['custody']['source_cutoffs']['hold_history']
+        current_bind, = (row['records'] for row in value['occurrences']['occurrences']
+                         if row['population'] == 'CURRENT' and row['semantic'] == 'BIND')
+        occurrence_cut = value['occurrences']['source_cutoff']
+        if history != occurrence_cut or history['original_bind'] != current_bind:
+            raise ValueError('constructed child original BIND differs before relocation')
+        for cut in (history, occurrence_cut):
+            for pin in cut['original_bind'].values():
+                pin['path'] = newpath
         for entry in (value['custody']['source_cutoffs']['child'],value['custody']['source_cutoffs']['hold_history'],
                       value['occurrences']['source_cutoff']):entry['path']=newpath
         for row in value['occurrences']['occurrences']:

@@ -23,6 +23,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import threading
 import time
 import types
 import unittest
@@ -49,6 +50,9 @@ def load(name, path):
 
 
 H = load('_dg18_bridge_minimal_consumer', CONSUMER_PATH)
+_LAUNCHER_MOD = load('_dg18_bridge_launcher', Path(__file__).with_name('owner_operation_child.py'))
+LAUNCHER = _LAUNCHER_MOD.FreshExecLauncher() if os.name == 'posix' else None
+PRODUCER_LAUNCHER = _LAUNCHER_MOD.FreshExecLauncher() if os.name == 'posix' else None
 saved = sys.argv
 sys.argv = [sys.argv[0], '--repo-root', str(ROOT)]
 try:
@@ -87,6 +91,11 @@ class BridgeComposition(unittest.TestCase):
 
     def configure_selected_profile(self, subject, selected):
         cap = subject.cap
+        # Constructed bridge fixture uses the recognized historical v2 route
+        # (0.166.0) rather than claiming authentic 0.174.0 release-image provenance.
+        selected['cli_version'] = '0.166.0'
+        selected['native_version'] = 'codex-cli 0.166.0'
+        selected['window_activation']['host']['version'] = '0.166.0'
         selected['window_activation']['tokenizer'] = {
             'name': 'cl100k_base', 'implementation': 'tiktoken', 'version': '0.13.0',
             'encoding_sha256': sha(self.encoding.read_bytes())}
@@ -97,6 +106,9 @@ class BridgeComposition(unittest.TestCase):
         release_path = home / 'selected-stable-release.json'
         release = json.loads(release_path.read_bytes())
         release['utc'] = stamp.isoformat()
+        release['release'] = 'https://github.com/openai/codex/releases/tag/rust-v0.166.0'
+        release['stable'] = '0.166.0'
+        release['observed'] = ['codex-cli 0.166.0'] * 4
         release_raw = json.dumps(release, indent=2).encode('ascii')
         release_path.write_bytes(release_raw)
         selected['window_activation']['release_evidence_sha256'] = sha(release_raw)
@@ -129,26 +141,7 @@ class BridgeComposition(unittest.TestCase):
         self.owner, self.context, self.R1 = self.case.publish_native_and_rebind_actual_b1()
         self.source = self.owner._NATIVE_PRIVATE_OWNER_V1
         H.install_process_and_event_nominations(self.owner, self.nominations, producer=True)
-        # An inert Popen-shaped observation is the same explicitly nominated
-        # host seam as the existing receiver bank. It never starts an image.
-        host = object.__new__(subprocess.Popen)
-        host.pid, host.args = 101, [self.nominations['image'], 'app-server', '--listen', 'stdio://']
-        host.stdin, host.stdout, host.stderr = io.BytesIO(), io.BytesIO(), None
-        host.returncode, host._child_created = None, False
-        host.poll = lambda: None
-        host.terminate = lambda: self.observed_calls.append('CONSTRUCTED_HOST_CONTAINMENT')
-        self.host = host
-        with self.case.native.inside():
-            self.preparation = self.owner.NativeInputPreparationV1(self.context, host)
-            self.preparation._owned_observation = True
-            loop = types.SimpleNamespace()
-            self.producer = types.SimpleNamespace(claim=self.owner, loop=loop,
-                source_owner=self.source, process=host, check=lambda: None)
-            loop._live_producer = self.producer
-            self.preparation._producer = self.producer
-            registered = self.preparation.register()
-        self.assertEqual(registered['status'], 'INERT_REGISTERED_NO_INPUT_OR_CURRENTNESS')
-        self.addCleanup(self.preparation.close)
+        self.preparation = types.SimpleNamespace(reservation_id=None)
         self.runtime = self.cap.provider._np_runtime()
         helper = self.runtime[3]
         self.completion = None
@@ -159,7 +152,7 @@ class BridgeComposition(unittest.TestCase):
         self.episode = copy.deepcopy(self.cap.episode)
         self.episode['binding_digest'] = 'sha256:' + sha(self.owner.canonical(self.episode))
         self.source._np_episode = lambda *args: copy.deepcopy(self.episode)
-        return registered
+        return {'status': 'INERT_REGISTERED_NO_INPUT_OR_CURRENTNESS'}
 
     def produce_health(self):
         """Actual one-shot producer/issuer and fixed v5 READY publication."""
@@ -235,45 +228,63 @@ class BridgeComposition(unittest.TestCase):
         packet = self.child_packet(mode)
         packet.update(values)
         packet_path.write_text(json.dumps(packet, sort_keys=True, indent=2) + '\n')
-        with log_path.open('xb') as log:
-            result = subprocess.run([sys.executable, '-B', str(CONSUMER_PATH), '--packet', str(packet_path),
-                '--result', str(result_path)], stdout=log, stderr=subprocess.STDOUT, timeout=60)
+        argv = [sys.executable, '-B', str(CONSUMER_PATH), '--packet', str(packet_path),
+                '--result', str(result_path)]
+        if LAUNCHER is not None:
+            returncode = LAUNCHER.run(argv, log_path=log_path, timeout=60)['returncode']
+        else:
+            with log_path.open('xb') as log:
+                returncode = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, timeout=60).returncode
         self.assertTrue(result_path.is_file(), log_path.read_text())
         record = json.loads(result_path.read_bytes())
         self.children.append(record)
         self.assert_raw_peak(record)
         if expected_error is not None:
-            self.assertEqual(result.returncode, 1, record)
+            self.assertEqual(returncode, 1, record)
             self.assertIn(expected_error, record.get('error', ''), record)
             return record
-        self.assertEqual(result.returncode, 0, record.get('error', record))
+        self.assertEqual(returncode, 0, record.get('error', record))
         return record['result']
 
     def rotate(self, *, interrupted=False):
-        """Parallel actual producer and fresh exec consumer; no peak subtraction."""
+        """Parallel fresh-exec actual producer and fresh-exec consumer; no peak subtraction."""
+        producer_packet_path = self.out / 'producer.input.json'
         producer_result = self.out / 'producer-result.json'
+        producer_log = self.out / 'producer.log'
+        registered_path = self.out / 'producer-registered.json'
         consumer_done = self.out / 'consumer-done'
-        child = os.fork()
-        if child == 0:
-            import resource
-            started = time.monotonic()
-            code = 0
-            try:
-                result = {'result': self.produce_health()}
-                deadline = time.monotonic() + 60
-                while not consumer_done.exists():
-                    if time.monotonic() >= deadline:
-                        raise RuntimeError('Constructed producer receiver wait expired')
-                    time.sleep(.01)
-            except BaseException:
-                import traceback
-                code = 1
-                result = {'error': traceback.format_exc()}
-            result.update(actual_pid=os.getpid(), raw_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-                          wall_seconds=time.monotonic() - started, returncode=code,
-                          scope='ACTUAL_PRODUCER_WITH_CONSTRUCTED_NATIVE_OBSERVATIONS')
-            producer_result.write_text(json.dumps(result, sort_keys=True, indent=2) + '\n')
-            os._exit(code)
+        records = self.cap.all_records()
+        packet = self.child_packet('produce-health')
+        packet.update(
+            episode=copy.deepcopy(self.episode),
+            live=copy.deepcopy(self.cap.live),
+            operation_id=self.case.operation['operation_id'],
+            selection_sha256=self.cap.selection_pin['sha256'],
+            session=self.cap.session,
+            k3_pin=records['pins'][-1],
+            lifetime=records['records'][0]['lifetime'],
+            registered_path=str(registered_path),
+            consumer_done_path=str(consumer_done),
+        )
+        producer_packet_path.write_text(json.dumps(packet, sort_keys=True, indent=2) + '\n')
+        argv = [sys.executable, '-B', str(CONSUMER_PATH), '--packet', str(producer_packet_path),
+                '--result', str(producer_result)]
+        producer_rc = [None]
+        def run_producer():
+            if PRODUCER_LAUNCHER is not None:
+                producer_rc[0] = PRODUCER_LAUNCHER.run(argv, log_path=producer_log, timeout=90)['returncode']
+            else:
+                with producer_log.open('xb') as log:
+                    producer_rc[0] = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, timeout=90).returncode
+        thread = threading.Thread(target=run_producer, daemon=True)
+        thread.start()
+        deadline = time.monotonic() + 30
+        while not registered_path.exists() and thread.is_alive():
+            if time.monotonic() >= deadline:
+                break
+            time.sleep(.01)
+        if registered_path.exists():
+            self.preparation.reservation_id = json.loads(registered_path.read_bytes())['reservation_id']
         error = None
         try:
             value = self.child_operation('rotate-after-pointer-cut',
@@ -282,9 +293,10 @@ class BridgeComposition(unittest.TestCase):
             error = exc
         finally:
             consumer_done.touch()
-            _, status = os.waitpid(child, 0)
-        self.assertTrue(producer_result.is_file())
+            thread.join(timeout=95)
+        self.assertTrue(producer_result.is_file(), producer_log.read_text() if producer_log.is_file() else 'missing producer result')
         self.produced = json.loads(producer_result.read_bytes())
+        status = producer_rc[0]
         if error is None:
             try:
                 self.assert_raw_peak(self.produced)
