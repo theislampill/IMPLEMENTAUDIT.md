@@ -23,6 +23,15 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    # Exact original73 programs before the G08 process-history evidence correction.
+    "scripts/check-audit-object-routing-contract.sh": {
+        "specimen": "original73-audit-object-contract/scripts/check-audit-object-routing-contract.sh", "bytes": 22071,
+        "sha256": "def461d7fea840fcbed399b3c278fcae3307c5013ea14e47539e6744dde39a50", "mode": 0o644,
+    },
+    "tests/audit-object-routing-contract.test.sh": {
+        "specimen": "original73-audit-object-contract/tests/audit-object-routing-contract.test.sh", "bytes": 18135,
+        "sha256": "7b816cf5a9fc1f346d9dfd098972fa71f65019511321f3b58f6229f91d1565a9", "mode": 0o644,
+    },
     # Exact checker/wrapper before generated standalone inventory metadata handling.
     "scripts/check-installed-payload-self-contained.sh": {
         "specimen": "standalone-inventory-scanner-v1/scripts/check-installed-payload-self-contained.sh", "bytes": 4372,

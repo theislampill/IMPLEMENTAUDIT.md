@@ -155,21 +155,30 @@ missing surface as `could-not-verify`, not as a silently skipped input.
 **Derive the window from internal evidence.** Filesystem modification time is
 not authorship time because synchronization, copying, and bulk restamping can
 replace it. Use timestamps inside the artifacts to derive the declared window.
+State the timestamp field, timezone, and file/event selection rule. Preserve
+uncertain membership when the needed evidence is absent or ambiguous.
 
 **Index-first triage, then no-truncation sectioned reads.** Enumerate and size
 the corpus first. Read large artifacts in contiguous sections. Head or tail
 reads may orient, but they cannot support a coverage claim.
+Reuse adequate exact-source coverage; distinguish inherited scope from newly
+read deltas instead of claiming a repeated complete raw read.
 
 **Counting caveats are declared with every count.** State the dedupe key, known
 enumeration undercounts, and whether the population is a curated export or a
 native store. Replayed or forked histories can duplicate whole files and must
 not inflate occurrence counts silently.
+Use IDs only for the population and relation they actually identify. Missing
+IDs or conflicting copies require an appropriate counting rule or an explicit
+unresolved count, never invented uniqueness.
 
 **Per-finding evidence.** Every finding includes an ID, one-line shape,
-artifact path and line, a short verbatim witness, measured cost, classification
+artifact path and line, a short verbatim witness, measured or explicitly
+unavailable cost, classification
 as an existing rule not followed, missing rule, or weak rule, overlap with
 closed contracts and live backlogs, and the exact owner surface it would amend.
-**No claim without a citation.** If a claim cannot be cited, report the absence.
+**No claim without a citation.** The witness must support the actual claim, not
+merely contain a matching phrase. If a claim cannot be cited, report the absence.
 
 **Reconcile before proposing.** Read closed contracts and the live backlog
 before drafting. A violation of a closed contract is an enforcement finding,
@@ -178,8 +187,11 @@ publication so working notes, synthesis, cross-indexes, and drafts do not drift.
 
 **Durable evidence before synthesis.** Fan-out results are ephemeral until
 written. Copy each contributing report with provenance into a durable evidence
-compendium before synthesis. Deliverable citations resolve there, not to
-conversation context.
+compendium before synthesis, preserving the original body verbatim. Receive an
+already durable exact original in place when its identity, access, and
+interpretation remain adequate; no second copy is required. Keep summaries and
+corrections distinct from originals. Deliverable citations resolve to those
+received records, not to conversation context.
 
 **Fan-out result ownership.** The parent layer aggregates. A nested report is
 provisional until the owning parent cites it, and an interim non-result is not a
