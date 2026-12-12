@@ -53,6 +53,46 @@ fi
 grep -F "package version contradiction" "$tmp/package-version-conflict.out" >/dev/null \
   || fail "package version contradiction diagnostic is missing"
 
+# Both public detector routes preserve the package resolver's failure status.
+# A nonzero resolver inside printf command substitution must not become success.
+mkdir -p "$tmp/malformed-package" "$tmp/invalid-version-package"
+printf '{invalid\n' > "$tmp/malformed-package/IMPLEMENTAUDIT_PACKAGE.json"
+printf '{"runtime_version": false}\n' > "$tmp/invalid-version-package/IMPLEMENTAUDIT_PACKAGE.json"
+for package_case in malformed-package invalid-version-package plugin; do
+  case "$package_case" in
+    plugin) package_skill_dir="$tmp/plugin/skills/implementaudit" ;;
+    *) package_skill_dir="$tmp/$package_case" ;;
+  esac
+  for detector_route in direct full; do
+    if [ "$detector_route" = direct ]; then
+      detector_args=(--package-version "$package_skill_dir")
+    else
+      detector_args=()
+    fi
+    if IMPLEMENTAUDIT_SKILL_DIR="$package_skill_dir" bash "$de" "${detector_args[@]}" \
+        >"$tmp/package-$package_case-$detector_route.out" \
+        2>"$tmp/package-$package_case-$detector_route.err"; then
+      fail "$package_case identity succeeded through $detector_route detector route"
+    fi
+    grep -E 'invalid package|package version contradiction' \
+      "$tmp/package-$package_case-$detector_route.err" >/dev/null \
+      || fail "$package_case/$detector_route lost its package identity diagnostic"
+    if grep -q '^implementaudit_package_version=' \
+        "$tmp/package-$package_case-$detector_route.out"; then
+      fail "$package_case/$detector_route emitted a version after identity failure"
+    fi
+  done
+done
+for package_case in standalone missing; do
+  case "$package_case" in standalone) expected_version=0.4.1 ;; missing) expected_version=unknown ;; esac
+  IMPLEMENTAUDIT_SKILL_DIR="$tmp/$package_case" bash "$de" \
+    >"$tmp/package-$package_case-full.out" \
+    || fail "$package_case identity was rejected through the full detector route"
+  grep -Fx "implementaudit_package_version=$expected_version" \
+    "$tmp/package-$package_case-full.out" >/dev/null \
+    || fail "$package_case identity lost its declared full-route version"
+done
+
 # --- detect-env fixture pair: WITHOUT upstream ------------------------------
 mkdir "$tmp/no-upstream" && cd "$tmp/no-upstream"
 git init -q . && git -c user.email=t@t -c user.name=t commit -q --allow-empty -m x

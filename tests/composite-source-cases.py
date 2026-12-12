@@ -3619,6 +3619,14 @@ else:
         if live_programs != programs:
             with self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": live_programs}, profile=prefix.SCAN_REPAIRED_COMPOSITE_PROFILE)
+        # The prefix predates the retrospective witness checks. Use the
+        # same physical original73 specimen as the finite-leaf receiver.
+        routing = "scripts/check-audit-object-routing-contract.sh"
+        retained_inputs = load("prefix_historical_inputs", ROOT / "tests/work-graph-historical-fixture.py")
+        previous_routing = {"sha256": hashlib.sha256(retained_inputs.original(routing)).hexdigest()}
+        self.assertEqual(previous_routing["sha256"], prefix.PROGRAM_PINS[routing])
+        self.assertNotEqual(previous_routing, live_programs[routing])
+        programs[routing] = previous_routing
         # Historical prefix profiles retain the physical pre-inventory scanner.
         scanner = "scripts/check-installed-payload-self-contained.sh"
         retained_scanner = (ROOT / "test-support/work-graph-registry"
@@ -3648,6 +3656,9 @@ else:
         for selected_profile, selected_programs in (
                 (prefix.STAGE_B_COMPOSITE_PROFILE, stage_b),
                 (prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE, shared)):
+            with self.subTest(current_routing=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": selected_programs | {routing: live_programs[routing]}},
+                                         profile=selected_profile)
             with self.subTest(current_scanner=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": selected_programs | {scanner: programs[scanner]}},
                                          profile=selected_profile)
@@ -3670,6 +3681,9 @@ else:
             name: {"sha256": hashlib.sha256(raw).hexdigest()} for name, raw in retained.items()
         }
         prefix.validate_programs({"files": historical_programs}, profile=profile)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": historical_programs | {routing: live_programs[routing]}},
+                                     profile=profile)
         for name in retained:
             with self.subTest(live_program=name), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": historical_programs | {name: programs[name]}}, profile=profile)
