@@ -296,7 +296,36 @@ def maintenance_c02(packet):
         _close_owner(owner)
 
 
+def checkpoint_cut(packet):
+    """Interrupt the real publisher after two completed replacements."""
+    owner = claim_owner(Path(packet['scripts']), packet['module_name'])
+    try:
+        context = owner.discover(packet['controller'])
+        replace = owner._typed_replace_run_file
+        writes = []
+
+        def cut(ctx, name, allowed, raw):
+            result = replace(ctx, name, allowed, raw)
+            if result == 'WRITTEN':
+                writes.append([name, hashlib.sha256(raw).hexdigest()])
+                if len(writes) == 2:
+                    raise owner.TypedPublicationRefusal('CONSTRUCTED_LOST_PUBLICATION_REPLY')
+            return result
+
+        owner._typed_replace_run_file = cut
+        try:
+            owner.publish_typed_pair_v1(context, Path(packet['facts']), packet['manifest_sha256'])
+        except owner.TypedPublicationRefusal as error:
+            if error.code != 'CONSTRUCTED_LOST_PUBLICATION_REPLY' or len(writes) != 2:
+                raise
+            return writes
+        raise AssertionError('publisher did not reach the required interruption')
+    finally:
+        _close_owner(owner)
+
+
 MODES = {
+    'checkpoint-cut': checkpoint_cut,
     'rotation-post-cas-failure': rotation_post_cas_failure,
     'maintenance-publish': maintenance_publish,
     'maintenance-rotate': maintenance_rotate,
@@ -343,6 +372,8 @@ class FreshExecLauncher:
         except subprocess.SubprocessError:
             proc.kill()
             proc.wait(timeout=5)
+        finally:
+            proc.stdout.close()
 
 
 def _run_launcher_loop():

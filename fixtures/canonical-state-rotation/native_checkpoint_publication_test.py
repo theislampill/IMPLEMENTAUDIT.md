@@ -69,6 +69,14 @@ class NativeCheckpointPublication(F.RealGitCase, F.UpdateHelpers):
     maintenance_prefix = False
 
     def setUp(self):
+        if (self._testMethodName == 'test_partial_publication_recovers_from_retained_blobs_after_source_store_retirement'
+                and sys.platform == 'linux'):
+            # Start before constructing the CAP store. The child retains the
+            # real publisher and its complete unadjusted process high water.
+            self.child_path = Path(__file__).with_name('owner_operation_child.py').resolve()
+            self.child = load('_checkpoint_child', self.child_path)
+            self.launcher = self.child.FreshExecLauncher()
+            self.addCleanup(self.launcher.close)
         self.command_costs = []
         self.cost_started = time.monotonic()
         self.addCleanup(self.report_costs)
@@ -311,19 +319,47 @@ raise SystemExit(result.returncode)
 
     def test_partial_publication_recovers_from_retained_blobs_after_source_store_retirement(self):
         path, output, prepared = self.prepared()
-        owner = self.subject.owner()
-        replace = owner._typed_replace_run_file
-        writes = []
-        def cut(context, name, allowed, raw):
-            result = replace(context, name, allowed, raw)
-            writes.append(name)
-            if len(writes) == 2:
-                raise owner.TypedPublicationRefusal('CONSTRUCTED_LOST_PUBLICATION_REPLY')
-            return result
-        with self.inside(), mock.patch.object(owner, '_typed_replace_run_file', side_effect=cut):
-            context = owner.discover(F.CONTROLLER)
-            with self.assertRaisesRegex(owner.TypedPublicationRefusal, 'CONSTRUCTED_LOST_PUBLICATION_REPLY'):
-                owner.publish_typed_pair_v1(context, path, prepared['manifest_sha256'])
+        if sys.platform == 'linux':
+            scripts = self.subject.scripts
+            names = ('claim-run.sh', 'claim-run-rotation.py', 'canonical_custody.py',
+                     'canonical_hot_projection.py', 'rotate-canonical-state.py',
+                     'canonical_typed_pair.py', 'compile-work-graph.py')
+            packet = dict(mode='checkpoint-cut', repo=str(self.subject.repo), scripts=str(scripts),
+                          module_name='typed_claim_' + self.subject.repo.name.replace('-', '_'),
+                          controller=F.CONTROLLER, facts=str(path), manifest_sha256=prepared['manifest_sha256'],
+                          source_files=[self.child.descriptor(scripts / name) for name in names])
+            with tempfile.TemporaryDirectory() as tmp:
+                request, output = Path(tmp) / 'request.json', Path(tmp) / 'result.json'
+                request.write_text(json.dumps(packet))
+                run = self.launcher.run([sys.executable, '-B', self.child_path,
+                                         '--packet', request, '--result', output])
+                self.assertTrue(output.is_file(), run['stderr'])
+                evidence = output.read_bytes()
+            self.retain_evidence('checkpoint-cut.json', evidence)
+            record = json.loads(evidence)
+            self.assertEqual(run['returncode'], 0, record)
+            self.assertEqual(record['child_source'], self.child.descriptor(self.child_path))
+            self.assertEqual(record['mode'], 'checkpoint-cut')
+            self.assertTrue(0 < record['raw_peak_rss_kib'] <= 65536)
+            self.command_costs.append(record)
+            writes = record['value']
+            self.assertEqual(len({name for name, digest in writes}), 2)
+            for name, digest in writes:
+                self.assertEqual(sha((self.subject.run / name).read_bytes()), digest)
+        else:
+            owner = self.subject.owner()
+            replace = owner._typed_replace_run_file
+            writes = []
+            def cut(context, name, allowed, raw):
+                result = replace(context, name, allowed, raw)
+                writes.append(name)
+                if len(writes) == 2:
+                    raise owner.TypedPublicationRefusal('CONSTRUCTED_LOST_PUBLICATION_REPLY')
+                return result
+            with self.inside(), mock.patch.object(owner, '_typed_replace_run_file', side_effect=cut):
+                context = owner.discover(F.CONTROLLER)
+                with self.assertRaisesRegex(owner.TypedPublicationRefusal, 'CONSTRUCTED_LOST_PUBLICATION_REPLY'):
+                    owner.publish_typed_pair_v1(context, path, prepared['manifest_sha256'])
         self.assertEqual(len(writes), 2)
         self.assertIsNone(self.subject.ref('refs/implementaudit/continuity-receipts/' + F.CONTROLLER + '/G0002'))
         retained = self.subject.ref('refs/implementaudit/typed-pair-publications/' + F.CONTROLLER + '/G0002')
