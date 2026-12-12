@@ -17,8 +17,13 @@ else
   fail "python or python3 is required"
 fi
 
-output="$(PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" "$evaluator" --cases "$cases" --check)"
+if output="$(PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" "$evaluator" --cases "$cases" --check)"; then
+  evaluator_status=0
+else
+  evaluator_status=$?
+fi
 printf '%s\n' "$output"
+[ "$evaluator_status" -eq 0 ] || exit "$evaluator_status"
 
 for witness in \
   'nonexistent-progressive-owner: triggered=true disposition=FAIL reason=required-owner-unshipped' \

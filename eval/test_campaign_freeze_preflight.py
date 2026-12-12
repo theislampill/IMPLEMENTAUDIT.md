@@ -297,6 +297,123 @@ def exercise_path_type_custody():
         print("PREFLIGHT_REGULAR_FILE_HARDLINK=PASS")
 
 
+def _clone_fixture_checkout(source, checkout):
+    # These checkouts supply Git identity and complete runtime payloads, not
+    # the unrelated research corpus. Keep every object and full index entry
+    # in independent stores; omit only that corpus's worktree materialization.
+    subprocess.run(
+        ["git", "clone", "--quiet", "--no-hardlinks", "--no-checkout",
+         str(source), str(checkout)],
+        stdin=subprocess.DEVNULL, check=True)
+    subprocess.run(
+        ["git", "-C", str(checkout), "sparse-checkout", "set",
+         "--no-cone", "--no-sparse-index", "--stdin"],
+        input="/*\n!/docs/research/\n", text=True, check=True)
+    # --no-checkout starts with no index; changing sparse rules alone does
+    # not materialize it. Populate from the exact HEAD without moving refs.
+    subprocess.run(
+        ["git", "-C", str(checkout), "read-tree", "-mu", "HEAD"],
+        stdin=subprocess.DEVNULL, check=True)
+
+
+def exercise_fixture_clone_scope_and_isolation():
+    """The fixture consumes real Git identities and the complete runtime.
+
+    The unrelated research corpus need not occupy a second worktree, but its
+    objects and index entries must remain intact. These literal inputs and
+    Git plumbing checks do not use readiness's green flag as their oracle.
+    """
+    with tempfile.TemporaryDirectory(prefix="preflight-clone-isolation-") as tmp:
+        base = pathlib.Path(tmp)
+        source = base / "source"
+        source.mkdir()
+
+        def git(checkout, *args):
+            return subprocess.check_output(
+                ["git", "-C", str(checkout), *args],
+                stdin=subprocess.DEVNULL)
+
+        git(source, "init", "--quiet")
+        git(source, "config", "user.email", "fixture@example.invalid")
+        git(source, "config", "user.name", "Fixture Control")
+        files = {
+            "README.md": b"fixture source\n",
+            "skills/implementaudit/SKILL.md": b"complete runtime fixture\n",
+            "skills/implementaudit/references/runtime.md": b"required runtime reference\n",
+            "eval/consumer.py": b"# evaluated consumer remains present\n",
+            "docs/portal/kept.md": b"other documentation remains present\n",
+            "docs/research/corpus.txt": b"unrelated research fixture\n",
+            "docs/research/nested/archive.json": b'{"retained_as_git_object":true}\n',
+        }
+        for relative, raw in files.items():
+            path = source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        (source / "history-only.txt").write_bytes(b"historical object retained\n")
+        git(source, "add", "--all")
+        git(source, "commit", "--quiet", "-m", "fixture history")
+        (source / "history-only.txt").unlink()
+        git(source, "add", "--all")
+        git(source, "commit", "--quiet", "-m", "fixture current subject")
+        git(source, "gc", "--quiet")
+        head = git(source, "rev-parse", "HEAD")
+        tree = git(source, "rev-parse", "HEAD^{tree}")
+        index = git(source, "ls-files", "--stage", "-z")
+        objects = {line.split()[0] for line in
+                   git(source, "rev-list", "--objects", "--all").splitlines()}
+        checkouts = [base / "candidate", base / "control"]
+        object_inodes = []
+        for checkout in checkouts:
+            _clone_fixture_checkout(source, checkout)
+            assert not (checkout / "docs/research").exists(), \
+                "unrelated research corpus was materialized"
+            assert git(checkout, "rev-parse", "HEAD") == head
+            assert git(checkout, "rev-parse", "HEAD^{tree}") == tree
+            assert git(checkout, "rev-parse", "HEAD:skills/implementaudit") == \
+                git(source, "rev-parse", "HEAD:skills/implementaudit")
+            assert git(checkout, "ls-files", "--stage", "-z") == index, \
+                "sparse materialization changed the full index population"
+            assert {line.split()[0] for line in
+                    git(checkout, "rev-list", "--objects", "--all").splitlines()} == objects
+            for relative, raw in files.items():
+                assert git(checkout, "show", "HEAD:" + relative) == raw
+                if not relative.startswith("docs/research/"):
+                    assert (checkout / relative).read_bytes() == raw
+            assert adapters.payload_hash(checkout / "skills/implementaudit") == \
+                adapters.payload_hash(source / "skills/implementaudit")
+            assert not git(checkout, "status", "--porcelain=v1", "--untracked-files=all")
+            gitdir = pathlib.Path(git(checkout, "rev-parse", "--absolute-git-dir").decode().strip())
+            assert gitdir == (checkout / ".git").resolve()
+            assert not (gitdir / "objects/info/alternates").exists()
+            inodes = set()
+            for path in (gitdir / "objects").rglob("*"):
+                if path.is_file():
+                    info = path.stat()
+                    assert info.st_nlink == 1, "fixture object store is hardlinked"
+                    inodes.add((info.st_dev, info.st_ino))
+            object_inodes.append(inodes)
+            bound = preflight._git_checkout_binding(str(checkout), "clone fixture")
+            assert bound["commit"] == head.decode().strip()
+            assert bound["tree"] == tree.decode().strip()
+        assert object_inodes[0].isdisjoint(object_inodes[1])
+        candidate, control = checkouts
+        (candidate / "untracked.txt").write_bytes(b"real dirty state\n")
+        expect_error("dirty", lambda: preflight._git_checkout_binding(
+            str(candidate), "clone fixture"))
+        (candidate / "untracked.txt").unlink()
+        (control / "CONTROL-IDENTITY.txt").write_bytes(b"distinct control\n")
+        git(control, "config", "user.email", "fixture@example.invalid")
+        git(control, "config", "user.name", "Fixture Control")
+        git(control, "add", "CONTROL-IDENTITY.txt")
+        git(control, "commit", "--quiet", "-m", "isolated control mutation")
+        assert git(control, "rev-parse", "HEAD") != head
+        assert git(source, "rev-parse", "HEAD") == head
+        assert git(candidate, "rev-parse", "HEAD") == head
+        assert not (source / "CONTROL-IDENTITY.txt").exists()
+        assert not (candidate / "CONTROL-IDENTITY.txt").exists()
+    print("PREFLIGHT_CLONE_OBJECT_PAYLOAD_INDEX_ISOLATION=PASS")
+
+
 def production_fixture(base):
     base = pathlib.Path(base)
     repo = pathlib.Path(__file__).resolve().parent.parent
@@ -319,10 +436,7 @@ def production_fixture(base):
         else:
             assigned_head = head_value
         native_repo = base / "source-repo"
-        subprocess.run(
-            ["git", "clone", "--quiet", "--no-hardlinks",
-             str(primary), str(native_repo)],
-            stdin=subprocess.DEVNULL, check=True)
+        _clone_fixture_checkout(primary, native_repo)
         subprocess.run(
             ["git", "-C", str(native_repo), "checkout", "--quiet", "-B",
              "b3v4-native-test-source", assigned_head],
@@ -331,10 +445,7 @@ def production_fixture(base):
     candidate = base / "candidate-checkout"
     control = base / "control-checkout"
     for checkout in (candidate, control):
-        subprocess.run(
-            ["git", "clone", "--quiet", "--no-hardlinks",
-             str(clone_source), str(checkout)],
-            stdin=subprocess.DEVNULL, check=True)
+        _clone_fixture_checkout(clone_source, checkout)
     subprocess.run(
         ["git", "-C", str(control), "config", "user.email",
          "fixture@example.invalid"], check=True)
@@ -758,6 +869,7 @@ def fixtures(base):
 
 
 def main():
+    exercise_fixture_clone_scope_and_isolation()
     exercise_path_type_custody()
 
     # Round-3 governing RED: production readiness is controller-derived from

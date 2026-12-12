@@ -345,7 +345,7 @@ PLACEHOLDER = re.compile(
 
 lines = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines()
 SHARED_FIELD_NAMES = {
-    "claim", "coverage", "capture", "range", "omission",
+    "claim", "coverage", "capture", "range", "omission", "acceptance",
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
 }
@@ -714,25 +714,18 @@ for item in section_items("Evidence required"):
         die("census `enumeration_source:` must name a mechanical command or "
             "explicit list")
 
-ACCEPTANCE = re.compile(r"acceptance:\s*(free-text|non-textual)\b",
-                        re.I)
-BAD_ACCEPTANCE = re.compile(
-    r"acceptance:\s*(?!(?:free-text|non-textual)\b)\S+", re.I)
-behavioral = [i for i in tagged
-              if TAG.search(i).group(1).casefold() == "behavioral"]
-bad_acceptance = [i for i in behavioral if BAD_ACCEPTANCE.search(i)]
-if bad_acceptance:
-    die('bad `acceptance:`: ' + '; '.join(bad_acceptance[:3]))
-declared_acceptance = [i for i in behavioral if ACCEPTANCE.search(i)]
-if declared_acceptance and len(declared_acceptance) != len(behavioral):
-    missing = [i for i in behavioral if not ACCEPTANCE.search(i)]
-    die('missing `acceptance:`: ' + '; '.join(missing[:3]))
-if behavioral and not declared_acceptance:
-    sys.stderr.write(
-        "validate-phase: WARNING legacy acceptance bank\n")
-
-free_text = [i for i in declared_acceptance
-             if ACCEPTANCE.search(i).group(1).casefold() == "free-text"]
+free_text = []
+for item, fields in mandatory_rows:
+    tag = TAG.search(item)
+    if not tag or tag.group(1).casefold() != "behavioral":
+        continue
+    acceptance = fields.get("acceptance", "").casefold()
+    if not acceptance:
+        die('missing `acceptance:`: ' + item)
+    if acceptance not in {"free-text", "non-textual"}:
+        die('bad `acceptance:`: ' + item)
+    if acceptance == "free-text":
+        free_text.append(item)
 required_control_fields = (
     "paraphrase_control",
     "inversion_control",

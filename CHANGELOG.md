@@ -31,6 +31,12 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Changed
 
+- Current source requires explicit `free-text` or `non-textual` classification
+  for tagged behavioral commands and retains the distinct free-text control
+  requirements. E5 evaluation distinguishes local assertion polarity, with
+  separate paraphrase, emission and prompt-leak controls. Qualification remains
+  bound to exact subjects; native and whole-undertaking acceptance are recorded
+  separately.
 - Ordinary forward release qualification now checks the independently received
   published-tag and committed history population, refusing reuse of any retained
   runtime identity. Historical correction records and source/profile selections
