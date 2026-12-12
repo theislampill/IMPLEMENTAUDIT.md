@@ -353,9 +353,8 @@ if groups.index("Research & Engineering Lineage") != groups.index("Repository") 
     raise SystemExit("lineage navigation must sit between Repository and References")
 lineage_group = next(group for group in site["nav"]
                      if group.get("group") == "Research & Engineering Lineage")
-# Keep the original 35-page and 23-question fixture historical.  This
-# publication adds exactly the four separately qualified IMKE reading routes
-# between the existing SPR synthesis and S³E; it grants no other expansion.
+# Keep the original 35-page and 23-question fixture historical. The four
+# IMKE routes add scientific reading positions, not operative acceptance.
 historical_pages = fixture.get("public_pages", [])
 imke_pages = [
     "research-lineage-information-science-and-management",
@@ -369,7 +368,18 @@ if historical_pages[-2:] != ["research-lineage-evolved-spr", "research-lineage-s
     raise SystemExit("historical lineage insertion boundary drift")
 if set(historical_pages).intersection(imke_pages):
     raise SystemExit("IMKE additions overlap the historical lineage population")
-current_public_pages = historical_pages[:-1] + imke_pages + historical_pages[-1:]
+def move_after(pages, name, predecessor):
+    result = pages.copy()
+    result.remove("research-lineage-" + name)
+    result.insert(result.index("research-lineage-" + predecessor) + 1,
+                  "research-lineage-" + name)
+    return result
+
+# The historical convergence joins only LAW, SSD, DRF and CSS.
+reading = move_after(historical_pages, "s3e", "evolved-css")
+reading = move_after(reading, "evolved-bwp", "evolved-bwp-process-mining")
+reading = move_after(reading, "evolved-ama", "agent-oriented-software-engineering")
+current_public_pages = reading + imke_pages
 if lineage_group.get("pages") != current_public_pages:
     raise SystemExit("lineage page order/denominator drift")
 
@@ -476,8 +486,11 @@ navigation_mutants = {
 navigation_mutants.update({
     "unqualified extra route": current_public_pages + ["research-lineage-unqualified-extra"],
     "duplicate IMKE route": current_public_pages + [imke_pages[0]],
-    "reordered IMKE routes": historical_pages[:-1] + list(reversed(imke_pages)) + historical_pages[-1:],
-    "displaced IMKE block": historical_pages + imke_pages,
+    "reordered IMKE routes": reading + list(reversed(imke_pages)),
+    "displaced IMKE block": reading[:-1] + imke_pages + reading[-1:],
+    "convergence after IMKE": move_after(current_public_pages, "s3e", "evolved-imke"),
+    "premature BWP synthesis": move_after(current_public_pages, "evolved-bwp", "evolved-sss"),
+    "premature AMA synthesis": move_after(current_public_pages, "evolved-ama", "evolved-bwp"),
 })
 for mutation, pages in navigation_mutants.items():
     mutant = copy.deepcopy(site)
