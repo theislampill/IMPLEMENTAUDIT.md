@@ -193,6 +193,8 @@ def _v2_clone(value: object) -> object:
 
 
 def _v2_same(left: object, right: object) -> bool:
+    if type(left) is dict and type(right) is dict:
+        return left.keys() == right.keys() and all(_v2_same(v, right[k]) for k, v in left.items())
     if type(left) in (str, int, bool, bytes):
         return type(left) is type(right) and left == right
     if isinstance(left, Mapping) and isinstance(right, Mapping):
@@ -2038,14 +2040,17 @@ def _emit_pair(preimage, bodies, transition, archives, payload, max_state_bytes,
                 row["source_sha256"] = hashes[row["source_id"]]
                 row["value_sha256"] = _v2_sha(_v2_canonical(values[row["field"]]))
         validate_protected_payload_v2(payload, [r for r in rows if r["source_kind"] == "PAIR"])
+    native = preimage["protected_manifest"]["PRESERVED_PAYLOAD"].get("native_episode")
+    if native is not None:
+        native = dict(native, values=_v2_clone(native["values"]),
+                      owner_map=[row.copy() for row in native["owner_map"]])
     return {"schema_version": "implementaudit.canonical-pair-candidate.v2", "authority_ceiling": _V2_AUTHORITY,
             "state_bytes": raw["STATE"], "roadmap_bytes": raw["ROADMAP"], "payload": _v2_clone(payload),
             "source_hashes": _v2_clone(hashes), "owner_map": _v2_clone(rows),
             "artifact_refs": refs, "predecessor_continuity": _v2_clone(current), "transition": _v2_clone(transition),
             "archive_pointers": archives,
             "protected_manifest": _v2_manifest(payload, rows, hashes, current,
-                                                preimage["current_receipt_ref_oid"], transition, refs, output_hashes, archives,
-                                                _v2_clone(preimage["protected_manifest"]["PRESERVED_PAYLOAD"].get("native_episode"))),
+                                                preimage["current_receipt_ref_oid"], transition, refs, output_hashes, archives, native),
             "limits": {"max_state_bytes": max_state_bytes, "max_roadmap_bytes": max_roadmap_bytes}}
 
 

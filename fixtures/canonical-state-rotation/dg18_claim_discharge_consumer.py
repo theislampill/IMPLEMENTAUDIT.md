@@ -244,7 +244,8 @@ def execute(packet, bridge):
                           'actual_route_open': route_open, 'actual_route_completion': route_complete,
                           'reused_existing_methods': reused}
             else:
-                released = pending.advance_selected_dg18_d_audit_v1('RELEASED', claim_owner=owner)
+                bridge.timed(owner, 'release_selected_dg18_v1')
+                released = owner.release_selected_dg18_v1(pending, owner)
                 terminal = owner.read_ref(context['repo'], packet['denial_ref'])
                 result = {'released': released, 'terminal_oid': terminal,
                           'first_five_effects': tail.cap.state()['dg18_maintenance']['effects'][:5],

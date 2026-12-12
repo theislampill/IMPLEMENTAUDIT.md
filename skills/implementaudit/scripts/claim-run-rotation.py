@@ -149,8 +149,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206084
-_PROJECTION_MODULE_SHA256 = '771876ce483ee55ae90aa90d5cc070dc9d80b77eb811d99bcb831246cdff3c1c'
+_PROJECTION_MODULE_BYTES = 208121
+_PROJECTION_MODULE_SHA256 = 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -583,13 +583,25 @@ def read_regular(path, *, max_bytes=MAX_BYTES):
         return pinned.read()
 
 
-def ref_path(repo, ref):
+def release_selected_dg18_v1(pending, owner):
+    """In-process selected CLAIM path. CAP still owns entitlement and publication."""
+    deadline = time.monotonic() + 5
+    if owner._verify_claim_load_identity_v1.__globals__ is not globals():
+        raise RotationError("foreign executing CLAIM")
+    with projection_helper().discharge_counter(deadline) if sys.platform == 'linux' else contextlib.nullcontext():
+        return pending.advance_selected_dg18_d_audit_v1('RELEASED', claim_owner=owner, deadline=deadline)
+
+
+def ref_path(repo, ref, *, with_common=False):
     if not re.fullmatch(r"refs/implementaudit/[A-Za-z0-9._/-]+", ref) or ".." in ref or "//" in ref:
         raise RotationError("ref is outside exact authority namespace")
-    raw = _git_text(repo, "rev-parse", "--path-format=absolute", "--git-path", ref)
-    path = Path(raw)
+    args = ("--git-common-dir",) if with_common else ()
+    rows = git(repo, "rev-parse", "--path-format=absolute", "--git-path", ref, *args).decode().splitlines()
+    if len(rows) != 1 + len(args) or not all(Path(row).is_absolute() for row in rows):
+        raise CustodyError("unexpected ref routing")
+    path = Path(rows[0])
     safe_chain(path, allow_missing=True)
-    return path
+    return (path, Path(rows[1])) if with_common else path
 
 
 def read_ref(repo, ref):
@@ -599,9 +611,8 @@ def read_ref(repo, ref):
         raise CustodyError(str(exc)) from exc
     if observed is not NotImplemented:
         return observed
-    path = ref_path(repo, ref)
+    path, common = ref_path(repo, ref, with_common=True)
     loose = read_regular(path, max_bytes=4096) if os.path.lexists(path) else None
-    common = Path(_git_text(repo, "rev-parse", "--path-format=absolute", "--git-common-dir"))
     safe_chain(common)
     packed = common / "packed-refs"
     packed_bytes = read_regular(packed) if os.path.lexists(packed) else None

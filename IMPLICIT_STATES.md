@@ -2328,3 +2328,17 @@ A changed observation invalidates the scan. An admitted result may still be
 degraded, with explicit unavailable members. Reacquire after change, never
 promote a frozen inspection to live authority. See docs/operational-evidence.md
 and the large-scan controls in fixtures/operational-evidence/portable-regressions.py.
+
+## DG18 selected Linux discharge counter
+
+The in-process CLAIM entry release_selected_dg18_v1 binds the executing owner
+and starts one five-second operation. CAP checks entitlement and owns all
+mutable decisions. The first exact token request opens the isolated encoder.
+Each call validates the supplied encoding and counts its new components.
+No count, Git object or currentness proof carries to another observation.
+The counter is local to the calling thread and ends before successful return.
+Expiry, bad framing, child failure or unresolved retirement cannot produce a
+successful release response. A deadline refusal can follow a landed terminal
+record, so inspect the actual retained state before any further authorized work.
+Standalone CAP and Windows retain their own operation boundaries. See
+rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.

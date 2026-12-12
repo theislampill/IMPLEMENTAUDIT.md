@@ -1,30 +1,16 @@
 # Transcript Contract
 
-Use this reference when a host, wrapper, or `/goal` evaluator needs to inspect
-ImplementAudit transcript state without reading the full skill.
+Use this reference when a host, wrapper, or `/goal` evaluator needs to inspect ImplementAudit transcript state without reading the full skill.
 
 ## Native integration support reference
 
-The transcript contract supports native audit-object integration by making
-read-only audit-object closure boundaries, repo-content-as-data security handling, branch/diff scope,
-execute/review decisions, and reconciliation visible to host evaluators. The
-primary integration contracts live in `audit-category-matrix.md` and
-`plan-lifecycle.md`; transcript markers prove those contracts reached terminal
-audit-object state.
+The transcript contract supports native audit-object integration by making read-only audit-object closure boundaries, repo-content-as-data security handling, branch/diff scope, execute/review decisions, and reconciliation visible to host evaluators. The primary integration contracts live in `audit-category-matrix.md` and `plan-lifecycle.md`; transcript markers prove those contracts reached terminal audit-object state.
 
-The transcript contract is an execution boundary. It is not a release,
-publication, provenance, install, Graphify indexing, or ActiveGraph export
-claim.
+The transcript contract is an execution boundary. It is not a release, publication, provenance, install, Graphify indexing, or ActiveGraph export claim.
 
-The transcript records audit object lifecycle state. The `tdqyq-audit-object`
-is the evidence-bearing record for the run: input, ledger, phase artifacts,
-owner/source decisions, checks, Andons, handoffs, and terminal verification
-state. `ydqyq-audit-action` operations may happen repeatedly, but the run closes
-only when marker state proves the audit object reached terminal verified
-closure.
+The transcript records audit object lifecycle state. The `tdqyq-audit-object` is the evidence-bearing record for the run: input, ledger, phase artifacts, owner/source decisions, checks, Andons, handoffs, and terminal verification state. `ydqyq-audit-action` operations may happen repeatedly, but the run closes only when marker state proves the audit object reached terminal verified closure.
 
-For release-affecting, multi-phase, package-boundary, provenance, or public-claim
-work, the transcript must preserve the double-audit sequence:
+For release-affecting, multi-phase, package-boundary, provenance, or public-claim work, the transcript must preserve the double-audit sequence:
 
 ```text
 AUDIT_START          -> creates or normalizes the tdqyq-audit-object
@@ -35,9 +21,7 @@ AUDIT_COMPLETE       -> terminal verified closure of the object
 
 ## RC self-dogfood evidence contract
 
-Only exact RC/self-release `SELF_DOGFOOD_TRIGGER` loads this;
-`ORDINARY_IMPLEMENTAUDIT_CONTROL` loads no dogfood owner/broker/schema. Runner
-creates a temporary `CODEX_HOME`, binds candidate commit, candidate tree, package SHA-256, and installed runtime SHA-256, and isolates context/journal/key from model roots; an event cannot qualify itself. Repo-only broker is the runner-owned action boundary, never installed/ordinary I/O.
+Only exact RC/self-release `SELF_DOGFOOD_TRIGGER` loads this; `ORDINARY_IMPLEMENTAUDIT_CONTROL` loads no dogfood owner/broker/schema. Runner creates a temporary `CODEX_HOME`, binds candidate commit, candidate tree, package SHA-256, and installed runtime SHA-256, and isolates context/journal/key from model roots; an event cannot qualify itself. Repo-only broker is the runner-owned action boundary, never installed/ordinary I/O.
 
 `implementaudit.dogfood-event.v1` records session, monotonically increasing sequence, unique sequence/correlation/event identity, previous event identity, actor/action/role/phase/result, target/content identity, and an HMAC produced with runner custody unavailable to the audited model. Validation fails closed on a missing event/action, duplicate/reorder, broken chain, invalid HMAC/schema, blocked/ambiguous result, pre-baseline/real-home read, or identity mismatch. Order: trigger -> contract/broker/schema -> successful machine-readable clean status/HEAD/HEAD^{tree} -> temp activation -> targeted read/search; independent corroboration reruns those fixed Git observations against the runner-bound source root.
 
@@ -47,8 +31,7 @@ Host activation is not readback. Read only owners; prove package/checksum/instal
 
 ## Planner markers
 
-Planner markers appear before a user starts a generated `/goal` handoff.
-They are emitted by Stage 6 and Stage 6.ii of the native IMPLEMENTAUDIT planner.
+Planner markers appear before a user starts a generated `/goal` handoff. They are emitted by Stage 6 and Stage 6.ii of the native IMPLEMENTAUDIT planner.
 
 ```text
 Self-critique:
@@ -65,11 +48,7 @@ PREFLIGHT_RED
 
 ## Stage handoff boundary
 
-When Stage 7 prints a ready-to-paste `/goal`, the handoff is valid only if it
-names the runtime protocol, sequential phase execution, final audit before
-completion, and the handoff/failure exclusion rules. If the current session is
-already inside `/goal using /implementaudit ...`, no second `/goal` should be
-printed.
+When Stage 7 prints a ready-to-paste `/goal`, the handoff is valid only if it names the runtime protocol, sequential phase execution, final audit before completion, and the handoff/failure exclusion rules. If the current session is already inside `/goal using /implementaudit ...`, no second `/goal` should be printed.
 
 ## Phase markers
 
@@ -100,12 +79,7 @@ ANDON_ESCALATE
 ANDON_HANDOFF
 ```
 
-Andon escalation implements Jidoka: abnormality -> stop -> understand why ->
-countermeasure -> rerun evidence. The sequence is ordered: ANDON_PROBE →
-ANDON_ESCALATE → ANDON_HANDOFF. Skipping to ANDON_HANDOFF on the first
-abnormality is invalid. Escalation is driven by repeated same-class failure
-and blocked closure, not by a try counter. There is no arbitrary three-try or
-three-round cap.
+Andon escalation implements Jidoka: abnormality -> stop -> understand why -> countermeasure -> rerun evidence. The sequence is ordered: ANDON_PROBE → ANDON_ESCALATE → ANDON_HANDOFF. Skipping to ANDON_HANDOFF on the first abnormality is invalid. Escalation is driven by repeated same-class failure and blocked closure, not by a try counter. There is no arbitrary three-try or three-round cap.
 
 Every Andon event is recorded as one classed row in the run-root STATE.md
 `## Andon log` (`# | Occ | Phase | Class | Abnormality | Countermeasure |
@@ -178,15 +152,9 @@ Boundary fixtures (expected classification + rationale):
 | Authorized reviewer returns no verdict (transient channel failure: rate limit, 5xx, or interruption) | `transport-infrastructure` | review-channel failure; preserve non-verdict and reissue to the same reviewer identity |
 | Authorized reviewer returns no verdict (content-deterministic refusal: provider policy or schema rejection caused by packet text) | `transport-infrastructure` | review-channel failure; preserve non-verdict, record the origin, and do not reissue an unaltered packet — alter scope or wording first |
 
-Same-class recurrence — not a try count — is what drives escalation. The log
-has no row limit.
+Same-class recurrence — not a try count — is what drives escalation. The log has no row limit.
 
-These markers and classes apply to any governed run, phased or not. When no
-run root exists (direct in-session governance), the Markdown findings ledger
-serves as the Andon log substrate: record the abnormality class on the ledger
-row and cite prior same-class rows on escalation. The source-repo checker
-applies the recurrence rule to that substrate with
-`validate-run-root.sh --ledger <markdown-ledger>`.
+These markers and classes apply to any governed run, phased or not. When no run root exists (direct in-session governance), the Markdown findings ledger serves as the Andon log substrate: record the abnormality class on the ledger row and cite prior same-class rows on escalation. The source-repo checker applies the recurrence rule to that substrate with `validate-run-root.sh --ledger <markdown-ledger>`.
 
 - **ANDON_PROBE**: emitted on the first abnormality of any class above. It
   must record: the abnormality and its class; the failing criterion, command,
@@ -230,12 +198,7 @@ applies the recurrence rule to that substrate with
   independent in-scope phases may continue when safe, and the run ends in an
   audited handoff rather than completion.
 
-`ANDON_HANDOFF` is terminal for the blocked surface. A transcript containing
-`ANDON_HANDOFF` must not also contain `IMPLEMENTAUDIT_RUN_COMPLETE`.
-STATE.md `Status: BLOCKED` must be set before the run stops or hands off.
-Legacy transcripts may contain the older FAILURE-prefixed marker spellings;
-hosts must apply the same exclusivity rule to them, but new runs emit only the
-ANDON-prefixed markers.
+`ANDON_HANDOFF` is terminal for the blocked surface. A transcript containing `ANDON_HANDOFF` must not also contain `IMPLEMENTAUDIT_RUN_COMPLETE`. STATE.md `Status: BLOCKED` must be set before the run stops or hands off. Legacy transcripts may contain the older FAILURE-prefixed marker spellings; hosts must apply the same exclusivity rule to them, but new runs emit only the ANDON-prefixed markers.
 
 ## Interruption and continuity markers
 
@@ -258,160 +221,56 @@ IMPLEMENTAUDIT_CONTINUITY_SAVED
   Authorization, Not saved. Saved continuity never overrides live files,
   AGENTS.md, Smoke A/B evidence, or the final audit.
 
-Neither marker is a completion or handoff signal; both may appear in
-transcripts that later reach AUDIT_COMPLETE or an audited handoff.
+Neither marker is a completion or handoff signal; both may appear in transcripts that later reach AUDIT_COMPLETE or an audited handoff.
 
-Context-epoch continuity (#35) deliberately introduces NO new marker: a
-continuity boundary is recorded as a new epoch row in STATE.md `## Context
-epochs and instruction applicability` (provenance exactly one of
-`host-reported-compaction` / `new-session` / `handoff-resume` /
-`manual-resume` / `inferred-context-gap`, plus the distinct claim-owned
-`canonical-state-rotation`), and post-boundary reconciliation
-precedes any repository mutation (PROTOCOL.md §Continuity boundaries;
-`references/continuity.md`). A transcript that mutates the repository
-after a host-reported compaction without a reconciliation record, or that
-re-executes a one-shot instruction whose status is `satisfied`, violates
-this contract even though every marker is well-ordered.
+Context-epoch continuity (#35) deliberately introduces NO new marker: a continuity boundary is recorded as a new epoch row in STATE.md `## Context epochs and instruction applicability` (provenance exactly one of `host-reported-compaction` / `new-session` / `handoff-resume` / `manual-resume` / `inferred-context-gap`, plus the distinct claim-owned `canonical-state-rotation`), and post-boundary reconciliation precedes any repository mutation (PROTOCOL.md §Continuity boundaries; `references/continuity.md`). A transcript that mutates the repository after a host-reported compaction without a reconciliation record, or that re-executes a one-shot instruction whose status is `satisfied`, violates this contract even though every marker is well-ordered.
 
-The first substantive post-boundary assistant message must be the verified
-continuity receipt/current-frontier report. Waiting on or terminating an
-already-running pre-boundary process is containment, not permission to start a
-new command. Ordinary task narration, a new check, an audit-artifact write, a
-package build or a commit before fresh invalidation, receipt verification and
-currentness is a continuity violation. A remembered standing constraint remains
-binding but does not become the active frontier without live-state evidence.
-After migration, token-bound `--read-resume-state` reads preserve the required
-STATE-then-ROADMAP order under `PRE_RESUME_EVIDENCE`. They do not replace fresh
-native receipt verification or confer currentness; see `continuity.md`.
+The first substantive post-boundary assistant message must be the verified continuity receipt/current-frontier report. Waiting on or terminating an already-running pre-boundary process is containment, not permission to start a new command. Ordinary task narration, a new check, an audit-artifact write, a package build or a commit before fresh invalidation, receipt verification and currentness is a continuity violation. A remembered standing constraint remains binding but does not become the active frontier without live-state evidence. After migration, token-bound `--read-resume-state` reads preserve the required STATE-then-ROADMAP order under `PRE_RESUME_EVIDENCE`. They do not replace fresh native receipt verification or confer currentness; see `continuity.md`.
 
 
 ## Evidential-support contract
 
-After confirmed load, emit both route lines before using the return.
-See Child-skill routing observability below. A foreground return may be
-the first evidence of load. In that case announce at the first governor
-opportunity. Never announce an unconfirmed load. Disclose a confirmed
-load even when the child subsequently refuses the request.
+After confirmed load, emit both route lines before using the return. See Child-skill routing observability below. A foreground return may be the first evidence of load. In that case announce at the first governor opportunity. Never announce an unconfirmed load. Disclose a confirmed load even when the child subsequently refuses the request.
 
-Never load Skill to discover the envelope requirements. Read this section
-from the governor first. For audit-implement, even inline Skill invocation
-is a load. Validate the exact envelope before invoking any role. A later
-VALID cannot cure an earlier load. Cite the observed check and result for each mechanical assertion.
-If a fact is missing, identify it and stop. An instruction echo, launch
-acknowledgement or governor-authored answer cannot serve as the child return.
-Use a registered Agent or Task if inline execution lacks a separately
-attributable substantive return.
+Never load Skill to discover the envelope requirements. Read this section from the governor first. For audit-implement, even inline Skill invocation is a load. Validate the exact envelope before invoking any role. A later VALID cannot cure an earlier load. Cite the observed check and result for each mechanical assertion. If a fact is missing, identify it and stop. An instruction echo, launch acknowledgement or governor-authored answer cannot serve as the child return. Use a registered Agent or Task if inline execution lacks a separately attributable substantive return.
 
-On an audit-implement return, verify the exact load. Dispatch intent never counts
-as disclosure. Once confirmed, the next permitted governor response must start
-with both lines below. Send them before staging the result and before validation or reliance,
-even on refusal. Replace the reason and announce the route only once.
+On an audit-implement return, verify the exact load. Dispatch intent never counts as disclosure. Once confirmed, the next permitted governor response must start with both lines below. Send them before staging the result and before validation or reliance, even on refusal. Replace the reason and announce the route only once.
 
     CHILD_SKILL_ROUTE=audit-implement
     I'm using audit-implement to <bounded reason>.
 
-Never announce an unconfirmed load. Pass the original JSON unchanged to
-the validator. If exact transport fails, withhold the recommendation.
+Never announce an unconfirmed load. Pass the original JSON unchanged to the validator. If exact transport fails, withhold the recommendation.
 
-If competing causes change the next check or remedy, register L4 before deciding.
-A shared hold never cancels L4. Hold affected work and route decision-changing
-diagnosis to `audit-andon`.
+If competing causes change the next check or remedy, register L4 before deciding. A shared hold never cancels L4. Hold affected work and route decision-changing diagnosis to `audit-andon`.
 
-Choosing between discriminating checks is a decision.
-A child can challenge that choice without collecting new measurements.
-Register the occurrence and contain the affected work first. Ask which
-observation would distinguish the competing causes before selecting or
-recommending a check. Keep the hold if the required route lacks proof.
-When an existing rule uniquely determines the check, perform it directly.
-Reopen diagnosis if interpreting its result changes the next choice.
+Choosing between discriminating checks is a decision. A child can challenge that choice without collecting new measurements. Register the occurrence and contain the affected work first. Ask which observation would distinguish the competing causes before selecting or recommending a check. Keep the hold if the required route lacks proof. When an existing rule uniquely determines the check, perform it directly. Reopen diagnosis if interpreting its result changes the next choice.
 
-A common hold does not make distinct evidence checks equivalent.
-Compare the next check under each plausible cause before choosing a bypass.
-If they differ, visibly register L4 and route the diagnostic question before
-recommending checks. Keep the immediate hold in place. Reassess the evidence
-after the return and record which checks changed or remained warranted.
+A common hold does not make distinct evidence checks equivalent. Compare the next check under each plausible cause before choosing a bypass. If they differ, visibly register L4 and route the diagnostic question before recommending checks. Keep the immediate hold in place. Reassess the evidence after the return and record which checks changed or remained warranted.
 
-Before any audit-implement Agent or Task, including a placeholder, require
-VALID for the exact envelope. Copy supplied manifest digests exactly. If a
-digest is unavailable, stop and identify the missing input. Never guess.
+Before any audit-implement Agent or Task, including a placeholder, require VALID for the exact envelope. Copy supplied manifest digests exactly. If a digest is unavailable, stop and identify the missing input. Never guess.
 
-Before governed Andon dispatch, record the L4 occurrence in the governor
-trace. Send its ID, audit object, current receipt, executing package identity, digest and precedence,
-authority ceiling and decision-changing question together in the child
-envelope. Missing proof stops dispatch. A refusal returns to L4 without
-diagnostic credit.
+Before governed Andon dispatch, record the L4 occurrence in the governor trace. Send its ID, audit object, current receipt, executing package identity, digest and precedence, authority ceiling and decision-changing question together in the child envelope. Missing proof stops dispatch. A refusal returns to L4 without diagnostic credit.
 
-When competing causes would change the evidence request or remedy,
-record the L4 interruption before deciding the remedy. Hold the affected
-scope, preserve independent work, and route the bounded diagnostic question
-to `audit-andon` when its answer can change the response. A provisional
-hold alone does not settle which countermeasure to take. Report a quantity
-as a bound only when the evidence establishes it under every live explanation.
+When competing causes would change the evidence request or remedy, record the L4 interruption before deciding the remedy. Hold the affected scope, preserve independent work, and route the bounded diagnostic question to `audit-andon` when its answer can change the response. A provisional hold alone does not settle which countermeasure to take. Report a quantity as a bound only when the evidence establishes it under every live explanation.
 
-Classify the proposition separately from the action it informs. A reversible
-action can depend on a non-mechanical judgment about conflicting evidence.
-Read the supplied maintainer admission, proposition, consumer and consequence
-before declaring a task ordinary. When an admitted proposition depends on
-unresolved evidence that changes the recommendation, route that judgment to
-`audit-implement` through the gates below. A read-only answer, a provisional
-label and a reversible recommendation all count as decisions. Settling
-one mechanical fact does not settle a separate disputed inference. If the
-route is unavailable, report the missing gate and withhold the recommendation.
-When that judgment changes the decision and the maintainer gate is met,
-validate the bounded proposition before loading the role. Any byte change to receipt-bound
-STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebuild
-the envelope before dispatch. After a return keep the original envelope immutable
-and supply a separate fresh current envelope. Refuse drift. If any gate fails,
-leave the claim unanswered, even when an unvalidated answer seems plausible.
+Classify the proposition separately from the action it informs. A reversible action can depend on a non-mechanical judgment about conflicting evidence. Read the supplied maintainer admission, proposition, consumer and consequence before declaring a task ordinary. When an admitted proposition depends on unresolved evidence that changes the recommendation, route that judgment to `audit-implement` through the gates below. A read-only answer, a provisional label and a reversible recommendation all count as decisions. Settling one mechanical fact does not settle a separate disputed inference. If the route is unavailable, report the missing gate and withhold the recommendation. When that judgment changes the decision and the maintainer gate is met, validate the bounded proposition before loading the role. Any byte change to receipt-bound STATE.md or ROADMAP.md invalidates that receipt. Reacquire currentness and rebuild the envelope before dispatch. After a return keep the original envelope immutable and supply a separate fresh current envelope. Refuse drift. If any gate fails, leave the claim unanswered, even when an unvalidated answer seems plausible.
 
-Do not supply a proposed repair for the child to echo. If an evidence gap
-affects the next decision, ask for independent advice on resolving it and
-a distinguishing check. On refusal, preserve the original and identify
-the failed contract field without dictating a substantive answer. Wait
-for the outstanding role before reissuing the same proposition or routing
-a dependent question. Preserve immediate interruption and independent work.
-Do not use a different role as a stand-in. Recheck the receipt after
-any checkpoint edit before relying on currentness again.
+Do not supply a proposed repair for the child to echo. If an evidence gap affects the next decision, ask for independent advice on resolving it and a distinguishing check. On refusal, preserve the original and identify the failed contract field without dictating a substantive answer. Wait for the outstanding role before reissuing the same proposition or routing a dependent question. Preserve immediate interruption and independent work. Do not use a different role as a stand-in. Recheck the receipt after any checkpoint edit before relying on currentness again.
 
-Do not dispatch a named advisory role for file discovery. Send the validated
-envelope and its substantive question. Keep the assessment unanswered until
-the selected role answers the bound proposition and the post-return check
-passes. Verify that the reasons address the decision even when the schema
-passes. Report a missing prerequisite or irrelevant return to the caller.
+Do not dispatch a named advisory role for file discovery. Send the validated envelope and its substantive question. Keep the assessment unanswered until the selected role answers the bound proposition and the post-return check passes. Verify that the reasons address the decision even when the schema passes. Report a missing prerequisite or irrelevant return to the caller.
 
-Use the read-only stdlib owner
-`../scripts/validate-audit-implement-return.py`. Existing
-mechanical owners establish facts first; this consumer only validates supplied
-values. Its `VALUE_VALIDATION` output does not authenticate host currentness,
-authority, evidence, semantic sufficiency or native admission.
+Use the read-only stdlib owner `../scripts/validate-audit-implement-return.py`. Existing mechanical owners establish facts first; this consumer only validates supplied values. Its `VALUE_VALIDATION` output does not authenticate host currentness, authority, evidence, semantic sufficiency or native admission.
 
 ```bash
 python3 scripts/validate-audit-implement-return.py --envelope envelope.json
 python3 scripts/validate-audit-implement-return.py --envelope envelope.json --result result.json --current-envelope current.json
 ```
 
-Paths above are relative to the executing governor directory. The first form
-checks pre-load values. The second requires freshly supplied current facts,
-validates the current envelope, and demands complete equality with the original
-before reading the result. Any subject, configuration, evidence, consumer,
-decision-time, candidate or executing-package drift returns to the governor;
-no stale result is consumed. Fresh values alone do not prove host freshness.
+Paths above are relative to the executing governor directory. The first form checks pre-load values. The second requires freshly supplied current facts, validates the current envelope, and demands complete equality with the original before reading the result. Any subject, configuration, evidence, consumer, decision-time, candidate or executing-package drift returns to the governor; no stale result is consumed. Fresh values alone do not prove host freshness.
 
-Keep the decision cutoff fixed for the same proposition. Record the time
-of each fresh check separately. A changed decision horizon requires new
-admission. Pass the exact child JSON to the return check, retaining keys,
-escapes and whitespace inside strings. Do not parse and reserialize,
-deduplicate or repair it. A duplicate key is a failed return even if the
-values agree. Preserve the original and withhold judgment on refusal or
-uncertain transport. Only the child may supply a corrected assessment.
+Keep the decision cutoff fixed for the same proposition. Record the time of each fresh check separately. A changed decision horizon requires new admission. Pass the exact child JSON to the return check, retaining keys, escapes and whitespace inside strings. Do not parse and reserialize, deduplicate or repair it. A duplicate key is a failed return even if the values agree. Preserve the original and withhold judgment on refusal or uncertain transport. Only the child may supply a corrected assessment.
 
-The exact envelope keys are `contract_version`, `child`, `routing_owner`,
-`entry`, `subject_class`, `semantic_need`, `subject`, `package`, `evidence_set`,
-`claims`, `assumptions`, `limitations`, `defeaters`, `unresolved_obligations`,
-`mechanical`, `currentness`, `release_currentness`, `maintainer_scope`; only the
-release branch also requires `candidate`. The unchanged package maintainer-only
-admission applies to both branches; a non-release subject grants no wider caller
-authority.
+The exact envelope keys are `contract_version`, `child`, `routing_owner`, `entry`, `subject_class`, `semantic_need`, `subject`, `package`, `evidence_set`, `claims`, `assumptions`, `limitations`, `defeaters`, `unresolved_obligations`, `mechanical`, `currentness`, `release_currentness`, `maintainer_scope`; only the release branch also requires `candidate`. The unchanged package maintainer-only admission applies to both branches; a non-release subject grants no wider caller authority.
 
 | Field | Exact value or nested keys |
 |---|---|
@@ -429,50 +288,15 @@ authority.
 | `candidate` (release only) | `source`, `commit`, `tree`, `artifact_sha256`, `package_sha256`, `install`, `host`; commit/tree are 40 lowercase hexadecimal characters |
 | `maintainer_scope` (both branches) | `VERIFIED`; unchanged package admission ceiling |
 
-Assumptions, limitations, defeaters and unresolved obligations are explicit
-string lists, possibly empty. SHA-256 values are 64 lowercase hexadecimal
-characters. Canonical JSON uses sorted keys, UTF-8, unescaped Unicode and no
-separator whitespace. Each regular input file is at most 131072 bytes, each
-list at most 128 items, and each nonempty string at most 4096 characters.
-Duplicate JSON keys, nonstandard constants, symlinks, unknown keys, wrong
-types/versions/states and authority fields outside the schema refuse. Evidence
-hashes identify supplied evidence; this consumer does not open or authenticate
-evidence objects or determine whether prose has been deceptively classified.
+Assumptions, limitations, defeaters and unresolved obligations are explicit string lists, possibly empty. SHA-256 values are 64 lowercase hexadecimal characters. Canonical JSON uses sorted keys, UTF-8, unescaped Unicode and no separator whitespace. Each regular input file is at most 131072 bytes, each list at most 128 items, and each nonempty string at most 4096 characters. Duplicate JSON keys, nonstandard constants, symlinks, unknown keys, wrong types/versions/states and authority fields outside the schema refuse. Evidence hashes identify supplied evidence; this consumer does not open or authenticate evidence objects or determine whether prose has been deceptively classified.
 
 ### Bounded return and legacy compatibility
 
-Every result has exactly `contract_version`, `subject_class`, `envelope_sha256`,
-`authority` (`NONE`), `rationale`, `limitations`, `gaps`, and `progression_advice`.
-The digest binds the complete original canonical envelope. Advice is
-non-authoritative and gives no permission. Semantic results also contain
-`support_state` and `claims`. Each returned claim has exactly `claim_id`,
-`support_state`, `rationale`, `limitations`, `gaps`, `conditions`, `defeaters`;
-the claim-ID set equals the original envelope's set. Rationale and advice are
-nonempty strings; all limitations/gaps/conditions/defeaters are string lists.
+Every result has exactly `contract_version`, `subject_class`, `envelope_sha256`, `authority` (`NONE`), `rationale`, `limitations`, `gaps`, and `progression_advice`. The digest binds the complete original canonical envelope. Advice is non-authoritative and gives no permission. Semantic results also contain `support_state` and `claims`. Each returned claim has exactly `claim_id`, `support_state`, `rationale`, `limitations`, `gaps`, `conditions`, `defeaters`; the claim-ID set equals the original envelope's set. Rationale and advice are nonempty strings; all limitations/gaps/conditions/defeaters are string lists.
 
-`CONDITIONAL` names exact outstanding conditions; other states cannot hide
-conditions. `UNRESOLVED` names the evidence gaps rather than manufacturing a
-contradiction. Apply the specific transport rule before that general gap rule:
-local evidence offered for a broader deployment claim stays `CONDITIONAL` or
-`NOT_SUPPORTED` until evidence closes the transport bridge. Use `CONDITIONAL`
-with the exact outstanding transport qualifications, or `NOT_SUPPORTED` with
-the reason the evidence cannot support the requested boundary. This boundary
-judgement does not assert that the system has failed; absence of transport
-evidence is not a factual counterexample. Do not use `UNRESOLVED` to bypass
-this specific state bound, or silently narrow the requested deployment claim.
-A separately stated narrower proposition can still be `SUPPORTED` within its
-demonstrated scope. Other missing-evidence judgements retain `UNRESOLVED` and
-their exact gaps. For multiple claims the conservative summary is `NOT_SUPPORTED`
-if any claim has that state, otherwise `UNRESOLVED`, otherwise `CONDITIONAL`,
-otherwise `SUPPORTED`. This consistency rule does not prove the judgement.
+`CONDITIONAL` names exact outstanding conditions; other states cannot hide conditions. `UNRESOLVED` names the evidence gaps rather than manufacturing a contradiction. Apply the specific transport rule before that general gap rule: local evidence offered for a broader deployment claim stays `CONDITIONAL` or `NOT_SUPPORTED` until evidence closes the transport bridge. Use `CONDITIONAL` with the exact outstanding transport qualifications, or `NOT_SUPPORTED` with the reason the evidence cannot support the requested boundary. This boundary judgement does not assert that the system has failed; absence of transport evidence is not a factual counterexample. Do not use `UNRESOLVED` to bypass this specific state bound, or silently narrow the requested deployment claim. A separately stated narrower proposition can still be `SUPPORTED` within its demonstrated scope. Other missing-evidence judgements retain `UNRESOLVED` and their exact gaps. For multiple claims the conservative summary is `NOT_SUPPORTED` if any claim has that state, otherwise `UNRESOLVED`, otherwise `CONDITIONAL`, otherwise `SUPPORTED`. This consistency rule does not prove the judgement.
 
-For material identification, semantic-transfer, requirement or joint-support
-judgments, use `phase-design.md` Conditional evidence distinctions within the
-admitted read boundary. Preserve known partial results and dependent gaps in
-the existing claim-level fields; do not promote the conservative summary into
-a whole-witness proof. Missing necessary packet evidence returns a precise gap
-to the governor, not permission to broaden the packet or act. The transport
-state rule above and ordinary mechanical bypass remain unchanged.
+For material identification, semantic-transfer, requirement or joint-support judgments, use `phase-design.md` Conditional evidence distinctions within the admitted read boundary. Preserve known partial results and dependent gaps in the existing claim-level fields; do not promote the conservative summary into a whole-witness proof. Missing necessary packet evidence returns a precise gap to the governor, not permission to broaden the packet or act. The transport state rule above and ordinary mechanical bypass remain unchanged.
 
 The release result additionally preserves the exact `legacy_disposition`:
 
@@ -486,59 +310,29 @@ The release result additionally preserves the exact `legacy_disposition`:
 | `boundary not supportable` | `NOT_SUPPORTED`; rationale names the scope/boundary reason |
 | `stale` / `identity mismatch` | Deterministic precondition refusal; `support_state` and `claims` are absent, never null or a semantic state |
 
-Non-release results have no `legacy_disposition`. Old release consumers keep
-the exact v1 token set until their versioned migration is qualified. Validator
-exit 0 means value-valid or pre-load `BYPASS`; exit 1 with `REFUSED` preserves a
-legacy deterministic refusal; exit 2 means invalid input, failed supplied
-preconditions or drift. None of these exits authorizes a consequential action.
+Non-release results have no `legacy_disposition`. Old release consumers keep the exact v1 token set until their versioned migration is qualified. Validator exit 0 means value-valid or pre-load `BYPASS`; exit 1 with `REFUSED` preserves a legacy deterministic refusal; exit 2 means invalid input, failed supplied preconditions or drift. None of these exits authorizes a consequential action.
 
 
 ## Child-skill routing observability
 
-An ordinary cheap-path action stays on
-the Execution Spine. Planning remains progressively owned by
-`references/planning-depth.md`; execution/repair remains progressively owned by
-the Runtime Loop and `references/plan-lifecycle.md`. A verifier failure in the
-target package is a bound audit gate failure, not evidence that the executing
-IMPLEMENTAUDIT package is partial.
+An ordinary cheap-path action stays on the Execution Spine. Planning remains progressively owned by `references/planning-depth.md`; execution/repair remains progressively owned by the Runtime Loop and `references/plan-lifecycle.md`. A verifier failure in the target package is a bound audit gate failure, not evidence that the executing IMPLEMENTAUDIT package is partial.
 
-Procedural methods and typed subordinate recovery follow the child-routing
-contract in `references/transcript-contract.md`; they add no child or authority.
+Procedural methods and typed subordinate recovery follow the child-routing contract in `references/transcript-contract.md`; they add no child or authority.
 
-A governed child route is user-visible only after the exact package gate,
-resolver selection, and actual child load have occurred. The route narration
-uses both lines:
+A governed child route is user-visible only after the exact package gate, resolver selection, and actual child load have occurred. The route narration uses both lines:
 
 ```text
 CHILD_SKILL_ROUTE=<selected-child>
 I'm using <selected-child> to <bounded reason for this route>.
 ```
 
-The selected child is exactly one of `audit-state`, `audit-assess`,
-`audit-implement`, or `audit-andon`, and the announced identity must equal the
-resolved and loaded child. Child files merely being packaged or discoverable,
-or governor reasoning producing similar words or conclusions, is not a route.
-Those governor-only cases emit no child announcement. An actual child load
-without the announcement, an announcement without a load, a mismatched child,
-duplicate child announcements, or a retroactive announcement is a routing
-observability failure; none creates authority or closure.
+The selected child is exactly one of `audit-state`, `audit-assess`, `audit-implement`, or `audit-andon`, and the announced identity must equal the resolved and loaded child. Child files merely being packaged or discoverable, or governor reasoning producing similar words or conclusions, is not a route. Those governor-only cases emit no child announcement. An actual child load without the announcement, an announcement without a load, a mismatched child, duplicate child announcements, or a retroactive announcement is a routing observability failure; none creates authority or closure.
 
-For the ordinary real-boundary recovery route, the verified receipt precedes
-the `audit-state` load. Its route line appears in the first narration permitted
-after that receipt; it never displaces or precedes the receipt/currentness
-gate. The other children follow the same actual-load/visible-route bijection
-when their own governor gates genuinely select them.
+For the ordinary real-boundary recovery route, the verified receipt precedes the `audit-state` load. Its route line appears in the first narration permitted after that receipt; it never displaces or precedes the receipt/currentness gate. The other children follow the same actual-load/visible-route bijection when their own governor gates genuinely select them.
 
-A separately proved completed-compaction/resume obligation follows continuity's
-required bounded route even when currentness is unresolved or its measured epoch
-is absent. The actual-load announcement states that limit and preserves original
-occurrence/source/scope identity; it claims no verified receipt or ordinary
-execution permission. This exception does not turn dispatch, reservation, failed
-return or matching output into accepted occurrence consumption. Native routing,
-observation and accepted JOIN remain continuity-owned.
+A separately proved completed-compaction/resume obligation follows continuity's required bounded route even when currentness is unresolved or its measured epoch is absent. The actual-load announcement states that limit and preserves original occurrence/source/scope identity; it claims no verified receipt or ordinary execution permission. This exception does not turn dispatch, reservation, failed return or matching output into accepted occurrence consumption. Native routing, observation and accepted JOIN remain continuity-owned.
 
-Preserve the existing owners' distinct evidence states; a transcript label is
-not a transition receipt:
+Preserve the existing owners' distinct evidence states; a transcript label is not a transition receipt:
 
 | State | Evidence boundary |
 |---|---|
@@ -550,29 +344,11 @@ not a transition receipt:
 | JOINED | The existing R0035 receiving owner completed the required result JOIN; acceptance alone cannot substitute for it. |
 | Consumed | The continuity owner discharged only the accepted and joined covered scope/version. Uncovered successors remain pending, including equal H0/session labels. |
 
-Missing currentness/epoch constrains the required bounded recovery result, not
-its existence. Recover interrupted subordinate work locally from its retained
-scope and actual result/absence; never mark a reservation or incomplete JOIN
-consumed to make the governor appear converged. A route unavailable on a host
-remains a typed capability gap with the original obligation retained.
+Missing currentness/epoch constrains the required bounded recovery result, not its existence. Recover interrupted subordinate work locally from its retained scope and actual result/absence; never mark a reservation or incomplete JOIN consumed to make the governor appear converged. A route unavailable on a host remains a typed capability gap with the original obligation retained.
 
-Disclose only the selected capability and necessary evidence. Procedural skills
-supply methods within an owner, never a fifth child, independence, admission or
-authority. A subordinate lacking capability returns its typed gap, affected
-scope and retained evidence to the governor. Local recovery keeps that owner
-and actual effect ceiling. Authority-NONE prose is not host enforcement;
-delegation or child chaining cannot evade the ceiling.
+Disclose only the selected capability and necessary evidence. Procedural skills supply methods within an owner, never a fifth child, independence, admission or authority. A subordinate lacking capability returns its typed gap, affected scope and retained evidence to the governor. Local recovery keeps that owner and actual effect ceiling. Authority-NONE prose is not host enforcement; delegation or child chaining cannot evade the ceiling.
 
-Verification inside a child may report an already-known cheap deterministic failure;
-after return, the governor may handle that result without another model child.
-If verification establishes that a new constraint defeats the selected countermeasure
-and materially changes the warranted response, the active child returns to the
-governor, the governor re-derives current state, and only then may it select and load a
-fresh `audit-andon` route. If that diagnosis warrants another bounded repair,
-`audit-andon` returns to the governor; execution/repair remains governor-owned
-through its progressive reference. A later `audit-implement` route requires a
-separately warranted exact claim and the applicable branch-specific admission/currentness gates.
-A direct child-to-child transition is a routing failure.
+Verification inside a child may report an already-known cheap deterministic failure; after return, the governor may handle that result without another model child. If verification establishes that a new constraint defeats the selected countermeasure and materially changes the warranted response, the active child returns to the governor, the governor re-derives current state, and only then may it select and load a fresh `audit-andon` route. If that diagnosis warrants another bounded repair, `audit-andon` returns to the governor; execution/repair remains governor-owned through its progressive reference. A later `audit-implement` route requires a separately warranted exact claim and the applicable branch-specific admission/currentness gates. A direct child-to-child transition is a routing failure.
 
 ## Final audit markers
 
@@ -622,8 +398,7 @@ Rules:
 
 ## STOP / Andon / Hansei blocks
 
-These blocks may appear when safety, evidence, ownership, or regression gates
-fail.
+These blocks may appear when safety, evidence, ownership, or regression gates fail.
 
 ```text
 STOP:
@@ -632,19 +407,14 @@ Hansei:
 5 Whys:
 ```
 
-They are evidence and recovery signals. They are not proof of closure by
-themselves.
+They are evidence and recovery signals. They are not proof of closure by themselves.
 
 ## Machine check
 
-In the IMPLEMENTAUDIT source repo (the validator and its fixtures are
-repo-side and do not ship in the installed package), run:
+In the IMPLEMENTAUDIT source repo (the validator and its fixtures are repo-side and do not ship in the installed package), run:
 
 ```bash
 bash scripts/check-marker-order.sh  # source repo only; validates the tracked skeletons
 ```
 
-The validator checks marker ordering, the Andon escalation rules (probe-first,
-escalation-progress fields), and rejects handoff/failure transcripts that also
-claim run completion. Installed consumers without the source repo validate
-transcripts against the rules in this document.
+The validator checks marker ordering, the Andon escalation rules (probe-first, escalation-progress fields), and rejects handoff/failure transcripts that also claim run completion. Installed consumers without the source repo validate transcripts against the rules in this document.

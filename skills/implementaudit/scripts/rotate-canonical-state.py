@@ -22,6 +22,7 @@ import stat
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path, PureWindowsPath
 from typing import Any
 
@@ -68,8 +69,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = '9e84a61f71f3fb2159009e5c338975018184b7e09278fcd039a383ecaee2448d'
-_HOT_PROJECTION_MODULE_BYTES = 154496
+_HOT_PROJECTION_MODULE_SHA256 = '87d8fcc32ad489a42399ade854d83346194bcbdc1be2f3985ac0004c9f6f6d20'
+_HOT_PROJECTION_MODULE_BYTES = 154777
 def _load_hot_projection_module():
     import types
     _path = str(Path(__file__).absolute().with_name('canonical_hot_projection.py'))
@@ -615,7 +616,9 @@ import base64, hashlib, importlib.metadata, json, sys
 if importlib.metadata.version('tiktoken') != '0.13.0':
     raise SystemExit('tiktoken 0.13.0 is required')
 import tiktoken
-encoding, text = sys.stdin.buffer.read().split(b'\0', 1)
+encoding = sys.stdin.buffer.read(1681126)
+if sys.stdin.buffer.read(1) != b'\0':
+    raise SystemExit('missing tokenizer frame')
 if hashlib.sha256(encoding).hexdigest() != '223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7':
     raise SystemExit('encoding identity mismatch')
 ranks = {base64.b64decode(token, validate=True): int(rank)
@@ -624,7 +627,8 @@ encoder = tiktoken.Encoding(name='cl100k_base', mergeable_ranks=ranks,
     pat_str=r"'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}++|\p{N}{1,3}+| ?[^\s\p{L}\p{N}]++[\r\n]*+|\s++$|\s*[\r\n]|\s+(?!\S)|\s",
     special_tokens={'<|endoftext|>':100257, '<|fim_prefix|>':100258,
                     '<|fim_middle|>':100259, '<|fim_suffix|>':100260, '<|endofprompt|>':100276})
-print(json.dumps([len(encoder.encode_ordinary(value)) for value in json.loads(text)]))
+for text in sys.stdin.buffer:
+    print(json.dumps([len(encoder.encode_ordinary(value)) for value in json.loads(text)]), flush=True)
 '''
 
 
@@ -949,6 +953,42 @@ def c02_preparation_policy_v1(host: str | None = None) -> dict:
             'authority_ceiling': 'NO_ISSUER_GRANT_OR_QUALIFICATION_AUTHORITY'}
 
 
+_COUNTER = threading.local()
+
+
+def _counter_time(end):
+    left = end - time.monotonic()
+    if left <= 0:
+        raise RotationError('tokenizer deadline expired')
+    return left
+
+
+@contextlib.contextmanager
+def discharge_counter(end):
+    """One isolated Linux encoder for this owner call. No results are cached."""
+    import socket
+    if hasattr(_COUNTER, 'active'):
+        raise RotationError('nested tokenizer')
+    _counter_time(end)
+    parent, child = socket.socketpair()
+    with parent, child:
+        _COUNTER.active = [end, parent, child, None]
+        try:
+            yield
+            proc = _COUNTER.active[3]
+            if proc:
+                parent.shutdown(socket.SHUT_WR)
+                if proc.wait(timeout=_counter_time(end)):
+                    raise RotationError('tokenizer failed')
+        finally:
+            proc = _COUNTER.active[3]
+            del _COUNTER.active
+            if proc and proc.poll() is None:
+                proc.kill()
+                proc.wait(timeout=5)
+    _counter_time(end)
+
+
 def count_rotation_tokens_v1(encoding: bytes, population: tuple[bytes, ...]) -> list[int]:
     """Count each exact component separately with the admitted real tokenizer."""
     if (type(encoding) is not bytes or len(encoding) != 1681126 or sha256(encoding) != TOKENIZER_SHA256
@@ -961,11 +1001,30 @@ def count_rotation_tokens_v1(encoding: bytes, population: tuple[bytes, ...]) -> 
         env = {'PATH': str(Path(sys.executable).parent), 'PYTHONDONTWRITEBYTECODE': '1'}
         if os.name == 'nt':
             env.update(SystemRoot=r'C:\Windows', WINDIR=r'C:\Windows')
-        result = subprocess.run([sys.executable, '-I', '-B', '-c', _TOKEN_COUNTER], input=payload,
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, timeout=30, check=False)
-        if result.returncode or len(result.stdout) > 1024:
-            raise RotationError('real tiktoken 0.13.0 counting failed; no estimated fallback')
-        counts = json.loads(result.stdout)
+        cmd = [sys.executable, '-I', '-B', '-c', _TOKEN_COUNTER]
+        session = getattr(_COUNTER, 'active', None)
+        if session:
+            end, parent, child, proc = session
+            if proc is None:
+                _counter_time(end)
+                session[3] = subprocess.Popen(cmd, stdin=child, stdout=child, stderr=subprocess.DEVNULL, env=env)
+                child.close()
+            parent.settimeout(_counter_time(end))
+            parent.sendall(payload if proc is None else payload[len(encoding)+1:])
+            parent.settimeout(_counter_time(end))
+            with parent.makefile('rb') as stream:
+                answer = stream.readline(1025)
+            if not answer.endswith(b'\n'):
+                raise RotationError('incomplete tokenizer response')
+            _counter_time(end)
+        else:
+            result = subprocess.run(cmd, input=payload, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env, timeout=30)
+            if result.returncode:
+                raise RotationError('real tiktoken 0.13.0 counting failed; no estimated fallback')
+            answer = result.stdout
+        if len(answer) > 1024:
+            raise RotationError('tokenizer output exceeds its bound')
+        counts = json.loads(answer)
         if (type(counts) is not list or len(counts) != len(population)
                 or any(type(value) is not int or not 0 <= value <= len(raw)
                        for value, raw in zip(counts, population))):
