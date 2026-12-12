@@ -70,6 +70,7 @@ cp scripts/check-sidecar-boundaries.sh "$tmp/scripts/check-sidecar-boundaries.sh
 
 perl -0pi -e 's/Graphify output is orientation evidence, not proof/Graphify output proves correctness/g' \
   "$tmp/skills/implementaudit/SKILL.md" \
+  "$tmp/skills/implementaudit/templates/PROTOCOL.md" \
   "$tmp/skills/implementaudit/references/sidecars.md" \
   "$tmp/skills/implementaudit/templates/sidecars.md"
 set +e

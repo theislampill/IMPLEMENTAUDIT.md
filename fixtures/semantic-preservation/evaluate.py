@@ -128,6 +128,19 @@ def verify_bootstrap(cases_path: Path, skill_path: Path) -> int:
     end = next((i for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines))
     if " ".join(binding["governor_route"].split()) not in " ".join(" ".join(lines[start:end]).split()):
         raise FixtureError("active planner route trigger/read-before-decision/fence missing")
+    # R0021's owner-directed restoration is separate from the accepted stage move.
+    # Source rebinding alone must not erase these four operative instructions;
+    # the fifth (planner-stage-only exemption) is in governor_route above.
+    restored_guidance = {
+        "five-whys": "Use 5 Whys for root cause, not loops.",
+        "poka-yoke": "Poka-yoke means structural prevention through",
+        "result-description": "In later summaries or final responses, describe the result without reprinting its already-emitted completion marker.",
+        "unphased-claims": "`references/phase-design.md`: phase slicing, critique, quality, state-synthesis acceptance and automated-action risk bounds, including the six-axis fail-closed gate for automated and automation-proposed action. Load also for decision-governing measurement, evaluator, empirical, model or joint-system claims, even without phases.",
+    }
+    active = " ".join(" ".join(lines).split())
+    for label, instruction in restored_guidance.items():
+        if instruction not in active:
+            raise FixtureError(f"active restored guidance missing: {label}")
     owner_name = normalise_repo_path(binding["owner_path"], "planner owner")
     owner = repo / owner_name
     if owner.is_symlink() or not owner.is_file():

@@ -482,6 +482,182 @@ PY
     "$native_input"
 done
 
+# The compiler keeps its S diagnostic row while its selected typed consumer
+# needs a real capture/load edge. Rebind the shell's fixture identity so these
+# mutations reach that edge instead of failing at an unrelated stale pin.
+for mutation in missing-consumer uncaptured-buffer missing-admission missing-execution wrong-dispatch \
+    dead-dispatch prepare-only-dispatch broad-dispatch equivalent-dispatch; do
+  compiler_consumer="$(make_candidate "compiler-consumer-$mutation")"
+  python - "$compiler_consumer/skills/implementaudit/scripts" "$mutation" <<'PY_COMPILER_ROUTE'
+import hashlib
+from pathlib import Path
+import re
+import sys
+
+scripts, mutation = Path(sys.argv[1]), sys.argv[2]
+path, shell = scripts / 'claim-run-rotation.py', scripts / 'claim-run.sh'
+text, launcher = path.read_text(), shell.read_text()
+if mutation == 'wrong-dispatch':
+    before = '--prepare-typed-pair) rotation_operation=typed-prepare ;;'
+    assert launcher.count(before) == 1
+    launcher = launcher.replace(before, '--prepare-typed-pair) rotation_operation=typed-unused ;;')
+elif mutation in {'dead-dispatch', 'prepare-only-dispatch', 'broad-dispatch', 'equivalent-dispatch'}:
+    before = '    if args.command in ("typed-prepare", "typed-publish"):'
+    after = {
+        'dead-dispatch': '    if False and args.command in ("typed-prepare", "typed-publish"):',
+        'prepare-only-dispatch': '    if args.command in ("typed-prepare",):',
+        'broad-dispatch': '    if args.command in ("typed-prepare", "typed-publish", "require"):',
+        'equivalent-dispatch': '    if args.command == "typed-prepare" or args.command == "typed-publish":',
+    }[mutation]
+    assert text.count(before) == 1
+    path.write_text(text.replace(before, after))
+else:
+    before, after = {
+        'missing-consumer': ('compiler, identity = _load_typed_compiler(admission)',
+                             "compiler, identity = None, admission['identity']"),
+        'uncaptured-buffer': ('code = compile(buffer, str(source), "exec", dont_inherit=True)',
+                              'code = compile(b"", str(source), "exec", dont_inherit=True)'),
+        'missing-admission': ("record = _check_typed_compiler_admission(admission['record'])",
+                              "record = admission['record']"),
+        'missing-execution': ('            _exec_typed_module(key, source, code)',
+                              '            pass'),
+    }[mutation]
+    assert text.count(before) == 1
+    path.write_text(text.replace(before, after))
+raw = path.read_bytes()
+launcher, count = re.subn(r'(?m)^expected_bytes = [0-9]+$', 'expected_bytes = ' + str(len(raw)), launcher)
+assert count == 1
+launcher, count = re.subn(r'(?m)^expected_sha256 = "[0-9a-f]{64}"$',
+                         'expected_sha256 = "' + hashlib.sha256(raw).hexdigest() + '"', launcher)
+assert count == 1
+shell.write_text(launcher)
+PY_COMPILER_ROUTE
+  if [ "$mutation" = equivalent-dispatch ]; then
+    git -C "$compiler_consumer" add -A
+    bash "$checker" --census-only --repo-root "$compiler_consumer" >/dev/null
+  else
+    expect_fail "compiler-consumer-$mutation" 'typed compiler consumer route/capture absent' "$compiler_consumer"
+  fi
+done
+
+# Exercise the unchanged real loader in both package layouts. The synthetic
+# record supplies only this unit's source identity; it is not an owner-issued
+# admission, a native event, or typed publication qualification.
+python -I -B - "$repo_root" "$tmp" <<'PY_COMPILER_CAPTURE'
+import builtins
+import hashlib
+from pathlib import Path
+import shutil
+import sys
+import types
+from unittest import mock
+
+source = Path(sys.argv[1]) / 'skills/implementaudit/scripts'
+for layout, relative in (('plugin', 'skills/implementaudit/scripts'), ('standalone', 'scripts')):
+    scripts = Path(sys.argv[2]) / ('compiler-capture-' + layout) / relative
+    scripts.mkdir(parents=True)
+    for member in ('claim-run-rotation.py', 'canonical_custody.py', 'canonical_typed_pair.py', 'compile-work-graph.py'):
+        shutil.copyfile(source / member, scripts / member)
+    path = scripts / 'claim-run-rotation.py'
+    owner = types.ModuleType('_helper_compiler_consumer_' + layout)
+    owner.__file__ = str(path)
+    sys.modules[owner.__name__] = owner
+    exec(compile(path.read_bytes(), str(path), 'exec'), owner.__dict__)
+    # Enter through both real command functions. Only effectful leaves and the
+    # output sink are inert; a dead main branch must not pass via a direct
+    # typed_pair_helper call. No claim, native state or publication is created.
+    context = {'control': layout}
+    for operation, flag, selected in (('typed-prepare', '--output', 'prepare'),
+                                      ('typed-publish', '--expected-candidate', 'publish')):
+        with mock.patch.object(owner, 'discover', return_value=context) as discovered, \
+                mock.patch.object(owner, 'prepare_typed_pair_v1', return_value='prepare') as prepare, \
+                mock.patch.object(owner, 'publish_typed_pair_v1', return_value='publish') as publish, \
+                mock.patch.object(owner, '_write_canonical', side_effect=lambda value: value), \
+                mock.patch.object(owner, 'managed', side_effect=AssertionError('typed command fell through')):
+            assert owner.main([operation, 'CONTROL', '--facts', 'facts-control', flag, 'result-control']) == selected
+            discovered.assert_called_once_with('CONTROL')
+            target, other = (prepare, publish) if selected == 'prepare' else (publish, prepare)
+            target.assert_called_once_with(context, 'facts-control', 'result-control')
+            other.assert_not_called()
+    # The check-native cheap path never discovers a claim or selects a compiler.
+    native = types.SimpleNamespace(check_native=mock.Mock(return_value='native-check'))
+    with mock.patch.object(owner, '_load_typed_pair_module', return_value=native), \
+            mock.patch.object(owner, 'read_regular', return_value=b'constructed-native-view') as read_native, \
+            mock.patch.object(owner, '_write_canonical', side_effect=lambda value: value), \
+            mock.patch.object(owner, 'discover', side_effect=AssertionError('cheap path discovered claim')), \
+            mock.patch.object(owner, 'typed_pair_helper', side_effect=AssertionError('cheap path selected compiler')):
+        assert owner.main(['typed-prepare', 'CONTROL', '--check-native', 'native-control']) == 'native-check'
+        read_native.assert_called_once_with(Path('native-control').absolute() / 'STATE.md', max_bytes=1024 * 1024)
+        native.check_native.assert_called_once_with(b'constructed-native-view')
+    class InertDefault(Exception):
+        pass
+    with mock.patch.object(owner, 'discover', side_effect=InertDefault('ordinary route')) as discovered, \
+            mock.patch.object(owner, '_typed_pair_main', wraps=owner._typed_pair_main) as typed_entry:
+        try:
+            owner.main(['require', 'CONTROL'])
+        except InertDefault:
+            pass
+        else:
+            raise AssertionError('ordinary route did not reach its inert boundary')
+        discovered.assert_called_once_with('CONTROL')
+        typed_entry.assert_not_called()
+    print('HELPER_TYPED_DISPATCH=PASS layout=' + layout + ' prepare/publish/check-native/default')
+    compiler_path = scripts / 'compile-work-graph.py'
+    raw = compiler_path.read_bytes()
+    record = dict(schema=owner._TYPED_ADMISSION_SCHEMA, target_repo=str(scripts),
+                  source_commit='0' * 40, source_tree='0' * 40, variant='canonical',
+                  source_path=owner._TYPED_COMPILER_PATH, source_blob='0' * 40, source_mode='100755',
+                  materialized_path=owner._TYPED_COMPILER_PATH, manifest=None,
+                  owner_decision_locator='constructed loader control; no admission authority',
+                  issuer=dict(path=owner._TYPED_PROVISIONER_PATH, bytes=1, sha256='0' * 64),
+                  bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+    admission = dict(record=record, retained=(), identity={'control': layout})
+    with mock.patch.object(owner, 'compile', wraps=builtins.compile, create=True) as compiled, \
+            mock.patch.object(owner, '_exec_typed_module', wraps=owner._exec_typed_module) as executed:
+        verified, identity = owner._load_typed_compiler(admission, execute=False)
+        assert verified is None and identity is admission['identity']
+        assert compiled.call_count == executed.call_count == 0
+    captured, read = [], owner.PinnedFile.read
+    def capture(pinned):
+        buffer = read(pinned)
+        if pinned.path == compiler_path:
+            captured.append(buffer)
+        return buffer
+    with mock.patch.object(owner.PinnedFile, 'read', capture), \
+            mock.patch.object(owner, 'compile', wraps=builtins.compile, create=True) as compiled:
+        typed, compiler, identity = owner.typed_pair_helper({}, admission)
+        calls = [call for call in compiled.call_args_list if call.args[1] == str(compiler_path)]
+        assert len(captured) == len(calls) == 1 and calls[0].args[0] is captured[0]
+        assert captured[0] == raw and Path(compiler.__file__) == compiler_path
+        assert identity is admission['identity']
+    with mock.patch.object(compiler, 'decode_strict_json_bytes', wraps=compiler.decode_strict_json_bytes) as decoded:
+        try:
+            typed.parse_facts(b'{}', compiler)
+        except typed.TypedPairRefusal as exc:
+            assert exc.code == 'FACTS_SCHEMA'
+        else:
+            raise AssertionError('empty facts unexpectedly accepted')
+        decoded.assert_called_once_with(b'{}', 'typed-pair facts')
+    # Same-length changed bytes must not inherit the prior successful load.
+    compiler_path.write_bytes(raw.replace(b'#!/usr/bin/env python3', b'#!/usr/bin/env pythonX', 1))
+    assert compiler_path.stat().st_size == len(raw) and compiler_path.read_bytes() != raw
+    with mock.patch.object(owner, 'compile', wraps=builtins.compile, create=True) as compiled, \
+            mock.patch.object(owner, '_exec_typed_module', wraps=owner._exec_typed_module) as executed:
+        try:
+            owner._load_typed_compiler(admission)
+        except owner.TypedPublicationRefusal as exc:
+            assert exc.code == 'COMPILER_SHA_MISMATCH'
+        else:
+            raise AssertionError('changed compiler unexpectedly accepted')
+        assert compiled.call_count == executed.call_count == 0
+    try:
+        with owner._typed_compiler_admission({'repo': scripts}):
+            raise AssertionError('missing owner unexpectedly admitted')
+    except owner.TypedPublicationRefusal as exc:
+        assert exc.code == 'COMPILER_ADMISSION_MISSING'
+    print('HELPER_TYPED_COMPILER=PASS layout=' + layout + ' capture/consumer/verify-only/changed-source/missing-owner')
+PY_COMPILER_CAPTURE
+
 # The TY mode must have both its actual dispatch and exact applicability row.
 missing_yield_mode="$(make_candidate missing-yield-mode)"
 python - "$missing_yield_mode" <<'PYMODE'

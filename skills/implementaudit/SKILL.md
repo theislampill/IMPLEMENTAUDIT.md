@@ -5,8 +5,8 @@ metadata:
   version: "0.4.1"
 ---
 # /implementaudit
-Runtime bootloader. Detail lives in packaged references, templates and scripts.
-Read the spine once; use progressive disclosure only for the current owner/source.
+Read this runtime spine once; use progressive disclosure only for the current
+owner/source via packaged references, templates and scripts.
 
 Source checkout layout is conventional and name-matched:
 `skills/implementaudit/SKILL.md` with sibling `references/`, `scripts/`, and
@@ -14,9 +14,9 @@ Source checkout layout is conventional and name-matched:
 installed runtime paths are `SKILL.md`, `references/`, `scripts/`, and
 `templates/` under the active skill directory.
 
-Every finding closes. No orphan items. No unsafe actions. No proof claim
-without evidence. Continue until every item is terminally `done`, `changed`,
-`blocked`, `deferred`, or `unverified`.
+Close every finding; leave no orphan items. No unsafe actions. No proof claims
+without evidence. Continue until each is terminally `done`, `changed`, `blocked`,
+`deferred`, or `unverified`.
 
 ---
 
@@ -51,8 +51,8 @@ Run invariants:
 - No commit. No push. No tag. No release. No publication. No provenance. Each
   action—and issue creation, licence choice, marketplace claim, or real-home
   install—needs separate explicit authorization and evidence.
-- Smoke A happens before mutation; Smoke B happens after implementation.
-- Verify mutations in post-state; tool success is not proof. Generated artifacts stay generator-first.
+- Smoke A precedes mutation; Smoke B follows implementation.
+- Verify post-state; tool success is not proof. Keep artifacts generator-first.
 - If local commit is not authorized, provide a proposed commit message.
 - Graphify output is orientation evidence, not proof. ActiveGraph custody is not correctness proof. Sidecars are optional unless a repo says otherwise; their presence authorizes no install, indexing, setup, config, export, or sidecar mutation.
 - Capability Ledger entries, when configured, are derived from recorded gate
@@ -163,15 +163,15 @@ before deciding. If absent, report the gap and identify your own analysis.
 ---
 
 ## Audit Object And Invocation
-IMPLEMENTAUDIT uses "audit" in two load-bearing senses:
+"Audit" has two load-bearing senses:
 
 - `tdqyq-audit-object` (audit object / audit record / audit surface): the
   evidence-bearing closure state.
 - `ydqyq-audit-action` (auditing action / audit operation): an act that
   inspects, verifies, patches, refuses, closes, or hands off against that object.
 
-Audit-governed implementation means implementation may proceed only through a
-live `tdqyq-audit-object` and must close through final `ydqyq-audit-action`.
+Implementation needs a live `tdqyq-audit-object` and closure through final
+`ydqyq-audit-action`.
 
 Invocation binding:
 
@@ -205,9 +205,10 @@ Load references only when the current gate needs them:
 
 - `references/routing.md`: repo/content routing and governed casual-build intake.
 - `references/planning-depth.md`: read for material choices or goal/depth.
-- `references/phase-design.md`: phase slicing, critique, quality, triggered
-  state-synthesis acceptance and automated-action risk bounds. It owns the
-  six-axis fail-closed gate for automated and automation-proposed action.
+- `references/phase-design.md`: phase slicing, critique, quality, state-synthesis
+  acceptance and automated-action risk bounds, including the six-axis fail-closed
+  gate for automated and automation-proposed action. Load also for decision-governing
+  measurement, evaluator, empirical, model or joint-system claims, even without phases.
 - `references/goal-format.md`: `/goal`, response, and marker shape.
 - `references/transcript-contract.md`: marker order, handoff exclusivity, and
   the state-derived RC self-dogfood evidence contract when triggered.
@@ -270,7 +271,7 @@ not print a second `/goal`. Require independent cold review before preflight,
 dispatch, or handoff. Missing, unshipped, wrong-version or mixed-owner stage
 content refuses those actions. Verify selected-source/package/inventory identity
 before using the progressive owner. Untriggered work stays on the Execution
-Spine without a new reference read, model call, graph, or worksheet.
+Spine without a planner-stage read, model call, graph, or worksheet.
 
 Run `scripts/claim-run.sh <task>`, initialize from canonical templates, then
 `scripts/validate-run-root.sh <root>`; invalid roots are Andon, not dispatchable.
@@ -334,7 +335,8 @@ escalation; there are no arbitrary try caps, retry caps, strike ladders, or
 fixed audit-count ceilings.
 
 Hansei records gap, cause, countermeasure and follow-up evidence. Use 5 Whys
-for root cause. Poka-yoke uses checkers, fixtures, templates or AGENTS rules to prevent recurrence.
+for root cause, not loops. Poka-yoke means structural prevention through
+checkers, fixtures, templates or AGENTS rules.
 
 Follow PROTOCOL's "Long-running and background commands" beyond host tool
 timeouts: detach, record chain-status.txt and chain.done, contain owned-tree
@@ -357,7 +359,8 @@ contract phrase: AUDIT_COMPLETE before IMPLEMENTAUDIT_RUN_COMPLETE. Never print
 completion markers when a handoff marker remains active.
 
 Repeat nonterminal audit markers per round; emit final audit closure once.
-Do not replay a completion marker in a later summary or final response.
+In later summaries or final responses, describe the result without reprinting
+its already-emitted completion marker.
 
 Bounded continuity:
 
@@ -392,10 +395,7 @@ Capability Ledger:
 
 Quality bar before final:
 
-- Every item terminal; deferred/owner decisions explicit.
-- Owner/source patched; generated-source policy respected.
-- Smoke A/B and final audit evidence recorded.
-- Complete working-tree deliverable/cleanliness checked.
-- Graphify/ActiveGraph evidence boundaries stated.
-- No proof, release, install, marketplace, issue, license, or provenance claim
-  exceeds evidence and authorization.
+- Verify terminal items and explicit deferrals/owner decisions; owner/source edits
+  respecting generated-source policy; recorded Smoke A/B and final audit; whole-tree deliverable
+  and cleanliness; stated Graphify/ActiveGraph limits. Keep proof, release, install,
+  marketplace, issue, license and provenance claims within evidence and authorization.
