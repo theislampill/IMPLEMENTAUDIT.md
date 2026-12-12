@@ -323,7 +323,7 @@
   "prospective_or_unselected_caller": {
     "path": "source-peers/native-runtime/prospective-or/owned_stdio_or_start.py",
     "bytes": 65653,
-    "sha256": "e9694a7a98cf225709bceab9c9ad3a9de85ee3f97489886942569b0cd619b689",
+    "sha256": "d527963210d55aa058759743211c82eebf9cf83688a3e23f421df9ad4be8d601",
     "state": "UNSELECTED_SOURCE_ONLY",
     "dg18_native_compatibility_preimage": {
       "bytes": 29802,
@@ -352,6 +352,10 @@
     "dg18_window_v2_projection_preimage": {
       "bytes": 65653,
       "sha256": "291cb18c320afb90cadcf7af704e7fa291b9ce5b1831d23ab80e140373093362"
+    },
+    "dg18_discharge_preimage": {
+      "bytes": 65653,
+      "sha256": "e9694a7a98cf225709bceab9c9ad3a9de85ee3f97489886942569b0cd619b689"
     }
   },
   "prospective_or_files": [

@@ -5,7 +5,7 @@ Unknown source grammar, incomplete owners and semantic changes refuse. Native
 admission, boundary authenticity and publication remain owned by claim-run.
 """
 from __future__ import annotations
-from typing import Mapping, Sequence
+from collections.abc import Mapping, Sequence
 
 import copy as _v2_copy_module
 import hashlib as _v2_hashlib
@@ -193,6 +193,8 @@ def _v2_clone(value: object) -> object:
 
 
 def _v2_same(left: object, right: object) -> bool:
+    if type(left) in (str, int, bool, bytes):
+        return type(left) is type(right) and left == right
     if isinstance(left, Mapping) and isinstance(right, Mapping):
         return set(left) == set(right) and all(_v2_same(left[key], right[key]) for key in left)
     if type(left) is not type(right):
@@ -1337,8 +1339,7 @@ def read_retained_dg18_discharge_v1(claim, context, denial_oid):
         b1['claim_id'] == context['claim_id'] and b1['run_root_identity'] == context['run_root_identity'] and
         b1['receipt_ref']+'@'+b1['predicted_receipt_oid'] == prepared['predecessor']['receipt_ref']+'@'+
         prepared['predecessor']['receipt_oid'] == rotated['operands']['predecessor_receipt'], 'discharge original B1 successor changed')
-    guards = claim.archive_retention_guards(context,prepared)
-    pair = claim.verify_generation(context,pointer)
+    pair, guards = claim._verify_generation_with_retention_v1(context, pointer, prepared)
     native = pair['protected_manifest']['PRESERVED_PAYLOAD']['native_episode']
     w0,k3 = native['values']['W0'],native['values']['K3']
     _v2_require(k3['boundaries'][1]['scope'] == d and k3['boundaries'][1]['proof'] == proof['D_observation']['proof'] and
@@ -1542,10 +1543,11 @@ def _v2_owned_native_checkpoints(payload, artifacts, refs):
         'native checkpoints belong to another canonical owner')
     maps = []
     for name, value in values.items():
+        source_digest = _v2_sha(raw[name])
         for pointer, leaf in _v2_leaves(value, ''):
             maps.append({'field': '/native_episode/' + name + pointer, 'owner': 'R0033/continuity',
                 'source_kind': 'ARTIFACT', 'source_id': identifiers[name], 'source_pointer': pointer,
-                'source_sha256': _v2_sha(raw[name]), 'value_sha256': _v2_sha(_v2_canonical(leaf))})
+                'source_sha256': source_digest, 'value_sha256': _v2_sha(_v2_canonical(leaf))})
     return {'profile': reference['schema_version'], 'authority_ceiling': 'NONE', 'values': values,
             'owner_map': sorted(maps, key=lambda row: row['field']), 'protected_leaf_count': len(maps),
             'governor_context_evidence': 'UNPROVED', 'delegated_cause': 'UNPROVED'}
@@ -1611,10 +1613,11 @@ def _v2_owned_native(payload, artifacts, refs):
                     and by_id[name]["role"] == "EVIDENCE", "unentitled native owner artifact")
         raw = artifacts[name]
         values[kind] = _v2_native_json(raw)
+        source_digest = _v2_sha(raw)
         for pointer, value in _v2_leaves(values[kind], ""):
             maps.append({"field": "/native_episode/"+kind+pointer, "owner": "R0033/continuity",
                 "source_kind": "ARTIFACT", "source_id": name, "source_pointer": pointer,
-                "source_sha256": _v2_sha(raw), "value_sha256": _v2_sha(_v2_canonical(value))})
+                "source_sha256": source_digest, "value_sha256": _v2_sha(_v2_canonical(value))})
     exported, capture, facts = values["export"], values["capture"], values["facts"]
     try:
         _v2_validate_native_export(exported)

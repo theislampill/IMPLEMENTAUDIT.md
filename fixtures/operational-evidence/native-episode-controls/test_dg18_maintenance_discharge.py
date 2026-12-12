@@ -116,8 +116,8 @@ class RetainedMaintenanceDischarge(T.MaintenanceAuditTail):
         actual.receipt_matches_pointer=self.receipt_matches
         actual.read_epoch=lambda context,epoch:(self.read_json(self.read_ref(C.epoch_ref(context,epoch))),self.read_ref(C.epoch_ref(context,epoch)))
         actual.read_publication=lambda context,record,oid:(self.read_json(self.read_ref(C.publication_ref(context,'G0003'))),self.read_ref(C.publication_ref(context,'G0003')))
-        actual.archive_retention_guards=lambda context,prepared:{prepared['archive_ref']:prepared['archive_manifest_oid']}
-        actual.verify_generation=lambda context,pointer:copy.deepcopy(self.pair)
+        actual._verify_generation_with_retention_v1=lambda context,pointer,prepared:(
+            copy.deepcopy(self.pair), {prepared['archive_ref']:prepared['archive_manifest_oid']})
         # This isolated closure updates only the exact source-owned writer pin;
         # final product closure performs the same literal replacement.
         projection=self.cap.root/'canonical_hot_projection.py'

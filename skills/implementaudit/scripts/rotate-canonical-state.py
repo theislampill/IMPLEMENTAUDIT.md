@@ -68,8 +68,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = 'ac1679527ed21f464301b19242080b2d001d444526bcc70302734d7a7147282f'
-_HOT_PROJECTION_MODULE_BYTES = 154256
+_HOT_PROJECTION_MODULE_SHA256 = '1529b7fee35672cc306c51af0b45214314d4d0cfb3202b9ced8943162fffcbcd'
+_HOT_PROJECTION_MODULE_BYTES = 154422
 def _load_hot_projection_module():
     import types
     _path = str(Path(__file__).absolute().with_name('canonical_hot_projection.py'))
