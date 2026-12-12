@@ -17,6 +17,12 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Governed Execution and Continuity
 
+- Strengthen the existing L1-L5 control loops and preserve the caller's verification duties when work resumes. One isolated tokenizer serves successive fresh counts in the selected Linux discharge operation.
+- Check producer capture before filtering, census denominators, terminal producer status, each replacement review and model substitution evidence. Check closed verification windows at their retained endpoints.
+- Resolve replacement paths relative to their impact record. Treat generated-file references as inspection leads and preserve ordered pin evidence.
+- Add an opt-in bounded large repository scan and reject frozen populations that contradict their declared collection profile.
+- Check retrospective citation witnesses, section coverage, replay identity and preservation order. Preserve the historical checker inputs.
+- Reuse invariant documentation checks within the qualification route. Preserve distinct historical portal profiles and incorporate the IMKE research and documentation.
 - Work-graph execution binds admission, compiler identity, dependency order and the consumer that receives each result. Nested control work retains its original acceptance boundaries.
 - Canonical continuity preserves typed checkpoints, archived records and current receipt identity. Disputed partial publications require a separate entitlement and a matching physical census.
 - Session attribution, evidence capture, closure destinations and retained decision records preserve their documented evidence limits.

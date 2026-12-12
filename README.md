@@ -988,6 +988,15 @@ without the corresponding host or public evidence.
 Current project milestone: candidate `v0.4.1.0`; plugin/runtime version `0.4.1`.
 **Governed Execution and Continuity** is the v0.4.1.0 milestone.
 The [candidate release report](docs/audits/archive/v0.4.1.0-release-report.md) specifies the supported operating scope.
+The candidate strengthens the five existing control loops and adds verified
+rotation of closed history. A partial publication requires reconciliation
+before continuation. The repository evidence scanner supports larger trees
+through an explicit [bounded scan](scripts/operational-evidence.py) with
+`scan --large`. Check its exclusions before relying on the result.
+
+The repository Codex marketplace entry pins an earlier revision. It does
+not select this candidate. The plugin staging script requires an isolated
+`--host-root` and does not register a plugin with a running host.
 
 The v0.4.0.0 canonical title is **State Synthesis Substrate Engineering:
 Evolved-SSDDRFCSS**. The protected compact label is **S³E** wherever used. The

@@ -43,12 +43,9 @@ The runtime audit object, `tdqyq-audit-object`, is the evidence-bearing record f
 
 For release-affecting, multi-phase, package-boundary, provenance, or public-claim work, use the double-audit pattern:
 
-1. Produce or update the audit object with findings, owner/source, allowed
-   scope, evidence needs, and release/package/claim boundaries.
-2. Act against that audit object through implementation, rebuild, repair,
-   rejection, or handoff.
-3. Run final auditing operations to verify the object's terminal state before
-   `AUDIT_COMPLETE`.
+1. Produce or update the audit object with findings, owner/source, allowed scope, evidence needs, and release/package/claim boundaries.
+2. Act against that audit object through implementation, rebuild, repair, rejection, or handoff.
+3. Run final auditing operations to verify the object's terminal state before `AUDIT_COMPLETE`.
 
 ### Concrete per-phase execution loop
 
@@ -141,18 +138,11 @@ bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh 
 This covers committed-after-baseline, staged, unstaged, deleted, and untracked changes. Record: debug prints added, session debug-markers added (todo/fixme/xxx), dead imports added. If the helper or baseline is unavailable, state the weaker evidence type and remaining risk.
 
 5S_CHECK (run at every phase boundary):
-- Seiri / Sort: are unnecessary artifacts, scope-creep items, or debug debris
-  logged as new findings rather than silently absorbed?
-- Seiton / Set in order: does every changed artifact have a canonical
-  owner/source, place (run root / docs / tests / package / release), and
-  regeneration path for generated surfaces?
-- Seiso / Shine: are generated docs, debug prints, session markers, sidecar
-  debris, run-root debris, and package bloat removed or explicitly deferred?
-- Seiketsu / Standardize: does the AGENTS_UPDATE_DECISION (Step 12) reflect
-  whether this countermeasure belongs in template/checker/AGENTS.md/CI?
-- Shitsuke / Sustain: is there a test, checker gate, CI step, or AGENTS.md
-  rule that will prevent this class of issue from recurring?
-Record each pillar as: clean / deferred (reason) / blocked (reason).
+- Seiri / Sort: are unnecessary artifacts, scope-creep items, or debug debris logged as new findings rather than silently absorbed?
+- Seiton / Set in order: does every changed artifact have a canonical owner/source, place (run root / docs / tests / package / release), and regeneration path for generated surfaces?
+- Seiso / Shine: are generated docs, debug prints, session markers, sidecar debris, run-root debris, and package bloat removed or explicitly deferred?
+- Seiketsu / Standardize: does the AGENTS_UPDATE_DECISION (Step 12) reflect whether this countermeasure belongs in template/checker/AGENTS.md/CI?
+- Shitsuke / Sustain: is there a test, checker gate, CI step, or AGENTS.md rule that will prevent this class of issue from recurring? Record each pillar as: clean / deferred (reason) / blocked (reason).
 
 **Step 10 — Smoke B (after-state evidence).**
 Re-run or re-inspect the owner/source after all changes. Compare with Smoke A.
@@ -245,25 +235,17 @@ Update STATE.md to reflect the pause state before responding to the interruption
 Respond to the user's message. Options the agent must offer:
 
 1. **Resume** — continue from the paused step; re-read phase spec from disk.
-2. **Revise spec** — the user changes `phases/phase-N.md`; agent re-validates
-   with `validate-phase.sh` before resuming.
-3. **Skip phase** — owner decision; mark the phase as `deferred` in STATE.md
-   with reason; continue to phase N+1.
-4. **Stop** — owner requests halt; set STATE.md `Status: INTERRUPTED`; record
-   the interruption point in `## Andon log`.
+2. **Revise spec** — the user changes `phases/phase-N.md`; agent re-validates with `validate-phase.sh` before resuming.
+3. **Skip phase** — owner decision; mark the phase as `deferred` in STATE.md with reason; continue to phase N+1.
+4. **Stop** — owner requests halt; set STATE.md `Status: INTERRUPTED`; record the interruption point in `## Andon log`.
 
 Do not restart from phase 1 unless the user explicitly requests it.
 
 ### Resume contract
 
 When resuming after interruption:
-1. Re-read `<run-root>/STATE.md`, `<run-root>/phases/phase-N.md`, and
-   `<run-root>/THINKING.md` from disk.
-2. Validate the run root with
-   `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/validate-run-root.sh <run-root>`
-   and re-validate the phase spec with `validate-phase.sh`. A corrupted run
-   root is an ANDON_PROBE (class: evidence-mismatch), not something to resume
-   through.
+1. Re-read `<run-root>/STATE.md`, `<run-root>/phases/phase-N.md`, and `<run-root>/THINKING.md` from disk.
+2. Validate the run root with `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/validate-run-root.sh <run-root>` and re-validate the phase spec with `validate-phase.sh`. A corrupted run root is an ANDON_PROBE (class: evidence-mismatch), not something to resume through.
 3. Re-state where the loop is resuming from (which numbered step).
 4. Do not re-print IMPLEMENTAUDIT_PHASE_START; it was already printed.
 5. Continue from the paused step, not from Step 1.
@@ -286,21 +268,9 @@ Packet identity (required before any claim comparison): packet ID; packet versio
 
 Three claim classes, treated differently:
 
-1. **Mechanically recomputable state** — the receiver independently
-   recomputes only the CONTINUATION-CRITICAL set: repository identity,
-   branch, HEAD/tree, expected base/upstream, staged/unstaged/untracked,
-   run root and active phase, ledger state, active Andons and unresolved
-   gates, residual dispositions (#6), next authorized action. Each row is
-   marked `confirmed` / `stale` / `contradicted` / `unverifiable`. Receiver
-   re-derivation WINS; stale rows are marked superseded (packet ID + row).
-2. **Evidence references** — validated for existence and version/surface
-   binding via #4 anchors; rebound to current identities, or marked
-   `unverifiable` and carried as an open residual (#6).
-3. **Owner/specialist judgment and authorization** — PRESERVED verbatim:
-   acceptance, risk-acceptance, decisions, and authorizations are never
-   recomputed, manufactured, or reinterpreted by the receiver. Only the
-   issuing authority may amend them; mismatches are surfaced to that
-   authority, never dropped or rewritten.
+1. **Mechanically recomputable state** — the receiver independently recomputes only the CONTINUATION-CRITICAL set: repository identity, branch, HEAD/tree, expected base/upstream, staged/unstaged/untracked, run root and active phase, ledger state, active Andons and unresolved gates, residual dispositions (#6), next authorized action. Each row is marked `confirmed` / `stale` / `contradicted` / `unverifiable`. Receiver re-derivation WINS; stale rows are marked superseded (packet ID + row).
+2. **Evidence references** — validated for existence and version/surface binding via #4 anchors; rebound to current identities, or marked `unverifiable` and carried as an open residual (#6).
+3. **Owner/specialist judgment and authorization** — PRESERVED verbatim: acceptance, risk-acceptance, decisions, and authorizations are never recomputed, manufactured, or reinterpreted by the receiver. Only the issuing authority may amend them; mismatches are surfaced to that authority, never dropped or rewritten.
 
 A stale or contradicted Class-1/2 claim raises a named abnormality (`evidence-mismatch` or `misplacement`; linked rows per #5) and BLOCKS ONLY DEPENDENT EXECUTION — it must not silently normalize the packet and must not restart the entire audit. A packet with no state claims records "nothing mechanical to verify" and proceeds; a fresh same-session continuation with no packet does not trigger this gate.
 
@@ -315,41 +285,16 @@ PREBOUNDARY_PROCESS=WAIT_OR_TERMINATE_ONLY
 STANDING_CONSTRAINT_ROLE=DO_NOT_PROMOTE_WITHOUT_LIVE_STATE
 ```
 
-1. establish the unique active run root and current repository identity with
-   `claim-run.sh --current-controller`
-   (ambiguous/multiple roots => audited handoff; no root => truthful
-   intake, no fabricated recovery);
-2. immediately call `claim-run.sh --invalidate-continuity` with the real
-   boundary and event so every older receipt is stale before routing work;
-3. contain an already-running pre-boundary process by waiting or terminating
-   only. Do not start replacement work or promote its output before live-state
-   reconciliation;
-4. reread current STATE.md, ROADMAP.md, process/command state, and the
-   relevant terminal evidence from disk. Each bound live durable-state file
-   must be read in its own completed host action before the first mutation.
-   Evidence-bearing read actions must not use ';', '&&', pipelines,
-   multi-stage shell composition, or batching;
-5. classify continuity-critical instructions by lifecycle kind
-   (`one-shot-action` / `standing-constraint` / `standing-authorization` /
-   `persistent-objective` / `query-or-information-request`) and status
-   (`active` / `satisfied` / `superseded` / `revoked` / `expired` /
-   `ambiguous`);
-6. compare reconstructed context with durable live state — live state
-   wins; a summary never reopens terminal evidence or promotes a standing
-   constraint into ACTIVE work without independent live-state support;
-7. REFUSE replay of a satisfied/superseded one-shot instruction, citing
-   its terminal evidence; standing constraints and authorizations are NOT
-   consumed by boundaries — they bind until revoked/superseded/expired or
-   their declared scope ends;
-8. restore the current next authorized action from STATE.md and continue
-   from it — never restart the run because context was reconstructed;
-9. record the new epoch and Next action, mint with
-   `claim-run.sh --resume-controller`, independently run
-   `--verify-resume-receipt`, then run `--require-current-continuity`;
-10. make the verified continuity receipt, controller/epoch, exact frontier and
-    discrepancies the first substantive post-boundary message. Only then may
-    ordinary narration, new execution or effects resume. When continuity cannot
-    be established, hand off rather than speculate.
+1. establish the unique active run root and current repository identity with `claim-run.sh --current-controller` (ambiguous/multiple roots => audited handoff; no root => truthful intake, no fabricated recovery);
+2. immediately call `claim-run.sh --invalidate-continuity` with the real boundary and event so every older receipt is stale before routing work;
+3. contain an already-running pre-boundary process by waiting or terminating only. Do not start replacement work or promote its output before live-state reconciliation;
+4. reread current STATE.md, ROADMAP.md, process/command state, and the relevant terminal evidence from disk. Each bound live durable-state file must be read in its own completed host action before the first mutation. Evidence-bearing read actions must not use ';', '&&', pipelines, multi-stage shell composition, or batching;
+5. classify continuity-critical instructions by lifecycle kind (`one-shot-action` / `standing-constraint` / `standing-authorization` / `persistent-objective` / `query-or-information-request`) and status (`active` / `satisfied` / `superseded` / `revoked` / `expired` / `ambiguous`);
+6. compare reconstructed context with durable live state — live state wins; a summary never reopens terminal evidence or promotes a standing constraint into ACTIVE work without independent live-state support;
+7. REFUSE replay of a satisfied/superseded one-shot instruction, citing its terminal evidence; standing constraints and authorizations are NOT consumed by boundaries — they bind until revoked/superseded/expired or their declared scope ends;
+8. restore the current next authorized action from STATE.md and continue from it — never restart the run because context was reconstructed;
+9. record the new epoch and Next action, mint with `claim-run.sh --resume-controller`, independently run `--verify-resume-receipt`, then run `--require-current-continuity`;
+10. make the verified continuity receipt, controller/epoch, exact frontier and discrepancies the first substantive post-boundary message. Only then may ordinary narration, new execution or effects resume. When continuity cannot be established, hand off rather than speculate.
 
 At phase start and after each continuity boundary, record one canonical execution-identity row in STATE.md:
 
@@ -374,57 +319,12 @@ A command expected to outlive the host tool timeout is launched DETACHED with a 
    state changes and supervision records to `<chain-id>/chain-status.txt`;
    the command's last act is creating
    `<chain-id>/chain.done` (the completion marker).
-2. State model — exactly one terminal token per chain, recorded in
-   `chain-status.txt`: `running`, `succeeded` (exit recorded + `chain.done`
-   present), `failed` (nonzero exit recorded + `chain.done` present),
-   `aborted` (operator kill of the OWNED process tree only, recorded),
-   `terminal-state-unverified` (no completion marker — NEVER reported as
-   failed and NEVER as passed), `contaminated` (an abort or crash may have
-   affected sibling lanes; name the siblings), `infrastructure-failed`
-   (classified `transport-infrastructure` per the abnormality classes).
-3. A missing completion record is not a failure verdict: the chain is
-   `terminal-state-unverified` until origin is classified with recorded
-   evidence.
-4. Abort containment: an abort kills only the chain's OWNED process tree.
-   If containment cannot be proven, record `contaminated` on every sibling
-   that shared resources, and treat their in-flight results as
-   non-evidence.
-5. Infrastructure signatures (cross-lane simultaneous fast-fail,
-   process-init exit codes such as 0xC0000142, known outage windows) are
-   grounds to SUSPECT infrastructure, not proof: origin classification with
-   recorded evidence comes first, and producer countermeasures are
-   PROHIBITED until the run's origin is classified — a lane inside an
-   outage window may still be a genuine producer failure.
-6. Diagnostic retention before cleanup: when a launched command fails at
-   any stage — including BEFORE structured admission — available
-   diagnostics (stream tails, exit codes, partial artifacts) are
-   secret-scanned and RETAINED before any destructive cleanup runs.
-   Credential purging is satisfied by scan-then-retain-then-purge
-   ordering, never by deleting the only failure evidence.
-7. Verification-window freeze. While a chain's `verification_window` is
-   `open`, mutation of a declared surface is `AUTH_EXCEEDED`: stage the change
-   in a script or scratch path outside those surfaces and apply it only after
-   the completion marker. `state: closed` is valid only after `chain.done` and
-   records the closing tree as `closed_at`; declaration alone cannot close a
-   window. An intersecting opened-to-closed diff invalidates every verdict
-   produced by that chain; record an `evidence-mismatch` Andon, re-run, or mark
-   the verdict unverified. After closure, cite the verdict only when the closing
-   anchor equals `opened_at` or the complete `opened_at`-to-`closed_at` diff is disjoint
-   from `surfaces`. Window intersection uses complete path identities, including ignored
-   and .IMPLEMENTAUDIT/ run-root paths, when they are declared surfaces. A disjoint
-   mutation does not freeze the whole repository. At open, persist a NUL-delimited
-   `opening_identity_receipt` with its `opening_identity_sha256`; at close, persist a
-   `closing_identity_receipt` with its `closing_identity_sha256`. Each receipt binds the
-   normalized complete declared-surface population, including explicitly absent paths and directories,
-   as well as records binding each present path, type, extent, and SHA-256 digest. The checker
-   requires each receipt declaration to equal the window's declared
-   surfaces, compares those bound identity populations, and fails closed if either receipt
-   is unavailable, altered, or cannot be enumerated. Declared trailing-slash directory surfaces are explicitly included in
-   those receipts, so empty ignored or run-root directories retain identity without
-   expanding the census to unrelated directory trees.
-   Compound shell verification (`git stash`, `git checkout --`, or an
-   `&&`-chained restore) is itself a surface mutation: run the check as one
-   command and restore state in a separate, separately observed action.
+2. State model — exactly one terminal token per chain, recorded in `chain-status.txt`: `running`, `succeeded` (exit recorded + `chain.done` present), `failed` (nonzero exit recorded + `chain.done` present), `aborted` (operator kill of the OWNED process tree only, recorded), `terminal-state-unverified` (no completion marker — NEVER reported as failed and NEVER as passed), `contaminated` (an abort or crash may have affected sibling lanes; name the siblings), `infrastructure-failed` (classified `transport-infrastructure` per the abnormality classes).
+3. A missing completion record is not a failure verdict: the chain is `terminal-state-unverified` until origin is classified with recorded evidence.
+4. Abort containment: an abort kills only the chain's OWNED process tree. If containment cannot be proven, record `contaminated` on every sibling that shared resources, and treat their in-flight results as non-evidence.
+5. Infrastructure signatures (cross-lane simultaneous fast-fail, process-init exit codes such as 0xC0000142, known outage windows) are grounds to SUSPECT infrastructure, not proof: origin classification with recorded evidence comes first, and producer countermeasures are PROHIBITED until the run's origin is classified — a lane inside an outage window may still be a genuine producer failure.
+6. Diagnostic retention before cleanup: when a launched command fails at any stage — including BEFORE structured admission — available diagnostics (stream tails, exit codes, partial artifacts) are secret-scanned and RETAINED before any destructive cleanup runs. Credential purging is satisfied by scan-then-retain-then-purge ordering, never by deleting the only failure evidence.
+7. Verification-window freeze. While a chain's `verification_window` is `open`, mutation of a declared surface is `AUTH_EXCEEDED`: stage the change in a script or scratch path outside those surfaces and apply it only after the completion marker. `state: closed` is valid only after `chain.done` and records the closing tree as `closed_at`; declaration alone cannot close a window. An intersecting opened-to-closed diff invalidates every verdict produced by that chain; record an `evidence-mismatch` Andon, re-run, or mark the verdict unverified. After closure, cite the verdict only when the closing anchor equals `opened_at` or the complete `opened_at`-to-`closed_at` diff is disjoint from `surfaces`. Window intersection uses complete path identities, including ignored and .IMPLEMENTAUDIT/ run-root paths, when they are declared surfaces. A disjoint mutation does not freeze the whole repository. At open, persist a NUL-delimited `opening_identity_receipt` with its `opening_identity_sha256`; at close, persist a `closing_identity_receipt` with its `closing_identity_sha256`. Each receipt binds the normalized complete declared-surface population, including explicitly absent paths and directories, as well as records binding each present path, type, extent, and SHA-256 digest. The checker requires each receipt declaration to equal the window's declared surfaces, compares those bound identity populations, and fails closed if either receipt is unavailable, altered, or cannot be enumerated. Declared trailing-slash directory surfaces are explicitly included in those receipts, so empty ignored or run-root directories retain identity without expanding the census to unrelated directory trees. Compound shell verification (`git stash`, `git checkout --`, or an `&&`-chained restore) is itself a surface mutation: run the check as one command and restore state in a separate, separately observed action.
 8. Wait contract. `poll_budget` caps `probe: <n> | command: <command> |
    result: <state>` records; `terminal_signal` names the done/exit artifact to
    await. Overrun records `Class: hung-command | Blocker: supervision-overrun
@@ -436,11 +336,7 @@ A command expected to outlive the host tool timeout is launched DETACHED with a 
 10. Transport-ceiling comparison. Record `expected_duration`,
     `transport_timeout`, and `launch_mode: inline | detached` before launch;
     reject inline when expected duration meets or exceeds the ceiling.
-11. Kill authority. Abort only a matching `pid`, `host_boot_id`, and
-    `process_creation_time` in this chain's `process-started.json`, whose row
-    also has `lane_id` and `host_os`. Names/images/patterns, `pkill -f`,
-    `taskkill /IM`, and broad process enumeration confer no authority;
-    unresolved identity retains item 4's `contaminated` disposition.
+11. Kill authority. Abort only a matching `pid`, `host_boot_id`, and `process_creation_time` in this chain's `process-started.json`, whose row also has `lane_id` and `host_os`. Names/images/patterns, `pkill -f`, `taskkill /IM`, and broad process enumeration confer no authority; unresolved identity retains item 4's `contaminated` disposition.
 12. Checkpoint before block. Append `checkpoint: <run-root-relative-path>`
     before `wait: blocking | signal=<terminal_signal>`. #82 may formalize that
     same write as `PENDING_TERMINAL`; this clause defines only its timing.
@@ -505,72 +401,32 @@ of packaged instructions.
 Read `<run-root>/sidecars.md` before using Graphify or ActiveGraph. Graphify output is orientation evidence, not proof. ActiveGraph custody is not correctness proof. Missing, stale, or unauthorized sidecars must route to Markdown fallback and ordinary Gemba; they must not block the run.
 
 **Graphify Lean leverage rules (when present and authorized):**
-- Graphify query results cannot close acceptance criteria without live-file
-  Gemba confirmation. Use Graphify to identify candidates; use live files to prove.
-- Record the applicability decision first. All triggers must hold: unfamiliar
-  repo, majority-code, terrain-shaped question, and no one-search answer.
-- Reference-shaped questions are anti-triggers. Use `rg`, `git grep`,
-  `git ls-tree`, native Git, or direct live-file reads for data-file consumers,
-  constants/literals, embedded languages, prose censuses, and topology.
-- For a catalogue, run `validate-run-root.sh --graph-scope <catalog> <repo>
-  <path> [path...]`; record the smallest fresh scope, exact fingerprint, query,
-  failure class, and live-file follow-up. Broaden one declared parent only for
-  `miss`, `ambiguity`, or `cross-scope`. Relation-model omissions use exact
-  fallback, not repeated broadening or model invention.
-- Legacy single graphs may use `--graph-freshness`; `built_at_commit` must equal
-  `git rev-parse HEAD`. Any nonzero `stale-sidecar` forbids terrain use.
-- Keep outputs outside the repo. The scoped contract is `llm: false`; any later
-  model pass needs a positive/control cell, privacy/spend disclosure, and an
-  owner-named backend. Auto-detection and Ollama remain unauthorised.
+- Graphify query results cannot close acceptance criteria without live-file Gemba confirmation. Use Graphify to identify candidates; use live files to prove.
+- Record the applicability decision first. All triggers must hold: unfamiliar repo, majority-code, terrain-shaped question, and no one-search answer.
+- Reference-shaped questions are anti-triggers. Use `rg`, `git grep`, `git ls-tree`, native Git, or direct live-file reads for data-file consumers, constants/literals, embedded languages, prose censuses, and topology.
+- For a catalogue, run `validate-run-root.sh --graph-scope <catalog> <repo> <path> [path...]`; record the smallest fresh scope, exact fingerprint, query, failure class, and live-file follow-up. Broaden one declared parent only for `miss`, `ambiguity`, or `cross-scope`. Relation-model omissions use exact fallback, not repeated broadening or model invention.
+- Legacy single graphs may use `--graph-freshness`; `built_at_commit` must equal `git rev-parse HEAD`. Any nonzero `stale-sidecar` forbids terrain use.
+- Keep outputs outside the repo. The scoped contract is `llm: false`; any later model pass needs a positive/control cell, privacy/spend disclosure, and an owner-named backend. Auto-detection and Ollama remain unauthorised.
 - Graphify absence is not a blocker. Fall back to live-file Gemba and repo-state.sh.
 
 **TokenSave code-navigation rules (when present and authorized):**
-- Activate only for a supported code-relation question whose repeated or
-  transitive walk earns indexing/query cost. Only an operator/checker-controlled
-  adapter outside candidate authority can establish currentness; claim fields
-  alone never do. Execute its fixed supported sync/reconnect route against the
-  live checkout and compare the strict result with the claimed checkout/database
-  expectation. An absent, failed, timed-out, malformed or mismatched execution is
-  `TOKENSAVE_FRESHNESS_UNVERIFIED`, never derived-current, and routes to Gemba.
-  Record coverage and query, then verify consequential results in live source.
-- Classify results as derived, partial, stale, unsupported or unresolved. A
-  current database is not complete program truth; conflicts and extraction
-  limits route to Gemba.
-- Use `NO TOKENSAVE` for docs, policy, public projection, non-code artefacts,
-  an exact supplied file or tiny reversible work. Absence is not a blocker.
-- Authorise installation/index/config separately. A separately authorised
-  TokenSave repo-local database is the bounded exception to Graphify's
-  outside-repo storage rule; keep it untracked and non-packaged, and disclose
-  source retention, metadata calls, retention and cleanup. Do not use TokenSave
-  edit, test, session or memory tools as IMPLEMENTAUDIT authority.
+- Activate only for a supported code-relation question whose repeated or transitive walk earns indexing/query cost. Only an operator/checker-controlled adapter outside candidate authority can establish currentness; claim fields alone never do. Execute its fixed supported sync/reconnect route against the live checkout and compare the strict result with the claimed checkout/database expectation. An absent, failed, timed-out, malformed or mismatched execution is `TOKENSAVE_FRESHNESS_UNVERIFIED`, never derived-current, and routes to Gemba. Record coverage and query, then verify consequential results in live source.
+- Classify results as derived, partial, stale, unsupported or unresolved. A current database is not complete program truth; conflicts and extraction limits route to Gemba.
+- Use `NO TOKENSAVE` for docs, policy, public projection, non-code artefacts, an exact supplied file or tiny reversible work. Absence is not a blocker.
+- Authorise installation/index/config separately. A separately authorised TokenSave repo-local database is the bounded exception to Graphify's outside-repo storage rule; keep it untracked and non-packaged, and disclose source retention, metadata calls, retention and cleanup. Do not use TokenSave edit, test, session or memory tools as IMPLEMENTAUDIT authority.
 
 **ActiveGraph checkpoint assistance and optional mirror:**
-- The run root remains the sole authority for lifecycle facts. ActiveGraph's
-  evidenced use is authorized `fork` / `diff` resume-from-checkpoint.
-- A `<run-root>/custody.db` or `<run-root>/custody-trace.jsonl` store may be a
-  separately authorized non-authoritative mirror; it is never a tracked path.
-- `replay` does not reconstruct the tested custody use case from custom event
-  names. Historical backfill, when separately authorized, stays labeled with
-  `source`, `backfilled_at`, `original_event_time`, and `evidence_boundary`.
-- Recorded state, lineage, structural difference, declared subprocess isolation,
-  promotion, snapshot integrity or idle state proves only that local property.
-  External effect, completeness, semantic correctness, independence, owner
-  authority, host security, engineering closure and distributed correctness need
-  independent evidence at that owner. With no durable causal/counterfactual need,
-  use no ActiveGraph.
+- The run root remains the sole authority for lifecycle facts. ActiveGraph's evidenced use is authorized `fork` / `diff` resume-from-checkpoint.
+- A `<run-root>/custody.db` or `<run-root>/custody-trace.jsonl` store may be a separately authorized non-authoritative mirror; it is never a tracked path.
+- `replay` does not reconstruct the tested custody use case from custom event names. Historical backfill, when separately authorized, stays labeled with `source`, `backfilled_at`, `original_event_time`, and `evidence_boundary`.
+- Recorded state, lineage, structural difference, declared subprocess isolation, promotion, snapshot integrity or idle state proves only that local property. External effect, completeness, semantic correctness, independence, owner authority, host security, engineering closure and distributed correctness need independent evidence at that owner. With no durable causal/counterfactual need, use no ActiveGraph.
 
 **ActiveGraph mirror rules (when authorized):**
-- Mirroring Lean gate passages is optional. Compatibility event names in
-  `references/lean-operating-discipline.md` are IMPLEMENTAUDIT-defined custom
-  events, not a required or complete catalogue and not proven upstream built-ins.
-- ActiveGraph custody cannot close correctness criteria without independent
-  Smoke B / final audit evidence. Custody proves a gate was passed, not that
-  the output is correct.
-- Custody stores are written to `.IMPLEMENTAUDIT/` (gitignored) or an authorized
-  temp path. Never commit, push, or package sidecar stores, event logs, or exports.
+- Mirroring Lean gate passages is optional. Compatibility event names in `references/lean-operating-discipline.md` are IMPLEMENTAUDIT-defined custom events, not a required or complete catalogue and not proven upstream built-ins.
+- ActiveGraph custody cannot close correctness criteria without independent Smoke B / final audit evidence. Custody proves a gate was passed, not that the output is correct.
+- Custody stores are written to `.IMPLEMENTAUDIT/` (gitignored) or an authorized temp path. Never commit, push, or package sidecar stores, event logs, or exports.
 - Derive Capability Ledger entries from readback evidence only. Keep entries narrow.
-- ActiveGraph absence is not a blocker. Markdown ledger and final report remain
-  first-class fallback.
+- ActiveGraph absence is not a blocker. Markdown ledger and final report remain first-class fallback.
 
 At each phase boundary, print `CONTINUITY_DECISION` only when a non-obvious, future-useful learning is found. Durable repo-local rules belong in `AGENTS.md` only when stable and repo-specific. Memory/continuity writeback is read-only until warranted, evidence-bound, and safe; never write secrets, raw logs, private diagnostics, transient dirty state, or unsupported claims.
 
@@ -588,19 +444,12 @@ Trigger (any of):
 
 Chain (in order — do not skip steps):
 
-1. **Andon signal**: print `Andon:` block with status, blocker, failing check,
-   owner/source, and next concrete action.
+1. **Andon signal**: print `Andon:` block with status, blocker, failing check, owner/source, and next concrete action.
 2. **ANDON_PROBE**: enter the Andon escalation protocol (see below).
-3. **Hansei** (after any probe, escalation, substitution, regression, or
-   evidence mismatch): record gap, cause, countermeasure, and follow-up
-   evidence.
-4. **5 Whys** (when cause is non-obvious): drill symptom → systemic cause →
-   countermeasure at the cause level, not the symptom.
+3. **Hansei** (after any probe, escalation, substitution, regression, or evidence mismatch): record gap, cause, countermeasure, and follow-up evidence.
+4. **5 Whys** (when cause is non-obvious): drill symptom → systemic cause → countermeasure at the cause level, not the symptom.
 5. **Countermeasure**: implement the smallest safe fix at the root cause.
-6. **Kaizen standardization decision**: ask — does this countermeasure belong
-   in a template, checker, AGENTS.md rule, or CI gate? Record in the
-   Lesson-lift routing record (below), which satisfies the recording
-   duties of AGENTS_UPDATE_DECISION and CONTINUITY_DECISION.
+6. **Kaizen standardization decision**: ask — does this countermeasure belong in a template, checker, AGENTS.md rule, or CI gate? Record in the Lesson-lift routing record (below), which satisfies the recording duties of AGENTS_UPDATE_DECISION and CONTINUITY_DECISION.
 
 **Lesson-lift routing record.** A lift decision is REQUIRED only when at
 least one qualifying trigger holds: same-or-neighboring recurrence; direct
@@ -638,10 +487,8 @@ or a #9-style evaluation).
 
 JIDOKA notes for phase transcripts:
 - Log the trigger type explicitly: `JIDOKA trigger: <type>`.
-- Do not resume execution after a stop until the countermeasure is applied and
-  re-run evidence confirms correction.
-- Substituting a command or accepting a weaker evidence type is itself a
-  JIDOKA trigger; record it as an Andon before using the substitute.
+- Do not resume execution after a stop until the countermeasure is applied and re-run evidence confirms correction.
+- Substituting a command or accepting a weaker evidence type is itself a JIDOKA trigger; record it as an Andon before using the substitute.
 
 ## Andon escalation protocol (Jidoka)
 
@@ -683,58 +530,13 @@ After the correction's deciding check passes, the governor returns to that owner
 The same return rule applies after probe and escalation. Step 8 or Step 11 is eligible only when every preceding applicable phase obligation is satisfied. For example, correcting Smoke A cannot skip unperformed implementation or mandatory commands. Revalidate affected/dependent evidence after changed currentness or source; preserve disjoint valid evidence. A successful child, local check or phase never substitutes for final audit or closure.
 
 Steps:
-1. Print `ANDON_PROBE` with: phase number; the abnormality; the failing
-   criterion, command, or artifact; observed output and smallest reproducible
-   step; owner/source; containment decision; a 5 Whys root-cause drill
-   proportional to the issue; Hansei (gap, cause, countermeasure, follow-up
-   evidence, governing-rule suspicion — suspected / rejected with recorded
-   reason); the countermeasure selected; and the rerun evidence required.
-2. Append a classed row to `<run-root>/STATE.md` under `## Andon log`:
-   `#`, occurrence id (`Occ` — rows born from the same occurrence share
-   one short id; one class per row, one or more linked rows per
-   occurrence), phase, abnormality class (exactly one official class from
-   the transcript contract: failed-criterion, regression, hung-command,
-   substituted-command, owner-unclear, generated-artifact-mismatch,
-   stale-sidecar, policy-conflict, impossible-criterion, evidence-mismatch,
-   transport-infrastructure, misplacement, false-closure),
-   abnormality, countermeasure selected, rerun evidence required, outcome
-   (`open (rerun pending)` until the rerun lands). Rerun evidence, when it
-   lands, records its Anchor (full 40-hex commit SHA at capture) like any
-   other evidence row.
-   `environment-quirk` is a `Blocker:` discriminator under the existing
-   `transport-infrastructure` class, never a new class or column. `Workaround:`
-   is optional on an ordinary row, but the second distinct linked occurrence
-   of the same normalized environment-error signature requires either a
-   `Workaround:` or a reasoned `Not memoized:` disposition. A workaround also
-   produces exactly one machine-local `.IMPLEMENTAUDIT/host-notes.md` row at
-   the repository-family root derived from Git's common directory, shared by
-   linked sibling worktrees; a reasoned refusal produces none.
-   `supervision-overrun` and `resource-exhausted` are `Blocker:` discriminators,
-   never `Class:` tokens; use `hung-command` and `transport-infrastructure`,
-   respectively.
-   Every prospective blocker row carries `blocked_scope:` (the exact lane or
-   capability) and `unblocked_work:` (what can still proceed). If
-   `unblocked_work: none`, add a nonempty `justification:`. A claim that a
-   capability is absent or a resource exhausted also carries
-   `negative-capability: true`, comma-separated `probe_methods:` naming at
-   least two structurally different probes, `probe_evidence:` with one
-   semicolon-separated `method::method-class=>evidence` entry for each method,
-   and a nonempty `falsification_attempted:`. Method identity is compared
-   case-insensitively; method classes and evidence values must also be
-   distinct. Repeating or merely renaming one probe does not increase the
-   evidence class. Re-audit on a change signal or declared interval and
-   record recurrence in one occurrence row, never as a fixed three-turn ritual.
+1. Print `ANDON_PROBE` with: phase number; the abnormality; the failing criterion, command, or artifact; observed output and smallest reproducible step; owner/source; containment decision; a 5 Whys root-cause drill proportional to the issue; Hansei (gap, cause, countermeasure, follow-up evidence, governing-rule suspicion — suspected / rejected with recorded reason); the countermeasure selected; and the rerun evidence required.
+2. Append a classed row to `<run-root>/STATE.md` under `## Andon log`: `#`, occurrence id (`Occ` — rows born from the same occurrence share one short id; one class per row, one or more linked rows per occurrence), phase, abnormality class (exactly one official class from the transcript contract: failed-criterion, regression, hung-command, substituted-command, owner-unclear, generated-artifact-mismatch, stale-sidecar, policy-conflict, impossible-criterion, evidence-mismatch, transport-infrastructure, misplacement, false-closure), abnormality, countermeasure selected, rerun evidence required, outcome (`open (rerun pending)` until the rerun lands). Rerun evidence, when it lands, records its Anchor (full 40-hex commit SHA at capture) like any other evidence row. `environment-quirk` is a `Blocker:` discriminator under the existing `transport-infrastructure` class, never a new class or column. `Workaround:` is optional on an ordinary row, but the second distinct linked occurrence of the same normalized environment-error signature requires either a `Workaround:` or a reasoned `Not memoized:` disposition. A workaround also produces exactly one machine-local `.IMPLEMENTAUDIT/host-notes.md` row at the repository-family root derived from Git's common directory, shared by linked sibling worktrees; a reasoned refusal produces none. `supervision-overrun` and `resource-exhausted` are `Blocker:` discriminators, never `Class:` tokens; use `hung-command` and `transport-infrastructure`, respectively. Every prospective blocker row carries `blocked_scope:` (the exact lane or capability) and `unblocked_work:` (what can still proceed). If `unblocked_work: none`, add a nonempty `justification:`. A claim that a capability is absent or a resource exhausted also carries `negative-capability: true`, comma-separated `probe_methods:` naming at least two structurally different probes, `probe_evidence:` with one semicolon-separated `method::method-class=>evidence` entry for each method, and a nonempty `falsification_attempted:`. Method identity is compared case-insensitively; method classes and evidence values must also be distinct. Repeating or merely renaming one probe does not increase the evidence class. Re-audit on a change signal or declared interval and record recurrence in one occurrence row, never as a fixed three-turn ritual.
 3. Inspect the owner/source file directly (Gemba). Do not infer from summaries.
-4. Apply the smallest safe countermeasure that follows from the probe,
-   targeting only the failing criterion. A fix may not be attempted merely
-   because a symptom is visible; the fix must follow from the probe.
+4. Apply the smallest safe countermeasure that follows from the probe, targeting only the failing criterion. A fix may not be attempted merely because a symptom is visible; the fix must follow from the probe.
 5. Re-run the failing mandatory command and evaluate the criterion again.
-6. If the criterion now passes, return through the interrupted control above.
-   Within a phase, resume at Step 8 (evaluate acceptance criteria) only if its
-   prerequisites are already satisfied; otherwise resume the earliest unfinished
-   or invalidated step. Do not restart unaffected completed work.
-7. If the countermeasure fails or the same-class abnormality recurs,
-   escalate to ANDON_ESCALATE.
+6. If the criterion now passes, return through the interrupted control above. Within a phase, resume at Step 8 (evaluate acceptance criteria) only if its prerequisites are already satisfied; otherwise resume the earliest unfinished or invalidated step. Do not restart unaffected completed work.
+7. If the countermeasure fails or the same-class abnormality recurs, escalate to ANDON_ESCALATE.
 
 ### ANDON_ESCALATE
 
@@ -743,14 +545,7 @@ the root cause remains unclear, the fix would expand scope, or the
 owner/source is disputed.
 
 Steps:
-1. Print `ANDON_ESCALATE` with: phase number, failing criterion, prior
-   ANDON_PROBE history, why the first countermeasure failed, and a revised or
-   deeper 5 Whys. Ask explicitly: is the check testing the evidence
-   property (structural / behavioral / provenance) the claim actually
-   needs? A validator that PASSES while exercising a weaker property than
-   the claim requires is itself suspect. Before claiming a same-class
-   recurrence, cite the prior same-class `## Andon log` rows by `#`; a
-   recurrence claim without a cited same-class row is invalid.
+1. Print `ANDON_ESCALATE` with: phase number, failing criterion, prior ANDON_PROBE history, why the first countermeasure failed, and a revised or deeper 5 Whys. Ask explicitly: is the check testing the evidence property (structural / behavioral / provenance) the claim actually needs? A validator that PASSES while exercising a weaker property than the claim requires is itself suspect. Before claiming a same-class recurrence, cite the prior same-class `## Andon log` rows by `#`; a recurrence claim without a cited same-class row is invalid.
 2. Record `New evidence:` and/or `Changed approach:` for this escalation. If
    neither can be truthfully filled, do not escalate — evaluate the
    ANDON_HANDOFF conditions instead. Append the escalation as a new classed
@@ -783,26 +578,15 @@ Steps:
    `escalate-to-convergence-mode (<shared invariant>)`. This is the existing
    second-order judgment with a mechanical firing condition. It caps nothing
    and forbids no further repair.
-3. Choose and record one path: split the phase, reframe the criterion,
-   rollback, request an owner decision, or write a bounded fix-spec
-   `<run-root>/phases/phase-N.fix.md`:
+3. Choose and record one path: split the phase, reframe the criterion, rollback, request an owner decision, or write a bounded fix-spec `<run-root>/phases/phase-N.fix.md`:
    - Target only the failing criterion; do not expand scope.
-   - Forbidden: adding new features, restructuring unrelated code, or changing
-     passing criteria.
-   - The fix spec must end with the original `IMPLEMENTAUDIT_PHASE_VERIFY`
-     gate from phase-N.md (same criteria, same commands).
-4. Execute the chosen path inline (read fix specs from disk, do not rely on
-   chat context).
+   - Forbidden: adding new features, restructuring unrelated code, or changing passing criteria.
+   - The fix spec must end with the original `IMPLEMENTAUDIT_PHASE_VERIFY` gate from phase-N.md (same criteria, same commands).
+4. Execute the chosen path inline (read fix specs from disk, do not rely on chat context).
 5. Re-run the original mandatory commands from phase-N.md.
 6. Re-evaluate all acceptance criteria (including the one that was failing).
-7. If all criteria now pass, return through the interrupted control above.
-   Within a phase, Step 11 (print IMPLEMENTAUDIT_PHASE_VERIFY) requires every
-   earlier applicable step, including cleanliness and Smoke B, to be satisfied.
-   Update the `## Andon log` row outcome to `resolved` for this abnormality;
-   do not infer whole-object closure from that row.
-8. If closure is still blocked, escalate again only with new evidence or a
-   materially different countermeasure. Repetition without new evidence or
-   progress is itself an abnormality: evaluate the ANDON_HANDOFF conditions.
+7. If all criteria now pass, return through the interrupted control above. Within a phase, Step 11 (print IMPLEMENTAUDIT_PHASE_VERIFY) requires every earlier applicable step, including cleanliness and Smoke B, to be satisfied. Update the `## Andon log` row outcome to `resolved` for this abnormality; do not infer whole-object closure from that row.
+8. If closure is still blocked, escalate again only with new evidence or a materially different countermeasure. Repetition without new evidence or progress is itself an abnormality: evaluate the ANDON_HANDOFF conditions.
 
 ### ANDON_HANDOFF
 
@@ -812,16 +596,10 @@ tool or access, or no bounded countermeasure remains. It is not "third try
 failed"; a try count alone never triggers handoff.
 
 Steps:
-1. Print `ANDON_HANDOFF` with: phase number, failing criterion, full probe and
-   escalation history (attempts and results), the blocking condition from the
-   trigger list above, remaining blocker, and smallest next concrete action
-   for a human owner.
-2. Set `<run-root>/STATE.md` `Status: BLOCKED` and append the closing
-   `## Andon log` row with outcome `blocked (handoff condition)`.
+1. Print `ANDON_HANDOFF` with: phase number, failing criterion, full probe and escalation history (attempts and results), the blocking condition from the trigger list above, remaining blocker, and smallest next concrete action for a human owner.
+2. Set `<run-root>/STATE.md` `Status: BLOCKED` and append the closing `## Andon log` row with outcome `blocked (handoff condition)`.
 3. Print `IMPLEMENTAUDIT_PHASE_DONE` with `Status: blocked`.
-4. Do not execute phases that depend on the blocked surface. Independent
-   in-scope phases may continue when safe; the run then ends in an audited
-   handoff (`AUDIT_HANDOFF`), not completion.
+4. Do not execute phases that depend on the blocked surface. Independent in-scope phases may continue when safe; the run then ends in an audited handoff (`AUDIT_HANDOFF`), not completion.
 5. Do not print `IMPLEMENTAUDIT_RUN_COMPLETE` after `ANDON_HANDOFF`.
 
 The phase remains `blocked` until the owner resolves the underlying cause and restarts the phase.
@@ -833,14 +611,7 @@ Execute after the last phase completes. The final audit loops in audit-fix round
 ### AUDIT_START
 
 Print `AUDIT_START` with:
-- Skill version: run
-  `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}/scripts/detect-env.sh" --package-version "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"`.
-  The deterministic helper resolves `IMPLEMENTAUDIT_PACKAGE.json` in the
-  standalone projection, the canonical plugin root, or
-  `package/implementaudit-package.json` in a source checkout. Contradictory or
-  malformed identities stop the gate; an unavailable identity or JSON-capable
-  interpreter yields `unknown` — never guess. This makes every transcript
-  attributable to the package payload that produced it
+- Skill version: run `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}/scripts/detect-env.sh" --package-version "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"`. The deterministic helper resolves `IMPLEMENTAUDIT_PACKAGE.json` in the standalone projection, the canonical plugin root, or `package/implementaudit-package.json` in a source checkout. Contradictory or malformed identities stop the gate; an unavailable identity or JSON-capable interpreter yields `unknown` — never guess. This makes every transcript attributable to the package payload that produced it
 - Round number (1-based)
 - Criteria count: total acceptance criteria being re-verified across all phases
 - Command list: deduplicated mandatory commands to re-run
@@ -893,11 +664,8 @@ AUDIT_WARNING: trust-prior > 30% — consider re-running flagged commands
 
 If any gap is found (missing phase, missing deliverable, failing command, or failing criterion):
 
-1. Print `AUDIT_GAPS` with: each gap, severity (blocking / non-blocking),
-   and proposed fix.
-2. Write `<run-root>/phases/audit-fix-<round>.md` with a phase spec targeting
-   only the blocking gaps. Forbidden: expanding scope, adding features, or
-   changing non-failing criteria.
+1. Print `AUDIT_GAPS` with: each gap, severity (blocking / non-blocking), and proposed fix.
+2. Write `<run-root>/phases/audit-fix-<round>.md` with a phase spec targeting only the blocking gaps. Forbidden: expanding scope, adding features, or changing non-failing criteria.
 3. Execute the audit-fix spec inline.
 4. Return to AUDIT_START for round N+1.
 
@@ -907,13 +675,9 @@ There is no arbitrary round cap. Print `AUDIT_HANDOFF` instead of `AUDIT_COMPLET
 
 Three representations, never merged:
 
-1. **Occurrence-resolution state** (per underlying case), recorded in
-   STATE.md: `unresolved` / `partially-resolved` / `resolved`.
+1. **Occurrence-resolution state** (per underlying case), recorded in STATE.md: `unresolved` / `partially-resolved` / `resolved`.
 2. **Audit-completion state**: the existing marker machinery, unchanged.
-3. **Per-residual disposition** — one STATE.md row per residual:
-   `unresolved` / `deferred` / `transferred` / `owner-assigned` /
-   `risk-accepted` / `validated-resolved`. Dispositions are assigned by
-   owner or policy, never automated.
+3. **Per-residual disposition** — one STATE.md row per residual: `unresolved` / `deferred` / `transferred` / `owner-assigned` / `risk-accepted` / `validated-resolved`. Dispositions are assigned by owner or policy, never automated.
 
 Write a decision to leave work for later, another executor, or another scope at the moment it is made by appending one canonical row to `<run-root>/deferrals.jsonl`:
 
@@ -1004,29 +768,17 @@ bash <skill-dir>/scripts/check-closure-surface.sh <closure-record> --state-file 
 Repeat `--superseded-plan` and `--plan-cycle-record` once per applicable file. Omit either repeated option only when the run has no such plan. Always supply `--steer-dir <run-root>` for a run-root-backed final audit. Recording these inputs in STATE without passing them to the command is incomplete evidence.
 
 Print `AUDIT_COMPLETE` only when:
-- Every phase in ROADMAP.md has `IMPLEMENTAUDIT_PHASE_DONE` with status done or
-  explicitly deferred with owner decision
+- Every phase in ROADMAP.md has `IMPLEMENTAUDIT_PHASE_DONE` with status done or explicitly deferred with owner decision
 - Every deliverable exists and is non-empty
 - No blocking gaps remain
 - Coverage math printed
-- Every consequential residual carries a non-`unresolved` disposition
-  (`transferred` names the receiving owner; `risk-accepted` cites the
-  policy), and completion language claims AUDIT-COMPLETION ONLY — a
-  full-resolution claim while any consequential residual is `unresolved`
-  is false-closure
-- Every closure claim is indexed to the SUCCESS SURFACE that establishes
-  it (see the closure-claims table below), and closes only with evidence
-  from that surface — evidence from a lower layer is never promoted into a
-  higher-surface claim
+- Every consequential residual carries a non-`unresolved` disposition (`transferred` names the receiving owner; `risk-accepted` cites the policy), and completion language claims AUDIT-COMPLETION ONLY — a full-resolution claim while any consequential residual is `unresolved` is false-closure
+- Every closure claim is indexed to the SUCCESS SURFACE that establishes it (see the closure-claims table below), and closes only with evidence from that surface — evidence from a lower layer is never promoted into a higher-surface claim
 - The start and VERIFY anchors are recaptured. Drift carries exactly one
   hash-bound evidence row per claim: either `reanchor-finding: ... |
   disposition: reanchored` or a consequential `residual: ... | disposition:
   SUPERSEDED_BY_CONCURRENT_MUTATION`; it never closes as `unchanged`.
-- Terminal qualification records `equivalent_config_attempts: N_total/N_passing`.
-  More than one equivalent-configuration draw without an adequate predeclared
-  `stochasticity_budget: N` is `PROVISIONAL`. A numeric budget names its start
-  SHA and a tracked declaration file; the exact budget line must already exist
-  in that file at `AUDIT_START_ANCHOR`. An ordinary `1/1` is `QUALIFIED`.
+- Terminal qualification records `equivalent_config_attempts: N_total/N_passing`. More than one equivalent-configuration draw without an adequate predeclared `stochasticity_budget: N` is `PROVISIONAL`. A numeric budget names its start SHA and a tracked declaration file; the exact budget line must already exist in that file at `AUDIT_START_ANCHOR`. An ordinary `1/1` is `QUALIFIED`.
 
 Then print `IMPLEMENTAUDIT_RUN_COMPLETE`.
 
@@ -1035,23 +787,11 @@ closure claim beyond source, record one row per claim:
 
 | Claim ID | Target occurrence/version (#4) | Required success surface | Evidence property (#3) | Evidence IDs | Verification status | Residual disposition ref (#6) | Explicit non-claims |
 
-- **Required success surface** is one of: source / generated artifact /
-  package / installed payload / running local service / deployed service /
-  API / browser or user-visible behavior / publication.
-- **Verification status** = `verified` / `failed` / `unverified` /
-  `not-applicable` — the state of THIS claim's evidence only. Residual
-  disposition (#6) is referenced, never merged into verification status.
-- A claim closes only with evidence FROM the surface that establishes it;
-  a lower layer never substitutes for a higher-surface claim. If an
-  authorized required surface cannot be inspected, record a truthful
-  `unverified` / deferred / handoff disposition (#6) — never a fabricated
-  lower-surface substitute.
-- Inspection applies ONLY to surfaces the run is authorized to reach.
-  Absent authorization routes truthfully to `unverified` / deferred; it
-  must NEVER trigger an unauthorized network or deployment check.
-- Source-only / docs-only / library-only work records a single
-  source-surface row and adds no further steps. This is a closure gate
-  (successive inspection), not defect prevention.
+- **Required success surface** is one of: source / generated artifact / package / installed payload / running local service / deployed service / API / browser or user-visible behavior / publication.
+- **Verification status** = `verified` / `failed` / `unverified` / `not-applicable` — the state of THIS claim's evidence only. Residual disposition (#6) is referenced, never merged into verification status.
+- A claim closes only with evidence FROM the surface that establishes it; a lower layer never substitutes for a higher-surface claim. If an authorized required surface cannot be inspected, record a truthful `unverified` / deferred / handoff disposition (#6) — never a fabricated lower-surface substitute.
+- Inspection applies ONLY to surfaces the run is authorized to reach. Absent authorization routes truthfully to `unverified` / deferred; it must NEVER trigger an unauthorized network or deployment check.
+- Source-only / docs-only / library-only work records a single source-surface row and adds no further steps. This is a closure gate (successive inspection), not defect prevention.
 - New verified API, user-visible, or publication rows declare
   `external-kind: observation|mutation`. A mutation links one
   `external-mutation-record` whose Python, Bash, or PowerShell runner records
@@ -1076,17 +816,12 @@ closure claim beyond source, record one row per claim:
   the original checked edit-loop and ordinary paths. A record without a block
   retains its reported-exit ceiling and needs separate receiving of the
   authentic operation/result; it does not require a new universal wrapper.
-- The fenced block under `## Suggested Commit Message When No Commit Authorized`
-  is a claim carrier. A digit or verdict token (`pass`, `fail`, `fixed`,
-  `verified`, `closed`, `refuted`, or `machine-checked`) in that block requires
-  exactly one in-block `Evidence anchor: claim:<Claim-ID>` resolving to a
-  verified claim row with a checkable evidence surface.
+- The fenced block under `## Suggested Commit Message When No Commit Authorized` is a claim carrier. A digit or verdict token (`pass`, `fail`, `fixed`, `verified`, `closed`, `refuted`, or `machine-checked`) in that block requires exactly one in-block `Evidence anchor: claim:<Claim-ID>` resolving to a verified claim row with a checkable evidence surface.
 
 ### AUDIT_HANDOFF
 
 Print `AUDIT_HANDOFF` (instead of `AUDIT_COMPLETE`) when:
-- A blocking gap meets an ANDON_HANDOFF condition or audit-fix rounds stop
-  making progress with no bounded countermeasure remaining, or
+- A blocking gap meets an ANDON_HANDOFF condition or audit-fix rounds stop making progress with no bounded countermeasure remaining, or
 - An unresolved ANDON_HANDOFF prevents a phase from closing, or
 - The owner requests handoff before completion
 
@@ -1113,9 +848,6 @@ The result validates the supplied record disposition only: authority NONE, effec
 ### Ordering rules
 
 - `AUDIT_COMPLETE` must precede `IMPLEMENTAUDIT_RUN_COMPLETE`.
-- `AUDIT_COMPLETE` means verified terminal closure, not merely a completed
-  audit operation.
-- `IMPLEMENTAUDIT_RUN_COMPLETE` appears only when every in-scope ledger item
-  is terminally closed.
-- Do not print `IMPLEMENTAUDIT_RUN_COMPLETE` if `ANDON_HANDOFF` or
-  `AUDIT_HANDOFF` appeared in the transcript.
+- `AUDIT_COMPLETE` means verified terminal closure, not merely a completed audit operation.
+- `IMPLEMENTAUDIT_RUN_COMPLETE` appears only when every in-scope ledger item is terminally closed.
+- Do not print `IMPLEMENTAUDIT_RUN_COMPLETE` if `ANDON_HANDOFF` or `AUDIT_HANDOFF` appeared in the transcript.

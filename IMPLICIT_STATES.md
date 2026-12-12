@@ -2342,3 +2342,26 @@ successful release response. A deadline refusal can follow a landed terminal
 record, so inspect the actual retained state before any further authorized work.
 Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
+
+## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+The phase author records the producer, capture and population. validate-phase.sh
+requires the declared direct capture or first joined tee and consistent counts.
+A parser pass does not attest to execution. Preserve primary streams and exit
+status. At closure, check-closure-surface.sh withholds terminal use while the
+producer is active, even with matching stat samples. Receive completed evidence
+again if the observation changes. See tests/lossless-evidence-capture.test.sh
+and tests/closure-surface-contract.test.sh.
+
+An interruption creates a non-verdict. scripts/check-cold-review-contract.sh
+joins each successor attempt to the same occurrence, origin and provisional
+findings. validate-run-root.sh requires the reported substitution pair on the
+matching self-report incident. Claims remain unbound until separately verified.
+A later attempt cannot erase the earlier evidence. See tests/cold-review-contract.test.sh
+and tests/run-root-validation.test.sh. These checks establish declared record
+consistency only. They cannot prove an unobserved model or reviewer action.
+
+The portable scanner owns the acquisition profile. Inspection of a frozen
+snapshot checks bounds and the file set again but cannot confer freshness
+or authority. Preserve degraded, excluded and unreadable observations. See
+scripts/operational-evidence.py and fixtures/operational-evidence/portable-regressions.py.
