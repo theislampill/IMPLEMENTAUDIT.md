@@ -9,6 +9,10 @@ else printf 'canonical-state-rotation.test: Python is required\n' >&2; exit 1; f
 dg18_test_output="$(mktemp -d)"
 trap 'rm -rf "$dg18_test_output"' EXIT
 bash scripts/check-canonical-state-rotation.sh
+# Exercise the deadline-sensitive terminal composition before the longer banks.
+if "${py[@]}" -c 'import sys; raise SystemExit(0 if sys.platform == "linux" else 1)'; then
+  "${py[@]}" fixtures/canonical-state-rotation/dg18_claim_discharge_test.py --repo-root "$root" --evidence-directory "$dg18_test_output/public-terminal"
+fi
 "${py[@]}" tests/canonical_source_custody.py
 "${py[@]}" tests/shell_companion_source_custody.py
 "${py[@]}" fixtures/canonical-state-rotation/pending_state_loader_test.py
@@ -78,7 +82,6 @@ if "${py[@]}" -c 'import sys; raise SystemExit(0 if sys.platform == "linux" else
   "${py[@]}" fixtures/canonical-state-rotation/dg18_archive_ref_batch_test.py --repo-root "$root" --evidence-directory "$dg18_test_output/archive-ref-batch"
   "${py[@]}" fixtures/canonical-state-rotation/dg18_health_rotation_bridge_test.py --repo-root "$root" --evidence-directory "$dg18_test_output/health-rotation-positive" BridgeComposition.test_actual_native_health_rotation_and_receiving_bridge
   "${py[@]}" fixtures/canonical-state-rotation/dg18_health_rotation_bridge_test.py --repo-root "$root" --evidence-directory "$dg18_test_output/health-rotation-recovery" BridgeComposition.test_native_pointer_interruption_recovers_without_replaying_spent_window
-  "${py[@]}" fixtures/canonical-state-rotation/dg18_claim_discharge_test.py --repo-root "$root" --evidence-directory "$dg18_test_output/public-terminal"
 else
   printf 'canonical-state-rotation.test: Linux companion/current-read/bridge/terminal controls not run on this platform; no qualification inferred\n'
 fi

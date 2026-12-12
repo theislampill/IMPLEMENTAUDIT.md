@@ -136,7 +136,6 @@ class ArchiveQualification(unittest.TestCase):
         self.assertFalse((subject['run'] / 'state-generations').exists())
         self.assertEqual(before, git(subject['repo'], 'for-each-ref', '--format=%(refname) %(objectname)'))
 
-    @unittest.skipUnless(os.name == "nt", "Windows archive read scope")
     def test_single_member_pass_is_bracketed_and_fresh(self):
         subject = self.subject()
         prepared = prepare(subject)
@@ -175,7 +174,6 @@ class ArchiveQualification(unittest.TestCase):
             M.verify_canonical_archive(*args)
         self.assertEqual(git(repo, "rev-parse", ref).decode().strip(), prepared["archive_manifest_oid"])
 
-    @unittest.skipUnless(os.name == "nt", "Windows archive read scope")
     def test_member_digest_checked_on_consumed_bytes(self):
         subject = self.subject()
         prepared = prepare(subject)

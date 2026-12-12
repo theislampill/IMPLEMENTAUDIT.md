@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+BRACKET_PROFILE = 'dg18-bracket-v1'
 DISCHARGE_PROFILE = 'dg18-discharge-v1'
 WINDOW_V2_PROFILE = 'dg18-window-v2-projection-v1'
 LIFECYCLE_PROFILE = 'dg18-lifecycle-v1'
@@ -2814,7 +2815,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -2926,6 +2927,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        bracket = retained_profiles.pop(BRACKET_PROFILE)
+        self.assertIn(bracket, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(bracket))
         discharge = retained_profiles.pop(DISCHARGE_PROFILE)
         self.assertIn(discharge, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(discharge))
@@ -3032,7 +3036,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[DISCHARGE_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[BRACKET_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)

@@ -68,8 +68,8 @@ _WINDOWS = _CUSTODY if os.name == "nt" else None
 
 # The controller's existing source identity transitively binds this new owner.
 # Rebind both reviewed files together; missing, aliased or changed bytes fail closed.
-_HOT_PROJECTION_MODULE_SHA256 = '1529b7fee35672cc306c51af0b45214314d4d0cfb3202b9ced8943162fffcbcd'
-_HOT_PROJECTION_MODULE_BYTES = 154422
+_HOT_PROJECTION_MODULE_SHA256 = '9e84a61f71f3fb2159009e5c338975018184b7e09278fcd039a383ecaee2448d'
+_HOT_PROJECTION_MODULE_BYTES = 154496
 def _load_hot_projection_module():
     import types
     _path = str(Path(__file__).absolute().with_name('canonical_hot_projection.py'))
@@ -2025,8 +2025,7 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
         if key in seen:
             raise RotationError('duplicate archive member')
         seen.add(key)
-        if _WINDOWS is None:
-            _archive_member(repo, entry)
+        _hex(entry['blob_oid'], 40, 'archive blob')
     anchors = {f'{ARCHIVE_PREFIX}/{controller}/objects/{entry["blob_oid"]}': entry['blob_oid'] for entry in entries}
     if _refs(repo, anchors) != anchors:
         raise RotationError('archive member identity or retention anchor mismatch')
@@ -2103,9 +2102,9 @@ def _verify_archive_one(repo: Path, controller: str, archive_ref: str,
             raise RotationError('archive artifact metadata differs from complete source')
         if row['role'] != 'CONTINUITY_RECEIPT':
             safe_relative(row['source_path'], SOURCE_EXCLUSIONS)
-    # Windows brackets the exact checked bytes used for reconstruction.
+    # Bracket the exact checked bytes used for reconstruction.
     # No Git process or raw member cache crosses observations.
-    if _WINDOWS is not None and _refs(repo, anchors) != anchors:
+    if _refs(repo, anchors) != anchors:
         raise RotationError('archive member identity or retention anchor mismatch')
     if _ref(repo, archive_ref) != oid:
         raise RotationError('archive ref changed during verification')

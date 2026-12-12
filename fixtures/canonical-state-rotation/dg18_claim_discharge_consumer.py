@@ -106,8 +106,9 @@ def prepare_d_observations(packet, owner, context, source, pending, bridge, *, r
     original_loader = source._np_module
     def observed_actual_module(pin, basename, custody=None):
         # Collect only unreachable prior invocation cycles before a fresh load.
-        import gc
-        gc.collect()
+        if packet['mode'] == 'finish-d':
+            import gc
+            gc.collect()
         actual = original_loader(pin, basename, custody)
         if basename == 'route-transaction.py' and not getattr(actual, '_dg18_control_timed', False):
             # Transparent timers return the actual loaded module. No route
@@ -197,7 +198,7 @@ def execute(packet, bridge):
                 route_open = packet['actual_route_open']
                 require(packet['actual_route_completion']['terminal_record']['route_state'] == 'SATISFIED',
                         'actual completed route receipt required')
-            actual_select, timed_claims = pending._dg18_selected_claim_v1, set()
+            actual_select, timed_claims = pending._dg18_selected_claim_v1, {id(owner)}
             def selected_claim(ctx, claim_owner=None):
                 started = time.monotonic()
                 try:

@@ -149,8 +149,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 206136
-_PROJECTION_MODULE_SHA256 = '285939f452565f3943e108f9fda559cf8dec0690063e177f4f675730d54f0e87'
+_PROJECTION_MODULE_BYTES = 206084
+_PROJECTION_MODULE_SHA256 = '771876ce483ee55ae90aa90d5cc070dc9d80b77eb811d99bcb831246cdff3c1c'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -488,9 +488,20 @@ class DirectoryPin:
 
 
 class PinnedFile:
-    def __init__(self, path, *, max_bytes=MAX_BYTES):
+    def __init__(self, path, *, max_bytes=MAX_BYTES, _parents=None):
         self.path = Path(path)
-        self.directory = DirectoryPin(self.path.parent)
+        parent = self.path.parent
+        self.owns_directory = _parents is None
+        if _parents is None:
+            self.directory = DirectoryPin(parent)
+        else:
+            pins, stack = _parents
+            if parent not in pins:
+                pins[parent] = stack.enter_context(DirectoryPin(parent))
+            self.directory = pins[parent]
+            if type(self.directory) is not DirectoryPin or self.directory.path != parent:
+                raise CustodyError("wrong retained ref directory")
+            self.directory.verify()
         self.fd = None
         self.native = None
         self.max_bytes = max_bytes
@@ -553,7 +564,8 @@ class PinnedFile:
         if self.fd is not None:
             os.close(self.fd)
             self.fd = None
-        self.directory.close()
+        if self.owns_directory:
+            self.directory.close()
 
     def __enter__(self):
         return self
@@ -1476,9 +1488,13 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
         raise RotationError("permanent migration marker was replaced")
     if record['expected_marker_oid'] is None and marker[4] != pointer['continuity_epoch']:
         raise RotationError("first terminal JOIN marker must name this terminal receipt")
-    for retained in (observed['pointer'], observed['marker'], observed['invalidation'], pointer['invalidation_oid'],
-                     oid, epoch_oid, prepared['predecessor']['receipt_oid']):
-        require_anchor(context, retained)
+    anchors = {anchor_ref(context, value): value for value in (
+        observed['pointer'], observed['marker'], observed['invalidation'], pointer['invalidation_oid'],
+        oid, epoch_oid, prepared['predecessor']['receipt_oid'])}
+    if not refs_match(context['repo'], anchors):
+        raise RotationError("historical object lacks its exact retained anchor")
+    for retained in anchors.values():
+        read_blob(context['repo'], retained)
     verify_custody(context)
     if (authorities(context) != observed or read_ref(context['repo'], ref) != oid
             or not refs_match(context['repo'], history_guards)):
@@ -2023,7 +2039,17 @@ class _PosixCurrentGenerationRefScopeV1(_CUSTODY.GitReadScope):
         self._finish_routes(result, common, CustodyError, 'current', 'current ref')
 
     def _loose_refs(self, refs):
-        return {ref: self.optional_file(self.common.joinpath(*ref.split('/')), 4096) for ref in refs}
+        # Share only pinned ancestry within this half of a bounded census.
+        result = {}
+        with contextlib.ExitStack() as stack:
+            parents = {}, stack
+            for ref in refs:
+                try:
+                    with PinnedFile(self.common / ref, max_bytes=4096, _parents=parents) as held:
+                        result[ref] = held.read()
+                except FileNotFoundError:
+                    result[ref] = None
+        return result
 
     @staticmethod
     def optional_file(path, maximum):

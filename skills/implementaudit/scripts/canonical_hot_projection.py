@@ -1733,7 +1733,7 @@ def _v2_manifest(payload, rows, source_hashes, current, receipt_oid, transition,
                                  "state_sha256": output_hashes["STATE"], "roadmap_sha256": output_hashes["ROADMAP"]},
             "ARCHIVED_ONLY_HISTORY": _v2_clone(archives)}
     if native_episode is not None:
-        result["PRESERVED_PAYLOAD"]["native_episode"] = _v2_clone(native_episode)
+        result["PRESERVED_PAYLOAD"]["native_episode"] = native_episode
         result["DERIVED_BINDINGS"]["native_episode_applicability"] = _v2_native_applicability(native_episode, transition or current)
     return result
 
@@ -1832,6 +1832,7 @@ def _v2_parse(state_bytes, roadmap_bytes, owner_map, artifacts, expansion_limit)
     receipt_oid = receipt_ref["locator"] + "@" + _v2_blob(receipt_bytes, receipt_ref["object_format"])
     sorted_rows = sorted(_v2_clone(list(rows)), key=lambda row: row["field"])
     old_archives = _v2_existing_archives(bodies, controller)
+    # Freshly decoded values and leaf rows belong to this manifest alone.
     native_episode = _v2_owned_native(payload, artifacts, refs)
     manifest = _v2_manifest(payload, sorted_rows, hashes, current, receipt_oid, bodies["STATE"]["transition"], refs, hashes, old_archives, native_episode)
     return {"schema_version": "implementaudit.canonical-pair-preimage.v2", "authority_ceiling": _V2_AUTHORITY,
@@ -2044,7 +2045,7 @@ def _emit_pair(preimage, bodies, transition, archives, payload, max_state_bytes,
             "archive_pointers": archives,
             "protected_manifest": _v2_manifest(payload, rows, hashes, current,
                                                 preimage["current_receipt_ref_oid"], transition, refs, output_hashes, archives,
-                                                preimage["protected_manifest"]["PRESERVED_PAYLOAD"].get("native_episode")),
+                                                _v2_clone(preimage["protected_manifest"]["PRESERVED_PAYLOAD"].get("native_episode"))),
             "limits": {"max_state_bytes": max_state_bytes, "max_roadmap_bytes": max_roadmap_bytes}}
 
 

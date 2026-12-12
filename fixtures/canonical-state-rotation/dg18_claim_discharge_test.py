@@ -289,6 +289,9 @@ class PublicDischarge(unittest.TestCase):
         packet_path.write_text(json.dumps(packet, sort_keys=True, indent=2) + '\n')
         argv = [sys.executable, '-B', str(consumer), '--packet', str(packet_path),
                 '--result', str(result_path)]
+        if mode == 'release':
+            # Keep the standard allocator for this fresh, CPU-intensive child.
+            argv = ['/usr/bin/env', 'PYTHONMALLOC=pymalloc', *argv]
         if B.LAUNCHER is not None:
             returncode = B.LAUNCHER.run(argv, log_path=log_path, timeout=240)['returncode']
         else:
@@ -304,6 +307,9 @@ class PublicDischarge(unittest.TestCase):
                 target = directory / path.name
                 self.assertFalse(target.exists())
                 target.write_bytes(path.read_bytes())
+        if mode == 'release':
+            print(json.dumps({key: record[key] for key in (
+                'mode','wall_seconds','raw_peak_rss_kib','returncode','observed_real_call_timings')}),flush=True)
         if returncode:
             self.bridge.retain_failure(record.get('error', record))
         self.assertEqual(returncode, 0, record.get('error', record))

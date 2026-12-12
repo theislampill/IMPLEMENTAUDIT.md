@@ -148,10 +148,11 @@ class ArchiveRefBatch(unittest.TestCase):
    self.assertEqual(observed['equivalence_calls'],2)
    self.assertEqual([row['draft'] for row in observed['derivations']],[True,False])
    self.assertEqual(sum(row['oid']==M.TOKENIZER_OID for row in observed['fresh_blobs']),4)
-   self.assertEqual([len(names) for names in populations[start:]],
-       [len({row['blob_oid'] for row in pair['archive_manifest']['entries']}),0,len(archive),len(archive)])
+   anchors={M.ARCHIVE_PREFIX+'/'+prepared['controller']+'/objects/'+row['blob_oid']
+            for row in pair['archive_manifest']['entries']}
+   self.assertEqual(list(map(set,populations[start:])),[anchors,anchors,set(),set(archive),set(archive)])
    groups=[row for row in commands if '--' in row['argv']]
-   self.assertEqual([row['operation'] for row in groups],['availability','read']*3)
+   self.assertEqual([row['operation'] for row in groups],['availability','read']*4)
    self.assertIsNone(M._GENERATION_REF_SCOPE_V1.get())
    reads.append({'observed':observed,'commands':commands,'populations':populations[start:]})
   self.assertEqual(len(scopes),2);self.assertIsNot(scopes[0],scopes[1])
@@ -159,7 +160,7 @@ class ArchiveRefBatch(unittest.TestCase):
   self.assertEqual(reads[0]['observed'],original_companion)
   self.assertEqual(self.snapshot(subject),before)
   self.events.append({'public_pair_and_retention_equal':True,'two_distinct_scopes':True,
-   'all_original_fresh_object_readbacks_retained':True,'default_plus_public_archive':default,
+   'fresh_member_read_between_anchor_censuses':True,'default_plus_public_archive':default,
    'declared_baseline_disables_new_selection_only':True,'original_companion':original_companion,'independent_reads':reads})
 
  def test_actual_bounded_groups_and_original_primitive_interpretations(self):

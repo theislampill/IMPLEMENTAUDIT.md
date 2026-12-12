@@ -774,7 +774,12 @@ limit. It cannot determine why an author edited packaged text.
   historical reader validates retained Git objects, anchors and generation
   files after optional native source/store retirement. Each discharge read uses
   CLAIM's fresh generation and retention companion, followed by the closing
-  reference fence. A five-second writer timeout can follow publication. Reconcile
+  reference fence. Archive anchors bracket the fresh member bytes consumed by
+  reconstruction. A POSIX loose-ref census can share directory pins within one
+  side of a Git observation, never loose file values or handles across sides.
+  The JOIN checks the retained anchor population and opens each distinct object.
+  See `archive_v2_test.py` and the DG18 JOIN and archive ref batch tests.
+  A five-second writer timeout can follow publication. Reconcile
   the terminal ref and retained effects before any separately entitled action.
   See `dg18_claim_discharge_test.py` and `test_dg18_maintenance_discharge.py`.
   The historical read has no native

@@ -128,8 +128,15 @@ class CurrentJoinRefBatch(unittest.TestCase):
    second=C.require_current_generation_join_v1(self.context)
    self.assertIsNone(C._CURRENT_JOIN_REF_SCOPE_V1.get())
   self.assertEqual(first,second);self.assertEqual(first['receipt_token'],self.rotation['receipt_token'])
-  self.assertEqual(len(selections),2);self.assertEqual(len(adapters),8);self.assertEqual(len(populations),8)
-  self.assertEqual(len({row['adapter'] for row in populations}),8)
+  self.assertEqual(len(selections),2);self.assertEqual(len(adapters),10);self.assertEqual(len(populations),10)
+  self.assertEqual(len({row['adapter'] for row in populations}),10)
+  # Each JOIN adds one fresh census of the original retained identities.
+  expected={C.anchor_ref(self.context,oid):oid for oid in (
+      first['pointer_oid'],first['marker_oid'],first['pointer']['invalidation_oid'],
+      first['receipt_token'].split('@')[1],first['epoch_oid'],
+      first['pointer']['predecessor_receipt_ref_oid'].split('@')[1])}
+  for start in (0,5):
+   self.assertEqual(sum(row['actual_return']==expected for row in populations[start:start+5]),1)
   self.assertEqual(object_reads[:midpoint],object_reads[midpoint:]);self.assertGreater(midpoint,0)
   self.assertTrue(all(row[3].fd is None and row[3].directory.closed for row in selections))
   self.assertEqual(self.snapshot(),before)
