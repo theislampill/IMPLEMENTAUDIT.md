@@ -1,10 +1,16 @@
 # IMKE source and publication status
 
-This is one of the three current status authorities for the version 2 IMKE publication. The others are [PUBLICATION_REVIEW](PUBLICATION_REVIEW.json) and [shared RECEIVING](../../../implementaudit/imke/v1/RECEIVING.md). Content edition prepared 7 December 2026; current primary source preparation reconstructed 8 December 2026 from the same received science and documentary content. Actual source and served delivery will be recorded here only after independent observation.
+This is one of the three current status authorities for the version 2 IMKE publication. The others are [PUBLICATION_REVIEW](PUBLICATION_REVIEW.json) and [shared RECEIVING](../../../implementaudit/imke/v1/RECEIVING.md). Content edition prepared 7 December 2026; current primary source preparation reconstructed 8 December 2026 from the same received science and documentary content. The independently received primary source and served delivery are recorded below; the preparation dates identify their historical content and source cuts.
 
 ## Present recorded state
 
-**Primary preparation recorded; main incorporation and served delivery are not yet recorded in this edition.** The complete new logical/physical subjects and four documentary scopes are identified below. This statement records the preparation cut; an unobserved public effect is not inferred from a prepared file, hash, link or author receipt.
+**Primary source incorporation and served delivery independently received.** This receipt records the actual primary publication cut received at 2026-12-12T12:45:54.896719+00:00. The four SCI/DOC conclusions remain separate in [RECEIVING](../../../implementaudit/imke/v1/RECEIVING.md); full source, CI, Pages and independent evidence identities are recorded in [PUBLICATION_REVIEW](PUBLICATION_REVIEW.json).
+
+- Primary PR: [#349](https://github.com/theislampill/IMPLEMENTAUDIT.md/pull/349); reviewed head `56226a90a546f7ee87af81c08698c821df635a15`, tree `11a250a709b735bae57c45797a06cb6d13cfe226`, and actual PR base `4023939bb23e7e1712f431b64750bd8149bb6d51`.
+- Main incorporation: `41c81bcc78377c77fedfa44ddbaa200cc99e9970`, tree `11a250a709b735bae57c45797a06cb6d13cfe226`; independently received source evidence `122261b919217c1ea7fe6d169cc1156e1dcd914eefb2599766f13ea623085c73`.
+- Served publication: https://theislampill.github.io/IMPLEMENTAUDIT.md/; independently received served evidence `1f90679f186dcfee8c04a4452da46a6e54bf8d2c636b9e6133dd3a23e595f683`.
+
+This record reports the primary publication. The actual integration of this receipt-only update is documented by the final external receiving record; no self-referential receipt merge or recursive status edit is asserted here.
 
 | Layer | Exact subject and boundary |
 |---|---|
@@ -24,8 +30,8 @@ The original four-family 12-lineage 658-property corpus, unchanged v1 eight-fami
 
 ## Receiving route
 
-Main source, exact payload, mandatory CI, automatic Pages and useful served content require their own actual independent receiving. The four SCI/DOC conclusions stay separate in [RECEIVING](../../../implementaudit/imke/v1/RECEIVING.md); receipt-only updates are limited to these three authority files. Dated scientific guides, manifests, accounts and public correspondence remain at their identified preparation or original scientific scope.
+The actual main source, exact payload, mandatory CI, automatic Pages and useful served content are bound to their independent primary receiving identities in PUBLICATION_REVIEW.json and the shared RECEIVING record. The four SCI/DOC conclusions stay separate in [RECEIVING](../../../implementaudit/imke/v1/RECEIVING.md); receipt-only updates are limited to these three authority files. Dated scientific guides, manifests, accounts and public correspondence remain at their identified preparation or original scientific scope.
 
 ## Current source composition
 
-The current source base is `40935d69320e16aa7ec1e487df41bc7e3fdad272`. The bounded compatibility changes add the four required navigation expectations, their matching reference-index entries, and the exact V6 portal-capture profile/test admission. Existing V1–V5 profiles, event plan, ceilings and verification requirements are preserved. These source compatibility changes do not requalify science or grant operative implementation credit.
+The primary candidate was prepared against `40935d69320e16aa7ec1e487df41bc7e3fdad272`; its actual reviewed head, PR base and main merge are recorded above. This preparation base is a historical source identity, not a claim about the latest main head. The bounded compatibility changes add the four required navigation expectations, their matching reference-index entries, and the exact V6 portal-capture profile/test admission. Existing V1–V5 profiles, event plan, ceilings and verification requirements are preserved. These source compatibility changes do not requalify science or grant operative implementation credit.
