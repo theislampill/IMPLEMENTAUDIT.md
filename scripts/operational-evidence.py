@@ -2419,6 +2419,7 @@ _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((('claim-run.sh', 30945, 'ec128dc1a941
 _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((('claim-run.sh', 30945, 'dc18631867670168c16da77ca07ba4ea4160b45e8c584940636ff9ab5f566725', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 414766, '4c88b684316ca583d0060df64174c0f978022e74eab41e0c28ace5423e139dd1', 420), ('rotate-canonical-state.py', 206136, '285939f452565f3943e108f9fda559cf8dec0690063e177f4f675730d54f0e87', 493), ('canonical_hot_projection.py', 154422, '1529b7fee35672cc306c51af0b45214314d4d0cfb3202b9ced8943162fffcbcd', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '177da9fbf9b05b4fd789508a94ab593404b99452d79a0d9b826f933cc3bb36e7', 493)),)
 _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((('claim-run.sh', 30945, '6ac599ea73e547163f8306176a4ac423da88fea409e3650fd34a26c4f289d24a', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 415894, '6a83ba999958b10d590f0e252fe055ebdd3fc4ea59598b6a3752f8a1d3c23dee', 420), ('rotate-canonical-state.py', 206084, '771876ce483ee55ae90aa90d5cc070dc9d80b77eb811d99bcb831246cdff3c1c', 493), ('canonical_hot_projection.py', 154496, '9e84a61f71f3fb2159009e5c338975018184b7e09278fcd039a383ecaee2448d', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '814ede31468357385c55a69d1ba52217629133acb79fcd120d0702f8ae70a31c', 493)),)
 _NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((('claim-run.sh', 30945, 'f538adb528362504f2c8b535e3f5769df956ee833dfcfaa04355337e36579fec', 420), ('validate-run-root.sh', 129117, '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c', 420), ('claim-run-rotation.py', 416634, '2b8d06b116871313c80598a1ee8d9e58dba73e1d633e1b645531af217e923f16', 420), ('rotate-canonical-state.py', 208121, 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02', 493), ('canonical_hot_projection.py', 154777, '87d8fcc32ad489a42399ade854d83346194bcbdc1be2f3985ac0004c9f6f6d20', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '8f9a383ac523b2f4cdd390e7ac6b633ffd58904219ff56867044d6d286e8883d', 493)),)
+_NATIVE_CONTINUITY_SOURCE_PROFILES_V1 += ((('claim-run.sh', 30945, '3f595d7051ebc368297d63ddc905ad4a0decdc6ca51585b3239dc2890a127a38', 420), ('validate-run-root.sh', 129291, '8f1725d7915176f47ae6c13a4b12ed241c5b0e02e2cbd7322a0b740ece28b28d', 420), ('claim-run-rotation.py', 416634, '2dc0739c2fed1e8bed1f6cc01e27663cf1ede6ee6a2a61f9e91fbcc15d56ab0e', 420), ('rotate-canonical-state.py', 208121, 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02', 493), ('canonical_hot_projection.py', 154777, '87d8fcc32ad489a42399ade854d83346194bcbdc1be2f3985ac0004c9f6f6d20', 493), ('canonical_custody.py', 48070, '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e', 493), ('canonical_rotation_inputs.py', 66829, '949aa1de721fb6e151aa490692682a903a22385761716c47155729a07ae29be5', 420), ('canonical_typed_pair.py', 71508, '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f', 420), ('read-canonical-pair.py', 31958, '8f9a383ac523b2f4cdd390e7ac6b633ffd58904219ff56867044d6d286e8883d', 493)),)
 
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1 = {
     _NATIVE_CONTINUITY_TRANSPORT_SHA256: _NATIVE_CONTINUITY_TRANSPORT_BYTES,
@@ -2524,6 +2525,7 @@ _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['68c0d82727d13520251b716a20cd02d1412c91
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['0a7cf9964a6c2180669cfb2c4d4b77696af6f0f0ecb773c28459ff136a4fe031'] = 144266
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['5013cb2f715c175cfbd81c28a5ade64bf1abd5e31ecfbe76a2fa9a0072138904'] = 145337
 _NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['bb812cb1f9c56ca97e110e2b816ba386509bf0f8dc511619915e12ea056a312e'] = 146408
+_NATIVE_CONTINUITY_TRANSPORT_PROFILES_V1['3753d0bfe3403df17bd8acb61c0f40ed80ef27b933b7b746b2d176613c31dc58'] = 147493
 
 def _native_windows_interpreter_identity_v1():
     """Return the receiving interpreter image identity bound by the transport."""
@@ -2574,7 +2576,7 @@ def _native_check_continuity_closure_v1(value, repository, compiler_path, pair):
         ('2dae2799ca232c5149f7f57b317c27e63bb2122ce814a0922601c499ee587da7', '14dd009ba3a28fbb63449a50e48b7b81debb057d0d9af1e4b44e985f1ab82961'),
         ('2476aa5f4d1883533fa3a8a93c923e8a3f9397fb6187c51f87565bb36ea19d96', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f'),
         ('bd4e6a9c5f2eda56e970406de1cf8afadd54e1604fa486aeef749783d3084042', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'),
-        ('abcce86fe0da887df3b478139539154806390e78505a316e9e714cdabaa27a4c', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f'), ('e420b47fd4a377b48177227531ef8d81d465194cae024efa7496817becb479ab', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('ed73a5ecce6ecf7083580e369f320c1306e496df3ef1375165380a7c2252b7c3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('3ad89898aeb6b0254f685429d81a1403781cc5593808158e3a0b26ce228c50e3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('4b5a36bb92bfd3159c25b27876ca2765cf83ffd10e9edc8618b24c27485f95cd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('53805e3858931051f2ae68b7af1b81059eb5a8ad7eb006efa837734e773eaaed', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('8618d823492b656c2341a0e4fe0e02c9b9666470b4434686836dcac9775424ea', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('2897479f1c2fa13f4bf157b8322c57efc6d868b0d4aed66130e4b4cf4827c6a5', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('591d3debe4d29d5bdb91eadbcf991e8f1e0c666bbcfa912fef7c6e1d90e8b4c9', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('148e277d2b01f50a9a14cd5d1a8997713feee8a36bfa6e89a83136482ab65aee', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('ec128dc1a94172f2657d3c61ed05c0258f3aadcc7fde0734a110c9afbf2a053b', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('dc18631867670168c16da77ca07ba4ea4160b45e8c584940636ff9ab5f566725', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('6ac599ea73e547163f8306176a4ac423da88fea409e3650fd34a26c4f289d24a', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('f538adb528362504f2c8b535e3f5769df956ee833dfcfaa04355337e36579fec', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c')):
+        ('abcce86fe0da887df3b478139539154806390e78505a316e9e714cdabaa27a4c', '11d80e5a89bf09cba88d9a0012e0afaa8d65a3a3b6b6f543ea52c9f53ac2076f'), ('e420b47fd4a377b48177227531ef8d81d465194cae024efa7496817becb479ab', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('ed73a5ecce6ecf7083580e369f320c1306e496df3ef1375165380a7c2252b7c3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('3ad89898aeb6b0254f685429d81a1403781cc5593808158e3a0b26ce228c50e3', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('4b5a36bb92bfd3159c25b27876ca2765cf83ffd10e9edc8618b24c27485f95cd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('32800a014a1f0e7cb6cedca9be98fa9b75c7126e9b1cfa1fd2cd4e323854aedd', 'fffefcbdea963b5f7d057748247344085b8cef23d8e200322c9eb7dd9cdb049f'), ('ec0815ae344b4c7b636304b2a570c0e667605db1ab92d99d7e198f0411957d78', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('53805e3858931051f2ae68b7af1b81059eb5a8ad7eb006efa837734e773eaaed', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('8618d823492b656c2341a0e4fe0e02c9b9666470b4434686836dcac9775424ea', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('2897479f1c2fa13f4bf157b8322c57efc6d868b0d4aed66130e4b4cf4827c6a5', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('591d3debe4d29d5bdb91eadbcf991e8f1e0c666bbcfa912fef7c6e1d90e8b4c9', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('148e277d2b01f50a9a14cd5d1a8997713feee8a36bfa6e89a83136482ab65aee', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('ec128dc1a94172f2657d3c61ed05c0258f3aadcc7fde0734a110c9afbf2a053b', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('dc18631867670168c16da77ca07ba4ea4160b45e8c584940636ff9ab5f566725', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('6ac599ea73e547163f8306176a4ac423da88fea409e3650fd34a26c4f289d24a', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('f538adb528362504f2c8b535e3f5769df956ee833dfcfaa04355337e36579fec', '0a4d924300577efdb172fe4589b1057d8ffd8094d5c1dea43ce6d259679ede1c'), ('3f595d7051ebc368297d63ddc905ad4a0decdc6ca51585b3239dc2890a127a38', '8f1725d7915176f47ae6c13a4b12ed241c5b0e02e2cbd7322a0b740ece28b28d')):
         profiles = tuple(tuple((*row[:3], None) for row in profile) for profile in profiles)
         interpreter = _native_windows_interpreter_identity_v1()
     else:
@@ -7842,8 +7844,8 @@ def _parse_repository_snapshot_value_v1(value, path):
     large = type(declared) is dict and "max_retained_bytes" in declared
     expected = _repository_input_profile_v1(large)
     profile = _snapshot_diff_exact_object_v1(declared, set(expected), path + ".input_profile")
-    if large and profile != expected:
-        _error("OE_DIFF_SNAPSHOT_INVALID", path, "large repository input profile differs")
+    if profile != expected:
+        _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository input profile differs")
     if any(type(number) is not int or number <= 0 for number in profile.values()):
         _error("OE_DIFF_SNAPSHOT_INVALID", path, "input profile must declare positive bounds")
     identity = hashlib.sha256(canonical_json_v1(manifest)).hexdigest()
@@ -7862,6 +7864,34 @@ def _parse_repository_snapshot_value_v1(value, path):
     if collection["schema"] != REPOSITORY_COLLECTION_SCHEMA:
         _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository producer schema differs")
     _snapshot_diff_repository_v1(collection, path + ".collection")
+    # Frozen observations cannot authenticate acquisition. They can and must
+    # be consistent with the producer bounds, including unparsed inputs.
+    seen = set()
+    total = retained = 0
+    rows = []
+    for fact in collection["facts"]:
+        if fact["kind"] not in ("FILE", "FILE_UNREADABLE_OBSERVATION", "FILE_EXCLUDED_OBSERVATION"):
+            continue
+        name = fact["path"]
+        key = unicodedata.normalize("NFC", name).casefold()
+        if key in seen or len(seen) >= profile["max_files"]:
+            _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository path population exceeds or contradicts profile")
+        seen.add(key)
+        if fact["kind"] != "FILE":
+            continue
+        size = fact["bytes"]
+        if type(size) is not int or not 0 <= size <= profile["max_file_bytes"]:
+            _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository file exceeds profile")
+        total += size
+        if name == "package/implementaudit-package.json" or (
+                name.endswith(".py") and fact["file_type"] == "file" and size <= profile["max_python_bytes"]):
+            retained += size
+        rows.append({k: fact[k] for k in ("path", "bytes", "sha256")})
+    if total > profile["max_total_bytes"] or retained > profile.get("max_retained_bytes", profile["max_total_bytes"]):
+        _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository byte population exceeds profile")
+    rows.sort(key=lambda row: row["path"])
+    if hashlib.sha256(canonical_json_v1(rows)).hexdigest() != collection["repository"]["input_file_set_sha256"]:
+        _error("OE_DIFF_SNAPSHOT_INVALID", path, "repository file census differs")
     if value["missing_or_omitted_state"] != _repository_snapshot_missing_v1(collection):
         _error("OE_DIFF_SNAPSHOT_INVALID", path, "missing family census differs")
     canonical = decode_strict_json_bytes(canonical_json_v1(value), "repository snapshot")

@@ -2478,7 +2478,7 @@ for line in lines:
     if closure_mtime != "none" and not valid_timestamp(closure_mtime):
         die(f"external evidence {evidence_id}: invalid closure-mtime '{closure_mtime}'")
     if fields["use"] == "terminal":
-        if fields["liveness"] == "snapshot" and fields["still-producing"] == "true":
+        if fields["still-producing"] == "true":
             die(f"external evidence {evidence_id}: still-producing snapshot cannot support terminal use")
         if closure_bytes == "none" or closure_mtime == "none":
             die(f"external evidence {evidence_id}: terminal use requires closure bytes and mtime")

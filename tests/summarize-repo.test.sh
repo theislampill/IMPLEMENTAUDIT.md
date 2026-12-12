@@ -110,4 +110,10 @@ rc=0
 [ "$rc" = 1 ]
 grep -Fq 'marker: tools/build_report.py' "$tmp/marker"
 
+printf 'read data.json\nother --check\n' > "$tmp/generated/tools/lead.sh"
+rc=0
+(cd "$tmp/generated" && bash "$helper" --generated-owner data.json) > "$tmp/declared" || rc=$?
+[ "$rc" = 1 ]
+grep -Fxq 'declared hand-authored; verify the referenced role' "$tmp/declared"
+grep -Fq 'inspect owner: data.json' "$tmp/declared"
 printf 'summarize-repo.test: ok\n'

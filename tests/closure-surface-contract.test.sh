@@ -426,6 +426,10 @@ EOF
 
 if [ "${1:-}" = "--publication-identity-only" ]; then
   focused_tmp="$(mktemp -d)"
+sed 's/still-producing: false/still-producing: true/' "$fx/terminal-restat-matches-PASS.md" > "$tmp/producing-terminal.md"
+expect_fail_diag "$tmp/producing-terminal.md" \
+  'check-closure-surface: external evidence transcript-a: still-producing snapshot cannot support terminal use' \
+  'terminal label hid an active producer'
   trap 'rm -rf "$focused_tmp"' EXIT
   publication_identity_controls "$focused_tmp"
   printf 'closure-surface-contract: publication-identity-only ok\n'
@@ -917,7 +921,6 @@ expect_fail_diag "$fx/stale-snapshot-terminal-FAIL.md" \
   'still-producing snapshot was accepted for terminal closure'
 expect_pass "$fx/snapshot-orientation-only-PASS.md"
 expect_pass "$fx/terminal-restat-matches-PASS.md"
-
 expect_fail_diag 'fixtures/claim-boundaries/negative-commit-message-unanchored-count.md' \
   'check-closure-surface: proposed commit message: digit or verdict claim requires exactly one Evidence anchor: claim:<Claim-ID>' \
   'numeric and verdict claims in the proposed commit block were accepted unanchored'

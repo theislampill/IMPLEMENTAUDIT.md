@@ -226,8 +226,10 @@ class NativeRouteProjectionTests(unittest.TestCase):
         # The DG21 composition (main + DG18) selects new currents; DG18's currents become history.
         dg18_current_static, dg18_current_route = current_static, current_route
         parent_statics.append(['9dc859572afbda7177b8e4b3d089ed95beafac1820971eacc850fc6fa79886ff', 475650])
-        current_static = ['a88f7fccee8a9d880c0b4f2640a78a17f04c0a36e3a4cb6a912d425d70b0d0d6', 479092]
-        current_route = ['47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390', 415283]
+        parent_statics.append(['a88f7fccee8a9d880c0b4f2640a78a17f04c0a36e3a4cb6a912d425d70b0d0d6', 479092])
+        current_static = ['af358ff8b9bc9cc933bbfe327ca31c075744fe3d02d9025bf22b2756587d6d92', 482004]
+        parent_routes.append(['47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390', 415283])
+        current_route = ['ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647', 415524]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()

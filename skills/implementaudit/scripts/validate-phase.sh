@@ -586,6 +586,14 @@ for item, fields in covered:
             die('preserve producer exit authority: enable `set -o pipefail` before the first pipe or immediately preserve `${PIPESTATUS[0]}` as the exit verdict: ' + item)
     if not has_one_verification_producer(command):
         die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
+    # A filter cannot own the producer's capture. Require its exact
+    # redirection, or the first tee fed directly by both streams.
+    capture = whole_capture_matches[0]
+    if capture.re is TEE_CAPTURE:
+        if command[:capture.start()].count("|") != 1 or command.count(">") != 1:
+            die('full capture requires the first tee without competing redirections')
+    elif "|" in command[:capture.start()] or command.count(">") != (1 if capture["operator"] == "&>" else 2):
+        die('full capture requires direct producer redirection without competing redirections')
     if window and not pipes:
         die('mandatory command captures only a tail/head window instead of whole output: ' + item)
     if value == "partial":
@@ -691,6 +699,8 @@ for item in section_items("Evidence required"):
         die("census claim is invalid when examined_count < population_size; "
             "rewrite it as an honest M-of-N claim")
 
+    if any(int(m[1] or m[2]) != population_size for m in N_OF_N.finditer(claim)):
+        die("census claim count differs from population_size")
     source = fields["enumeration_source"].strip()
     if source.casefold().startswith("command(") and source.endswith(")"):
         source = source[len("command("):-1].strip()

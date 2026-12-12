@@ -62,17 +62,19 @@ for path in sorted(set(candidate_paths)):
         continue
     if needle in candidate and re.search(r"--check|regenerat|byte-identical", candidate, re.I):
         gates.append(path.as_posix())
-if hand_authored and (marker or gates):
+if hand_authored and marker:
     print(
         f"summarize-repo: contradictory generator authority for {target.as_posix()}: "
         f"hand-authored declaration plus generated signals",
         file=sys.stderr,
     )
     raise SystemExit(1)
-if hand_authored:
+if hand_authored and not gates:
     print(f"hand-authored: {target.as_posix()} | declaration: generator: hand-authored")
     raise SystemExit(0)
 if marker or path_signal or gates:
+    if hand_authored:
+        print("declared hand-authored; verify the referenced role")
     print(f"inspect owner: {needle} | marker: {owner if marker else 'none'} | "
           f"output path: {path_signal} | references: {','.join(gates) or 'none'}")
     raise SystemExit(1)

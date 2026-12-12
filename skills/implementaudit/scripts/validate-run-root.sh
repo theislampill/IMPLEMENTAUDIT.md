@@ -1408,7 +1408,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='9f762b1e602154bd37d561b3564ad58720934467f26a760a8cffec29727e55d1':
+            if records[str(path.absolute())][1]!='26fc132e68ef85009aaf77fd5d6286519f0e948a02cd87f15e2eb6e9cdd1a39a':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1831,13 +1831,15 @@ if [ -f "$state" ] && grep -qi '^[[:space:]]*model-identity:' "$state"; then
         || err "STATE.md model substitution must mark claims IDENTITY_UNBOUND"
       [ "$has_transport" = yes ] \
         || err "STATE.md model substitution requires a transport-infrastructure Andon row"
-      event_bound="$(awk -F'|' -v token="$identity_evidence" '
+      event_bound="$(TOKEN="$identity_evidence" INCIDENT="model substitution: $requested -> $actual" awk -F'|' '
         /^## Andon log/ { f=1; next }
         f && /^## / { f=0 }
         f && /^\|/ {
           c=$5; gsub(/^[ \t]+|[ \t]+$/, "", c)
           e=$8; gsub(/^[ \t]+|[ \t]+$/, "", e)
-          if (c == "transport-infrastructure" && e == token) found=1
+          a=$6; gsub(/^[ \t]+|[ \t]+$/, "", a)
+          if (c == "transport-infrastructure" && e == ENVIRON["TOKEN"] &&
+              (e != "self-report" || a == ENVIRON["INCIDENT"])) found=1
         }
         END { print found ? "yes" : "no" }
       ' "$state")"

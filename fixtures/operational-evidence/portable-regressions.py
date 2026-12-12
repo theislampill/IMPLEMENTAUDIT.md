@@ -398,6 +398,28 @@ class PortableBoundaryTests(unittest.TestCase):
                     oe.observe_repository_snapshot_v1(self.repo, large=True)
                 self.assertEqual(raised.exception.code, "OE_REPOSITORY_LIMIT")
 
+    def test_frozen_profile_must_cover_observed_population(self):
+        for large in (False, True):
+            value = oe.observe_repository_snapshot_v1(self.repo, large=large)
+            for field in ("max_files", "max_total_bytes", "max_file_bytes"):
+                changed = copy.deepcopy(value)
+                manifest = changed["input_manifest"]
+                manifest["input_profile"][field] = 1
+                digest = oe.hashlib.sha256(oe.canonical_json_v1(manifest)).hexdigest()
+                changed.update(input_manifest_sha256=digest, snapshot_id="iarepo-v1-" + digest)
+                constant = "REPOSITORY_" + ("LARGE_" if large and field != "max_file_bytes" else "") + field.upper()
+                with patch.object(oe, constant, 1), self.assertRaises(oe.OperationalEvidenceError) as raised:
+                    oe._parse_repository_snapshot_v1(changed, "$fixture")
+                self.assertEqual(raised.exception.code, "OE_DIFF_SNAPSHOT_INVALID")
+        changed = copy.deepcopy(value)
+        manifest = changed["input_manifest"]
+        with patch.object(oe, "REPOSITORY_MAX_FILES", 2):
+            manifest["input_profile"] = oe._repository_input_profile_v1(False)
+            digest = oe.hashlib.sha256(oe.canonical_json_v1(manifest)).hexdigest()
+            changed.update(input_manifest_sha256=digest, snapshot_id="iarepo-v1-" + digest)
+            with self.assertRaisesRegex(oe.OperationalEvidenceError, "population"):
+                oe._parse_repository_snapshot_v1(changed, "$fixture")
+
     def test_large_scan_refuses_uninspectable_output(self):
         with patch.object(oe, "SNAPSHOT_INSPECTION_MAX_BYTES", 1), \
                 self.assertRaises(oe.OperationalEvidenceError) as raised:

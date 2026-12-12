@@ -182,7 +182,7 @@ target-naming regeneration gates require inspection. A reference can invoke
 the generator rather than name its output. Confirm Owner/source against actual
 inputs, writes and checks. Edit the confirmed generator and regenerate its
 output. Silence cannot certify authorship. A quoted JSON/YAML or unquoted
-`generator: hand-authored` declaration conflicts with a marker or gate and fails.
+`generator: hand-authored` declaration conflicts with a marker or established output gate. Resolve mere references against the actual role before editing.
 
 ## Declared duplication sets (#76)
 

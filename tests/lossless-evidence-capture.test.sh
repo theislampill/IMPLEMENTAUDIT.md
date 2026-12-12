@@ -123,6 +123,33 @@ else
   not_ok "late-pipefail failure did not name producer-authority ordering"
 fi
 
+# Status fidelity cannot restore lines discarded before the named capture.
+for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | grep alpha 2>&1 | tee evidence/build.log' \
+           'producer > evidence/build.log 2>&1 > display.log'; do
+  make_coverage_phase "$tmp/misplaced.md"
+  "${py_cmd[@]}" - "$tmp/misplaced.md" "$cmd" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+p.write_text(p.read_text().replace("npm run build > evidence/build.log 2>&1",sys.argv[2]))
+PY
+  if bash "$phase_validator" "$tmp/misplaced.md" >"$out" 2>&1; then
+    not_ok "misplaced producer capture accepted"
+  elif grep -Fq 'full capture requires' "$out"; then ok
+  else not_ok "wrong misplaced-capture refusal"; fi
+done
+
+for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
+  make_coverage_phase "$tmp/count.md"
+  sed -i "s@^- Build command output.*@- claim: $claim widget checks observed; evidence: widget list; coverage: full; capture: evidence\\/build.log; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/count.md"
+  if bash "$phase_validator" "$tmp/count.md" >"$out" 2>&1; then
+    if [ "$claim" = '2 of 2' ]; then ok; else not_ok "inconsistent census accepted"; fi
+  elif [ "$claim" != '2 of 2' ] && grep -Fq 'census claim count differs' "$out"; then ok
+  else not_ok "wrong census-count result"; fi
+done
+
 # R1-F2: whole-file redirection with coverage: full remains valid.
 f="$tmp/F2-whole-capture.md"
 make_coverage_phase "$f"

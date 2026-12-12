@@ -23,6 +23,14 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    "tests/cold-review-contract.test.sh": {
+        "specimen": "original73-review/tests/cold-review-contract.test.sh", "bytes": 13130,
+        "sha256": "a8ae7ee4004f594ef05be735e8e4ec702354ee1ff3b6adcef5b2e8d3f5e97d52", "mode": 0o644,
+    },
+    "scripts/check-cold-review-contract.sh": {
+        "specimen": "original73-review/scripts/check-cold-review-contract.sh", "bytes": 23652,
+        "sha256": "9f762b1e602154bd37d561b3564ad58720934467f26a760a8cffec29727e55d1", "mode": 0o644,
+    },
     # Exact original73 programs before the G08 process-history evidence correction.
     "scripts/check-audit-object-routing-contract.sh": {
         "specimen": "original73-audit-object-contract/scripts/check-audit-object-routing-contract.sh", "bytes": 22071,
