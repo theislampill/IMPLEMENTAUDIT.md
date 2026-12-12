@@ -9,11 +9,9 @@ trigger below; otherwise create no record, model call, or review lane.
 
 The default hypothesis begins at the **second independently verified rejection in the same failure family**. Before convergence activates, bounded evidence must establish all of these:
 
-- both rejections violate the same authoritative owner/source invariant and
-  failure mechanism;
+- both rejections violate the same authoritative owner/source invariant and failure mechanism;
 - the second report is not a `duplicate` of the first;
-- the failed states are related by a stated dimension, boundary, or mutation
-  operator;
+- the failed states are related by a stated dimension, boundary, or mutation operator;
 - the relevant product, checker, or instrument owner is identified; and
 - a local one-off repair cannot retire the shared residual more cheaply.
 
@@ -33,17 +31,10 @@ Share authoritative common facts, scope, security constraints, and evidence boun
 
 ## Evidence axes remain distinct
 
-- **Temporal:** preserve Smoke A, the governed intervention, and Smoke B as the
-  before/after comparison. A retrospective family model does not recreate the
-  pre-state.
-- **Structural:** R0020 owns the invariant, dimensions, equivalence classes,
-  malformed and boundary states, adjacent and held-out mutations, distractor
-  exclusions, coherent repair, and outer qualification.
-- **Epistemic, only when triggered:** R0022 owns the informational independence
-  and marginal value of exploratory passes.
-- **Measurement:** R0023 owns the original failing witness, evaluator identity,
-  and independent justification for a changed measurement surface under Rule
-  P4-16 in `phase-design.md`.
+- **Temporal:** preserve Smoke A, the governed intervention, and Smoke B as the before/after comparison. A retrospective family model does not recreate the pre-state.
+- **Structural:** R0020 owns the invariant, dimensions, equivalence classes, malformed and boundary states, adjacent and held-out mutations, distractor exclusions, coherent repair, and outer qualification.
+- **Epistemic, only when triggered:** R0022 owns the informational independence and marginal value of exploratory passes.
+- **Measurement:** R0023 owns the original failing witness, evaluator identity, and independent justification for a changed measurement surface under Rule P4-16 in `phase-design.md`.
 
 Bind all applicable axes to exact source, package, runtime, and producer exits on existing evidence and closure surfaces. Add no orthogonality receipt, worksheet, schema, checker, or marker. One exact incident may support several axes when its identity and scope match; receipt existence alone is not proof.
 
@@ -51,19 +42,11 @@ Bind all applicable axes to exact source, package, runtime, and producer exits o
 
 When the classifier returns convergence:
 
-1. **Bounded read-only discovery** — enumerate the reachable neighbouring
-   states of the shared space without repairing yet.
-2. **Enumeration artefact** — in the existing audit object, record included
-   counterexamples, excluded distractors, state dimensions, equivalence
-   classes, explicit valid states, malformed and boundary states, and bounded
-   mutation operators; omission-review what the enumeration may have missed.
-3. **Generated RED fixtures** — make each enumerated state fail before repair
-   and retain adjacent and held-out discriminators.
-4. **One coherent repair** — repair the shared owner/source invariant rather
-   than the latest visible example.
-5. **Exactly one outer qualification** — run the full RED fixture set once
-   after the coherent repair, then obtain the independently required final
-   review. Do not requalify after every state patch.
+1. **Bounded read-only discovery** — enumerate the reachable neighbouring states of the shared space without repairing yet.
+2. **Enumeration artefact** — in the existing audit object, record included counterexamples, excluded distractors, state dimensions, equivalence classes, explicit valid states, malformed and boundary states, and bounded mutation operators; omission-review what the enumeration may have missed.
+3. **Generated RED fixtures** — make each enumerated state fail before repair and retain adjacent and held-out discriminators.
+4. **One coherent repair** — repair the shared owner/source invariant rather than the latest visible example.
+5. **Exactly one outer qualification** — run the full RED fixture set once after the coherent repair, then obtain the independently required final review. Do not requalify after every state patch.
 
 The existing audit object's convergence record names the owner, invariant and mechanism, with referential binding among included failures, excluded distractors, dimensions, classes, mutations, and states. Every valid, malformed, boundary, and adjacent state has an ID, bound dimension/class, non-empty state payload, and expected invariant outcome. Distractor objects resolve every exclusion and its out-of-family owner, invariant, or mechanism; an in-family exclusion is incoherent.
 

@@ -59,12 +59,8 @@ Before creating a new governed artifact, define:
 - rollback or removal path
 - evidence plan
 - generated artifact plan: source-owned vs derived
-- Graphify / ActiveGraph sidecar status: applicable, optional, not applicable,
-  or forbidden
-- canonical-vs-sidecar statement: live repo files, docs, checkers, fixtures,
-  smoke output, and audit ledgers remain correctness proof; a repo may require
-  sidecar status or custody for maintenance, but sidecars never replace live
-  evidence
+- Graphify / ActiveGraph sidecar status: applicable, optional, not applicable, or forbidden
+- canonical-vs-sidecar statement: live repo files, docs, checkers, fixtures, smoke output, and audit ledgers remain correctness proof; a repo may require sidecar status or custody for maintenance, but sidecars never replace live evidence
 
 Greenfield question batches may contain at most four material questions at a time. Continue only until these categories are answered, assumed with evidence, or terminally classified:
 
@@ -86,10 +82,8 @@ If any field is unknown, resolve it from repo files or mark the item `blocked`, 
 When owner/user need, measurable quality, or downstream consumer risk affects the route, use VOC/CTQ/SIPOC as native field refinements:
 
 - VOC records the owner/user need that the audit object's owner/source is serving.
-- CTQ converts that need into an observable quality requirement or acceptance
-  criterion with an evidence boundary.
-- SIPOC maps supplier, input, process, output, and customer for the repo surface
-  so the route does not lose downstream consumers.
+- CTQ converts that need into an observable quality requirement or acceptance criterion with an evidence boundary.
+- SIPOC maps supplier, input, process, output, and customer for the repo surface so the route does not lose downstream consumers.
 
 Andon if CTQ is vague, output is not measurable, or a material downstream consumer is unknown. These fields refine owner/source and acceptance criteria; they do not create a separate terminology lane.
 
@@ -115,20 +109,16 @@ Patch the owner/source, regenerate derived surfaces, and run the smallest releva
 
 For greenfield-inside-brownfield work:
 
-1. Run brownfield inspection across the existing repo, package, contracts,
-   generated surfaces, and validation checks.
-2. Identify the new artifact as greenfield and complete greenfield intake for
-   that artifact.
+1. Run brownfield inspection across the existing repo, package, contracts, generated surfaces, and validation checks.
+2. Identify the new artifact as greenfield and complete greenfield intake for that artifact.
 3. Add or update fixtures and checkers so the new behavior is not prose-only.
 4. Re-run generated freshness checks when derived surfaces change.
 5. Close the ledger with Smoke A/B evidence.
 
 For replacement and migration, Strangler Fig and Anti-Corruption Layer are mixed-route lenses only:
 
-- Strangler: wrap, route, migrate, validate, and retire legacy behavior after
-  evidence proves the new route.
-- Anti-Corruption Layer: translate legacy or external semantics into
-  native IMPLEMENTAUDIT owner/source terms before route decisions.
+- Strangler: wrap, route, migrate, validate, and retire legacy behavior after evidence proves the new route.
+- Anti-Corruption Layer: translate legacy or external semantics into native IMPLEMENTAUDIT owner/source terms before route decisions.
 
 The outer shell remains DMAIC; the new or replacement design remains DMADV. Andon if legacy behavior is deleted before validation or legacy semantics corrupt native owner/source.
 
@@ -151,17 +141,11 @@ AGENTS summarize those owners; they do not redefine them.
 
 Use DMAIC when work is an existing repo defect, regression, release repair, package-bloat issue, stale docs, or broken checker.
 
-- **Define**: state the defect/gap, owner/source, scope, user/consumer impact,
-  and acceptance target.
-- **Measure**: capture baseline evidence (Smoke A), current behavior, failure
-  rate or count when available, and complete working-tree state.
-- **Analyze**: identify root cause, dependency surface, generated-artifact owner,
-  Muda/Mura/Muri class, and regression risk.
-- **Improve**: patch owner/source, regenerate derived artifacts, run checks,
-  and record countermeasure.
-- **Control**: add or verify sustain mechanism — Poka-yoke, Standard Work,
-  Control Plan, tests, templates, AGENTS.md rules, CI gate, or package gate —
-  so the defect cannot regress silently.
+- **Define**: state the defect/gap, owner/source, scope, user/consumer impact, and acceptance target.
+- **Measure**: capture baseline evidence (Smoke A), current behavior, failure rate or count when available, and complete working-tree state.
+- **Analyze**: identify root cause, dependency surface, generated-artifact owner, Muda/Mura/Muri class, and regression risk.
+- **Improve**: patch owner/source, regenerate derived artifacts, run checks, and record countermeasure.
+- **Control**: add or verify sustain mechanism — Poka-yoke, Standard Work, Control Plan, tests, templates, AGENTS.md rules, CI gate, or package gate — so the defect cannot regress silently.
 
 Evidence boundary: DMAIC is a routing and evidence-shaping pattern for
 audit-governed repo work. Do not claim sigma level, DPMO, statistical process
@@ -174,16 +158,11 @@ Use DMADV when work introduces a new governed artifact, new workflow, new runtim
 
 Inputs such as "what next?", "features", "roadmap", "where should this go?", or product/direction requests route through DMADV direction/design when they ask for future capability rather than defect closure. They must be grounded in repo evidence, separated from defects, and closed as spike / phase / defer / reject or owner decision. They are not generic roadmap prose.
 
-- **Define**: define the new capability or artifact, users, constraints,
-  non-scope, owner/source of truth, and success boundary.
-- **Measure**: define Critical-to-Quality-style acceptance measures, evidence
-  types, baseline absence or starting state, and risk measures.
-- **Analyze**: compare design alternatives, dependencies, package/runtime
-  boundaries, rollback/removal path, and sidecar status.
-- **Design**: create the bounded implementation plan, phase specs, templates,
-  fixtures, and validation path.
-- **Verify**: run Smoke B, final audit, deliverable checks, package/sidecar
-  boundary checks, and obtain owner acceptance where needed.
+- **Define**: define the new capability or artifact, users, constraints, non-scope, owner/source of truth, and success boundary.
+- **Measure**: define Critical-to-Quality-style acceptance measures, evidence types, baseline absence or starting state, and risk measures.
+- **Analyze**: compare design alternatives, dependencies, package/runtime boundaries, rollback/removal path, and sidecar status.
+- **Design**: create the bounded implementation plan, phase specs, templates, fixtures, and validation path.
+- **Verify**: run Smoke B, final audit, deliverable checks, package/sidecar boundary checks, and obtain owner acceptance where needed.
 
 Evidence boundary: same as DMAIC — routing pattern only, no statistical claim.
 
@@ -191,14 +170,10 @@ Evidence boundary: same as DMAIC — routing pattern only, no statistical claim.
 
 Use `terminology-integration.md` only when an external term strengthens native routing, risk analysis, security pressure, architecture/design review, migration control, final audit, or Plan Closure. A term must name its native parent, runtime phase, route or lens, inputs, outputs, evidence boundary, Andon condition, and fixture/checker or non-mechanical boundary.
 
-- FMEA-lite may strengthen Analyze, but it does not replace Hansei, 5 Whys, or
-  Andon and must not invent numeric RPN scores.
-- Bounded Context and Ubiquitous Language may protect repo-native terms, but
-  they must not create a terminology subsystem.
-- STRIDE/trust-boundary/repo-content-as-data may strengthen mandatory security
-  pressure, but they do not create a security mode.
-- SOLID/GRASP are not routing hooks in v0.3.0.0; source repo fixtures/checkers
-  reject generic design-principle advice rather than creating a design lane.
+- FMEA-lite may strengthen Analyze, but it does not replace Hansei, 5 Whys, or Andon and must not invent numeric RPN scores.
+- Bounded Context and Ubiquitous Language may protect repo-native terms, but they must not create a terminology subsystem.
+- STRIDE/trust-boundary/repo-content-as-data may strengthen mandatory security pressure, but they do not create a security mode.
+- SOLID/GRASP are not routing hooks in v0.3.0.0; source repo fixtures/checkers reject generic design-principle advice rather than creating a design lane.
 
 ## Governed Casual-Build Intake
 

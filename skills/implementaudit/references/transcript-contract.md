@@ -40,11 +40,9 @@ PREFLIGHT_RED
 ```
 
 - `Self-critique:` records the Stage 6 plan-review result.
-- `PREFLIGHT_GREEN` means the deduplicated mandatory checks passed before
-  dispatching a generated handoff.
+- `PREFLIGHT_GREEN` means the deduplicated mandatory checks passed before dispatching a generated handoff.
 - `PREFLIGHT_RED` means the pre-flight check failed or needs owner review.
-- `PREFLIGHT_RED` is not a bypass. It must classify the failed baseline as
-  target, unrelated, or unclear before any handoff or mutation continues.
+- `PREFLIGHT_RED` is not a bypass. It must classify the failed baseline as target, unrelated, or unclear before any handoff or mutation continues.
 
 ## Stage handoff boundary
 
@@ -62,13 +60,9 @@ IMPLEMENTAUDIT_PHASE_DONE
 ```
 
 - `IMPLEMENTAUDIT_PHASE_START` opens the phase and names the owner/source.
-- `IMPLEMENTAUDIT_PHASE_VERIFY` records criteria, checks, evidence type, and
-  cleanliness readback.
-- `AGENTS_UPDATE_DECISION` states whether a durable repo-local rule was added,
-  not warranted, or requires owner decision.
-- `CONTINUITY_DECISION`, when printed, states whether a non-obvious learning
-  warrants a bounded repo-local rule, memory note, deferral, or no writeback.
-  It does not replace `AGENTS_UPDATE_DECISION`.
+- `IMPLEMENTAUDIT_PHASE_VERIFY` records criteria, checks, evidence type, and cleanliness readback.
+- `AGENTS_UPDATE_DECISION` states whether a durable repo-local rule was added, not warranted, or requires owner decision.
+- `CONTINUITY_DECISION`, when printed, states whether a non-obvious learning warrants a bounded repo-local rule, memory note, deferral, or no writeback. It does not replace `AGENTS_UPDATE_DECISION`.
 - `IMPLEMENTAUDIT_PHASE_DONE` closes the phase.
 
 ## Andon escalation markers
@@ -108,18 +102,7 @@ false-closure
 
 Definitions and boundaries for the three environment/accounting classes:
 
-- `transport-infrastructure` — environment-level failure: network outage
-  windows, process-initialization exit codes (e.g. 0xC0000142), host
-  resource loss, or simultaneous failures across independent lanes.
-  Boundary vs `hung-command`: `hung-command` is a single command failing to
-  return/progress on an otherwise healthy, responsive host; discriminating
-  evidence for infra is cross-lane simultaneity, OS-level init/exit
-  signatures, or a known outage window. A failure of the REVIEW/ADVISORY
-  CHANNEL itself (e.g. a platform-side filter blocking an authorized
-  reviewer before any verdict) is `transport-infrastructure`, never
-  evidence about the reviewed tree: preserve the non-verdict, reissue to
-  the SAME authorized reviewer identity with a narrowed prompt, and never
-  treat a blocked review as an accept or a reject.
+- `transport-infrastructure` — environment-level failure: network outage windows, process-initialization exit codes (e.g. 0xC0000142), host resource loss, or simultaneous failures across independent lanes. Boundary vs `hung-command`: `hung-command` is a single command failing to return/progress on an otherwise healthy, responsive host; discriminating evidence for infra is cross-lane simultaneity, OS-level init/exit signatures, or a known outage window. A failure of the REVIEW/ADVISORY CHANNEL itself (e.g. a platform-side filter blocking an authorized reviewer before any verdict) is `transport-infrastructure`, never evidence about the reviewed tree: preserve the non-verdict, reissue to the SAME authorized reviewer identity with a narrowed prompt, and never treat a blocked review as an accept or a reject.
 - Resource exhaustion is `Class: transport-infrastructure | Blocker:
   resource-exhausted`. Label `reported_reset` `ADVISORY`; set `next_probe_at =
   min(reported_reset, backoff_probe_at)` and run a cheap capacity probe then.
@@ -127,17 +110,8 @@ Definitions and boundaries for the three environment/accounting classes:
 - Supervision overrun is `Class: hung-command | Blocker:
   supervision-overrun (poll_budget N exceeded)`. Neither discriminator is a
   new class token.
-- `misplacement` — right layer, wrong INSTANCE: a correct finding or fix
-  attached to the wrong copy, version, file, component, or occurrence.
-  Boundary vs `generated-artifact-mismatch`: that class is the wrong LAYER
-  of a generator relationship (patching generated output instead of the
-  source owner, or attributing generated state to source).
-- `false-closure` — the closure-state ACCOUNTING is wrong: a completion
-  claim collapses unresolved / unvalidated / deferred / transferred /
-  risk-accepted items into "fully resolved", even when every individually
-  cited piece of evidence is genuine. Boundary vs `evidence-mismatch`:
-  that class is one specific claim whose cited evidence does not support
-  it.
+- `misplacement` — right layer, wrong INSTANCE: a correct finding or fix attached to the wrong copy, version, file, component, or occurrence. Boundary vs `generated-artifact-mismatch`: that class is the wrong LAYER of a generator relationship (patching generated output instead of the source owner, or attributing generated state to source).
+- `false-closure` — the closure-state ACCOUNTING is wrong: a completion claim collapses unresolved / unvalidated / deferred / transferred / risk-accepted items into "fully resolved", even when every individually cited piece of evidence is genuine. Boundary vs `evidence-mismatch`: that class is one specific claim whose cited evidence does not support it.
 
 Boundary fixtures (expected classification + rationale):
 
@@ -166,37 +140,9 @@ These markers and classes apply to any governed run, phased or not. When no run 
   follow from the probe. If the countermeasure passes its rerun evidence, the
   phase resumes; no new marker is needed.
 
-- **ANDON_ESCALATE**: emitted when the first countermeasure fails, the
-  same-class abnormality recurs, the root cause remains unclear, the fix would
-  expand scope, or the owner/source is disputed. A same-class recurrence claim
-  must cite the prior same-class `## Andon log` rows by `#`; a recurrence
-  claim without a cited same-class row is invalid. It must record: the prior
-  ANDON_PROBE history; why the first countermeasure failed; a revised or
-  deeper 5 Whys; `New evidence:` and/or `Changed approach:` — if neither can
-  be truthfully filled, evaluate the ANDON_HANDOFF conditions instead of
-  escalating; the chosen path — split, reframe, rollback, owner decision,
-  or a bounded fix-spec (`phase-N.fix.md` targeting only the failing
-  criterion, no scope expansion, ending with the original VERIFY gate); and
-  rerun evidence. On success, the phase resumes from
-  IMPLEMENTAUDIT_PHASE_VERIFY. Escalation may repeat with new evidence;
-  repeating it without new evidence or progress routes to the ANDON_HANDOFF
-  conditions. When three distinct linked occurrences share one class and the
-  last two repairs name the same `owner/source=<path>` in their Countermeasure
-  cells, append a `Mechanism-replacement decision:` after the last triggering
-  row and before closure. The accepted decisions are `replace-mechanism
-  (<what>)`, `continue (<justification>)`, and
-  `escalate-to-convergence-mode (<shared invariant>)`; none stops another
-  bounded repair.
+- **ANDON_ESCALATE**: emitted when the first countermeasure fails, the same-class abnormality recurs, the root cause remains unclear, the fix would expand scope, or the owner/source is disputed. A same-class recurrence claim must cite the prior same-class `## Andon log` rows by `#`; a recurrence claim without a cited same-class row is invalid. It must record: the prior ANDON_PROBE history; why the first countermeasure failed; a revised or deeper 5 Whys; `New evidence:` and/or `Changed approach:` — if neither can be truthfully filled, evaluate the ANDON_HANDOFF conditions instead of escalating; the chosen path — split, reframe, rollback, owner decision, or a bounded fix-spec (`phase-N.fix.md` targeting only the failing criterion, no scope expansion, ending with the original VERIFY gate); and rerun evidence. On success, the phase resumes from IMPLEMENTAUDIT_PHASE_VERIFY. Escalation may repeat with new evidence; repeating it without new evidence or progress routes to the ANDON_HANDOFF conditions. When three distinct linked occurrences share one class and the last two repairs name the same `owner/source=<path>` in their Countermeasure cells, append a `Mechanism-replacement decision:` after the last triggering row and before closure. The accepted decisions are `replace-mechanism (<what>)`, `continue (<justification>)`, and `escalate-to-convergence-mode (<shared invariant>)`; none stops another bounded repair.
 
-- **ANDON_HANDOFF**: emitted only when closure is blocked by an owner
-  decision, unsafe scope, missing authorization, an external dependency,
-  irreproducibility, a missing required tool or access, or when no bounded
-  countermeasure remains. It is not "third try failed." Includes the full
-  probe and escalation history, the remaining blocker, and the smallest next
-  concrete action for a human owner. STATE.md set to BLOCKED. Phase done with
-  `Status: blocked`. Phases that depend on the blocked surface do not execute;
-  independent in-scope phases may continue when safe, and the run ends in an
-  audited handoff rather than completion.
+- **ANDON_HANDOFF**: emitted only when closure is blocked by an owner decision, unsafe scope, missing authorization, an external dependency, irreproducibility, a missing required tool or access, or when no bounded countermeasure remains. It is not "third try failed." Includes the full probe and escalation history, the remaining blocker, and the smallest next concrete action for a human owner. STATE.md set to BLOCKED. Phase done with `Status: blocked`. Phases that depend on the blocked surface do not execute; independent in-scope phases may continue when safe, and the run ends in an audited handoff rather than completion.
 
 `ANDON_HANDOFF` is terminal for the blocked surface. A transcript containing `ANDON_HANDOFF` must not also contain `IMPLEMENTAUDIT_RUN_COMPLETE`. STATE.md `Status: BLOCKED` must be set before the run stops or hands off. Legacy transcripts may contain the older FAILURE-prefixed marker spellings; hosts must apply the same exclusivity rule to them, but new runs emit only the ANDON-prefixed markers.
 
@@ -215,11 +161,7 @@ IMPLEMENTAUDIT_CONTINUITY_SAVED
   Resume follows the run-root PROTOCOL.md resume contract: re-read state and
   spec from disk, re-validate the phase spec, and continue from the paused
   step without re-printing IMPLEMENTAUDIT_PHASE_START.
-- `IMPLEMENTAUDIT_CONTINUITY_SAVED` is emitted only when a bounded continuity
-  writeback is actually performed (plan-lifecycle.md Stage 0; PROTOCOL.md continuity
-  steps). It must carry all six fields: Target, Reason, Evidence, Boundary,
-  Authorization, Not saved. Saved continuity never overrides live files,
-  AGENTS.md, Smoke A/B evidence, or the final audit.
+- `IMPLEMENTAUDIT_CONTINUITY_SAVED` is emitted only when a bounded continuity writeback is actually performed (plan-lifecycle.md Stage 0; PROTOCOL.md continuity steps). It must carry all six fields: Target, Reason, Evidence, Boundary, Authorization, Not saved. Saved continuity never overrides live files, AGENTS.md, Smoke A/B evidence, or the final audit.
 
 Neither marker is a completion or handoff signal; both may appear in transcripts that later reach AUDIT_COMPLETE or an audited handoff.
 
@@ -364,37 +306,16 @@ IMPLEMENTAUDIT_RUN_COMPLETE
 
 Rules:
 
-- Emit `AUDIT_START`, `AUDIT_VERIFY`, and applicable `AUDIT_GAPS`/`AUDIT_WARNING`
-  per final-audit round. Emit `AUDIT_COMPLETE`, `AUDIT_HANDOFF` and
-  `IMPLEMENTAUDIT_RUN_COMPLETE` once per run. Phase-local `ANDON_HANDOFF`
-  follows its own phase contract.
-  Do not replay a completion marker in a later summary or final response. Once
-  emitted at its transition, later prose may describe the state but must not
-  print that marker again.
-- `AUDIT_START` carries `Skill version:` — the package identity version of the
-  payload that produced the run, resolved by
-  `scripts/detect-env.sh --package-version` across canonical-plugin,
-  standalone-compatibility, or source layouts. Contradictory/malformed package
-  identities stop the gate; `unknown` is reserved for an unresolvable identity
-  or unavailable JSON-capable interpreter and is never guessed. This keeps the
-  transcript attributable without making a host manifest the semantic owner.
+- Emit `AUDIT_START`, `AUDIT_VERIFY`, and applicable `AUDIT_GAPS`/`AUDIT_WARNING` per final-audit round. Emit `AUDIT_COMPLETE`, `AUDIT_HANDOFF` and `IMPLEMENTAUDIT_RUN_COMPLETE` once per run. Phase-local `ANDON_HANDOFF` follows its own phase contract. Do not replay a completion marker in a later summary or final response. Once emitted at its transition, later prose may describe the state but must not print that marker again.
+- `AUDIT_START` carries `Skill version:` — the package identity version of the payload that produced the run, resolved by `scripts/detect-env.sh --package-version` across canonical-plugin, standalone-compatibility, or source layouts. Contradictory/malformed package identities stop the gate; `unknown` is reserved for an unresolvable identity or unavailable JSON-capable interpreter and is never guessed. This keeps the transcript attributable without making a host manifest the semantic owner.
 - `AUDIT_COMPLETE` must precede `IMPLEMENTAUDIT_RUN_COMPLETE`.
-- `AUDIT_COMPLETE` means the audit object reached terminal verified closure; it
-  does not merely mean the runtime performed an audit operation.
-- `AUDIT_HANDOFF` appears only when gaps, blockers, or handoff-required caveats
-  remain.
+- `AUDIT_COMPLETE` means the audit object reached terminal verified closure; it does not merely mean the runtime performed an audit operation.
+- `AUDIT_HANDOFF` appears only when gaps, blockers, or handoff-required caveats remain.
 - `AUDIT_HANDOFF` must not appear with `IMPLEMENTAUDIT_RUN_COMPLETE`.
-- `AUDIT_WARNING` names a confidence caveat that did not block closure, such
-  as accepted earlier evidence exceeding the trust-prior threshold. It is not
-  a completion marker and must not hide weakened evidence.
-- `IMPLEMENTAUDIT_RUN_COMPLETE` appears only after final audit has closed every
-  in-scope ledger item terminally.
-- If the final audit finds gaps, use an audit-fix round or handoff instead of
-  printing completion.
-- The final audit must check the namespaced run root when one exists:
-  `ROADMAP.md`, `STATE.md`, `THINKING.md`, `PROTOCOL.md`, `sidecars.md`,
-  phase specs, audit-fix specs, baseline ref, sidecar boundaries, and
-  completion marker ordering.
+- `AUDIT_WARNING` names a confidence caveat that did not block closure, such as accepted earlier evidence exceeding the trust-prior threshold. It is not a completion marker and must not hide weakened evidence.
+- `IMPLEMENTAUDIT_RUN_COMPLETE` appears only after final audit has closed every in-scope ledger item terminally.
+- If the final audit finds gaps, use an audit-fix round or handoff instead of printing completion.
+- The final audit must check the namespaced run root when one exists: `ROADMAP.md`, `STATE.md`, `THINKING.md`, `PROTOCOL.md`, `sidecars.md`, phase specs, audit-fix specs, baseline ref, sidecar boundaries, and completion marker ordering.
 
 ## STOP / Andon / Hansei blocks
 

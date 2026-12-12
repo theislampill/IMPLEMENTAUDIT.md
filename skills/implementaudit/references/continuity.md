@@ -62,26 +62,12 @@ or promote the result before currentness.
 
 Before repository mutation:
 
-1. Use `scripts/claim-run.sh --current-controller [controller-id]`; missing,
-   ambiguous, invalid, foreign, or stale custody refuses—never guess.
-2. Issue the fresh `--invalidate-continuity` event described above. If the host
-   did not supply a native boundary, use the honest fallback provenance rather
-   than silently retaining an old receipt.
-3. Before migration, read the exact claimed root pair. After migration, select
-   the evidence-only resume source below; an invalidated pair cannot pass the
-   ordinary current reader. Read STATE.md and ROADMAP.md separately, followed by optional `.IMPLEMENTAUDIT/host-notes.md`, live
-   repository/external/process/background state, and terminal evidence. Each
-   durable file needs its own completed host action; evidence reads must not use
-   ';', '&&', pipelines, multi-stage shell composition, or batching.
-4. Classify critical instructions by kind/status/target. LIVE STATE WINS over
-   reconstructed context.
-   A true standing constraint remains binding but cannot become the ACTIVE work
-   cell merely because compaction retained it prominently.
-5. Refuse a satisfied/superseded one-shot: `Target already satisfied at
-   <evidence>; no duplicate action taken.`
-6. Record the reconciled epoch and Next action through their native owner;
-   otherwise hand off exact evidence. Immutable migrated payload is not edited
-   through a compatibility root or derivative snapshot.
+1. Use `scripts/claim-run.sh --current-controller [controller-id]`; missing, ambiguous, invalid, foreign, or stale custody refuses—never guess.
+2. Issue the fresh `--invalidate-continuity` event described above. If the host did not supply a native boundary, use the honest fallback provenance rather than silently retaining an old receipt.
+3. Before migration, read the exact claimed root pair. After migration, select the evidence-only resume source below; an invalidated pair cannot pass the ordinary current reader. Read STATE.md and ROADMAP.md separately, followed by optional `.IMPLEMENTAUDIT/host-notes.md`, live repository/external/process/background state, and terminal evidence. Each durable file needs its own completed host action; evidence reads must not use ';', '&&', pipelines, multi-stage shell composition, or batching.
+4. Classify critical instructions by kind/status/target. LIVE STATE WINS over reconstructed context. A true standing constraint remains binding but cannot become the ACTIVE work cell merely because compaction retained it prominently.
+5. Refuse a satisfied/superseded one-shot: `Target already satisfied at <evidence>; no duplicate action taken.`
+6. Record the reconciled epoch and Next action through their native owner; otherwise hand off exact evidence. Immutable migrated payload is not edited through a compatibility root or derivative snapshot.
 
 At a boundary call `claim-run.sh --invalidate-continuity <id> --boundary
 <provenance> --event <opaque-event-id>`. A native host signal is a trigger,
