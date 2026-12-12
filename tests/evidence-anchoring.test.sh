@@ -429,4 +429,24 @@ if (cd "$tmp/pins" && bash tests/check.sh >/dev/null 2>&1); then
   fail "unreplayed pin chain harness stayed green"
 fi
 
+# Signals on another line do not form an edge. Within a matching line
+# preserve signal priority and the first matching line, then breadth-first order.
+mkdir "$tmp/ordered"
+printf 'seed\n' > "$tmp/ordered/input"
+printf 'input\nSHA256\n' > "$tmp/ordered/cross"
+printf 'manifest input --CHECK\nsha256 input\n' > "$tmp/ordered/alpha"
+printf 'input regenerate\n' > "$tmp/ordered/beta"
+printf 'alpha byte-identical\n' > "$tmp/ordered/gamma"
+(cd "$tmp/ordered" && bash "$mapper" input --expect-hops 3) > "$tmp/observed"
+cat > "$tmp/expected" <<'EOF'
+hop: 1 | source: input | consumer: alpha | signal: --check
+hop: 2 | source: input | consumer: beta | signal: regenerat
+hop: 3 | source: alpha | consumer: gamma | signal: byte-identical
+map-pin-chain: advisory-only; hops=3
+EOF
+cmp "$tmp/expected" "$tmp/observed"
+if (cd "$tmp/ordered" && bash "$mapper" input --expect-hops 4) >/dev/null 2>&1; then
+  fail "pin mapper accepted wrong hop count"
+fi
+
 printf 'evidence-anchoring: ok\n'

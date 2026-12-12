@@ -2306,3 +2306,14 @@ separate reconciliation, never substitution of later bytes.
 See skills/implementaudit/scripts/check-evidence-anchor.sh, its caller
 apply-observed-mutation.sh, tests/verification-window-contract.test.sh (F44)
 and tests/observation-bound-mutation-integrity.test.sh (window interlock).
+
+## R0003 generated-owner diagnosis
+
+In summarize-repo.sh the same resolved target relative to the working
+directory must yield the same leads for either spelling. A marker, output
+path or check reference prompts inspection. References can name generators.
+An explicit hand-authored declaration conflicting with a marker or gate
+refuses. Absence of signals does not establish authorship. Owner/source and
+actual inputs, writes and checks resolve the next edit under separate authority.
+See tests/summarize-repo.test.sh. The pin-chain walk remains advisory and
+line-local, with ordered graph controls in tests/evidence-anchoring.test.sh.
