@@ -1500,6 +1500,10 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+- Portable disposition collects the same declarations as DONE even for
+  final capture fields. A quoted argument does not name a dependency.
+  Repeated status after DONE refuses. The two owners keep their separate
+  containment and open-phase rules (tests/turn-disposition-cases.py).
 - Phase admission and DONE receiving follow indented continuations and
   separate command arguments from evidence tags. M03 previously accepted
   the wrong line after a wrap and refused a valid final capture field.
@@ -2399,6 +2403,15 @@ recording and actual exit evidence. A multi-role check can stop after
 writing streams but before storing exits. Keep inferred statuses distinct
 from observed ones and compare the complete role inventory, whose root
 differs between plugin and standalone layouts.
+
+Each covered command needs its own logical storage after path normalization.
+Assignments and leading redirects alone cannot supply an executable. A
+tagged check needs its expected result outside the command. This static
+gate does not establish physical independence, command success or freshness.
+
+One occurrence can carry several classes. A replacement still needs its
+own transport class. Both full and yield modes check the repository owner's
+digest before use. An installed skill alone cannot supply that owner.
 
 Replacement attempts under one occurrence must agree on origin and prior
 findings even if the non-verdict row is absent. This does not reconstruct

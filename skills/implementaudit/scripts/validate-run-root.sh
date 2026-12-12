@@ -17,11 +17,59 @@ require_python() {
   else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
 }
 
+# Both disposition and DONE consume logical phase rows from the same
+# pinned validator. The standalone continuity transport has no phase helper.
+phase_parser() {
+  cat <<'PY'
+import os,re,shlex,sys
+
+def phase_captures(source):
+    rows=[]
+    active=False
+    for line in source.splitlines():
+        text=line.strip()
+        if re.match(r"^##\s+Mandatory commands\b",text,re.I):
+            active=True
+        elif active and re.match(r"^##\s+|^---\s*$",text):
+            active=False
+        elif active and text.startswith("-"):
+            rows.append(text[1:].strip())
+        elif active and rows and line[:1].isspace() and text:
+            rows[-1]+=" "+text
+    seen=set()
+    for row in rows:
+        for m in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",row,re.I):
+            try:
+                shlex.split(row[:m.start()])
+            except ValueError:
+                continue
+            fields={}
+            for part in row[m.end():].split(";"):
+                name,sep,value=part.strip().partition(":")
+                name=name.casefold()
+                if sep and name in ("expected","capture"):
+                    if name in fields:
+                        raise ValueError("duplicate "+name)
+                    fields[name]=value.strip()
+            capture=fields.get("capture","").strip("\x60\"'")
+            match=re.fullmatch(r"output\s+line(?:\s+(.*))?",fields.get("expected",""),re.I)
+            if match and not (match[1] and capture):
+                raise ValueError("expected output line requires capture and literal")
+            if capture:
+                key=os.path.normcase(os.path.normpath(capture.removeprefix("<run-root>/")))
+                if key in seen:
+                    raise ValueError("duplicate capture")
+                seen.add(key)
+                yield capture,match[1] if match else ""
+            break
+PY
+}
+
 # Portable record-owner composition. No host, authority or lifecycle control.
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
   require_python "disposition records"
-  "${python_cmd[@]}" -B - "${BASH_SOURCE[0]}" "$@" <<'PYDISPOSITION'
+  { phase_parser; cat <<'PYDISPOSITION'
 import argparse,concurrent.futures,hashlib,json,os,re,shutil,signal,stat,subprocess,sys,tempfile,threading,time
 from pathlib import Path
 
@@ -306,8 +354,7 @@ try:
             # Check dependencies here; their owner decides DONE captures.
             contained(phase)
             phase_text=safe_read(phase)[0].decode('utf-8')
-            for raw in re.findall(r';\s*capture:\s*([^;]+);',phase_text):
-                raw=raw.strip().strip('`')
+            for raw, _ in phase_captures(phase_text):
                 contained(raw.replace('<run-root>/',str(root)+'/'),optional=True)
         if args.disposition!='NONTERMINAL_YIELD':
             repo=run(['git','rev-parse','--show-toplevel']).stdout.strip()
@@ -381,8 +428,10 @@ try:
                 run(['bash',str(owner/'validate-phase.sh'),str(phase)])
                 deferred=row['Status'].lower().startswith('deferred')
                 if row['Status'].lower() not in {'done','verified','pass','complete','completed','closed'} and not deferred:refuse('nonterminal declared phase')
-                tail=phase_text.split('IMPLEMENTAUDIT_PHASE_DONE')[-1]
-                if not re.search(r'(?m)^Status:\s*(done|verified|pass|complete|completed|closed|deferred)\b',tail,re.I):refuse('phase lacks terminal DONE evidence')
+                tail=re.split(r'(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$',phase_text)
+                if len(tail)!=2:refuse('phase lacks terminal DONE evidence')
+                tail=tail[1]
+                if not re.search(r'(?m)^Status:[ \t]*(?i:(done|verified|pass|complete|completed|closed|deferred)( |$)|complete;)',tail):refuse('phase lacks terminal DONE evidence')
                 if deferred:
                     if not concrete(fields(phase_text).get('Owner decision')):refuse('deferred phase lacks owner decision')
                 elif re.search(r'(?m)^\s*- \[ \]',phase_text):refuse('phase has unverified required criterion')
@@ -457,6 +506,7 @@ finally:
             try:stop()
             except OSError:pass
 PYDISPOSITION
+  } | "${python_cmd[@]}" -B - "${BASH_SOURCE[0]}" "$@"
   exit $?
 fi
 
@@ -1055,35 +1105,21 @@ check_background_chains() {
   done
 }
 
-is_terminal_phase_status() {
-  case "$1" in
-    done|done\ *|verified|verified\ *|pass|pass\ *|'focused pass'|'focused pass '*|complete|complete\ *|complete\;*|completed|completed\ *|closed|closed\ *) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-
-is_nonterminal_phase_status() {
-  case "$1" in
-    open|ready|ready_to_dispatch|in_phase|in\ progress|in\ progress\ *|in_progress|in_progress\ *|paused|blocked|interrupted|pending|dispatchable|finding_closure_pending|audit_handoff|handoff) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-
 check_done_phase_captures() {
-  local phase="$1" status phase_n row capture target repo_prefix expected_line snapshot
-  local capture_field=';[[:space:]]*capture:[[:space:]]*([^;]*)(;|$)'
-  local line_field=';[[:space:]]*expected:[[:space:]]*output[[:space:]]+line([[:space:]]+([^;]*))?(;|$)'
+  local phase="$1" status phase_n capture target repo_prefix expected_line snapshot
   status="$(awk '
-    /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { done=1; next }
-    done && /^Status:[[:space:]]*/ {
-      sub(/^Status:[[:space:]]*/, ""); print tolower($0); exit
+    /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { if(done++) exit 1; next }
+    done && /^Status:/ {
+      if(found++) exit 1
+      sub(/^Status:[[:space:]]*/, ""); print tolower($0)
     }
-  ' "$phase")"
-  if is_terminal_phase_status "$status"; then
-    :
-  elif is_nonterminal_phase_status "$status"; then
-    return 0
-  elif [ -f "$roadmap" ]; then
+  ' "$phase")" || { err "ambiguous phase status: $phase"; return; }
+  case "$status" in
+    open|ready|ready_to_dispatch|in_phase|in\ progress|in\ progress\ *|in_progress|in_progress\ *|paused|blocked|interrupted|pending|dispatchable|finding_closure_pending|audit_handoff|handoff) return ;;
+  esac
+  local terminal='^((done|verified|pass|focused pass|complete|completed|closed)( |$)|complete;)'
+  if ! [[ "$status" =~ $terminal ]]; then
+    [ -f "$roadmap" ] || return 0
     phase_n="$(basename "$phase" | sed -n 's/^phase-\([0-9][0-9]*\)\.md$/\1/p')"
     status="$(awk -F'|' -v n="$phase_n" '
       function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
@@ -1101,9 +1137,7 @@ check_done_phase_captures() {
       }
       phase_table && NF && $0 !~ /^[ \t]*$/ { phase_table=0 }
     ' "$roadmap")"
-    is_terminal_phase_status "$status" || return 0
-  else
-    return 0
+    [[ "$status" =~ $terminal ]] || return 0
   fi
   repo_prefix=""
   case "$run_root" in
@@ -1113,45 +1147,16 @@ check_done_phase_captures() {
   # Join the same mandatory list items as validate-phase before matching
   # evidence. A quoted command argument is not an evidence declaration.
   local declarations
-  declarations="$("${reader_py[@]}" - "$phase" <<'PY'
-import re,shlex,sys
+  declarations="$(
+    { phase_parser; cat <<'PY'
 from pathlib import Path
-rows=[]
-active=False
-for line in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
-    text=line.strip()
-    if re.match(r"^##\s+Mandatory commands\b",text,re.I):
-        active=True
-    elif active and re.match(r"^##\s+|^---\s*$",text):
-        active=False
-    elif active and text.startswith("-"):
-        rows.append(text[1:].strip())
-    elif active and rows and line[:1].isspace() and text:
-        rows[-1]+=" "+text
-for row in rows:
-    for m in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",row,re.I):
-        try:
-            shlex.split(row[:m.start()])
-        except ValueError:
-            continue
-        print("; "+row[m.end():])
-        break
+for capture, literal in phase_captures(Path(sys.argv[1]).read_text(encoding="utf-8")):
+    sys.stdout.buffer.write(f"{capture};{literal}\n".encode())
 PY
-)" || { err "invalid phase evidence: $phase"; return; }
-  while IFS= read -r row; do
-    expected_line=""
-    if [[ "$row" =~ $line_field ]]; then
-      expected_line="${BASH_REMATCH[2]:-}"
-      if [ -z "${expected_line//[[:space:]]/}" ]; then
-        err "DONE phase $(basename "$phase") declares an empty expected output line"; continue
-      fi
-    fi
-    if ! [[ "$row" =~ $capture_field ]]; then
-      [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
-      continue
-    fi
-    capture="${BASH_REMATCH[1]}"
-    capture="${capture#\`}"; capture="${capture%\`}"
+    } | "${reader_py[@]}" - "$phase"
+  )" || { err "invalid phase evidence: $phase"; return; }
+  while IFS=';' read -r capture expected_line; do
+    [ -n "$capture" ] || continue
     case "$capture" in
       '<run-root>') target="$run_root" ;;
       '<run-root>/'*) target="$run_root/${capture#<run-root>/}" ;;
@@ -1415,7 +1420,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='a27993615759ac389854a359df1c2c656723410bf5dd9d35572b25a04f620e00':
+            if records[str(path.absolute())][1]!='f7aed50d46b287524dab0d98db7d8eb02b5395d225f7053436d2ae7c3f630910':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -2040,22 +2045,27 @@ if grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VER
     fi
     err "live successor/non-verdict rows require the repository cold-review checker"
   else
-    cold_checker_args=(--run-root "$canonical_record_root")
-    if [ "$nonterminal_yield" = yes ]; then
-      if review_snapshot="$(mktemp -d "$validation_snapshots/review.XXXXXXXX")" &&
-         yield_track_dependency --successor-owner "$live_cold_checker" "$review_snapshot/check-cold-review-contract.sh" &&
-         yield_track_dependency --successor-owner "$review_snapshot/check-cold-review-contract.sh" &&
-         yield_track_dependency --successor-review "$canonical_record_root" "$review_snapshot/records"; then
-        live_cold_checker="$review_snapshot/check-cold-review-contract.sh"
-        cold_checker_args=(--repo-root "$validator_repo_root" --run-root "$review_snapshot/records")
-      else
-        capture_rc=$?; [ "$capture_rc" -ne 3 ] || exit 3
-        err "yield read-set successor review capture failed"
-        live_cold_checker=""
+    review_snapshot="$validation_snapshots/review"
+    qualified="$review_snapshot/check-cold-review-contract.sh"
+    cold_records="$canonical_record_root"
+    verify_review_owner() {
+      mkdir "$review_snapshot" || return 1
+      if [ "$nonterminal_yield" != yes ]; then
+        yield_read_identity --successor-owner "$live_cold_checker" "$qualified" >/dev/null
+        return $?
       fi
-    fi
-    if [ -n "$live_cold_checker" ] && ! bash "$live_cold_checker" "${cold_checker_args[@]}" >/dev/null; then
-      err "live successor/non-verdict contract failed"
+      cold_records="$review_snapshot/records"
+      yield_track_dependency --successor-owner "$live_cold_checker" "$qualified" &&
+        yield_track_dependency --successor-owner "$qualified" &&
+        yield_track_dependency --successor-review "$canonical_record_root" "$cold_records"
+    }
+    if verify_review_owner; then
+      bash "$qualified" --repo-root "$validator_repo_root" --run-root "$cold_records" >/dev/null ||
+        err "live successor/non-verdict contract failed"
+    else
+      capture_rc=$?
+      if [ "$nonterminal_yield" = yes ] && [ "$capture_rc" = 3 ]; then exit 3; fi
+      err "successor review capture failed"
     fi
   fi
 fi

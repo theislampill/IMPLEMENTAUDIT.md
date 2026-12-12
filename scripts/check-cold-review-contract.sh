@@ -186,9 +186,7 @@ if andon_source.is_file() and not andon_source.is_symlink():
             klass = cells[class_index]
             if not re.fullmatch(r"o[1-9][0-9]*", occurrence):
                 continue
-            if occurrence in andon_occurrences and andon_occurrences[occurrence] != klass:
-                die("Andon occurrence has conflicting classes")
-            andon_occurrences[occurrence] = klass
+            andon_occurrences.setdefault(occurrence, set()).add(klass)
 
 
 def packet_contract(scope_path):
@@ -290,7 +288,7 @@ for line in exact_rows("successor-review:"):
     occurrence = row["predecessor_occurrence"]
     if not re.fullmatch(r"o[1-9][0-9]*", occurrence):
         die("predecessor_occurrence must be an exact occurrence token")
-    if andon_occurrences.get(occurrence) != "transport-infrastructure":
+    if "transport-infrastructure" not in andon_occurrences.get(occurrence, ()):
         die("predecessor_occurrence must resolve to a transport-infrastructure Andon row")
     predecessor_scope_path = safe_file(
         row["predecessor_packet_scope_file"], "predecessor_packet_scope_file"
@@ -388,7 +386,7 @@ for row in non_verdict:
     if row["failure_determinism"] not in {"content-deterministic", "transient"}:
         die("runtime non-verdict failure_determinism is invalid")
     occurrence = row["predecessor_occurrence"]
-    if andon_occurrences.get(occurrence) != "transport-infrastructure":
+    if "transport-infrastructure" not in andon_occurrences.get(occurrence, ()):
         die("runtime non-verdict predecessor_occurrence must resolve to its transport Andon")
     if row["provisional_findings"] == "none":
         die("runtime non-verdict must preserve provisional findings")

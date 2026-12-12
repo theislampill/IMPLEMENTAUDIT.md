@@ -8,6 +8,12 @@
 
 set -uo pipefail
 
+py=()
+if command -v python >/dev/null 2>&1; then py=(python)
+elif command -v python3 >/dev/null 2>&1; then py=(python3)
+elif command -v py >/dev/null 2>&1; then py=(py -3)
+fi
+
 if [ "${1:-}" = "--mutation-authority" ]; then
   phase_file="${2:-}"; shift 2 || true
   phase= step= repo_root= run_root=
@@ -25,10 +31,7 @@ if [ "${1:-}" = "--mutation-authority" ]; then
   [ "$phase" -gt 0 ] 2>/dev/null && [ "$step" -gt 0 ] 2>/dev/null || { printf 'validate-phase: mutation authority phase and step must be positive decimals\n' >&2; exit 1; }
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
   bash "$0" "$phase_file" >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
-  if command -v python >/dev/null 2>&1; then py=(python)
-  elif command -v python3 >/dev/null 2>&1; then py=(python3)
-  elif command -v py >/dev/null 2>&1; then py=(py -3)
-  else printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; fi
+  [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
   phase_work="$(mktemp -d)" || exit 1
   trap 'rm -rf "$phase_work"' EXIT
   phase_snapshot="$phase_work/pair"
@@ -220,20 +223,9 @@ grep -qi "Markdown fallback:" "$phase_file" || err "missing literal field \`Mark
 # ---------------------------------------------------------------------------
 # Python checks: non-placeholder content validation
 # ---------------------------------------------------------------------------
-if command -v python >/dev/null 2>&1; then
-  py_cmd=(python)
-elif command -v python3 >/dev/null 2>&1; then
-  py_cmd=(python3)
-elif command -v py >/dev/null 2>&1; then
-  py_cmd=(py -3)
-else
-  py_cmd=()
-fi
-
-if [ "${#py_cmd[@]}" -gt 0 ]; then
-  # Validate one phase image. Keep legacy list and continuation rules distinct.
-  "${py_cmd[@]}" - "$phase_file" <<'PY' || err "phase content validation failed"
-import re, shlex, sys
+if [ "${#py[@]}" -gt 0 ]; then
+  "${py[@]}" - "$phase_file" <<'PY' || err "phase content validation failed"
+import os, re, shlex, sys
 from pathlib import Path
 
 text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
@@ -372,30 +364,21 @@ def check_commands():
                 r"warning:\s*truncated output", item, re.I):
             die("truncation marker contradicts `coverage: full`: " + item)
 
-    missing_expected = []
     items = [item for item in section_items("Mandatory commands")
              if item and not PLACEHOLDER.search(item)]
-    for item in items:
-        if not re.search(
-                r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|"
-                r"last ~?10 lines)\b", item, re.I):
-            missing_expected.append(item)
-
     if not items:
-        die('## Mandatory commands needs at least one non-placeholder `- <command>` list item (bare lines are not counted)')
-    if missing_expected:
-        die('## Mandatory commands items must include expected success shape; missing: ' + '; '.join(missing_expected[:3]))
+        die("## Mandatory commands needs at least one non-placeholder list item")
 
     # #3: tag every new command with its tested property and scope. Authorization
     # is separate. A completely untagged legacy bank receives a warning.
 
     CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
-    COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope"})
+    COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope", "expected"})
 
 
     def command_row(item):
         # Split outside quoted arguments. The old mini-loop uses an ASCII dash.
-        for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage)\s*[:=])", item, re.I):
+        for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])", item, re.I):
             command = item[:boundary.start()]
             try:
                 shlex.split(command)
@@ -409,6 +392,13 @@ def check_commands():
 
     rows = {item: command_row(item) for item in items}
     mandatory_rows = [(item, rows[item][1]) for item in items]
+    for item, fields in mandatory_rows:
+        if "property" in fields or "coverage" in fields:
+            if not usable(fields.get("expected")):
+                die("tagged mandatory command needs expected success shape: " + item)
+        elif not re.search(r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|last ~?10 lines)\b", item, re.I):
+            die("mandatory command needs expected success shape: " + item)
+
     def bank(key, label, warning, required):
         tagged = [row for row in mandatory_rows if key in row[1]]
         if not tagged:
@@ -460,19 +450,6 @@ def check_commands():
         return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
 
 
-    def has_one_verification_producer(command, pipes):
-        setup = PIPEFAIL.match(command)
-        status = STATUS.search(command)
-        if pipes and not (setup or status and status.start() >= pipes[-1].end()):
-            die('preserve producer exit authority: enable set -o pipefail before the first pipe or immediately preserve ${PIPESTATUS[0]} as the exit verdict: ' + command)
-        start = setup.end() if setup else 0
-        end = status.start() if status else None
-        working = command[start:end]
-        background = re.search(r"(?<![>&])&(?![>&])", working)
-        return not background and all(
-            token not in working for token in (";", "&&", "||"))
-
-
     captures = set()
     for item, fields in covered:
         value = fields["coverage"].casefold()
@@ -487,7 +464,7 @@ def check_commands():
         if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
             die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
         target = capture_value.strip("'\"")
-        key = re.sub(r"^(?:<run-root>/)?(?:\./)?", "", target)
+        key = os.path.normcase(os.path.normpath(target.removeprefix("<run-root>/")))
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)
@@ -503,21 +480,30 @@ def check_commands():
         capture = next((m for m in matches if captures_all_streams(m, command)), None)
         if not capture:
             die("whole capture must preserve both stdout and stderr in the declared file: " + item)
-        if not has_one_verification_producer(syntax, pipes):
-            die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
+        setup = PIPEFAIL.match(syntax)
+        status = STATUS.search(syntax)
+        if pipes and not (setup or status and status.start() >= pipes[-1].end()):
+            die("preserve producer exit authority with pipefail before the first pipe or immediate PIPESTATUS[0]: " + command)
+        start = setup.end() if setup else 0
+        working = syntax[start:status.start() if status else None]
+        if re.search(r";|&&|\|\||(?<![>&])&(?![>&])", working):
+            die("full capture permits one verification producer: " + item)
         # Bind the producer, before any filter. The run-root placeholder is data.
         tee = capture.re is TEE_CAPTURE
         redirects = 1 if tee or capture["operator"] == "&>" else 2
-        prefix = command[:capture.start()]
+        prefix = command[start:capture.start()]
         try:
-            producer = PIPEFAIL.sub("", prefix)
+            producer = prefix
             if tee:
                 producer = re.sub(r"2>&1\s*\|\s*$", "", producer)
             producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
             if re.match(r"!(?=\s|$)", producer):
                 die("negation inverts the producer exit authority")
             words = shlex.split(producer)
-            if not any(word and not re.match(r"[a-zA-Z_]\w*=", word) for word in words):
+            # A leading assignment or redirect cannot be the executable.
+            executable = next((w for w in words if not re.match(
+                r"[A-Za-z_]\w*(?:\[.*\])?\+?=", w)), "")
+            if not executable or re.match(r"\d*<", executable):
                 die("full capture requires a verification producer")
             commented = shlex.split(command, comments=True) != shlex.split(command)
         except ValueError:

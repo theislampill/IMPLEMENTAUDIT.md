@@ -85,6 +85,15 @@ second="$(sed -n 's/^successor-review: attempt: 1 /successor-review: attempt: 2 
 printf '%s\n' "$second" >> "$packet"
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1 ||
   fail "#86 rejected a second complete attempt"
+cp "$successor_root/STATE.md" "$successor_root/original.txt"
+sed -i '/^| 1 | o1/a | 2 | o2 | 1 | failed-criterion | failure |\n| 3 | o2 | 1 | evidence-mismatch | reference |' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "linked classes"
+sed -i '/^| 1 | o1/a | 4 | o1 | 1 | evidence-mismatch | other |' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "cited multi-class occurrence"
+sed -i 's/transport-infrastructure/failed-criterion/g' "$successor_root/STATE.md"
+if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+   [[ $out != *"must resolve to a transport-infrastructure Andon row"* ]]; then fail "missing transport class"; fi
+cp "$successor_root/original.txt" "$successor_root/STATE.md"
 # The attempt group must remain coherent even without a runtime lane row.
 cp "$packet" "$successor_root/baseline.txt"
 for mode in absent executed; do

@@ -109,6 +109,14 @@ cases = {
     "no-first-stage": s.replace(before, "2>&1 | tee evidence/build.log; exit ${PIPESTATUS[0]}"),
     "assignment-only": s.replace(before, "X=1 > evidence/build.log 2>&1"),
     "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
+    "no-append": s.replace("npm run build", "X+=1"),
+    "no-index": s.replace("npm run build", "X[0]=ok"),
+    "no-stdin": s.replace("npm run build", "< input.txt"),
+    "valid-stdin": s.replace("npm run build", "producer < input.txt"),
+    "duplicate-alias": s.replace("evidence/settings.log", "evidence/./build.log"),
+    "duplicate-slash": s.replace("evidence/settings.log", "evidence//build.log"),
+    "duplicate-expected": s.replace("expected: exit 0 with no errors", "expected: output line one; expected: output line two"),
+    "argument-only": s.replace("npm run build", "producer --label 'expected: output line ok'").replace("; expected: exit 0 with no errors", ""),
     "valid-assignment": s.replace(before, "X=1 " + before),
     "negated": s.replace(before, "! " + before),
     "timed-negation": s.replace(before, "time -p ! " + before),
@@ -129,12 +137,22 @@ cases = {
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
-  elif grep -Eq 'must not share a capture file|producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' "$out"; then ok
-  else not_ok "unexpected refusal for $name"; fi
+  else
+    case "$name" in
+      no-*|assignment-only) reason='full capture requires a verification producer' ;;
+      duplicate-capture|duplicate-alias|duplicate-slash) reason='must not share a capture file' ;;
+      duplicate-expected) reason='duplicate evidence field .*expected' ;;
+      argument-only) reason='needs expected success shape' ;;
+      negated*|time*) reason='negation inverts' ;;
+      wrong-recorder) reason='requires whole capture' ;;
+      *) reason='producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' ;;
+    esac
+    if grep -Eq "$reason" "$out"; then ok; else not_ok "unexpected refusal for $name"; fi
+  fi
 done
 
 # Redirection owned by the truncating stage is not a whole producer capture.

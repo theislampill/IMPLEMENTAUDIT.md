@@ -357,6 +357,24 @@ def main():
             contains='read-set changed', hook='base="$(dirname "$file")"; mv "$base/evidence" "$base/kept-evidence"; mkdir "$base/evidence"; rmdir "$base/evidence"; mv "$base/kept-evidence" "$base/evidence"')
         case('documented-review-not-applicable', 'TERMINAL_CLOSURE', True,
             lambda r,p: (r/'ROADMAP.md').write_text('# Roadmap\n| Phase | Objective | Review | Status |\n|---|---|---|---|\n| 1 | Greeting repair | not applicable | done |\n') and None)
+        case('yield-quoted-capture-argument', 'NONTERMINAL_YIELD', True,
+            lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n',
+                "## Mandatory commands\n- producer --label 'note; capture: ../outside; text' - property: structural; capture: evidence/future.log; expected: exit 0\n"))
+        case('closure-contradictory-status', 'TERMINAL_CLOSURE', False,
+            lambda r,p: replace(r/'phases/phase-1.md', 'Status: done', 'Status: open\nStatus: done'))
+        case('yield-leading-external-capture', 'NONTERMINAL_YIELD', False,
+            lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n',
+                f'## Mandatory commands\n- true; capture: {tmp.as_posix()}/outside.log; expected: exit 0\n'),
+            contains='unsupported external read dependency', expected_exit=3)
+        # The last delimiter in the entire phase is the one before capture.
+        # A following command's tags must not accidentally rescue the parser.
+        def final_capture(root, record):
+            phase=root/'phases/phase-1.md'
+            replace(phase, '## Evidence required\n',
+                    f'- true; expected: exit 0; capture: {tmp.as_posix()}/outside.log\n\n## Evidence required\n')
+            assert phase.read_text().rsplit(';', 1)[1].startswith(' capture: ')
+        case('yield-last-external-capture', 'NONTERMINAL_YIELD', False,
+            final_capture, contains='unsupported external read dependency', expected_exit=3)
         case('yield-future-capture-is-not-required', 'NONTERMINAL_YIELD', True,
             lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n', '## Mandatory commands\n- `true`; capture: evidence/not-produced-yet.log; expected: exit 0\n'))
         case('yield-positive', 'NONTERMINAL_YIELD', True)

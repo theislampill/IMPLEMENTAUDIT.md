@@ -210,8 +210,9 @@ bash "$helper" "$tmp/smoke-b-result"
   spec="$root/phases/phase-1.md"
   log="$root/evidence/smoke-b.log"
   cp "$spec" "$tmp/literal"
-  for form in wrapped last quoted; do
+  for form in wrapped last quoted mixed; do
     case $form in
+      mixed) sed "s/capture: \\([^;]*\\); expected:/Capture: '\\1'; Expected:/" "$tmp/literal" ;;
       wrapped) sed 's/; expected:/;\n  expected:/' "$tmp/literal" ;;
       last) sed -E 's/; capture: ([^;]+); (expected: .*)/; \2; capture: \1/' "$tmp/literal" ;;
       quoted) sed "s/true >/true --label 'note; expected: output line missing; text' >/" "$tmp/literal" ;;
@@ -223,6 +224,16 @@ bash "$helper" "$tmp/smoke-b-result"
     fi
     printf 'work verified\n' > "$log"
     bash "$helper" "$root"
+  done
+  for form in status duplicate alias; do
+    case "$form" in
+      status) sed 's/Status: done/Status: open\nStatus: done/' "$tmp/literal"; reason='ambiguous phase status' ;;
+      duplicate) sed 's/expected: output line work verified/&; expected: output line missing/' "$tmp/literal"; reason='duplicate expected' ;;
+      alias) sed '/^- true/{p;s@evidence/@evidence//@g;}' "$tmp/literal"; reason='duplicate capture' ;;
+    esac > "$spec"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"$reason"* ]]; then
+      printf 'failed to discriminate %s\n' "$form" >&2; exit 1
+    fi
   done
 )
 
@@ -1120,6 +1131,17 @@ EOF
 expect_cold_review_fail "$live_deterministic" \
   "live successor/non-verdict contract failed" \
   "live unaltered deterministic successor"
+
+# A stale adjacent repository checker must not be executed by full validation.
+(
+  mkdir -p "$tmp/mixed/skills" "$tmp/mixed/scripts"
+  cp -r skills/implementaudit "$tmp/mixed/skills/"
+  helper="$tmp/mixed/$helper"
+  cp test-support/work-graph-registry/original73-review/scripts/check-cold-review-contract.sh "$tmp/mixed/scripts/"
+  expect_cold_review_fail "$live_deterministic" "owner bytes are not qualified" "stale repository checker"
+  mv "$tmp/mixed/scripts/check-cold-review-contract.sh" "$tmp/mixed/retained.sh"
+  expect_cold_review_fail "$live_deterministic" "require the repository cold-review checker" "absent repository checker"
+)
 
 live_dropped_findings="$(review_case live-dropped-findings)"
 "${py_cmd[@]}" - "$live_dropped_findings/STATE.md" <<'PY'
