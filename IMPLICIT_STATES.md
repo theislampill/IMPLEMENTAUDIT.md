@@ -778,6 +778,12 @@ limit. It cannot determine why an author edited packaged text.
   reconstruction. A POSIX loose-ref census can share directory pins within one
   side of a Git observation, never loose file values or handles across sides.
   The JOIN checks the retained anchor population and opens each distinct object.
+  The closing reference check also covers the batched identities, original
+  marker and epoch evidence, retained publication intent and archive guards.
+  A missing anchor at that observation withholds the result even when its
+  immutable object still reads correctly. This does not detect an unobserved
+  change restored between observations. The enclosing owner retains its own
+  currentness and expected-old checks before consequential writes.
   See `archive_v2_test.py` and the DG18 JOIN and archive ref batch tests.
   A five-second writer timeout can follow publication. Reconcile
   the terminal ref and retained effects before any separately entitled action.

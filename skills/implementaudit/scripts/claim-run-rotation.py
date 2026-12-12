@@ -1211,10 +1211,13 @@ def anchor_ref(context, oid):
     return f"refs/implementaudit/state-archives/{context['controller']}/objects/{oid}"
 
 
-def require_anchor(context, oid):
-    if read_ref(context['repo'], anchor_ref(context, oid)) != oid:
+def require_anchor(context, oid, closing=None):
+    ref = anchor_ref(context, oid)
+    if read_ref(context['repo'], ref) != oid:
         raise RotationError("historical object lacks its exact retained anchor")
     read_blob(context['repo'], oid)
+    if closing is not None:
+        closing[ref] = oid
 
 
 def epoch_material(record):
@@ -1332,11 +1335,11 @@ def validate_epoch(context, record, expected_epoch):
     return record
 
 
-def read_epoch(context, epoch, *, require_rotation=False):
+def read_epoch(context, epoch, *, require_rotation=False, closing=None):
     oid = read_ref(context['repo'], epoch_ref(context, epoch))
     if oid is None:
         raise RotationError("current generation has no retained owner allocation")
-    require_anchor(context, oid)
+    require_anchor(context, oid, closing)
     record = _json_blob(context['repo'], oid)
     if require_rotation and (type(record) is not dict or type(record.get("transition")) is not dict
                              or record['transition'].get("transition_kind") != "rotation"):
@@ -1344,10 +1347,10 @@ def read_epoch(context, epoch, *, require_rotation=False):
     validated = validate_epoch(context, record, epoch)
     if 'progress_review' in record:
         for retained in _progress_evidence(record['progress_review']):
-            require_anchor(context, retained)
+            require_anchor(context, retained, closing)
     if record['schema'] == 'implementaudit.c02-correction-epoch.v1':
-        require_anchor(context, record['c02_admission']['source_oid'])
-        require_anchor(context, record['c02_admission']['grant_oid'])
+        require_anchor(context, record['c02_admission']['source_oid'], closing)
+        require_anchor(context, record['c02_admission']['grant_oid'], closing)
     return validated, oid
 
 
@@ -1442,7 +1445,7 @@ def receipt_matches_pointer(context, receipt, pointer, pointer_oid):
         raise RotationError("v3 receipt does not join the exact pointer and pair")
 
 
-def verify_marker(context, marker_oid, current_pointer):
+def verify_marker(context, marker_oid, current_pointer, closing=None):
     row = tsv(read_blob(context['repo'], marker_oid), 10, terminal_lf=False)
     if (row[:4] != [MARKER_SCHEMA, context['controller'], context['claim_id'], context['run_root_identity']]
             or row[5:7] != [context['pointer_ref'], POINTER_SCHEMA] or row[9] != "true"
@@ -1456,8 +1459,8 @@ def verify_marker(context, marker_oid, current_pointer):
     if pointer['continuity_epoch'] != row[4] or epoch_number(row[4]) > epoch_number(current_pointer['continuity_epoch']):
         raise RotationError("migration marker is ahead of current generation")
     for oid in (marker_oid, row[8], receipt['pointer_oid'], pointer['invalidation_oid']):
-        require_anchor(context, oid)
-    genesis, _ = read_epoch(context, pointer['continuity_epoch'])
+        require_anchor(context, oid, closing)
+    genesis, _ = read_epoch(context, pointer['continuity_epoch'], closing=closing)
     if genesis['expected_marker_oid'] is not None:
         raise RotationError("permanent marker does not name a first migration")
     return row
@@ -1470,7 +1473,8 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
     if observed['marker'] is None:
         raise RotationError("FIRST_MIGRATION_INCOMPLETE: no ordinary currentness before marker")
     pointer = _read_pointer(context, observed['pointer'])
-    record, epoch_oid = read_epoch(context, pointer['continuity_epoch'])
+    closing = {}
+    record, epoch_oid = read_epoch(context, pointer['continuity_epoch'], closing=closing)
     intent, intent_oid = read_publication(context, record, epoch_oid)
     if intent['pointer_oid'] != observed['pointer']:
         raise RotationError("current pointer is not the exact retained publication intent")
@@ -1494,7 +1498,7 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
     if oid is None:
         raise RotationError("current generation has no terminal v3 receipt")
     receipt_matches_pointer(context, read_receipt(context, ref + "@" + oid), pointer, observed['pointer'])
-    marker = verify_marker(context, observed['marker'], pointer)
+    marker = verify_marker(context, observed['marker'], pointer, closing)
     if record['expected_marker_oid'] is not None and record['expected_marker_oid'] != observed['marker']:
         raise RotationError("permanent migration marker was replaced")
     if record['expected_marker_oid'] is None and marker[4] != pointer['continuity_epoch']:
@@ -1506,9 +1510,14 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
         raise RotationError("historical object lacks its exact retained anchor")
     for retained in anchors.values():
         read_blob(context['repo'], retained)
+    # Recheck every retained anchor after opening the objects, including
+    # the publication intent and the first migration's historical evidence.
+    closing.update(anchors)
+    closing[anchor_ref(context, intent_oid)] = intent_oid
+    closing.update(history_guards)
     verify_custody(context)
     if (authorities(context) != observed or read_ref(context['repo'], ref) != oid
-            or not refs_match(context['repo'], history_guards)):
+            or not refs_match(context['repo'], closing)):
         raise RotationError("currentness authorities changed during readback")
     result = dict(pair, pointer=pointer, pointer_oid=observed['pointer'], marker_oid=observed['marker'],
                   receipt_token=ref + "@" + oid, epoch_oid=epoch_oid)
@@ -1516,7 +1525,7 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
         # Output from this completed owner JOIN, never supplied evidence. The
         # private witness is admitted by require_current_generation_join_v1.
         _current_read._capture_join_v1(_CURRENT_GENERATION_ISSUER_V1, context, result,
-            observed, record, epoch_oid, intent_oid, history_guards, marker)
+            observed, record, epoch_oid, intent_oid, closing, marker)
     return result
 
 
@@ -2147,10 +2156,6 @@ class _CurrentGenerationReadV1:
         guards[ref] = oid
         pred_ref, pred_oid = split_receipt_token(context, pointer['predecessor_receipt_ref_oid'])
         guards[pred_ref] = pred_oid
-        for retained_oid in (observed['pointer'], observed['marker'], observed['invalidation'],
-                             pointer['invalidation_oid'], oid, epoch_oid, intent_oid,
-                             prepared['predecessor']['receipt_oid'], marker[8]):
-            guards[anchor_ref(context, retained_oid)] = retained_oid
         current = {'controller_id':context['controller'], 'repository_identity':str(context['repo']),
             'explicit_run_root':str(context['run_root']), 'claim_id':context['claim_id'],
             'continuity_receipt':joined['receipt_token'], 'continuity_generation':pointer['continuity_epoch'],

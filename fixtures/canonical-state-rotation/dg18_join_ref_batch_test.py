@@ -21,6 +21,7 @@ OPTIONS,UNIT_ARGS=PARSER.parse_known_args()
 ROOT=OPTIONS.repo_root.resolve(strict=True)
 METHODS=(
  'test_actual_complete_joins_use_fresh_closed_censuses',
+ 'test_anchor_removed_after_opening_batch_refuses_before_return',
  'test_loaded_custody_before_and_during_plain_join_refuses',
  'test_selected_scope_identity_nested_reset_and_exception_close',
  'test_outside_join_expected_old_transaction_keeps_original_reader',
@@ -144,6 +145,40 @@ class CurrentJoinRefBatch(unittest.TestCase):
    'fresh_ref_population_readers':len(adapters),'population_sizes':[len(row['names']) for row in populations],
    'fresh_object_read_count_per_join':midpoint,'exact_same_object_read_sequence_each_join':True,
    'receipt_token':first['receipt_token'],'refs_objects_generation_unchanged':True})
+
+ def test_anchor_removed_after_opening_batch_refuses_before_return(self):
+  C=self.C;context=self.context
+  before=self.snapshot()
+  first=C.require_current_generation_join_v1(context)
+  pointer=first['pointer_oid']
+  ref=C.anchor_ref(context,pointer)
+  publication=C.publication_ref(context,first['pointer']['continuity_epoch'])
+  intent=C.read_ref(context['repo'],publication)
+  for oid in (pointer,intent):
+   target=C.anchor_ref(context,oid)
+   observed=[]
+   actual=C.refs_match
+   def intervene(repo,expected):
+    matched=actual(repo,expected)
+    if ref in expected:
+     observed.append((dict(expected),matched))
+     if len(observed)==1 and matched:
+      self.subject.git('update-ref','-d',target,oid)
+    return matched
+   with mock.patch.object(C,'refs_match',intervene):
+    with self.assertRaisesRegex(C.RotationError,'currentness authorities changed'):
+     C.require_current_generation_join_v1(context)
+   self.assertEqual(len(observed),2)
+   opening,closing=observed
+   self.assertTrue(opening[1]);self.assertFalse(closing[1])
+   self.assertLessEqual(opening[0].items(),closing[0].items())
+   self.assertEqual(closing[0][target],oid)
+   self.assertIsNone(C.read_ref(context['repo'],target))
+   self.events.append({'removed_after_opening':target,'closing_refused':True})
+   # Only restore this disposable control's injected absence, never a real subject.
+   self.subject.git('update-ref',target,oid,'0'*40)
+   self.assertEqual(C.require_current_generation_join_v1(context),first)
+   self.assertEqual(self.snapshot(),before)
 
  def test_loaded_custody_before_and_during_plain_join_refuses(self):
   C=self.C;self.assertIs(C.projection_helper(),self.case.helper)
