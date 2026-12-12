@@ -2343,6 +2343,16 @@ mutable decisions. The first exact token request opens the isolated encoder.
 Each call validates the supplied encoding and counts its new components.
 No count, Git object or currentness proof carries to another observation.
 The counter is local to the calling thread and ends before successful return.
+On Linux the JOIN requests return of free heap pages where malloc_trim is
+available before acquiring the next physical observation. The lifetime RSS
+high-water mark includes all prior allocations and cannot be lowered by that
+request. Absence of the hint gives no budget exemption. The encoder streams
+the pinned ranks without retaining a second population of split lines.
+The 65,536 KiB Linux process bound remains distinct from the Windows Job
+envelope. The five seconds apply to the selected release call through counter
+retirement. Neither the compound constructed finish-d sequence nor the outer
+test duration is that single operation. A worker refusal and an enclosing
+measurement require separate receiving.
 Expiry, bad framing, child failure or unresolved retirement cannot produce a
 successful release response. A deadline refusal can follow a landed terminal
 record, so inspect the actual retained state before any further authorized work.

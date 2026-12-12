@@ -149,8 +149,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 208121
-_PROJECTION_MODULE_SHA256 = 'f77bfe0f28a2f58f0659d0e3e5ec7915a104127ee8b7df31ec8eafc7bfb47c02'
+_PROJECTION_MODULE_BYTES = 208137
+_PROJECTION_MODULE_SHA256 = '9abf1b3b1033ff684ab1ee1aab0208db6e07bcb1e5b96849dc25ab8cd5ffcc78'
 _TYPED_PAIR_MODULE_BYTES = 71508
 _TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
 
@@ -1531,6 +1531,12 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
 
 @_scoped_git
 def require_current_generation_join_v1(context, *, _current_read=None):
+    # Return unused compiler heap before the bounded read. Peak RSS never resets.
+    if sys.platform == 'linux':
+        import ctypes
+        trim = getattr(ctypes.CDLL(None), 'malloc_trim', None)
+        if trim:
+            trim(ctypes.c_size_t(0))
     with _current_join_reference_scope_v1(context['repo']):
         if _current_read is not None:
             _check_current_generation_mint_v1(_current_read, context)

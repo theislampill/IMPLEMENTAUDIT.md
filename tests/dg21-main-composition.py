@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-retention-close-v1')
+    successor = selected.pop('dg18-owner-heap-v1')
+    closing = selected.pop('dg18-retention-close-v1')
+    assert closing == load(tr, "70be4b6ed8c878eda0bf92cb1913d722476fc0b7").SOURCE_PROFILES_V1['dg18-retention-close-v1']
+    assert closing in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((closing,)) == 1158273
     review = selected.pop('dg18-review-binding-v1')
     assert review == load(tr, "a73d7d896f1827ee682413f94a25dfb9bed48f96").SOURCE_PROFILES_V1['dg18-review-binding-v1']
     assert review in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((review,)) == 1158133
@@ -57,7 +60,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1158273
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1158542
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
