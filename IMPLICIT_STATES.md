@@ -772,7 +772,12 @@ limit. It cannot determine why an author edited packaged text.
   form preserves the original denial and proves the exact accepted-D closure,
   reentry, original R2 and all seven ordered effect cells. The canonical
   historical reader validates retained Git objects, anchors and generation
-  files after optional native source/store retirement. Its result has no native
+  files after optional native source/store retirement. Each discharge read uses
+  CLAIM's fresh generation and retention companion, followed by the closing
+  reference fence. A five-second writer timeout can follow publication. Reconcile
+  the terminal ref and retained effects before any separately entitled action.
+  See `dg18_claim_discharge_test.py` and `test_dg18_maintenance_discharge.py`.
+  The historical read has no native
   effect entitlement or canonical currentness; every ordinary fresh writer still
   passes its own admission, retained-input, lease, invalidation and CAS guards.
 - The health-entry journal drains positive short writes and records in-memory
