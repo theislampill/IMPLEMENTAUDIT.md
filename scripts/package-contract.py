@@ -279,6 +279,9 @@ def validate_contract(root: Path) -> dict[str, Any]:
                    "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS,
                    "7": DG18_V7_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
+    for role, budget in contract["budgets"].items():
+        if type(budget["rounding_unit_bytes"]) is not int:
+            raise ContractError(f"budgets: {role} rounding unit must be integer bytes")
     approval = EXPECTED_BUDGET_REVISION["owner_approval"]
     approval_path = root / approval["path"]
     try:

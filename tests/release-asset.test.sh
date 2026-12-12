@@ -1655,7 +1655,10 @@ with zipfile.ZipFile(asset) as zf:
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
     if package_budget["budget_revision"]["revision"] != 8:
         raise SystemExit("standalone budget is not prospective portfolio revision 8")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"], declared_budget["rounding_unit_bytes"]) != (722000, 2000, "PORTFOLIO_COMPLETION", 1):
+    if (type(declared_budget["rounding_unit_bytes"]) is not int
+            or (declared_budget["cap_bytes"], declared_budget["reserve_bytes"],
+                declared_budget["owner"], declared_budget["rounding_unit_bytes"])
+            != (722000, 2000, "PORTFOLIO_COMPLETION", 1)):
         raise SystemExit("standalone declaration differs from the approved decimal portfolio revision 8 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):

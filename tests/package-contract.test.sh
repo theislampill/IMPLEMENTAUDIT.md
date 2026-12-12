@@ -223,6 +223,8 @@ for mutation in missing-reserve reduced-reserve unapproved-revision \
     changed-first-approval-history changed-second-history changed-third-history \
     changed-sixth-history changed-sixth-reserve-history missing-sixth-history \
     changed-seventh-history changed-seventh-reserve-history missing-seventh-history \
+    boolean-canonical_plugin-granularity boolean-standalone_compatibility-granularity \
+    float-canonical_plugin-granularity float-standalone_compatibility-granularity \
     unexpected-current-as-history historical-v5 historical-v6 missing-history; do
   fixture="$tmp/$mutation"
   make_fixture "$fixture"
@@ -269,6 +271,9 @@ elif mutation == "changed-seventh-reserve-history":
     data["budget_history"]["7"]["standalone_compatibility"]["reserve_bytes"] = 1999
 elif mutation == "missing-seventh-history":
     data["budget_history"].pop("7")
+elif mutation.endswith("-granularity"):
+    kind, role = mutation.removesuffix("-granularity").split("-", 1)
+    data["budgets"][role]["rounding_unit_bytes"] = True if kind == "boolean" else 1.0
 elif mutation == "unexpected-current-as-history":
     data["budget_history"]["8"] = data["budgets"]
 elif mutation == "historical-v5":
@@ -298,7 +303,7 @@ else:
 path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 PY
   case "$mutation" in
-    *reserve) expected="budgets" ;;
+    *reserve|*granularity) expected="budgets" ;;
     *history) expected="budget_history" ;;
     *) expected="budget_revision" ;;
   esac
