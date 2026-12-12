@@ -2290,3 +2290,19 @@ short cooperative conflict gate. Archive and retention ref creation use Git
 verification. Superseding actions retain the exact original C02 context
 object across the existing lease. See receiving_routes_test.py for the
 effectful-recovery, protective-invalidation, peer and separate-authority cases.
+
+## R0002-VERIFICATION-WINDOW
+
+The governed producer opens a prepared entry and records the declared
+population. After completion and chain.done it closes with a separate receipt.
+Closure records an endpoint even if it differs from opening. The window check
+compares both digest-bound populations and requires local commits, matching
+declarations and a terminal marker. A later edit or restoration at unchanged
+HEAD can neither invalidate a valid historical interval nor repair an invalid
+one. Current reuse needs its own currentness proof. Open windows still require
+live identities and withhold intersecting planned mutations. A mismatch needs
+separate reconciliation, never substitution of later bytes.
+
+See skills/implementaudit/scripts/check-evidence-anchor.sh, its caller
+apply-observed-mutation.sh, tests/verification-window-contract.test.sh (F44)
+and tests/observation-bound-mutation-integrity.test.sh (window interlock).
