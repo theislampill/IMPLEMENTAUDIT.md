@@ -21,6 +21,8 @@ make_candidate() {
   cp -R "$repo_root/skills" "$candidate/skills"
   cp "$repo_root/scripts/package-contract.py" "$candidate/scripts/package-contract.py"
   cp "$repo_root/package/implementaudit-package.json" "$candidate/package/implementaudit-package.json"
+  mkdir -p "$candidate/package/budgets"
+  cp "$repo_root/package/budgets/portfolio-v8-owner-approval.md" "$candidate/package/budgets/"
   cp "$repo_root/tests/scarce-resource-rehearsal-contract.test.sh" "$candidate/tests/"
   cp "$repo_root/fixtures/scarce-resource-rehearsal/cases.json" \
     "$candidate/fixtures/scarce-resource-rehearsal/"

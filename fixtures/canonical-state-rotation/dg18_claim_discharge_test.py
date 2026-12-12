@@ -54,14 +54,9 @@ if __name__ == '__main__' and not OPTIONS.isolated_child and not any(
             argv += ['--evidence-directory', str(OPTIONS.evidence_directory)]
         if OPTIONS.retain_failed_subjects:
             argv += ['--retain-failed-subjects']
-        # Keep the complete caller and every real import in the measured child.
-        # On Linux return large temporary compiler allocations to the OS promptly.
-        # The kernel high-water mark includes startup and all transient allocations.
-        environment = os.environ.copy()
-        if sys.platform.startswith('linux'):
-            environment.update(PYTHONMALLOC='malloc', MALLOC_MMAP_THRESHOLD_='65536',
-                               MALLOC_TRIM_THRESHOLD_='65536')
-        result = subprocess.run([*argv, 'PublicDischarge.' + method, '-v'], check=False, env=environment)
+        # Keep the real caller and inherited allocator. Never reset or
+        # subtract any part of this process's lifetime high-water mark.
+        result = subprocess.run([*argv, 'PublicDischarge.' + method, '-v'], check=False)
         failures += result.returncode != 0
     print(json.dumps({'scope': 'CLAIM_DISCHARGE_FRESH_PROCESSES_NO_PEAK_SUBTRACTION',
                       'methods': len(METHODS), 'failed_processes': failures}, sort_keys=True), flush=True)
@@ -289,9 +284,6 @@ class PublicDischarge(unittest.TestCase):
         packet_path.write_text(json.dumps(packet, sort_keys=True, indent=2) + '\n')
         argv = [sys.executable, '-B', str(consumer), '--packet', str(packet_path),
                 '--result', str(result_path)]
-        if mode == 'release':
-            # Keep the standard allocator for this fresh, CPU-intensive child.
-            argv = ['/usr/bin/env', 'PYTHONMALLOC=pymalloc', *argv]
         if B.LAUNCHER is not None:
             returncode = B.LAUNCHER.run(argv, log_path=log_path, timeout=240)['returncode']
         else:

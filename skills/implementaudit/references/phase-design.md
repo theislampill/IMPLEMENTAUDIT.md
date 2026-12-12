@@ -4,46 +4,24 @@ Use phases when a supplied audit or synthesized goal is too large, risky, or dep
 
 ## Native integration support reference
 
-Phase design supports native audit-object integration by preserving read-only audit-object closure boundaries, repo-content-as-data security handling, branch/diff classification, execute/review isolation, and reconciliation inside the run root. The primary behavioral contracts live in `audit-category-matrix.md` and
-`plan-lifecycle.md`; `terminology-integration.md` supplies only route/field/checker
-terms that strengthen those native contracts. Phases carry those contracts into executable specs.
+Phase design supports native audit-object integration by preserving read-only audit-object closure boundaries, repo-content-as-data security handling, branch/diff classification, execute/review isolation, and reconciliation inside the run root. The primary behavioral contracts live in `audit-category-matrix.md` and `plan-lifecycle.md`; `terminology-integration.md` supplies only route/field/checker terms that strengthen those native contracts. Phases carry those contracts into executable specs.
 
 ## Phase rules
 
 - Each phase must close one coherent slice of audit risk.
-- Each phase mutates or verifies against the same `tdqyq-audit-object` unless an
-  owner decision explicitly splits the work into a new audit object.
-- Release-affecting or package-boundary phases must first update the audit
-  object with the finding and allowed scope, then use `ydqyq-audit-action`
-  operations to implement against that object, then verify the object's terminal
-  state.
-- Each phase needs an owner/source, acceptance criteria, Smoke A, Smoke B, and
-  a rollback or deferral path.
-- If an external term is used, each phase needs its native parent, runtime
-  phase, route or lens, owner/source, evidence boundary, Andon trigger,
-  fixture/checker or justified non-mechanical boundary, and final-audit check.
-- Stage 4 derives the phase count from dependencies, risk, and evidence shape;
-  do not merge unrelated work to fit an artificial count.
-- Stage 5 writes a namespaced run root under
-  `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/` when phase planning is selected:
-  `ROADMAP.md`, `STATE.md`, `THINKING.md`, `PROTOCOL.md`, `context.md`,
-  `tools.md`, `sidecars.md`, `applied-context.md` or
-  `applied-memories.md`, `repo-map.md` for brownfield work, and one
-  `phases/phase-N.md` file per phase.
-- Final audit and cleanliness checks use complete working-tree comparison
-  against the phase baseline when available.
-- `P0` work precedes `P1`; `P1` precedes `P2` unless a dependency demands a
-  different order.
+- Each phase mutates or verifies against the same `tdqyq-audit-object` unless an owner decision explicitly splits the work into a new audit object.
+- Release-affecting or package-boundary phases must first update the audit object with the finding and allowed scope, then use `ydqyq-audit-action` operations to implement against that object, then verify the object's terminal state.
+- Each phase needs an owner/source, acceptance criteria, Smoke A, Smoke B, and a rollback or deferral path.
+- If an external term is used, each phase needs its native parent, runtime phase, route or lens, owner/source, evidence boundary, Andon trigger, fixture/checker or justified non-mechanical boundary, and final-audit check.
+- Stage 4 derives the phase count from dependencies, risk, and evidence shape; do not merge unrelated work to fit an artificial count.
+- Stage 5 writes a namespaced run root under `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/` when phase planning is selected: `ROADMAP.md`, `STATE.md`, `THINKING.md`, `PROTOCOL.md`, `context.md`, `tools.md`, `sidecars.md`, `applied-context.md` or `applied-memories.md`, `repo-map.md` for brownfield work, and one `phases/phase-N.md` file per phase.
+- Final audit and cleanliness checks use complete working-tree comparison against the phase baseline when available.
+- `P0` work precedes `P1`; `P1` precedes `P2` unless a dependency demands a different order.
 - Generated artifacts follow generator-first policy.
 - Scope creep is logged instead of silently absorbed.
 - A blocked dependency defers dependents; it does not license guesswork.
-- There is no artificial phase-count cap. Use as many phases as evidence and
-  rollback safety require.
-- Namespaced planning artifacts prevent run artifact clobbering. They do not
-  make simultaneous source edits safe; use separate git worktrees for true
-  parallel implementation, nor do they make source edits safe while a
-  verification is reading the same tree; see the verification-window rule in
-  `templates/PROTOCOL.md`.
+- There is no artificial phase-count cap. Use as many phases as evidence and rollback safety require.
+- Namespaced planning artifacts prevent run artifact clobbering. They do not make simultaneous source edits safe; use separate git worktrees for true parallel implementation, nor do they make source edits safe while a verification is reading the same tree; see the verification-window rule in `templates/PROTOCOL.md`.
 
 ## Owner/source discipline
 
@@ -90,9 +68,7 @@ AUDIT_COMPLETE
 IMPLEMENTAUDIT_RUN_COMPLETE
 ```
 
-`AUDIT_COMPLETE` means the audit object reached terminal verified closure, not
-merely that an auditing operation was attempted. `IMPLEMENTAUDIT_RUN_COMPLETE` may appear only after `AUDIT_COMPLETE`.
-`AUDIT_HANDOFF` is a handoff path only when gaps, blockers, or handoff-required caveats remain; do not print it with `IMPLEMENTAUDIT_RUN_COMPLETE`.
+`AUDIT_COMPLETE` means the audit object reached terminal verified closure, not merely that an auditing operation was attempted. `IMPLEMENTAUDIT_RUN_COMPLETE` may appear only after `AUDIT_COMPLETE`. `AUDIT_HANDOFF` is a handoff path only when gaps, blockers, or handoff-required caveats remain; do not print it with `IMPLEMENTAUDIT_RUN_COMPLETE`.
 
 Use `"${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh` for deliverable and added-line checks when a baseline is available. If the baseline is missing or invalid, mark the evidence as weaker rather than claiming full release proof.
 
@@ -112,8 +88,7 @@ Before any risky brownfield mutation — schema migration, public API change, de
 **Rule P4-4 — Package and release phases must be separate.**
 Phases that *build* artifacts (compile, zip, sign) must not be merged with phases that *publish* them (push to registry, create GitHub release, deploy). Each has a distinct evidence boundary:
 - Package evidence: locally-produced file + checksum
-- Release evidence: live-registry confirmation or live-URL response
-Merging these hides whether the release step actually ran.
+- Release evidence: live-registry confirmation or live-URL response Merging these hides whether the release step actually ran.
 
 **Rule P4-5 — Provenance boundary crossing requires fresh Smoke Before Claim.**
 When work crosses a provenance boundary (local → package, package → release, release → deployment), the receiving phase must run its own Smoke Before Claim. It may not inherit the prior phase's evidence as proof of the new boundary. Each boundary adds a "Remaining risk" entry if the live check is blocked.
@@ -132,13 +107,9 @@ A "Polish & Harden" phase is a native optional terminal phase shape in IMPLEMENT
 - high-risk runs with many acceptance criteria
 
 Polish & Harden phases must:
-- address operational concerns only: cleanliness, generated artifact freshness,
-  stale docs, dead/debug debris, UX/accessibility where relevant, proof-boundary
-  wording, identity hygiene
-- not introduce new feature scope (new features discovered during this phase are
-  logged as scope creep and deferred)
-- verify that no extra command branding, slash-command variant, or marker
-  appears in tracked surfaces
+- address operational concerns only: cleanliness, generated artifact freshness, stale docs, dead/debug debris, UX/accessibility where relevant, proof-boundary wording, identity hygiene
+- not introduce new feature scope (new features discovered during this phase are logged as scope creep and deferred)
+- verify that no extra command branding, slash-command variant, or marker appears in tracked surfaces
 - run all smoke checks and mandatory commands from earlier phases
 
 Skippable with explicit rationale in the final audit ledger documenting: what was skipped, why, and what alternative coverage (or owner decision) justifies the skip. Undocumented omission is treated as a gap per Rule P4-7.
@@ -188,10 +159,7 @@ For material currentness, receiver, evaluator, proof, consequence or recovery, r
 
 The same row's `CANDIDATE_CONTROLLED_VALIDATION_POLICY` surface activates only when candidate semantics intersect validation authority judging that candidate; path/name/support changes alone and product-only work stay ordinary.
 
-Classify `PRODUCT_ONLY`, `POLICY_STRENGTHENING`, `AUTHORISED_POLICY_CHANGE`,
-`CANDIDATE_CONTROLLED_POLICY_WEAKENING`, `NEW_POLICY_NO_BASELINE_EQUIVALENT`, or
-`COUPLED_OR_UNRESOLVED` without replacing product/evaluator class. Candidate
-deletion, skip, config, narrowing, bypass, registry removal, or unreachable owner cannot self-authenticate green. Strengthening supplements the required baseline; authorised repair retains witness, contract, and four held-outs; genuinely new policy also needs external owner authority and independent discrimination.
+Classify `PRODUCT_ONLY`, `POLICY_STRENGTHENING`, `AUTHORISED_POLICY_CHANGE`, `CANDIDATE_CONTROLLED_POLICY_WEAKENING`, `NEW_POLICY_NO_BASELINE_EQUIVALENT`, or `COUPLED_OR_UNRESOLVED` without replacing product/evaluator class. Candidate deletion, skip, config, narrowing, bypass, registry removal, or unreachable owner cannot self-authenticate green. Strengthening supplements the required baseline; authorised repair retains witness, contract, and four held-outs; genuinely new policy also needs external owner authority and independent discrimination.
 
 Moved validation owners remain normally discoverable; otherwise FAIL unless authoritative migration proves route and equivalent-or-stronger property (R001E owns reachability). In R0023 record full candidate/parent identities, exact changed versus invoked owners, independent owner/contract/effective boundary and distinct authority identity, retained witness in the complete evidence population, classification, four baseline/candidate verdicts, discovery/migration, residual coupling, rollback/reclassification. Derive—not assert with bare Booleans— activation, authority, retention, and equivalence. Add no universal ledger, test-path trigger, model call, helper, marker, or parallel lifecycle.
 
@@ -199,8 +167,7 @@ Moved validation owners remain normally discoverable; otherwise FAIL unless auth
 
 For trade-offs, resource or solver decisions and linked evidence transfer, read the applicable rules in `planning-depth.md`. For receiving reviewer/team evidence, read `child-agents.md`'s independence and shared-state rules even without dispatch. These conditional reads preserve each owner's triggers and cheap paths; they require no planner stages, study or worksheet.
 
-For an identification, semantic-transfer, requirement or whole-result claim, bind the actual receiving query before choosing evidence or a representation. State the observations, their protocol and admissible alternatives. A query can be identified without a unique model or nuisance coordinates. Keep finite agreement, prediction, parameter recovery and causal identification distinct; an exact model-family calculation does not establish real-system inclusion. For an action consumer, apply the nonempty-family and common-action rule in
-`planning-depth.md`.
+For an identification, semantic-transfer, requirement or whole-result claim, bind the actual receiving query before choosing evidence or a representation. State the observations, their protocol and admissible alternatives. A query can be identified without a unique model or nuisance coordinates. Keep finite agreement, prediction, parameter recovery and causal identification distinct; an exact model-family calculation does not establish real-system inclusion. For an action consumer, apply the nonempty-family and common-action rule in `planning-depth.md`.
 
 For a transformation, bind source and target meanings, units, scope, observed behavior/effects, map and information loss. A many-to-one map suffices when all source states it collapses agree on the receiving query; do not demand global injectivity for that narrower promise. Keep an adequate implicit relation without choosing a branch unless the consumer needs one and its extra premise is supplied. Byte equality or a round trip establishes only its stated byte or representation property, not external meaning. After abstraction or another transfer, establish target membership, suite completeness and observed agreement in the same actual receiving fault/representation domain; raw-suite completeness does not automatically survive that transfer.
 
@@ -242,8 +209,7 @@ See `fixtures/phase-design/` in the IMPLEMENTAUDIT source repo (repo-side; not s
 
 ## Stage 6 self-critique
 
-Before handoff or mutation through a generated phase plan, print
-`Self-critique:` and check at least:
+Before handoff or mutation through a generated phase plan, print `Self-critique:` and check at least:
 
 - falsifiable acceptance criteria
 - phase atomicity
@@ -259,6 +225,4 @@ Patch the phase artifacts before proceeding when the critique finds a gap. Show 
 
 ## Stage 6.ii pre-flight
 
-Deduplicate mandatory commands across phase specs and run the safe baseline set once before Stage 7 handoff or phase-plan mutation. Print `PREFLIGHT_GREEN` or
-`PREFLIGHT_RED`. Red pre-flight must classify failures as target, unrelated, or
-unclear; unrelated or unclear failures require Andon or OWNER DECISION. Failed, timed-out, hung, or substituted commands must be recorded as Andons before any rerun/substitute is used as evidence.
+Deduplicate mandatory commands across phase specs and run the safe baseline set once before Stage 7 handoff or phase-plan mutation. Print `PREFLIGHT_GREEN` or `PREFLIGHT_RED`. Red pre-flight must classify failures as target, unrelated, or unclear; unrelated or unclear failures require Andon or OWNER DECISION. Failed, timed-out, hung, or substituted commands must be recorded as Andons before any rerun/substitute is used as evidence.

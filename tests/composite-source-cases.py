@@ -33,6 +33,10 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+JOIN_REUSE_PROFILE = 'dg18-join-reuse-v1'
+RECOVERY_FENCE_PROFILE = 'dg18-recovery-fence-v1'
+HEAP_PROFILE = 'dg18-owner-heap-v1'
+CLOSING_PROFILE = 'dg18-retention-close-v1'
 REVIEW_PROFILE = 'dg18-review-binding-v1'
 COUNTER_PROFILE = 'dg18-counter-v1'
 BRACKET_PROFILE = 'dg18-bracket-v1'
@@ -1910,6 +1914,11 @@ class CompositeSourceCases(unittest.TestCase):
         live_loader = load("hosted_scan_source_loader", ROOT / "scripts/load-work-graph-c5-executor.py")
         fixture = load("retained_c5_selector_fixture", ROOT / "tests/c5-selected-source-fixture.py")
         archive = fixture.pre_f_members(ROOT)
+        # V55 retains its producer. Revision 8 changes the current builder only;
+        # receive the exact old bytes before the no-dispatch source-loading fence.
+        builder = "scripts/package-contract.py"
+        retained_builder = fixture._git(ROOT, "show",
+            "e4b18d00fd0d95390508a4f6036596ded6bc5040:" + builder)
         historical = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="c5-retained-profiles-")))
         revisions = (
             live_loader.R5_HOST02_RUNTIME_SOURCE_REVISION, live_loader.R5_CANONICAL02_RUNTIME_SOURCE_REVISION,
@@ -1958,8 +1967,19 @@ class CompositeSourceCases(unittest.TestCase):
                          loader.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,
                          loader.R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION):
                 self.assertEqual(retained_canonical02.SOURCES[name][0], (ROOT / name).read_bytes())
-            builder = "scripts/package-contract.py"
-            self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
+            self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256(retained_builder).hexdigest())
+            producer_members = set(selected.B.SPEC["programs"]) | set(selected.B.SPEC["payload_sources"])
+            retained_state = {"files": {name: {"sha256": hashlib.sha256(
+                retained_builder if name == builder else (ROOT / name).read_bytes()).hexdigest()}
+                for name in producer_members}}
+            self.assertEqual(selected.B._producer_contract(retained_state)["selected_programs"],
+                             selected.B.SPEC["programs"])
+            # Loading an engine is not admission of a changed producer or native run.
+            current_digest = hashlib.sha256((ROOT / builder).read_bytes()).hexdigest()
+            self.assertNotEqual(current_digest, selected.B.SPEC["programs"][builder])
+            retained_state["files"][builder]["sha256"] = current_digest
+            with self.assertRaisesRegex(ValueError, "^C5 original producer source differs: scripts/package-contract[.]py$"):
+                selected.B._producer_contract(retained_state)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
             predecessor = loader._Engine(loader.R5_HOSTED_PROFILE,
@@ -2817,7 +2837,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -2929,6 +2949,18 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        reuse = retained_profiles.pop(JOIN_REUSE_PROFILE)
+        self.assertIn(reuse, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(reuse))
+        recovery = retained_profiles.pop(RECOVERY_FENCE_PROFILE)
+        self.assertIn(recovery, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(recovery))
+        heap = retained_profiles.pop(HEAP_PROFILE)
+        self.assertIn(heap, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(heap))
+        closing = retained_profiles.pop(CLOSING_PROFILE)
+        self.assertIn(closing, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(closing))
         review = retained_profiles.pop(REVIEW_PROFILE)
         self.assertIn(review, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(review))
@@ -3044,7 +3076,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[REVIEW_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[JOIN_REUSE_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)

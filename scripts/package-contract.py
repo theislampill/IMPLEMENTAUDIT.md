@@ -140,13 +140,13 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 7,
+    "revision": 8,
     "applicability": "prospective",
-    "owner": "DG18",
-    "supersedes_revision": 6,
+    "owner": "PORTFOLIO_COMPLETION",
+    "supersedes_revision": 7,
     "owner_approval": {
-        "path": "package/budgets/dg18-v7-owner-approval.md",
-        "sha256": "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30"
+        "path": "package/budgets/portfolio-v8-owner-approval.md",
+        "sha256": "13a90cd5817d5e7ed9522c4fe06c263563bf20aeadd0446b1d951fa09e9401bf"
     }
 }
 PR255_V4_BUDGETS = {
@@ -162,9 +162,15 @@ PR255_V6_BUDGETS = {
     role: {**budget, "cap_bytes": 655360}
     for role, budget in PR255_V4_BUDGETS.items()
 }
-EXPECTED_BUDGETS = {
+DG18_V7_BUDGETS = {
     role: {**budget, "cap_bytes": 720896, "owner": "DG18"}
     for role, budget in PR255_V6_BUDGETS.items()
+}
+# Revision 8 selects an exact decimal byte ceiling, not a 64 KiB increment.
+EXPECTED_BUDGETS = {
+    role: {**budget, "rounding_unit_bytes": 1, "cap_bytes": 722000,
+           "owner": "PORTFOLIO_COMPLETION"}
+    for role, budget in DG18_V7_BUDGETS.items()
 }
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -270,8 +276,18 @@ def validate_contract(root: Path) -> dict[str, Any]:
     )
     require_equal("budget_history", contract.get("budget_history"),
                   {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
-                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS})
+                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS,
+                   "7": DG18_V7_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
+    approval = EXPECTED_BUDGET_REVISION["owner_approval"]
+    approval_path = root / approval["path"]
+    try:
+        if not stat.S_ISREG(approval_path.lstat().st_mode):
+            raise ContractError("budget_revision owner approval must be a regular source file")
+        approval_digest = hashlib.sha256(approval_path.read_bytes()).hexdigest()
+    except OSError as exc:
+        raise ContractError("budget_revision owner approval cannot be read") from exc
+    require_equal("budget_revision owner approval bytes", approval_digest, approval["sha256"])
     require_equal(
         "generic_activegraph_dependency",
         contract.get("generic_activegraph_dependency"),

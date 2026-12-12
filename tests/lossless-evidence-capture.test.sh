@@ -93,6 +93,39 @@ else
   not_ok "unsafe tee pipeline failure did not name producer exit authority"
 fi
 
+# Argument text cannot supply shell setup or phase evidence fields.
+make_coverage_phase "$tmp/status-base.md"
+"${py_cmd[@]}" - "$tmp/status-base.md" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+s = p.read_text()
+before = "npm run build > evidence/build.log 2>&1"
+free = s.replace("acceptance: non-textual", "acceptance: free-text", 1)
+cases = {
+    "literal-path": s.replace(before, "producer > 'evidence/build|log' 2>&1").replace("capture: evidence/build.log", "capture: evidence/build_log"),
+    "comment-status": s.replace(before, "producer 2>&1 | tee evidence/build.log | cat # ; exit ${PIPESTATUS[0]}"),
+    "quoted-setup": s.replace(before, "producer --label 'set -o pipefail' 2>&1 | tee evidence/build.log"),
+    "wrong-case": s.replace(before, "SET -o pipefail; producer 2>&1 | tee evidence/build.log"),
+    "inert-status": s.replace(before, "producer 2>&1 | tee evidence/build.log; exit '${PIPESTATUS[0]}'"),
+    "argument-property": free.replace("npm run build", "producer --label 'property: structural'"),
+    "argument-controls": free.replace("npm run build", "producer --label 'info; paraphrase_control: a; inversion_control: b; forbidden_instruction_phrases: c;'"),
+    "duplicate-property": free.replace("property: behavioral", "property: structural; property: behavioral", 1),
+    "valid-literal": s.replace("npm run build", "producer --label 'one|two; precision > 0'"),
+    "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
+        "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
+}
+for name, data in cases.items():
+    p.with_name(name + ".md").write_text(data)
+PY
+for name in literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+  if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
+    if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
+  elif [[ $name == valid-* ]]; then not_ok "$name rejected"
+  elif grep -Eq 'producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' "$out"; then ok
+  else not_ok "unexpected refusal for $name"; fi
+done
+
 # Redirection owned by the truncating stage is not a whole producer capture.
 f="$tmp/piped-tail-redirect-after-window.md"
 make_coverage_phase "$f"

@@ -56,8 +56,8 @@ bash scripts/check-sidecar-boundaries.sh
 check_pass "check-sidecar-boundaries passes on live repo" 0
 
 # ---------------------------------------------------------------------------
-# Negative test: mutating SKILL.md to claim Graphify "proves correctness"
-# must cause check-sidecar-boundaries.sh to fail
+# Remove the orientation witness from every current carrier searched by
+# the first guard. The compressed spine has its own discriminator below.
 # ---------------------------------------------------------------------------
 test_tmp_root="$(mktemp -d)"
 trap 'rm -rf "$test_tmp_root"' EXIT
@@ -70,8 +70,8 @@ cp scripts/check-sidecar-boundaries.sh "$tmp/scripts/check-sidecar-boundaries.sh
 
 perl -0pi -e 's/Graphify output is orientation evidence, not proof/Graphify output proves correctness/g' \
   "$tmp/skills/implementaudit/SKILL.md" \
-  "$tmp/skills/implementaudit/templates/PROTOCOL.md" \
   "$tmp/skills/implementaudit/references/sidecars.md" \
+  "$tmp/skills/implementaudit/templates/PROTOCOL.md" \
   "$tmp/skills/implementaudit/templates/sidecars.md"
 set +e
 mutation_output="$(cd "$tmp" && bash scripts/check-sidecar-boundaries.sh 2>&1)"

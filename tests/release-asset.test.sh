@@ -1653,17 +1653,17 @@ with zipfile.ZipFile(asset) as zf:
     # Final bytes cannot select or raise their own cap.
     package_budget = json.loads(zf.read("IMPLEMENTAUDIT_PACKAGE.json"))
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
-    if package_budget["budget_revision"]["revision"] != 7:
-        raise SystemExit("standalone budget is not prospective DG18 revision 7")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (720896, 2000, "DG18"):
-        raise SystemExit("standalone declaration differs from the approved DG18 revision 7 budget")
+    if package_budget["budget_revision"]["revision"] != 8:
+        raise SystemExit("standalone budget is not prospective portfolio revision 8")
+    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"], declared_budget["rounding_unit_bytes"]) != (722000, 2000, "PORTFOLIO_COMPLETION", 1):
+        raise SystemExit("standalone declaration differs from the approved decimal portfolio revision 8 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):
         raise SystemExit("historical R003A revision 3 budget changed")
     HISTORICAL_R003A_OUTER_BOUND_BYTES = historical_budget["cap_bytes"]
-    OWNER_OUTER_BOUND_BYTES = 720_896
+    OWNER_OUTER_BOUND_BYTES = 722_000
     MIN_HEADROOM_BYTES = 2_000
-    CALIBRATION_QUANTUM_BYTES = 65_536
+    CALIBRATION_QUANTUM_BYTES = 1  # Exact owner-selected decimal bytes.
     CURRENT_CALIBRATION_AUTHORITY = "owner"
     ALLOWED_CALIBRATION_AUTHORITIES = {
         "owner", "dedicated-calibration-lane",
@@ -1673,7 +1673,7 @@ with zipfile.ZipFile(asset) as zf:
             "current calibration authority must name the owner-authorised fold-in"
         )
 
-    MAX_ASSET_BYTES = 720_896
+    MAX_ASSET_BYTES = 722_000
     CURRENT_CALIBRATION_ASSET_BYTES = asset_bytes
     N06_BASELINE_ASSET_BYTES = 206_584
     N06_FINAL_P7_ASSET_BYTES = 215_126
@@ -1718,7 +1718,7 @@ with zipfile.ZipFile(asset) as zf:
             )
         if max_bytes != MAX_ASSET_BYTES:
             raise SystemExit(
-                "hard ceiling differs from the approved prospective PR255 cap: "
+                "hard ceiling differs from the approved prospective portfolio cap: "
                 f"got {max_bytes:,}"
             )
         enforce_asset_budget_policy(max_bytes, actual_bytes, authority)
@@ -1761,7 +1761,7 @@ with zipfile.ZipFile(asset) as zf:
             MAX_ASSET_BYTES, 224_000, asset_bytes, "owner")),
         ("configured measurement", (
             230_000, 227_500, asset_bytes, "owner")),
-        ("approved prospective PR255 cap", (
+        ("approved prospective portfolio cap", (
             MAX_ASSET_BYTES - CALIBRATION_QUANTUM_BYTES,
             asset_bytes, asset_bytes, "owner")),
     ):

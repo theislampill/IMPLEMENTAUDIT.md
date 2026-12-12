@@ -778,6 +778,22 @@ limit. It cannot determine why an author edited packaged text.
   reconstruction. A POSIX loose-ref census can share directory pins within one
   side of a Git observation, never loose file values or handles across sides.
   The JOIN checks the retained anchor population and opens each distinct object.
+  For a first migration, the marker must name the exact joined receipt and
+  epoch. Its pointer and invalidation are already checked in this JOIN.
+  A later tip must independently open the original marker history. An anchored
+  allocation or publication is decoded from the exact bytes read under its
+  anchor. No object or marker conclusion crosses JOINs.
+  The closing reference check also covers the batched identities, original
+  marker and epoch evidence, retained publication intent and archive guards.
+  Plain and retained reads close the selected HEAD, epoch and publication
+  names and predecessor and marker receipt names. Recovery also carries the
+  failed allocation and the presence or absence of its receipt. Divergent
+  selections for one name refuse. See claim_transaction_test.py and
+  dg18_join_ref_batch_test.py for late loss and absent-receipt substitution.
+  A missing anchor at that observation withholds the result even when its
+  immutable object still reads correctly. This does not detect an unobserved
+  change restored between observations. The enclosing owner retains its own
+  currentness and expected-old checks before consequential writes.
   See `archive_v2_test.py` and the DG18 JOIN and archive ref batch tests.
   A five-second writer timeout can follow publication. Reconcile
   the terminal ref and retained effects before any separately entitled action.
@@ -2337,6 +2353,16 @@ mutable decisions. The first exact token request opens the isolated encoder.
 Each call validates the supplied encoding and counts its new components.
 No count, Git object or currentness proof carries to another observation.
 The counter is local to the calling thread and ends before successful return.
+On Linux the JOIN requests return of free heap pages where malloc_trim is
+available before acquiring the next physical observation. The lifetime RSS
+high-water mark includes all prior allocations and cannot be lowered by that
+request. Absence of the hint gives no budget exemption. The encoder streams
+the pinned ranks without retaining a second population of split lines.
+The 65,536 KiB Linux process bound remains distinct from the Windows Job
+envelope. The five seconds apply to the selected release call through counter
+retirement. Neither the compound constructed finish-d sequence nor the outer
+test duration is that single operation. A worker refusal and an enclosing
+measurement require separate receiving.
 Expiry, bad framing, child failure or unresolved retirement cannot produce a
 successful release response. A deadline refusal can follow a landed terminal
 record, so inspect the actual retained state before any further authorized work.

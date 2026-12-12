@@ -103,6 +103,7 @@ class SourceBoundaryCases(unittest.TestCase):
         self.repo.mkdir()
         members = command("git", "-C", str(SOURCE), "ls-files", "--", "skills").stdout.splitlines()
         members += [
+            "package/budgets/portfolio-v8-owner-approval.md",
             "package/implementaudit-package.json", ".codex-plugin/plugin.json",
             ".claude-plugin/plugin.json", ".claude-plugin/marketplace.json",
             "scripts/package-contract.py", "scripts/check-package-contract.sh",

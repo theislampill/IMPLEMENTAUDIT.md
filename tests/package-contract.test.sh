@@ -23,6 +23,8 @@ make_fixture() {
     "$target/skills/audit-state" "$target/skills/audit-assess" \
     "$target/skills/audit-implement" "$target/skills/audit-andon"
   cp package/implementaudit-package.json "$target/package/"
+  mkdir -p "$target/package/budgets"
+  cp package/budgets/portfolio-v8-owner-approval.md "$target/package/budgets/"
   cp .codex-plugin/plugin.json "$target/.codex-plugin/"
   cp .claude-plugin/plugin.json "$target/.claude-plugin/"
   cp .claude-plugin/marketplace.json "$target/.claude-plugin/"
@@ -220,6 +222,7 @@ for mutation in missing-reserve reduced-reserve unapproved-revision \
     missing-revision substituted-approval substituted-approval-path changed-history \
     changed-first-approval-history changed-second-history changed-third-history \
     changed-sixth-history changed-sixth-reserve-history missing-sixth-history \
+    changed-seventh-history changed-seventh-reserve-history missing-seventh-history \
     unexpected-current-as-history historical-v5 historical-v6 missing-history; do
   fixture="$tmp/$mutation"
   make_fixture "$fixture"
@@ -237,7 +240,7 @@ if mutation == "missing-reserve":
 elif mutation == "reduced-reserve":
     data["budgets"]["canonical_plugin"]["reserve_bytes"] = 1999
 elif mutation == "unapproved-revision":
-    data.setdefault("budget_revision", {})["revision"] = 8
+    data.setdefault("budget_revision", {})["revision"] = 9
 elif mutation == "missing-revision":
     data.pop("budget_revision", None)
 elif mutation == "substituted-approval":
@@ -260,8 +263,14 @@ elif mutation == "changed-sixth-reserve-history":
     data["budget_history"]["6"]["standalone_compatibility"]["reserve_bytes"] = 1999
 elif mutation == "missing-sixth-history":
     data["budget_history"].pop("6")
+elif mutation == "changed-seventh-history":
+    data["budget_history"]["7"]["canonical_plugin"]["cap_bytes"] = 722000
+elif mutation == "changed-seventh-reserve-history":
+    data["budget_history"]["7"]["standalone_compatibility"]["reserve_bytes"] = 1999
+elif mutation == "missing-seventh-history":
+    data["budget_history"].pop("7")
 elif mutation == "unexpected-current-as-history":
-    data["budget_history"]["7"] = data["budgets"]
+    data["budget_history"]["8"] = data["budgets"]
 elif mutation == "historical-v5":
     data["budget_revision"] = {
         "revision": 5, "applicability": "prospective", "owner": "PR255_COMPOSITE",
@@ -296,6 +305,19 @@ PY
   expect_reject "$mutation" "$fixture" "$expected"
 done
 
+# Metadata equality cannot substitute for the selected approval record's bytes.
+for mutation in missing changed nonregular; do
+  fixture="$tmp/approval-$mutation"
+  make_fixture "$fixture"
+  approval="$fixture/package/budgets/portfolio-v8-owner-approval.md"
+  case "$mutation" in
+    missing) rm "$approval"; expected="owner approval cannot be read" ;;
+    changed) printf '\nUnapproved record edit.\n' >>"$approval"; expected="owner approval bytes" ;;
+    nonregular) rm "$approval"; mkdir "$approval"; expected="owner approval must be a regular source file" ;;
+  esac
+  expect_reject "approval-$mutation" "$fixture" "$expected"
+done
+
 expect_budget_reject() {
   local role="$1" size="$2" expected="$3" output
   if output="$(bash "$checker" --check-budget-size "$role" "$size" 2>&1)"; then
@@ -313,12 +335,12 @@ expect_budget_reject canonical_plugin not-an-integer "artifact byte size is not 
 expect_budget_reject standalone_compatibility -1 "artifact byte size must be non-negative"
 
 for role in canonical_plugin standalone_compatibility; do
-  # Revision 7 retains the mandatory 2,000-byte reserve for both roles.
-  limit=718896
+  # Revision 8 selects decimal bytes and retains the mandatory 2,000-byte reserve.
+  limit=720000
   bash "$checker" --check-budget-size "$role" "$limit"
   expect_budget_reject "$role" "$((limit + 1))" "required reserve"
-  expect_budget_reject "$role" 720896 "required reserve"
-  expect_budget_reject "$role" 720897 "exceeds reviewed cap"
+  expect_budget_reject "$role" 722000 "required reserve"
+  expect_budget_reject "$role" 722001 "exceeds reviewed cap"
 done
 
 python - <<'PY'
@@ -369,6 +391,8 @@ if hashlib.sha256(Path("package/budgets/pr255-v5-owner-approval.md").read_bytes(
     raise SystemExit("historical revision 5 approval changed")
 if hashlib.sha256(Path("package/budgets/pr255-v6-owner-approval.md").read_bytes()).hexdigest() != "473e69644d4ff99d125c9569971c87cc8c90d0510a6991eed35ef00bf7e80b86":
     raise SystemExit("historical revision 6 approval changed")
+if hashlib.sha256(Path("package/budgets/dg18-v7-owner-approval.md").read_bytes()).hexdigest() != "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30":
+    raise SystemExit("historical revision 7 approval changed")
 for role in contract["budget_history"]["4"]:
     prior = {"budgets": contract["budget_history"]["4"]}
     owner.enforce_budget_size(prior, role, 587824)
@@ -400,6 +424,19 @@ for role in ("canonical_plugin", "standalone_compatibility"):
                 raise SystemExit("historical revision 6 refusal changed")
         else:
             raise SystemExit("historical revision 6 failure became a pass")
+historical_v7 = {"budgets": contract["budget_history"]["7"]}
+for role in ("canonical_plugin", "standalone_compatibility"):
+    owner.enforce_budget_size(historical_v7, role, 718896)
+    for size, reason in ((718897, "required reserve"), (720896, "required reserve"),
+                         (720897, "exceeds reviewed cap"),
+                         (718908, "required reserve"), (718907, "required reserve")):
+        try:
+            owner.enforce_budget_size(historical_v7, role, size)
+        except owner.ContractError as error:
+            if reason not in str(error):
+                raise SystemExit("historical revision 7 refusal changed")
+        else:
+            raise SystemExit("historical revision 7 failure became a pass")
 
 PY
 
