@@ -373,7 +373,7 @@ def section_items(name):
     return result
 
 
-def shared_fields(item):
+def shared_fields(item, names=SHARED_FIELD_NAMES):
     """Parse the #74/#79 evidence-row fields once and reject near misses."""
     result = {}
     for raw_segment in item.split(";"):
@@ -384,7 +384,7 @@ def shared_fields(item):
             continue
         raw_name, separator, raw_value = match.groups()
         normalized = re.sub(r"[-\s]+", "_", raw_name.casefold())
-        if normalized not in SHARED_FIELD_NAMES:
+        if normalized not in names:
             continue
         raw_prefix = segment[:match.start(2)]
         if separator != ":" or raw_prefix != raw_prefix.rstrip() or \
@@ -435,24 +435,40 @@ if missing_expected:
 # (any tagged item present) REQUIRE tags on every item; a fully untagged
 # spec is treated as legacy and warned, not failed. Authorization is not an
 # evidence property and is not accepted as one.
-TAG = re.compile(r"property:\s*(structural|behavioral|provenance)\b",
-                 re.IGNORECASE)
-# \b-anchored: a PREFIX of a valid class ("structurally", "behavioralish")
-# is an invalid tag, not an untagged/legacy item (Fable review of PR #25).
-BAD_TAG = re.compile(r"property:\s*(?!(?:structural|behavioral|provenance)\b)\w+",
-                     re.IGNORECASE)
-tagged = [i for i in items if TAG.search(i)]
-badly = [i for i in items if BAD_TAG.search(i)]
+import shlex
+
+CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
+COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope"})
+
+
+def command_row(item):
+    # Split outside quoted arguments. The old mini-loop uses an ASCII dash.
+    for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage)\s*[:=])", item, re.I):
+        command = item[:boundary.start()]
+        try:
+            shlex.split(command)
+        except ValueError:
+            continue
+        return command, shared_fields(item[boundary.end():], COMMAND_FIELDS)
+    if re.search(r"\s[\u2014-]\s+property:", item, re.I):
+        die("unresolved command quoting before evidence tags")
+    return item, {}
+
+
+rows = {item: command_row(item) for item in items}
+mandatory_rows = [(item, rows[item][1]) for item in items]
+tagged = [i for i, fields in mandatory_rows if "property" in fields]
+badly = [i for i in tagged if rows[i][1]["property"].casefold() not in
+         {"structural", "behavioral", "provenance"}]
 if badly:
     die('invalid evidence property tag (allowed: structural / behavioral / provenance; authorization is a separate gate, not a property): ' + '; '.join(badly[:3]))
 if tagged and len(tagged) != len(items):
-    untagged = [i for i in items if not TAG.search(i)]
+    untagged = [i for i in items if i not in tagged]
     die('## Mandatory commands mixes tagged and untagged items — every command in a newly authored spec declares `property: structural|behavioral|provenance`; untagged: ' + '; '.join(untagged[:3]))
 # A property tag without a scope is the mis-scoped-validator hazard the
 # tag exists to prevent: the class says WHAT KIND of evidence, the scope
 # says what the check actually tests (and implicitly what it does not).
-noscope = [i for i in tagged
-           if not re.search(r"scope:\s*\S", i, re.IGNORECASE)]
+noscope = [i for i in tagged if not usable(rows[i][1].get("scope"))]
 if noscope:
     die('property-tagged command lacks `scope:` (the plain-language statement of what this check actually tests): ' + '; '.join(noscope[:3]))
 if not tagged:
@@ -463,7 +479,6 @@ if not tagged:
 
 # Lossless verification capture (#74). Parse mandatory-command rows with the
 # same field grammar used below for claim-capable evidence rows.
-mandatory_rows = [(item, shared_fields(item)) for item in items]
 covered = [(item, fields) for item, fields in mandatory_rows
            if "coverage" in fields]
 for item, fields in mandatory_rows:
@@ -492,28 +507,12 @@ WINDOW_EXCERPT = re.compile(
     r"Select-Object\s+-Last\b",
     re.IGNORECASE,
 )
-PIPEFAIL = re.compile(r"set\s+-[a-z]*o\s+pipefail", re.IGNORECASE)
-
-
-def preserved_pipestatus(command, last_pipe_end):
-    """Require PIPESTATUS[0] to be the first post-pipeline command and exit."""
-    tail = command[last_pipe_end:]
-    separator = tail.find(";")
-    if separator < 0:
-        return False
-    suffix = tail[separator + 1:].lstrip()
-    if re.match(
-            r"exit\s+[\"']?\$\{PIPESTATUS\[0\]\}[\"']?(?:\s|;|$)",
-            suffix):
-        return True
-    assignment = re.match(
-        r"([A-Za-z_]\w*)\s*=\s*\$\{PIPESTATUS\[0\]\}\s*;", suffix)
-    if not assignment:
-        return False
-    variable = re.escape(assignment.group(1))
-    return bool(re.match(
-        rf"\s*exit\s+[\"']?\$\{{?{variable}\}}?[\"']?(?:\s|;|$)",
-        suffix[assignment.end():]))
+PIPEFAIL = re.compile(r"^set\s+-[eu]*o\s+pipefail\s*;\s*")
+# Only an immediate expansion can carry the producer status. Single
+# quotes would pass a literal to exit, and blanks around = are not assignment.
+STATUS = re.compile(
+    r';\s*(?:(?P<var>[a-zA-Z_]\w*)=(?P<q>"?)\$\{PIPESTATUS\[0\]\}(?P=q)\s*;\s*)?'
+    r'exit\s+(?P<quote>"?)\$(?(var)(?:\{(?P=var)\}|(?P=var))|\{PIPESTATUS\[0\]\})(?P=quote)\s*$')
 
 
 def captures_all_streams(match, command):
@@ -526,26 +525,14 @@ def captures_all_streams(match, command):
     return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
 
 
-def has_one_verification_producer(command):
-    working = command.strip()
-    setup = re.match(
-        r"^set\s+-[a-z]*o\s+pipefail\s*;\s*", working, re.I)
-    if setup:
-        working = working[setup.end():]
-
-    direct_status = re.search(
-        r";\s*exit\s+[\"']?\$\{PIPESTATUS\[0\]\}[\"']?\s*$",
-        working)
-    if direct_status:
-        working = working[:direct_status.start()]
-    else:
-        assigned_status = re.search(
-            r";\s*([A-Za-z_]\w*)\s*=\s*\$\{PIPESTATUS\[0\]\}\s*;"
-            r"\s*exit\s+[\"']?\$\{?([A-Za-z_]\w*)\}?[\"']?\s*$",
-            working)
-        if assigned_status and assigned_status.group(1) == assigned_status.group(2):
-            working = working[:assigned_status.start()]
-
+def has_one_verification_producer(command, pipes):
+    setup = PIPEFAIL.match(command)
+    status = STATUS.search(command)
+    if pipes and not (setup or status and status.start() >= pipes[-1].end()):
+        die('preserve producer exit authority: enable set -o pipefail before the first pipe or immediately preserve ${PIPESTATUS[0]} as the exit verdict: ' + command)
+    start = setup.end() if setup else 0
+    end = status.start() if status else None
+    working = command[start:end]
     background = re.search(r"(?<![>&])&(?![>&])", working)
     return not background and all(
         token not in working for token in (";", "&&", "||"))
@@ -553,7 +540,11 @@ def has_one_verification_producer(command):
 
 for item, fields in covered:
     value = fields["coverage"].casefold()
-    command = item.split(" — ", 1)[0]
+    command = rows[item][0]
+    # Mask literal punctuation for operator checks only. Always match
+    # the capture target against the original bytes at the same offsets.
+    syntax = re.sub(r"""(?<!\S)(?:'[^']*'|"[^"$\\\x60]*")(?=\s|$)""",
+                     lambda m: re.sub(r"[|;>&]", "_", m[0]), command)
     capture_value = fields.get("capture", "")
     if not usable(capture_value):
         die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
@@ -565,8 +556,8 @@ for item, fields in covered:
                for match in capture_matches]
     if capture_value.strip("'\"") not in targets:
         die('`coverage: full` requires whole capture; add whole-output capture redirection to the declared `capture:` file: ' + item)
-    pipes = list(PIPELINE.finditer(command))
-    window = WINDOW_EXCERPT.search(command)
+    pipes = list(PIPELINE.finditer(syntax))
+    window = WINDOW_EXCERPT.search(syntax)
     if window and pipes:
         matching_capture_before_window = any(
             match.group("target").strip("'\"") ==
@@ -580,25 +571,21 @@ for item, fields in covered:
         capture_value.strip("'\"") and captures_all_streams(match, command)]
     if not whole_capture_matches:
         die('whole capture must preserve both stdout and stderr in the declared file: ' + item)
-    if pipes:
-        pipefail = PIPEFAIL.search(command[:pipes[0].start()])
-        if not pipefail and not preserved_pipestatus(command, pipes[-1].end()):
-            die('preserve producer exit authority: enable `set -o pipefail` before the first pipe or immediately preserve `${PIPESTATUS[0]}` as the exit verdict: ' + item)
-    if not has_one_verification_producer(command):
+    if not has_one_verification_producer(syntax, pipes):
         die('a coverage-full row permits one verification producer, optional leading pipefail setup, and immediate PIPESTATUS exit propagation only: ' + item)
     # Bind the producer, before any filter. The run-root placeholder is data.
     capture = whole_capture_matches[0]
     tee = capture.re is TEE_CAPTURE
     redirects = 1 if tee or capture["operator"] == "&>" else 2
     prefix = command[:capture.start()]
-    import shlex
     try:
-        words = shlex.split(prefix, comments=True)
+        words = shlex.split(prefix)
+        commented = shlex.split(command, comments=True) != shlex.split(command)
     except ValueError:
         die('full capture requires an unquoted operator')
-    if (not words or words != shlex.split(prefix) or prefix.count("|") != int(tee) or
+    if (not words or commented or syntax[:capture.start()].count("|") != int(tee) or
             (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
-            command.replace("<run-root>/", "").count(">") != redirects):
+            syntax.replace("<run-root>/", "").count(">") != redirects):
         die('full capture requires direct redirection or the first tee without competing redirections')
     if window and not pipes:
         die('mandatory command captures only a tail/head window instead of whole output: ' + item)
@@ -732,8 +719,7 @@ for item in section_items("Evidence required"):
 
 free_text = []
 for item, fields in mandatory_rows:
-    tag = TAG.search(item)
-    if not tag or tag.group(1).casefold() != "behavioral":
+    if fields.get("property", "").casefold() != "behavioral":
         continue
     acceptance = fields.get("acceptance", "").casefold()
     if not acceptance:
@@ -741,21 +727,9 @@ for item, fields in mandatory_rows:
     if acceptance not in {"free-text", "non-textual"}:
         die('bad `acceptance:`: ' + item)
     if acceptance == "free-text":
-        free_text.append(item)
-required_control_fields = (
-    "paraphrase_control",
-    "inversion_control",
-    "forbidden_instruction_phrases",
-)
-for field in required_control_fields:
-    missing = []
-    for item in free_text:
-        match = re.search(
-            rf"(?:^|;\s*){field}:\s*([^;]*)", item, re.I)
-        value = match.group(1).strip() if match else ""
-        if not value or value.startswith("{{") or value.casefold() in {
-                "tbd", "todo", "n/a", "placeholder"}:
-            missing.append(item)
+        free_text.append((item, fields))
+for field in CONTROL_FIELDS:
+    missing = [item for item, fields in free_text if not usable(fields.get(field))]
     if missing:
         sys.stderr.write(
             f"validate-phase: missing `{field}:`: "
