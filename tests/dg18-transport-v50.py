@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = Path("skills/implementaudit/scripts")
 CORE = ROOT / SCRIPTS
-CURRENT = "dg18-recovery-fence-v1"
+CURRENT = "dg18-join-reuse-v1"
 PREVIOUS = "dg18-ordinary-progress-final-integration-v1"
 OLD = "dg18-final-admission-final-integration-v1"
 
@@ -56,8 +56,10 @@ class SealedContinuity(unittest.TestCase):
         self.assertEqual(t.source_budget_v1((previous,)), 1158273)
         previous = t.SOURCE_PROFILES_V1["dg18-owner-heap-v1"]
         self.assertEqual(t.source_budget_v1((previous,)), 1158542)
+        previous = t.SOURCE_PROFILES_V1["dg18-recovery-fence-v1"]
+        self.assertEqual(t.source_budget_v1((previous,)), 1158765)
         profile = t.SOURCE_PROFILES_V1[CURRENT]
-        self.assertEqual(t.source_budget_v1((profile,)), 1158765)
+        self.assertEqual(t.source_budget_v1((profile,)), 1158624)
         self.assertEqual(len(profile), 9)
         self.assertEqual(profile[-2][0], "canonical_typed_pair.py")
         self.assertEqual(t.source_budget_v1((profile,)), sum(r[1] for r in profile))

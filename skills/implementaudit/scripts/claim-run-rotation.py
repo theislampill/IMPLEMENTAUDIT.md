@@ -393,13 +393,9 @@ def snapshot(info):
 
 
 class DirectoryPin:
-    """Walk and retain every ancestor with native descriptor-relative no-follow I/O.
-
-    A pathname census alone is insufficient: an ancestor can be replaced after
-    lstat. Openat uses the already held parent object, so a redirected pathname
-    cannot select an unrelated outside directory. Rechecks require the original
-    directory objects still to occupy the canonical path before returning proof.
-    """
+    """Retain every ancestor via no-follow openat, relative to its held parent.
+    Unlike lstat alone this prevents path redirection outside the tree.
+    Recheck the full canonical chain before returning proof."""
     def __init__(self, path, *, create=False):
         self.path = Path(path)
         self.nodes = []
@@ -421,9 +417,10 @@ class DirectoryPin:
         try:
             fd = os.open(self.path.anchor, flags)
             self.nodes.append((None, self.path.anchor, fd, self.identity(os.fstat(fd))))
+            # Each completed check also precedes the next descriptor-relative open.
+            self.verify()
             for name in self.path.parts[1:]:
                 parent = self.nodes[-1][2]
-                self.verify()
                 try:
                     fd = os.open(name, flags, dir_fd=parent)
                 except FileNotFoundError:
@@ -1220,9 +1217,10 @@ def require_anchor(context, oid, closing=None):
     ref = anchor_ref(context, oid)
     if read_ref(context['repo'], ref) != oid:
         raise RotationError("historical object lacks its exact retained anchor")
-    read_blob(context['repo'], oid)
+    raw = read_blob(context['repo'], oid)
     if closing is not None:
         closing[ref] = oid
+    return raw
 
 
 def epoch_material(record):
@@ -1344,8 +1342,7 @@ def read_epoch(context, epoch, *, require_rotation=False, closing=None):
     oid = read_ref(context['repo'], epoch_ref(context, epoch))
     if oid is None:
         raise RotationError("current generation has no retained owner allocation")
-    require_anchor(context, oid, closing)
-    record = _json_blob(context['repo'], oid)
+    record = decode_json(require_anchor(context, oid, closing))
     if require_rotation and (type(record) is not dict or type(record.get("transition")) is not dict
                              or record['transition'].get("transition_kind") != "rotation"):
         raise RotationError("the declared failed allocation must be one original rotation")
@@ -1388,8 +1385,7 @@ def read_publication(context, record, epoch_oid, *, absent=False):
         if absent:
             return None, None
         raise RotationError("generation has no exact retained publication intent")
-    require_anchor(context, oid)
-    intent = _json_blob(context['repo'], oid)
+    intent = decode_json(require_anchor(context, oid))
     expected = {"schema": "implementaudit.rotation-publication.v1", "controller": context['controller'],
                 "claim_id": context['claim_id'], "run_root_identity": context['run_root_identity'],
                 "continuity_epoch": transition['continuity_epoch'], "epoch_oid": epoch_oid,
@@ -1462,12 +1458,17 @@ def receipt_matches_pointer(context, receipt, pointer, pointer_oid):
         raise RotationError("v3 receipt does not join the exact pointer and pair")
 
 
-def verify_marker(context, marker_oid, current_pointer, closing=None):
+def _marker_binding(context, marker_oid):
     row = tsv(read_blob(context['repo'], marker_oid), 10, terminal_lf=False)
     if (row[:4] != [MARKER_SCHEMA, context['controller'], context['claim_id'], context['run_root_identity']]
             or row[5:7] != [context['pointer_ref'], POINTER_SCHEMA] or row[9] != "true"
             or row[7] != receipt_ref(context, row[4]) or not OID.fullmatch(row[8])):
         raise RotationError("permanent first-migration marker is malformed")
+    return row
+
+
+def verify_marker(context, marker_oid, current_pointer, closing=None):
+    row = _marker_binding(context, marker_oid)
     receipt = read_receipt(context, row[7] + "@" + row[8])
     if receipt['schema'] != RECEIPT_SCHEMA:
         raise RotationError("migration marker is not bound to an original v3 receipt")
@@ -1483,13 +1484,15 @@ def verify_marker(context, marker_oid, current_pointer, closing=None):
     return row
 
 
-def _read_generation_evidence_v1(context, observed, *, _current_read=None):
+def _read_generation_evidence_v1(context, observed, *, current=False, _current_read=None):
     """Exact immutable receipt/pointer history; this private read grants no currentness."""
     if observed['pointer'] is None:
         raise RotationError("STOP_NO_ROOT_FALLBACK: marker without current pointer")
+    pointer = _read_pointer(context, observed['pointer'])
+    if (current or _current_read is not None) and pointer['invalidation_oid'] != observed['invalidation']:
+        raise RotationError("current generation is stale after a newer boundary")
     if observed['marker'] is None:
         raise RotationError("FIRST_MIGRATION_INCOMPLETE: no ordinary currentness before marker")
-    pointer = _read_pointer(context, observed['pointer'])
     closing = {}
     record, epoch_oid = read_epoch(context, pointer['continuity_epoch'], closing=closing)
     intent, intent_oid = read_publication(context, record, epoch_oid)
@@ -1515,11 +1518,16 @@ def _read_generation_evidence_v1(context, observed, *, _current_read=None):
     if oid is None:
         raise RotationError("current generation has no terminal v3 receipt")
     receipt_matches_pointer(context, read_receipt(context, ref + "@" + oid), pointer, observed['pointer'])
-    marker = verify_marker(context, observed['marker'], pointer, closing)
-    if record['expected_marker_oid'] is not None and record['expected_marker_oid'] != observed['marker']:
-        raise RotationError("permanent migration marker was replaced")
-    if record['expected_marker_oid'] is None and marker[4] != pointer['continuity_epoch']:
-        raise RotationError("first terminal JOIN marker must name this terminal receipt")
+    if record['expected_marker_oid'] is None:
+        # At genesis the joined epoch, receipt, pointer and invalidation
+        # are the marker's own evidence. All four anchors close below.
+        marker = _marker_binding(context, observed['marker'])
+        if marker[4] != pointer['continuity_epoch'] or marker[8] != oid:
+            raise RotationError("first terminal JOIN marker must name this terminal receipt")
+    else:
+        marker = verify_marker(context, observed['marker'], pointer, closing)
+        if record['expected_marker_oid'] != observed['marker']:
+            raise RotationError("permanent migration marker was replaced")
     anchors = {anchor_ref(context, value): value for value in (
         observed['pointer'], observed['marker'], observed['invalidation'], pointer['invalidation_oid'],
         oid, epoch_oid, prepared['predecessor']['receipt_oid'])}
@@ -1560,12 +1568,7 @@ def require_current_generation_join_v1(context, *, _current_read=None):
     with _current_join_reference_scope_v1(context['repo']):
         if _current_read is not None:
             _check_current_generation_mint_v1(_current_read, context)
-        observed = managed(context)
-        if observed['pointer'] is not None:
-            pointer = _read_pointer(context, observed['pointer'])
-            if pointer['invalidation_oid'] != observed['invalidation']:
-                raise RotationError("current generation is stale after a newer boundary")
-        return _read_generation_evidence_v1(context, observed, _current_read=_current_read)
+        return _read_generation_evidence_v1(context, managed(context), current=True, _current_read=_current_read)
 
 
 @contextlib.contextmanager
@@ -1668,7 +1671,9 @@ class RetainedInputs:
 
     def verify(self):
         for pinned, digest in self.items:
-            pinned.verify()
+            # The POSIX read itself checks the held chain before and after I/O.
+            if pinned.native is not None:
+                pinned.verify()
             if hashlib.sha256(pinned.read()).digest() != digest:
                 raise CustodyError("retained source bytes drifted")
 
@@ -2041,12 +2046,9 @@ def _current_join_ref_census_v1(repo, refs):
 
 
 class _PosixCurrentGenerationRefScopeV1(_CUSTODY.GitReadScope):
-    """Adapt the existing bounded ref reader to retained POSIX routing inputs.
-
-    Only one current-read fence owns this adapter. The existing substrate owns
-    ref grammar, bounded Git readback and before/after population checks; its
-    object reader and public current-ref APIs are unchanged.
-    """
+    """One current-read fence on held POSIX routing inputs. The substrate
+    still checks ref syntax, Git bounds and both population observations.
+    Public readers and object handling are unchanged."""
     def __init__(self, owner_scope):
         if (os.name != 'posix' or owner_scope is None
                 or _CUSTODY._GIT_SCOPE.get() is not owner_scope):
@@ -2106,12 +2108,8 @@ class _PosixCurrentGenerationRefScopeV1(_CUSTODY.GitReadScope):
 
 
 class _CurrentGenerationReadV1:
-    """One actual original14 JOIN, borrowed only inside its owning custody.
-
-    The source owner mints this view by performing the existing currentness
-    read. It is not a serializable credential, a callback or a later-read cache.
-    Opening and closing users acquire independent views and complete JOINs.
-    """
+    """Borrow one actual original14 JOIN inside owner custody. No serialized
+    credential, callback or cache. Opening and closing use separate JOINs."""
     __slots__ = ('_context', '_scope', '_thread', '_namespace', '_retained', '_joined',
                  '_guards', '_tree', '_current', '_closed', '_generation', '_seal')
 
@@ -2240,12 +2238,9 @@ def _checked_current_generation_read_v1(read, context):
 
 @contextlib.contextmanager
 def current_generation_observation_v1(context):
-    """Acquire one original14 current read from the existing admitted owner.
-
-    No caller may supply a JOIN, ref census or current-controller projection.
-    File handles precede the actual full JOIN and remain held through its use.
-    Each invocation has fresh currentness, physical, ref and candidate fences.
-    """
+    """Each original14 view holds files from before its full JOIN through use.
+    The owner checks physical state, refs, candidate and currentness afresh.
+    Never accept a caller's JOIN, census or controller projection."""
     _verify_claim_load_identity_v1()
     if (type(context) is not dict or _CUSTODY._GIT_SCOPE.get() is None
             or discover(context.get('controller', '')) != context):

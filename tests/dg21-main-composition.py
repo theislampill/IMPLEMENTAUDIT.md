@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-recovery-fence-v1')
+    successor = selected.pop('dg18-join-reuse-v1')
+    recovery = selected.pop('dg18-recovery-fence-v1')
+    assert recovery == load(tr, "2d564c2703d046fb400efc19784f3cd10414719f").SOURCE_PROFILES_V1['dg18-recovery-fence-v1']
+    assert recovery in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((recovery,)) == 1158765
     heap = selected.pop('dg18-owner-heap-v1')
     assert heap == load(tr, "e4b18d00fd0d95390508a4f6036596ded6bc5040").SOURCE_PROFILES_V1['dg18-owner-heap-v1']
     assert heap in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((heap,)) == 1158542
@@ -63,7 +66,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1158765
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1158624
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest

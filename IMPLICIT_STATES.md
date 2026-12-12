@@ -778,6 +778,11 @@ limit. It cannot determine why an author edited packaged text.
   reconstruction. A POSIX loose-ref census can share directory pins within one
   side of a Git observation, never loose file values or handles across sides.
   The JOIN checks the retained anchor population and opens each distinct object.
+  For a first migration, the marker must name the exact joined receipt and
+  epoch. Its pointer and invalidation are already checked in this JOIN.
+  A later tip must independently open the original marker history. An anchored
+  allocation or publication is decoded from the exact bytes read under its
+  anchor. No object or marker conclusion crosses JOINs.
   The closing reference check also covers the batched identities, original
   marker and epoch evidence, retained publication intent and archive guards.
   Plain and retained reads close the selected HEAD, epoch and publication

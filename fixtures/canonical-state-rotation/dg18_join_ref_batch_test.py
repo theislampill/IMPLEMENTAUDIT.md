@@ -20,6 +20,7 @@ PARSER.add_argument('--isolated-child',action='store_true')
 OPTIONS,UNIT_ARGS=PARSER.parse_known_args()
 ROOT=OPTIONS.repo_root.resolve(strict=True)
 METHODS=(
+ 'test_first_marker_cannot_substitute_an_earlier_receipt',
  'test_actual_complete_joins_use_fresh_closed_censuses',
  'test_anchor_removed_after_opening_batch_refuses_before_return',
  'test_loaded_custody_before_and_during_plain_join_refuses',
@@ -145,6 +146,25 @@ class CurrentJoinRefBatch(unittest.TestCase):
    'fresh_ref_population_readers':len(adapters),'population_sizes':[len(row['names']) for row in populations],
    'fresh_object_read_count_per_join':midpoint,'exact_same_object_read_sequence_each_join':True,
    'receipt_token':first['receipt_token'],'refs_objects_generation_unchanged':True})
+
+ def test_first_marker_cannot_substitute_an_earlier_receipt(self):
+  C=self.C;ctx=self.context;repo=ctx['repo']
+  first=C.require_current_generation_join_v1(ctx)
+  old=first['marker_oid']
+  row=C.tsv(C.read_blob(repo,old),10,terminal_lf=False)
+  prior=first['pointer']['predecessor_receipt_ref_oid'].split('@')[1]
+  self.assertNotEqual(row[8],prior)
+  row[8]=prior
+  changed=C.write_blob(ctx,'\t'.join(row).encode())
+  self.subject.git('update-ref',C.anchor_ref(ctx,changed),changed,'0'*40)
+  self.subject.git('update-ref',ctx['marker_ref'],changed,old)
+  before=self.snapshot()
+  with self.assertRaisesRegex(C.RotationError,'first terminal JOIN marker'):
+   C.require_current_generation_join_v1(ctx)
+  self.assertEqual(before,self.snapshot())
+  self.subject.git('update-ref',ctx['marker_ref'],old,changed)
+  self.assertEqual(C.require_current_generation_join_v1(ctx),first)
+  self.events.append({'first_marker_substitution_refused':True,'original_join_restored':True})
 
  def test_anchor_removed_after_opening_batch_refuses_before_return(self):
   C=self.C;context=self.context
