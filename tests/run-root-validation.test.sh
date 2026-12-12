@@ -252,6 +252,11 @@ bash "$helper" "$tmp/smoke-b-result"
     echo 'unrelated evidence satisfied local requirement' >&2; exit 1
   fi
   mv .IMPLEMENTAUDIT/sample.log "$root/$log"
+  write_capture_phase "$root/phases/phase-2.md" done "$log"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"duplicate capture"* ]]; then
+    echo 'cross-phase duplicate not discriminated' >&2; exit 1
+  fi
+  mv "$root/phases/phase-2.md" "$tmp/prior-phase.txt"
   bash "$helper" "$root"
   sed -i "/^- true/{p;s@evidence/@$root/evidence/@g;}" "$spec"
   if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'duplicate capture'* ]]; then
@@ -348,6 +353,11 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null || {
   printf 'run-root-validation.test: repo-relative capture from absolute run root must pass\n' >&2
   exit 1
 }
+spec="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/phases/phase-1.md"
+sed -i 's@../repo-relative/@../OTHER/@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign repository capture"* ]]; then exit 1; fi
+sed -i 's@../OTHER/@../repo-relative/@g' "$spec"
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
 if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
   printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2
@@ -1163,6 +1173,11 @@ expect_cold_review_fail "$live_deterministic" \
   expect_cold_review_fail "$live_deterministic" "owner bytes are not qualified" "stale repository checker"
   mv "$tmp/mixed/scripts/check-cold-review-contract.sh" "$tmp/mixed/retained.sh"
   expect_cold_review_fail "$live_deterministic" "require the repository cold-review checker" "absent repository checker"
+  root="$(review_case installed-examples)"
+  printf '```\nsuccessor-review: example\n```\n' > "$root/.record.md"
+  bash "$helper" "$root"
+  sed -n 's/^lane-status: /lane-status:  /p' fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md > "$root/.record.md"
+  expect_cold_review_fail "$root" "require the repository cold-review checker" "unpaired non-verdict"
 )
 
 (

@@ -1500,6 +1500,12 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+- Descriptive historical states can require capture checks. Terminal
+  admission separately needs an exact selection, one corresponding phase,
+  and no unverified current criterion. Receive a deferral decision from
+  DONE, independently of earlier decision blocks. See the crossed records
+  in tests/turn-disposition-cases.py.
+
 - The structural and portable owners use the same recursive phase
   population and logical capture paths. Run-local evidence takes
   precedence over legacy repository notation. Distinct spellings can
@@ -2404,6 +2410,14 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Logical capture names are distinct across completed phases. A foreign
+repository prefix cannot be discarded to make a local file appear to match.
+A simple assignment and input redirect need no separating space and are
+not verification by themselves. Live direct review rows, findings, Andon
+and packet-scope references exclude fenced examples. Missing repository
+checking capability still precludes reliance on live replacement records.
+See the phase, run-root and cold-review controls.
 
 Phase admission accepts simple leading input redirection followed by a
 producer. Compound assignment prefixes are outside its supported grammar.

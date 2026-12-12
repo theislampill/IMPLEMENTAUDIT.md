@@ -156,7 +156,7 @@ def safe_file(rel, purpose):
 andon_occurrences = {}
 andon_source = (base / "STATE.md") if path.is_dir() else path
 if andon_source.is_file() and not andon_source.is_symlink():
-    andon_lines = andon_source.read_text(encoding="utf-8").splitlines()
+    andon_lines = contract_lines(andon_source)
     headings = [index for index, line in enumerate(andon_lines) if line == "## Andon log"]
     if len(headings) > 1:
         die("canonical Andon surface requires exactly one ## Andon log section")
@@ -190,7 +190,7 @@ if andon_source.is_file() and not andon_source.is_symlink():
 
 
 def packet_contract(scope_path):
-    scope_lines = scope_path.read_text(encoding="utf-8").splitlines()
+    scope_lines = contract_lines(scope_path)
     near = [line for line in scope_lines if re.match(r"^\s*review-packet-scope\s*:", line, re.I)]
     exact = [line for line in scope_lines if line.startswith("review-packet-scope:")]
     if len(near) != 1 or len(exact) != 1:
@@ -222,7 +222,7 @@ def resolve_finding_refs(value):
             die("provisional finding references must use safe-file.md#anchor grammar")
         finding_file = safe_file(match.group(1), "provisional finding file")
         heading = re.compile(rf"^#{{1,6}}\s+{re.escape(match.group(2))}$")
-        finding_lines = finding_file.read_text(encoding="utf-8").splitlines()
+        finding_lines = contract_lines(finding_file)
         heading_indexes = [index for index, line in enumerate(finding_lines) if heading.fullmatch(line)]
         if len(heading_indexes) != 1:
             die("provisional finding reference does not resolve to a contained heading")

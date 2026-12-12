@@ -17,6 +17,48 @@ require_python() {
   else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
 }
 
+# Every caller takes its own fresh read. The descriptor checks and byte
+# limits are shared, never a prior observation or authorization.
+record_reader() {
+  cat <<'PY'
+import hashlib,os,stat
+from contextlib import nullcontext
+def read_member(path,textual=True,snapshot=None):
+    path=path.absolute()
+    for node in (path,*path.parents):
+        info=node.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
+            raise ValueError('aliased yield read-set member')
+    info=path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or (textual and info.st_size>1_000_000):
+        raise ValueError('unsafe yield read-set member')
+    signature=lambda x:[x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns]
+    if snapshot is not None:snapshot.parent.mkdir(parents=True,exist_ok=True)
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    with os.fdopen(fd,'rb') as handle, (snapshot.open('wb') if snapshot is not None else nullcontext()) as copied:
+        opened=os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            raise ValueError('nonregular yield read-set member after open')
+        digest=hashlib.sha256()
+        if textual:
+            data=handle.read(1_000_001);digest.update(data)
+            if copied is not None:copied.write(data)
+        else:
+            # A consumed capture is fingerprinted as bytes. Its native owner
+            # decides content applicability; no text encoding or log-size cap.
+            data=None
+            while True:
+                chunk=handle.read(65536)
+                if not chunk:break
+                digest.update(chunk)
+                if copied is not None:copied.write(chunk)
+        closed=os.fstat(handle.fileno())
+    if (textual and len(data)>1_000_000) or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
+        raise ValueError('yield read-set changed during capture')
+    return data,(tuple(signature(closed)),digest.hexdigest())
+PY
+}
+
 # Both disposition and DONE consume logical phase rows from the same
 # pinned validator. The standalone continuity transport has no phase helper.
 phase_parser() {
@@ -40,7 +82,15 @@ def family(status):
     if status in "open ready ready_to_dispatch in_phase paused blocked interrupted pending dispatchable finding_closure_pending audit_handoff handoff unverified".split() or re.match(r"in[ _]progress( |$)",status):
         return "open"
 
-def phase_captures(source,root):
+def live_review(text):
+    fenced=False
+    for line in text.splitlines():
+        if line.startswith("```"):fenced=not fenced
+        elif not fenced and re.match(r"^\s*(successor-review|lane-status)\s*:",line,re.I):
+            if not re.fullmatch(r"lane-status:\s*executed\s*",line):return True
+    return False
+
+def phase_captures(source,root,seen=None):
     rows=[]
     active=False
     for line in source.splitlines():
@@ -53,7 +103,7 @@ def phase_captures(source,root):
             rows.append(text[1:].strip())
         elif active and rows and line[:1].isspace() and text:
             rows[-1]+=" "+text
-    seen=set()
+    if seen is None:seen=set()
     for row in rows:
         for m in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",row,re.I):
             try:
@@ -82,7 +132,9 @@ def phase_captures(source,root):
                 elif not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")):
                     repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
                     if sep and ".IMPLEMENTAUDIT/" in capture:
-                        target=repo+"/.IMPLEMENTAUDIT/"+capture.split(".IMPLEMENTAUDIT/",1)[1]
+                        target=os.path.abspath(os.path.join(repo,capture))
+                        if not Path(target).is_relative_to(Path(repo)/".IMPLEMENTAUDIT"):
+                            raise ValueError("foreign repository capture")
                 key=os.path.normcase(os.path.abspath(target or capture))
                 if key in seen:
                     raise ValueError("duplicate capture")
@@ -99,7 +151,7 @@ PY
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
   require_python "disposition records"
-  { phase_parser; cat <<'PYDISPOSITION'
+  { record_reader; phase_parser; cat <<'PYDISPOSITION'
 import argparse,concurrent.futures,hashlib,json,os,re,shutil,signal,stat,subprocess,sys,tempfile,threading,time
 from pathlib import Path
 
@@ -109,23 +161,7 @@ class OwnerTimeout(Exception):
     # Owner timeout says nothing about the record or its profile.
     pass
 def safe_read(path):
-    path=Path(os.path.abspath(path))
-    for node in (path,*path.parents):
-        info=node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
-            refuse('aliased read-set member: '+str(path))
-    info=path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>1_000_000:
-        refuse('nonregular or oversized read-set member: '+str(path))
-    signature=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
-    with os.fdopen(fd,'rb') as handle:
-        opened=os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode): refuse('nonregular opened read-set member')
-        data=handle.read(1_000_001);closed=os.fstat(handle.fileno())
-    if len(data)>1_000_000 or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
-        refuse('read-set member changed during capture: '+str(path))
-    return data,(signature(closed),hashlib.sha256(data).hexdigest())
+    return read_member(Path(os.path.abspath(path)))
 def inventory(directory):
     if not stat.S_ISDIR(Path(directory).lstat().st_mode):refuse('non-directory read-set root')
     entries={};total=0
@@ -374,7 +410,7 @@ try:
             for path in root.glob('*'):
                 if path.suffix.lower()=='.md' and ('steer' in path.name.lower() or 'advisory' in path.name.lower()):contained(path)
         direct_records=[safe_read(p)[0].decode('utf-8') for p in record_root.glob('*.md')]
-        if any(re.search(r'(?m)^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)',text) for text in direct_records):
+        if any(map(live_review,direct_records)):
             if args.disposition!='NONTERMINAL_YIELD':refuse('unsupported repository-only review dependency')
             review_owner=owner.parents[2]/'scripts/check-cold-review-contract.sh'  # source repo checker; absent from installed skill by design
             try:review_owner_before=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
@@ -448,20 +484,34 @@ try:
             if inventory_fields.get('Steer directory') not in {str(root),'<run-root>'}:refuse('closure steer inventory does not select this run root')
             phases=[row for row in table_rows(roadmap, decision_columns=(('Status','Phase'),('Status','#'))) if 'Status' in row and ('Phase' in row or '#' in row)]
             if not phases:refuse('no declared phase population')
+            numbers=set()
             for row in phases:
                 review=row.get('Review')
                 if review is not None and review not in {'PASS','not applicable','not-applicable'} and not re.fullmatch(r'not[- ]applicable: .+',review):refuse('nonterminal declared phase review')
                 number=row.get('#',row.get('Phase',''))
                 if not re.fullmatch(r'[1-9][0-9]*',number):refuse('unsupported phase identity')
+                if number in numbers:refuse("duplicate terminal phase")
+                numbers.add(number)
                 phase=contained('phases/phase-'+number+'.md');phase_text=safe_read(phase)[0].decode('utf-8')
+                ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
+                if any(n!=number for n in ids):refuse("phase identity differs")
                 if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
                 run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                status=family(row["Status"].lower())
-                if status not in ("done","deferred"):refuse("nonterminal declared phase")
-                if status!=family(phase_status(phase_text)):refuse("phase lacks matching terminal DONE evidence")
-                if status=="deferred":
-                    if not concrete(fields(phase_text).get('Owner decision')):refuse('deferred phase lacks owner decision')
-                elif re.search(r'(?m)^\s*- \[ \]',phase_text):refuse('phase has unverified required criterion')
+                status=row["Status"].lower()
+                completed={"done","changed","verified","pass","complete","completed","closed"}
+                local=phase_status(phase_text)
+                if status=="deferred" and local==status:
+                    tail=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",phase_text)[-1]
+                    decision=fields(tail).get("Owner decision")
+                    if not concrete(decision) or "{{" in decision:refuse("deferred phase lacks owner decision")
+                elif status not in completed or local not in completed:
+                    refuse("nonterminal declared phase or mismatched disposition")
+                else:
+                    verification=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_VERIFY[ \t]*\r?$",phase_text)
+                    if len(verification)<2:refuse("phase lacks verification")
+                    verification=re.split(r"(?m)^(?:AGENTS_UPDATE_DECISION|IMPLEMENTAUDIT_PHASE_DONE)[ \t]*\r?$",verification[-1])[0]
+                    if re.search(r'(?m)^\s*- \[ \]',phase_text) or re.search(r'(?im)^\s*-\s*\[(?:pass\|)?fail\]',verification):
+                        refuse('phase has unverified required criterion')
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
@@ -1149,12 +1199,13 @@ if roadmap.is_file():
             column=cells.index("status") if "status" in cells else None
         elif column is not None and column<len(cells):
             fallback.setdefault(cells[0],family(cells[column]))
+captures=set()
 for phase in sorted((root/"phases").rglob("phase-*.md")):
     if not phase.is_file() or phase.is_symlink():continue
     text=phase.read_text(encoding="utf-8")
     state=family(phase_status(text)) or fallback.get(phase.stem[6:])
     if state!="done":continue
-    for capture,target,literal in phase_captures(text,root):
+    for capture,target,literal in phase_captures(text,root,captures):
         if target:
             for value in (phase.name,capture,target,literal):
                 if "\0" in value:raise ValueError("invalid phase evidence")
@@ -1261,7 +1312,7 @@ esac
 # not controller/host currentness. Legacy records otherwise have no final pair
 # token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
-  "${reader_py[@]}" - "$state" "$roadmap" "$run_root" "$@" <<'PYIDENTITY'
+  { record_reader; cat <<'PYIDENTITY'
 import hashlib,json,os,re,stat,sys
 from contextlib import nullcontext
 from pathlib import Path,PurePosixPath
@@ -1270,39 +1321,9 @@ operation=sys.argv[4:]
 records={}
 class Unsupported(ValueError): pass
 def read(path,textual=True,snapshot=None):
-    path=path.absolute()
-    for node in (path,*path.parents):
-        info=node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
-            raise ValueError('aliased yield read-set member')
-    info=path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or (textual and info.st_size>1_000_000):
-        raise ValueError('unsafe yield read-set member')
-    signature=lambda x:[x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns]
-    if snapshot is not None:snapshot.parent.mkdir(parents=True,exist_ok=True)
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
-    with os.fdopen(fd,'rb') as handle, (snapshot.open('wb') if snapshot is not None else nullcontext()) as copied:
-        opened=os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            raise ValueError('nonregular yield read-set member after open')
-        digest=hashlib.sha256()
-        if textual:
-            data=handle.read(1_000_001);digest.update(data)
-            if copied is not None:copied.write(data)
-        else:
-            # A consumed capture is fingerprinted as bytes. Its native owner
-            # decides content applicability; no text encoding or log-size cap.
-            data=None
-            while True:
-                chunk=handle.read(65536)
-                if not chunk:break
-                digest.update(chunk)
-                if copied is not None:copied.write(chunk)
-        closed=os.fstat(handle.fileno())
-    if (textual and len(data)>1_000_000) or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
-        raise ValueError('yield read-set changed during capture')
-    records[str(path)]=[signature(closed),digest.hexdigest()]
-    return data.decode('utf-8') if textual else ''
+    data,identity=read_member(path,textual,snapshot)
+    records[str(path.absolute())]=identity
+    return data.decode("utf-8") if textual else ""
 def optional(path):
     if not os.path.lexists(path):
         records[str(path.absolute())]=None
@@ -1405,7 +1426,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='f7aed50d46b287524dab0d98db7d8eb02b5395d225f7053436d2ae7c3f630910':
+            if records[str(path.absolute())][1]!='bb037b616f9e499bcccd2432f00b4467c831068b3681f924d9911efee4cfdee3':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1468,6 +1489,7 @@ except (OSError,ValueError) as exc:
     sys.stderr.write('validate-run-root: yield read-set unavailable: '+str(exc)+'\n')
     raise SystemExit(1)
 PYIDENTITY
+  } | "${reader_py[@]}" - "$state" "$roadmap" "$run_root" "$@"
 }
 yield_initial_identity=""
 yield_dependency_modes=(); yield_dependency_paths=(); yield_dependency_identities=(); yield_dependency_snapshots=()
@@ -2019,8 +2041,14 @@ fi
 # retain their own custody and must not activate the current root's parser.
 # Installed consumers without the repo checker still fail closed for an actual
 # direct live row instead of silently treating the contract as optional.
-if (shopt -s dotglob; grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)' \
-  "$canonical_record_root"/*.md 2>/dev/null); then
+review_required="$(
+  { phase_parser; cat <<'PY'
+print(int(any(live_review(p.read_text(encoding="utf-8"))
+              for p in Path(sys.argv[1]).glob("*.md") if p.is_file() and not p.is_symlink())))
+PY
+  } | "${reader_py[@]}" - "$canonical_record_root"
+)" || err "cannot receive direct review records"
+if [ "$review_required" = 1 ]; then
   validator_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." 2>/dev/null && pwd || true)"
   live_cold_checker="$validator_repo_root/scripts/check-cold-review-contract.sh" # source repo checker; absent from installed skill by design
   if [ -z "$validator_repo_root" ] || [ ! -f "$live_cold_checker" ] || [ -L "$live_cold_checker" ]; then
@@ -2142,7 +2170,7 @@ check_background_chains "$run_root" "$state"
 # Stop, currentness, effect, handoff or closure authority. Native callers must
 # establish their authentic binding/currentness through the existing owners.
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
-  if ! "${reader_py[@]}" - "$state" "$run_root" <<'PY'
+  if ! { record_reader; cat <<'PY'
 import os
 from pathlib import Path
 import re
@@ -2156,24 +2184,8 @@ def refuse(reason):
 
 def read_regular(path):
     try:
-        before = path.lstat()
-        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
-                or getattr(before, 'st_file_attributes', 0) & 0x400
-                or before.st_size > 1_000_000):
-            refuse("unsafe or oversized record: " + path.name)
-        fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0))
-        with os.fdopen(fd, 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if not stat.S_ISREG(opened.st_mode):
-                refuse("nonregular record after open: " + path.name)
-            data = stream.read(1_000_001)
-            after = os.fstat(stream.fileno())
-        signature = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
-        if (len(data) > 1_000_000 or signature(before) != signature(opened)
-                or signature(opened) != signature(after) or signature(after) != signature(path.lstat())):
-            refuse("record changed while read: " + path.name)
-        return data.decode('utf-8', 'strict').splitlines()
-    except (OSError, UnicodeError) as exc:
+        return read_member(path)[0].decode("utf-8").splitlines()
+    except (OSError, ValueError) as exc:
         refuse("unreadable record: " + str(exc))
 
 lines = read_regular(state)
@@ -2309,7 +2321,7 @@ else:
 
 sys.stdout.write('validate-run-root: nonterminal yield record ok (source-only; host enforcement unavailable)\n')
 PY
-  then
+  } | "${reader_py[@]}" - "$state" "$run_root"; then
     err "nonterminal-yield predicate failed"
   fi
 fi

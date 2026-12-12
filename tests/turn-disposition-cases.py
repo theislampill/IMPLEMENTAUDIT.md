@@ -375,7 +375,35 @@ def main():
             ('false-prefix','deferredXYZ','deferred',True,False,False),
         ):
             case('closure-family-'+name,'TERMINAL_CLOSURE',accepted,
-                 lambda r,p:terminal_pair(r,p,road,local,decision,crlf))
+                 lambda r,p:terminal_pair(r,p,road,local,decision,crlf),
+                 expected_exit=0 if accepted else 1,
+                 contains='' if accepted else ('deferred phase lacks owner decision' if name=='unowned' else 'nonterminal declared phase'))
+        menu='done / changed / blocked / deferred / unverified'
+        for name,road,local in [('phase', 'done',menu),('road',menu,'done'),('pending','done pending review','done')]:
+            case('unfinished-'+name,'TERMINAL_CLOSURE',False,
+                 lambda r,p:terminal_pair(r,p,road,local,False),
+                 contains='nonterminal declared phase',expected_exit=1)
+        def terminal_mutation(root,record,mode):
+            path=root/'phases/phase-1.md'
+            road=root/'ROADMAP.md'
+            if mode=='duplicate':
+                replace(road,'| none | done |','| none | done |\n| 1 | second objective | none | done |')
+            elif mode=='identity':replace(path,'# Phase 1','# Phase 2')
+            elif mode in ('failed','unfilled','verified'):
+                result={'failed':'fail','unfilled':'pass|fail','verified':'pass'}[mode]
+                replace(path,'IMPLEMENTAUDIT_PHASE_VERIFY','IMPLEMENTAUDIT_PHASE_VERIFY\n- ['+result+'] greeting')
+            else:
+                terminal_pair(root,record,'deferred','deferred',False)
+                text=path.read_text().replace('Decision recorded here.','Decision: none')
+                if mode=='outside':text='Owner decision: unrelated item\n'+text
+                else:text+='\nOwner decision: '+('{{OWNER_DECISION}}' if mode=='empty' else 'defer reviewed item')+'\n'
+                path.write_text(text)
+        for name,reason in [('duplicate','duplicate terminal phase'),('identity','phase identity differs'),
+                            ('failed','unverified required criterion'),('unfilled','unverified required criterion'),
+                            ('verified',''),('outside','deferred phase lacks owner decision'),
+                            ('empty','deferred phase lacks owner decision'),('template','')]:
+            case('terminal-'+name,'TERMINAL_CLOSURE',not reason,lambda r,p:terminal_mutation(r,p,name),
+                 contains=reason,expected_exit=1 if reason else 0)
         def nested_capture(root,record):
             child=root/'phases/archive'
             child.mkdir()

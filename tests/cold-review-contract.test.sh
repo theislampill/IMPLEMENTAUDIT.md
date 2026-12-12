@@ -81,6 +81,16 @@ cp fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md \
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \
   >/dev/null 2>&1 || fail "#86 run-root mode rejected carried provisional findings"
 packet="$successor_root/issue-86-runtime-non-verdict-replacement.md"
+(
+  cp "$packet" "$successor_root/untouched.txt"
+  sed -i '/^## finding-a/i ```' "$packet"
+  printf '```\n' >> "$packet"
+  if out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) ||
+     [[ $out != *"contained heading"* ]]; then fail "fenced provisional finding"; fi
+  sed -n '/^## finding-a/,$p' "$successor_root/untouched.txt" >> "$packet"
+  bash scripts/check-cold-review-contract.sh --run-root "$successor_root" || fail "genuine plus fenced"
+  cp "$successor_root/untouched.txt" "$packet"
+)
 second="$(sed -n 's/^successor-review: attempt: 1 /successor-review: attempt: 2 /p' "$packet")"
 printf '%s\n' "$second" >> "$packet"
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null 2>&1 ||

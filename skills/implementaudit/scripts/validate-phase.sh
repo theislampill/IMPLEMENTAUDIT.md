@@ -507,22 +507,14 @@ def check_commands():
             producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
             if re.match(r"!(?=\s|$)", producer):
                 die("negation inverts the producer exit authority")
-            # Admit simple prefixes only. Never split a compound assignment
-            # into an apparent executable, or credit an input operand.
-            words = iter(shlex.split(producer))
-            for word in words:
-                assignment = re.match(r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?=", word)
-                if assignment:
-                    if re.search(r"[()\x60]", word[assignment.end():]):
-                        die("full capture requires a verification producer outside compound assignments")
-                elif re.fullmatch(r"\d*<", word):
-                    next(words, None)
-                elif re.match(r"\d*<", word):
-                    if "<<" in word:
-                        die("full capture requires a verification producer with simple stdin")
-                elif word:
-                    break
-            else:
+            # Shell input operators do not require surrounding whitespace.
+            # Quoted text is one word. Refuse unsupported compound prefixes.
+            atom = r"""(?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|[^\s'"\x60\\<>()])"""
+            prefix = re.compile(rf"(?:[A-Za-z_]\w*(?:\[[^\]]*\])?\+?={atom}*|\d*<\s*{atom}+)\s*")
+            pos = 0
+            while part := prefix.match(producer, pos):
+                pos = part.end()
+            if not re.match(atom, producer[pos:]) or not shlex.split(producer[pos:])[0]:
                 die("full capture requires a verification producer")
             commented = shlex.split(command, comments=True) != shlex.split(command)
         except ValueError:
