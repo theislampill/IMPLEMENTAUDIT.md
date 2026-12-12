@@ -29,8 +29,9 @@ CLAIM_PROFILE = "DOCS_PORTAL_TEST_V4"
 LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
 RELEASE_PROFILE = "DOCS_PORTAL_TEST_V6"
 QARCH_PROFILE = "DOCS_PORTAL_TEST_V7"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V8"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, CURRENT_PROFILE)
+IMKE_PROFILE = "DOCS_PORTAL_TEST_V8"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V9"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -73,12 +74,16 @@ SOURCE_CONTRACTS[QARCH_PROFILE] = RELEASE_BRANCH_PINS | {
     'scripts/check-public-claim-boundaries.sh': 'f9d1c30bdc03eac14df91065c7fc6743999ea6a24537489db27cc7ca57e47731',
 }
 # Main and the parallel release branch assigned V6 to different test bytes.
-# Both retain the V6 plan and ceilings. V8 alone combines V7 and IMKE.
+# Both retain the V6 plan and ceilings. V8 combines V7 and IMKE.
 SOURCE_CONTRACTS[RELEASE_PROFILE] = SOURCE_CONTRACTS[LICENSE_PROFILE] | {
     'tests/docs-portal.test.sh': '0b3708d0bd85080b86f0deab1ab178b3fd3f22cb5acbfecb3541153501d3d970',
 }
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[QARCH_PROFILE] | {
+SOURCE_CONTRACTS[IMKE_PROFILE] = SOURCE_CONTRACTS[QARCH_PROFILE] | {
     'tests/docs-portal.test.sh': '0ed9062b55bb9db6fa5e5cbbb3d1780bc042d6015a1263e10e1673e2a27211b4',
+}
+# V9 cross-checks lineage navigation inside the same portal invocation.
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
+    'tests/docs-portal.test.sh': '9da05c72cbb13558e954de90514824a2a23f4e1c99fd46ffc32b704209113cd0',
 }
 
 

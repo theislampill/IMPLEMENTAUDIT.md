@@ -140,18 +140,19 @@
         "research-lineage-statistical-engineering",
         "research-lineage-systems-safety",
         "research-lineage-evolved-css",
+        "research-lineage-s3e",
         "research-lineage-software-architecture",
         "research-lineage-software-maintenance-and-evolution",
         "research-lineage-software-product-line-engineering",
         "research-lineage-evolved-sss",
-        "research-lineage-evolved-bwp",
         "research-lineage-evolved-bwp-business-process-management",
         "research-lineage-evolved-bwp-workflow-management",
         "research-lineage-evolved-bwp-process-mining",
-        "research-lineage-evolved-ama",
+        "research-lineage-evolved-bwp",
         "research-lineage-autonomous-agents",
         "research-lineage-multi-agent-systems",
         "research-lineage-agent-oriented-software-engineering",
+        "research-lineage-evolved-ama",
         "research-lineage-system-identification",
         "research-lineage-programming-language-theory",
         "research-lineage-requirements-engineering",
@@ -159,8 +160,7 @@
         "research-lineage-information-science-and-management",
         "research-lineage-conceptual-and-model-based-engineering",
         "research-lineage-knowledge-centered-design-and-evaluation",
-        "research-lineage-evolved-imke",
-        "research-lineage-s3e"
+        "research-lineage-evolved-imke"
       ]
     },
     {
@@ -1392,7 +1392,7 @@
       ]
     },
     "research-lineage-agent-oriented-software-engineering": {
-      "title": "Agent-Oriented Software Engineering — canonical",
+      "title": "Agent-Oriented Software Engineering",
       "path": "research-engineering-lineage/agent-oriented-software-engineering/",
       "source": "research-lineage-agent-oriented-software-engineering.html",
       "sources": [
@@ -1555,7 +1555,7 @@
       ]
     },
     "research-lineage-evolved-imke": {
-      "title": "IMKE: separate family synthesis",
+      "title": "IMKE synthesis",
       "path": "research-engineering-lineage/evolved-imke/",
       "source": "research-lineage-evolved-imke.html",
       "sources": [

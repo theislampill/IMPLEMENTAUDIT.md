@@ -128,18 +128,19 @@ assert groups["Research & Engineering Lineage"] == [
     "research-lineage-statistical-engineering",
     "research-lineage-systems-safety",
     "research-lineage-evolved-css",
+    "research-lineage-s3e",
     "research-lineage-software-architecture",
     "research-lineage-software-maintenance-and-evolution",
     "research-lineage-software-product-line-engineering",
     "research-lineage-evolved-sss",
-    "research-lineage-evolved-bwp",
     "research-lineage-evolved-bwp-business-process-management",
     "research-lineage-evolved-bwp-workflow-management",
     "research-lineage-evolved-bwp-process-mining",
-    "research-lineage-evolved-ama",
+    "research-lineage-evolved-bwp",
     "research-lineage-autonomous-agents",
     "research-lineage-multi-agent-systems",
     "research-lineage-agent-oriented-software-engineering",
+    "research-lineage-evolved-ama",
     "research-lineage-system-identification",
     "research-lineage-programming-language-theory",
     "research-lineage-requirements-engineering",
@@ -148,8 +149,29 @@ assert groups["Research & Engineering Lineage"] == [
     "research-lineage-conceptual-and-model-based-engineering",
     "research-lineage-knowledge-centered-design-and-evaluation",
     "research-lineage-evolved-imke",
-    "research-lineage-s3e",
 ]
+# Keep independent navigation surfaces in the same scientific reading order.
+import html
+import re
+lineage = groups["Research & Engineering Lineage"]
+pages = site["pages"]
+links = [(pages[k]["path"], pages[k]["title"]) for k in lineage]
+assert not any(title.endswith(" — canonical") for _, title in links)
+assert [links[i][1] for i in (5, 9, 13, 17, 18, 22, 26, 30, 34, 38)] == [
+    "Evolved-LAW", "Evolved-SSD", "Evolved-DRF", "Evolved-CSS", "S³E",
+    "Evolved-SSS", "Evolved-BWP", "Evolved-AMA", "Evolved-SPR", "IMKE synthesis"]
+source = Path("docs/portal/pages")
+cards = (source / "reference-index.html").read_text(encoding="utf-8")
+assert [(url, html.unescape(title)) for url, title in re.findall(
+    r'href="\.\./(research-engineering-lineage/[^"]*)"><b>([^<]+)</b>', cards)] == links
+programme = (source / "research-programme.html").read_text(encoding="utf-8")
+table = programme.split('id="current-family-accounts">', 1)[1].split("</table>", 1)[0]
+assert re.findall(r"<strong>([A-Z]+)</strong>", table) == "LAW SSD DRF CSS SSS BWP AMA SPR IMKE".split()
+assert [("research-engineering-lineage/" + url, html.unescape(title)) for url, title
+        in re.findall(r'href="\.\./([^"]+)">([^<]+)</a>', table)] == links[2:]
+overview = (source / "research-lineage-overview.html").read_text(encoding="utf-8")
+reading = overview.split("<ol>", 1)[1].split("</ol>", 1)[0]
+assert re.findall(r'href="([^"]+)"', reading) == [url.split("/", 1)[1] for url, _ in links[2:]]
 assert groups["References"] == ["terminology", "reference-index"]
 assert len(ordered) == meta["page_count"]
 assert meta["portal_version"] == "v2-multipage"
