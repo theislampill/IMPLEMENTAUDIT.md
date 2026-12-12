@@ -15,6 +15,14 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ## [v0.4.1.0] - 2026-12-11
 
+### Governed Execution and Continuity
+
+- Work-graph execution binds admission, compiler identity, dependency order and the consumer that receives each result. Nested control work retains its original acceptance boundaries.
+- Canonical continuity preserves typed checkpoints, archived records and current receipt identity. Disputed partial publications require a separate entitlement and a matching physical census.
+- Session attribution, evidence capture, closure destinations and retained decision records preserve their documented evidence limits.
+- The source includes the eight research trifectas and the mainline fixes for counted retry policies, bounded reference batches and Linux child readiness.
+- Upgrade from runtime 0.4.0 with the versioned installers. A downgrade requires explicit rollback authorization.
+
 ### DG18 and composed source
 
 - Receive the bounded DG18 canonical continuity changes, with the unprovisioned native input configuration and the CLI/headless Windows qualification scope.

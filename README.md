@@ -986,9 +986,10 @@ without the corresponding host or public evidence.
 ## Version and release notes
 
 Current project milestone: candidate `v0.4.1.0`; plugin/runtime version `0.4.1`.
+**Governed Execution and Continuity** is the v0.4.1.0 milestone.
 The [candidate release report](docs/audits/archive/v0.4.1.0-release-report.md) specifies the supported operating scope.
 
-The canonical title is **State Synthesis Substrate Engineering:
+The v0.4.0.0 canonical title is **State Synthesis Substrate Engineering:
 Evolved-SSDDRFCSS**. The protected compact label is **S³E** wherever used. The
 four-component public milestone maps to the three-component runtime family.
 For v0.4.0.0, the annotated tag, GitHub Release, three exact assets and Pages deployment are
