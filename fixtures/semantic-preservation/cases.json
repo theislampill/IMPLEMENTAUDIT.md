@@ -15,7 +15,7 @@
       "owner": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "consumer": {
@@ -46,7 +46,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -70,7 +70,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -85,7 +85,7 @@
       "after": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "Package semantic preservation"
       },
       "consumers": [
@@ -124,7 +124,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -148,7 +148,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]
@@ -172,7 +172,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/definitely-not-shipped.md"
         }
       ]
@@ -205,7 +205,7 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "references/lean-operating-discipline.md"
       },
       "after": {
@@ -220,7 +220,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md",
           "held_out": {
             "path": "scripts/install-codex-from-release.sh",
@@ -235,7 +235,7 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "after": {
@@ -259,13 +259,13 @@
       "before": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "after": {
         "path": "skills/implementaudit/SKILL.md",
         "revision": "WORKTREE",
-        "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+        "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       },
       "consumers": [
@@ -298,7 +298,7 @@
           "required": true,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md",
           "held_out": {
             "path": "scripts/check-lean-discipline.sh",
@@ -328,7 +328,7 @@
           "required": false,
           "path": "skills/implementaudit/SKILL.md",
           "revision": "WORKTREE",
-          "sha256": "72c3c834b412f4f75d480c613aa745d25f62005cfbdb652248f3443e2f80ce01",
+          "sha256": "76fb25fd01062a11f5c9957577d6a7aa52c5ff8b5ab65ad7915da309cd1baa98",
           "route_anchor": "references/lean-operating-discipline.md"
         }
       ]

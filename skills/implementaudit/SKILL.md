@@ -159,7 +159,6 @@ For governed diagnosis use a registered Agent there unless a distinct inline
 return is available. Bind the substantive return to caller and occurrence
 before deciding. If absent, report the gap and identify your own analysis.
 
-
 ---
 
 ## Audit Object And Invocation
@@ -170,8 +169,8 @@ before deciding. If absent, report the gap and identify your own analysis.
 - `ydqyq-audit-action` (auditing action / audit operation): an act that
   inspects, verifies, patches, refuses, closes, or hands off against that object.
 
-Implementation needs a live `tdqyq-audit-object` and closure through final
-`ydqyq-audit-action`.
+Audit-governed implementation needs a live `tdqyq-audit-object` and final
+`ydqyq-audit-action` closure.
 
 Invocation binding:
 
