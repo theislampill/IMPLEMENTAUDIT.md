@@ -190,7 +190,12 @@ Select among valid executor routes by sufficient capability first, then by cost.
 
 The executor prompt must include the full plan text, inlined, plus the current audit-object route, owner/source, in-scope and out-of-scope files, acceptance criteria, STOP conditions, verification commands with expected results, rollback, and authorization boundaries. Inlining prevents uncommitted plan files or run-root artifacts from becoming invisible in isolated worktrees.
 
-This prompt is an explicit context capsule across agent and worktree boundaries. It must be sufficient for a cold executor to reconstruct the authorised work without ambient chat, while keeping unknowns and unavailable authority visible. The executor report remains candidate evidence: the reviewer rereads fresh live source, the full diff, and the verification results before issuing any disposition.
+This prompt is an explicit context capsule across agent and worktree
+boundaries. It must be sufficient for a cold executor to reconstruct the
+authorised work without ambient chat, while keeping unknowns and unavailable
+authority visible. The executor report remains candidate evidence: the
+reviewer rereads fresh live source, the full diff, and the verification results
+before issuing any disposition.
 
 Handoff completeness is determined by the receiving continuation, not only by what the sender produced. When a receiver must independently reproduce or re-adjudicate an acceptance claim, a terminal `READY` fold-in carries the implementation identity plus the immutable denominator, acceptance oracle, exact reproduction inputs, evaluator/schema semantics, prior evidence, rejected non-evidence, authority and STOP boundaries, and exact handoff receipt. Implementation identity or a success-shaped result alone is receiver-incomplete. It also carries each continuation-changing current state/provenance, pending-effect disposition, authority/capability, discrepancy, and receiver live verification. Material source/model/interface/config/environment/authority/ requirement change invalidates only affected readiness/evidence until observed re-establishment. For `check-handoff-packet.sh --receiver-requires-reproduction`, bind the packet with a recomputed SHA-256 and the existing `claimed_tree` full HEAD commit identity. The checker captures a packet once and uses those same bytes for parsing and hashing. Packets are nonempty, NUL-free text of at most 1 MiB; the hash excludes its own physical line while retaining other LF/CRLF bytes and an unterminated final line. `current_state_ref` is `git:HEAD`, `git:<full-commit>`, or `file:<repo-relative-path>#sha256=<64-hex>`; file paths contain no empty, `.` or `..` components and resolve to regular files without symlink aliases. Missing or changed bytes, unbound references and stale commits block even when `has_state_claims: no`. A `provenance_ref: packet:<id>` must name this packet. File inspection re-stats the live file, parent directories and receiver root against captured descriptors before completion. These sequential observations do not lock the paths or guarantee that state remains unchanged afterward. Mechanical completeness verifies identity at inspection; it does not establish state semantics, authority, integration acceptance or a protected effect. Hosts without secure file opening refuse that reference form; the exact Git reference route remains available without an unsafe path fallback. The receiver must still perform the recorded live verification; its text is never executed by the checker. Re-establish affected bindings after changes. When no independent reproduction is required, retain the ordinary implementation-only handoff path without manufacturing an acceptance bundle.
 
@@ -311,7 +316,17 @@ Issue-publication rows are PASS-DEFERRED by default: they may be issue-ready ins
 
 ## Issue-Ready Preparation
 
-At a material continuation boundary, first inspect the existing carrier and its accessible corpus. If a cold future consumer cannot distinguish states needed for different lawful next actions, load `issue-ready-work-orders.md` even without publication intent. Task labels alone do not trigger loading; a sufficient compact carrier stays on the ordinary cheap path. Before the authorised publication gate, also apply that owner to each material finding selected for publication. Bind stable draft IDs and hashes for the proposed publication set, then reconcile every unordered pair (or a justified equivalent complete grouping), shared owner, dependency, filing order, and implementation/PR topology. Reread each draft after the sibling set stabilises. This preparation remains inside the same audit object; it grants no publication or implementation authority.
+At a material continuation boundary, first inspect the existing carrier and its
+accessible corpus. If a cold future consumer cannot distinguish states needed
+for different lawful next actions, load `issue-ready-work-orders.md` even without
+publication intent. Task labels alone do not trigger loading; a sufficient compact
+carrier stays on the ordinary cheap path. Before the authorised publication gate,
+also apply that owner to each material finding selected for publication.
+Bind stable draft IDs and hashes for the proposed publication set, then
+reconcile every unordered pair (or a justified equivalent complete grouping),
+shared owner, dependency, filing order, and implementation/PR topology. Reread
+each draft after the sibling set stabilises. This preparation remains inside
+the same audit object; it grants no publication or implementation authority.
 
 ## Issue Publication (Authorized)
 
@@ -361,7 +376,9 @@ and read back both surfaces. If an issue has already auto-closed, post the
 evidence comment retroactively and record the closure race instead of silently
 dropping the accounting evidence.
 
-Without publication intent, the publication gates remain inactive. Without that intent and without the evidence-derived material-continuation trigger above, retain the no-load/no-new-obligation cheap path.
+Without publication intent, the publication gates remain inactive. Without that
+intent and without the evidence-derived material-continuation trigger above,
+retain the no-load/no-new-obligation cheap path.
 
 ## No Arbitrary Revision Cap
 
