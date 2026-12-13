@@ -95,7 +95,8 @@ fi
 
 # Argument text cannot supply shell setup or phase evidence fields.
 make_coverage_phase "$tmp/status-base.md"
-for command in 'git -C {.,push} origin main' 'make {MODE=x,deploy} test' 'make -C {.,deploy} test' 'make ${TASK:=deploy}' \
+for command in 'make -- test -C deploy' 'make -k -- test -f deploy' 'make -- build -C "$goal"' \
+  'git -C {.,push} origin main' 'make {MODE=x,deploy} test' 'make -C {.,deploy} test' 'make ${TASK:=deploy}' \
   'git -C"${x:+}" . push' 'env "-C${dir:+}" project git push' 'git -C "${!prefix@}" status'; do
   sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
       -e "s/npm run build >/$command >/" "$tmp/status-base.md" > "$tmp/expanded.md"

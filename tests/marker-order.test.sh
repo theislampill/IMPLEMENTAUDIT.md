@@ -19,6 +19,20 @@ IMPLEMENTAUDIT_RUN_COMPLETE
 EOF
 
 bash scripts/check-marker-order.sh "$tmp/valid.md"
+for invalid in \
+  'AUDIT_VERIFY AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE' \
+  'IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY' \
+  'IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_DONE IMPLEMENTAUDIT_PAUSE' \
+  'ANDON_PROBE ANDON_HANDOFF AUDIT_COMPLETE' 'FAILURE_HANDOFF AUDIT_COMPLETE'; do
+  printf '%s\n' $invalid > "$tmp/invalid-order.md"
+  if bash scripts/check-marker-order.sh "$tmp/invalid-order.md" > "$tmp/diagnostic" 2>&1; then
+    echo "accepted invalid event sequence: $invalid" >&2
+    exit 1
+  fi
+  grep -Eq 'before first|requires an active phase|handoff transcript must not also complete' "$tmp/diagnostic"
+done
+printf '%s\n' IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_DONE IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PAUSE > "$tmp/reopened.md"
+bash scripts/check-marker-order.sh "$tmp/reopened.md"
 
 for marker in AUDIT_HANDOFF ANDON_HANDOFF FAILURE_HANDOFF; do
   { printf '%s: x\302\240y\n' "$marker"; cat "$tmp/valid.md"; } > "$tmp/invalid-payload.md"

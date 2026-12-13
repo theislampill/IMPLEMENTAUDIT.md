@@ -1545,6 +1545,11 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Retain end-of-options state across every build goal. Scan dollar signs
+and command substitution in quote context. Compare the final file digest
+as exact ASCII bytes, independent of native text newline translation.
+See tests/phase-validation.test.sh and tests/lossless-evidence-capture.test.sh.
+
 Quote context determines whether an expansion is literal, scalar or a
 possible splice. Cardinality alone does not prove option arity. A quoted
 scalar may vanish from an attached short-option suffix, making the next
@@ -2574,6 +2579,13 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+The first phase or audit start cannot erase an earlier reversed event.
+Phase done ends pause eligibility. Conflicting handoff claims bar bare
+completion even without a later run marker. For handoff packets, compare
+the complete live claim population to the one exact handoff proof after
+verifying the digest. Check tests/marker-order.test.sh and the recomputed
+packet controls in tests/turn-disposition-cases.py.
 
 In scripts/check-marker-order.sh retain exact completion separately from
 payload claims. Order within the applicable audit round and phase even

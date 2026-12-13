@@ -128,7 +128,7 @@ for arg in sys.argv[1:]:
     rows = [name for name, _ in events]
 
     # Legacy marker spelling from pre-v0.2.9.0 transcripts: same exclusivity rule.
-    if "IMPLEMENTAUDIT_RUN_COMPLETE" in rows:
+    if "AUDIT_COMPLETE" in rows or "IMPLEMENTAUDIT_RUN_COMPLETE" in rows:
         for marker, label in (("AUDIT_HANDOFF", ""), ("ANDON_HANDOFF", "Andon "),
                               ("FAILURE_HANDOFF", "failure ")):
             if marker in rows:
@@ -140,17 +140,23 @@ for arg in sys.argv[1:]:
     # Order the actual emissions within each round. Optional events may
     # separate two required events, but cannot hide a reversed pair.
     phase_rank = audit_rank = -1
+    saw_phase_start = saw_audit_start = False
     probing = phase_started = completed = handed_off = False
     for name, exact in events:
         if name == "IMPLEMENTAUDIT_PHASE_START":
+            if not saw_phase_start and phase_rank >= 0:
+                raise SystemExit(f"{path}: phase event before first phase start")
+            saw_phase_start = True
             phase_rank, probing, phase_started = -1, False, True
         if name == "IMPLEMENTAUDIT_PAUSE" and not phase_started:
-            raise SystemExit(f"{path}: IMPLEMENTAUDIT_PAUSE requires a preceding IMPLEMENTAUDIT_PHASE_START")
+            raise SystemExit(f"{path}: IMPLEMENTAUDIT_PAUSE requires an active phase")
         if name in phase_order:
             rank = phase_order.index(name)
             if rank < phase_rank:
                 raise SystemExit(f"{path}: {name} out of phase order")
             phase_rank = rank
+            if name == "IMPLEMENTAUDIT_PHASE_DONE":
+                phase_started = False
         if name == "ANDON_PROBE":
             probing = True
         if name in ("ANDON_ESCALATE", "ANDON_HANDOFF") and not probing:
@@ -162,6 +168,9 @@ for arg in sys.argv[1:]:
                 raise SystemExit(f"{path}: audit handoff after completion")
             handed_off = True
         if name == "AUDIT_START":
+            if not saw_audit_start and audit_rank >= 0:
+                raise SystemExit(f"{path}: audit event before first audit start")
+            saw_audit_start = True
             if completed or handed_off:
                 raise SystemExit(f"{path}: audit round after terminal emission")
             audit_rank = -1

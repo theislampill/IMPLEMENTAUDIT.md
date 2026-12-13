@@ -689,7 +689,10 @@ try:
             body=''.join(line for line in packet_raw.decode().splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
             if hashlib.sha256(body.encode('utf-8')).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
             packet_markers=markers(text)
-            if len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}:refuse('one exclusive handoff marker is required')
+            packet_claims=[claim for line in text.splitlines() if (claim:=protocol_claim(line))]
+            if (len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}
+                    or packet_claims!=packet_markers):
+                refuse('one exclusive handoff marker is required')
             if current.get('Handoff basis')=='owner-request':
                 if packet_markers[0]!='AUDIT_HANDOFF':refuse('owner-request handoff is AUDIT_HANDOFF')
             elif current.get('Handoff basis')=='andon':

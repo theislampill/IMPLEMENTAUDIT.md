@@ -728,6 +728,16 @@ def main():
                  lambda r,p: (p.write_text(marker+'\n'), ['--response-record', str(p)])[1])
         case('r37-handoff-nbsp','AUDITED_HANDOFF',False,
              lambda r,p: replace(p,'AUDIT_HANDOFF\n','AUDIT_HANDOFF\u00a0\n'))
+        for label, extra, allowed in (
+                ('legacy', 'FAILURE_HANDOFF', False),
+                ('payload', 'ANDON_HANDOFF blocked', False),
+                ('extra-audit', 'AUDIT_HANDOFF: more', False),
+                ('quote', '> ANDON_HANDOFF', True),
+                ('fence', '~~~\nFAILURE_HANDOFF\n~~~', True),
+                ('filename', 'ANDON_HANDOFF.md', True)):
+            case('r37-packet-exclusive-' + label,'AUDITED_HANDOFF',allowed,
+                 lambda r,p: p.write_text(p.read_text()+extra+'\n') and None,
+                 contains='' if allowed else 'one exclusive handoff marker is required')
         for label, message, valid in (
                 ('payload', 'AUDIT_HANDOFF: blocked', False),
                 ('space', 'ANDON_HANDOFF blocked', False),

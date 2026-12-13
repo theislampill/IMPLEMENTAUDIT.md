@@ -200,7 +200,7 @@ PY
 phase = pathlib.Path(sys.argv[1])
 if phase.is_symlink() or not phase.is_file():
     sys.exit(1)
-print(hashlib.sha256(phase.read_bytes()).hexdigest())' "$phase_file")" ||
+sys.stdout.buffer.write(hashlib.sha256(phase.read_bytes()).hexdigest().encode("ascii"))' "$phase_file")" ||
      [[ ! $actual =~ ^[0-9a-f]{64}$ ]]; then
     printf 'validate-phase: mutation authority final phase read unavailable\n' >&2
     exit 1
@@ -486,9 +486,10 @@ def check_commands():
 
     class Word(str):
         """Literal option shape, with a sentinel for each scalar expansion."""
-        def __new__(cls, raw):
+        def __new__(cls, raw, following):
             literal, quote, pos = [], "", 0
             unstable = variable in raw
+            substitution = False
             while pos < len(raw):
                 c = raw[pos]
                 pos += 1
@@ -506,28 +507,40 @@ def check_commands():
                     quote = "" if quote else c
                 elif c == "$":
                     part = scalar.match(raw, pos - 1)
+                    next_char = raw[pos:pos+1] or following
+                    if next_char == "(":
+                        substitution = True
+                    if not part and not (next_char and next_char in "@{[(") and not (
+                            not quote and next_char in ("'", '"')):
+                        literal.append(c)
+                        continue
                     if not quote or not part:
                         unstable = True
                     if part:
                         pos = part.end()
                     literal.append(variable)
                 else:
+                    substitution |= c == "\x60"
                     unstable |= not quote and c in "*?{["
                     literal.append(c)
             value = super().__new__(cls, "".join(literal))
             value.unstable = unstable or bool(quote)
+            value.substitution = substitution
             return value
 
     def unresolved(selector):
         return selector is None or bool(selector and (selector.unstable or variable in selector))
 
-    def verb(tool, words):
+    def verb(tool, words, build_state=None):
         flags, values = (s.split() for s in options[tool])
-        while words and words[-1].startswith("-"):
+        while words and words[-1].startswith("-") and (
+                build_state is None or build_state["options"]):
             opt = words.pop()
             if opt.unstable:
                 return None
             if opt == "--":
+                if build_state is not None:
+                    build_state["options"] = False
                 break
             if opt in flags:
                 continue
@@ -577,8 +590,11 @@ def check_commands():
         if tool not in options:
             return False
         if tool in build:
+            # Option termination applies to every subsequent goal of this
+            # invocation. Only a new executable starts a new option list.
+            state = {"options": True}
             while words:
-                goal = verb(tool, words)
+                goal = verb(tool, words, state)
                 if goal is None or (goal and goal.unstable):
                     return True
                 if re.match(r"[A-Za-z_]\w*(?:[+:?]?=)", goal):
@@ -611,11 +627,11 @@ def check_commands():
             if match["space"]:
                 continue
             if match["arg"]:
-                raw = match["arg"]
-                if not re.fullmatch(r"'[^']*'", raw) and ("$(" in raw or "\x60" in raw):
+                word = Word(match["arg"], command[pos:pos+1])
+                if word.substitution:
                     return True
                 if not target:
-                    words.append(Word(raw))
+                    words.append(word)
                 target = False
             elif target:
                 return True

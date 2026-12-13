@@ -217,6 +217,9 @@ vanishes. Indirect name and array splices are unresolved. Expansion that
 could introduce or remove selectors requires
 reclassification. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
+After an end-of-options delimiter, remaining build arguments are goals
+or assignments through the end of that invocation. A dollar without an
+expansion introducer remains literal, as does quoted or escaped data.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.
