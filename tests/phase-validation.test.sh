@@ -484,6 +484,8 @@ fi
   printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
   printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
   bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
+  printf '\n~~~\n| Phase | Objective | Status |\n|---|---|---|\n| 2 | example | open |\n~~~\n' >> "$spec"
+  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
   sed -i '1,4d' "$spec"
   if output=$(bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" 2>&1) ||
      [[ $output != *"exactly one matching phase"* ]]; then exit 1; fi

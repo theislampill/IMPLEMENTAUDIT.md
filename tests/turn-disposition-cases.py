@@ -435,6 +435,23 @@ def main():
             ('wrong','unverified required criterion'),('blank','unverified required criterion')):
             case('eligibility-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:eligibility(r,p,mode),
                  contains=reason,expected_exit=1 if reason else 0)
+        def cross(root,record,mode):
+            path=root/'phases/phase-1.md'
+            text=path.read_text()
+            evidence="- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"
+            if mode=='placeholder':text=text.replace('constructed greeting fixture first-line check','<evidence>')
+            if mode=='deferNext':terminal_pair(root,record,'deferred','deferred',True);text=path.read_text()
+            cursor={'deferNext':'2','pending':'pending','padded':'02','blank':''}.get(mode)
+            if cursor is not None:replace(root/'STATE.md','| Phase | 1 |',f'| Phase | {cursor} |')
+            if mode.startswith('inline'):
+                assert evidence in text
+                if mode=='inlineFail':text=text.replace(evidence,'- [fail] mismatch')
+                text=text.replace('IMPLEMENTAUDIT_PHASE_VERIFY','Earlier IMPLEMENTAUDIT_PHASE_VERIFY\n'+evidence+'\nPrior AGENTS_UPDATE_DECISION\n\nIMPLEMENTAUDIT_PHASE_VERIFY')
+            path.write_text(text)
+        for mode in ('placeholder','inlineFail','inlineGood','deferNext','pending','padded','blank'):
+            reason=('' if mode=='inlineGood' else 'unverified required criterion' if mode in ('placeholder','inlineFail') else 'undeclared current phase')
+            case('bound-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:cross(r,p,mode),
+                 expected_exit=1 if reason else 0,contains=reason)
         def nested_capture(root,record):
             child=root/'phases/archive'
             child.mkdir()

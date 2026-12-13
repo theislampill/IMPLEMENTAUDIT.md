@@ -176,6 +176,13 @@ bash "$helper" "$case_root"
 sed -i -e 's/| Status | BLOCKED |/| Status | READY_TO_DISPATCH |/' \
   -e '/^## Ledger/i | 3 | o1 | 1 | defect | Smoke B failed | repaired | reverified | resolved |\n' "$case_root/STATE.md"
 bash "$helper" "$case_root"
+(
+  root="$tmp/illustrative-andon"
+  cp -r "$case_root" "$root"
+  sed -i '/^| 3 | o1 | 1 | defect |/i ~~~' "$root/STATE.md"
+  sed -i '/^| 3 | o1 | 1 | defect |/a ~~~' "$root/STATE.md"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"current Andon occurrence prevents dispatch"* ]]; then exit 1; fi
+)
 
 # 1b. #139 full-mode evidence resolution. Only a phase explicitly marked done
 # resolves current mandatory-command capture grammar; open phases remain cheap.
@@ -284,6 +291,16 @@ if bash "$helper" "$tmp/legacy-roadmap-done-missing" >/dev/null 2>&1; then
   printf 'run-root-validation.test: legacy ROADMAP-terminal phase with missing capture must fail\n' >&2
   exit 1
 fi
+
+(
+  root="$tmp/lowercase-status"
+  cp -r "$tmp/legacy-roadmap-done-missing" "$root"
+  sed -i 's/Status/status/g' "$root/ROADMAP.md"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"declared capture is missing"* ]]; then exit 1; fi
+  mkdir -p "$root/evidence"
+  echo ok > "$root/evidence/mandatory.log"
+  bash "$helper" "$root"
+)
 
 mkdir -p "$tmp/roadmap-complete-semicolon"
 cp -r "$tmp/legacy-roadmap-done-missing/." "$tmp/roadmap-complete-semicolon/"
@@ -1003,6 +1020,15 @@ review_case() {
   cp -r "$review_attested/." "$destination/"
   printf '%s\n' "$destination"
 }
+
+illustrated="$(review_case illustrated)"
+sed -i '/^model-identity:/i ~~~' "$illustrated/STATE.md"
+sed -i '/^model-identity:/a ~~~' "$illustrated/STATE.md"
+expect_cold_review_fail "$illustrated" "model pair must match" "illustrative model"
+illustrated="$(review_case illustrated-attestation)"
+sed -i '/^Reviewer attestation:/i ~~~' "$illustrated/reviews/cold.md"
+sed -i '/^- head_sha:/a ~~~' "$illustrated/reviews/cold.md"
+expect_cold_review_fail "$illustrated" "Reviewer attestation header" "illustrative attestation"
 
 review_self="$(review_case review-self)"
 sed -i 's/authoring_context_reuse: no/authoring_context_reuse: yes/' \

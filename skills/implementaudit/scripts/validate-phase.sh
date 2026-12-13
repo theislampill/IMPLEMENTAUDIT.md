@@ -75,7 +75,18 @@ ids=[x.split('=',1)[1] for x in claim if x.startswith('claim_id=')]
 if len(ids)!=1 or not re.fullmatch(r'[0-9a-f]{32}',ids[0]): die('claim metadata lacks one v2 claim_id')
 roadmap=Path(roadmap_input)
 count=0
-lines=roadmap.read_text(encoding="utf-8").splitlines() if roadmap.is_file() else []
+def live_lines(text):
+    fence=""
+    for line in text.splitlines():
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                fence=""
+        elif m:
+            fence=m[1]
+        else:
+            yield line
+lines=list(live_lines(roadmap.read_text(encoding="utf-8"))) if roadmap.is_file() else []
 # Retain the isolated headerless number/objective pair.
 active=len(lines)==1 and bool(re.fullmatch(r"\|\s*\d+\s*\|[^|]+\|",lines[0]))
 for line in lines:
@@ -179,59 +190,25 @@ err() {
   errors=$((errors + 1))
 }
 
-# ---------------------------------------------------------------------------
-# Marker checks (required transcript anchors)
-# ---------------------------------------------------------------------------
-for marker in \
-  IMPLEMENTAUDIT_PHASE_START \
-  IMPLEMENTAUDIT_PHASE_VERIFY \
-  AGENTS_UPDATE_DECISION \
-  CONTINUITY_DECISION \
-  IMPLEMENTAUDIT_PHASE_DONE
-do
-  grep -q "$marker" "$phase_file" || err "missing marker: $marker"
+# Inspect required literal anchors in one read, even on a shell-only host.
+content=$'\n'"$(<"$phase_file")" || fail "cannot read phase"
+for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
+              AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do
+  [[ $content == *"$marker"* ]] || err "missing marker: $marker"
 done
-
-# ---------------------------------------------------------------------------
-# Inline field checks (must appear in the IMPLEMENTAUDIT_PHASE_START block)
-# ---------------------------------------------------------------------------
-for field in \
-  "Run root:" \
-  "Baseline ref:" \
-  "Owner/source:" \
-  "Task:" \
-  "Type:"
-do
-  grep -qi "^${field}" "$phase_file" || err "missing field: $field"
+shopt -s nocasematch
+for field in "Run root" "Baseline ref" Owner/source Task Type "Depends on phases"; do
+  [[ $content == *$'\n'"$field:"* ]] || err "missing field: $field:"
 done
-
-# Depends on phases must be present (even if value is "none")
-grep -qi "^Depends on phases:" "$phase_file" || err "missing field: Depends on phases"
-
-# ---------------------------------------------------------------------------
-# Section checks (## headings)
-# ---------------------------------------------------------------------------
-for section in \
-  "Work" \
-  "Current state excerpts" \
-  "Acceptance criteria" \
-  "Mandatory commands" \
-  "Evidence required" \
-  "Rollback" \
-  "Maintenance notes"
-do
-  grep -qi "^## .*${section}" "$phase_file" || err "missing section: ## ${section}"
+for section in Work "Current state excerpts" "Acceptance criteria" \
+               "Mandatory commands" "Evidence required" "Maintenance notes"; do
+  [[ $content =~ $'\n## '[^$'\n']*"$section" ]] || err "missing section: ## $section"
 done
+[[ $content == *$'\n## Rollback'* ]] || err "missing section: ## Rollback / defer path"
+[[ $content == *"Markdown fallback:"* ]] || err "missing literal field: Markdown fallback:"
+shopt -u nocasematch
+unset content
 
-# Rollback / defer path section
-grep -qi "^## Rollback" "$phase_file" || err "missing section: ## Rollback / defer path"
-
-# Graphify / ActiveGraph / Markdown fallback status
-grep -qi "Markdown fallback:" "$phase_file" || err "missing literal field \`Markdown fallback:\` (any value) - see the sidecar status block in templates/phase-goal.txt"
-
-# ---------------------------------------------------------------------------
-# Python checks: non-placeholder content validation
-# ---------------------------------------------------------------------------
 if [ "${#py[@]}" -gt 0 ]; then
   "${py[@]}" - "$phase_file" <<'PY' || err "phase content validation failed"
 import os, re, shlex, sys
@@ -525,7 +502,8 @@ def check_commands():
                 if re.search(r"\$\{",re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),"",part[0])):
                     die("full capture requires a verification producer outside expansion prefixes")
                 pos = part.end()
-            if not re.match(atom, producer[pos:]) or not shlex.split(producer[pos:])[0]:
+            executable = re.match(atom+"+",producer[pos:])
+            if not executable or not shlex.split(executable[0])[0] or re.match(r"^\$|^\x22\$",executable[0]):
                 die("full capture requires a verification producer")
             commented = shlex.split(command, comments=True) != shlex.split(command)
         except ValueError:
