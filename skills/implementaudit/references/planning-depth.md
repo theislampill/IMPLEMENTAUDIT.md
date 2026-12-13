@@ -224,11 +224,15 @@ Command-to-metadata boundaries require an unquoted dash or em-dash introducing
 a supported metadata tag (or a semicolon before `property`, `coverage`,
 `capture`, or `expected`); literal dashes followed by unknown words or
 assignments stay inside the command, while malformed tag separators or
-unresolved quoting before evidence tags fail closed. Nested POSIX quotes and
-`${...}`/`$(...)`/backtick expansions are tracked as command data, canonical
-em-dash boundaries take precedence over earlier ASCII dashes, and metadata
-tails must contain only supported tag declarations without shell operators or
-nested metadata dashes.
+unresolved quoting before evidence tags fail closed. Single-quoted literals,
+double-quoted strings with POSIX escapes, flat parameter expansions (`${...}`
+without nested quotes, escapes, or substitutions), single-word command
+substitutions, and plain Markdown-wrapped simple commands are tracked as
+command data; nested-quote or nested-substitution expansions, compound command
+substitutions, shell backtick substitutions, ANSI-C `$'...'` quoting, and
+comment-hidden quotes or boundaries fail closed. Canonical em-dash boundaries
+take precedence over earlier ASCII dashes, and metadata tails must contain only
+supported tag declarations without shell operators or nested metadata dashes.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.

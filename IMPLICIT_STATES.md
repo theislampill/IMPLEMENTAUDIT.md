@@ -1547,22 +1547,31 @@ and tests/turn-disposition-cases.py.
 
 Command-to-metadata boundaries in `validate-phase.sh` and `validate-run-root.sh`
 (`phase_captures`) share the stateless `split_command_row` projection from
-`scripts/record-syntax.py`. A single-pass POSIX-aware quote and expansion
-scanner tracks single quotes, double quotes, escapes, nested `${...}` (treating
-literal `{` inside `${...}` per POSIX), `$(...)`, backtick and double-quoted
-backtick (`\"`) scopes, unquoted `#` comments and ANSI-C `$'...'` so nested
-quotes or complex subshells cannot desynchronize or hide a metadata boundary.
-Canonical em-dash (`—`) boundaries take precedence over earlier ASCII dashes or
-semicolons; literal dashes followed by unknown words or shell assignments remain
-command data; malformed tag separators (`=`, padded `:`), duplicate metadata
-fields, shell operators (permitting `|` only in the exact shipped template enum
-placeholders) or nested metadata dashes inside metadata tails, unkeyed/unknown
-metadata segments, ANSI-C `$'...'` rows and unresolved quoting before evidence
-tags fail closed. `validate-phase.sh:Word` excludes `'` from `scalar`, treats
-unquoted ANSI-C `$'` and non-scalar `${...}` expansions containing nested
-quotes, backslashes or substitution characters conservatively, while preserving
-literal `{` in `${prefix:-{}`. Static classification does not establish
-runtime-effect authority. See `tests/phase-validation.test.sh`,
+`scripts/record-syntax.py`. A bounded declarative 4-state command scanner (not
+an open-world POSIX/bash shell simulator) tracks single-quoted literals,
+double-quoted strings with POSIX escapes, flat `${...}` parameter expansions
+without nested quotes, escapes, `$`, backticks or em-dashes (preserving literal
+`{` inside `${prefix:-{}`), single-word `$(...)` for local-class diagnostic
+parity, and inert index-0 Markdown inline-code spans (e.g., `` `true` ``). Nested-quote
+or nested-substitution `${...}`, compound `$(...)` (including `case` and `[[`),
+shell backtick substitutions, ANSI-C `$'...'`, dangling escapes, escaped
+whitespace directly before a dash boundary, and `#` comments followed by
+quotes, escapes, substitutions or suppressed metadata boundaries set
+`opaque=True` and fail closed. Canonical em-dash (`—`) boundaries take
+precedence over earlier ASCII dashes or semicolons; literal dashes followed by
+unknown words or shell assignments remain command data; malformed tag
+separators (`=`, padded `:`), duplicate metadata fields, shell operators
+(permitting `|` only in the exact per-tag shipped template enum placeholders)
+or nested metadata dashes inside metadata tails, unkeyed/unknown metadata
+segments and unresolved quoting before evidence tags fail closed. Backticks in
+non-executed metadata prose (e.g., `expected:` in
+`fixtures/e2e-mini-audit-loop/phase-1.md:54`) remain permitted for legacy
+fixture compatibility and are never executed. `validate-phase.sh:Word` also
+retains defense-in-depth excluding `'` from `scalar` and treating unquoted
+ANSI-C `$'` and non-scalar `${...}` expansions containing nested quotes,
+backslashes or substitution characters conservatively while preserving literal
+`{` in `${prefix:-{}`. Static classification does not establish runtime-effect
+authority. See `tests/phase-validation.test.sh`,
 `tests/lossless-evidence-capture.test.sh` and `tests/turn-disposition-cases.py`.
 
 Retain end-of-options state across every build goal. Scan dollar signs

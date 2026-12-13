@@ -4090,7 +4090,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "565bbe31ae9e67775d46c533eab822aae6be27d356793abce28ab08dd92ddf96"
+        expected = "8ecbda2c66c8ab7f1e0f378e0ef91654a20736aa4e8d36b391d990b14dedb700"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

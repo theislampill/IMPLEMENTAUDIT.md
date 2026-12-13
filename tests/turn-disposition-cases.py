@@ -778,15 +778,17 @@ def main():
              contains='foreign repository capture', expected_exit=3)
         case('o441-phase-capture-nested-dquote-param-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"a - property: fake"}" \u2014 capture: ../outside.log; expected: exit 0'),
-             contains='foreign repository capture', expected_exit=3)
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
         case('o441-phase-capture-nested-cmdsub-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "$(printf "a - property: fake")" \u2014 capture: ../outside.log; expected: exit 0'),
-             contains='foreign repository capture', expected_exit=3)
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
         case('o441-phase-capture-greedy-omission-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - omission: a \u2014 capture: ../outside.log; expected: exit 0"),
              contains='foreign repository capture', expected_exit=3)
         case('o441-phase-capture-literal-dash-valid', 'NONTERMINAL_YIELD', True,
              lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0", create_log=True))
+        case('o441-phase-capture-top-level-subshell-valid', 'NONTERMINAL_YIELD', True,
+             lambda r, p: add_phase_command(r, "(cd app && true) && echo 'note - property: fake' \u2014 property: structural; scope: app; capture: evidence/build.log; expected: exit 0", create_log=True))
         case('o441-phase-capture-malformed-equals', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - scope=x; capture: evidence/build.log; expected: exit 0"),
              contains='malformed command metadata field', expected_exit=1)
@@ -805,15 +807,45 @@ def main():
         case('o441-phase-capture-dbracket-regex-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'printf \'%s\' "$([[ $x =~ ) ]] && echo "don\'t")" \u2014 capture: ../outside.log; expected: don\'t fail'),
              contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-dbracket-paren-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$([[(a == a) && $x =~ ) ]] && echo "don\'t")" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
         case('o441-phase-capture-literal-brace-param-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'echo "${x:-{a}" \u2014 capture: ../outside.log; expected: ok"}ok"'),
              contains='foreign repository capture', expected_exit=3)
-        case('o441-phase-capture-dquote-backtick-escape-foreign', 'NONTERMINAL_YIELD', False,
+        case('o441-phase-capture-dquote-backtick-escape-refused', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'echo "`echo \\"don\'t\\"`" \u2014 capture: ../outside.log; expected: don\'t fail`"'),
-             contains='foreign repository capture', expected_exit=3)
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1a-dquote-backtick-triple-bs', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"a\\\\\\"b\\"`" \u2014 capture: ../outside.log; expected: \\"`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1b-dquote-backtick-unescaped-dq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"hi"`" \u2014 capture: ../outside.log; expected: \\"`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1c-unquoted-backtick-bs-dq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo `echo "a\\\\"b"` \u2014 capture: ../outside.log; expected: `"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1d-unquoted-backtick-bs-sq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo `echo \\\\'` \u2014 capture: ../outside.log; expected: don't fail`"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b2-dquote-backtick-bs-sq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\\'`" \u2014 capture: ../outside.log; expected: don\'t fail`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b3-dparam-backtick', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "${x:-`echo \\"don\'t\\"`}" \u2014 capture: ../outside.log; expected: don\'t fail`}"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
         case('o441-phase-capture-comment-quote-hide', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "echo ok # ' \u2014 capture: ../outside.log; expected: don't fail"),
              contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-comment-param-boundary-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo ok # ${x:- - capture: ../outside.log}"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-escaped-space-then-space-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo foo\\  \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-escaped-space-before-emdash', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo foo\\ \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
         case('o441-phase-capture-template-braces-pipe', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - expected: exit 0 {{a|publish|true}}; capture: evidence/build.log"),
              contains='ambiguous command metadata boundary', expected_exit=1)

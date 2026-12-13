@@ -82,12 +82,12 @@ COMMAND_METADATA_NAMES = {
     "inversion_control", "forbidden_instruction_phrases",
 }
 COMMAND_METADATA_BOUNDARY = re.compile(
-    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
-    r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
+    r"\s+(?P<delim>[\u2014-])\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
+    r"|(?P<semi>;)\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
     re.I,
 )
 _COMMAND_EM_BOUNDARY = re.compile(
-    r"\s+\u2014\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    r"\s+(?P<delim>\u2014)\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
     re.I,
 )
 _COMMAND_TAIL_SHELL_OP = re.compile(
@@ -102,16 +102,26 @@ _COMMAND_TAIL_TEMPLATE_ENUMS = {
     "coverage": "{{full|partial}}",
     "acceptance": "{{free-text|non-textual}}",
 }
+_SIMPLE_CMDSUB_CHARS = set(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./:-"
+)
+_MD_CODE_FORBIDDEN = set("\"'\\$`#;\u2014")
 
 def _command_top_level(text):
-    # Single-pass POSIX-aware quote/expansion nesting scan; avoids shlex desync
-    # on nested "${x:-"..."}" / "$(... "...")" / "`...\"...\"`" constructs.
+    # Bounded declarative command scanner (no open-world POSIX/bash sublanguage
+    # simulation): tracks single quotes, double quotes with POSIX escapes, flat
+    # scalar/indexed ${...} without nested quotes/escapes/substitutions, single-
+    # word $(...) for local-class diagnostic parity, and inert index-0 Markdown
+    # inline-code spans. Unsupported nested/compound/backtick/ANSI-C/comment-
+    # quote constructs set opaque=True and fail closed.
     n = len(text)
     top = [False] * n
     frames = []
     i = 0
-    ansi_c = False
-    complex_pos = None
+    opaque = False
+    hash_pos = None
+    param_len = 0
+    cmdsub_len = 0
     while i < n:
         c = text[i]
         top[i] = not frames
@@ -120,99 +130,80 @@ def _command_top_level(text):
                 frames.pop()
             i += 1
             continue
-        if frames and frames[-1] == 'd`"':
-            if c == "\\" and i + 1 < n and text[i + 1] == '"':
+        if frames and frames[-1] == "${":
+            if c == "}":
+                if param_len == 0:
+                    opaque = True
                 frames.pop()
-                i += 2
+                i += 1
                 continue
-            if c == "\\" and i + 1 < n:
-                i += 2
-                continue
+            if c in "\"'$\\`\u2014":
+                opaque = True
+            param_len += 1
             i += 1
             continue
-        if frames and frames[-1] == "d`":
-            if c == "\\" and i + 1 < n:
-                nxt = text[i + 1]
-                if nxt == '"':
-                    frames.append('d`"')
-                    i += 2
-                    continue
-                if nxt == "`" and complex_pos is None:
-                    complex_pos = i
-                if nxt in ("`", "\\", "$"):
-                    i += 2
-                    continue
-            if c == '"':
-                if complex_pos is None:
-                    complex_pos = i
-            if c == "`":
+        if frames and frames[-1] == "$(":
+            if c == ")":
+                if cmdsub_len == 0:
+                    opaque = True
                 frames.pop()
                 i += 1
                 continue
-            if c == "'":
-                frames.append("'")
-                i += 1
-                continue
-            if c == "#" and (i == 0 or text[i - 1] in " \t;|&({`"):
-                if complex_pos is None:
-                    complex_pos = i
-            if text[i:i + 4] == "case" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 4 < n and text[i + 4] in " \t;|&()\"'$"):
-                if complex_pos is None:
-                    complex_pos = i
-            if text[i:i + 2] == "[[" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 2 < n and text[i + 2] in " \t"):
-                if complex_pos is None:
-                    complex_pos = i
-            if c == "$" and i + 1 < n and text[i + 1] == "'":
-                ansi_c = True
-                frames.append("'")
-                i += 2
-                continue
-            if c == "$" and i + 1 < n and text[i + 1] in "{(":
-                frames.append("${" if text[i + 1] == "{" else "$(")
-                i += 2
-                continue
+            if c not in _SIMPLE_CMDSUB_CHARS:
+                opaque = True
+            cmdsub_len += 1
             i += 1
             continue
         if frames and frames[-1] == '"':
-            if c == "\\" and i + 1 < n:
-                i += 2
+            if c == "\\":
+                if i + 1 < n:
+                    i += 2
+                    continue
+                opaque = True
+                i += 1
                 continue
             if c == '"':
                 frames.pop()
                 i += 1
                 continue
-            if c == "$" and i + 1 < n and text[i + 1] in "{(":
-                frames.append("d${" if text[i + 1] == "{" else "$(")
+            if c == "$" and i + 1 < n and text[i + 1] == "{":
+                frames.append("${")
+                param_len = 0
+                i += 2
+                continue
+            if c == "$" and i + 1 < n and text[i + 1] == "(":
+                frames.append("$(")
+                cmdsub_len = 0
                 i += 2
                 continue
             if c == "`":
-                frames.append("d`")
+                opaque = True
                 i += 1
                 continue
             i += 1
             continue
-        in_sub = bool(frames and frames[-1] in ("$(", "(", "`"))
-        if (not frames or in_sub) and c == "#" and (i == 0 or text[i - 1] in " \t;|&({`"):
-            if complex_pos is None:
-                complex_pos = i
-        if in_sub:
-            if text[i:i + 4] == "case" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 4 < n and text[i + 4] in " \t;|&()\"'$"):
-                if complex_pos is None:
-                    complex_pos = i
-            elif text[i:i + 2] == "[[" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 2 < n and text[i + 2] in " \t"):
-                if complex_pos is None:
-                    complex_pos = i
-        if c == "\\" and i + 1 < n:
-            if frames and frames[-1] == "`" and text[i + 1] == "`" and complex_pos is None:
-                complex_pos = i
-            i += 2
+        if hash_pos is not None:
+            if c in "\"'\\`":
+                opaque = True
+            elif c == "$" and i + 1 < n and text[i + 1] in "('":
+                opaque = True
+        if c == "#" and (i == 0 or text[i - 1] in " \t;|&()<>"):
+            if hash_pos is None:
+                hash_pos = i
+            i += 1
+            continue
+        if c == "\\":
+            if i + 1 < n:
+                i += 2
+                continue
+            opaque = True
+            i += 1
             continue
         if c == "$" and i + 1 < n and text[i + 1] == "'":
-            ansi_c = True
-            frames.append("'")
+            opaque = True
             i += 2
             continue
-        if c == "'" and not (frames and frames[-1] == "d${"):
+        if c == "'":
             frames.append("'")
             i += 1
             continue
@@ -220,34 +211,41 @@ def _command_top_level(text):
             frames.append('"')
             i += 1
             continue
-        if c == "$" and i + 1 < n and text[i + 1] in "{(":
-            frames.append("${" if text[i + 1] == "{" else "$(")
+        if c == "$" and i + 1 < n and text[i + 1] == "{":
+            frames.append("${")
+            param_len = 0
+            i += 2
+            continue
+        if c == "$" and i + 1 < n and text[i + 1] == "(":
+            frames.append("$(")
+            cmdsub_len = 0
             i += 2
             continue
         if c == "`":
-            if frames and frames[-1] == "`":
-                frames.pop()
-            else:
-                frames.append("`")
+            if i == 0:
+                j = text.find("`", 1)
+                if (j > 1 and (j + 1 == n or text[j + 1] in " \t;")
+                        and not any(ch in _MD_CODE_FORBIDDEN for ch in text[1:j])
+                        and not COMMAND_METADATA_BOUNDARY.search(text[1:j])):
+                    top[0] = False
+                    i = j + 1
+                    continue
+            opaque = True
             i += 1
             continue
-        if c == "}" and frames and frames[-1] in ("${", "d${"):
-            frames.pop()
-            i += 1
-            continue
-        if c == "(" and frames and frames[-1] in ("$(", "("):
-            frames.append("(")
-            i += 1
-            continue
-        if c == ")" and frames and frames[-1] in ("$(", "("):
-            frames.pop()
-            i += 1
-            continue
-        if c == ")" and not (frames and frames[-1] in ("$(", "(")):
-            if complex_pos is None:
-                complex_pos = i
         i += 1
-    return top, (not frames), ansi_c, complex_pos
+    return top, (not frames), opaque, hash_pos
+
+def _match_split_pos(m, top):
+    dpos = m.start("delim") if ("delim" in m.re.groupindex and m.start("delim") >= 0) else m.start()
+    if not top[dpos]:
+        return None
+    pos = m.start()
+    while pos < dpos and not top[pos]:
+        pos += 1
+    if dpos > m.start() and pos == dpos:
+        return -1
+    return pos
 
 def _validate_command_tail(tail, refuse):
     # Every semicolon-separated segment in a metadata tail must be a supported
@@ -272,33 +270,46 @@ def _validate_command_tail(tail, refuse):
 def split_command_row(item, refuse=None):
     # Split only at a top-level boundary introducing a supported metadata tag.
     # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
-    top, item_balanced, item_ansi_c, complex_pos = _command_top_level(item)
-    if item_ansi_c and refuse is not None:
-        refuse("unresolved command quoting before evidence tags")
-    em_matches = [m for m in _COMMAND_EM_BOUNDARY.finditer(item) if top[m.start()]]
+    top, item_balanced, item_opaque, hash_pos = _command_top_level(item)
+    em_matches = []
+    for m in _COMMAND_EM_BOUNDARY.finditer(item):
+        sp = _match_split_pos(m, top)
+        if sp == -1 and refuse is not None:
+            refuse("ambiguous command metadata boundary")
+        elif sp is not None and sp >= 0:
+            em_matches.append((sp, m))
     all_matches = list(COMMAND_METADATA_BOUNDARY.finditer(item))
-    top_matches = [m for m in all_matches if top[m.start()]]
-    if refuse is not None and complex_pos is not None:
-        if any((not top[m.start()]) and m.start() > complex_pos for m in all_matches):
-            refuse("unresolved command quoting before evidence tags")
+    top_matches = []
+    for m in all_matches:
+        sp = _match_split_pos(m, top)
+        if sp == -1 and refuse is not None:
+            refuse("ambiguous command metadata boundary")
+        elif sp is not None and sp >= 0:
+            top_matches.append((sp, m))
     if len(em_matches) > 1:
         if refuse is not None:
             refuse("ambiguous command metadata boundary")
         return item, ""
-    chosen = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
-    if chosen is not None:
-        command = item[:chosen.start()]
+    chosen_pair = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
+    if chosen_pair is not None:
+        split_pos, chosen = chosen_pair
+        command = item[:split_pos]
         tail = item[chosen.end():]
-        _, cmd_balanced, cmd_ansi_c, _ = _command_top_level(command)
-        if not cmd_balanced or cmd_ansi_c:
+        cmd_top, cmd_balanced, cmd_opaque, cmd_hash = _command_top_level(command)
+        if not cmd_balanced or cmd_opaque:
             if refuse is not None:
                 refuse("unresolved command quoting before evidence tags")
             return item, ""
+        if cmd_hash is not None and refuse is not None:
+            if any((not cmd_top[m.start()]) and m.start() > cmd_hash for m in COMMAND_METADATA_BOUNDARY.finditer(command)):
+                refuse("unresolved command quoting before evidence tags")
         if refuse is not None:
             _validate_command_tail(tail, refuse)
         return command, tail
-    if all_matches and refuse is not None:
-        if not item_balanced or item_ansi_c:
+    if refuse is not None:
+        if item_opaque or (all_matches and not item_balanced):
+            refuse("unresolved command quoting before evidence tags")
+        if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
             refuse("unresolved command quoting before evidence tags")
     return item, ""
 # END generated record syntax
