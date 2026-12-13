@@ -206,7 +206,10 @@ local = ["cat release", "ls deploy", "mkdir deploy", "rm -rf deploy",
          "make -C deploy test", "cargo test", "mvn test", "dotnet publish -o ./release",
          "echo 'make {test,deploy}'", "X+=1 git status", "time -p CI=yes git status",
          'git -C "$folder" status', "make MODE=deploy test", 'make MODE="$value" test',
-         "echo 'make {MODE=x,deploy}'", "git -C 'dir with spaces' status"]
+         "echo 'make {MODE=x,deploy}'", "git -C 'dir with spaces' status",
+         "git -C 'literal$@' status", 'git -C "\\$@" status',
+         'git -C"$dir/subdir" status', 'git -C"dir$folder" status',
+         'git -C "${folder:-.}" status', "git -C '${!prefix@}' status"]
 refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unknown arg git push",
           "docker image push example:v1", "docker --context prod push img",
           "kubectl -n prod apply -f x.yaml", "npm --prefix app publish",
@@ -219,7 +222,10 @@ refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unkno
           "make {MODE=ci,deploy} test", "git -C {.,push} origin main",
           "make -C {.,deploy} test", "make --directory={src,deploy} test",
           "make ${TASK:=deploy}", "mvn ${TASK:-deploy}", "gradle ${TASK:=publish}",
-          'git -C "$@" status', 'env -C $dirs git status', 'make MODE=$goals test']
+          'git -C "$@" status', 'env -C $dirs git status', 'make MODE=$goals test',
+          'git -C "${!prefix@}" status', 'git -C "${names[@]}" status',
+          'git -C"${x:+}" . push', 'git -C"$empty" . push',
+          'env "-C${dir:+}" project git push origin main']
 for prefix in ("env -C /tmp", "sudo -g wheel", 'time -f "%e"', "{fd}<input",
                'CI=yes env -u LANG command --', "2>errors sudo -u owner env --"):
     local.append(prefix + " git status")
@@ -633,7 +639,8 @@ for declaration in '  Scarce resource budget: 2 model-calls' 'Scarce resource bu
   grep -q 'mutation authority requires an ordinary valid phase' "$tmp/refusal"
 done
 for cmd in 'X+=1 git push' 'time CI=yes git push' 'make {test,deploy}' \
-  'make {MODE=ci,deploy} test' 'git -C {.,push} origin main' 'make ${GOAL:=deploy}'; do
+  'make {MODE=ci,deploy} test' 'git -C {.,push} origin main' 'make ${GOAL:=deploy}' \
+  'git -C"${x:+}" . push' 'git -C "${!prefix@}" status'; do
   sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
       -e "s/npm run build — property:/$cmd — property:/" "$authority_saved" > "$authority_phase"
   if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal"; then
@@ -682,6 +689,37 @@ HOOK
     else
       test "$rc" = 1 && test ! -s "$tmp/grant" || exit 1
       grep -Fxq 'validate-phase: mutation authority phase changed after observation' "$tmp/refusal"
+    fi
+  done
+  cp "$authority_saved" "$authority_phase"
+)
+# Exercise the last read after a successful projection, before publication.
+# Interpose only on the isolated phase verifier's final Python read.
+(
+  export TEST_PHASE_PATH="$authority_phase" TEST_INTERPRETER
+  TEST_INTERPRETER="$(command -v "${py_cmd[0]}")"
+  mkdir "$tmp/last-read"
+  cat > "$tmp/last-read/python" <<'HOOK'
+#!/bin/bash
+set -eu
+if [[ $1 == -B && ${2:-} == -c && ${3:-} == *'phase.read_bytes()'* && ${4:-} == "$TEST_PHASE_PATH" ]]; then
+  if [[ $TEST_FINAL_MODE == unavailable ]]; then exit 1; fi
+  printf '\nScarce resource budget: 2 calls\n' >> "$TEST_PHASE_PATH"
+fi
+exec "$TEST_INTERPRETER" "$@"
+HOOK
+  chmod +x "$tmp/last-read/python"
+  for variant in unavailable drift; do
+    cp "$authority_saved" "$authority_phase"
+    rc=0
+    TEST_FINAL_MODE="$variant" PATH="$tmp/last-read:$PATH" "$BASH" skills/implementaudit/scripts/validate-phase.sh \
+      --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" \
+      --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal" || rc=$?
+    test "$rc" = 1 && test ! -s "$tmp/grant" || exit 1
+    if [[ $variant == unavailable ]]; then
+      grep -Fxq 'validate-phase: mutation authority final phase read unavailable' "$tmp/refusal"
+    else
+      grep -Fxq 'validate-phase: mutation authority phase changed before publication' "$tmp/refusal"
     fi
   done
   cp "$authority_saved" "$authority_phase"

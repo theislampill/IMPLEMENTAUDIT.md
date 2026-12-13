@@ -85,24 +85,6 @@ andon_order = [
 ]
 
 
-def positions(text, marker):
-    out = []
-    start = 0
-    while True:
-        idx = text.find(marker, start)
-        if idx < 0:
-            return out
-        out.append(idx)
-        start = idx + len(marker)
-
-
-def first(text, marker):
-    idx = text.find(marker)
-    if idx < 0:
-        raise SystemExit(f"{path}: missing marker {marker}")
-    return idx
-
-
 def transcript(lines):
     # Index emissions rather than mentions. Keep only the two evidence
     # labels needed by the escalation progress check, never their payloads.
@@ -111,70 +93,91 @@ def transcript(lines):
     # constraint (in particular a new warning ends escalation evidence).
     names = {name for name in phase_order + final_order + andon_order
              if protocol_claim(name) is None}
-    names.update(("IMPLEMENTAUDIT_PAUSE", "AUDIT_WARNING"))
+    names.update(("IMPLEMENTAUDIT_PAUSE", "AUDIT_WARNING",
+                  "CONTINUITY_DECISION", "IMPLEMENTAUDIT_CONTINUITY_SAVED"))
     pending = None
     for line in lines:
         value = line.strip(" \t")
         claim = protocol_claim(value)
         name = re.split(r"[ :\t]", value, maxsplit=1)[0]
         if claim:
-            yield claim
+            yield claim, value == claim
         elif name in names:
-            yield name
+            yield name, True
         elif value.startswith(("New evidence:", "Changed approach:")):
             label, _, detail = value.partition(":")
             pending = label + ":"
             if not detail.strip():
                 continue
-            yield pending
+            yield pending, True
         elif pending and re.match(r"^[-*][ \t]+\S", value):
-            yield pending
+            yield pending, True
         pending = None
 
 
 for arg in sys.argv[1:]:
     path = Path(arg)
     blocks = []
-    rows = list(transcript(line for _,line in iter_declarations(
+    events = list(transcript(line for _,line in iter_declarations(
         path.read_text(encoding="utf-8").splitlines(), blocks)))
     # The worked transcript fixtures use fenced text as their entire
     # protocol carrier. A live transcript never imports an example.
-    if not any(row not in ("New evidence:", "Changed approach:") for row in rows):
-        rows = list(transcript(line for language, body in blocks
-                               if language == "text" for line in body.splitlines()))
-    text = "\n".join(rows)
+    if not any(name not in ("New evidence:", "Changed approach:") for name, _ in events):
+        events = list(transcript(line for language, body in blocks
+                                 if language == "text" for line in body.splitlines()))
+    rows = [name for name, _ in events]
 
-    if "AUDIT_HANDOFF" in text and "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
-        raise SystemExit(f"{path}: handoff transcript must not also complete")
-    if "ANDON_HANDOFF" in text and "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
-        raise SystemExit(f"{path}: Andon handoff transcript must not also complete")
     # Legacy marker spelling from pre-v0.2.9.0 transcripts: same exclusivity rule.
-    if "FAILURE_HANDOFF" in text and "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
-        raise SystemExit(f"{path}: failure handoff transcript must not also complete")
-    for marker in ("ANDON_ESCALATE", "ANDON_HANDOFF"):
-        if marker in rows and ("ANDON_PROBE" not in rows or
-                               rows.index("ANDON_PROBE") > rows.index(marker)):
-            raise SystemExit(f"{path}: {marker} requires a preceding ANDON_PROBE")
+    if "IMPLEMENTAUDIT_RUN_COMPLETE" in rows:
+        for marker, label in (("AUDIT_HANDOFF", ""), ("ANDON_HANDOFF", "Andon "),
+                              ("FAILURE_HANDOFF", "failure ")):
+            if marker in rows:
+                raise SystemExit(f"{path}: {label}handoff transcript must not also complete")
+    for name in ("AUDIT_COMPLETE", "IMPLEMENTAUDIT_RUN_COMPLETE", "AUDIT_HANDOFF"):
+        if rows.count(name) > 1:
+            raise SystemExit(f"{path}: repeated {name}")
 
-    if "IMPLEMENTAUDIT_PAUSE" in text:
-        starts = positions(text, "IMPLEMENTAUDIT_PHASE_START")
-        pause = first(text, "IMPLEMENTAUDIT_PAUSE")
-        if not starts or min(starts) > pause:
-            raise SystemExit(
-                f"{path}: IMPLEMENTAUDIT_PAUSE requires a preceding IMPLEMENTAUDIT_PHASE_START"
-            )
-    if "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
-        audit_done = first(text, "AUDIT_COMPLETE")
-        run_done = first(text, "IMPLEMENTAUDIT_RUN_COMPLETE")
-        if not audit_done < run_done:
+    # Order the actual emissions within each round. Optional events may
+    # separate two required events, but cannot hide a reversed pair.
+    phase_rank = audit_rank = -1
+    probing = phase_started = completed = handed_off = False
+    for name, exact in events:
+        if name == "IMPLEMENTAUDIT_PHASE_START":
+            phase_rank, probing, phase_started = -1, False, True
+        if name == "IMPLEMENTAUDIT_PAUSE" and not phase_started:
+            raise SystemExit(f"{path}: IMPLEMENTAUDIT_PAUSE requires a preceding IMPLEMENTAUDIT_PHASE_START")
+        if name in phase_order:
+            rank = phase_order.index(name)
+            if rank < phase_rank:
+                raise SystemExit(f"{path}: {name} out of phase order")
+            phase_rank = rank
+        if name == "ANDON_PROBE":
+            probing = True
+        if name in ("ANDON_ESCALATE", "ANDON_HANDOFF") and not probing:
+            raise SystemExit(f"{path}: {name} requires a preceding ANDON_PROBE")
+        if name in ("ANDON_HANDOFF", "IMPLEMENTAUDIT_PHASE_DONE"):
+            probing = False
+        if name == "AUDIT_HANDOFF":
+            if completed:
+                raise SystemExit(f"{path}: audit handoff after completion")
+            handed_off = True
+        if name == "AUDIT_START":
+            if completed or handed_off:
+                raise SystemExit(f"{path}: audit round after terminal emission")
+            audit_rank = -1
+        if name in final_order:
+            rank = final_order.index(name)
+            if rank < audit_rank:
+                raise SystemExit(f"{path}: {name} out of final audit order")
+            audit_rank = rank
+        # The skeleton also uses AUDIT_GAPS with Remaining: none.
+        # Its presence affects order. The closure owner judges disposition.
+        if name == "AUDIT_COMPLETE":
+            if not exact or handed_off:
+                raise SystemExit(f"{path}: expected bare completion without an audit handoff")
+            completed = True
+        if name == "IMPLEMENTAUDIT_RUN_COMPLETE" and (not exact or not completed):
             raise SystemExit(f"{path}: AUDIT_COMPLETE must precede IMPLEMENTAUDIT_RUN_COMPLETE")
-
-    for order in (phase_order, andon_order):
-        for earlier, later in zip(order, order[1:]):
-            earlier_positions = positions(text, earlier)
-            later_positions = positions(text, later)
-            if earlier_positions and later_positions and min(later_positions) < min(earlier_positions):
-                raise SystemExit(f"{path}: {earlier} must precede {later}")
 
     # Fixture-scoped escalation-progress rule: each ANDON_ESCALATE block must
     # show progress via "New evidence:" or "Changed approach:". If neither can
@@ -189,10 +192,6 @@ for arg in sys.argv[1:]:
                 f"{path}: ANDON_ESCALATE block lacks 'New evidence:' or "
                 f"'Changed approach:' (route to ANDON_HANDOFF conditions instead)"
             )
-
-    for earlier, later in zip(final_order, final_order[1:]):
-        if earlier in text and later in text and first(text, earlier) > first(text, later):
-            raise SystemExit(f"{path}: {earlier} must precede {later}")
 
 print("check-marker-order: ok")
 PY

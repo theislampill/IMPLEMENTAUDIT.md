@@ -1545,6 +1545,13 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Quote context determines whether an expansion is literal, scalar or a
+possible splice. Cardinality alone does not prove option arity. A quoted
+scalar may vanish from an attached short-option suffix, making the next
+word its operand. Require a guaranteed literal component there. Distinguish
+unavailable final phase reads from observed digest drift. Both refuse
+before any grant output. See tests/phase-validation.test.sh.
+
 Before discarding an option operand, distinguish one literal argument or
 a quoted scalar from expansion that can add or remove words. A build goal
 containing an equals sign is not necessarily a variable assignment.
@@ -2567,6 +2574,13 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+In scripts/check-marker-order.sh retain exact completion separately from
+payload claims. Order within the applicable audit round and phase even
+when optional markers are absent. Continuity decisions and saves bound
+escalation evidence. Legacy FAILURE_HANDOFF remains a conflicting claim,
+including for B2n. Preserve genuine progress and quoted or fenced mentions.
+See tests/marker-order.test.sh and eval/test_acceptance_siblings.py.
 
 Terminal proof accepts only exact markers padded with ASCII spaces or tabs.
 Payloads can establish conflict without granting positive credit. Names

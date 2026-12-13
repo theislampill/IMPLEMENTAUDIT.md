@@ -211,7 +211,10 @@ named publish, deploy or release. A filename or branch has no such meaning.
 Unsupported selector options, dynamic verbs or build goals and opaque forms such as env -S
 and sh -c fail local admission. Before consuming an option value or a build
 assignment, require one stable argument. Quoted scalar operands can retain
-spaces. Expansion that could introduce or remove selectors requires
+spaces. Literal quoted or escaped dollar signs do not expand. An attached
+short-option value must retain a literal component if a quoted scalar
+vanishes. Indirect name and array splices are unresolved. Expansion that
+could introduce or remove selectors requires
 reclassification. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
 This finite screen cannot infer arbitrary program effects, aliases, config,

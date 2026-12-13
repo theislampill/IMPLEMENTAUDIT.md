@@ -196,8 +196,16 @@ PY
   fi
   # Preserve the actual phase path for capture validation. Recheck the
   # original bytes after pair receiving and before exposing any JSON.
-  if [[ ! -f $phase_file || -L $phase_file ]] ||
-     ! actual="$(sha256sum < "$phase_file")" || [[ ${actual%% *} != "$observed" ]]; then
+  if ! actual="$("${py[@]}" -B -c 'import hashlib, pathlib, sys
+phase = pathlib.Path(sys.argv[1])
+if phase.is_symlink() or not phase.is_file():
+    sys.exit(1)
+print(hashlib.sha256(phase.read_bytes()).hexdigest())' "$phase_file")" ||
+     [[ ! $actual =~ ^[0-9a-f]{64}$ ]]; then
+    printf 'validate-phase: mutation authority final phase read unavailable\n' >&2
+    exit 1
+  fi
+  if [[ $actual != "$observed" ]]; then
     printf 'validate-phase: mutation authority phase changed before publication\n' >&2
     exit 1
   fi
@@ -468,19 +476,50 @@ def check_commands():
 
     assignment = r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?="
 
+    # Preserve literal fragments. A quoted scalar can contribute an empty
+    # string but a separate quoted operand still takes up one argument.
+    # A splice or unsupported expansion has no such cardinality guarantee.
+    scalar = re.compile(
+        r"\$(?:[a-zA-Z_]\w*|[0-9*#?$!-]|\{(?:[a-zA-Z_]\w*|[0-9]+|\*)"
+        r"(?::?[-+=?][^$\x60{}\"\\]*)?\})")
+    variable = "\x00"  # sentinel only, never a literal selector
+
     class Word(str):
-        """Cooked text with the original shell word's cardinality guard."""
+        """Literal option shape, with a sentinel for each scalar expansion."""
         def __new__(cls, raw):
-            value = super().__new__(cls, shlex.split(raw)[0])
-            # Quoted scalar expansions preserve one operand. Positional
-            # and array splices can still expand to zero or many words.
-            unquoted = re.sub(r"""'[^']*'|"(?:[^"\\]|\\.)*"|\\.""", "", raw)
-            value.unstable = bool(re.search(r"[$*?{]|\[", unquoted) or
-                                  re.search(r"\$(?:@|\{(?:@|[^}]*\[@\]))", raw))
+            literal, quote, pos = [], "", 0
+            unstable = variable in raw
+            while pos < len(raw):
+                c = raw[pos]
+                pos += 1
+                if quote == "'":
+                    if c == "'":
+                        quote = ""
+                    else:
+                        literal.append(c)
+                elif c == "\\" and pos < len(raw):
+                    if quote and raw[pos] not in '\\$"\x60':
+                        literal.append(c)
+                    literal.append(raw[pos])
+                    pos += 1
+                elif c == '"' or (not quote and c == "'"):
+                    quote = "" if quote else c
+                elif c == "$":
+                    part = scalar.match(raw, pos - 1)
+                    if not quote or not part:
+                        unstable = True
+                    if part:
+                        pos = part.end()
+                    literal.append(variable)
+                else:
+                    unstable |= not quote and c in "*?{["
+                    literal.append(c)
+            value = super().__new__(cls, "".join(literal))
+            value.unstable = unstable or bool(quote)
             return value
 
     def unresolved(selector):
-        return selector is None or bool(selector and (selector.unstable or "$" in selector))
+        return selector is None or bool(selector and (selector.unstable or variable in selector))
 
     def verb(tool, words):
         flags, values = (s.split() for s in options[tool])
@@ -498,7 +537,7 @@ def check_commands():
                 if words.pop().unstable:
                     return None
             elif not any(opt.startswith(k + "=") or
-                         (len(k) == 2 and len(opt) > 2 and opt.startswith(k))
+                         (len(k) == 2 and opt.startswith(k) and opt[2:].replace(variable, ""))
                          for k in values):
                 return None
         if tool in ("env", "sudo", "time"):
@@ -529,7 +568,7 @@ def check_commands():
             # A named script remains supported. Inline or stdin code is opaque.
             while words and words[-1] in ("-e", "-u", "-x", "-eu", "--noprofile", "--norc"):
                 words.pop()
-            return (not words or words[-1].startswith(("-", "$")) or
+            return (not words or unresolved(words[-1]) or words[-1].startswith("-") or
                     tool == "cmd" and words[-1].startswith("/"))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
                     "source", ".", "if", "then", "else", "while", "until", "for", "case"):

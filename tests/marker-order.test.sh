@@ -24,7 +24,7 @@ for marker in AUDIT_HANDOFF ANDON_HANDOFF FAILURE_HANDOFF; do
   { printf '%s: x\302\240y\n' "$marker"; cat "$tmp/valid.md"; } > "$tmp/invalid-payload.md"
   bash scripts/check-marker-order.sh "$tmp/invalid-payload.md"
 done
-for block in AUDIT_WARNING AUDIT_VERIFY IMPLEMENTAUDIT_PHASE_DONE; do
+for block in AUDIT_WARNING AUDIT_VERIFY IMPLEMENTAUDIT_PHASE_DONE CONTINUITY_DECISION IMPLEMENTAUDIT_CONTINUITY_SAVED; do
   printf 'ANDON_PROBE\nANDON_ESCALATE\n%s\nNew evidence: unrelated\n' "$block" > "$tmp/boundary.md"
   if bash scripts/check-marker-order.sh "$tmp/boundary.md" > "$tmp/diagnostic" 2>&1; then
     echo "evidence leaked across $block" >&2
@@ -40,6 +40,20 @@ if bash scripts/check-marker-order.sh "$tmp/reversed.md" > "$tmp/diagnostic" 2>&
   exit 1
 fi
 grep -q 'requires a preceding ANDON_PROBE' "$tmp/diagnostic"
+for sequence in \
+  'AUDIT_VERIFY AUDIT_COMPLETE:pending IMPLEMENTAUDIT_RUN_COMPLETE' \
+  'AUDIT_VERIFY AUDIT_COMPLETE:pending IMPLEMENTAUDIT_RUN_COMPLETE AUDIT_COMPLETE' \
+  'AUDIT_VERIFY AUDIT_COMPLETE AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE' \
+  'AUDIT_COMPLETE AUDIT_VERIFY IMPLEMENTAUDIT_RUN_COMPLETE' \
+  'AUDIT_VERIFY AUDIT_GAPS AUDIT_START AUDIT_COMPLETE AUDIT_VERIFY IMPLEMENTAUDIT_RUN_COMPLETE' \
+  'AUDIT_VERIFY AUDIT_GAPS AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE AUDIT_GAPS'; do
+  printf '%s\n' AUDIT_START $sequence > "$tmp/final-round.md"
+  if bash scripts/check-marker-order.sh "$tmp/final-round.md" >"$tmp/diagnostic" 2>&1; then
+    echo "invalid final order accepted: $sequence" >&2
+    exit 1
+  fi
+  grep -Eq 'bare completion|out of final audit order|repeated AUDIT_COMPLETE' "$tmp/diagnostic"
+done
 
 for data in 'ANDON_HANDOFF.md' 'andon_handoff' '> AUDIT_HANDOFF' $'~~~\nAUDIT_HANDOFF\n~~~'; do
   { printf '%s\n' "$data"; cat "$tmp/valid.md"; } > "$tmp/mention.md"
