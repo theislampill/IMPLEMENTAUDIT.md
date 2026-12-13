@@ -1653,10 +1653,10 @@ with zipfile.ZipFile(asset) as zf:
     # Final bytes cannot select or raise their own cap.
     package_budget = json.loads(zf.read("IMPLEMENTAUDIT_PACKAGE.json"))
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
-    if package_budget["budget_revision"]["revision"] != 7:
-        raise SystemExit("standalone budget is not prospective DG18 revision 7")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (720896, 2000, "DG18"):
-        raise SystemExit("standalone declaration differs from the approved DG18 revision 7 budget")
+    if package_budget["budget_revision"]["revision"] != 8:
+        raise SystemExit("standalone budget is not prospective DG18 revision 8")
+    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (786432, 2000, "DG18"):
+        raise SystemExit("standalone declaration differs from the approved DG18 revision 8 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):
         raise SystemExit("historical R003A revision 3 budget changed")

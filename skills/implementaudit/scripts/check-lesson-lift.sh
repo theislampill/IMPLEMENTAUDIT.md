@@ -34,7 +34,7 @@ live_record() {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
         next
       }
-      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);next}
+      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
     }
     {print}
   ' "$1"
@@ -43,19 +43,27 @@ content="$(live_record "$file")" || fail "lesson input read failed"
 flat="${content//$'\n'/ }"
 mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
 
-# PR #29: reject assertions of prevention, including paraphrases. Intent
-# ("meant to prevent") and "without preventing" remain admissible.
+# 1. Forbidden closure claim: prevention is future evidence. Worded
+# variants count too — "the recurrence has been prevented" and "prevents
+# recurrence" are the same claim in disguise (Fable review of PR #29);
+# intent forms ("meant/intended to prevent", "without preventing") are
+# not claims and stay legal.
 if mentions 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
   fail "closure claims recurrence prevented — prevention is future evidence, not a closure-time claim"
 fi
 
-# Count canonical records and exclude only one-off No-lift lines from
-# the trigger scan. A disposition must not trigger its own requirement.
+# One canonical record: two Lesson-lift records in one closure are
+# competing records, which the contract forbids (Fable review of PR #29).
+# The qualifying scan ignores `No-lift:` disposition lines: the one-off
+# disposition describing itself ("no recurrence expected") must not
+# trigger the ceremony the disposition exists to avoid (Fable review of
+# PR #29).
 scan="$(awk '
   {line=tolower($0); sub(/^[ \t]+/,"",line)}
   line~/^lesson-lift:/ {n++; active=1}
+  active && line!~/^(lesson-lift:|lesson observed[ \t]*=|decision:|reason[ \t]*=|destination:|target:|authority:|encoding written:|mechanically active:|installed current:|enforcement state:|recurrence class:|cited as countermeasure:)/ && previous~/;[ \t]*$/ {active=0}
   line~/^(#|$|no-lift:|audit_|implementaudit_)/ {active=0}
-  active {lesson=lesson $0 " "}
+  active {lesson=lesson $0 " ";previous=line}
   line!~/^no-lift:/ {printf "%s ", $0}
   END {print ""; print lesson; print n+0}
 ' <<<"$content")" || fail "record scan failed"
@@ -67,14 +75,20 @@ if [ "$record_count" -gt 1 ]; then
 fi
 
 if [ "$record_count" -eq 0 ] && flat="${scan%$'\n'*}" mentions 'qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request'; then
+  # A one-off no-lift disposition line is the ONLY exception, and it does
+  # not qualify. A qualifying lesson with no routing record fails.
   fail "qualifying lesson closed without a Lesson-lift routing record"
 fi
 
 # 2. No-lift reason quality.
-if mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand'; then
+if flat="$lesson" mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand' ||
+   grep -Eqi '^[[:space:]]*no-lift:.*\b(easy|cheap|trivial) to redo by hand' <<<"$content"; then
   fail "no-lift reason 'easy/cheap to redo by hand' is insufficient — record a substantive reason"
 fi
-# Only an in-record no-lift decision requires a reason.
+# A no-lift DECISION inside a Lesson-lift record requires a non-empty
+# reason — an empty `reason =` field is a bare "no" (Fable review of
+# PR #29). The one-off `No-lift:` disposition line is not a record and
+# is exempt.
 if flat="$lesson" mentions 'decision:[[:space:]]*no-lift'; then
   awk -F';' '{
     for(i=1;i<=NF;i++) if(tolower($i)~/^[ \t]*reason[ \t]*=/) {

@@ -20,6 +20,57 @@ else
   exit 1
 fi
 
+"${py_cmd[@]}" -I -B scripts/record-syntax.py
+
+# The expected diagnostics come from the distinct decision owners. A generic
+# failure (including an unrelated extra payload) cannot discharge a refusal.
+"${py_cmd[@]}" -B - "$tmp" <<'PY'
+from pathlib import Path
+import shutil, subprocess, sys
+work = Path(sys.argv[1]) / "semantic-controls"
+work.mkdir()
+record = work / "note.md"
+def expect(owner, args, diagnostic=None):
+    run = subprocess.run(["bash", "skills/implementaudit/scripts/" + owner + ".sh", *args],
+                         text=True, capture_output=True)
+    if run.returncode != int(diagnostic is not None) or diagnostic and diagnostic not in run.stderr:
+        sys.exit(f"{owner} expected {diagnostic!r}, got {run.returncode}: {run.stderr}")
+
+micro = work / "micro" / "root"
+shutil.copytree("fixtures/run-root/micro-conformant/root", micro)
+state = micro / "STATE.md"
+base = state.read_text(encoding="utf-8")
+assert "AUDIT_COMPLETE" in base
+for body in ("Stage 6.i: PASS", "second-order retrospective waived obligations"):
+    state.write_bytes(base.replace("AUDIT_COMPLETE", "~~~~\n" + body + "\n~~~~\nAUDIT_COMPLETE").encode())
+    expect("validate-run-root", ["--micro", micro])
+ledger = Path("fixtures/run-root/recurrence-3-same-class-same-file/root/STATE.md").read_text(encoding="utf-8")
+full = work / "full" / "root"
+shutil.copytree("fixtures/run-root-example", full)
+road = full / "ROADMAP.md"
+original = road.read_text(encoding="utf-8")
+for pad in ("", "  ", "\t"):
+    record.write_bytes(ledger.replace("## Andon log", pad + "## Andon log").encode())
+    expect("validate-run-root", ["--ledger", record], "regression reached 3 distinct linked occurrences")
+    road.write_bytes(original.replace("| 1 | Fix greeting casing", pad + "| 9 | Fix greeting casing").encode())
+    expect("validate-run-root", [full], "ROADMAP names phase 9 but phases/phase-9.md is missing")
+    for row, diagnostic in (
+        ("| G0001 | unsupported | now | repo | yes | ok |", "invalid boundary provenance: G0001"),
+        ("| i1 | ref | invalid | owner | do | G0001 | active | proof | - | end |", "invalid kind/status token: i1")):
+        scope = "## Context epochs and instruction applicability\nCurrent epoch: G0001\n"
+        state.write_bytes(base.replace("AUDIT_COMPLETE", scope + pad + row + "\nAUDIT_COMPLETE").encode())
+        expect("validate-run-root", ["--micro", micro], diagnostic)
+claim = "claim: a | surface: source | status: verified | evidence-surface: source\n"
+for language, closed in (("example", True), ("bash", True), ("example", False)):
+    record.write_bytes((claim + "~~~~" + language + "\nkill-command: pkill -f example\n"
+                        + ("~~~~\n" if closed else "")).encode())
+    expect("check-closure-surface", [record], None if closed and language == "example" else "kill authority uses executable name")
+for suffix, valid in (("reason = honest;\nDiscussion: no lift is easy to redo by hand", True),
+                      ("unrelated; reason = unrelated;", False)):
+    record.write_bytes(("Lesson-lift: decision: no-lift;\n" + suffix + "\n").encode())
+    expect("check-lesson-lift", [record], None if valid else "no-lift decision with an empty reason")
+PY
+
 # 0. The tracked exemplars must pass their validators.
 bash "$helper" fixtures/run-root-example
 bash skills/implementaudit/scripts/validate-phase.sh fixtures/run-root-example/phases/phase-1.md >/dev/null

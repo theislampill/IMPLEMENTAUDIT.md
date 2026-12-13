@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 124720
-_INITIALIZATION_VALIDATOR_SHA256 = 'b244bb024dde263f894f75a3c54b9e345ab93fd19087e137d6f785a48e1e95b9'
+_INITIALIZATION_VALIDATOR_BYTES = 127540
+_INITIALIZATION_VALIDATOR_SHA256 = '965e039805e3f215beadddab3a8ffabfcd31ac55436b3d1c441919cdd416068a'
 
 
 def _initialization_context(controller, run):
@@ -5921,17 +5921,61 @@ class _InitializationInputs:
         self.retained.close()
 
 
-def _live_record_lines(raw):
-    fence = ''
-    for line in raw.decode().splitlines():
-        mark = re.match(r'^\s*(\x60{3,}|~{3,})(.*)$',line)
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
         if fence:
-            if mark and mark[1].startswith(fence) and not mark[2].strip():
-                fence = ''
-        elif mark:
-            fence = mark[1]
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
         else:
-            yield line
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def record_cells(line, padding=" \t\x60"):
+    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+
+def phase_header(cells):
+    names = [cell.casefold() for cell in cells]
+    return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+
+
+placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
+def check_action(value, key, refuse):
+    value = value.lower()
+    if re.sub(r"\s+", " ", value.strip(" \t<>[]{}().,;:!?\x60")) in placeholders:
+        refuse("missing concrete "+key)
+    # Record concreteness is not a closed English verb grammar or proof of
+    # semantic sufficiency. Reject unresolved templates and bare continuations.
+    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
+    words = re.findall(r'[a-z0-9]+', value)
+    # Recognized placeholders remain unresolved inside paths or with suffixes.
+    # Indexed expressions, parameterized tests and shell variables stay literal.
+    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
+    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
+    if (re.search(template, value)
+            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
+        refuse("non-actionable " + key)
+# END generated record syntax
+
+def _live_record_lines(raw):
+    return live_lines(raw.decode())
 
 def _current_fields(raw, legacy=False):
     text = '\n'.join(_live_record_lines(raw))
@@ -5947,6 +5991,31 @@ def _current_fields(raw, legacy=False):
             raise RotationError('initialized STATE requires one exact ' + name + ' row')
         return found[0][2].strip(' \t\x60').strip()
     return value
+
+
+def _require_live_epoch(state, epoch, boundary, head, tree):
+    """Fresh issuance only. Never reinterpret archived receipts."""
+    lines = list(_live_record_lines(state))
+    section = 'context epochs and instruction applicability'
+    scoped = any(re.match(r'^##[ \t]', line) for line in lines)
+    active = not scoped
+    headers, rows = [], []
+    count = 0
+    for line in lines:
+        if re.match(r'^##[ \t]', line):
+            active = line[3:].strip().casefold() == section
+            count += active
+        elif re.match(r'^[ \t]*current epoch[ \t]*:', line, re.I):
+            headers.append((active, line))
+        elif active and line.lstrip().startswith('|'):
+            cells = record_cells(line)
+            if cells[:1] == [epoch]:
+                rows.append(cells)
+    if ((scoped and count != 1) or headers != [(True, 'Current epoch: ' + epoch)]
+            or len(rows) != 1 or len(rows[0]) != 6 or rows[0][1] != boundary
+            or rows[0][4] != 'yes'
+            or re.findall(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])', rows[0][3]) != [head, tree]):
+        raise RotationError('legacy resume requires one live reconciled epoch for this source')
 
 
 def _validate_initialized_content(context, population):
@@ -5971,12 +6040,13 @@ def _validate_initialized_content(context, population):
     phase_rows = []
     columns = None
     for line in _live_record_lines(read_regular(root / 'ROADMAP.md')):
+        line = line.strip(' \t')
         if not line.startswith('|'):
             columns = None
             continue
-        cells = [cell.strip().strip('`') for cell in line.strip('|').split('|')]
+        cells = record_cells(line)
         header = [c.title() for c in cells]
-        if header[:1] == ['Phase'] or header[:2] == ['#','Phase']:
+        if phase_header(cells):
             columns = header
             continue
         if columns and cells and cells[0] == phase:
@@ -5989,15 +6059,11 @@ def _validate_initialized_content(context, population):
     if len(phase_rows) != 1:
         raise RotationError('initialized roadmap must identify exactly one declared initial phase')
     action = value('Next action').lower()
-    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | {'none','pending','todo','tbd','unknown'}
-    words = re.findall(r'[a-z0-9]+', action)
-    # Recognized placeholders remain unresolved inside paths or with suffixes.
-    # Indexed expressions, parameterized tests and shell variables stay literal.
-    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
-    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
-    if (len(action) < 8 or action == "not applicable" or re.search(template, action)
-            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
+    def invalid_action(message):
         raise RotationError('initialization requires the actual bounded next action')
+    if len(action) < 8:
+        invalid_action('short action')
+    check_action(action, 'Next action', invalid_action)
     # The unchanged structural validator must not mistake a pending controller
     # hint for current authority. Validate an exact safely received content copy,
     # with only the two custody hints excluded; retain/recheck every original.
@@ -7099,6 +7165,10 @@ def resume_legacy_continuity_v1(context, boundary, epoch):
                 raise RotationError('legacy resume epoch/next-action evidence is incomplete')
             if _current_fields(state,legacy=True)('Next action') != action:
                 raise RotationError('legacy receipt differs from live Next action')
+            _require_live_epoch(state, epoch, boundary, head, tree)
+            def invalid_action(message):
+                raise RotationError('legacy receipt requires a concrete live Next action')
+            check_action(action, 'Next action', invalid_action)
             field(action, 'legacy exact next action')
             row = ['implementaudit.continuity-receipt.v2', context['controller'],
                    context['controller_oid'], context['claim_id'], head, tree,

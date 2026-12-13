@@ -288,13 +288,17 @@ initialize_controller_fixture() {
 # Exercise actual activation on fresh disposable claims. A held claim is
 # never repaired and retried. Record the full reference set on each side.
 for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
-    decorated-first decorated-last decorated-fenced only-decoration unresolved; do
+    decorated-first decorated-last decorated-fenced only-decoration unresolved \
+    road-indent punctuated-action bracketed-action; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [[ $variant == decorated-* ]]; then
+  if [[ $variant == road-indent ]]; then
+    sed -i 's/^| 1 | Receive/  | 1 | Receive/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '  | 1 | Receive' "$init_repo/$rel/ROADMAP.md" || fail "missing initial phase"
+  elif [[ $variant == decorated-* ]]; then
     state_path="$init_repo/$rel/STATE.md"
     row='  | `Next action` | conflicting action |'
     case "$variant" in
@@ -304,9 +308,11 @@ for variant in table notes tab-notes indent-notes conflicting example blank-acti
     esac
     grep -Fxq "$row" "$state_path" || fail "decorated fixture differs"
     reason='initialized STATE requires one exact Next action row'
-  elif [[ $variant == only-decoration || $variant == unresolved ]]; then
+  elif [[ $variant == only-decoration || $variant == unresolved || $variant == punctuated-action || $variant == bracketed-action ]]; then
     action='` `        ` `'
     if [[ $variant == unresolved ]]; then action='Run <command>'; fi
+    if [[ $variant == punctuated-action ]]; then action='not applicable.'; fi
+    if [[ $variant == bracketed-action ]]; then action='[not applicable]'; fi
     sed -i "s/^| Next action |.*/| Next action | $action |/" "$init_repo/$rel/STATE.md"
     reason='initialization requires the actual bounded next action'
   elif [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
@@ -346,7 +352,7 @@ for variant in table notes tab-notes indent-notes conflicting example blank-acti
   rc=0
   result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
   after="$(git -C "$init_repo" show-ref)"
-  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced ]]; then
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent ]]; then
     [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
   else
     [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
@@ -428,6 +434,28 @@ if (cd "$resume_repo" && bash "$claim_helper" --resume-controller release-v0333 
 fi
 
 legacy_epoch_e2=e2
+(
+  state="$successor_root/STATE.md"
+  cp "$state" "$tmp/epoch-before"
+  row=$(grep '^| G0002 | host-reported-compaction |' "$state")
+  for case_name in illustrative duplicate conflicting; do
+    cp "$tmp/epoch-before" "$state"
+    case "$case_name" in
+      illustrative)
+        sed -i '/^| G0002 |/s/| yes |/| no |/' "$state"
+        printf '\n~~~~\n%s\n~~~~\n' "$row" >> "$state" ;;
+      duplicate) sed -i '/^| G0002 |/p' "$state" ;;
+      conflicting) sed -i '/^Current epoch:/i Current epoch: G0001' "$state" ;;
+    esac
+    before=$(git -C "$successor_repo" show-ref)
+    rc=0
+    out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+      --boundary host-reported-compaction --epoch G0002 2>&1) || rc=$?
+    [[ $rc == 1 && $out == *"legacy resume requires one live reconciled epoch for this source"* &&
+       $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong $case_name epoch outcome: $rc $out"
+  done
+  cp "$tmp/epoch-before" "$state"
+)
 (
   cp "$successor_root/STATE.md" "$tmp/original-state"
   sed -i 's/^Current epoch: G0002$/Current epoch: G0003/;s/^| G0002 |/| G0003 |/' "$successor_root/STATE.md"

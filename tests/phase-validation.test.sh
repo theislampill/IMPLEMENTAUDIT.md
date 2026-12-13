@@ -191,6 +191,43 @@ for prefix in 'time ' 'time -p -- ' '< input.txt ' 'env -- ' 'env -u CI ' 'comma
   sed -i 's/git push origin main/git branch --list release/' "$tmp/prefix.md"
   check_pass "prefixed branch lookup $prefix" "$tmp/prefix.md"
 done
+
+# Fixture labels are independent expectations. Never execute the declarations.
+"${py_cmd[@]}" -B - "$tmp/selector.md" <<'PY'
+import subprocess, sys
+from pathlib import Path
+phase = Path(sys.argv[1])
+base = Path("fixtures/phase-validation/valid-full-spec.md").read_text(encoding="utf-8")
+base = base.replace("Depends on phases: none", "Depends on phases: none\nunit_independence: independent\nchange_class: reversible-local")
+local = ["cat release", "ls deploy", "mkdir deploy", "rm -rf deploy",
+         "grep -n publish README.md", "pytest -k release", "gh release view v0.4.1.0",
+         "gh -R owner/repo release list", "git branch --list release", "docker image inspect release",
+         "kubectl -n prod get pods", "npm --prefix app test", "echo 'git push | release'",
+         "make -C deploy test", "cargo test", "mvn test", "dotnet publish -o ./release"]
+refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unknown arg git push",
+          "docker image push example:v1", "docker --context prod push img",
+          "kubectl -n prod apply -f x.yaml", "npm --prefix app publish",
+          "gh -R owner/repo release create v1", "git --namespace foo push",
+          "git 0<input push origin main", "git $verb", "echo ok && git push",
+          "cargo publish", "mvn deploy", "make deploy", "docker stack --unknown x deploy",
+          "./gradlew test :module:publish", "make -j4 test deploy", "twine upload dist/pkg"]
+for prefix in ("env -C /tmp", "sudo -g wheel", 'time -f "%e"', "{fd}<input",
+               'CI=yes env -u LANG command --', "2>errors sudo -u owner env --"):
+    local.append(prefix + " git status")
+    refuse.append(prefix + " git push origin main")
+for i, cmd in enumerate(local + refuse):
+    data = base.replace("npm run build — property:", cmd + " — property:")
+    data = data.replace("## Work", " ##\tWork").replace("## Rollback", "  ## Rollback")
+    assert cmd + " — property:" in data and "change_class: reversible-local" in data
+    phase.write_bytes(data.encode())
+    run = subprocess.run(["bash", "skills/implementaudit/scripts/validate-phase.sh", str(phase)]
+                         + (["--observe"] if i % 2 else []), capture_output=True, text=True)
+    adverse = i >= len(local)
+    error = "validate-phase: reversible-local cannot authorize external mutation commands"
+    if (run.returncode != int(adverse) or (error in run.stderr.splitlines()) != adverse
+            or phase.read_bytes() != data.encode()):
+        sys.exit(f"selector {cmd!r}: {run.returncode} {run.stderr}")
+PY
 sed 's/^## Implementation steps/ ## Implementation steps/' \
   fixtures/phase-validation/negative-multistep-no-per-step-verify.md > "$tmp/indented.md"
 check_fail_contains "indented ordered steps need verification" "$tmp/indented.md" \
@@ -560,6 +597,10 @@ fi
   cp "$spec" "$tmp/headerless.md"
   printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
   printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
+  sed -i '3s/^/  /' "$spec"
+  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/indented-grant"
+  cmp "$authority_out" "$tmp/indented-grant"
+  sed -i '3s/^  //' "$spec"
   bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null
   printf '\n~~~\n| Phase | Objective | Status |\n|---|---|---|\n| 2 | example | open |\n~~~\n' >> "$spec"
   bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null

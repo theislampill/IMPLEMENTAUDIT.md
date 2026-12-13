@@ -17,7 +17,8 @@ require_python() {
   else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
 }
 
-# Share read limits, never observations or authority.
+# Every caller takes its own fresh read. The descriptor checks and byte
+# limits are shared, never a prior observation or authorization.
 live_record_syntax() {
   cat <<'PY'
 import re,sys
@@ -27,31 +28,58 @@ cold_row = re.compile(
     r"\| attestation: ([A-Za-z0-9._/-]+) "
     r"\| base_sha: ([0-9a-f]{40}) \| head_sha: ([0-9a-f]{40})$"
 )
-def live_lines(text):
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
     fence=""
-    for line in text.splitlines():
+    for index,line in enumerate(lines):
         m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
                 fence=""
+            elif blocks is not None:
+                content.append(line)
         elif m:
-            fence=m[1]
+            fence,language,content=m[1],m[2].strip().lower(),[]
         else:
-            yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def record_cells(line, padding=" \t\x60"):
+    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+
+def phase_header(cells):
+    names = [cell.casefold() for cell in cells]
+    return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+
+
 placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
 def check_action(value, key, refuse):
     value = value.lower()
-    if value.strip(' <>[]') in placeholders:
+    if re.sub(r"\s+", " ", value.strip(" \t<>[]{}().,;:!?\x60")) in placeholders:
         refuse("missing concrete "+key)
-    # Check unresolved templates and bare continuations, not semantics.
+    # Record concreteness is not a closed English verb grammar or proof of
+    # semantic sufficiency. Reject unresolved templates and bare continuations.
     ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
     words = re.findall(r'[a-z0-9]+', value)
-    # Preserve indexes and shell variables when testing placeholders.
+    # Recognized placeholders remain unresolved inside paths or with suffixes.
+    # Indexed expressions, parameterized tests and shell variables stay literal.
     token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
     template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
     if (re.search(template, value)
             or len(words) < 2 or not any(word not in ignored for word in words[1:])):
         refuse("non-actionable " + key)
+# END generated record syntax
 
 def record_rows(lines,title="## Current phase",padding=" \t\x60"):
     active=False
@@ -59,7 +87,7 @@ def record_rows(lines,title="## Current phase",padding=" \t\x60"):
         if line.startswith(("## ", "##\t")):
             active=line[3:].strip().casefold()==title[3:].casefold()
         elif active and line.lstrip().startswith("|"):
-            yield [cell.strip(padding) for cell in line.strip().split("|")[1:-1]]
+            yield record_cells(line,padding)
 
 PY
 }
@@ -88,7 +116,8 @@ def read_member(path,textual=True,snapshot=None):
             data=handle.read(1_000_001);digest.update(data)
             if copied is not None:copied.write(data)
         else:
-            # Fingerprint raw bytes without imposing an encoding or size limit.
+            # A consumed capture is fingerprinted as bytes. Its native owner
+            # decides content applicability; no text encoding or log-size cap.
             data=None
             while True:
                 chunk=handle.read(65536)
@@ -102,7 +131,8 @@ def read_member(path,textual=True,snapshot=None):
 PY
 }
 
-# Shared DONE/disposition grammar. Standalone transport has no phase helper.
+# Both disposition and DONE consume logical phase rows from the same
+# pinned validator. The standalone continuity transport has no phase helper.
 phase_parser() {
   live_record_syntax
   cat <<'PY'
@@ -111,16 +141,16 @@ import os,shlex
 def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
     header=None
     for line in text.splitlines():
-        if decision_columns:line=line.lstrip()
+        line=line.lstrip(" \t")
         if not line.startswith('|'):
             if line.startswith(('## ', '##\t')) or not header or not decision:
                 header=None
             continue
-        cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
+        cells=record_cells(line,cell_padding)
         if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
         if header is None:
             if phases:cells=[c.title() for c in cells]
-            if phases and not (cells[:1]==["Phase"] or cells[:2]==["#","Phase"]):continue
+            if phases and not phase_header(cells):continue
             # Require unique decision keys without changing explanatory tables.
             names=set(cells)
             decision=any(set(columns)<=names for columns in decision_columns)
@@ -1116,7 +1146,7 @@ check_recurrence_decision() {
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
-    /^##[ \t]/ {in_andon=tolower(trim(substr($0,4)))=="andon log";new_format=0;next}
+    mark~/^##[ \t]/ {in_andon=tolower(trim(substr(mark,4)))=="andon log";new_format=0;next}
     in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
@@ -1364,7 +1394,9 @@ fi
 }
 [ -d "$run_root" ] || { printf 'validate-run-root: not a directory: %s\n' "$run_root" >&2; exit 2; }
 
-# Select the pair before native guards. Projection custody alone is insufficient.
+# Claim-owned canonical selection precedes every native STATE/ROADMAP guard.
+# The original legacy parser remains intact; typed projection custody alone
+# cannot discharge an unmapped native semantic guard.
 state="$run_root/STATE.md"
 roadmap="$run_root/ROADMAP.md"
 canonical_record_root="$run_root"
@@ -1394,7 +1426,9 @@ case "$selection_rc" in
 esac
 
 
-# Recheck initial yield reads for drift, including legacy pairs without a token.
+# Selected-record consistency for the additive yield mode. This is read evidence,
+# not controller/host currentness. Legacy records otherwise have no final pair
+# token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
   { record_reader; live_record_syntax; cat <<'PYIDENTITY'
 import json
@@ -1455,7 +1489,8 @@ def members(directory,pattern,recursive=False):
     records['members:'+str(directory)+':'+pattern]=[str(p) for p in selected]
     return selected
 def successor_review(path,snapshot=None,*,capture=False):
-    # The pinned repository checker owns row semantics.
+    # This read map is qualified only for the exact repository checker below.
+    # Its semantic parser remains the sole owner of row/schema acceptance.
     references=set();expected={}
     if snapshot is not None and capture:snapshot.mkdir(parents=True,exist_ok=True)
     direct=members(path,'*.md')
@@ -1484,7 +1519,8 @@ def successor_review(path,snapshot=None,*,capture=False):
         read(source,textual=False,snapshot=snapshot/relative if snapshot is not None and capture else None)
         expected[relative.as_posix()]=records[str(source.absolute())][1]
     if snapshot is not None:
-        # Bind dependencies to original reads, not the snapshot.
+        # Expected members and bytes come from the original safe reads, never
+        # from parsing the private copy. A copied row cannot hide a dependency.
         if [p.name for p in members(snapshot,'*.md')]!=[p.name for p in direct]:
             raise ValueError('successor snapshot direct membership differs from source capture')
         info=snapshot.lstat()
@@ -1503,7 +1539,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='db08e013d575193b773fd19c6416dccfdd146c1fcb681c0ba5256a11cac5c257':
+            if records[str(path.absolute())][1]!='20b09f908dac79d57ca685db206b0f8f93973cf580f556bad0f6b36e914e092d':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1538,7 +1574,8 @@ try:
         for name in ('PROTOCOL.md','THINKING.md','sidecars.md','tools.md','context.md'):
             read(root/name)
         optional(root/'.claimed');optional(root/'.controller')
-        # Direct records and all phases only. Do not consume nested evidence here.
+        # The structural owner scans every phase and every direct Markdown
+        # record, but not arbitrary nested evidence or still-producing logs.
         for path in members(root/'phases','phase-*.md',recursive=True):read(path)
         record_root=state.parent/'native-records' if state.name=='native-STATE.md' else root
         for path in members(record_root,'*.md'):
@@ -1820,11 +1857,17 @@ if [ -f "$state" ]; then
     if find "$run_root/phases" -type f -name 'phase-*.md' -print -quit 2>/dev/null | grep -q .; then
       err "micro root contains phase specs; phased dispatch requires a full run root"
     fi
-    if [ -f "$roadmap" ] && grep -Eq '^\|[[:space:]]*[0-9]+[[:space:]]*\|' "$roadmap"; then
-      err "micro root contains a ROADMAP phase table; phased dispatch requires a full run root"
+    if [ -f "$roadmap" ]; then
+      { live_record_syntax; cat <<'PY'
+for line in live_lines(Path(sys.argv[1]).read_text(encoding="utf-8")):
+    print(line)
+PY
+      } | "${python_cmd[@]}" -B - "$roadmap" > "$validation_snapshots/micro-roadmap" || exit 1
+      if grep -Eq '^[[:space:]]*\|[[:space:]]*[0-9]+[[:space:]]*\|' "$validation_snapshots/micro-roadmap"; then
+        err "micro root contains a ROADMAP phase table; phased dispatch requires a full run root"
+      fi
     fi
-    if grep -R -E -q '^(Stage 6\.i|Stage 6\.2|Independent cold-review disposition|Review disposition):' "$run_root" \
-      --exclude='.claimed' 2>/dev/null; then
+    if grep -Eq '^[[:space:]]*(Stage 6\.i|Stage 6\.2|Independent cold-review disposition|Review disposition):' "$live_state"; then
       err "micro root contains a Stage 6.i (legacy 6.2) disposition; executor-facing review requires a full run root"
     fi
     extra_micro_files="$(cd "$run_root" && find . -type f \
@@ -1833,7 +1876,7 @@ if [ -f "$state" ]; then
     if [ -n "$extra_micro_files" ]; then
       err "micro root contains undeclared extra payload: $(printf '%s' "$extra_micro_files" | tr '\n' ' ')"
     fi
-    if grep -Eqi '(second-order|higher-order) retrospective.*(reduced|waived|fewer) obligations' "$state"; then
+    if grep -Eqi '(second-order|higher-order) retrospective.*(reduced|waived|fewer) obligations' "$live_state"; then
       err "retrospective meta-tier cannot reduce governed-run obligations"
     fi
   fi
@@ -1886,7 +1929,10 @@ if [ -f "$claim" ]; then
   done
 fi
 
-# #86/87 share identity rows. Legacy absence is valid. A mismatch is transport failure.
+# #87 execution identity is prospective. Legacy roots without a row remain
+# valid. New rows use the sibling-harness vocabulary exactly once; a requested
+# versus actual mismatch is transport, never an independent/bound executor.
+# #86 receives the same canonical identity rows for cold attestations.
 if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' "$state"; then
   {
     if ! cold_error="$({ live_record_syntax; cat <<'PY'
@@ -2019,8 +2065,12 @@ PY
   }
 fi
 
-# #86: direct successor rows require the repository checker, even after install.
-# Nested installs, repositories and fixtures have separate custody.
+# The repository-side #86 successor/non-verdict parser is mandatory whenever a
+# live record root carries those prospective rows. Direct Markdown files are
+# the record surface; nested installs, frozen repositories, and fixture corpora
+# retain their own custody and must not activate the current root's parser.
+# Installed consumers without the repo checker still fail closed for an actual
+# direct live row instead of silently treating the contract as optional.
 review_required="$(
   { phase_parser; cat <<'PY'
 required=any(live_review(p.read_text(encoding="utf-8"))
@@ -2098,7 +2148,7 @@ if [ -f "$state" ]; then
       if (d~/^(transferred|risk-accepted)$/ && trim($5)~/^-*$/)
         bad("residual row(s) with transferred/risk-accepted but no owner/policy ref",r)
     }
-    active && /^\|/ {
+    active && /^[ \t]*\|/ {
       id=trim($2)
       if (id~/^[eGg]/) {
         if (id!~/^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || id=="G0000") bad("malformed durable generation identities",id)
@@ -2132,7 +2182,10 @@ fi
 
 check_background_chains "$run_root" "$live_state"
 
-# R0037 validates records only. Native owners separately bind host, currentness and effects.
+# R0037's additive record predicate shares the selected canonical pair and the
+# ordinary structural checks above. It neither binds a host session nor grants
+# Stop, currentness, effect, handoff or closure authority. Native callers must
+# establish their authentic binding/currentness through the existing owners.
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
   if ! { record_reader; live_record_syntax; cat <<'PY'
 state, root = map(Path, sys.argv[1:])

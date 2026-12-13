@@ -140,13 +140,13 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 7,
+    "revision": 8,
     "applicability": "prospective",
     "owner": "DG18",
-    "supersedes_revision": 6,
+    "supersedes_revision": 7,
     "owner_approval": {
-        "path": "package/budgets/dg18-v7-owner-approval.md",
-        "sha256": "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30"
+        "path": "package/budgets/dg18-v8-owner-approval.md",
+        "sha256": "d3be0c8865dd4616dc8d8e7b8c2576f528233504d1c0ec614780093f79ab5b8c"
     }
 }
 PR255_V4_BUDGETS = {
@@ -162,9 +162,13 @@ PR255_V6_BUDGETS = {
     role: {**budget, "cap_bytes": 655360}
     for role, budget in PR255_V4_BUDGETS.items()
 }
-EXPECTED_BUDGETS = {
+DG18_V7_BUDGETS = {
     role: {**budget, "cap_bytes": 720896, "owner": "DG18"}
     for role, budget in PR255_V6_BUDGETS.items()
+}
+EXPECTED_BUDGETS = {
+    role: {**budget, "cap_bytes": 786432}
+    for role, budget in DG18_V7_BUDGETS.items()
 }
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -270,7 +274,8 @@ def validate_contract(root: Path) -> dict[str, Any]:
     )
     require_equal("budget_history", contract.get("budget_history"),
                   {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
-                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS})
+                   "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS,
+                   "7": DG18_V7_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",

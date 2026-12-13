@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# validate-phase.sh — verify a phase spec has the required structure
+# validate-phase.sh â€” verify a phase spec has the required structure
 #
 # Usage: validate-phase.sh <path-to-phase-spec.md>
 #
@@ -19,19 +19,41 @@ phase_python() {
   { cat <<'PY'
 import re,sys
 from pathlib import Path
-def live_lines(text):
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
     fence=""
-    for line in text.splitlines():
+    for index,line in enumerate(lines):
         m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
                 fence=""
+            elif blocks is not None:
+                content.append(line)
         elif m:
-            fence=m[1]
+            fence,language,content=m[1],m[2].strip().lower(),[]
         else:
-            yield line
+            yield index,line
             continue
-        yield ""
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def record_cells(line, padding=" \t\x60"):
+    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+
+def phase_header(cells):
+    names = [cell.casefold() for cell in cells]
+    return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+# END generated record syntax
+
 PY
     cat
   } | "${py[@]}" -B - "$@"
@@ -83,7 +105,7 @@ for p in (phase, phase.parent, run):
   if stat.S_ISLNK(os.lstat(p).st_mode): die(f'custody path is a symlink: {p}')
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
-text="\n".join(live_lines(phase.read_text(encoding='utf-8')))
+text="\n".join(live_lines(phase.read_text(encoding='utf-8'), boundaries=True))
 def one(name,source=text):
  rows=[line for line in source.splitlines() if re.match(re.escape(name)+r'[ \t]*:',line,re.I)]
  if len(rows)!=1 or not rows[0].startswith(name+':') or not rows[0].partition(':')[2].strip():
@@ -101,17 +123,18 @@ roadmap=Path(roadmap_input)
 count=0
 lines=list(live_lines(roadmap.read_text(encoding="utf-8"))) if roadmap.is_file() else []
 # Retain the isolated headerless number/objective pair.
+lines=[line.strip(" \t") for line in lines]
 active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|[^|]+\|",lines[0]))
 for line in lines:
- cells=[c.strip(" \t\x60").lower() for c in line.split("|")[1:-1]]
+ cells=record_cells(line)
  if not line.startswith("|"):active=False
- elif not active:active=cells[:1]==["phase"] or cells[:2]==["#","phase"]
+ elif not active:active=phase_header(cells)
  elif cells[:1]==[str(phase_no)]:count+=1
 if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
  return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
 def section(name):
- blocks=re.findall(r'(?ms)^##[ \t]+'+name+r'\b(.*?)(?=^##[ \t]+|^---[ \t]*$|\Z)',text)
+ blocks=re.findall(r'(?ms)^[ \t]*##[ \t]+'+name+r'\b(.*?)(?=^[ \t]*##[ \t]+|^[ \t]*---[ \t]*$|\Z)',text)
  if len(blocks)!=1:die('expected one '+name+' section')
  return blocks[0]
 scope_line=one('Mutation scope',section('Scope boundaries'))
@@ -167,7 +190,7 @@ phase_file="${1:-}"
 
 if [ "$phase_file" = "--explain" ]; then
   cat <<'EXPLAIN'
-validate-phase: a filled phase spec requires —
+validate-phase: a filled phase spec requires â€”
   markers: IMPLEMENTAUDIT_PHASE_START, IMPLEMENTAUDIT_PHASE_VERIFY,
            AGENTS_UPDATE_DECISION, CONTINUITY_DECISION, IMPLEMENTAUDIT_PHASE_DONE
   header fields: Task, Type, Run root, Baseline ref, Owner/source,
@@ -186,6 +209,10 @@ validate-phase: a filled phase spec requires —
             with a warning
   unit sizing (#83): new specs with 3+ `- Unit N:` items carry
             `unit_independence` and approved `change_class`; legacy specs warn
+  local class: select literal executables and verbs after redirects and
+            supported env, sudo, command and time options. Reject opaque
+            wrappers, unresolved selectors and external actions. See
+            planning-depth.md for scope. Require separate runtime authority.
   lossless capture (#74): newly authored mandatory-command rows carry
             `coverage: full`, a matching whole-output `capture:` path, and no
             live tail/head pipeline; historical rows pass with a warning
@@ -214,16 +241,18 @@ err() {
 content=$'\n'"$(phase_python "$phase_file" <<'PY'
 import os,shlex
 
-text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")))
+text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace"), boundaries=True))
 
 def die(message):
     sys.stderr.write("validate-phase: " + message + "\n")
     raise SystemExit(1)
 
 def field(name):
-    found = re.findall(rf"(?mi)^{re.escape(name)}:\s*(\S.*)$", text)
+    found = re.findall(rf"(?mi)^[ \t]*{re.escape(name)}[ \t]*:[ \t]*(.*)$", text)
     if len(found) > 1:
         die(f"duplicate field: {name}")
+    if found and not found[0].strip():
+        die(f"empty field: {name}")
     return found[0].strip() if found else None
 
 SHARED_FIELD_NAMES = {
@@ -284,7 +313,7 @@ def check_units():
         if new_format:
             die("3+ declared units require unit_independence and change_class")
         sys.stderr.write(
-            "validate-phase: WARNING legacy spec — 3+ unit declarations lack "
+            "validate-phase: WARNING legacy spec â€” 3+ unit declarations lack "
             "unit_independence and change_class; newly authored specs require both\n")
         return
 
@@ -375,45 +404,138 @@ def check_commands():
 
     change_class = field("change_class")
     local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
+    # This is a declaration check. Never evaluate any part of the command.
+    # Keep lexical adjacency (an IO number must touch its redirect) and
+    # distinguish quoted data from control operators before removing quotes.
+    token = re.compile(
+        r"""(?P<space>[ \t]+)|(?P<stop>&&|\|\||\|&|&(?!>)|[;|()])"""
+        r"""|(?P<io>&>>?|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:[<>]&|>>|<>|>|<))"""
+        r"""|(?P<arg>(?:[^ \t\n'"\\;&|()<>]|\\.|'[^']*'|"(?:[^"\\]|\\.)*")+)""")
+    # Options before the executable or action. Preserve case in option names.
+    options = {
+        "env": ("-i --ignore-environment -0 --null", "-u --unset -C --chdir"),
+        "time": ("-p -a -v --verbose --append --portability", "-f --format -o --output"),
+        "command": ("-p", ""),
+        "sudo": ("-n -E -H -S -k -b --non-interactive --preserve-env", "-g --group -u --user -h --host -C -D --chdir -p --prompt"),
+        "git": ("-p -P --paginate --no-pager --bare --no-optional-locks --no-replace-objects", "-C -c --git-dir --work-tree --namespace --config-env"),
+        "docker": ("-D --debug --tls --tlsverify", "--context -c --config -H --host -l --log-level"),
+        "kubectl": ("--insecure-skip-tls-verify", "-n --namespace --context --cluster --kubeconfig --user --server -s --as --as-group --request-timeout"),
+        "gh": ("", "-R --repo --hostname"),
+        "terraform": ("", "-chdir"),
+        "npm": ("-s --silent -g --global --workspaces", "--prefix --workspace -w --registry --userconfig"),
+        "pnpm": ("-r --recursive -s --silent", "-C --dir --filter --registry"),
+        "yarn": ("--silent --offline", "--cwd --registry"),
+        "cargo": ("-q --quiet -v --verbose --locked --frozen --offline", "--config --color"),
+        "poetry": ("-q --quiet -v --verbose --no-interaction", "-C --directory -P --project"),
+        "twine": ("", ""),
+    }
+
+    # These build drivers accept multiple targets. Options with arguments
+    # must not hide a later goal or promote a directory to a goal.
+    build = {
+        "make": ("-s --silent -k --keep-going -n --dry-run -j --jobs", "-C --directory -f --file"),
+        "mvn": ("-B --batch-mode -q --quiet -o --offline -U", "-f --file -P -D -pl -s"),
+        "gradle": ("--no-daemon --offline -q --quiet", "-p --project-dir -P -D"),
+    }
+    options.update(build)
+    actions = {"publish", "deploy", "release"}
+
+    def verb(tool, words):
+        flags, values = (s.split() for s in options[tool])
+        while words and words[-1].startswith("-"):
+            opt = words.pop()
+            if opt == "--":
+                break
+            if opt in flags:
+                continue
+            if tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
+                continue
+            if opt in values and words:
+                words.pop()
+            elif not any(opt.startswith(k + "=") or
+                         (len(k) == 2 and len(opt) > 2 and opt.startswith(k))
+                         for k in values):
+                return None
+        if tool in ("env", "sudo"):
+            while words and re.match(r"[A-Za-z_]\w*=", words[-1]):
+                words.pop()
+        return words.pop() if words else ""
+
+    def classify(words):
+        words.reverse()
+        while words and (words[-1] in ("!", "{", "}") or re.match(r"[A-Za-z_]\w*=", words[-1])):
+            words.pop()
+        if not words:
+            return False
+        executable = words.pop()
+        while True:
+            if not executable or re.search(r"[$*?\[]", executable):
+                return True
+            tool = re.sub(r"\.exe$", "", os.path.basename(executable).lower())
+            if tool not in ("env", "command", "time", "sudo"):
+                break
+            executable = verb(tool, words)
+            if executable == "":
+                return bool(words)
+        if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):
+            # A named script remains supported. Inline or stdin code is opaque.
+            while words and words[-1] in ("-e", "-u", "-x", "-eu", "--noprofile", "--norc"):
+                words.pop()
+            return (not words or words[-1].startswith(("-", "$")) or
+                    tool == "cmd" and words[-1].startswith("/"))
+        if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
+                    "source", ".", "if", "then", "else", "while", "until", "for", "case"):
+            return True
+        tool = {"mvnw": "mvn", "gradlew": "gradle", "gmake": "make"}.get(tool, tool)
+        if tool not in options:
+            return False
+        if tool in build:
+            while words:
+                goal = verb(tool, words)
+                if goal is None or ("=" not in goal and
+                        (goal.lower().split(":")[-1] in actions or "$" in goal)):
+                    return True
+            return False
+        action = verb(tool, words)
+        if ((tool == "docker" and action in ("image", "stack", "compose")) or
+                (tool in ("npm", "pnpm", "yarn") and action in ("run", "run-script"))):
+            action = verb(tool, words)
+        if action is None or re.search(r"[$*?\[]", action):
+            return True
+        action = action.lower()
+        if tool == "gh" and action == "release":
+            return verb(tool, words) not in ("view", "list", "download", "verify", "verify-asset")
+        return (action in actions or
+                tool == "twine" and action == "upload" or
+                tool == "git" and action == "send-email" or
+                tool in ("git", "docker") and action == "push" or
+                tool in ("kubectl", "terraform") and action == "apply")
+
     def external(command):
-        # Bound the heuristic to command words, not descriptions or filenames.
-        lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|()<>")
-        lexer.whitespace_split = True
-        tool = None
-        try:
-            for word in lexer:
-                word = word.lower()
-                if re.fullmatch(r"[;&|()]+", word):
-                    tool = None
-                elif word in ("<", ">", ">>", ">&", "<&"):
-                    next(lexer, None)
-                elif tool is None:
-                    if word in ("-u", "--unset", "--chdir"):
-                        next(lexer, None)
-                        continue
-                    if ("=" in word or word.startswith("-") or word.isdigit()
-                            or word in ("!", "env", "command", "sudo", "time")):
-                        continue
-                    tool = os.path.basename(word)
-                    if tool in ("publish", "deploy", "release"):
-                        return True
-                elif word in ("-c", "--git-dir", "--work-tree") and tool == "git":
-                    next(lexer, None)
-                elif not word.startswith("-"):
-                    if tool in ("git", "docker"):
-                        if word == "push":
-                            return True
-                    elif tool in ("kubectl", "terraform"):
-                        if word == "apply":
-                            return True
-                    elif word in ("publish", "deploy", "release") and tool not in ("echo", "printf", ""):
-                        return True
-                    elif tool in ("npm", "pnpm", "yarn") and word == "run":
-                        continue
-                    tool = ""
-        except ValueError:
-            die("unresolved command quoting")
-        return False
+        pos, words, target = 0, [], False
+        while pos < len(command):
+            match = token.match(command, pos)
+            if not match:
+                die("unresolved command quoting")
+            pos = match.end()
+            if match["space"]:
+                continue
+            if match["arg"]:
+                raw = match["arg"]
+                if not re.fullmatch(r"'[^']*'", raw) and ("$(" in raw or "\x60" in raw):
+                    return True
+                if not target:
+                    words.append(shlex.split(raw)[0])
+                target = False
+            elif target:
+                return True
+            elif match["io"]:
+                target = True
+            else:
+                if classify(words):
+                    return True
+                words = []
+        return target or classify(words)
 
     items = []
     covered = []
@@ -707,7 +829,7 @@ def check_steps():
 
     if not new_format:
         sys.stderr.write(
-            "validate-phase: WARNING legacy spec — no ordered `## Implementation "
+            "validate-phase: WARNING legacy spec â€” no ordered `## Implementation "
             "steps` section; newly authored specs carry ordered steps with "
             "per-step verification (see templates/phase-goal.txt)\n")
         return
@@ -732,7 +854,7 @@ def check_steps():
                  if not (re.search(r"verify:\s*\S", s, re.IGNORECASE)
                          and EXPECTED.search(s))]
     if no_verify:
-        die("each implementation step carries its own verify: command with expected success shape — commands only at the end of the phase do not reconstruct multi-step work: "
+        die("each implementation step carries its own verify: command with expected success shape â€” commands only at the end of the phase do not reconstruct multi-step work: "
             + "; ".join(no_verify[:3]))
 
     if (not re.search(r"(?mi)^##\s+Scope boundaries", text)
@@ -755,6 +877,12 @@ def check_steps():
         die("boilerplate STOP conditions do not reflect this phase's actual risks; tie at least one STOP to a concrete file, command, marker, or assumption of this phase")
 
 failed = False
+for required in ("Work", "Current state excerpts", "Acceptance criteria",
+                 "Mandatory commands", "Evidence required", "Maintenance notes", "Rollback"):
+    if not any(sections(required)):
+        label = "Rollback / defer path" if required == "Rollback" else required
+        sys.stderr.write(f"validate-phase: missing section: ## {label}\n")
+        failed = True
 for section, placeholders in (
     ("Acceptance criteria", r"criterion [0-9]|work bullet|command [0-9]|evidence [0-9]|why one sentence|one.?line.?task"),
     ("Current state excerpts", "current state"),
@@ -784,11 +912,6 @@ shopt -s nocasematch
 for field in "Run root" "Baseline ref" Owner/source Task Type "Depends on phases"; do
   [[ $content == *$'\n'"$field:"* ]] || err "missing field: $field:"
 done
-for section in Work "Current state excerpts" "Acceptance criteria" \
-               "Mandatory commands" "Evidence required" "Maintenance notes"; do
-  [[ $content =~ $'\n## '[^$'\n']*"$section" ]] || err "missing section: ## $section"
-done
-[[ $content == *$'\n## Rollback'* ]] || err "missing section: ## Rollback / defer path"
 [[ $content == *"Markdown fallback:"* ]] || err "missing literal field: Markdown fallback:"
 shopt -u nocasematch
 

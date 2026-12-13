@@ -35,17 +35,36 @@ def require(value, label):
 
 phase_path, rehearsal_path, launch_path = sys.argv[1:]
 fields={}
-fence=""
-for line in P(phase_path).read_text(encoding="utf-8").splitlines():
-    marker=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
-    if fence:
-        if marker and marker[1].startswith(fence) and not marker[2].strip():
-            fence=""
-    elif marker:
-        fence=marker[1]
-    else:
-        key,sep,value=line.partition(":")
-        if sep:fields.setdefault(key.casefold(),[]).append(value.strip(" \t"))
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+# END generated record syntax
+
+for line in live_lines(P(phase_path).read_text(encoding="utf-8")):
+    key,sep,value=line.partition(":")
+    if sep:fields.setdefault(key.strip(" \t").casefold(),[]).append(value.strip(" \t"))
 
 def phase_value(name):
     values=fields.get(name.casefold(),[])

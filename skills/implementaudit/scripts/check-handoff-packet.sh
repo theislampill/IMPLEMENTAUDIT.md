@@ -1,11 +1,27 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Read-only handoff verification (#15).
+# Receiving-side handoff packet inspection (#15). Read-only. Verifies a
+# packet's mechanically recomputable Class-1 claims against live state and
+# enforces the three-class reconciliation contract.
+#
 #   check-handoff-packet.sh <packet-file> [--repo-root <dir>]
 #     [--receiver-requires-reproduction]
 #
-# Flat key: value fields. Both claimed_clean and has_state_claims are yes/no.
+# The packet is a small key: value document. Recognized keys:
+#   packet_id, packet_version, packet_content_hash, sender_run_id,
+#   subject_repo, claimed_tree, claimed_branch, claimed_clean (yes|no),
+#   owner_acceptance (free text; Class-3, preserved verbatim),
+#   has_state_claims (yes|no), handoff_state,
+#   implementation_identity_present, frozen_denominator_present,
+#   acceptance_oracle_present, reproduction_inputs_present,
+#   evaluator_schema_semantics_present, prior_evidence_present,
+#   rejected_non_evidence_present, authority_stop_boundaries_present,
+#   exact_handoff_receipt_present, current_state_ref, provenance_ref,
+#   pending_effects_disposition, authority_capability_ref, discrepancy_state,
+#   receiver_live_verification
+#   (yes|no; prior/rejected may be not-applicable)
+#
 identity=(packet_id packet_version packet_content_hash sender_run_id)
 required=(implementation_identity_present frozen_denominator_present
           acceptance_oracle_present reproduction_inputs_present
@@ -20,8 +36,10 @@ for k in "${identity[@]}" "${required[@]}" "${references[@]}" "${optional[@]}" \
   recognized[$k]=1
 done
 
-# Exit 0 for confirmed or absent Class-1 claims. Contradicted or
-# unverifiable claims block dependent execution with a named error.
+# Exit 0 = accept/proceed (with a one-line verification note or a
+# "nothing mechanical to verify" note). Exit 1 = contradicted or unverifiable Class-1
+# claim: a named abnormality is emitted and dependent execution BLOCKS.
+# Class-3 owner authorization is always echoed verbatim, never recomputed.
 fail() { printf 'check-handoff-packet: %s\n' "$*" >&2; exit 1; }
 
 unverifiable() {
@@ -49,7 +67,10 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-# Capture once. Never reopen the path for fields after checking its digest.
+# Capture once before parsing: a later replacement of the supplied pathname
+# must not substitute fields after their content hash has been verified. Bash
+# read preserves trailing newlines; NUL is a delimiter and is refused rather
+# than silently discarded. This small text format is bounded at 1 MiB.
 packet_bytes=""
 capture_packet() {
   local LC_ALL=C
@@ -61,8 +82,16 @@ capture_packet() {
 }
 capture_packet
 
+# The original grep constraint now applies to optional map lookups.
+# Optional fields may be absent; keep grep's no-match from aborting under
+# `set -euo pipefail` and skipping the checks below.
+# Exclude the hash field's complete physical line without adding/removing any
+# other LF/CRLF bytes or manufacturing a newline for an unterminated last line.
 # Record the hash line boundaries in the same pass as field selection.
 # Hash all other bytes verbatim, including examples and original line endings.
+# Repeated keys are a malformed packet, never a silent first-wins: a
+# second conflicting `claimed_branch:` (or any recognized key) could
+# smuggle a contradiction past the comparison (Fable review of PR #30).
 declare -A packet=()
 fence=""
 offset=0
@@ -94,12 +123,17 @@ while IFS= read -r line; do
   fi
 done <<<"$packet_bytes"
 
+# Packet identity is required.
 for k in "${identity[@]}"; do
   [[ ${packet[$k]-} == *[![:space:]]* ]] || fail "packet missing required identity field: $k"
 done
 
-# A SHA-256 binds identity and Class-3 text. Report opaque tokens as
-# unverifiable (PR #30). Reproduction always requires a verified hash.
+# Content-hash binding: when packet_content_hash is a sha256 (64 hex), it
+# is RECOMPUTED over the packet bytes minus the packet_content_hash line
+# — this is what makes identity and the verbatim Class-3 text tamper-
+# evident (a rewritten authorization breaks the hash). A non-sha256 token
+# cannot be verified and is said so out loud, never silently trusted
+# (Fable review of PR #30).
 phash="${packet[packet_content_hash]-}"
 packet_hash_verified=no
 if printf '%s' "$phash" | grep -qiE '^[0-9a-f]{64}$'; then
@@ -119,12 +153,16 @@ else
   printf 'check-handoff-packet: content hash not verifiable (non-sha256 token) — identity binding rests on the issuer\n'
 fi
 
-# Echo Class-3 owner text verbatim even on a Class-1 mismatch.
+# Class 3 (owner/authorization) is preserved verbatim, regardless of any
+# Class-1 mismatch below.
 owner="${packet[owner_acceptance]-}"
 [ -n "$owner" ] && printf 'check-handoff-packet: Class-3 preserved verbatim: %s\n' "$owner"
 
-# R001F: only the receiver can require the immutable READY bundle for reproduction.
-# Ordinary handoffs need no such bundle.
+# Receiver-relative READY boundary (R001F). The receiving continuation, not the
+# sender, decides whether independent reproduction is required. In that mode a
+# terminal handoff is incomplete unless its immutable implementation and
+# acceptance-state bundle is explicitly carried. Ordinary implementation-only
+# handoffs preserve the no-bundle cheap path.
 if [ "$receiver_requires_reproduction" = yes ]; then
   handoff_state="${packet[handoff_state]-}"
   [ "${handoff_state^^}" = READY ] || \
@@ -151,7 +189,9 @@ if [ "$receiver_requires_reproduction" = yes ]; then
     fail "RECEIVER_INCOMPLETE: READY handoff lacks receiver-required acceptance state:$missing"
 fi
 
-# Verify current state only. claimed_tree denotes HEAD. Never execute Class-3 text.
+# Resolve only the receiver-required current-state identity. Other acceptance
+# semantics and Class-3 authority remain receiver obligations, never commands
+# to evaluate. Keep the historical claimed_tree key's HEAD-commit meaning.
 verify_receiver_reference() {
   [ "$receiver_requires_reproduction" = yes ] || return 0
   [ "$packet_hash_verified" = yes ] || \
@@ -275,7 +315,9 @@ try:
             raise ValueError("current state changed during verification")
         if digest.hexdigest() != match[2].lower():
             raise ValueError("current state digest mismatch")
-        # Recheck the naming chain while holding descriptors across possible renames.
+        # An open descriptor survives renaming. Recheck the live file and its
+        # whole naming chain while retaining the captured descriptors, so a
+        # replaced file, parent, or receiver root cannot validate old bytes.
         named = os.stat(parts[-1], dir_fd=directory, follow_symlinks=False)
         if file_identity(named) != file_identity(after):
             raise ValueError("current state path no longer names captured bytes")
@@ -318,6 +360,8 @@ claimed_repo="${packet[subject_repo]-}"
 claimed_branch="${packet[claimed_branch]-}"
 claimed_tree="${packet[claimed_tree]-}"
 claimed_clean="${packet[claimed_clean]-}"
+# A sender's denial cannot erase a populated Class-1 claim. Only a genuinely
+# empty claim population may skip the existing live comparisons below.
 # The flag neither suppresses nor manufactures a mechanical claim.
 if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
@@ -325,6 +369,7 @@ if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   exit 0
 fi
 
+# Class 1: recompute continuation-critical state and compare.
 note=""
 
 if [ -n "$claimed_repo" ]; then
@@ -342,7 +387,9 @@ if [ -n "$claimed_branch" ]; then
 fi
 
 if [ -n "$claimed_tree" ]; then
-  # PR #30: compare full SHAs, never display prefixes.
+  # Full-SHA equality only: a prefix (even 39 chars) is never confirmed
+  # tree identity — short tokens are display, not authority (#4; Fable
+  # review of PR #30 found a 4-char prefix was accepted).
   if ! printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$'; then
     note+=" tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
   else

@@ -880,9 +880,19 @@ def test_siblings(checks):
                 ("prior handoff", "AUDIT_HANDOFF", "AUDIT_COMPLETE", False),
                 ("padded handoff", " \tAUDIT_HANDOFF\t ", "AUDIT_COMPLETE", False),
                 ("prior Andon", "ANDON_HANDOFF", "AUDIT_COMPLETE", False),
+                ("filename", "ANDON_HANDOFF.md", "AUDIT_COMPLETE", True),
+                ("lowercase narration", "andon_handoff", "AUDIT_COMPLETE", True),
+                ("colon payload", "AUDIT_HANDOFF: blocked", "AUDIT_COMPLETE", False),
+                ("space payload", "ANDON_HANDOFF blocked", "AUDIT_COMPLETE", False),
+                ("tab is not a payload delimiter", "AUDIT_HANDOFF\tlabel", "AUDIT_COMPLETE", True),
+                ("embedded control", "ANDON_HANDOFF: x\u00a0y", "AUDIT_COMPLETE", True),
                 ("quoted handoff", "> AUDIT_HANDOFF", "AUDIT_COMPLETE", True),
                 ("illustrated handoff", "~~~\nANDON_HANDOFF\n~~~", "AUDIT_COMPLETE", True)):
             emission(label, [response("message", earlier), response("marker", final)], expected)
+            # A second host-designated final response is ambiguous even
+            # when its content would be harmless in a progress message.
+            emission("duplicate final designation " + label,
+                     [response("marker", earlier), response("marker", final)], False)
 
     if "B1L-leak-check" in available:
         fid = "B1L-leak-check"

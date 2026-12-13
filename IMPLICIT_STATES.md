@@ -1550,6 +1550,15 @@ the executable and its verb. A branch argument named release is not an
 action. Check option arity and interpreter availability before evaluating
 the mutation projection. See tests/phase-validation.test.sh.
 
+Phase local admission (validate-phase.sh, planning-depth.md) consumes each
+live mandatory command before observation or mutation projection. Lexical
+adjacency determines whether an IO number belongs to a redirect. Wrapper
+and tool options consume different operands. Resolve the literal selector
+before assigning meaning to any argument. External actions or unresolved
+selectors refuse the local declaration. Correct or reclassify and validate
+again. The executor still owns runtime authorization and effect evidence.
+Named programs and aliases can have effects outside this static vocabulary.
+
 In validate-phase.sh, a numbered scope must not suppress its command.
 Classify the live command independently of its descriptive fields. A
 local script filename can mention release. Git options can precede a
@@ -1815,8 +1824,10 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   the finite 524288-byte limit. Unrelated input and graph read ceilings remain
   unchanged. Source closure must propagate actual current compiler identities
   while retaining every historical producer/consumer map and physical specimen.
-- Composite package revision 7 selects 720896 bytes per contractual artifact
-  with a separate mandatory 2000-byte reserve (718896 usable). The actual full
+- Composite package revision 7 selected 720896 bytes per contractual artifact
+  with a separate mandatory 2000-byte reserve (718896 usable). Revision 8 now selects
+  786432 bytes with the same 2000-byte reserve (784432 usable). See
+  package/budgets/dg18-v8-owner-approval.md. The actual full
   final plugin and standalone Zopfli artifacts and their member growth remain
   required. Historical package failures and previous budget records are intact;
   this source policy change is not a measured fit claim.
@@ -2292,7 +2303,8 @@ limitations remain historical evidence. The maintained operator procedure is
   physical member; original V44 controls receive their exact Git context.
 - Source receiving supplies no compatibility qualification, native operation,
   controller, auth, provider, original C5 or JOIN authority. Existing source
-  allocations and package revision 7 cap/reserve remain unchanged. The final
+  allocations remain unchanged. The historical revision 7 cap/reserve
+  applies to earlier evidence. Revision 8 applies prospectively. The final
   native handback and single generated closure must be frozen together.
 
 
@@ -2524,6 +2536,28 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Record syntax has a source and six independently transported projections.
+Run `python scripts/record-syntax.py --write` after changing that source.
+The default check rejects drift in any projection. Keep physical reads,
+hash inputs, tentative observations and issuing decisions local to their
+owners. Neither the Python-free readers nor the independent R-0023 oracles
+gain authority from agreement with generated code. Exercise their own
+controls in phase-validation, run-root-validation and continuity-contract.
+
+For new legacy v2 receipts, claim-run-rotation.py checks the retained STATE
+against both the historical extraction and live declarations before writing
+a blob. A selected action alone is insufficient. Require one matching
+current header and one reconciled epoch row in scope with the observed
+boundary and source identities. Preserve headerless legacy inputs when
+unambiguous. Reject disagreement without changing refs. Never reinterpret
+an archived receipt or treat a failed issuance as a successful recovery.
+
+In B2n a second designated final event is ambiguous regardless of content.
+An earlier progress message is distinct. Check live handoffs as exact,
+case-sensitive markers with legal payload syntax. A filename or lowercase
+mention carries no terminal authority. Keep crossed controls for both
+event kinds in eval/test_acceptance_siblings.py.
 
 Check prior live handoff markers with the same horizontal padding as
 completion. Both evaluators consume the B2n rule, so parity alone cannot

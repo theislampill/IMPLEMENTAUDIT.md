@@ -16,7 +16,8 @@ ensure_python() {
 
 record_syntax() {
   cat <<'PY'
-def iter_declarations(lines,blocks=None):
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
     fence=""
     for index,line in enumerate(lines):
         m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
@@ -31,11 +32,16 @@ def iter_declarations(lines,blocks=None):
             fence,language,content=m[1],m[2].strip().lower(),[]
         else:
             yield index,line
+            continue
+        if boundaries:
+            yield index,""
     if fence and blocks is not None:
         blocks.append((language,"\n".join(content)))
 
-def live_lines(text):
-    return (line for _,line in iter_declarations(text.splitlines()))
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+# END generated record syntax
 
 PY
 }
@@ -3143,10 +3149,32 @@ PY
     fail "deferrals.jsonl: $deferral_error"
   fi
 fi
-if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" "$file"; then
+# Preserve operation blocks and unclosed input. Only a complete block
+# explicitly labelled example is illustrative for process selection.
+kill_input="$(awk '
+  {
+    s=$0; gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+    if (f!="") {
+      if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
+        if (!example) print
+        f=""; pending=""
+      } else if (example) pending=pending $0 "\n"
+      else print
+      next
+    }
+    if (match(s,/^(````*|~~~~*)/)) {
+      f=substr(s,1,RLENGTH)
+      example=tolower(substr(s,RLENGTH+1))~/^[ \t]*example$/
+      if (example) {pending=$0 "\n";next}
+    }
+    print
+  }
+  END {printf "%s",pending}
+' "$file")" || fail "cannot read process selection"
+if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" <<<"$kill_input"; then
   fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity"
 fi
-if grep -E 'Get-Process([[:space:]]|$)' "$file" |
+if grep -E 'Get-Process([[:space:]]|$)' <<<"$kill_input" |
    grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then
   fail "kill authority uses broad Get-Process enumeration without -Id"
 fi
@@ -3159,7 +3187,7 @@ fi
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
   plan_rows="$(live_record "$plan")" || fail "cannot read superseded plan: $plan"
-  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
+  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* â€” [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
     || fail "superseded plan lacks SUPERSEDED_BY path and reason: $plan"
   bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' <<<"$plan_rows" \
     | grep -Ev '\|[[:space:]]*RECONCILIATION:[[:space:]]*(STALE|TODO|BLOCKED)[[:space:]]*$' \

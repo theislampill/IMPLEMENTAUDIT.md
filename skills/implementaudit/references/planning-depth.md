@@ -199,6 +199,21 @@ authority. A rehearsal's occurrence, clean source tree or named fallback alone d
 
 The most consequential action sets the class; external mutation forbids a local class. On change, stop, reclassify, and re-plan.
 
+For local classes, validate-phase checks each live mandatory command as data.
+It selects literal executables and verbs across pipelines and lists, skipping
+assignments, simple file redirections and the explicitly enumerated options
+of env, sudo, command, time and supported tools. It checks Git and Docker push,
+Docker image push and stack deploy, kubectl and Terraform apply, gh release
+changes, Cargo and Poetry publication, Twine uploads, Make, Maven and
+Gradle publication goals, and package publication including npm, pnpm and yarn run scripts
+named publish, deploy or release. A filename or branch has no such meaning.
+Unsupported selector options, dynamic verbs and opaque forms such as env -S
+and sh -c fail local admission. Supply a directly checkable declaration or
+reclassify. Ordinary named scripts still require separate inspection.
+This finite screen cannot infer arbitrary program effects, aliases, config,
+script contents or remote targets. Verify actual effects, authority and
+evidence independently before relying on any command.
+
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 
 ## Native planner stage rule

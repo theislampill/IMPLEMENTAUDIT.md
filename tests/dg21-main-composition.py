@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-phase-membership-v1')
+    successor = selected.pop('dg18-record-selection-v1')
+    phase_membership = selected.pop('dg18-phase-membership-v1')
+    assert phase_membership == load(tr, "39202cb6464775ba75e55e7001f357e2c6abac9e").SOURCE_PROFILES_V1['dg18-phase-membership-v1']
+    assert phase_membership in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((phase_membership,)) == 1155995
     phase_selection = selected.pop('dg18-phase-selection-v1')
     assert phase_selection == load(tr, "64fec00f4143bec31af95ce1126a12f984d3f00b").SOURCE_PROFILES_V1['dg18-phase-selection-v1']
     assert phase_selection in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((phase_selection,)) == 1156383
@@ -108,7 +111,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1155995
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1161768
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
