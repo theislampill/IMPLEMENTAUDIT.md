@@ -2844,6 +2844,20 @@ This check does not run a shell. The direct review population includes
 dot-prefixed Markdown, excluding nested fixtures from successor decisions.
 See tests/lossless-evidence-capture.test.sh and tests/run-root-validation.test.sh.
 
+Mandatory declaration interpretation (`scripts/record-syntax.py`, grammar in
+`skills/implementaudit/references/planning-depth.md`) starts each bank empty.
+The phase author supplies a bullet and continuations. Each reader independently
+acquires its input and projects the live row into typed spans and unique fields.
+Only live operators can change stage or redirect ownership. Phase admission,
+observation and mutation projection retain selector and producer decisions.
+Run-root disposition checks dependencies. DONE binds a full capture to the
+same decoded operand before independent containment, snapshot and line checks.
+No successful declaration grants execution or proves freshness. On mismatch,
+retain the failed observation, correct the source and observe again. Historical
+variable-only references without line requirements supply no physical evidence.
+See the operand and operator crosses in tests/phase-validation.test.sh and
+the two-file DONE contrast in tests/run-root-validation.test.sh.
+
 The declaration needs an actual producer before the redirect or first tee.
 Setup and assignments alone cannot establish it. Each mandatory command
 needs distinct capture storage. Intake still requires a fresh, complete

@@ -249,6 +249,50 @@ This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.
 
+#### Mandatory declaration grammar
+
+Each live bullet starts one record. Fold its indented continuations with a
+space until another bullet, level-two heading or section divider. A new bank
+starts with no current bullet. Use UTF-8. The following rules describe data
+on the page. They neither execute shell syntax nor attest to runtime results.
+
+* A command is a sequence of simple stages. Space and tab separate words.
+  Juxtaposed literal runs, escaped characters, single and double quotes
+  form one word. Preserve empty quoted words. Only an unquoted word start
+  can introduce a comment, assignment prefix or descriptor. Recognize
+  `&& || |& | & ; ( )` as controls and file redirects with an optional
+  decimal or named descriptor. Bind each redirect to its following operand
+  before testing selectors. A plain initial Markdown code span is display
+  syntax for a simple command. Use a named script for compound shell code.
+  Quoted scalar arguments occupy one slot. Word splitting, splicing, globbing
+  and substitution cannot prove a fixed selector or option operand.
+* Full capture takes one named producer, optionally preceded by assignments,
+  simple input redirects or timing, with its arguments. Use `> FILE 2>&1`,
+  `1> FILE 2>&1` or `&> FILE`. Other words may follow the complete redirect.
+  Alternatively use `2>&1 | tee FILE` followed by zero or more simple display
+  stages. Use leading `set -o pipefail;` (optionally include e or u before o)
+  or immediate `; exit ${PIPESTATUS[0]}`. An immediate assignment of that
+  expansion followed by exit of the same variable also carries status.
+  Double quotes can protect either expansion. A second writer, another
+  redirect, negation, compound producer or substituted filename cannot prove
+  this shape. The exact decoded operand must equal the declared path before
+  checking logical aliases. Quote a path with spaces or operator punctuation
+  in both places. The literal prefix `<run-root>/` names the run root.
+* Use semicolon-separated `name: value` fields after the boundary described
+  above. Names are unique ignoring case. Use property, scope, expected,
+  coverage, capture, range, omission, claim, acceptance or the named census
+  and behavioral controls below. Values consist of printable prose, quoted
+  literal data, run-root paths, the template's exact enum choices and numeric
+  comparisons such as `3 > 2`. Outside those forms, bare angle brackets,
+  pipes, ampersands and command substitutions cannot establish inert text.
+  Use a whole quoted capture field to include a semicolon in a filename.
+  A literal quote within the outer pair remains part of the path.
+
+DONE checks full declarations against the same operand and stream rules
+before relying on a recording. An unresolved historical variable path
+without a required output line may be retained as an unresolved reference
+only. It supplies no observed file or new-phase capture proof.
+
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 
 ## Native planner stage rule

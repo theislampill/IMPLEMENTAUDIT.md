@@ -90,10 +90,6 @@ _COMMAND_EM_BOUNDARY = re.compile(
     r"\s+(?P<delim>\u2014)\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
     re.I,
 )
-_COMMAND_TAIL_SHELL_OP = re.compile(
-    r">>|<<|<>|>&|&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
-    r"|[<>](?!=)(?=[ \t]*[^\s=])"
-)
 _COMMAND_TAIL_DASH_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
     re.I,
@@ -103,173 +99,330 @@ _COMMAND_TAIL_TEMPLATE_ENUMS = {
     "coverage": "{{full|partial}}",
     "acceptance": "{{free-text|non-textual}}",
 }
-_SIMPLE_CMDSUB_CHARS = set(
-    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./:-"
-)
-_MD_CODE_FORBIDDEN = set("\"'\\$`#;\u2014")
+_BOUNDARY_ERROR = "ambiguous command metadata boundary"
+_QUOTE_ERROR = "unresolved command quoting before evidence tags"
+variable = "\x00"
+_ASSIGN = re.compile(r"[A-Za-z_]\w*(?:\[[a-zA-Z0-9_ +*/%-]+\])?\+?=")
+_IO = re.compile(r"&>>?|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:<<<|<<-?|[<>]&|>>|<>|>\||>|<)")
+_CONTROL = re.compile(r"&&|\|\||\|&|[&;|()]")
+_PARAM = re.compile(r"\$(?:[a-zA-Z_]\w*|[0-9*@#?$!-]|\{[^}'\x60\"$\\\u2014]+\}|\([a-zA-Z0-9_./:-]+\))")
+_SCALAR = re.compile(r"\$(?:[a-zA-Z_]\w*|[0-9*#?$!-]|\{(?:[a-zA-Z_]\w*|[0-9]+|\*)(?::?[-+=?][^{}]*)?\})")
 
-def _command_top_level(text):
-    # Bounded declarative command scanner (no open-world POSIX/bash sublanguage
-    # simulation): tracks single quotes, double quotes with POSIX escapes, flat
-    # scalar/indexed ${...} without nested quotes/escapes/substitutions, single-
-    # word $(...) for local-class diagnostic parity, and inert index-0 Markdown
-    # inline-code spans. Unsupported nested/compound/backtick/ANSI-C/comment-
-    # quote constructs set opaque=True and fail closed.
-    n = len(text)
-    top = [False] * n
-    frames = []
-    i = 0
-    opaque = False
-    hash_pos = None
-    param_len = 0
-    cmdsub_len = 0
+class Lexeme(str):
+    # Value is never used to infer kind. Keep exact spelling and half-open
+    # source offsets even for empty strings, mixed quoting and fd prefixes.
+    def __new__(cls, source, start, end, kind, value=None):
+        raw = source[start:end]
+        token = super().__new__(cls, raw if value is None else value)
+        token.start, token.end, token.raw, token.kind = start, end, raw, kind
+        token.unstable = token.substitution = token.assignment = False
+        return token
+
+def _tokens(item, refuse):
+    # ASCII boundaries are provisional until a canonical separator occurs.
+    parts, fallback = [], None
+    i, n = 0, len(item)
+    if any(ord(c) < 32 and c != "\t" for c in item):
+        refuse(_QUOTE_ERROR)
+    if item.startswith("\x60"):
+        stop = item.find("\x60", 1)
+        if (stop < 2 or not re.fullmatch(r"[\w./:=+@% -]+", item[1:stop])
+                or item[stop+1:stop+2] not in ("", " ", "\t", ";")):
+            refuse(_QUOTE_ERROR)
+        for m in re.finditer(r"[^ ]+", item[1:stop]):
+            parts.append(Lexeme(item, m.start()+1, m.end()+1, "word"))
+        i = stop + 1
     while i < n:
-        c = text[i]
-        top[i] = not frames
-        if frames and frames[-1] == "'":
-            if c == "'":
-                frames.pop()
-            i += 1
-            continue
-        if frames and frames[-1] == "${":
-            if c == "}":
-                if param_len == 0:
-                    opaque = True
-                frames.pop()
+        boundary = COMMAND_METADATA_BOUNDARY.match(item, i)
+        if boundary:
+            if boundary["delim"] == "\u2014" or not _COMMAND_EM_BOUNDARY.search(item, boundary.end()):
+                return parts, i, boundary.end()
+            if fallback is None:
+                fallback = parts[:], i, boundary.end()
+        if item[i] in " \t":
+            while i < n and item[i] in " \t":
                 i += 1
-                continue
-            if c in "\"'$\\`\u2014":
-                opaque = True
-            param_len += 1
-            i += 1
             continue
-        if frames and frames[-1] == "$(":
-            if c == ")":
-                if cmdsub_len == 0:
-                    opaque = True
-                frames.pop()
+        if item[i] == "#":
+            hidden = COMMAND_METADATA_BOUNDARY.search(item, i)
+            if re.search(r"['\"\x60\\\\]|\\$[{(']", item[i:hidden.start() if hidden else n]):
+                refuse(_QUOTE_ERROR)
+            if hidden:
+                if re.search(r"(?:^|;)\s*coverage\s*:", item[hidden.end():], re.I):
+                    refuse("full capture requires direct redirection or the first tee without competing redirections")
+                refuse("command metadata hidden by comment")
+            if not parts:
+                refuse("comment cannot supply a mandatory command")
+            break
+        op = None if item.startswith("<run-root>/", i) else _IO.match(item, i)
+        control = None if op else _CONTROL.match(item, i)
+        if op or control:
+            end = (op or control).end()
+            parts.append(Lexeme(item, i, end, "io" if op else "stop"))
+            i = end
+            continue
+        start, literal, quote = i, [], ""
+        unstable = substitution = False
+        assignment = _ASSIGN.match(item, i)
+        if assignment:
+            literal.append(assignment[0])
+            i = assignment.end()
+        while i < n:
+            c = item[i]
+            if not quote and i == start and item.startswith("<run-root>/", i):
+                literal.append("<run-root>/")
+                i += len("<run-root>/")
+                continue
+            if not quote and c in " \t;|&()<>":
+                break
+            i += 1
+            if quote == c:
+                quote = ""
+            elif quote == "'":
+                literal.append(c)
+            elif c == "\\":
+                if i == n:
+                    refuse(_QUOTE_ERROR)
+                if quote and item[i] not in '\\$"\x60':
+                    literal.append(c)
+                if not quote and (sep := COMMAND_METADATA_BOUNDARY.match(item, i)) and sep.start("delim") == i+1:
+                    refuse(_BOUNDARY_ERROR)
+                literal.append(item[i])
                 i += 1
-                continue
-            if c not in _SIMPLE_CMDSUB_CHARS:
-                opaque = True
-            cmdsub_len += 1
-            i += 1
-            continue
-        if frames and frames[-1] == '"':
-            if c == "\\":
-                if i + 1 < n:
-                    i += 2
-                    continue
-                opaque = True
-                i += 1
-                continue
-            if c == '"':
-                frames.pop()
-                i += 1
-                continue
-            if c == "$" and i + 1 < n and text[i + 1] == "{":
-                frames.append("${")
-                param_len = 0
-                i += 2
-                continue
-            if c == "$" and i + 1 < n and text[i + 1] == "(":
-                frames.append("$(")
-                cmdsub_len = 0
-                i += 2
-                continue
-            if c == "`":
-                opaque = True
-                i += 1
-                continue
-            i += 1
-            continue
-        if hash_pos is not None:
-            if c in "\"'\\`":
-                opaque = True
-            elif c == "$" and i + 1 < n and text[i + 1] in "('":
-                opaque = True
-        if c == "#" and (i == 0 or (top[i - 1] and text[i - 1] in " \t;|&()<>")):
-            if hash_pos is None:
-                hash_pos = i
-            i += 1
-            continue
-        if c == "\\":
-            if i + 1 < n:
-                i += 2
-                continue
-            opaque = True
-            i += 1
-            continue
-        if c == "$" and i + 1 < n and text[i + 1] == "'":
-            opaque = True
-            i += 2
-            continue
-        if c == "'":
-            frames.append("'")
-            i += 1
-            continue
-        if c == '"':
-            frames.append('"')
-            i += 1
-            continue
-        if c == "$" and i + 1 < n and text[i + 1] == "{":
-            frames.append("${")
-            param_len = 0
-            i += 2
-            continue
-        if c == "$" and i + 1 < n and text[i + 1] == "(":
-            frames.append("$(")
-            cmdsub_len = 0
-            i += 2
-            continue
-        if c == "`":
-            if i == 0:
-                j = text.find("`", 1)
-                if (j > 1 and (j + 1 == n or text[j + 1] in " \t;")
-                        and not any(ch in _MD_CODE_FORBIDDEN for ch in text[1:j])
-                        and not COMMAND_METADATA_BOUNDARY.search(text[1:j])):
-                    top[0] = False
-                    i = j + 1
-                    continue
-            opaque = True
-            i += 1
-            continue
-        i += 1
-    return top, (not frames), opaque, hash_pos
+            elif not quote and c in "'\"":
+                quote = c
+            elif c == "\x60":
+                refuse(_QUOTE_ERROR)
+            elif c == "$":
+                param = _PARAM.match(item, i-1)
+                if param:
+                    substitution |= param[0].startswith("$(")
+                    unstable |= not quote or not _SCALAR.fullmatch(param[0])
+                    literal.append(variable)
+                    i = param.end()
+                elif item[i:i+1] in ("{", "(", "[") or not quote and item[i:i+1] in ("'", '"'):
+                    refuse(_QUOTE_ERROR)
+                else:
+                    literal.append(c)
+            else:
+                unstable |= not quote and (c in "*?{[" or c == "~" and i == start+1)
+                literal.append(c)
+        if quote:
+            refuse(_QUOTE_ERROR)
+        word = Lexeme(item, start, i, "word", "".join(literal))
+        word.assignment = bool(assignment)
+        word.unstable, word.substitution = unstable, substitution
+        parts.append(word)
+    return fallback or (parts, n, n)
 
-def _match_split_pos(m, top):
-    dpos = m.start("delim") if ("delim" in m.re.groupindex and m.start("delim") >= 0) else m.start()
-    if not top[dpos]:
-        return None
-    pos = m.start()
-    while pos < dpos and not top[pos]:
-        pos += 1
-    if dpos > m.start() and pos == dpos:
-        return -1
-    return pos
-
-def _validate_command_tail(tail, refuse):
-    # Every semicolon-separated segment in a metadata tail must be a supported
-    # tag declaration with no shell control operators or nested metadata dashes.
+# Text consists of literal runs, path placeholders, quoted literal spans
+# and numeric comparisons. Only exact template alternatives may contain
+# bare pipes. Parentheses in explanatory text are ordinary punctuation.
+_TEXT_ATOM = re.compile(
+    r'(?P<comparison>(?<=\d[ \t])[<>]=?(?=[ \t]\d))|<run-root>/|'
+    r'"[^"$]*"|\'[^\']*\'|[^\s<>&|$\'"]+|[ \t]+|\$(?!\()|[\'"]')
+def _metadata(tail, refuse, receiving):
+    fields = {}
     if _COMMAND_TAIL_DASH_BOUNDARY.search(tail):
-        refuse("ambiguous command metadata boundary")
-    for raw_seg in tail.split(";"):
-        seg = raw_seg.strip()
-        if not seg:
-            continue
-        m = re.match(r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", seg)
+        refuse(_BOUNDARY_ERROR)
+    # A whole quoted path may contain literal separators. Do not let
+    # punctuation in prose (e.g. an apostrophe) swallow a later field.
+    cursor = 0
+    while cursor < len(tail):
+        quoted = re.compile(r"\s*capture:\s*(['\"\x60])(?:(?!\1).)*\1\s*(?=;|$)", re.I).match(tail, cursor)
+        end = quoted.end() if quoted else tail.find(";", cursor)
+        if end == -1:
+            end = len(tail)
+        segment = tail[cursor:end]
+        cursor = end + 1
+        segment = segment.strip()
+        if not segment:
+            refuse("ambiguous command metadata segment")
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)", segment)
         if not m:
             refuse("ambiguous command metadata segment")
-        norm = re.sub(r"[-\s]+", "_", m.group(1).casefold())
-        if norm not in COMMAND_METADATA_NAMES:
-            refuse("ambiguous command metadata field: " + m.group(1))
-        val = m.group(3).strip()
-        if val != _COMMAND_TAIL_TEMPLATE_ENUMS.get(norm):
-            operators = val.replace("<run-root>/", "ROOT/")
-            if norm != "capture":
-                operators = re.sub(r"(?<=\d)[ \t]+[<>][ \t]+(?=\d)", " ", operators)
-            if _COMMAND_TAIL_SHELL_OP.search(operators):
-                refuse("ambiguous command metadata boundary")
+        name, sep, value = m.groups()
+        key = re.sub(r"[-\s]+", "_", name.casefold())
+        if key not in COMMAND_METADATA_NAMES:
+            refuse("ambiguous command metadata field: " + name)
+        if not quoted and value != _COMMAND_TAIL_TEMPLATE_ENUMS.get(key):
+            pos = 0
+            while pos < len(value):
+                token = _TEXT_ATOM.match(value, pos)
+                if not token or key == "capture" and token.lastgroup == "comparison":
+                    refuse(_BOUNDARY_ERROR)
+                pos = token.end()
+        if sep != ":" or m.start(2) != len(name) or name.casefold() != key:
+            refuse("malformed command metadata field" if receiving else
+                   f"malformed evidence field `{name}{sep}`; use `{key}: <value>`")
+        if key in fields:
+            refuse("duplicate " + key if receiving else
+                   f"duplicate evidence field `{key}:` in row: {tail}")
+        fields[key] = value
+    return fields
+
+class Declaration:
+    def __init__(self, item, refuse, receiving=False):
+        self.source = item
+        parts, stop, tail = _tokens(item, refuse)
+        self.command, self.parts = item[:stop], tuple(parts)
+        if not parts:
+            refuse("mandatory declaration needs a command")
+        self.fields = _metadata(item[tail:], refuse, receiving)
+        value = self.fields.get("capture", "")
+        self.capture = (value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60"
+                        and value[-1] == value[0] else value)
+
+    def location(self, root):
+        # Logical anchor only. Containment, existence, link handling and
+        # snapshot identity still belong to the physical evidence owner.
+        name = self.capture
+        local = name.removeprefix("<run-root>/")
+        repo, sep, _ = root.as_posix().partition("/.IMPLEMENTAUDIT/")
+        base = root
+        if (sep and not os.path.isabs(name) and ".IMPLEMENTAUDIT/" in name
+                and not name.startswith(("<run-root>/", "evidence/", "./evidence/"))):
+            base = Path(repo)
+        target = os.path.join(base, local)
+        return base, local, target, os.path.normcase(os.path.abspath(target))
+
+    def legacy_reference(self):
+        # A historical unresolved variable never establishes a file read.
+        return bool(re.fullmatch(r"\$(?:[A-Za-z_]\w*|\{[A-Za-z_]\w*\})/[\w./+-]+", self.capture))
+
+    def stages(self):
+        words, target = [], False
+        for part in self.parts:
+            if part.kind == "word":
+                if part.substitution:
+                    yield None
+                    return
+                if not target:
+                    words.append(part)
+                target = False
+            elif target:
+                yield None
+                return
+            elif part.kind == "io":
+                if "<<" in part:
+                    yield None
+                    return
+                target = True
+            else:
+                yield words
+                words = []
+        yield None if target else words
+
+    def whole(self, refuse, legacy=False):
+        def fail(reason):
+            refuse(reason + ": " + self.source)
+        def op(t, value):
+            return t.kind != "word" and t.raw == value
+        def fixed(t):
+            return t.kind == "word" and not t.unstable and variable not in t
+        def joined(seq):
+            return len(seq) >= 2 and op(seq[0], "2>&") and seq[1].raw == "1"
+        def saves(t):
+            if legacy:
+                return t.kind == "word" and t.raw in (self.capture, '"'+self.capture+'"')
+            return fixed(t) and t == self.capture
+        def expansion(t, value):
+            return t.raw in (value, '"' + value + '"')
+        def producer(seq):
+            words = []
+            i = 0
+            while i < len(seq):
+                t = seq[i]
+                i += 1
+                if t.kind == "io" and re.fullmatch(r"(?:[0-9]+|\{[a-zA-Z_]\w*\})?<", t):
+                    if i == len(seq) or seq[i].kind != "word":
+                        fail("full capture requires a verification producer with an input operand")
+                    i += 1
+                elif t.kind == "word":
+                    words.append(t)
+                elif t.kind == "stop" and t in ("(", ")"):
+                    fail("full capture requires a verification producer outside compound syntax")
+                else:
+                    fail("full capture requires direct redirection or the first tee without competing redirections")
+            j = 0
+            while j < len(words):
+                if words[j].assignment:
+                    j += 1
+                elif words[j].raw == "time":
+                    j += 1
+                    for flag in ("-p", "--"):
+                        if j < len(words) and words[j].raw == flag:
+                            j += 1
+                else:
+                    break
+            if j < len(words) and words[j].raw == "!":
+                fail("negation inverts the producer exit authority")
+            if j == len(words) or not fixed(words[j]) or not words[j] or words[j].raw in (
+                    "{", "}", "if", "then", "else", "while", "until", "for", "case", "function", "[[", "coproc"):
+                fail("full capture requires a verification producer")
+            if words[j].raw == "set" and any(t == "pipefail" for t in words[j+1:]):
+                fail("full capture requires a verification producer after setup")
+            if words[j].rsplit("/", 1)[-1].lower() in ("tail", "head", "select-object"):
+                fail("mandatory command captures only a tail/head window instead of whole output")
+
+        p = self.parts
+        if any(t.raw == "*" and op(n, ">") and t.end == n.start for t, n in zip(p, p[1:])):
+            fail("PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows")
+        setup = (len(p) >= 4 and p[0].raw == "set" and re.fullmatch("-[eu]*o", p[1].raw)
+                 and p[2].raw == "pipefail" and op(p[3], ";"))
+        if setup:
+            p = p[4:]
+        pipes = [i for i, t in enumerate(p) if op(t, "|")]
+        status = False
+        if pipes and len(p) >= 3 and op(p[-3], ";") and p[-2].raw == "exit":
+            code = "${PIPESTATUS[0]}"
+            if expansion(p[-1], code):
+                p, status = p[:-3], True
+            elif len(p) >= 5 and op(p[-5], ";") and p[-4].assignment:
+                name, _, value = p[-4].raw.partition("=")
+                if (re.fullmatch(r"[a-zA-Z_]\w*", name) and value in (code, '"'+code+'"')
+                        and (expansion(p[-1], "$"+name) or expansion(p[-1], "${"+name+"}"))):
+                    p, status = p[:-5], True
+        if pipes and not (setup or status):
+            i = pipes[0]+1
+            if i < len(p) and p[i].kind == "word" and p[i].lower() in ("head", "tail", "select-object"):
+                fail("whole capture must write the declared file before the truncating stage")
+            fail("preserve producer exit authority with pipefail before the first pipe or immediate PIPESTATUS[0]")
+        if any(t.kind == "stop" and t not in ("|", "(", ")") for t in p):
+            fail("full capture permits one verification producer")
+        if any(t.substitution for t in p):
+            fail("full capture requires a verification producer outside command substitution")
+        missing = "full capture requires real operators; coverage: full requires whole capture; add whole-output capture redirection to the declared file"
+        streams = "whole capture must preserve both stdout and stderr in the declared file"
+        if pipes:
+            k = pipes[0]
+            stages = [p[a+1:b] for a, b in zip(pipes, pipes[1:]+[len(p)])]
+            recorder = stages[0]
+            if not recorder or recorder[0].raw != "tee":
+                if any(s and s[0].lower() in ("head", "tail", "select-object") for s in stages):
+                    fail("whole capture must write the declared file before the truncating stage")
+                fail(missing)
+            if len(recorder) != 2 or not saves(recorder[1]) or recorder[1].startswith("-"):
+                fail(missing)
+            if k < 2 or not joined(p[k-2:k]):
+                fail(streams)
+            if any(not stage or not fixed(stage[0]) or not stage[0] or stage[0].assignment or stage[0] == "tee"
+                   or any(t.kind != "word" for t in stage) for stage in stages[1:]):
+                fail("full capture requires simple downstream display stages")
+            producer(p[:k-2])
+        else:
+            for i, t in enumerate(p[:-1]):
+                if t.kind == "io" and t in (">", "1>", "&>") and saves(p[i+1]):
+                    end = i + 2
+                    if t != "&>":
+                        if not joined(p[end:]):
+                            fail(streams)
+                        end += 2
+                    producer(p[:i])
+                    if any(t.kind != "word" for t in p[end:]):
+                        fail("full capture requires direct redirection or the first tee without competing redirections")
+                    return
+            fail(missing)
 
 def mandatory_commands(lines):
     # A new section owns no continuation until it supplies a bullet.
@@ -292,59 +445,6 @@ def mandatory_commands(lines):
     if current is not None:
         yield current
 
-def declared_capture(value):
-    # Metadata is a literal path with at most one enclosing pair. A quote
-    # inside the pair (including a final apostrophe) belongs to the name.
-    if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0]:
-        return value[1:-1]
-    return value
-
-def split_command_row(item, refuse):
-    # Split only at a top-level boundary introducing a supported metadata tag.
-    # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
-    if not callable(refuse):
-        raise TypeError("command row requires a refusal handler")
-    top, item_balanced, item_opaque, hash_pos = _command_top_level(item)
-    em_matches = []
-    for m in _COMMAND_EM_BOUNDARY.finditer(item):
-        sp = _match_split_pos(m, top)
-        if sp == -1:
-            refuse("ambiguous command metadata boundary")
-        elif sp is not None and sp >= 0:
-            em_matches.append((sp, m))
-    all_matches = list(COMMAND_METADATA_BOUNDARY.finditer(item))
-    top_matches = []
-    for m in all_matches:
-        sp = _match_split_pos(m, top)
-        if sp == -1:
-            refuse("ambiguous command metadata boundary")
-        elif sp is not None and sp >= 0:
-            top_matches.append((sp, m))
-    if len(em_matches) > 1:
-        refuse("ambiguous command metadata boundary")
-    chosen_pair = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
-    if chosen_pair is not None:
-        split_pos, chosen = chosen_pair
-        command = item[:split_pos]
-        tail = item[chosen.end():]
-        cmd_top, cmd_balanced, cmd_opaque, cmd_hash = _command_top_level(command)
-        if not cmd_balanced or cmd_opaque:
-            refuse("unresolved command quoting before evidence tags")
-        if cmd_hash is not None:
-            if any((not cmd_top[m.start()]) and m.start() > cmd_hash for m in COMMAND_METADATA_BOUNDARY.finditer(command)):
-                refuse("unresolved command quoting before evidence tags")
-            if re.search(r"(?:^|;)\s*coverage\s*:", tail, re.I):
-                refuse("full capture requires direct redirection or the first tee without competing redirections")
-            refuse("command metadata hidden by comment")
-        _validate_command_tail(tail, refuse)
-        return command, tail
-    if item_opaque or (all_matches and not item_balanced):
-        refuse("unresolved command quoting before evidence tags")
-    if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
-        refuse("unresolved command quoting before evidence tags")
-    if hash_pos is not None and not item[:hash_pos].strip():
-        refuse("comment cannot supply a mandatory command")
-    return item, ""
 # END generated record syntax
 
 PY
@@ -550,10 +650,13 @@ err() {
 }
 
 content="$(phase_python "$phase_file" <<'PY'
-import hashlib,os,shlex
+import hashlib,os
 
 phase_bytes = Path(sys.argv[1]).read_bytes()
-text = "\n".join(live_lines(phase_bytes.decode("utf-8", errors="replace"), boundaries=True))
+try:
+    text = "\n".join(live_lines(phase_bytes.decode("utf-8"), boundaries=True))
+except UnicodeDecodeError:
+    raise SystemExit("validate-phase: phase must be UTF-8")
 
 def die(message):
     sys.stderr.write("validate-phase: " + message + "\n")
@@ -697,24 +800,11 @@ def check_commands():
     # is separate. A completely untagged legacy bank receives a warning.
 
     CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
-    COMMAND_FIELDS = SHARED_FIELD_NAMES.union(CONTROL_FIELDS, {"property", "scope", "expected"})
-
-
-    def command_row(item):
-        # Split outside quoted arguments only at a supported metadata tag boundary.
-        command, tail = split_command_row(item, die)
-        return command, shared_fields(tail, COMMAND_FIELDS) if tail else {}
-
-
     change_class = field("change_class")
     local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
     # This is a declaration check. Never evaluate any part of the command.
     # Keep lexical adjacency (an IO number must touch its redirect) and
     # distinguish quoted data from control operators before removing quotes.
-    token = re.compile(
-        r"""(?P<space>[ \t]+)|(?P<stop>&&|\|\||\|&|&(?!>)|[;|()])"""
-        r"""|(?P<io>&>>?|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:[<>]&|>>|<>|>|<))"""
-        r"""|(?P<arg>(?:\$\{[^}'"$\\\x60]*\}|\$(?!\{)|[^$ \t\n'"\\;&|()<>]|\\.|'[^']*'|"(?:[^"\\]|\\.)*")+)""")
     # Options before the executable or action. Preserve case in option names.
     options = {
         "env": ("-i --ignore-environment -0 --null", "-u --unset -C --chdir"),
@@ -744,77 +834,6 @@ def check_commands():
     options.update(build)
     actions = {"publish", "deploy", "release"}
 
-    assignment = r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?="
-
-    # Preserve literal fragments. A quoted scalar can contribute an empty
-    # string but a separate quoted operand still takes up one argument.
-    # A splice or unsupported expansion has no such cardinality guarantee.
-    scalar = re.compile(
-        r"\$(?:[a-zA-Z_]\w*|[0-9*#?$!-]|\{(?:[a-zA-Z_]\w*|[0-9]+|\*)"
-        r"(?::?[-+=?][^$\x60{}\"\\']*)?\})")
-    variable = "\x00"  # sentinel only, never a literal selector
-
-    class Word(str):
-        """Literal option shape, with a sentinel for each scalar expansion."""
-        def __new__(cls, raw, following):
-            literal, quote, pos = [], "", 0
-            unstable = variable in raw
-            substitution = False
-            while pos < len(raw):
-                c = raw[pos]
-                pos += 1
-                if quote == "'":
-                    if c == "'":
-                        quote = ""
-                    else:
-                        literal.append(c)
-                elif c == "\\" and pos < len(raw):
-                    if quote and raw[pos] not in '\\$"\x60':
-                        literal.append(c)
-                    literal.append(raw[pos])
-                    pos += 1
-                elif c == '"' or (not quote and c == "'"):
-                    quote = "" if quote else c
-                elif c == "$":
-                    part = scalar.match(raw, pos - 1)
-                    next_char = raw[pos:pos+1] or following
-                    if next_char == "(" or (not quote and next_char == "'"):
-                        substitution = True
-                    if not part and next_char == "{":
-                        depth, scan, inner = 1, pos + 1, []
-                        while scan < len(raw) and depth > 0:
-                            ch = raw[scan]
-                            if ch == "$" and raw[scan + 1:scan + 2] == "{":
-                                depth += 1
-                                inner.append("$")
-                                scan += 2
-                                continue
-                            if ch == "}":
-                                depth -= 1
-                                if depth == 0:
-                                    break
-                            inner.append(ch)
-                            scan += 1
-                        if depth != 0 or any(ch in "\"'$\x60\\" for ch in inner):
-                            substitution = True
-                    if not part and not (next_char and next_char in "@{[(") and not (
-                            not quote and next_char in ("'", '"')):
-                        literal.append(c)
-                        continue
-                    if not quote or not part:
-                        unstable = True
-                    if part:
-                        pos = part.end()
-                    literal.append(variable)
-                else:
-                    substitution |= c == "\x60"
-                    unstable |= not quote and c in "*?{["
-                    literal.append(c)
-            value = super().__new__(cls, "".join(literal))
-            value.unstable = unstable or bool(quote)
-            value.substitution = substitution
-            return value
-
     def unresolved(selector):
         return selector is None or bool(selector and (selector.unstable or variable in selector))
 
@@ -841,8 +860,8 @@ def check_commands():
                          for k in values):
                 return None
         if tool in ("env", "sudo", "time"):
-            while words and (re.match(assignment, words[-1]) or
-                             (tool == "time" and words[-1] == "!")):
+            while words and ((words[-1].assignment if tool == "time" else re.match(r"[A-Za-z_]\w*\+?=", words[-1])) or
+                             (tool == "time" and words[-1].raw == "!")):
                 if tool != "time" and words[-1].unstable:
                     return None
                 words.pop()
@@ -850,7 +869,7 @@ def check_commands():
 
     def classify(words):
         words.reverse()
-        while words and (words[-1] in ("!", "{", "}") or re.match(assignment, words[-1])):
+        while words and (words[-1].raw in ("!", "{", "}") or words[-1].assignment):
             words.pop()
         if not words:
             return False
@@ -904,38 +923,13 @@ def check_commands():
                 tool in ("git", "docker") and action == "push" or
                 tool in ("kubectl", "terraform") and action == "apply")
 
-    def external(command):
-        pos, words, target = 0, [], False
-        while pos < len(command):
-            match = token.match(command, pos)
-            if not match:
-                die("unresolved command quoting")
-            pos = match.end()
-            if match["space"]:
-                continue
-            if match["arg"]:
-                word = Word(match["arg"], command[pos:pos+1])
-                if word.substitution:
-                    return True
-                if not target:
-                    words.append(word)
-                target = False
-            elif target:
-                return True
-            elif match["io"]:
-                target = True
-            else:
-                if classify(words):
-                    return True
-                words = []
-        return target or classify(words)
-
     items = []
     covered = []
     tagged = []
     for item in mandatory_commands(lines):
-        command, fields = command_row(item)
-        if local and external(command):
+        row = Declaration(item, die)
+        command, fields = row.command, row.fields
+        if local and any(stage is None or classify(stage) for stage in row.stages()):
             die(f"{change_class} cannot authorize external mutation commands")
         if not command or PLACEHOLDER.search(command):
             continue
@@ -947,7 +941,7 @@ def check_commands():
             die("mandatory command needs expected success shape: " + item)
         require_coverage_shape(item, fields)
         if "coverage" in fields:
-            covered.append((item, command, fields))
+            covered.append(row)
         if "property" not in fields:
             continue
         tagged.append(item)
@@ -975,123 +969,20 @@ def check_commands():
         elif len(group) != len(items):
             die(f"## Mandatory commands mixes {label} and untagged items")
 
-    WHOLE_CAPTURE = re.compile(
-        r"(?<!\S)(?P<operator>1?>|&>)[ \t]*"
-        r"(?!&[0-9])(?P<target>[^;\s]+)",
-        re.IGNORECASE,
-    )
-    TEE_CAPTURE = re.compile(
-        r"(?<!\S)tee[ \t]+(?P<target>[^;|\s]+)")
-    PIPELINE = re.compile(r"(?<!\|)\|(?!\|)")
-    WINDOW_EXCERPT = re.compile(
-        r"\|\s*(?:tail|head)\b|\|\s*Select-Object\b|"
-        r"(?:^|[;&]\s*)(?:tail|head)\b|(?:^|\s)-Tail\s+\d+\b|"
-        r"Select-Object\s+-Last\b",
-        re.IGNORECASE,
-    )
-    PIPEFAIL = re.compile(r"^set\s+-[eu]*o\s+pipefail\s*;\s*")
-    # Only an immediate expansion can carry the producer status. Single
-    # quotes would pass a literal to exit, and blanks around = are not assignment.
-    STATUS = re.compile(
-        r';\s*(?:(?P<var>[a-zA-Z_]\w*)=(?P<q>"?)\$\{PIPESTATUS\[0\]\}(?P=q)\s*;\s*)?'
-        r'exit\s+(?P<quote>"?)\$(?(var)(?:\{(?P=var)\}|(?P=var))|\{PIPESTATUS\[0\]\})(?P=quote)\s*$')
-
-
-    def producer_end(match, syntax):
-        # Only live separators remain whitespace in syntax. Return the
-        # actual descriptor span so producer selection cannot rediscover
-        # a different join by matching raw, possibly escaped whitespace.
-        if match.re is WHOLE_CAPTURE:
-            if match.group("operator") == "&>" or re.match(
-                    r"[ \t]+2>&1(?=[ \t;|]|$)", syntax[match.end():]):
-                return match.start()
-            return None
-        join = re.search(r"(?<!\S)2>&1[ \t]*\|[ \t]*$", syntax[:match.start()])
-        return join.start() if join else None
-
-    def matches_target(match, command, target):
-        operand = command[match.start("target"):match.end("target")]
-        try:
-            words = shlex.split(operand, comments=False)
-        except ValueError:
-            return False
-        return words == [target] and not (match.re is TEE_CAPTURE and target.startswith("-"))
-
-
     root = Path(sys.argv[1]).absolute().parent.parent
     captures = set()
-    for item, command, fields in covered:
+    for row in covered:
+        item, fields, target = row.source, row.fields, row.capture
         value = fields["coverage"].casefold()
-        # Mask literal punctuation for operator checks only. Always match
-        # the capture target against the original bytes at the same offsets.
-        top, balanced, opaque, comment = _command_top_level(command)
-        if opaque or not balanced:
-            die("unresolved command quoting before evidence tags")
-        syntax = "".join("_" if not top[i] and (c in "|;>&" or c.isspace()) else c
-                         for i, c in enumerate(command))
-        capture_value = fields.get("capture", "")
-        if not usable(capture_value):
+        if not usable(fields.get("capture", "")):
             die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
-        if re.search(r"(?<!\S)\*>[ \t]*\S+", syntax):
-            die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
-        target = declared_capture(capture_value)
         if not usable(target):
             die("full capture requires a nonempty literal target")
-        key = os.path.normcase(os.path.normpath(root / target.removeprefix("<run-root>/")))
+        key = row.location(root)[3]
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)
-        matches = [m for pattern in (WHOLE_CAPTURE, TEE_CAPTURE)
-                   for m in pattern.finditer(syntax) if top[m.start()]
-                   and matches_target(m, command, target)]
-        if not matches:
-            die("full capture requires real operators; coverage: full requires whole capture; add whole-output capture redirection to the declared file: " + item)
-        pipes = list(PIPELINE.finditer(syntax))
-        window = WINDOW_EXCERPT.search(syntax)
-        if window and pipes and not any(m.start() < window.start() for m in matches):
-            die("whole capture must write the declared file before the truncating stage: " + item)
-        capture = next(((m, end) for m in matches
-                        if (end := producer_end(m, syntax)) is not None), None)
-        if capture is None:
-            die("whole capture must preserve both stdout and stderr in the declared file: " + item)
-        capture, end = capture
-        setup = PIPEFAIL.match(syntax)
-        status = STATUS.search(syntax)
-        if pipes and not (setup or status and status.start() >= pipes[-1].end()):
-            die("preserve producer exit authority with pipefail before the first pipe or immediate PIPESTATUS[0]: " + command)
-        start = setup.end() if setup else 0
-        working = syntax[start:status.start() if status else None]
-        if re.search(r";|&&|\|\||(?<![>&])&(?![>&])", working):
-            die("full capture permits one verification producer: " + item)
-        # Bind the producer, before any filter. The run-root placeholder is data.
-        tee = capture.re is TEE_CAPTURE
-        redirects = 1 if tee or capture["operator"] == "&>" else 2
-        producer = command[start:end]
-        try:
-            producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
-            if re.match(r"!(?=\s|$)", producer):
-                die("negation inverts the producer exit authority")
-            # Shell input operators do not require surrounding whitespace.
-            # Quoted text is one word. Refuse unsupported compound prefixes.
-            atom = r"""(?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|[^\s'"\x60\\<>()])"""
-            prefix = re.compile(rf"(?:{assignment}{atom}*|(?:\d*|\{{[A-Za-z_]\w*\}})<\s*{atom}+)\s*")
-            pos = 0
-            while part := prefix.match(producer, pos):
-                if re.search(r"\$\{",re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),"",part[0])):
-                    die("full capture requires a verification producer outside expansion prefixes")
-                pos = part.end()
-            executable = re.match(atom+"+",producer[pos:])
-            if not executable or not shlex.split(executable[0])[0] or re.match(r"^\$|^\x22\$",executable[0]):
-                die("full capture requires a verification producer")
-            commented = comment is not None
-        except ValueError:
-            die('full capture requires an unquoted operator')
-        if (commented or syntax[:capture.start()].count("|") != int(tee) or
-                (tee and not re.match(r"\s*([|;]|$)", command[capture.end():])) or
-                syntax.replace("<run-root>/", "").count(">") != redirects):
-            die('full capture requires direct redirection or the first tee without competing redirections')
-        if window and not pipes:
-            die('mandatory command captures only a tail/head window instead of whole output: ' + item)
+        row.whole(die)
         if value == "partial":
             die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
 

@@ -980,6 +980,34 @@ for cls in ('reversible-local', 'irreversible-external'):
         cases.append((key, base_cov.replace('change_class: reversible-local','change_class: '+cls), row, not reason))
         if reason:
             reasons[key] = reason
+# These labels follow the declared data/operation distinction. Vary
+# recorder shape independently from payload and metadata. A literal
+# punctuation mark never supplies a stream join or a separate stage.
+for cls in ('reversible-local','irreversible-external'):
+    for index, path in enumerate(('evidence/a b', 'evidence/join|name', 'evidence/x;v',
+                                  'evidence/>log', 'evidence/a#b', 'evidence/a&b')):
+        for form in ('direct','pipe'):
+            operand = '"' + path + '"'
+            producer = r"check '>>' '&' '|' '2>&1' "
+            cmd = (producer + '1>' + operand + ' 2>&1' if form == 'direct' else
+                   'set -o pipefail; ' + producer + '2>&1|tee ' + operand)
+            for agrees in (False, True):
+                key = f'operand-{index}-{form}-{cls}-{agrees}'
+                declared = operand if agrees else 'evidence/stale.log'
+                tag = full.replace('capture: evidence/build.log', 'capture: '+declared)
+                cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                              '- '+cmd+tag,agrees))
+                if not agrees:
+                    reasons[key] = 'full capture requires real operators'
+    for index, operator in enumerate(('>&', '<&', '>|', '<<<', '<>', '|&', '&&', '||', '&', '<', '>', '>>')):
+        for quoted in (True, False):
+            key = f'operator-{index}-{cls}-{quoted}'
+            payload = 'a'+operator+'b'
+            value = '"'+payload+'"' if quoted else payload
+            cases.append((key, base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                          '- '+direct+full.replace('app;',value+';'),quoted))
+            if not quoted:
+                reasons[key] = boundary
 assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:

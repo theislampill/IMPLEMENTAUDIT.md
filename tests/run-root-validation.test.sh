@@ -326,6 +326,36 @@ bash "$helper" "$tmp/smoke-b-result"
   done
 )
 
+# DONE has independent physical observations. Even two real files with
+# identical expected lines cannot establish the wrong producer operand.
+(
+  root="$tmp/smoke-b-result"
+  spec="$root/phases/phase-1.md"
+  cp "$tmp/literal" "$spec"
+  printf 'work verified\n' > "$root/evidence/other.log"
+  for form in direct tee; do
+    for operand in smoke-b other; do
+      if [[ $form == direct ]]; then
+        cmd="true > \"<run-root>/evidence/$operand.log\" 2>&1"
+      else
+        cmd="set -o pipefail; true 2>&1 | tee \"<run-root>/evidence/$operand.log\""
+      fi
+      { printf 'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- %s — coverage: full; capture: <run-root>/evidence/smoke-b.log; expected: output line work verified\n' "$cmd"
+        printf 'IMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n'
+      } > "$spec"
+      before=$(sha256sum "$spec" "$root"/evidence/*.log)
+      rc=0
+      output=$(bash "$helper" "$root" 2>&1) || rc=$?
+      if [[ $operand == smoke-b ]]; then
+        [[ $rc == 0 ]] || { echo "$output" >&2; exit 1; }
+      else
+        [[ $rc == 1 && $output == *'full capture requires real operators'* ]] || { echo "wrong DONE operand decision $rc $output" >&2; exit 1; }
+      fi
+      [[ $before == "$(sha256sum "$spec" "$root"/evidence/*.log)" ]] || exit 1
+    done
+  done
+)
+
 # Evidence subdirectories do not redirect lookup to repository metadata.
 (
   root="$tmp/local-path"
