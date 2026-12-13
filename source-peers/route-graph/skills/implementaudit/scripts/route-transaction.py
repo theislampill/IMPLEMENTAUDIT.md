@@ -6098,6 +6098,7 @@ _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31168, 'cd510578b9c0
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31181, 'ce760557aa3a0b63de7e163fe0c614603882c78c2c29d4738cffb9daa2e48a79'), 'claim-run-rotation.py': (417720, '0cd98da3f936df0d19014938a63a1d0bf9f2199b0068baf192f4d50ad195d4b8')},)
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31181, '804ad47be86966e99960d1704366b1f92e4dde20df8440098689749835d084f4'), 'claim-run-rotation.py': (417720, '37551b4758853baf3e26d54e73de50daaaa990db09545d2027e113711072b5c0')},)
 _R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31181, '5983ce7b10614a69c0c9d3785694ec4d674b5ffd7581b50903f3fea1a5a1083e'), 'claim-run-rotation.py': (417743, '9e1a9134381c6e00193ca0201c0ad4a2d70fe9c0b5a7f71137fa092c2c01cf46')},)
+_R0039_RETAINED_PREDECESSOR_OWNERS_V1 += ({'claim-run.sh': (31181, 'd48f9447f5b97ef720c1febda294ea4638679f6c41668fdac15e9cf9251d4b52'), 'claim-run-rotation.py': (418815, 'ffd75134297222fd1873d541df94d604da223f75c7af9b666c94607a7c58d608')},)
 
 def original14_retained_predecessor_v1(
     repo, token, fields, *, controller, claim, run_identity, generation,

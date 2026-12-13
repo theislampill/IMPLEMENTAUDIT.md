@@ -88,6 +88,21 @@ Lesson-lift: lesson observed = a; decision: no-lift; reason = w; destination: no
 AUDIT_COMPLETE'
 
 # A no-lift decision with an EMPTY reason is a bare no.
+record='Lesson-lift: lesson observed = selection; decision: no-lift; reason = an isolated path; destination: no lift; authority: n/a.'
+empty='Lesson-lift: lesson observed = selection; decision: no-lift; reason = ; destination: no lift; authority: n/a.'
+adv_pass "padded single record" "Hansei: qualifying trigger: recurrence.
+  $record"
+adv_pass "fenced duplicate" "$record
+~~~~
+  $empty
+~~~~"
+for text in "$record"$'\n'"  $empty" "  $empty"$'\n'"$record" "reason = unrelated;"$'\n'"$empty"; do
+  printf '%s\n' "$text" > "$tmp/decision.md"
+  rc=0
+  out=$(bash "$scorer" "$tmp/decision.md" --repo-root "$repo_root" 2>&1) || rc=$?
+  if [[ $text == reason* ]]; then reason='empty reason'; else reason='ONE canonical record'; fi
+  [[ $rc == 1 && $out == *"$reason"* ]] || fail "wrong lesson refusal: $rc $out"
+done
 adv_fail "empty no-lift reason" \
 'IMPLEMENTAUDIT_PHASE_VERIFY
 Hansei: qualifying trigger: recurrence.

@@ -81,7 +81,7 @@ check_pass "valid-full-spec fixture" fixtures/phase-validation/valid-full-spec.m
 
 # The shell surface alone cannot establish that ordered steps have verification.
 mkdir "$tmp/no-python"
-for tool in dirname sed cat; do
+for tool in dirname sed cat bash; do
   ln -s "$(command -v "$tool")" "$tmp/no-python/$tool"
 done
 for spec in valid-full-spec negative-multistep-no-per-step-verify; do
@@ -92,6 +92,15 @@ for spec in valid-full-spec negative-multistep-no-per-step-verify; do
     { printf 'unexpected Python-free outcome: %s %s\n' "$rc" "$out" >&2; exit 1; }
 done
 PATH="$tmp/no-python" "$BASH" skills/implementaudit/scripts/validate-phase.sh --explain >/dev/null
+rc=0
+out=$(PATH="$tmp/no-python" "$BASH" skills/implementaudit/scripts/validate-phase.sh \
+  --mutation-authority fixtures/phase-validation/valid-full-spec.md --phase 1 --step 1 \
+  --repo-root "$repo_root" --run-root "$tmp" 2>&1) || rc=$?
+[[ $rc == 2 && $out == *"Python is required"* ]] || { echo "missing runtime misclassified: $out" >&2; exit 1; }
+rc=0
+out=$(bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority \
+  fixtures/phase-validation/valid-full-spec.md --step 2>&1) || rc=$?
+[[ $rc == 2 && $out == *"missing value for --step"* ]] || exit 1
 
 # ------------------------------------------------------------------
 # Unit independence and ceremony proportionality (#83)
@@ -175,6 +184,13 @@ check_pass "local action with numbered description" "$f"
 sed -i 's/bash scripts\/build-release-asset.sh --check/git push origin main/' "$f"
 check_fail_contains "numbered push description still classified" "$f" \
   "irreversible-local cannot authorize external mutation commands"
+for prefix in 'time ' 'time -p -- ' '< input.txt ' 'env -- ' 'env -u CI ' 'command -- '; do
+  sed "s/git push origin main/$prefix git push origin main/" "$f" > "$tmp/prefix.md"
+  check_fail_contains "prefixed push $prefix" "$tmp/prefix.md" \
+    "irreversible-local cannot authorize external mutation commands"
+  sed -i 's/git push origin main/git branch --list release/' "$tmp/prefix.md"
+  check_pass "prefixed branch lookup $prefix" "$tmp/prefix.md"
+done
 sed 's/^## Implementation steps/ ## Implementation steps/' \
   fixtures/phase-validation/negative-multistep-no-per-step-verify.md > "$tmp/indented.md"
 check_fail_contains "indented ordered steps need verification" "$tmp/indented.md" \

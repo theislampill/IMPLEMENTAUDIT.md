@@ -734,6 +734,8 @@ git -C "$observation_repo" status --porcelain > "$tmp/observation-failed.status"
 observation_case clean unverifiable "$observation_repo" claimed_clean
 observation_packet empty '' '' no
 observation_case empty empty "$observation_repo" ''
+observation_packet empty-yes '' '' yes
+observation_case empty-yes empty "$observation_repo" ''
 
 # A missing owned fixture path makes actual Git acquisition fail, without
 # depending on ancestor discovery, an artificial sentinel, or a fake Git tool.

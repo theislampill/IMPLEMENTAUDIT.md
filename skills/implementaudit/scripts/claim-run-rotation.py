@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 126180
-_INITIALIZATION_VALIDATOR_SHA256 = '00a425635d11aaefc7320937c5dd653526822abfd50abaafbaf8351f387f85a4'
+_INITIALIZATION_VALIDATOR_BYTES = 124720
+_INITIALIZATION_VALIDATOR_SHA256 = 'b244bb024dde263f894f75a3c54b9e345ab93fd19087e137d6f785a48e1e95b9'
 
 
 def _initialization_context(controller, run):
@@ -5921,6 +5921,34 @@ class _InitializationInputs:
         self.retained.close()
 
 
+def _live_record_lines(raw):
+    fence = ''
+    for line in raw.decode().splitlines():
+        mark = re.match(r'^\s*(\x60{3,}|~{3,})(.*)$',line)
+        if fence:
+            if mark and mark[1].startswith(fence) and not mark[2].strip():
+                fence = ''
+        elif mark:
+            fence = mark[1]
+        else:
+            yield line
+
+def _current_fields(raw, legacy=False):
+    text = '\n'.join(_live_record_lines(raw))
+    sections = re.findall(r'(?ims)^[ \t]*##[ \t]+Current phase[ \t]*\n(.*?)(?=^[ \t]*##[ \t]|\Z)', text)
+    if not sections and legacy:
+        sections=[text]
+    if len(sections)!=1:
+        raise RotationError('initialization requires one Current phase')
+    fields = [line.strip().split('|') for line in sections[0].splitlines() if line.lstrip().startswith('|')]
+    def value(name):
+        found = [row for row in fields if row[1].strip(' \t\x60') == name]
+        if len(found) != 1 or len(found[0]) != 4 or found[0][-1]:
+            raise RotationError('initialized STATE requires one exact ' + name + ' row')
+        return found[0][2].strip(' \t\x60').strip()
+    return value
+
+
 def _validate_initialized_content(context, population):
     import tempfile
     root = context['run_root']
@@ -5928,26 +5956,7 @@ def _validate_initialized_content(context, population):
         raw = read_regular(root / name, max_bytes=1024 * 1024)
         if not raw.strip() or '\x00' in raw.decode('utf-8', 'strict'):
             raise RotationError('initialized template is blank or malformed: ' + name)
-    def live(name):
-        fence = ''
-        for line in read_regular(root / name).decode().splitlines():
-            mark = re.match(r'^\s*(\x60{3,}|~{3,})(.*)$',line)
-            if fence:
-                if mark and mark[1].startswith(fence) and not mark[2].strip():
-                    fence = ''
-            elif mark:
-                fence = mark[1]
-            else:
-                yield line
-    sections = re.findall(r'(?ims)^[ \t]*##[ \t]+Current phase[ \t]*\n(.*?)(?=^[ \t]*##[ \t]|\Z)', '\n'.join(live('STATE.md')))
-    if len(sections)!=1:
-        raise RotationError('initialization requires one Current phase')
-    state = sections[0]
-    def value(name):
-        found = re.findall(r'^[ \t]*\|[ \t]*' + re.escape(name) + r'[ \t]*\|([^|\n]*)\|[ \t]*$', state, re.M)
-        if len(found) != 1:
-            raise RotationError('initialized STATE requires one exact ' + name + ' row')
-        return found[0].strip().strip('\x60').strip()
+    value = _current_fields(read_regular(root / 'STATE.md'))
     if (value('Run root') != context['run_root_identity'] or
             value('Baseline ref') != _git_text(context['repo'], 'rev-parse', 'HEAD')):
         raise RotationError('initialized STATE does not bind the real run and source baseline')
@@ -5961,7 +5970,7 @@ def _validate_initialized_content(context, population):
         raise RotationError('initialization lacks its actual declared phase specification')
     phase_rows = []
     columns = None
-    for line in live('ROADMAP.md'):
+    for line in _live_record_lines(read_regular(root / 'ROADMAP.md')):
         if not line.startswith('|'):
             columns = None
             continue
@@ -5979,8 +5988,15 @@ def _validate_initialized_content(context, population):
                 raise RotationError('initialized roadmap lacks a real nonterminal initial phase')
     if len(phase_rows) != 1:
         raise RotationError('initialized roadmap must identify exactly one declared initial phase')
-    action = value('Next action')
-    if len(action) < 8 or action.lower() in {'continue', 'pending', 'unknown', 'todo', 'none'}:
+    action = value('Next action').lower()
+    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | {'none','pending','todo','tbd','unknown'}
+    words = re.findall(r'[a-z0-9]+', action)
+    # Recognized placeholders remain unresolved inside paths or with suffixes.
+    # Indexed expressions, parameterized tests and shell variables stay literal.
+    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
+    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
+    if (len(action) < 8 or action == "not applicable" or re.search(template, action)
+            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
         raise RotationError('initialization requires the actual bounded next action')
     # The unchanged structural validator must not mistake a pending controller
     # hint for current authority. Validate an exact safely received content copy,
@@ -7081,6 +7097,8 @@ def resume_legacy_continuity_v1(context, boundary, epoch):
             action = _load_typed_pair_module().awk_next_action(state, epoch, boundary, head, tree)
             if action is None:
                 raise RotationError('legacy resume epoch/next-action evidence is incomplete')
+            if _current_fields(state,legacy=True)('Next action') != action:
+                raise RotationError('legacy receipt differs from live Next action')
             field(action, 'legacy exact next action')
             row = ['implementaudit.continuity-receipt.v2', context['controller'],
                    context['controller_oid'], context['claim_id'], head, tree,

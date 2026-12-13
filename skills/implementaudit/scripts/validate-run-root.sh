@@ -17,8 +17,7 @@ require_python() {
   else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
 }
 
-# Every caller takes its own fresh read. The descriptor checks and byte
-# limits are shared, never a prior observation or authorization.
+# Share read limits, never observations or authority.
 live_record_syntax() {
   cat <<'PY'
 import re,sys
@@ -39,6 +38,21 @@ def live_lines(text):
             fence=m[1]
         else:
             yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
+def check_action(value, key, refuse):
+    value = value.lower()
+    if value.strip(' <>[]') in placeholders:
+        refuse("missing concrete "+key)
+    # Check unresolved templates and bare continuations, not semantics.
+    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
+    words = re.findall(r'[a-z0-9]+', value)
+    # Preserve indexes and shell variables when testing placeholders.
+    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
+    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
+    if (re.search(template, value)
+            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
+        refuse("non-actionable " + key)
+
 def record_rows(lines,title="## Current phase",padding=" \t\x60"):
     active=False
     for line in lines:
@@ -74,8 +88,7 @@ def read_member(path,textual=True,snapshot=None):
             data=handle.read(1_000_001);digest.update(data)
             if copied is not None:copied.write(data)
         else:
-            # A consumed capture is fingerprinted as bytes. Its native owner
-            # decides content applicability; no text encoding or log-size cap.
+            # Fingerprint raw bytes without imposing an encoding or size limit.
             data=None
             while True:
                 chunk=handle.read(65536)
@@ -89,8 +102,7 @@ def read_member(path,textual=True,snapshot=None):
 PY
 }
 
-# Both disposition and DONE consume logical phase rows from the same
-# pinned validator. The standalone continuity transport has no phase helper.
+# Shared DONE/disposition grammar. Standalone transport has no phase helper.
 phase_parser() {
   live_record_syntax
   cat <<'PY'
@@ -615,6 +627,7 @@ try:
             packet_raw=safe_read(packet)[0];text=live_text(packet_raw);data=fields(text)
             if current.get('Status')!='BLOCKED' or current.get('Audit object state')!='open':refuse('handoff requires BLOCKED/open state')
             for key in ('Blocker','Owner/source','Next action','Re-entry condition'):needed(current,key)
+            check_action(current['Next action'], 'Next action', refuse)
             evidence=contained(needed(current,'Handoff evidence'))
             if not safe_read(evidence)[0].strip():refuse('empty handoff evidence')
             if not re.fullmatch(r'[0-9a-f]{64}',data.get('packet_content_hash','')):refuse('handoff requires exact SHA-256 packet content hash')
@@ -1351,9 +1364,7 @@ fi
 }
 [ -d "$run_root" ] || { printf 'validate-run-root: not a directory: %s\n' "$run_root" >&2; exit 2; }
 
-# Claim-owned canonical selection precedes every native STATE/ROADMAP guard.
-# The original legacy parser remains intact; typed projection custody alone
-# cannot discharge an unmapped native semantic guard.
+# Select the pair before native guards. Projection custody alone is insufficient.
 state="$run_root/STATE.md"
 roadmap="$run_root/ROADMAP.md"
 canonical_record_root="$run_root"
@@ -1383,9 +1394,7 @@ case "$selection_rc" in
 esac
 
 
-# Selected-record consistency for the additive yield mode. This is read evidence,
-# not controller/host currentness. Legacy records otherwise have no final pair
-# token, so a stable individual late read would miss earlier structural drift.
+# Recheck initial yield reads for drift, including legacy pairs without a token.
 yield_read_identity() {
   { record_reader; live_record_syntax; cat <<'PYIDENTITY'
 import json
@@ -1446,8 +1455,7 @@ def members(directory,pattern,recursive=False):
     records['members:'+str(directory)+':'+pattern]=[str(p) for p in selected]
     return selected
 def successor_review(path,snapshot=None,*,capture=False):
-    # This read map is qualified only for the exact repository checker below.
-    # Its semantic parser remains the sole owner of row/schema acceptance.
+    # The pinned repository checker owns row semantics.
     references=set();expected={}
     if snapshot is not None and capture:snapshot.mkdir(parents=True,exist_ok=True)
     direct=members(path,'*.md')
@@ -1476,8 +1484,7 @@ def successor_review(path,snapshot=None,*,capture=False):
         read(source,textual=False,snapshot=snapshot/relative if snapshot is not None and capture else None)
         expected[relative.as_posix()]=records[str(source.absolute())][1]
     if snapshot is not None:
-        # Expected members and bytes come from the original safe reads, never
-        # from parsing the private copy. A copied row cannot hide a dependency.
+        # Bind dependencies to original reads, not the snapshot.
         if [p.name for p in members(snapshot,'*.md')]!=[p.name for p in direct]:
             raise ValueError('successor snapshot direct membership differs from source capture')
         info=snapshot.lstat()
@@ -1496,7 +1503,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='e0b9308dd0fb79cb110cdc0ebfeea22c3ea8dca9b7dfc6c385a1972a409b4d0e':
+            if records[str(path.absolute())][1]!='db08e013d575193b773fd19c6416dccfdd146c1fcb681c0ba5256a11cac5c257':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1531,8 +1538,7 @@ try:
         for name in ('PROTOCOL.md','THINKING.md','sidecars.md','tools.md','context.md'):
             read(root/name)
         optional(root/'.claimed');optional(root/'.controller')
-        # The structural owner scans every phase and every direct Markdown
-        # record, but not arbitrary nested evidence or still-producing logs.
+        # Direct records and all phases only. Do not consume nested evidence here.
         for path in members(root/'phases','phase-*.md',recursive=True):read(path)
         record_root=state.parent/'native-records' if state.name=='native-STATE.md' else root
         for path in members(record_root,'*.md'):
@@ -1880,10 +1886,7 @@ if [ -f "$claim" ]; then
   done
 fi
 
-# #87 execution identity is prospective. Legacy roots without a row remain
-# valid. New rows use the sibling-harness vocabulary exactly once; a requested
-# versus actual mismatch is transport, never an independent/bound executor.
-# #86 receives the same canonical identity rows for cold attestations.
+# #86/87 share identity rows. Legacy absence is valid. A mismatch is transport failure.
 if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' "$state"; then
   {
     if ! cold_error="$({ live_record_syntax; cat <<'PY'
@@ -2016,12 +2019,8 @@ PY
   }
 fi
 
-# The repository-side #86 successor/non-verdict parser is mandatory whenever a
-# live record root carries those prospective rows. Direct Markdown files are
-# the record surface; nested installs, frozen repositories, and fixture corpora
-# retain their own custody and must not activate the current root's parser.
-# Installed consumers without the repo checker still fail closed for an actual
-# direct live row instead of silently treating the contract as optional.
+# #86: direct successor rows require the repository checker, even after install.
+# Nested installs, repositories and fixtures have separate custody.
 review_required="$(
   { phase_parser; cat <<'PY'
 required=any(live_review(p.read_text(encoding="utf-8"))
@@ -2133,10 +2132,7 @@ fi
 
 check_background_chains "$run_root" "$live_state"
 
-# R0037's additive record predicate shares the selected canonical pair and the
-# ordinary structural checks above. It neither binds a host session nor grants
-# Stop, currentness, effect, handoff or closure authority. Native callers must
-# establish their authentic binding/currentness through the existing owners.
+# R0037 validates records only. Native owners separately bind host, currentness and effects.
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
   if ! { record_reader; live_record_syntax; cat <<'PY'
 state, root = map(Path, sys.argv[1:])
@@ -2164,7 +2160,6 @@ for cells in record_rows(lines):
         refuse("duplicate Current phase field: " + key)
     fields[key] = value
 
-placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
 def required(key):
     value = fields.get(key, '')
     if value.strip(' <>[]').lower() in placeholders or not value.strip():
@@ -2172,18 +2167,7 @@ def required(key):
     return value
 
 def action(key):
-    value = required(key).lower()
-    # Record concreteness is not a closed English verb grammar or proof of
-    # semantic sufficiency. Reject unresolved templates and bare continuations.
-    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
-    words = re.findall(r'[a-z0-9]+', value)
-    # Recognized placeholders remain unresolved inside paths or with suffixes.
-    # Indexed expressions, parameterized tests and shell variables stay literal.
-    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
-    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
-    if (re.search(template, value)
-            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
-        refuse("non-actionable " + key)
+    check_action(required(key), key, refuse)
 
 status = required('Status')
 if status not in {'open', 'READY_TO_DISPATCH', 'IN_PHASE', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:

@@ -5,6 +5,10 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The lesson owner counts indented live records and binds the decision
+to the reason within that record. An unrelated earlier reason cannot
+resolve a blank decision. See tests/lesson-lift-contract.test.sh.
+
 The direct ledger in `validate-run-root.sh` tracks distinct occurrences
 and repair order separately. A status update cannot erase the last two
 repairs. The required decision follows both the qualifying occurrence
@@ -1458,6 +1462,12 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+The controller must resolve one live action after label and value
+normalization. Decoration cannot hide a competing field or supply an
+action. New legacy receipts must agree with the selected action before
+writing. Retain historical receipt verification. See claim-run-rotation.py
+and tests/continuity-contract.test.sh.
+
 Current fields include indented table rows. A padded duplicate is
 ambiguous. Indented headings and tab separators delimit the active
 section for initialization, lesson receiving, cold review, residual
@@ -1534,6 +1544,11 @@ and tests/turn-disposition-cases.py.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+Test supported wrapper options and input redirections before selecting
+the executable and its verb. A branch argument named release is not an
+action. Check option arity and interpreter availability before evaluating
+the mutation projection. See tests/phase-validation.test.sh.
 
 In validate-phase.sh, a numbered scope must not suppress its command.
 Classify the live command independently of its descriptive fields. A
@@ -2509,6 +2524,12 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Check prior live handoff markers with the same horizontal padding as
+completion. Both evaluators consume the B2n rule, so parity alone cannot
+qualify it. Keep independently specified quoted and fenced controls in
+eval/test_acceptance_siblings.py. The handoff reader reports only claims
+it could actually verify. See tests/handoff-packet-contract.test.sh.
 
 The B2n synthetic control requires exact spelling on the designated
 response and transcript-wide exclusivity. An earlier hit cannot supply

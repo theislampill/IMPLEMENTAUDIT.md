@@ -700,6 +700,11 @@ def main():
              lambda root, record: p06_repaired_proposal(root, record, fresh_round=False),
              contains='last audit round retains gaps or lacks verification', counterfactual=mutant)
         case('owner-handoff-positive', 'AUDITED_HANDOFF', True)
+        for index, value in enumerate(('Run <command>', 'wait for it', 'Inspect src/a[0] with $TOOL')):
+            def substitute(root, packet):
+                replace(root/'STATE.md', 'Owner executor receives checkpoint C1 and revalidates inputs', value)
+            case('r37-action-' + str(index), 'AUDITED_HANDOFF', index == 2, substitute,
+                 contains='' if index == 2 else 'non-actionable Next action', expected_exit=int(index != 2))
         case('crlf-packet-positive', 'AUDITED_HANDOFF', True,
              lambda r,p: p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')) and None)
         case('yield-cannot-downgrade-done', 'NONTERMINAL_YIELD', False,

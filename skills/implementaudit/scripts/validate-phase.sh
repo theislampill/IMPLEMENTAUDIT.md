@@ -41,6 +41,7 @@ if [ "${1:-}" = "--mutation-authority" ]; then
   phase_file="${2:-}"; shift 2 || true
   phase= step= repo_root= run_root=
   while [ "$#" -gt 0 ]; do
+    [ "$#" -ge 2 ] || { printf 'validate-phase: missing value for %s\n' "$1" >&2; exit 2; }
     case "$1" in
       --phase) phase="${2:-}"; shift 2 ;;
       --step) step="${2:-}"; shift 2 ;;
@@ -53,8 +54,8 @@ if [ "${1:-}" = "--mutation-authority" ]; then
     [[ $n =~ ^[0-9]+$ ]] && [ "$n" -gt 0 ] 2>/dev/null || { printf 'validate-phase: mutation authority phase and step must be positive decimals\n' >&2; exit 1; }
   done
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
-  bash "$0" "$phase_file" --observe >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
+  bash "$0" "$phase_file" --observe >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   phase_work="$(mktemp -d)" || exit 1
   trap 'rm -rf "$phase_work"' EXIT
   phase_snapshot="$phase_work/pair"
@@ -376,7 +377,7 @@ def check_commands():
     local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
     def external(command):
         # Bound the heuristic to command words, not descriptions or filenames.
-        lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|()")
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|()<>")
         lexer.whitespace_split = True
         tool = None
         try:
@@ -384,8 +385,14 @@ def check_commands():
                 word = word.lower()
                 if re.fullmatch(r"[;&|()]+", word):
                     tool = None
+                elif word in ("<", ">", ">>", ">&", "<&"):
+                    next(lexer, None)
                 elif tool is None:
-                    if "=" in word or word in ("!", "env", "command", "sudo"):
+                    if word in ("-u", "--unset", "--chdir"):
+                        next(lexer, None)
+                        continue
+                    if ("=" in word or word.startswith("-") or word.isdigit()
+                            or word in ("!", "env", "command", "sudo", "time")):
                         continue
                     tool = os.path.basename(word)
                     if tool in ("publish", "deploy", "release"):
@@ -393,14 +400,17 @@ def check_commands():
                 elif word in ("-c", "--git-dir", "--work-tree") and tool == "git":
                     next(lexer, None)
                 elif not word.startswith("-"):
-                    if tool in ("git", "docker") and word == "push":
+                    if tool in ("git", "docker"):
+                        if word == "push":
+                            return True
+                    elif tool in ("kubectl", "terraform"):
+                        if word == "apply":
+                            return True
+                    elif word in ("publish", "deploy", "release") and tool not in ("echo", "printf", ""):
                         return True
-                    if tool in ("kubectl", "terraform") and word == "apply":
-                        return True
-                    if word in ("publish", "deploy", "release") and tool not in ("echo", "printf"):
-                        return True
-                    if tool == "git":
-                        tool = "git-argument"
+                    elif tool in ("npm", "pnpm", "yarn") and word == "run":
+                        continue
+                    tool = ""
         except ValueError:
             die("unresolved command quoting")
         return False

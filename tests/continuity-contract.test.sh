@@ -287,13 +287,29 @@ initialize_controller_fixture() {
 }
 # Exercise actual activation on fresh disposable claims. A held claim is
 # never repaired and retried. Record the full reference set on each side.
-for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action; do
+for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
+    decorated-first decorated-last decorated-fenced only-decoration unresolved; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
+  if [[ $variant == decorated-* ]]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row='  | `Next action` | conflicting action |'
+    case "$variant" in
+      decorated-first) sed -i "/^| Next action |/i\\$row" "$state_path";;
+      decorated-last) sed -i "/^| Next action |/a\\$row" "$state_path";;
+      decorated-fenced) printf '\n~~~\n%s\n~~~\n' "$row" >> "$state_path";;
+    esac
+    grep -Fxq "$row" "$state_path" || fail "decorated fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [[ $variant == only-decoration || $variant == unresolved ]]; then
+    action='` `        ` `'
+    if [[ $variant == unresolved ]]; then action='Run <command>'; fi
+    sed -i "s/^| Next action |.*/| Next action | $action |/" "$init_repo/$rel/STATE.md"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
     action='        '
     if [ "$variant" = quoted-action ]; then action='inspect the constructed selection evidence'; fi
     sed -i "s/^| Next action |.*/| Next action | \x60$action\x60 |/" "$init_repo/$rel/STATE.md"
@@ -330,7 +346,7 @@ for variant in table notes tab-notes indent-notes conflicting example blank-acti
   rc=0
   result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
   after="$(git -C "$init_repo" show-ref)"
-  if [ "$variant" = example ] || [ "$variant" = quoted-action ]; then
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced ]]; then
     [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
   else
     [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
@@ -412,6 +428,18 @@ if (cd "$resume_repo" && bash "$claim_helper" --resume-controller release-v0333 
 fi
 
 legacy_epoch_e2=e2
+(
+  cp "$successor_root/STATE.md" "$tmp/original-state"
+  sed -i 's/^Current epoch: G0002$/Current epoch: G0003/;s/^| G0002 |/| G0003 |/' "$successor_root/STATE.md"
+  printf '\n~~~~\n| Next action | superseded example only |\n~~~~\n' >> "$successor_root/STATE.md"
+  before=$(git -C "$successor_repo" show-ref)
+  rc=0
+  out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+    --boundary host-reported-compaction --epoch G0003 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"legacy receipt differs from live Next action"* &&
+     $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong legacy action outcome: $rc $out"
+  cp "$tmp/original-state" "$successor_root/STATE.md"
+)
 receipt="$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
   --boundary host-reported-compaction --epoch "$legacy_epoch_e2")" \
   || fail "current successor controller did not produce a continuity receipt"

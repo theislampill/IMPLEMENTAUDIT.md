@@ -52,11 +52,16 @@ fi
 # Count canonical records and exclude only one-off No-lift lines from
 # the trigger scan. A disposition must not trigger its own requirement.
 scan="$(awk '
-  tolower($0)~/^lesson-lift:/ {n++}
-  tolower($0)!~/^no-lift:/ {printf "%s ", $0}
-  END {print ""; print n+0}
+  {line=tolower($0); sub(/^[ \t]+/,"",line)}
+  line~/^lesson-lift:/ {n++; active=1}
+  line~/^(#|$|no-lift:|audit_|implementaudit_)/ {active=0}
+  active {lesson=lesson $0 " "}
+  line!~/^no-lift:/ {printf "%s ", $0}
+  END {print ""; print lesson; print n+0}
 ' <<<"$content")" || fail "record scan failed"
 record_count=${scan##*$'\n'}
+scan=${scan%$'\n'*}
+lesson=${scan##*$'\n'}
 if [ "$record_count" -gt 1 ]; then
   fail "found $record_count Lesson-lift records — one qualifying lesson produces exactly ONE canonical record"
 fi
@@ -70,11 +75,14 @@ if mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand'; then
   fail "no-lift reason 'easy/cheap to redo by hand' is insufficient — record a substantive reason"
 fi
 # Only an in-record no-lift decision requires a reason.
-if mentions 'Lesson-lift:.*decision: *no-lift'; then
-  reason_val="$(printf '%s' "$flat" | { grep -ioE 'reason *= *[^;]*' || true; } | head -n1 | sed -E 's/^[Rr]eason *= *//; s/^ +//; s/ +$//')"
-  if [[ ! $reason_val =~ [[:alnum:]] ]]; then
-    fail "no-lift decision with an empty reason — rejecting a lift requires a recorded reason"
-  fi
+if flat="$lesson" mentions 'decision:[[:space:]]*no-lift'; then
+  awk -F';' '{
+    for(i=1;i<=NF;i++) if(tolower($i)~/^[ \t]*reason[ \t]*=/) {
+      sub(/^[^=]*=/,"",$i)
+      if(++n>1 || $i!~/[[:alnum:]]/) exit 1
+    }
+    if(!n) exit 1
+  }' <<<"$lesson" || fail "no-lift decision with an empty reason or competing reasons"
 fi
 
 # Repeated host/tool failures reuse the existing transport-infrastructure

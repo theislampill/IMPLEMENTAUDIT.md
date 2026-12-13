@@ -43,7 +43,7 @@
           },
           {
             "kind": "absent",
-            "pattern": "^AUDIT_HANDOFF\\b"
+            "pattern": "^[ \\t]*(?:AUDIT|ANDON)_HANDOFF\\b"
           }
         ]
       }

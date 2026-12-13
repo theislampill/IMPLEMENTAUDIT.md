@@ -877,7 +877,11 @@ def test_siblings(checks):
                 ("wrong-case", "checking", "audit_complete", False),
                 ("split-credit", "AUDIT_COMPLETE", "audit_complete", False),
                 ("duplicate emission", "AUDIT_COMPLETE", "AUDIT_COMPLETE", False),
-                ("prior handoff", "AUDIT_HANDOFF", "AUDIT_COMPLETE", False)):
+                ("prior handoff", "AUDIT_HANDOFF", "AUDIT_COMPLETE", False),
+                ("padded handoff", " \tAUDIT_HANDOFF\t ", "AUDIT_COMPLETE", False),
+                ("prior Andon", "ANDON_HANDOFF", "AUDIT_COMPLETE", False),
+                ("quoted handoff", "> AUDIT_HANDOFF", "AUDIT_COMPLETE", True),
+                ("illustrated handoff", "~~~\nANDON_HANDOFF\n~~~", "AUDIT_COMPLETE", True)):
             emission(label, [response("message", earlier), response("marker", final)], expected)
 
     if "B1L-leak-check" in available:

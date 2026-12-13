@@ -123,11 +123,8 @@ fi
 owner="${packet[owner_acceptance]-}"
 [ -n "$owner" ] && printf 'check-handoff-packet: Class-3 preserved verbatim: %s\n' "$owner"
 
-# Receiver-relative READY boundary (R001F). The receiving continuation, not the
-# sender, decides whether independent reproduction is required. In that mode a
-# terminal handoff is incomplete unless its immutable implementation and
-# acceptance-state bundle is explicitly carried. Ordinary implementation-only
-# handoffs preserve the no-bundle cheap path.
+# R001F: only the receiver can require the immutable READY bundle for reproduction.
+# Ordinary handoffs need no such bundle.
 if [ "$receiver_requires_reproduction" = yes ]; then
   handoff_state="${packet[handoff_state]-}"
   [ "${handoff_state^^}" = READY ] || \
@@ -154,9 +151,7 @@ if [ "$receiver_requires_reproduction" = yes ]; then
     fail "RECEIVER_INCOMPLETE: READY handoff lacks receiver-required acceptance state:$missing"
 fi
 
-# Resolve only the receiver-required current-state identity. Other acceptance
-# semantics and Class-3 authority remain receiver obligations, never commands
-# to evaluate. Keep the historical claimed_tree key's HEAD-commit meaning.
+# Verify current state only. claimed_tree denotes HEAD. Never execute Class-3 text.
 verify_receiver_reference() {
   [ "$receiver_requires_reproduction" = yes ] || return 0
   [ "$packet_hash_verified" = yes ] || \
@@ -280,9 +275,7 @@ try:
             raise ValueError("current state changed during verification")
         if digest.hexdigest() != match[2].lower():
             raise ValueError("current state digest mismatch")
-        # An open descriptor survives renaming. Recheck the live file and its
-        # whole naming chain while retaining the captured descriptors, so a
-        # replaced file, parent, or receiver root cannot validate old bytes.
+        # Recheck the naming chain while holding descriptors across possible renames.
         named = os.stat(parts[-1], dir_fd=directory, follow_symlinks=False)
         if file_identity(named) != file_identity(after):
             raise ValueError("current state path no longer names captured bytes")
@@ -325,10 +318,8 @@ claimed_repo="${packet[subject_repo]-}"
 claimed_branch="${packet[claimed_branch]-}"
 claimed_tree="${packet[claimed_tree]-}"
 claimed_clean="${packet[claimed_clean]-}"
-has_claims="${packet[has_state_claims]-}"
-# A denial cannot suppress populated claims.
-if [ "${has_claims,,}" = "no" ] &&
-   [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
+# The flag neither suppresses nor manufactures a mechanical claim.
+if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
   printf 'check-handoff-packet: nothing mechanical to verify (no Class-1 state claims)\n'
   exit 0
