@@ -14,6 +14,29 @@ elif command -v python3 >/dev/null 2>&1; then py=(python3)
 elif command -v py >/dev/null 2>&1; then py=(py -3)
 fi
 
+# Keep blank boundaries so an example cannot attach authority to a prior Step.
+phase_python() {
+  { cat <<'PY'
+import re,sys
+from pathlib import Path
+def live_lines(text):
+    fence=""
+    for line in text.splitlines():
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                fence=""
+        elif m:
+            fence=m[1]
+        else:
+            yield line
+            continue
+        yield ""
+PY
+    cat
+  } | "${py[@]}" -B - "$@"
+}
+
 if [ "${1:-}" = "--mutation-authority" ]; then
   phase_file="${2:-}"; shift 2 || true
   phase= step= repo_root= run_root=
@@ -26,9 +49,9 @@ if [ "${1:-}" = "--mutation-authority" ]; then
       *) printf 'usage: validate-phase.sh --mutation-authority <phase-file> --step <N> --repo-root <repo-root> --run-root <run-root>\n' >&2; exit 2 ;;
     esac
   done
-  case "$phase" in ''|*[!0-9]*) printf 'validate-phase: mutation authority phase must be a positive decimal\n' >&2; exit 1;; esac
-  case "$step" in ''|*[!0-9]*) printf 'validate-phase: mutation authority step must be a positive decimal\n' >&2; exit 1;; esac
-  [ "$phase" -gt 0 ] 2>/dev/null && [ "$step" -gt 0 ] 2>/dev/null || { printf 'validate-phase: mutation authority phase and step must be positive decimals\n' >&2; exit 1; }
+  for n in "$phase" "$step"; do
+    [[ $n =~ ^[0-9]+$ ]] && [ "$n" -gt 0 ] 2>/dev/null || { printf 'validate-phase: mutation authority phase and step must be positive decimals\n' >&2; exit 1; }
+  done
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
   bash "$0" "$phase_file" >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
@@ -44,14 +67,13 @@ if [ "${1:-}" = "--mutation-authority" ]; then
     3) roadmap_input="$run_root/ROADMAP.md" ;;
     *) printf 'validate-phase: canonical pair selection refused; root fallback is forbidden\n' >&2; exit 1 ;;
   esac
-  PYTHONDONTWRITEBYTECODE=1 "${py[@]}" -B - "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" >"$phase_work/authority.json" <<'PY'
-import hashlib,json,os,re,stat,sys
-from pathlib import Path
+  PYTHONDONTWRITEBYTECODE=1 phase_python "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" >"$phase_work/authority.json" <<'PY'
+import hashlib,json,os,stat
 phase_file,phase_text,step_text,repo_text,run_text,roadmap_input=sys.argv[1:]; phase_no=int(phase_text); step=int(step_text)
 def die(s): print('validate-phase: mutation authority '+s,file=sys.stderr); raise SystemExit(1)
 if any(part in ('.','..') for part in Path(phase_file).parts):
  die('phase path must be canonical without dot components')
-repo=Path(os.path.abspath(repo_text)); run=Path(os.path.abspath(run_text)); phase=Path(os.path.abspath(phase_file))
+repo,run,phase=(Path(os.path.abspath(x)) for x in (repo_text,run_text,phase_file))
 try: run_rel=run.relative_to(repo).as_posix()
 except ValueError: die('run root is outside supplied repository')
 if phase != run/'phases'/f'phase-{phase_no}.md': die('phase path does not equal the run-root phase path')
@@ -60,7 +82,7 @@ for p in (phase, phase.parent, run):
   if stat.S_ISLNK(os.lstat(p).st_mode): die(f'custody path is a symlink: {p}')
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
-text=phase.read_text(encoding='utf-8')
+text="\n".join(live_lines(phase.read_text(encoding='utf-8')))
 def one(name):
  rows=re.findall(rf'(?m)^{re.escape(name)}:\s*(\S.*)$',text)
  if len(rows)!=1: die(f'expected exactly one {name}: field')
@@ -75,31 +97,23 @@ ids=[x.split('=',1)[1] for x in claim if x.startswith('claim_id=')]
 if len(ids)!=1 or not re.fullmatch(r'[0-9a-f]{32}',ids[0]): die('claim metadata lacks one v2 claim_id')
 roadmap=Path(roadmap_input)
 count=0
-def live_lines(text):
-    fence=""
-    for line in text.splitlines():
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
-        if fence:
-            if m and m[1].startswith(fence) and not m[2].strip():
-                fence=""
-        elif m:
-            fence=m[1]
-        else:
-            yield line
 lines=list(live_lines(roadmap.read_text(encoding="utf-8"))) if roadmap.is_file() else []
 # Retain the isolated headerless number/objective pair.
 active=len(lines)==1 and bool(re.fullmatch(r"\|\s*\d+\s*\|[^|]+\|",lines[0]))
 for line in lines:
- cells=[c.strip() for c in line.split("|")[1:-1]]
+ cells=[c.strip(" \t\x60").lower() for c in line.split("|")[1:-1]]
  if not line.startswith("|"):active=False
- elif cells[:1]==["Phase"] or cells[:2]==["#","Phase"]:active=True
- elif active and cells[:1]==[str(phase_no)]:count+=1
+ elif not active:active=cells[:1]==["phase"] or cells[:2]==["#","phase"]
+ elif cells[:1]==[str(phase_no)]:count+=1
 if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
- return isinstance(x,str) and bool(x) and not x.endswith('/') and not x.startswith('/') and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
-sm=re.search(r'(?ms)^##\s+Scope boundaries\b(.*?)(?=^##\s+|^---\s*$|\Z)',text)
-if not sm: die('Scope boundaries section is missing')
-rows=re.findall(r'(?m)^Mutation scope:\s*(\{[^\r\n]*\})\s*$',sm.group(1))
+ return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
+def section(name):
+ blocks=re.findall(r'(?ms)^##[ \t]+'+name+r'\b(.*?)(?=^##\s+|^---\s*$|\Z)',text)
+ if len(blocks)!=1:die('expected one '+name+' section')
+ return blocks[0]
+sm=section('Scope boundaries')
+rows=re.findall(r'(?m)^Mutation scope:\s*(\{[^\r\n]*\})\s*$',sm)
 if len(rows)!=1: die('expected exactly one Mutation scope line')
 def unique_pairs(pairs):
  d={}
@@ -107,25 +121,29 @@ def unique_pairs(pairs):
   if k in d: raise ValueError('duplicate JSON key')
   d[k]=v
  return d
-try: scope=json.loads(rows[0],object_pairs_hook=unique_pairs)
-except (json.JSONDecodeError,ValueError): die('Mutation scope is not unique-key JSON')
+def parse(name,rows):
+ try:return json.loads(rows[0],object_pairs_hook=unique_pairs)
+ except ValueError:die(name+' is not unique-key JSON')
+scope=parse('Mutation scope',rows)
 if list(scope)!=['in','out'] or not all(isinstance(scope.get(k),list) for k in ('in','out')): die('Mutation scope keys must be exactly in, out')
 for k in ('in','out'):
- if not all(pathok(x) for x in scope[k]) or len(scope[k])!=len(set(scope[k])) or scope[k]!=sorted(scope[k],key=lambda x:x.encode()): die(f'Mutation scope {k} paths must be unique sorted literals')
+ if not all(pathok(x) for x in scope[k]) or scope[k]!=sorted(set(scope[k]),key=str.encode): die(f'Mutation scope {k} paths must be unique sorted literals')
+text=section('Implementation steps')
 steps=re.findall(r'(?m)^- Step\s+([1-9][0-9]*):',text)
 if len(steps)!=len(set(steps)): die('Step numbers are not unique')
 rows=re.findall(rf'(?m)^- Step\s+{step}:.*\n  mutation-authority:\s*(\{{[^\r\n]*\}})\s*$',text)
 if len(rows)!=1: die('requested Step must carry exactly one immediate mutation-authority line')
-try: auth=json.loads(rows[0],object_pairs_hook=unique_pairs)
-except (json.JSONDecodeError,ValueError): die('mutation-authority is not unique-key JSON')
+auth=parse('mutation-authority',rows)
 if list(auth)!=['operation','source','destination']: die('mutation-authority keys/order must be operation, source, destination')
 op,source,dest=auth['operation'],auth['source'],auth['destination']
 if op not in {'replace','patch','delete','move'} or not pathok(source): die('invalid operation or source')
 if (op=='move' and (not pathok(dest) or dest==source)) or (op!='move' and dest is not None): die('invalid destination')
-if source not in scope['in'] or source in scope['out'] or (dest is not None and (dest not in scope['in'] or dest in scope['out'])): die('authority paths are outside Mutation scope')
-binding={'schema':'implementaudit.phase-mutation-authority-binding.v1','claim_id':ids[0],'run_root':run_rel,'phase':phase_no,'step':step,'owner_source':owner,'baseline_ref':baseline,'operation':op,'source':source,'destination':dest,'mutation_scope':scope}
-digest=hashlib.sha256(json.dumps(binding,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
-print(json.dumps({'schema':'implementaudit.phase-mutation-authority.v1','phase':phase_no,'step':step,'run_root':run_rel,'operation':op,'source':source,'destination':dest,'mutation_scope':scope,'authority_binding_sha256':digest},separators=(',',':'),ensure_ascii=False))
+if any(x not in scope['in'] or x in scope['out'] for x in (source,dest) if x is not None): die('authority paths are outside Mutation scope')
+receipt={'phase':phase_no,'step':step,'run_root':run_rel,**auth,'mutation_scope':scope}
+binding={'schema':'implementaudit.phase-mutation-authority-binding.v1','claim_id':ids[0],'owner_source':owner,'baseline_ref':baseline,**receipt}
+def encode(data,sort=False):return json.dumps(data,separators=(',',':'),ensure_ascii=False,sort_keys=sort)
+digest=hashlib.sha256(encode(binding,True).encode()).hexdigest()
+sys.stdout.write(encode({'schema':'implementaudit.phase-mutation-authority.v1',**receipt,'authority_binding_sha256':digest})+'\n')
 PY
   authority_rc=$?
   [ "$authority_rc" -eq 0 ] || exit "$authority_rc"
@@ -190,31 +208,11 @@ err() {
   errors=$((errors + 1))
 }
 
-# Inspect required literal anchors in one read, even on a shell-only host.
-content=$'\n'"$(<"$phase_file")" || fail "cannot read phase"
-for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
-              AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do
-  [[ $content == *"$marker"* ]] || err "missing marker: $marker"
-done
-shopt -s nocasematch
-for field in "Run root" "Baseline ref" Owner/source Task Type "Depends on phases"; do
-  [[ $content == *$'\n'"$field:"* ]] || err "missing field: $field:"
-done
-for section in Work "Current state excerpts" "Acceptance criteria" \
-               "Mandatory commands" "Evidence required" "Maintenance notes"; do
-  [[ $content =~ $'\n## '[^$'\n']*"$section" ]] || err "missing section: ## $section"
-done
-[[ $content == *$'\n## Rollback'* ]] || err "missing section: ## Rollback / defer path"
-[[ $content == *"Markdown fallback:"* ]] || err "missing literal field: Markdown fallback:"
-shopt -u nocasematch
-unset content
-
 if [ "${#py[@]}" -gt 0 ]; then
-  "${py[@]}" - "$phase_file" <<'PY' || err "phase content validation failed"
-import os, re, shlex, sys
-from pathlib import Path
+  content=$'\n'"$(phase_python "$phase_file" <<'PY'
+import os,shlex
 
-text = Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")))
 
 def die(message):
     sys.stderr.write("validate-phase: " + message + "\n")
@@ -409,7 +407,7 @@ def check_commands():
 
     for group, label, legacy in ((tagged, "tagged", "spec"), (covered, "coverage-tagged", "coverage bank")):
         if not group:
-            print(f"validate-phase: WARNING legacy {legacy} - new commands require property, scope and coverage", file=sys.stderr)
+            sys.stderr.write(f"validate-phase: WARNING legacy {legacy} - new commands require property, scope and coverage\n")
         elif len(group) != len(items):
             die(f"## Mandatory commands mixes {label} and untagged items")
 
@@ -716,7 +714,7 @@ for section, placeholders in (
 ):
     if not any(item and not re.search(PLACEHOLDERS + placeholders, item, re.I)
                for item in section_items(section, continuation=False)):
-        print(f"validate-phase: ## {section} needs at least one non-placeholder list item", file=sys.stderr)
+        sys.stderr.write(f"validate-phase: ## {section} needs at least one non-placeholder list item\n")
         failed = True
 for check in (check_units, check_commands, check_steps):
     try:
@@ -724,10 +722,29 @@ for check in (check_units, check_commands, check_steps):
     except SystemExit as exc:
         if exc.code:
             failed = True
+sys.stdout.buffer.write(text.encode())
 sys.exit(failed)
 PY
-
+  )" || err "phase content validation failed"
+else
+  content=$'\n'"$(<"$phase_file")" || fail "cannot read phase"
 fi
+
+for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
+              AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do
+  [[ $content == *"$marker"* ]] || err "missing marker: $marker"
+done
+shopt -s nocasematch
+for field in "Run root" "Baseline ref" Owner/source Task Type "Depends on phases"; do
+  [[ $content == *$'\n'"$field:"* ]] || err "missing field: $field:"
+done
+for section in Work "Current state excerpts" "Acceptance criteria" \
+               "Mandatory commands" "Evidence required" "Maintenance notes"; do
+  [[ $content =~ $'\n## '[^$'\n']*"$section" ]] || err "missing section: ## $section"
+done
+[[ $content == *$'\n## Rollback'* ]] || err "missing section: ## Rollback / defer path"
+[[ $content == *"Markdown fallback:"* ]] || err "missing literal field: Markdown fallback:"
+shopt -u nocasematch
 
 # ---------------------------------------------------------------------------
 # Final verdict
@@ -737,20 +754,22 @@ if (( errors > 0 )); then
   exit 1
 fi
 
-budget="$(sed -nE 's/^Scarce resource budget:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\1/p' "$phase_file")"
-if [ -n "$budget" ] && [ "$budget" != "none" ]; then
+phase_values() {
+  sed -nE "s/^$1:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\\1/p" <<<"$content" | sed '/^$/d'
+}
+budget="$(phase_values 'Scarce resource budget')" || exit 1
+if [[ -n $budget && $budget != none ]]; then
   phase_field() {
-    local name="$1" values
-    values="$(sed -nE "s/^${name}:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\\1/p" "$phase_file")"
-    [ "$(printf '%s\n' "$values" | sed '/^$/d' | wc -l)" -eq 1 ] || fail "non-none budget requires one ${name}"
-    values="$(printf '%s\n' "$values" | sed '/^$/d')"
-    [ "$values" != "none" ] || fail "non-none scarce budget requires ${name}"
-    printf '%s\n' "$values"
+    local value
+    value="$(phase_values "$1")" || exit 1
+    [[ -n $value && $value != *$'\n'* ]] || fail "non-none budget requires one $1"
+    [[ $value != none ]] || fail "non-none scarce budget requires $1"
+    printf '%s\n' "$value"
   }
-  rehearsal="$(phase_field 'Rehearsal receipt')"
-  launch="$(phase_field 'Rehearsal launch')"
-  producer_stub="$(phase_field 'Rehearsal producer stub')"
-  for field in 'Rehearsal command hash' 'Rehearsal terminal artifact' 'Rehearsal environment keys'; do phase_field "$field" >/dev/null; done
+  rehearsal="$(phase_field 'Rehearsal receipt')" || exit 1
+  launch="$(phase_field 'Rehearsal launch')" || exit 1
+  producer_stub="$(phase_field 'Rehearsal producer stub')" || exit 1
+  for field in 'command hash' 'terminal artifact' 'environment keys'; do phase_field "Rehearsal $field" >/dev/null; done
   IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="$producer_stub" \
     "$script_dir/check-authorization-binding.sh" --phase "$phase_file" --rehearsal "$rehearsal" --launch "$launch" ||
     fail "rehearsal failed; repair manually and re-run"

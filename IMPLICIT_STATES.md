@@ -1500,6 +1500,13 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+The ordinary declaration, mutation projection, portable dependency scan
+and DONE capture check must agree on live records. Illustrative scope
+or ordered steps cannot authorize a mutation. A fenced command cannot
+satisfy the live bank. Match concrete criterion labels and evidence,
+and select status and deferral decisions inside DONE. A blocked handoff
+requires the live blocked status independently of the packet.
+
 The decision table needs a Phase header. The scope-creep register can
 carry the same numbers without declaring phases. Legacy single-row mutation
 input remains distinct. Portable completion needs live, ordered markers,
@@ -2429,6 +2436,11 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Yield discovery and final readback must agree on the live phase and
+cold attestation dependencies. A missing illustrative file cannot veto
+yield. A missing live report still refuses. Preserve the initial and final
+physical observations. See tests/turn-disposition-cases.py.
 
 Review examples retain their fence character and opening width until
 closed. Live and illustrative evidence use the same rules at discovery,

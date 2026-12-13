@@ -21,6 +21,13 @@ require_python() {
 # limits are shared, never a prior observation or authorization.
 live_record_syntax() {
   cat <<'PY'
+import re,sys
+from pathlib import Path, PurePosixPath
+cold_row = re.compile(
+    r"^cold-review: disposition: (PASS|GAP-REVISE|BLOCKED|OWNER DECISION) "
+    r"\| attestation: ([A-Za-z0-9._/-]+) "
+    r"\| base_sha: ([0-9a-f]{40}) \| head_sha: ([0-9a-f]{40})$"
+)
 def live_lines(text):
     fence=""
     for line in text.splitlines():
@@ -32,6 +39,14 @@ def live_lines(text):
             fence=m[1]
         else:
             yield line
+def record_rows(lines,title="## Current phase",padding=" \t\x60"):
+    active=False
+    for line in lines:
+        if line.startswith("## "):
+            active=line==title
+        elif active and line.startswith("|"):
+            yield [cell.strip(padding) for cell in line.split("|")[1:-1]]
+
 PY
 }
 record_reader() {
@@ -79,9 +94,7 @@ PY
 phase_parser() {
   live_record_syntax
   cat <<'PY'
-import os,re,shlex,sys
-
-from pathlib import Path
+import os,shlex
 
 def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
     header=None
@@ -104,10 +117,14 @@ def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=
 def phase_rows(text):
     return table_rows("\n".join(live_lines(text)),phases=True)
 
-def phase_status(text):
+def done_block(text):
     parts=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",text)
-    values=re.findall(r"(?m)^Status:[ \t]*(.*)$",parts[-1]) if len(parts)>1 else []
-    if len(parts)>2 or len(values)>1:
+    if len(parts)>2:raise ValueError("ambiguous phase status")
+    return re.split(r"(?m)^#+\s|^---\s*$",parts[-1])[0] if len(parts)>1 else ""
+
+def phase_status(text):
+    values=re.findall(r"(?m)^Status:[ \t]*(.*)$",done_block(text))
+    if len(values)>1:
         raise ValueError("ambiguous phase status")
     return values[0].strip().lower() if values else ""
 
@@ -159,18 +176,15 @@ def phase_captures(source,root,seen=None):
                 raise ValueError("expected output line requires capture and literal")
             if capture:
                 local=capture.removeprefix("<run-root>/")
-                target=os.path.join(root,local)
-                if capture.startswith("$") and not match:
-                    target=None  # legacy unresolved variable
-                elif capture.startswith(root.as_posix()+"/"):
-                    target=capture
-                elif not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")):
-                    repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
-                    if sep and ".IMPLEMENTAUDIT/" in capture:
-                        target=os.path.abspath(os.path.join(repo,capture))
-                        if not Path(target).is_relative_to(Path(repo)/".IMPLEMENTAUDIT"):
-                            raise ValueError("foreign repository capture")
+                base=root
+                repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
+                if sep and not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")) and ".IMPLEMENTAUDIT/" in capture:
+                    base=Path(repo)
+                target=None if capture.startswith("$") and not match else os.path.join(base,local)
                 key=os.path.normcase(os.path.abspath(target or capture))
+                if target and not Path(key).is_relative_to(root):
+                    if base==root or not Path(key).is_relative_to(base/".IMPLEMENTAUDIT"):
+                        raise ValueError("unsupported external read dependency: foreign repository capture")
                 if key in seen:
                     raise ValueError("duplicate capture")
                 seen.add(key)
@@ -187,8 +201,7 @@ if [ "${1:-}" = "--turn-disposition" ]; then
   shift
   require_python "disposition records"
   { record_reader; phase_parser; cat <<'PYDISPOSITION'
-import argparse,concurrent.futures,hashlib,json,os,re,shutil,signal,stat,subprocess,sys,tempfile,threading,time
-from pathlib import Path
+import argparse,concurrent.futures,json,shutil,signal,subprocess,tempfile,threading,time
 
 def refuse(message):
     raise ValueError(message)
@@ -438,10 +451,20 @@ try:
             try:review_owner_before=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))
             if ahead and review_first!=[review_owner_before]:refuse('unsupported repository review owner changed during disposition validation')
+        def live_phase(phase):
+            return "\n".join(live_lines(safe_read(phase)[0].decode()))
+        def checked_phase(number):
+            phase=contained('phases/phase-'+number+'.md')
+            phase_text=live_phase(phase)
+            ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
+            if set(ids)!={number}:refuse("phase identity differs")
+            if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',phase_text)):refuse('unsupported active rehearsal dependency')
+            run(['bash',str(owner/'validate-phase.sh'),str(phase)])
+            return phase_text
         for phase in (root/'phases').rglob('phase-*.md'):
             # Check dependencies here; their owner decides DONE captures.
             contained(phase)
-            phase_text=safe_read(phase)[0].decode('utf-8')
+            phase_text=live_phase(phase)
             for raw,target,_ in phase_captures(phase_text,root):
                 contained(target or raw,optional=True)
         if args.disposition!='NONTERMINAL_YIELD':
@@ -514,18 +537,12 @@ try:
                 if not re.fullmatch(r'[1-9][0-9]*',number):refuse('unsupported phase identity')
                 if number in numbers:refuse("duplicate terminal phase")
                 numbers[number]=row.get("Status","").lower()
-                phase=contained('phases/phase-'+number+'.md');phase_text=safe_read(phase)[0].decode('utf-8')
-                phase_text="\n".join(live_lines(phase_text))
-                ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
-                if set(ids)!={number}:refuse("phase identity differs")
-                if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
-                run(['bash',str(owner/'validate-phase.sh'),str(phase)])
+                phase_text=checked_phase(number)
                 status=numbers[number]
                 completed={"done","changed","verified","pass","complete","completed","closed"}
                 local=phase_status(phase_text)
                 if status=="deferred" and local==status:
-                    tail=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",phase_text)[-1]
-                    decision=fields(re.split(r"(?m)^#+\s",tail)[0]).get("Owner decision")
+                    decision=fields(done_block(phase_text)).get("Owner decision")
                     if not filled(decision):refuse("deferred phase lacks owner decision")
                 elif status not in completed or local not in completed:
                     refuse("nonterminal declared phase or mismatched disposition")
@@ -538,11 +555,11 @@ try:
                     if len(criteria)!=2:refuse("missing or duplicate acceptance criteria")
                     section=re.split(r"(?m)^## |^---$",criteria[1])[0]
                     items=re.findall(r"(?m)^\s*-\s+(.+)$",section)
-                    verdicts=re.findall(r"(?im)^\s*-\s*\[([^]]+)\][ \t]*(.*)$",results)
+                    verdicts=re.findall(r"(?im)^[ \t]*-[ \t]*\[([^]\n]+)\](?!\()[ \t]*(.*)$",results)
                     if not items or len(items)!=len(verdicts):refuse("phase has unverified required criterion")
                     for item,(verdict,detail) in zip(items,verdicts):
                         label=re.sub(r"^\[[xX]\]\s*","",item).strip()+":"
-                        if item.startswith("[ ]") or verdict.lower()!="pass" or not detail.startswith(label) or not filled(detail[len(label):].strip()):
+                        if item.startswith("[ ]") or verdict.lower()!="pass" or not filled(label[:-1]) or not detail.startswith(label) or not filled(detail[len(label):].strip()):
                             refuse("phase has unverified required criterion")
             cursor=current.get("Phase","")
             last=max(numbers,key=int)
@@ -589,10 +606,7 @@ try:
                 if data.get('Handoff trigger') not in {'owner-decision','unsafe-scope','missing-authorization','external-dependency','irreproducibility','missing-tool-or-access','no-bounded-countermeasure'}:refuse('not an existing Andon handoff condition')
                 if not re.fullmatch(r'[1-9][0-9]*',data.get('Phase','')) or data.get('Phase')!=current.get('Phase'):refuse('Andon handoff phase mismatch')
                 if data['Remaining blocker']!=current['Blocker'] or data['Next owner action']!=current['Next action']:refuse('Andon handoff record differs from current blocker/action')
-                phase=contained('phases/phase-'+data['Phase']+'.md')
-                if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
-                run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                if not re.search(r'IMPLEMENTAUDIT_PHASE_DONE[\s\S]*^Status:\s*blocked\b',safe_read(phase)[0].decode(),re.M):refuse('Andon handoff lacks blocked phase evidence')
+                if not re.match(r"blocked\b",phase_status(checked_phase(data["Phase"]))):refuse('Andon handoff lacks blocked phase evidence')
                 if not any(row['phase']==data['Phase'] and row['outcome']=='blocked (handoff condition)'
                            and row['rerun evidence']==current['Handoff evidence'] for row in current_andon_rows(state)):
                     refuse('Andon handoff lacks exact blocked log/evidence')
@@ -1243,7 +1257,7 @@ for phase in sorted((root/"phases").rglob("phase-*.md")):
                 if "\0" in value:raise ValueError("invalid phase evidence")
                 sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-  } | "${reader_py[@]}" - "$run_root" "$roadmap" "$mode" > "$validation_snapshots/captures" ||
+  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" > "$validation_snapshots/captures" ||
     { err "invalid phase evidence"; return; }
   while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
         IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
@@ -1319,10 +1333,9 @@ reader="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/read-canonical-pair.py"
 validation_snapshots="$(mktemp -d)" || exit 1
 trap 'wait 2>/dev/null; rm -rf "$validation_snapshots"' EXIT
 require_python "canonical selection"
-reader_py=("${python_cmd[@]}" -B)
 canonical_selection() {
   local selected_root="$1" output="$2"
-  PYTHONDONTWRITEBYTECODE=1 "${reader_py[@]}" "$reader" --run-root "$selected_root" --output "$output" --native-guards
+  PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" -B "$reader" --run-root "$selected_root" --output "$output" --native-guards
 }
 mkdir "$validation_snapshots/pair" || exit 1
 canonical_selection "$run_root" "$validation_snapshots/pair"
@@ -1345,9 +1358,7 @@ esac
 # token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
   { record_reader; live_record_syntax; cat <<'PYIDENTITY'
-import hashlib,json,os,re,stat,sys
-from contextlib import nullcontext
-from pathlib import Path,PurePosixPath
+import json
 state,roadmap,root=map(Path,sys.argv[1:4])
 operation=sys.argv[4:]
 records={}
@@ -1497,14 +1508,17 @@ try:
         for path in members(record_root,'*.md'):
             read(path)
         # Match the late Current phase parser, including backtick normalization.
-        lines=text.splitlines()
-        if lines.count('## Current phase')==1:
-            for line in lines[lines.index('## Current phase')+1:]:
-                if line.startswith('## '):break
-                if line.startswith('|'):
-                    cells=[cell.strip(' \t`') for cell in line.split('|')[1:-1]]
-                    if len(cells)==2 and cells[0]=='Phase' and re.fullmatch(r'[1-9][0-9]*',cells[1]):
-                        read(root/'phases'/('phase-'+cells[1]+'.md'))
+        lines=list(live_lines(text))
+        for line in lines:
+            match=cold_row.fullmatch(line)
+            if match:
+                rel=PurePosixPath(match[2])
+                if rel.is_absolute() or ".." in rel.parts:raise ValueError("unsafe cold-review attestation")
+                path=record_root/rel
+                if str(path.absolute()) not in records:read(path,textual=False)
+        for cells in record_rows(lines):
+            if len(cells)==2 and cells[0]=='Phase' and re.fullmatch(r'[1-9][0-9]*',cells[1]):
+                read(root/'phases'/('phase-'+cells[1]+'.md'))
         if (root/'.claimed').is_file():
             siblings=sorted(str(p) for p in root.parent.iterdir()
                             if not p.name.startswith('.') and p.is_dir() and p!=root)
@@ -1518,7 +1532,7 @@ except (OSError,ValueError) as exc:
     sys.stderr.write('validate-run-root: yield read-set unavailable: '+str(exc)+'\n')
     raise SystemExit(1)
 PYIDENTITY
-  } | "${reader_py[@]}" - "$state" "$roadmap" "$run_root" "$@"
+  } | "${python_cmd[@]}" -B - "$state" "$roadmap" "$run_root" "$@"
 }
 yield_initial_identity=""
 yield_dependency_modes=(); yield_dependency_paths=(); yield_dependency_identities=(); yield_dependency_snapshots=()
@@ -1642,11 +1656,9 @@ if [ -f "$state" ]; then
   if [ "$selection_rc" -eq 3 ] && [ ! -e "$claim" ] && [ ! -L "$claim" ]; then legacy=1; fi
   if ! readiness_error="$(
     { live_record_syntax; cat <<'PY'
-import re,sys
-from pathlib import Path
 sys.stdout.buffer.write("\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8"))).encode())
 PY
-    } | "${reader_py[@]}" - "$state" | awk -F'|' -v legacy="$legacy" -v mode="$mode" '
+    } | "${python_cmd[@]}" -B - "$state" > "$validation_snapshots/live" && awk -F'|' -v legacy="$legacy" -v mode="$mode" '
     function trim(value) {
       sub(/^[[:space:]]+/, "", value)
       sub(/[[:space:]]+$/, "", value)
@@ -1742,7 +1754,7 @@ PY
           break
         }
     }
-  ')"; then
+  ' "$validation_snapshots/live")"; then
     err "could not read STATE.md Current phase and Andon records"
   elif [ -n "$readiness_error" ]; then
     err "$readiness_error"
@@ -1825,23 +1837,11 @@ fi
 # #86 receives the same canonical identity rows for cold attestations.
 if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' "$state"; then
   {
-    if [ "$nonterminal_yield" = yes ]; then
-      while IFS= read -r attestation; do
-        yield_track_dependency --capture "$canonical_record_root/$attestation" || err "yield read-set cold-review capture failed"
-      done < <(sed -nE 's/^cold-review:.*\| attestation: ([A-Za-z0-9._/-]+) \|.*/\1/p' "$state")
-    fi
-    cold_error=""
     if ! cold_error="$({ live_record_syntax; cat <<'PY'
-import pathlib
-import re
 import subprocess
-import sys
-
-repository_run = pathlib.Path(sys.argv[1]).resolve()
-root = pathlib.Path(sys.argv[3]).resolve()
-state = pathlib.Path(sys.argv[2])
-lines = list(live_lines(state.read_text(encoding="utf-8")))
-
+repository_run,state,root=map(Path,sys.argv[1:])
+root=root.resolve()
+lines=list(live_lines(state.read_text(encoding="utf-8")))
 
 def die(message):
     print(message)
@@ -1851,20 +1851,13 @@ def die(message):
 identity_re = re.compile(
     r"model-identity: requested_model: ([^|\s][^|]*) \| actual_model: ([^|\s][^|]*) \| "
     r"evidence: (self-report|host-event:[^|\s][^|]*) \| claims: (bound|IDENTITY_UNBOUND)")
-transport = []
-in_log = False
-for line in lines:
-    if line.startswith("## "):
-        in_log = line == "## Andon log"
-    if in_log and line.startswith("|"):
-        cells = [c.strip() for c in line.split("|")]
-        if len(cells) >= 9 and cells[4] == "transport-infrastructure":
-            transport.append((cells[7], cells[5]))
+transport = [(row[-2],row[-4]) for row in record_rows(lines,"## Andon log",None)
+             if len(row) in (7,8) and row[-5]=="transport-infrastructure"]
+def matching(rows, label):
+    return [line for line in rows if re.match(r'^\s*'+label+r'\s*:',line,re.I)]
 
 identities = []
-for line in lines:
-    if not re.match(r"^\s*model-identity\s*:", line, re.I):
-        continue
+for line in matching(lines,"model-identity"):
     parsed = identity_re.fullmatch(line)
     if not parsed:
         die("STATE.md model-identity row must use exact requested_model / actual_model / evidence / claims grammar")
@@ -1883,19 +1876,10 @@ for line in lines:
             die("STATE.md model substitution evidence must bind the transport-infrastructure Andon evidence cell")
     identities.append((requested, actual, claims))
 
-def matching(rows, label):
-    pattern = re.compile(r"^\s*" + label + r"\s*:", re.I)
-    return [line for line in rows if pattern.match(line)]
-
 exact = matching(lines, "cold-review")
 if any(not line.startswith("cold-review:") for line in exact):
     die("STATE.md cold-review rows must use exact lowercase column-zero grammar")
 
-row_re = re.compile(
-    r"^cold-review: disposition: (PASS|GAP-REVISE|BLOCKED|OWNER DECISION) "
-    r"\| attestation: ([A-Za-z0-9._/-]+) "
-    r"\| base_sha: ([0-9a-f]{40}) \| head_sha: ([0-9a-f]{40})$"
-)
 keys = (
     "reviewer_identity", "requested_model", "actual_model",
     "authoring_context_reuse", "other_reviewer_output_seen",
@@ -1903,18 +1887,16 @@ keys = (
 )
 
 for line in exact:
-    match = row_re.fullmatch(line)
+    match = cold_row.fullmatch(line)
     if not match:
         die("STATE.md cold-review row must use exact disposition and attestation grammar")
     disposition, rel, declared_base, declared_head = match.groups()
-    pure = pathlib.PurePosixPath(rel)
+    pure = PurePosixPath(rel)
     if pure.is_absolute() or ".." in pure.parts or "." in pure.parts or ":" in rel or "\\" in rel:
         die("cold-review attestation path must be safe and run-root-relative")
-    artifact_path = root / pathlib.Path(*pure.parts)
+    artifact_path = root / pure
     artifact = artifact_path.resolve()
-    try:
-        artifact.relative_to(root)
-    except ValueError:
+    if not artifact.is_relative_to(root):
         die("cold-review attestation escapes the run root")
     if not artifact_path.is_file() or artifact_path.is_symlink():
         die("cold-review attestation must resolve to a regular non-symlink file")
@@ -1965,16 +1947,8 @@ for line in exact:
                 die("cold-review artifact contains a contradictory disposition")
 
     def git(*args):
-        return subprocess.run(
-            ["git", "-C", str(repository_run), *args],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=False,
-        )
-
-    repo = git("rev-parse", "--show-toplevel")
-    if repo.returncode != 0:
+        return subprocess.run(["git","-C",str(repository_run),*args],capture_output=True,text=True)
+    if git("rev-parse","--show-toplevel").returncode:
         die("cold-review identity requires a containing Git repository")
     for key, sha in (("base_sha", declared_base), ("head_sha", declared_head)):
         resolved = git("cat-file", "-t", sha)
@@ -2001,10 +1975,11 @@ fi
 # direct live row instead of silently treating the contract as optional.
 review_required="$(
   { phase_parser; cat <<'PY'
-print(int(any(live_review(p.read_text(encoding="utf-8"))
-              for p in Path(sys.argv[1]).glob("*.md") if p.is_file() and not p.is_symlink())))
+required=any(live_review(p.read_text(encoding="utf-8"))
+             for p in Path(sys.argv[1]).glob("*.md") if p.is_file() and not p.is_symlink())
+sys.stdout.write("1" if required else "0")
 PY
-  } | "${reader_py[@]}" - "$canonical_record_root"
+  } | "${python_cmd[@]}" -B - "$canonical_record_root"
 )" || err "cannot receive direct review records"
 if [ "$review_required" = 1 ]; then
   validator_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." 2>/dev/null && pwd || true)"
@@ -2057,10 +2032,10 @@ if [ -f "$state" ]; then
     }
     /^Current epoch: / {epoch=substr($0,16);epochs++}
     /^## / {
-      active=($0~/^## Context epochs and instruction applicability/)
-      residual=($0~/^## Occurrence resolution and residuals/)
-      if (tolower($0)~/^## context epochs and instruction applicability/) required=1
-      if (tolower($0)~/^## occurrence resolution and residuals/) check_resolution=1
+      active=tolower($0)~/^## context epochs and instruction applicability/
+      residual=tolower($0)~/^## occurrence resolution and residuals/
+      if (active) required=1
+      if (residual) check_resolution=1
       next
     }
     residual && /^Occurrence resolution:/ {
@@ -2104,7 +2079,7 @@ if [ -f "$state" ]; then
         bad("epoch row(s) with invalid boundary provenance",e)
       }
       if (failed) exit 1
-    }' "$state" || err "state evidence validation failed"
+    }' "$validation_snapshots/live" || err "state evidence validation failed"
 fi
 
 check_background_chains "$run_root" "$state"
@@ -2115,12 +2090,6 @@ check_background_chains "$run_root" "$state"
 # establish their authentic binding/currentness through the existing owners.
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
   if ! { record_reader; live_record_syntax; cat <<'PY'
-import os
-from pathlib import Path
-import re
-import stat
-import sys
-
 state, root = map(Path, sys.argv[1:])
 
 def refuse(reason):
@@ -2128,20 +2097,15 @@ def refuse(reason):
 
 def read_regular(path):
     try:
-        return read_member(path)[0].decode("utf-8").splitlines()
+        return live_lines(read_member(path)[0].decode("utf-8"))
     except (OSError, ValueError) as exc:
         refuse("unreadable record: " + str(exc))
 
-lines = list(live_lines("\n".join(read_regular(state))))
+lines = list(read_regular(state))
 if lines.count('## Current phase') != 1:
     refuse("exactly one Current phase section is required")
 fields = {}
-for line in lines[lines.index('## Current phase') + 1:]:
-    if line.startswith('## '):
-        break
-    if not line.startswith('|'):
-        continue
-    cells = [cell.strip(' \t`') for cell in line.split('|')[1:-1]]
+for cells in record_rows(lines):
     if len(cells) != 2:
         refuse("malformed Current phase row")
     key, value = cells
@@ -2193,7 +2157,7 @@ if re.fullmatch(r'[1-9][0-9]*', phase):
                  if (match := re.match(r'^(?:Phase:\s*|# Phase\s+)([1-9][0-9]*)(?:\s|$)', line))}
     if phase_ids != {phase}:
         refuse("current phase specification identity differs")
-elif status not in {'open', 'READY_TO_DISPATCH', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
+elif status == 'IN_PHASE':
     refuse("active phase must identify its specification")
 
 if status == 'IN_PHASE':
@@ -2242,14 +2206,7 @@ elif status == 'INTERRUPTED':
     source = required('Stop source')
     point = required('Interruption point')
     log_id = required('Interruption log')
-    in_log, matching = False, []
-    for line in lines:
-        if line.startswith('## '):
-            in_log = line == '## Andon log'
-        elif in_log and line.startswith('|'):
-            cells = [cell.strip() for cell in line.split('|')[1:-1]]
-            if cells and cells[0] == log_id:
-                matching.append(cells)
+    matching = [row for row in record_rows(lines,"## Andon log",None) if row and row[0]==log_id]
     def exact_phrase(value, text):
         return re.search(r'(?<![A-Za-z0-9_.:@+/-])' + re.escape(value)
                          + r'(?![A-Za-z0-9_.:@+/-])', text) is not None
@@ -2265,7 +2222,7 @@ else:
 
 sys.stdout.write('validate-run-root: nonterminal yield record ok (source-only; host enforcement unavailable)\n')
 PY
-  } | "${reader_py[@]}" - "$state" "$run_root"; then
+  } | "${python_cmd[@]}" -B - "$state" "$run_root"; then
     err "nonterminal-yield predicate failed"
   fi
 fi
@@ -2279,7 +2236,7 @@ fi
 
 if [ "$err_count" -eq 0 ]; then
   for i in "${!canonical_roots[@]}"; do
-    PYTHONDONTWRITEBYTECODE=1 "${reader_py[@]}" "$reader" --run-root "${canonical_roots[$i]}" \
+    PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" -B "$reader" --run-root "${canonical_roots[$i]}" \
       --output "${canonical_snapshots[$i]}" --native-guards --verify-current \
       || err "canonical inputs changed before native validation completed"
   done

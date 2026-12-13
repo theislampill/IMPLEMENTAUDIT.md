@@ -26,6 +26,37 @@ bash skills/implementaudit/scripts/validate-phase.sh fixtures/run-root-example/p
 bash skills/implementaudit/scripts/validate-phase.sh fixtures/phase-design/dmadv-greenfield-phase.md >/dev/null
 bash skills/implementaudit/scripts/validate-phase.sh --explain >/dev/null
 
+# Live STATE selection, both Andon layouts and foreign DONE captures.
+"${py_cmd[@]}" - <<'PY'
+from pathlib import Path
+import shutil,tempfile,subprocess
+with tempfile.TemporaryDirectory() as tmp:
+ for name,expected in [('base',0),('heading',0),('bad-id',1),('bad-case',1),('example',0),('legacy',0),('occ',0),('foreign',1),('traversal',1)]:
+  root=Path(tmp)/name
+  shutil.copytree('fixtures/run-root-example',root)
+  f=root/'STATE.md'
+  t=f.read_text()
+  if name=='heading':t+='\n## Occurrence Resolution and Residuals\nOccurrence resolution: resolved\n'
+  if name.startswith('bad'):
+   t+='\nCurrent epoch: e1\n## '+('Context epochs and instruction applicability' if name=='bad-id' else 'Context Epochs and Instruction Applicability')+'\n| i1 | source | invalid | a | b | c | active | d |\n'
+  if name=='example':t+='\n~~~\n## Occurrence resolution and residuals\nOccurrence resolution: example\n~~~\n'
+  if name in ('legacy','occ'):
+   h=t.index('## Andon log');e=t.index('\n## ',h+1)
+   t=t[:h]+'## Andon log\n\n| # | '+('Occ | ' if name=='occ' else '')+'Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n| 1 | '+('o1 | ' if name=='occ' else '')+'1 | transport-infrastructure | model substitution: first -> second | record | self-report | resolved |\n'+t[e:]+'\nmodel-identity: requested_model: first | actual_model: second | evidence: self-report | claims: IDENTITY_UNBOUND\n'
+  f.write_bytes(t.replace('\n','\r\n').encode() if name=='heading' else t.encode())
+  if name in ('foreign','traversal'):
+   external=Path(tmp)/'other.log'
+   external.write_text('other\n')
+   cap=str(external) if name=='foreign' else '../other.log'
+   (root/'phases/phase-1.md').write_text(f'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- true > {cap} 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: {cap}; expected: exit 0\nIMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n')
+  p=subprocess.run(['bash','skills/implementaudit/scripts/validate-run-root.sh',root],capture_output=True,text=True)
+  reason={'bad-id':'invalid kind/status token','bad-case':'invalid kind/status token',
+          'traversal':'foreign repository capture','foreign':'foreign repository capture'}.get(name,'')
+  if p.returncode!=expected or reason not in p.stderr:
+   raise SystemExit(f"{name}: unexpected exit {p.returncode} {p.stderr}")
+
+PY
+
 # 1. A run root built from the shipped templates must pass.
 mkdir -p "$tmp/good/phases"
 cp skills/implementaudit/templates/STATE.md "$tmp/good/STATE.md"

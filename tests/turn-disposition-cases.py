@@ -475,6 +475,50 @@ def main():
             final_capture, contains='unsupported external read dependency', expected_exit=3)
         case('yield-future-capture-is-not-required', 'NONTERMINAL_YIELD', True,
             lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n', '## Mandatory commands\n- `true`; capture: evidence/not-produced-yet.log; expected: exit 0\n'))
+        def command_example(root,record):
+            phase=root/'phases/phase-1.md'
+            s=phase.read_text()
+            old=next(line for line in s.splitlines() if line.startswith('- grep'))
+            cmd='- echo verified > evidence/check.log 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: evidence/check.log; expected: output line verified'
+            if root.name in ('example','fenced'):
+                cmd=('' if root.name=='fenced' else old+'\n')+'~~~\n'+cmd+'\n~~~'
+            phase.write_text(s.replace(old,cmd))
+            if root.name in ('present','wrong-line'):
+                (root/'evidence/check.log').write_text('verified\n' if root.name=='present' else 'not verified\n')
+        for name,reason in [('present',''),('absent','declared capture unavailable: evidence/check.log'),
+                            ('wrong-line','lacks its expected output line'),('example',''),
+                            ('fenced','Mandatory commands needs at least one')]:
+            case(name,'TERMINAL_CLOSURE',not reason,command_example,contains=reason,expected_exit=int(bool(reason)))
+        def live_case(root,record):
+            if root.name.startswith('cold'):
+                row='cold-review: disposition: PASS | attestation: absent-example.md | base_sha: '+head+' | head_sha: '+head
+                with (root/'STATE.md').open('a') as out:
+                    out.write('\n'+('~~~\n'+row+'\n~~~' if root.name=='coldExample' else row)+'\n')
+                return
+            path=root/'phases/phase-1.md'
+            s=path.read_text()
+            if root.name=='phase-example':
+                replace(root/'STATE.md','## Current phase\n','## Current phase\n~~~~\n| Phase | 999 |\n~~~~\n')
+                return
+            if root.name=='link':
+                s=s.replace('AGENTS_UPDATE_DECISION','- [Log](evidence/check.log)\nAGENTS_UPDATE_DECISION')
+            elif root.name=='other-status':
+                s=s.replace('Status: done','Status: done\n## Other\nStatus: open')
+            elif root.name=='status':
+                s=s.replace('Status: done','## Other\nStatus: done')
+            else:
+                label='{{CRITERION_2}}' if root.name=='placeholder' else 'additional observation'
+                s=s.replace("reads 'Hello'\n","reads 'Hello'\n- "+label+'\n').replace('constructed greeting fixture first-line check','constructed greeting fixture first-line check\n- [pass] '+label+': constructed second check')
+            path.write_text(s)
+        for name,reason in [('status','mismatched disposition'),('other-status',''),('link',''),
+                            ('placeholder','unverified required criterion'),('label',''),
+                            ('coldExample',''),('coldLive','absent-example.md'),('phase-example','')]:
+            mode='NONTERMINAL_YIELD' if name.startswith('cold') or name=='phase-example' else 'TERMINAL_CLOSURE'
+            case(name,mode,not reason,live_case,contains=reason,expected_exit=int(bool(reason)))
+        def fenced_blocker(root,packet):
+            andon(root,packet)
+            replace(root/'phases/phase-1.md','Status: blocked','Status: open\n~~~\nStatus: blocked\n~~~')
+        case('andon-fenced-only','AUDITED_HANDOFF',False,fenced_blocker,contains='Andon handoff lacks blocked phase evidence',expected_exit=1)
         case('yield-positive', 'NONTERMINAL_YIELD', True)
         case('closure-positive', 'TERMINAL_CLOSURE', True)
 

@@ -494,6 +494,32 @@ fi
 
 authority_saved="$tmp/authority-saved.md"
 cp "$authority_phase" "$authority_saved"
+{
+  cat "$authority_saved"
+  printf '\n~~~\n'
+  cat "$authority_saved"
+  printf '\n~~~\n'
+} > "$authority_phase"
+bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/with-example"
+cmp "$authority_out" "$tmp/with-example"
+for region in '/^Mutation scope:/p' '/^- Step 1:/,/^  mutation-authority:/p'; do
+  sed -n "$region" "$authority_saved" > "$tmp/region"
+  test -s "$tmp/region"
+  "${py_cmd[@]}" - "$authority_saved" "$tmp/region" "$authority_phase" <<'PY'
+from pathlib import Path
+import sys
+source, region, dest = map(Path,sys.argv[1:])
+part = region.read_text()
+dest.write_text(source.read_text().replace(part,'~~~\n'+part+'~~~\n'))
+PY
+  if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null 2>&1; then
+    printf 'phase-validation.test: illustrative authority accepted %s\n' "$region" >&2
+    fail=$((fail + 1))
+  else
+    pass=$((pass + 1))
+  fi
+done
+cp "$authority_saved" "$authority_phase"
 sed -i 's|"src/routes/settings.ts"],"out"|"tests/settings.test.ts"],"out"|' "$authority_phase"
 if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null 2>&1; then
   printf 'phase-validation.test: out-of-scope mutation authority must fail\n' >&2
