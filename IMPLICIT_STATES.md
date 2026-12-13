@@ -1564,6 +1564,17 @@ including under a literal path or supported wrapper. An option continuation
 belongs to its bullet and a numeric comparison requires complete operands.
 See EV-041 and the paired declaration and disposition controls.
 
+Field extent owns the boundary decision. Rank a canonical separator only
+outside a whole quoted capture value. Refuse it when the superseded region
+already states `property`, `coverage` or `capture`. A saved status needs an
+ordinary scalar. Names Bash maintains or protects lose the value and `IFS`
+splits its own bare expansion. An interpreter is a display only with a fixed
+script path, and `awk` or `sed` only as `-f FILE`. Until `--` or a literal assignment, an `env` operand that
+begins with an expansion may be an option. Enforced in the generator and
+its phase and run-root projections. The interpreter, wrapper and special
+name vocabularies are finite. Other programs need separate inspection.
+See the boundary, carrier, display and env rows in tests/phase-validation.test.sh.
+
 A descriptor before tee requires a real word boundary. An escaped blank
 belongs to the prior word and cannot separate its argument from an IO
 number. Use the verified join position for producer selection. Compare
@@ -2881,6 +2892,10 @@ Classify the bound operand before taking that exemption. A quoted or escaped
 literal dollar still requires an observed file. Field delimiters inside a
 whole quoted capture value belong to the name. See the run-root-validation
 missing, blank and present literal-file controls.
+The exemption exists with or without a coverage field, and only for a word
+that a live output redirect or `tee` opens as its file. An argument, input
+or descriptor duplication keeps the literal lookup. A repository-relative
+spelling names only the selected run. A sibling run is a foreign read.
 See the operand and operator crosses in tests/phase-validation.test.sh and
 the two-file DONE contrast in tests/run-root-validation.test.sh.
 

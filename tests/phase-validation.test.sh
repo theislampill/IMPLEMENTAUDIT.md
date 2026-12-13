@@ -1097,6 +1097,53 @@ for cls in ('reversible-local','irreversible-external'):
                       '- '+cmd+tag,not reason))
         if reason:
             reasons[key] = reason
+# Field extent decides the boundary. Status scalars, display programs and
+# env operands are judged by role. Labels are independent of the reader.
+for cls in ('reversible-local','irreversible-external'):
+    out = ' > evidence/build.log 2>&1'
+    piped = 'check 2>&1 | tee evidence/build.log'
+    pre = 'set -o pipefail; '+piped+' | '
+    one = 'full capture permits one verification producer'
+    authority = 'preserve producer exit authority'
+    display = 'full capture requires simple downstream'
+    producer = 'full capture requires a verification producer'
+    local = cls == 'reversible-local'
+    rows = []
+    for path in ('evidence/a \u2014 scope: b', 'evidence/a \u2014 scope: x \u2014 claim: y', "evidence/owner's \u2014 scope: b"):
+        named = full.replace('capture: evidence/build.log', 'capture: "'+path+'"')
+        for outer in (' \u2014 ', ' - ', '; '):
+            rows.append(('check > "'+path+'" 2>&1', outer+named[3:], ''))
+            rows.append(('check > evidence/build.log 2>&1', outer+named[3:], 'full capture requires real operators'))
+    hidden = "property: structural; scope: app; coverage: full; capture: 'evidence/x \u2014 scope: y'; expected: exit 0"
+    rows += [('check'+out+' && git push origin main', '; '+hidden, external if local else one),
+             ('check'+out, ' - omission: a && git push origin main; '+hidden, boundary),
+             ('check'+out, ' - property: structural; scope: app; coverage: full; capture: evidence/build.log \u2014 expected: exit 0', boundary),
+             ('check'+out, ' - property: structural; scope: app \u2014 coverage: full; capture: evidence/build.log; expected: exit 0', boundary),
+             ('check'+out, '; coverage: full; capture: evidence/build.log \u2014 property: structural; scope: app; expected: exit 0', boundary),
+             ('check'+out+' - omission: none', full, ''),
+             ('echo a - scope: x'+out, full, '')]
+    for name,bare,quoted in [('rc',True,True),('STATUS',True,True),('EXIT_CODE',True,True),('IFS',False,True),
+                             ('HISTCMD',False,False),('LINENO',False,False),('SECONDS',False,False),('RANDOM',False,False),
+                             ('UID',False,False),('BASH_SUBSHELL',False,False),('BASH_ARGV0',False,False),('_',False,False)]:
+        for form,ok in (('$'+name,bare),('${'+name+'}',bare),('"$'+name+'"',quoted),('"${'+name+'}"',quoted)):
+            rows.append((piped+'; '+name+'=${PIPESTATUS[0]}; exit '+form, full, '' if ok else authority))
+    rows.append((piped+'; rc=${PIPESTATUS[0]}; exit "$status"', full, authority))
+    for stage,ok in [('python3 scripts/filter.py --strict',True),('/usr/bin/python3.12 scripts/filter.py',True),('perl scripts/filter.pl',True),
+                     ('pythonize -c x',True),('grep -c verified',True),('sed -f scripts/trim.sed',True),('awk -f scripts/columns.awk',True),
+                     ("sed -n '1,5p'",False),("awk '{print $1}'",False),('gawk -f scripts/columns.awk -v n=1',False),("sed -f scripts/trim.sed -e 1p",False),
+                     ("python3 -c 'print(1)'",False),("/usr/bin/python3.12 -c 'print(1)'",False),('python3',False),('python3 -',False),
+                     ('python3 -m json.tool',False),('python3 "$script"',False),("perl -ne 'print'",False),("ruby -e 'puts 1'",False),
+                     ('node -e "process.stdin.pipe(process.stdout)"',False),("command python3 -c 'print(1)'",False),("env PY=1 php -r 'echo 1;'",False)]:
+        rows.append((pre+stage, full, '' if ok else display))
+    for operands,ok in [('"${k}=v"',False),('"$k"=v',False),('-i "${k}=v"',False),('-u X "${k}=v"',False),('"${a}CI=1"',False),
+                        ('CI=1 "${k}=v"',True),('-- "${k}=v"',True),('-i -- "${k}=v"',True),('"A${k}=v"',True),('-u X "CI=${v}"',True)]:
+        rows.append(('env '+operands+' check'+out, full, '' if ok else external if local else producer))
+    for index,(cmd,tag,reason) in enumerate(rows):
+        key = f'extent-{cls}-{index}'
+        cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                      '- '+cmd+tag,not reason))
+        if reason:
+            reasons[key] = reason
 for index,marker in enumerate(('-', '- ', '-\t')):
     for mode,row,reason in [('valid',marker+'\n  check'+direct+full,''),
                             ('empty','- check'+direct+full+'\n'+marker,'mandatory declaration needs a command'),

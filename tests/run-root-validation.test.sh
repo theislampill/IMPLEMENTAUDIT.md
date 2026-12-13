@@ -489,6 +489,17 @@ sed -i 's@../repo-relative/@../OTHER/@g' "$spec"
 if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
    [[ $output != *"foreign repository capture"* ]]; then exit 1; fi
 sed -i 's@../OTHER/@../repo-relative/@g' "$spec"
+# A repository-relative spelling names only the selected run.
+mkdir -p "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/other/evidence"
+printf 'producer exit 0\n' > "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/other/evidence/mandatory.log"
+sed -i 's@runs/example/evidence@runs/other/evidence@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign run capture"* ]]; then
+  printf 'run-root-validation.test: sibling run capture must fail as a foreign read\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's@runs/other/evidence@runs/example/evidence@g' "$spec"
+bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
 if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
   printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2
@@ -518,6 +529,39 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   printf 'verified\n' > "$root/$path"
   bash "$helper" "$root"
 )
+
+# The historical exemption follows the recorder role, with or without a
+# coverage field. An argument, input or descriptor copy stays literal.
+(
+  root="$tmp/historical-role"
+  path='$EVIDENCE_ROOT/legacy.log'
+  mkdir -p "$root"
+  cp -r "$tmp/good/." "$root/"
+  spec="$root/phases/phase-1.md"
+  row() {
+    printf '%s\n' IMPLEMENTAUDIT_PHASE_START '## Mandatory commands' \
+      "- $1 — property: structural; scope: fixture; capture: $path; expected: exit 0" \
+      IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_DONE 'Status: done' > "$spec"
+  }
+  for command in "check > $path 2>&1" "check >> $path 2>&1" "check &> $path" \
+                 "set -o pipefail; check 2>&1 | tee -a \"$path\""; do
+    row "$command"
+    bash "$helper" "$root" >/dev/null || { printf 'historical recorder refused: %s\n' "$command" >&2; exit 1; }
+  done
+  for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check; do
+    row "$command"
+    if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
+  done
+  mkdir -p "$root/"'$EVIDENCE_ROOT'
+  printf 'verified\n' > "$root/$path"
+  for command in "check $path" "check < $path" check; do
+    row "$command"
+    bash "$helper" "$root" >/dev/null || { printf 'literal file refused: %s\n' "$command" >&2; exit 1; }
+  done
+) || {
+  printf 'run-root-validation.test: historical recorder role must decide the unresolved exemption\n' >&2
+  exit 1
+}
 
 mkdir -p "$tmp/open-capture-missing"
 cp -r "$tmp/good/." "$tmp/open-capture-missing/"

@@ -233,6 +233,10 @@ substitutions, shell backtick substitutions, ANSI-C `$'...'` quoting, and
 comment-hidden quotes or boundaries fail closed. Canonical em-dash boundaries
 take precedence over earlier ASCII dashes, and metadata tails must contain only
 supported tag declarations without shell operators or nested metadata dashes.
+Decide field extent before ranking separators. Tag-like text inside a whole
+quoted capture value is that path's data and never moves the boundary. A
+later canonical boundary cannot replace an earlier region that already
+states `property`, `coverage` or `capture`; such a row is ambiguous.
 An em dash within a literal such as `Ready—done` remains data. A new
 section ends any previous command continuation. Only actual top-level
 capture operators can support a full-capture declaration. Quotes, escapes
@@ -303,6 +307,11 @@ path ending in `/tee` can name the first recorder. A display is a simple
 named filter without redirection, inline code, negation or a second
 recorder. Resolve explicit paths and the enumerated wrappers before
 deciding its role. Confirm the real program and any side effects separately.
+Program text belongs in a file. A language interpreter is a display only
+when its first argument is a fixed script path. `awk` and `sed` qualify only
+as `-f FILE`. Code options, inline programs, module or stdin programs and an
+expanded script name cannot establish one. Use `head`, `tail`, `grep` or a
+named script. Other launchers are named programs to inspect separately.
 
 A marker alone may introduce a command on the next indented line.
 It starts a separate record even when trailing blanks are absent. An
@@ -313,21 +322,32 @@ and tag-like path text remain literal until that boundary.
 
 Resolve `env` operands by the utility's `name=value` rule after decoding,
 including names with punctuation. Keep shell assignment prefixes distinct.
+Until `--` or a first literal assignment, an operand that begins with an
+expansion may still become an option, so it cannot bind the producer.
 Bare group prefixes cannot establish a simple producer or display. Count
 every recognized file writer, including timing `-o` or `--output` options
 and producer-side `tee` file arguments. A full declaration permits only
 the designated recording, even when a second destination differs.
 Timing format operands are data. Use an ordinary mutable scalar such as
 `rc` for a saved exit status. Automatically updated shell variables such
-as `PIPESTATUS` cannot serve as that scalar. Runtime variable attributes,
-shell setup and the actual exit record still need independent inspection.
+as `PIPESTATUS` cannot serve as that scalar. Neither can a name Bash
+maintains, protects or treats specially, such as `HISTCMD`, `LINENO`,
+`SECONDS`, `RANDOM`, `UID` or `BASH_SUBSHELL`. `IFS` keeps a value but splits
+its own bare expansion, so only its quoted expansion carries status.
+Runtime variable attributes, shell setup and the actual exit record still
+need independent inspection.
 A single-quoted or escaped dollar in the recorder operand names a literal
 file. Only an actual expansion can invoke historical variable compatibility.
 
 DONE checks full declarations against the same operand and stream rules
 before relying on a recording. An unresolved historical variable path
 without a required output line may be retained as an unresolved reference
-only. It supplies no observed file or new-phase capture proof.
+only. It supplies no observed file or new-phase capture proof. With or
+without a coverage field, this applies only when a live output redirect or
+`tee` names that exact word as its file. An argument, an input or a
+descriptor duplication keeps the literal lookup. A repository-relative
+`.IMPLEMENTAUDIT/` spelling may name only the selected run. A sibling run
+or another repository is an unsupported external read dependency.
 
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 

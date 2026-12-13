@@ -647,7 +647,19 @@ def main():
             source = phase.read_text()
             row = next(line for line in source.splitlines() if line.startswith('- echo verified'))
             second = row.replace('verified', 'different').replace('check.log','other.log')
+            named = '"evidence/a \u2014 scope: b"'
+            piped = 'echo verified 2>&1 | tee evidence/check.log'
             rows = {
+                'ascii-name': row.replace(' \u2014 ',' - ').replace('evidence/check.log', named),
+                'stale-name': row.replace(' \u2014 ',' - ').replace('capture: evidence/check.log', 'capture: '+named),
+                'superseded': row.replace(' \u2014 ',' - ').replace('; expected:',' \u2014 expected:'),
+                'special-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; HISTCMD=${PIPESTATUS[0]}; exit "$HISTCMD"'),
+                'split-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; IFS=${PIPESTATUS[0]}; exit $IFS'),
+                'saved-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; rc=${PIPESTATUS[0]}; exit "$rc"'),
+                'inline-display': row.replace('echo verified > evidence/check.log 2>&1', 'set -o pipefail; '+piped+" | python3 -c 'print(1)'"),
+                'script-display': row.replace('echo verified > evidence/check.log 2>&1', 'set -o pipefail; '+piped+' | python3 scripts/filter.py'),
+                'dynamic-env': row.replace('echo verified','env "${k}=v" echo verified'),
+                'literal-env': row.replace('echo verified','env CI=1 "${k}=v" echo verified'),
                 'marker-only': row.replace('- echo', '- \n  echo'),
                 'empty-marker': row+'\n-\t',
                 'compound': row.replace('echo verified','{ echo verified'),
@@ -679,6 +691,8 @@ def main():
             phase.write_text(source.replace(row, rows))
             (root/'evidence/check.log').write_text(expected+'\n')
             (root/'evidence/other.log').write_text('different\n')
+            if variant in ('ascii-name', 'stale-name'):
+                (root/'evidence/a \u2014 scope: b').write_text(expected+'\n', encoding='utf-8')
             if variant == 'punctuated':
                 (root/'evidence/check.log').write_text('stale\n')
                 (root/"evidence/check.log'").write_text(expected+'\n')
@@ -704,7 +718,13 @@ def main():
                 ('marker-only','verified',''),('empty-marker','verified','mandatory declaration needs a command'),
                 ('compound','verified','full capture requires a verification producer'),
                 ('timing-format','verified',''),('timing-write','verified','full capture forbids a competing writer'),
-                ('producer-write','verified','full capture forbids a competing writer'))):
+                ('producer-write','verified','full capture forbids a competing writer'),
+                ('ascii-name','verified',''),('stale-name','verified','full capture requires real operators'),
+                ('superseded','verified','ambiguous command metadata boundary'),
+                ('special-status','verified','preserve producer exit authority'),
+                ('split-status','verified','preserve producer exit authority'),('saved-status','verified',''),
+                ('inline-display','verified','full capture requires simple downstream'),('script-display','verified',''),
+                ('dynamic-env','verified','full capture requires a verification producer'),('literal-env','verified',''))):
             case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
                  lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))
         def live_case(root,record):

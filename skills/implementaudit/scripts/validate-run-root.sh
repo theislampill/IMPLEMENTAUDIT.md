@@ -126,7 +126,9 @@ _COMMAND_TAIL_TEMPLATE_ENUMS = {
     "coverage": "{{full|partial}}",
     "acceptance": "{{free-text|non-textual}}",
 }
+_QUOTED_CAPTURE = re.compile(r"\s*capture:\s*(['\"\x60]).*?\1\s*(?=;|$)", re.I)
 _BOUNDARY_ERROR = "ambiguous command metadata boundary"
+_EVIDENCE_TAG = re.compile(r"(?:property|coverage|capture)\s*[:=]", re.I)
 _QUOTE_ERROR = "unresolved command quoting before evidence tags"
 variable = "\x00"
 _ASSIGN = re.compile(r"[A-Za-z_]\w*(?:\[[a-zA-Z0-9_ +*/%-]+\])?\+?=")
@@ -145,9 +147,29 @@ class Lexeme(str):
         token.unstable = token.substitution = token.assignment = False
         return token
 
+def _segments(tail):
+    # The one owner of field extent. A whole quoted capture value runs to
+    # the first matching quote followed by a field separator or the end.
+    cursor = 0
+    while cursor < len(tail):
+        quoted = _QUOTED_CAPTURE.match(tail, cursor)
+        end = quoted.end() if quoted else tail.find(";", cursor)
+        if end == -1:
+            end = len(tail)
+        yield cursor, end, bool(quoted)
+        cursor = end + 1
+
+def _canonical(item, start):
+    # Rank separators only after field extent is known. Text inside a
+    # whole quoted capture value is that field's data, never a separator.
+    tail = item[start:]
+    return {start + found.start("delim") for left, right, quoted in _segments(tail) if not quoted
+            for found in _COMMAND_EM_BOUNDARY.finditer(tail, left, right)}
+
 def _tokens(item, refuse):
-    # ASCII boundaries are provisional until a canonical separator occurs.
-    parts, fallback = [], None
+    # The first live ASCII or semicolon boundary owns the row unless a
+    # canonical separator is live both in its tail and in the command.
+    parts, fallback, canonical, superseded = [], None, None, False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
         refuse(_QUOTE_ERROR)
@@ -162,10 +184,20 @@ def _tokens(item, refuse):
     while i < n:
         boundary = COMMAND_METADATA_BOUNDARY.match(item, i)
         if boundary:
-            if boundary["delim"] == "\u2014" or not _COMMAND_EM_BOUNDARY.search(item, boundary.end()):
-                return parts, i, boundary.end()
+            declares = bool(_EVIDENCE_TAG.match(item, boundary.end()))
             if fallback is None:
-                fallback = parts[:], i, boundary.end()
+                canonical = boundary["delim"] != "\u2014" and _canonical(item, boundary.end())
+                if not canonical:
+                    return parts, i, boundary.end()
+                fallback, superseded = (parts[:], i, boundary.end()), declares
+            elif boundary.start("delim") in canonical:
+                # Superseded text is command text. A row cannot both state an
+                # evidence contract there and replace it after the separator.
+                if superseded:
+                    refuse(_BOUNDARY_ERROR)
+                return parts, i, boundary.end()
+            else:
+                superseded |= declares
         if item[i] in " \t":
             while i < n and item[i] in " \t":
                 i += 1
@@ -258,16 +290,10 @@ def _metadata(tail, refuse, receiving):
     fields = {}
     # A whole quoted path may contain literal separators. Do not let
     # punctuation in prose (e.g. an apostrophe) swallow a later field.
-    cursor = 0
-    while cursor < len(tail):
-        quoted = re.compile(r"\s*capture:\s*(['\"\x60]).*?\1\s*(?=;|$)", re.I).match(tail, cursor)
-        end = quoted.end() if quoted else tail.find(";", cursor)
-        if end == -1:
-            end = len(tail)
+    for cursor, end, quoted in _segments(tail):
         segment = tail[cursor:end]
         if not quoted and _COMMAND_TAIL_DASH_BOUNDARY.search(segment):
             refuse(_BOUNDARY_ERROR)
-        cursor = end + 1
         segment = segment.strip()
         if not segment:
             refuse("ambiguous command metadata segment")
@@ -328,12 +354,14 @@ def unresolved(selector):
 
 def verb(tool, words, build_state=None, invocation=None):
     flags, values = (s.split() for s in options[tool])
+    terminated = False
     while words and words[-1].startswith("-") and (
             build_state is None or build_state["options"]):
         opt = words.pop()
         if opt.unstable:
             return None
         if opt == "--":
+            terminated = True
             if invocation is not None:
                 invocation.options.append((tool, opt, None, None))
             if build_state is not None:
@@ -375,11 +403,16 @@ def verb(tool, words, build_state=None, invocation=None):
                 # punctuation nor an indexed spelling denotes an executable.
                 if "=" not in arg:
                     break
+                # A leading expansion can still spell an option while
+                # options remain possible. Its role is then unresolved.
+                if not terminated and arg.startswith(variable):
+                    return None
             elif not re.match(r"[A-Za-z_]\w*\+?=", arg):
                 break
             if tool != "time" and arg.unstable:
                 return None
             invocation.prefixes.append((tool, words.pop()))
+            terminated = True
             if tool == "time" and arg.raw == "!":
                 invocation.negated = True
     return words.pop() if words else ""
@@ -456,10 +489,22 @@ class Invocation:
         return fd["1"], fd["2"]
 
 
-# Special shell parameters cannot be assumed to retain a saved scalar.
+# Bash maintains these itself. Its manual marks each read-only, special
+# until unset or deaf to assignment, or an isolated false-pipeline control
+# lost the saved value. None can be assumed to retain a saved scalar.
 _SPECIAL_STATUS = frozenset(("_ PIPESTATUS BASH_COMMAND BASH_LINENO BASH_SOURCE BASH_ARGC BASH_ARGV "
                              "BASH_REMATCH BASH_VERSINFO BASHPID BASHOPTS SHELLOPTS UID EUID PPID GROUPS "
-                             "FUNCNAME DIRSTACK RANDOM SRANDOM LINENO SECONDS EPOCHSECONDS EPOCHREALTIME").split())
+                             "FUNCNAME DIRSTACK RANDOM SRANDOM LINENO SECONDS EPOCHSECONDS EPOCHREALTIME "
+                             "HISTCMD BASH_ALIASES BASH_ARGV0 BASH_CMDS BASH_SUBSHELL COMP_WORDBREAKS").split())
+# These retain a value yet govern the splitting of their own bare expansion.
+_SPLITTING_STATUS = frozenset(("IFS",))
+# Redirections whose word Bash opens as an output file. A descriptor
+# duplication, an input and a read-write open never record a producer.
+_FILE_OUTPUT = re.compile(r"&>>?|>&|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:>>|>\||>)")
+# Programs whose operand is program text. An interpreter takes a script
+# path first. A stream language takes its program inline unless `-f`.
+_INTERPRETER = re.compile(r"(?:python|pypy|perl|ruby|php|lua|luajit|tclsh|node|nodejs|deno|bun|rscript|julia|groovy|osascript|py)[0-9.]*")
+_STREAM_LANGUAGE = re.compile(r"[gmn]?awk|g?sed")
 
 class Declaration:
     def __init__(self, item, refuse, receiving=False):
@@ -496,6 +541,17 @@ class Declaration:
             return False
         return bool(re.fullmatch(r"\$(?:[A-Za-z_]\w*|\{[A-Za-z_]\w*\})/[\w./+-]+", self.capture))
 
+    def historical(self):
+        # Outside the full grammar, only a word that a live output redirect
+        # or tee names as its file can be an unresolved historical recorder.
+        for stage in self.stages:
+            named = [operand for redirect, operand in stage.redirects if _FILE_OUTPUT.fullmatch(redirect)]
+            if stage.tool == "tee":
+                named += [operand for _, operand, _ in stage.writers]
+            if any(map(self.legacy_reference, named)):
+                return True
+        return False
+
     def whole(self, refuse, legacy=False):
         def fail(reason):
             refuse(reason + ": " + self.source)
@@ -511,6 +567,16 @@ class Declaration:
             return fixed(t) and t == self.capture
         def expansion(t, value):
             return t.raw in (value, '"' + value + '"')
+        def scripted(stage):
+            # Program text belongs in one fixed script file, not in the row.
+            script = stage.args
+            if _INTERPRETER.fullmatch(stage.tool):
+                script = script[:1]
+            elif _STREAM_LANGUAGE.fullmatch(stage.tool):
+                script = script[1:] if len(script) == 2 and script[0] == "-f" else ()
+            else:
+                return True
+            return bool(script) and fixed(script[0]) and script[0][:1] not in ("", "-")
         def producer(first, cut, pipe):
             if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
@@ -549,9 +615,10 @@ class Declaration:
                 p, status = p[:-3], True
             elif len(p) >= 5 and op(p[-5], ";") and p[-4].assignment:
                 name, _, value = p[-4].raw.partition("=")
+                bare = () if name in _SPLITTING_STATUS else ("$"+name, "${"+name+"}")
                 if (re.fullmatch(r"[a-zA-Z_]\w*", name) and name not in _SPECIAL_STATUS
                         and value in (code, '"'+code+'"')
-                        and (expansion(p[-1], "$"+name) or expansion(p[-1], "${"+name+"}"))):
+                        and p[-1].raw in (*bare, '"$'+name+'"', '"${'+name+'}"')):
                     p, status = p[:-5], True
         if pipes and not (setup or status):
             i = pipes[0]+1
@@ -585,6 +652,8 @@ class Declaration:
                     fail("full capture requires simple downstream display stages outside compound syntax")
                 if stage and stage.writers:
                     fail("full capture requires simple downstream display stages without a competing writer")
+                if stage and stage.tool and not scripted(stage):
+                    fail("full capture requires simple downstream display stages without inline code")
                 if (not stage or not stage.tool or stage.negated or stage.redirects
                         or any(t.kind != "word" for t in display)
                         or stage.tool in ("tee", "exec", "eval", "xargs", "nohup", "timeout", "builtin",
@@ -760,18 +829,24 @@ def phase_captures(source,root,seen=None):
         if capture:
             base, local, target, key = declaration.location(root)
             if target and not Path(key).is_relative_to(root):
+                # A repository-relative spelling may only name the selected run.
                 if base==root or not Path(key).is_relative_to(base/".IMPLEMENTAUDIT"):
                     raise ValueError("unsupported external read dependency: foreign repository capture")
+                raise ValueError("unsupported external read dependency: foreign run capture")
             if key in seen:
                 raise ValueError("duplicate capture")
             seen.add(key)
             if match and (not local.startswith("evidence/") or
                           any(x in ("",".","..") for x in local.split("/"))):
                 raise ValueError("expected output requires canonical run-local evidence")
+            # Classify the bound recorder operand before the exemption,
+            # with or without a coverage field. A literal file stays observed.
             if fields.get("coverage","").casefold() == "full":
                 operand = declaration.whole(bad_command_row, legacy=not match)
                 if not match and declaration.legacy_reference(operand):
                     target = None
+            elif not match and declaration.historical():
+                target = None
             yield capture,target,match[1] if match else ""
 PY
 }
