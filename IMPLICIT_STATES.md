@@ -1545,6 +1545,15 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+A command marker can own an initially empty body. Fold its continuations
+before refusing an empty record. The command prefix, wrapper chain,
+options, their operands and known writer claims remain available after
+tool selection. Grouping syntax precludes a simple full capture. Environment
+utility name/value operands do not obey shell identifier rules. Timing output
+and tee file operands count as recording effects wherever they occur. Never
+promote an automatic status variable to an ordinary saved result. See the
+ownership contrasts in phase-validation and r37 bank disposition cases.
+
 Each `Invocation` resolves the executable and argument roles once, for both
 plain and Markdown display words. The stage owns its redirects in lexical
 order. Direct capture resets the output binding. A pipe is established
@@ -2868,6 +2877,10 @@ same decoded operand before independent containment, snapshot and line checks.
 No successful declaration grants execution or proves freshness. On mismatch,
 retain the failed observation, correct the source and observe again. Historical
 variable-only references without line requirements supply no physical evidence.
+Classify the bound operand before taking that exemption. A quoted or escaped
+literal dollar still requires an observed file. Field delimiters inside a
+whole quoted capture value belong to the name. See the run-root-validation
+missing, blank and present literal-file controls.
 See the operand and operator crosses in tests/phase-validation.test.sh and
 the two-file DONE contrast in tests/run-root-validation.test.sh.
 

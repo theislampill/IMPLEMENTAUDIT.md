@@ -304,6 +304,26 @@ named filter without redirection, inline code, negation or a second
 recorder. Resolve explicit paths and the enumerated wrappers before
 deciding its role. Confirm the real program and any side effects separately.
 
+A marker alone may introduce a command on the next indented line.
+It starts a separate record even when trailing blanks are absent. An
+empty record cannot supply a command. Inside a quoted capture field the
+closing quote is the first matching quote followed by optional blanks
+and a field separator or end of row. Internal apostrophes, semicolons
+and tag-like path text remain literal until that boundary.
+
+Resolve `env` operands by the utility's `name=value` rule after decoding,
+including names with punctuation. Keep shell assignment prefixes distinct.
+Bare group prefixes cannot establish a simple producer or display. Count
+every recognized file writer, including timing `-o` or `--output` options
+and producer-side `tee` file arguments. A full declaration permits only
+the designated recording, even when a second destination differs.
+Timing format operands are data. Use an ordinary mutable scalar such as
+`rc` for a saved exit status. Automatically updated shell variables such
+as `PIPESTATUS` cannot serve as that scalar. Runtime variable attributes,
+shell setup and the actual exit record still need independent inspection.
+A single-quoted or escaped dollar in the recorder operand names a literal
+file. Only an actual expansion can invoke historical variable compatibility.
+
 DONE checks full declarations against the same operand and stream rules
 before relying on a recording. An unresolved historical variable path
 without a required output line may be retained as an unresolved reference

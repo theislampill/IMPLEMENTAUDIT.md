@@ -112,6 +112,8 @@ def main():
             output = completed.stdout + completed.stderr
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
             passed &= expected_exit is None or completed.returncode == expected_exit
+            if name.startswith('r37-bank-') and not expected:
+                passed &= not completed.stdout.strip() and 'no disposition' in completed.stderr
             if name == 'terminal-duplicate':
                 passed &= (contains in completed.stderr.splitlines() and 'Traceback' not in completed.stderr
                            and 'no disposition' in completed.stderr and not completed.stdout.strip())
@@ -646,6 +648,12 @@ def main():
             row = next(line for line in source.splitlines() if line.startswith('- echo verified'))
             second = row.replace('verified', 'different').replace('check.log','other.log')
             rows = {
+                'marker-only': row.replace('- echo', '- \n  echo'),
+                'empty-marker': row+'\n-\t',
+                'compound': row.replace('echo verified','{ echo verified'),
+                'timing-format': row.replace('echo verified','/usr/bin/time -f "-o" echo verified'),
+                'timing-write': row.replace('echo verified','/usr/bin/time --output=evidence/check.log echo verified'),
+                'producer-write': row.replace('echo verified','env CI-BUILD=1 /bin/tee evidence/check.log'),
                 'folded-option': row.replace('echo verified','echo\n  --quiet verified'),
                 'folded-literal': row+'\n  --strict',
                 'display-alone': row.replace('echo verified','\x60CI=yes\x60'),
@@ -692,7 +700,11 @@ def main():
                 ('display-producer','verified',''),('restored','verified',''),
                 ('displaced','verified','whole capture must preserve both stdout and stderr'),
                 ('writer','verified','full capture requires simple downstream'),
-                ('numeric-prefix','verified','ambiguous command metadata boundary'))):
+                ('numeric-prefix','verified','ambiguous command metadata boundary'),
+                ('marker-only','verified',''),('empty-marker','verified','mandatory declaration needs a command'),
+                ('compound','verified','full capture requires a verification producer'),
+                ('timing-format','verified',''),('timing-write','verified','full capture forbids a competing writer'),
+                ('producer-write','verified','full capture forbids a competing writer'))):
             case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
                  lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))
         def live_case(root,record):

@@ -1066,6 +1066,45 @@ for cls in ('reversible-local', 'irreversible-external'):
                       '- '+cmd+tag,not reason))
         if reason:
             reasons[key] = reason
+# Cross wrapper operands, prefixes and writer ownership with the actual
+# selector and recorder. Keep expected outcomes independent of the parser.
+for cls in ('reversible-local','irreversible-external'):
+    pre = 'set -o pipefail; check 2>&1 | tee evidence/build.log | '
+    rows = []
+    for prefix in ('CI=1', 'CI-BUILD=1', "'CI[0]=1'", "'a b=1'"):
+        env = 'env '+prefix+' '
+        rows += [(env+'git push'+direct,full,external if cls=='reversible-local' else ''),
+                 (env+'git status'+direct,full,''),
+                 (pre+env+'tee x',full,'full capture requires simple downstream'),
+                 (pre+env+'cat',full,'')]
+    for option,writes in [('-p',False),('-f "-o"',False),('--format=-o',False),
+                          ('-o evidence/build.log',True),('-ox',True),('--output=x',True)]:
+        timed = 'env -- /usr/bin/time '+option+' cat'
+        rows += [(timed+direct,full,'full capture forbids a competing writer' if writes else ''),
+                 (pre+timed,full,'full capture requires simple downstream' if writes else '')]
+    for prefix in ('{ ', '} '):
+        rows += [(prefix+'check'+direct,full,'full capture requires a verification producer'),
+                 (pre+prefix+'cat',full,'full capture requires simple downstream')]
+    rows += [("check '{'"+direct,full,''),('{fd}<input check'+direct,full,''),
+             ('/bin/tee evidence/build.log'+direct,full,'full capture forbids a competing writer'),
+             ('check'+pipe+'; PIPESTATUS=${PIPESTATUS[0]}; exit "$PIPESTATUS"',full,'preserve producer exit authority'),
+             ('check'+pipe+'; rc=${PIPESTATUS[0]}; exit "$rc"',full,'')]
+    for path in ("evidence/owner's;log", 'evidence/a - scope: name'):
+        rows.append(('check > "'+path+'" 2>&1',full.replace('capture: evidence/build.log',"capture: '"+path+"'"),''))
+    for index,(cmd,tag,reason) in enumerate(rows):
+        key = f'ownership-{cls}-{index}'
+        cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                      '- '+cmd+tag,not reason))
+        if reason:
+            reasons[key] = reason
+for index,marker in enumerate(('-', '- ', '-\t')):
+    for mode,row,reason in [('valid',marker+'\n  check'+direct+full,''),
+                            ('empty','- check'+direct+full+'\n'+marker,'mandatory declaration needs a command'),
+                            ('external','- check'+direct+full+'\n'+marker+'\n  git push',external)]:
+        key = f'marker-{index}-{mode}'
+        cases.append((key,base_cov,row,not reason))
+        if reason:
+            reasons[key] = reason
 assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:

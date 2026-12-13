@@ -504,6 +504,21 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   exit 1
 }
 
+# Quote removal must not convert a literal filename into a legacy
+# variable reference. Reject missing and blank files before positive credit.
+(
+  root="$tmp/unresolved-variable"
+  path='$EVIDENCE_ROOT/legacy.log'
+  mkdir -p "$root/"'$EVIDENCE_ROOT'
+  spec="$root/phases/phase-1.md"
+  sed -i "s@true > [^ ]*@true > '$path'@" "$spec"
+  if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  printf '   \n' > "$root/$path"
+  if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  printf 'verified\n' > "$root/$path"
+  bash "$helper" "$root"
+)
+
 mkdir -p "$tmp/open-capture-missing"
 cp -r "$tmp/good/." "$tmp/open-capture-missing/"
 write_capture_phase "$tmp/open-capture-missing/phases/phase-1.md" open \

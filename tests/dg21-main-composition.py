@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-invocation-roles-v1')
+    successor = selected.pop('dg18-writer-effects-v1')
+    invocation_roles = selected.pop('dg18-invocation-roles-v1')
+    assert invocation_roles == load(tr, "695ea3309e8e06a82d07c280a2da3c59fe1b1e43").SOURCE_PROFILES_V1['dg18-invocation-roles-v1']
+    assert invocation_roles in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((invocation_roles,)) == 1189203
     expansion_extent = selected.pop('dg18-expansion-extent-v1')
     assert expansion_extent == load(tr, "5f6aa2e75c29733c89b16cc5a7aa3b552016e3c4").SOURCE_PROFILES_V1['dg18-expansion-extent-v1']
     assert expansion_extent in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((expansion_extent,)) == 1183958
@@ -144,7 +147,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1189203
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1192061
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
@@ -167,7 +170,7 @@ def main():
     assert current.Q.LOADED_COMPILER==(ROOT/C).read_bytes()
     current.CHECK()
     assert current.SPEC['selection_origins']==dict(loader.R5_DG18_BUDGET8_ORIGINS)
-    assert set(current.SOURCES)=={loader.LOADER,*loader.R5_DG18_INVOCATION_PINS}
-    assert hashlib.sha256(current.Q.LOADED_COMPILER).hexdigest()==loader.R5_DG18_INVOCATION_PINS[loader.COMPILER]
-    print('Both parent profile populations, actual V44/V45/V54/V66 receiving and mixed-source refusal passed')
+    assert set(current.SOURCES)=={loader.LOADER,*loader.R5_DG18_WRITERS_PINS}
+    assert hashlib.sha256(current.Q.LOADED_COMPILER).hexdigest()==loader.R5_DG18_WRITERS_PINS[loader.COMPILER]
+    print('Both parent profile populations, actual V44/V45/V54/V67 receiving and mixed-source refusal passed')
 if __name__=='__main__':main()
