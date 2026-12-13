@@ -1521,6 +1521,13 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Before admitting a phase, `validate-phase.sh` must count units and
+classify external commands across every live Work and Mandatory commands
+section selected for validation. The former first-section scan missed
+split work and later commands. Correct the declarations or classification
+on refusal. A valid phase grants no execution authority. See the split,
+later and illustrative cases in tests/phase-validation.test.sh.
+
 Enumerate live labels before accepting same-line values. A detached second label is still ambiguous. Quoted option text cannot supply a physical redirect. Match operators against their unquoted spans and names against the original text. See tests/phase-validation.test.sh and tests/lossless-evidence-capture.test.sh.
 
 Keep each grant value on its label line. An empty label cannot reach
@@ -2476,9 +2483,40 @@ rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
 
+The receiving owner must distinguish the physical artifact from its live
+declarations. Preserve original bytes for hashes, operation records and
+pending-evidence inspection. In check-closure-surface.sh, the same
+delimiter type and at least the opening width must close an example.
+Select actual decisions in plan cycles, supersession, residual routing,
+finding evidence and tracked sampling budgets. Reject conflicting live
+values. A compact external mutation declaration still requires its
+linked records. A zero-pass refusal is meaningful only after the VERIFY
+anchor has been checked against current HEAD. See
+tests/closure-surface-contract.test.sh and tests/turn-disposition-cases.py.
+
+In check-handoff-packet.sh only live recognized fields supply identity.
+The content hash still covers illustrative bytes and original line endings.
+Reject a hidden hash field or duplicate live keys. Correct or reissue the
+packet before reliance. See tests/handoff-packet-contract.test.sh.
+
+Initial activation in claim-run-rotation.py must recognize the same
+phase headings as validate-run-root.sh. Repeated phase numbers and
+a Next action outside Current phase cannot bind the pending controller.
+Inspect refs on refusal. A whitespace-only sibling reason leaves the
+claim warning and the validation hold in place. See
+tests/continuity-contract.test.sh and tests/run-root-validation.test.sh.
+
+The E5 and B2n instruments can agree on the same false credit if a
+shorter delimiter exposes an example before scoring. Keep the original
+event, compare both cleaners to explicit expected text and check real
+assertions after valid closers. See eval/test_acceptance_siblings.py,
+eval/lib/scoring.py and both candidate matrix readers. These synthetic
+controls do not establish native behavior.
+
 For durable intake, `check-authorization-binding.sh` compares live owner
 rows by reference, action and record path. A conflicting inactive row
-for that grant prevents reliance in either order. An independent inactive
+for that grant prevents reliance in either order, including when two
+spellings identify the same existing file. An independent inactive
 grant does not withdraw the selected grant. Reconcile contradictory
 source rows before proceeding. This check cannot grant entitlement.
 See `tests/authorization-binding-contract.test.sh`.

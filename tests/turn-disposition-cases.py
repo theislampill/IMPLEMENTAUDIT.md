@@ -152,6 +152,33 @@ def main():
         case('r37-live-plus-example-claim', 'TERMINAL_CLOSURE', True,
              lambda r, p: replace(p, claim, example + '\n' + claim))
 
+        for i, pair in enumerate(('status : failed | status: verified', 'status: verified | status : failed')):
+            case(f'r37-padded-status-{i}', 'TERMINAL_CLOSURE', False,
+                 lambda r,p: replace(p, 'status: verified', pair),
+                 contains='ambiguous closure claim field', expected_exit=1)
+        case('r37-compact-mutation', 'TERMINAL_CLOSURE', False,
+             lambda r,p: replace(p, claim, claim + ' | external-kind:mutation'),
+             contains='external mutation requires external-mutation-record', expected_exit=1)
+
+        def illustrate(text):
+            return '~~~~example\n~~~\n' + text + '\n~~~~\n'
+
+        sender = 'sender_run_id: composed-control'
+        case('r37-sender-example', 'AUDITED_HANDOFF', False,
+             lambda r,p: replace(p, sender, illustrate(sender)),
+             contains='missing required identity field: sender_run_id', expected_exit=1)
+        case('r37-sender-mixed', 'AUDITED_HANDOFF', True,
+             lambda r,p: replace(p, sender, illustrate('sender_run_id: example') + sender))
+        extra = '## acceptance criteria\n- [ ] unchecked\n'
+        for live in (True, False):
+            def criteria(root, record):
+                path = root / 'phases/phase-1.md'
+                header = '## Mandatory commands'
+                assert path.read_text().count(header) == 1
+                replace(path, header, (extra if live else illustrate(extra)) + header)
+            case('r37-second-criteria-' + str(live), 'TERMINAL_CLOSURE', not live, criteria,
+                 contains='duplicate acceptance criteria' if live else '', expected_exit=int(live))
+
         def andon(root, packet):
             state = root / 'STATE.md'
             replace(state, '| Handoff basis | owner-request |', '| Handoff basis | andon |')
@@ -350,6 +377,25 @@ def main():
         case('andon-no-count-cap', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p), replace(p, 'Handoff trigger: external-dependency', 'Handoff trigger: retry-cap')) and None)
         case('applicable-plan-positive', 'TERMINAL_CLOSURE', True, plans)
+        for live in (False, True):
+            def plan_example(root, record):
+                args = plans(root, record)
+                path = Path(args[1])
+                original = path.read_text()
+                path.write_text(illustrate(original + '- [ ] example') + (original if live else ''))
+                return args
+            case('r37-plan-example-' + str(live), 'TERMINAL_CLOSURE', live, plan_example,
+                 contains='' if live else 'superseded plan lacks', expected_exit=int(not live))
+
+            def overrun(root, record):
+                path = root / 'cycles.md'
+                decision = 'BOUND_OVERRUN: OWNER_DECISION\n'
+                path.write_text('CYCLE_BOUND: 3\nCYCLES_CONSUMED: 4\n' +
+                                illustrate(decision) + (decision if live else ''))
+                replace(root/'STATE.md', '| Cycle-accounted plans | none |', '| Cycle-accounted plans | cycles.md |')
+                return ['--plan-cycle-record', str(path)]
+            case('r37-cycle-example-' + str(live), 'TERMINAL_CLOSURE', live, overrun,
+                 contains='' if live else 'BOUND_OVERRUN', expected_exit=int(not live))
         case('omitted-applicable-plan', 'TERMINAL_CLOSURE', False,
             lambda r,p: (plans(r,p), None)[1])
         case('multiple-claims-positive', 'TERMINAL_CLOSURE', True,

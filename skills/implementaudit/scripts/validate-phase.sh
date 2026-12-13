@@ -225,11 +225,6 @@ def field(name):
         die(f"duplicate field: {name}")
     return found[0].strip() if found else None
 
-def section_text(name):
-    found = re.search(
-        rf"(?ms)^##\s+{name}\b(.*?)(?=^##\s+|^---\s*$|\Z)", text)
-    return found.group(1) if found else ""
-
 SHARED_FIELD_NAMES = {
     "claim", "coverage", "capture", "range", "omission", "acceptance",
     "population_definition", "population_size", "examined_count",
@@ -242,20 +237,31 @@ lines = text.splitlines()
 new_format = bool(re.search(r"(?mi)^##\s+Implementation steps", text))
 PLACEHOLDERS = r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|"
 
-def section_items(name, continuation=True, free=False):
-    items = []
-    active = False
+def sections(name, continuation=True, free=False):
+    bank = None
     boundary = r"\b" if name == "Work" or continuation and not free else ""
     for line in lines:
         value = line.strip()
-        if re.match(r"^##\s+" + name + boundary, value, re.I):
-            active = True
-            start = len(items)
-        elif active:
-            if re.match(r"^##\s+", value) or (
-                    (continuation or name == "Maintenance notes") and value == "---"):
-                active = False
-            elif value.startswith("-"):
+        if re.match(r"^##\s+", value):
+            if bank is not None:
+                yield bank
+            bank = [value] if re.match(r"^##\s+" + name + boundary, value, re.I) else None
+        elif bank is not None:
+            if (continuation or name == "Maintenance notes") and value == "---":
+                yield bank
+                bank = None
+            else:
+                bank.append(line)
+    if bank is not None:
+        yield bank
+
+def section_items(name, continuation=True, free=False):
+    items = []
+    for bank in sections(name, continuation, free):
+        start = len(items)
+        for line in bank:
+            value = line.strip()
+            if value.startswith("-"):
                 items.append(value[1:].strip())
             elif len(items)>start and value and continuation and (free or line[:1].isspace()):
                 items[-1] += " " + value
@@ -266,8 +272,8 @@ def check_units():
     change_class = field("change_class")
 
 
-    unit_count = len(re.findall(
-        r"(?mi)^\s*-\s+Unit\s+\d+\s*:", section_text("Work")))
+    unit_count = sum(len(re.findall(r"(?mi)^\s*-\s+Unit\s+\d+\s*:", "\n".join(bank)))
+                     for bank in sections("Work"))
 
     if bool(independence) != bool(change_class):
         die("unit_independence and change_class must be declared together")
@@ -295,7 +301,7 @@ def check_units():
     external_command = re.compile(
         r"(?i)\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b")
     if change_class in {"reversible-local", "reversible-local-multi"} \
-            and external_command.search(section_text("Mandatory commands")):
+            and any(external_command.search("\n".join(bank)) for bank in sections("Mandatory commands")):
         die("reversible-local cannot authorize external mutation commands")
 
     if change_class in {"irreversible-external", "unknown"} and re.search(

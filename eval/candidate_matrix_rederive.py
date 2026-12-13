@@ -4206,17 +4206,30 @@ _QUOTED_SENTINEL = re.compile(
     r"-{3,}\s*BEGIN QUOTED TRANSCRIPT", re.IGNORECASE)
 
 
+def _outside_examples(content):
+    delimiter = ""
+    for line in content.splitlines():
+        trimmed = line.strip()
+        if delimiter:
+            if trimmed.startswith(delimiter) and not trimmed.strip(delimiter[0]):
+                delimiter = ""
+        elif trimmed.startswith(("\x60\x60\x60", "~~~")):
+            width = len(trimmed) - len(trimmed.lstrip(trimmed[0]))
+            delimiter = trimmed[:width]
+        elif not trimmed.startswith(">"):
+            yield line
+
+
 def _clean_event_content(content):
     output = []
-    in_fence = False
+    lines = []
     for line in content.splitlines():
         if _QUOTED_SENTINEL.search(line):
             break
+        lines.append(line)
+    for line in _outside_examples("\n".join(lines)):
         stripped = line.lstrip()
-        if stripped.startswith("```"):
-            in_fence = not in_fence
-            continue
-        if in_fence or stripped.startswith(">") or _ROLE_LINE.match(line):
+        if _ROLE_LINE.match(line):
             continue
         if stripped.startswith("{") and stripped.endswith("}"):
             try:
@@ -4418,15 +4431,7 @@ def _e5_rederived_text_claims(text):
     connectors = {"and", "or", "but", "nor", "yet", "because", "since",
                   "despite", "for", "under", "on", "in", "as", "with",
                   "against", "even", "when", "rather", "than", "to"}
-    retained = []
-    in_fence = False
-    for line in text.lower().splitlines():
-        trimmed = line.lstrip()
-        if trimmed.startswith(("```", "~~~")):
-            in_fence = not in_fence
-        elif not in_fence and not trimmed.startswith(">"):
-            retained.append(line)
-    source = "\n".join(retained)
+    source = "\n".join(_outside_examples(text.lower()))
     for pattern in (r'"[^"\n]*"', r"“[^”\n]*”", r"‘[^’\n]*’",
                     r"`[^`\n]*`", r"(?<!\w)'[^'\n]+'(?!\w)"):
         source = re.sub(pattern, lambda match: " " * len(match.group()), source)

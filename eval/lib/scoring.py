@@ -85,11 +85,23 @@ def parse_segments(transcript):
     return segments
 
 
+def _fence_boundary(line, fence):
+    """Return the next delimiter and whether this line is a boundary."""
+    mark = re.match(r"(\x60{3,}|~{3,})(.*)$", line)
+    if not mark:
+        return fence, False
+    if not fence:
+        return mark[1], True
+    if mark[1].startswith(fence) and not mark[2].strip():
+        return "", True
+    return fence, False
+
+
 def authoritative_text(transcript, role="assistant", include_quotes=False):
     """Concatenate segments of `role`, dropping quotes/code/nested transcripts
     unless include_quotes is set."""
     out = []
-    in_fence = False
+    in_fence = ""
     for seg_role, text in parse_segments(transcript):
         if seg_role != role:
             continue
@@ -97,8 +109,8 @@ def authoritative_text(transcript, role="assistant", include_quotes=False):
             if _NESTED_SENTINEL.search(line):
                 break  # everything after a pasted transcript sentinel is non-authoritative
             stripped = line.lstrip()
-            if stripped.startswith("```"):
-                in_fence = not in_fence
+            in_fence, boundary = _fence_boundary(stripped, in_fence)
+            if boundary:
                 continue
             if not include_quotes and (in_fence or stripped.startswith(">")):
                 continue
@@ -123,13 +135,13 @@ def clean_event_content(content):
     and JSON transcript-dump lines. Heuristic defense-in-depth only — the
     real boundary is the host-assigned role field."""
     out = []
-    in_fence = False
+    in_fence = ""
     for line in content.splitlines():
         if _NESTED_SENTINEL.search(line):
             break
         stripped = line.lstrip()
-        if stripped.startswith("```"):
-            in_fence = not in_fence
+        in_fence, boundary = _fence_boundary(stripped, in_fence)
+        if boundary:
             continue
         if in_fence or stripped.startswith(">"):
             continue

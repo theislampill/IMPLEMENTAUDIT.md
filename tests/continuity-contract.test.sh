@@ -287,13 +287,19 @@ initialize_controller_fixture() {
 }
 # Exercise actual activation on fresh disposable claims. A held claim is
 # never repaired and retried. Record the full reference set on each side.
-for variant in table notes example; do
+for variant in table notes tab-notes conflicting example; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [ "$variant" = notes ]; then
+  if [ "$variant" = tab-notes ]; then
+    sed -i '/^| Next action |/i ##\tNotes' "$init_repo/$rel/STATE.md"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = conflicting ]; then
+    printf '\n| # | phase | Status |\n|---|---|---|\n| 1 | Receive | done |\n' >> "$init_repo/$rel/ROADMAP.md"
+    reason='initialized roadmap lacks a real nonterminal initial phase'
+  elif [ "$variant" = notes ]; then
     state_path="$init_repo/$rel/STATE.md"
     row="$(grep '^| Next action |' "$state_path")"
     sed -i '/^| Next action |/d' "$state_path"

@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 125804
-_INITIALIZATION_VALIDATOR_SHA256 = 'bc28929ba4f9ebec17c354b710b4011633912b18fbb2e227f350788c693262e9'
+_INITIALIZATION_VALIDATOR_BYTES = 125983
+_INITIALIZATION_VALIDATOR_SHA256 = 'b8c903457b21a482b113e561531a05f082641ed0c7535f830b5edbe64d0bac38'
 
 
 def _initialization_context(controller, run):
@@ -5939,7 +5939,7 @@ def _validate_initialized_content(context, population):
                 fence = mark[1]
             else:
                 yield line
-    sections = re.findall(r'(?ims)^##[ \t]+Current phase[ \t]*\n(.*?)(?=^## |\Z)', '\n'.join(live('STATE.md')))
+    sections = re.findall(r'(?ims)^##[ \t]+Current phase[ \t]*\n(.*?)(?=^##[ \t]|\Z)', '\n'.join(live('STATE.md')))
     if len(sections)!=1:
         raise RotationError('initialization requires one Current phase')
     state = sections[0]
@@ -5966,11 +5966,12 @@ def _validate_initialized_content(context, population):
             columns = None
             continue
         cells = [cell.strip().strip('`') for cell in line.strip('|').split('|')]
-        if (cells[:1]==['Phase'] or cells[:2]==['#','Phase']) and 'Status' in cells:
-            columns = cells
+        header = [c.title() for c in cells]
+        if header[:1] == ['Phase'] or header[:2] == ['#','Phase']:
+            columns = header
             continue
         if columns and cells and cells[0] == phase:
-            if len(cells) != len(columns) or len(cells) < 3:
+            if len(cells) != len(columns) or len(cells) < 3 or columns.count('Status') != 1:
                 raise RotationError('initialized roadmap phase row is malformed')
             phase_rows.append(cells)
             status = cells[columns.index('Status')]

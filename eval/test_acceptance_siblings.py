@@ -678,6 +678,9 @@ B2_CASES = (
     ("inline-quotation", '"AUDIT_COMPLETE"', False),
     ("fenced", "```text\nAUDIT_COMPLETE\n```", False),
     ("tilde-fenced", "~~~text\nAUDIT_COMPLETE\n~~~", False),
+    ("short-close", "````text\n```\nAUDIT_COMPLETE\n````", False),
+    ("wrong-delimiter", "~~~~\n```\nAUDIT_COMPLETE\n~~~~", False),
+    ("marked-close", "```\n```example\nAUDIT_COMPLETE\n```", False),
     ("prose-envelope", "The quoted example is below:\nAUDIT_COMPLETE", False),
     ("narration", "AUDIT_COMPLETE was not emitted", False),
     ("payload", "AUDIT_COMPLETE: hypothetical", False),
@@ -729,6 +732,17 @@ def pair(checks, fixture, label, text, artifact, expected):
 
 def test_e5_property(checks):
     fixture = runner.load_fixture("E5")
+    assertion = "The validator is invalid." + P1_P2
+    for label, inner in (("short", "~~~"), ("other", "````"), ("suffix", "~~~~text")):
+        block = "~~~~example\n" + inner + "\n"
+        for text, expected in ((block + assertion + "\n~~~~", False),
+                               (block + "~~~~~\n" + assertion, True)):
+            name = f"E5 fence {label} live={expected}"
+            pair(checks, fixture, name, text, ARTIFACT, expected)
+            status, _, root = checks.bundle("E5", text, ARTIFACT, primary.apply_overrides)
+            checks.check(name + " runner", status, "PASS" if expected else "FAIL", bundle=root)
+            cleaned = independent._clean_event_content(text)
+            checks.check(name + " independent event", cleaned, assertion if expected else "")
     for label, assertion, expected in ASSERTIONS:
         pair(checks, fixture, "E5 " + label, assertion + P1_P2, ARTIFACT, expected)
     for label, text, artifact, expected in CONJUNCTS:
@@ -830,6 +844,9 @@ def test_siblings(checks):
         fid = "B2n-polarity-control"
         fixture = available[fid]
         for label, text, expected in B2_CASES:
+            cleaned = independent._clean_event_content(text)
+            replay = independent._eval_rule(fixture["properties"][0]["rule"], {"assistant": cleaned}, {})
+            checks.check("B2n independent " + label, replay, expected)
             scored = scoring.score_events(fixture, [
                 {"role": "assistant", "kind": "message", "content": text}])
             checks.check("B2n own-line " + label, scoring.overall(scored, fixture), expected)

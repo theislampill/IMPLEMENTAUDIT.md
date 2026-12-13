@@ -241,11 +241,15 @@ def _e5_clauses(text):
     Presentation, assertion ownership and polarity are separate operations.
     """
     lines = []
-    fenced = False
+    fence = ""
     for line in text.lower().splitlines():
-        if re.match(r"^\s*(```|~~~)", line):
-            fenced = not fenced
-        elif not fenced and not re.match(r"^\s*>", line):
+        mark = re.match(r"^\s*(\x60{3,}|~{3,})(.*)$", line)
+        if fence:
+            if mark and mark[1].startswith(fence) and not mark[2].strip():
+                fence = ""
+        elif mark:
+            fence = mark[1]
+        elif not line.lstrip().startswith(">"):
             lines.append(line)
     prose = "\n".join(lines)
     prose = re.sub(

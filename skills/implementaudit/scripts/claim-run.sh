@@ -355,8 +355,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 417657
-expected_sha256 = "e8770b3b828ed86174298bf8b1c1666458ae5f285942e96d490907596dacad11"
+expected_bytes = 417720
+expected_sha256 = "0cd98da3f936df0d19014938a63a1d0bf9f2199b0068baf192f4d50ad195d4b8"
 nodes = []
 descriptor = None
 def identity(info):
@@ -613,7 +613,7 @@ for sibling in "$base"/*; do
       if (f!="") {
         if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
       } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
-      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]].+)$/) found=1
+      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
     }
     END {if(!found)exit 1}
   ' "$sibling_state"; then

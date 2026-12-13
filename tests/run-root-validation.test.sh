@@ -769,8 +769,27 @@ if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *
   echo "illustrative sibling marker not discriminated: $output" >&2
   exit 1
 fi
+printf 'PARALLEL:   \t\nSUPERSEDED_BY:   \n' >>"$peer"
+if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *"undispositioned sibling: old-root"* ]]; then
+  echo "blank sibling reason not discriminated: $output" >&2
+  exit 1
+fi
 printf 'PARALLEL: independent objective authorized by owner\n' >>"$peer"
 bash "$helper" --micro "$tmp/parallel/root"
+
+for reason in blank explicit; do
+  parent="$tmp/claim-$reason"
+  mkdir -p "$parent/runs/old-root"
+  cp "$peer" "$parent/runs/old-root/STATE.md"
+  if [[ $reason == blank ]]; then sed -i '$d' "$parent/runs/old-root/STATE.md"; fi
+  (cd "$parent" && IMPLEMENTAUDIT_BASE=runs bash "$repo_root/skills/implementaudit/scripts/claim-run.sh" 'parallel reason') 2>"$parent/warnings"
+  if grep -Fq 'undispositioned sibling root: runs/old-root' "$parent/warnings"; then
+    [[ $reason == blank ]] || exit 1
+  elif [[ $reason == blank ]]; then
+    echo "missing warning for blank sibling reason" >&2
+    exit 1
+  fi
+done
 
 # 7g. Transcript-only closure is not on-disk terminal evidence.
 if bash "$helper" --micro "$fixture_root/terminal-marker-transcript-only/root" >/dev/null 2>&1; then

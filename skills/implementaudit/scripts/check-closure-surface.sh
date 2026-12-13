@@ -14,10 +14,36 @@ ensure_python() {
   fi
 }
 
+record_syntax() {
+  cat <<'PY'
+def iter_declarations(lines,blocks=None):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text):
+    return (line for _,line in iter_declarations(text.splitlines()))
+
+PY
+}
+
 if [ "${1:-}" = --residual-routing ]; then
   shift; [ "$#" -gt 0 ] || fail "--residual-routing requires one or more STATE ledgers"
   ensure_python
-  "${py_cmd[@]}" - "$@" <<'PY'
+  { record_syntax; cat <<'PY'
 import pathlib, re, sys
 allowed = {"unresolved", "deferred", "transferred", "owner-assigned", "risk-accepted", "validated-resolved", "SUPERSEDED_BY_CONCURRENT_MUTATION"}
 seen = {}
@@ -26,7 +52,7 @@ for name in sys.argv[1:]:
     if not path.is_file():
         raise SystemExit(f"check-closure-surface: residual ledger not found: {name}")
     run = str(path.resolve())
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in live_lines(path.read_text(encoding="utf-8")):
         cells = [cell.strip() for cell in line.split("|")[1:-1]]
         if len(cells) == 5 and cells[1] == "yes" and cells[2] in allowed:
             seen.setdefault(cells[0], []).append((run, cells[3]))
@@ -38,6 +64,7 @@ for identity, rows in seen.items():
         raise SystemExit(f"check-closure-surface: repeated residual '{identity}' has no durable tracker or owner refusal")
 print("check-closure-surface: residual routing ok")
 PY
+  } | "${py_cmd[@]}" - "$@"
   exit $?
 fi
 
@@ -456,7 +483,8 @@ done
 
 # Claims and blockers are live records. Operation transcripts, commit
 # blocks and raw pending-evidence checks retain their own input grammar.
-live="$(awk '
+live_record() {
+  awk '
   {
     sub(/\r$/,"")
     s=$0
@@ -465,7 +493,9 @@ live="$(awk '
       if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
     } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
     else print
-  }' "$file")" || fail "cannot read closure records"
+  }' "$1"
+}
+live="$(live_record "$file")" || fail "cannot read closure records"
 
 # #78 blocker rows are prospective and coexist with legacy claim-only records.
 # Scope and still-runnable work are always explicit. A negative-capability
@@ -495,8 +525,11 @@ checks="$(awk -F"|" '
       at=index(part,":")
       if (tolower(part)~/^coverage[[:space:]]*[:=]/ && part!~/^coverage:/) bad("malformed coverage field; use coverage: full|partial")
       if (!at)continue
-      k=substr(part,1,at-1)
+      raw=substr(part,1,at-1)
+      k=tolower(raw)
+      sub(/[[:space:]]+$/,"",k)
       if(k!~/^(claim|surface|status|evidence-surface|coverage|range|omission|capture|evidence|resource-exhausted|class|blocker|reported_reset|backoff_probe_at|next_probe_at|capacity_probe|probe_evidence|terminal|blocked_scope|unblocked_work|justification|negative-capability|probe_methods|falsification_attempted|next_probe_or_abandon)$/)continue
+      if(raw!=k)bad("malformed " k " field")
       if(k in f)bad("duplicate " k " field")
       if(kind=="blocker" && substr(part,at+1,1)!~/[[:space:]]/)bad("malformed blocker field " k)
       f[k]=substr(part,at+1)
@@ -614,6 +647,7 @@ fi
 closure_python() {
   ensure_python
   {
+    record_syntax
     cat <<'PY'
 import hashlib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
@@ -645,26 +679,10 @@ def reject_constant(value):
 
 path = os.path.abspath(sys.argv[1])
 original = Path(path).read_text(encoding="utf-8").splitlines()
-blocks = []
-fence = None
-language = ""
-content = []
-lines = []
-headings=[]
-for index,line in enumerate(original):
-    match = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
-    if match and fence is None:
-        fence, language, content = match[1], match[2].strip().lower(), []
-    elif match and fence and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
-        blocks.append((language, "\n".join(content)))
-        fence = None
-    elif fence:
-        content.append(line)
-    else:
-        lines.append(line)
-        if line=="## Suggested Commit Message When No Commit Authorized":headings.append(index)
-if fence:
-    blocks.append((language, "\n".join(content)))
+blocks,lines,headings = [],[],[]
+for index,line in iter_declarations(original,blocks):
+    lines.append(line)
+    if line=="## Suggested Commit Message When No Commit Authorized":headings.append(index)
 
 def parse_segments(line, prefix, label, expected_fields=None):
     first,*parts = line.split("|")
@@ -1189,13 +1207,13 @@ for identity, values in found.items():
     digest = hashlib.sha256(data).hexdigest()
     if not re.fullmatch(r"[0-9a-f]{64}", values["evidence-sha256"]) or digest != values["evidence-sha256"]:
         die(f"finding {identity}: evidence SHA-256 mismatch")
-    text = data.decode("utf-8").splitlines()
+    text = [line for line in live_lines(data.decode("utf-8")) if re.match(r"(?i)^\s*(anchor|finding|disposition)\s*:",line)]
     required_lines = {
         f"Anchor: {verify}",
         f"Finding: {identity}",
         f"Disposition: {values['disposition']}",
     }
-    if not required_lines.issubset(set(text)):
+    if len(text) != len(required_lines) or set(text) != required_lines:
         die(f"finding {identity}: evidence artifact is not bound to finding, disposition, and VERIFY anchor")
 PY
 )"; then
@@ -1229,8 +1247,8 @@ PY
     esac
     blob="$start_anchor:$budget_path"
     [[ $(git cat-file -t "$blob") == blob ]] || fail "stochasticity_budget_path must identify a tracked file at AUDIT_START_ANCHOR"
-    declaration=$(git cat-file blob "$blob") || fail "cannot read budget declaration"
-    [[ $(grep -xc "stochasticity_budget: $budget" <<<"$declaration") == 1 ]] || fail "stochasticity budget is not present in its tracked start-anchor declaration"
+    declaration=$(git cat-file blob "$blob" | live_record -) || fail "cannot read budget declaration"
+    declared=$(live="$declaration" exact_value stochasticity_budget) && [[ $declared == "$budget" ]] || fail "stochasticity budget is not present in its tracked start-anchor declaration"
   fi
   if [[ $terminal_qualification == QUALIFIED ]]; then
     [ "$passing" -gt 0 ] || fail "a zero-pass equivalent configuration cannot be QUALIFIED"
@@ -1246,15 +1264,7 @@ if [ "${#plan_cycle_records[@]}" -gt 0 ]; then
   ensure_python
   for cycle_file in "${plan_cycle_records[@]}"; do
     [ -f "$cycle_file" ] || fail "plan cycle record not found: $cycle_file"
-    cycle_error=""
-    if ! cycle_error="$("${py_cmd[@]}" - "$cycle_file" <<'PY'
-import pathlib
-import re
-import sys
-
-path = pathlib.Path(sys.argv[1])
-lines = path.read_text(encoding="utf-8").splitlines()
-
+    if ! cycle_error="$(file="$cycle_file" closure_python <<'PY'
 def values(key):
     near = [line for line in lines if re.match(rf"^\s*{re.escape(key)}\s*:", line, re.I)]
     exact = [line.split(":", 1)[1].strip() for line in lines
@@ -1273,11 +1283,8 @@ consumed = int(consumed_text)
 if bound == "none":
     pass
 elif re.fullmatch(r"[0-9]+", bound):
-    if consumed > int(bound):
-        decisions = [line.split(":", 1)[1].strip() for line in lines
-                     if line.startswith("BOUND_OVERRUN:")]
-        if decisions != ["OWNER_DECISION"]:
-            raise SystemExit("declared cycle-bound overrun requires BOUND_OVERRUN: OWNER_DECISION")
+    if consumed > int(bound) and values("BOUND_OVERRUN") != "OWNER_DECISION":
+        raise SystemExit("declared cycle-bound overrun requires BOUND_OVERRUN: OWNER_DECISION")
 else:
     raise SystemExit("CYCLE_BOUND must be none or a nonnegative integer")
 PY
@@ -1291,7 +1298,7 @@ fi
 # #88 external-state schemas are prospective: only the new record prefixes,
 # explicit #88 claim fields, and schema headings enter this validator. Existing
 # claim rows and the source-to-publication rank ladder above retain their behavior.
-if grep -Eqi '^[[:space:]]*(external-mutation-record|external-authorization-grant|artifact-identity|collision-receipt|external-evidence):|external-(kind|mutation|mutation-record|authorization-grant):[[:space:]]|^## Suggested Commit Message When No Commit Authorized$' <<<"$live"; then
+if grep -Eqi '^[[:space:]]*(external-mutation-record|external-authorization-grant|artifact-identity|collision-receipt|external-evidence)[[:space:]]*:|external-(kind|mutation|mutation-record|authorization-grant)[[:space:]]*:|^## Suggested Commit Message When No Commit Authorized$' <<<"$live"; then
   if ! schema_error="$(closure_python "$(dirname "${BASH_SOURCE[0]}")/check-authorization-binding.sh" <<'PY'
 import ast, datetime as dt, shlex, urllib.parse
 authorization_helper = os.path.abspath(sys.argv[2])
@@ -1916,7 +1923,7 @@ def check_operation_blocks():
 
 records = {k:[] for k in ("external-mutation-record","external-authorization-grant","artifact-identity","collision-receipt","external-evidence")}
 for line in lines:
-    label=line.lstrip().partition(":")[0].lower()
+    label=line.partition(":")[0].strip().lower()
     if label in records and ":" in line:
         if not line.startswith(label+":"):
             die(f"malformed {label} row (key must be exactly lowercase '{label}:')")
@@ -2282,7 +2289,7 @@ mutation_run="${steer_dir:-$(dirname "$file")}"
 # Both closure routes select the same live residual table. Each caller
 # retains its own physical read, identity checks and final observation.
 residual_python() {
-  { cat <<'PY'
+  { record_syntax; cat <<'PY'
 import datetime as dt
 import hashlib,json,math,os,re,stat,subprocess,sys,tempfile
 from pathlib import Path
@@ -2404,18 +2411,6 @@ def authority_fields(raw,action):
     try:dt.date.fromisoformat(date)
     except ValueError:refuse("invalid authority date")
     return data
-
-
-def live_lines(text):
-    fence=""
-    for line in text.splitlines():
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
-        if fence:
-            if m and m[1].startswith(fence) and not m[2].strip():fence=""
-        elif m:
-            fence=m[1]
-        else:
-            yield line
 
 
 def bindings(text,kind,keys):
@@ -3163,9 +3158,10 @@ fi
 
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
-  grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — .+' "$plan" \
+  plan_rows="$(live_record "$plan")" || fail "cannot read superseded plan: $plan"
+  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — .+' <<<"$plan_rows" \
     || fail "superseded plan lacks SUPERSEDED_BY path and reason: $plan"
-  bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' "$plan" \
+  bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' <<<"$plan_rows" \
     | grep -Ev '\|[[:space:]]*RECONCILIATION:[[:space:]]*(STALE|TODO|BLOCKED)[[:space:]]*$' \
     | head -n 1 || true)"
   [ -z "$bad_unchecked" ] \
@@ -3176,7 +3172,8 @@ if [ -n "$steer_dir" ]; then
   [ -d "$steer_dir" ] || fail "steer directory not found: $steer_dir"
   undeclared=0
   while IFS= read -r -d '' steer; do
-    if ! grep -Eqi '^supersedes:[[:space:]]+[^[:space:]]' "$steer"; then
+    steer_rows="$(live_record "$steer")" || fail "cannot read steer: $steer"
+    if ! grep -Eqi '^supersedes:[[:space:]]+[^[:space:]]' <<<"$steer_rows"; then
       undeclared=$((undeclared + 1))
     fi
   done < <(find "$steer_dir" -maxdepth 1 -type f \( -iname '*steer*.md' -o -iname '*advisory*.md' \) -print0)

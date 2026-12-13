@@ -100,6 +100,12 @@ sed -i 's/^- Create src\//- Unit 1: Create src\//; s/^- Add tests\//- Unit 2: Ad
 check_fail_contains "new phase with three units needs declarations" "$f" \
   "3+ declared units require unit_independence and change_class"
 
+sed -i '/^- Unit 3:/i ## Notes\n\n## work' "$f"
+check_fail_contains "split work still needs declarations" "$f" \
+  "3+ declared units require unit_independence and change_class"
+sed -i '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' "$f"
+check_pass "split work with declarations" "$f"
+
 f="$tmp/bad_independence.md"
 make_valid "$f"
 sed -i '/^Depends on phases:/a unit_independence: ordered\nchange_class: reversible-local-multi' "$f"
@@ -118,6 +124,15 @@ sed -i '/^Depends on phases:/a unit_independence: independent\nchange_class: rev
 sed -i '/^## Evidence required in transcript/i - gh release create v1.2.3 — property: provenance; scope: publishes an external release; expected: exit 0' "$f"
 check_fail_contains "external mutation cannot be reversible-local" "$f" \
   "reversible-local cannot authorize external mutation commands"
+
+sed -i '/^- gh release/i ## Notes\n\n## mandatory commands' "$f"
+check_fail_contains "later external command cannot be reversible-local" "$f" \
+  "reversible-local cannot authorize external mutation commands"
+sed -i '/^## mandatory commands/i ~~~~' "$f"
+sed -i '/^- gh release/a ~~~~' "$f"
+check_pass "illustrative external command is inert" "$f"
+sed -i '/^~~~~$/d; s/gh release create/echo version/; s/publishes an external release/reports the version/' "$f"
+check_pass "later local command remains valid" "$f"
 
 f="$tmp/external_amortization.md"
 make_valid "$f"

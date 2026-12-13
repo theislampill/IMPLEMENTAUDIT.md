@@ -331,21 +331,22 @@ selected="$grant"
 
 if [ -n "$state" ]; then
   inconsistent() { fail "AUTHORIZATION INCONSISTENT ($*)"; }
-  active_grants="$(awk -F "|" '
+  owner_grants="$(awk -F "|" '
     NF>=11 {
       for(i=3;i<=9;i++)gsub(/^[[:space:]]+|[[:space:]]+$/, "", $i)
-      if($4=="standing-authorization" && $5=="owner") {
-        row=$3 "|" $6 "|" $9
-        if($8=="active") {
-          if(seen[row]++)exit 1
-          print row
-        } else withdrawn[row]=1
-      }
-    }
-    END {for(row in withdrawn) if(row in seen)exit 1}' <<<"$state_rows")" || inconsistent "duplicate, withdrawn or unreadable active grant"
+      if($4=="standing-authorization" && $5=="owner") print $3 "|" $6 "|" $8 "|" $9
+    }' <<<"$state_rows")" || inconsistent "unreadable grant rows"
   found=no; commit=no; push=no; release=no
-  while IFS="|" read -r ref action record; do
+  while IFS="|" read -r ref action status record; do
+    [[ $status == active ]] || continue
     [ -n "$record" ] || inconsistent "missing active grant"
+    matches=0
+    while IFS="|" read -r source subject lifecycle path; do
+      [[ $source == "$ref" && $subject == "$action" && ( $path == "$record" || $path -ef $record ) ]] || continue
+      [[ $lifecycle == active && $matches == 0 ]] || inconsistent "duplicate or withdrawn active grant"
+      matches=1
+    done <<<"$owner_grants"
+    [[ $matches == 1 ]] || inconsistent "unreadable active grant"
     read_grant "$record"
     [[ $(value source) == "$ref" && $(value action) == "$action" ]] || inconsistent "grant metadata differs from STATE"
     if [ "$record" = "$auth" ]; then
@@ -355,7 +356,7 @@ if [ -n "$state" ]; then
     [[ $action =~ (^|[^[:alnum:]])commit([^[:alnum:]]|$) ]] && commit=yes
     [[ $action =~ (^|[^[:alnum:]])push([^[:alnum:]]|$) ]] && push=yes
     [[ $action =~ (^|[^[:alnum:]])(tag|release|publish|publication|provenance)([^[:alnum:]]|$) ]] && release=yes
-  done <<<"$active_grants"
+  done <<<"$owner_grants"
   [ "$found" = yes ] || inconsistent "STATE lacks one active source-bound authorization row"
   grant="$state_rows"
   for label in Commit Push 'Tag/release/publication/provenance'; do

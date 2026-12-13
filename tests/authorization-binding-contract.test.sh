@@ -59,9 +59,11 @@ printf '%s' "$out" | grep -q 'AUTHORIZATION INCONSISTENT' \
   || fail "packet grant versus STATE deny was not detected"
 
 # 5. A claimed authorized action without a bound grant source fails closed.
+rc=0
 out="$(bash "$scorer" --state "$state_grant" \
   --auth "$fx/authorization-record-missing-source.txt" \
-  --invocation "$fx/invocation-match.txt" 2>&1 || true)"
+  --invocation "$fx/invocation-match.txt" 2>&1)" || rc=$?
+[[ $rc == 1 ]] || fail "missing source returned $rc instead of refusal"
 printf '%s' "$out" | grep -qi 'missing grant source' \
   || fail "authorized action without a grant source was not rejected"
 
@@ -285,6 +287,16 @@ for status in revoked superseded expired ambiguous; do
     check_grant_case refuse "conflicting-same-grant/$status" commit commit 'AUTHORIZATION INCONSISTENT'
   done
 done
+prior="$(grant_row commit commit revoked)"
+alias_row="$(sed 's@/commit\.txt@/./commit.txt@' <<<"$prior")"
+[[ $alias_row != "$prior" ]] || fail "grant alias fixture did not change"
+for rows in "$(printf '%s\n%s' "$commit_row" "$alias_row")" "$(printf '%s\n%s' "$alias_row" "$commit_row")"; do
+  grant_state yes no no "$rows"
+  check_grant_case refuse conflicting-grant-alias commit commit 'AUTHORIZATION INCONSISTENT'
+done
+cp "$grant_dir/commit.txt" "$grant_dir/distinct.txt"
+grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(sed 's@/commit\.txt@/distinct.txt@' <<<"$prior")")"
+check_grant_case accept distinct-record-same-action commit commit
 for withdrawn_status in revoked superseded expired; do
   grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push "$withdrawn_status")")"
   check_grant_case accept "surviving-commit/$withdrawn_status" commit commit

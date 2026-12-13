@@ -505,8 +505,8 @@ try:
                 values={}
                 for part in row.split("|"):
                     key,sep,value=part.strip().partition(":")
-                    if sep and key.lower() in ("claim","surface","status","evidence-surface","coverage","capture","evidence"):
-                        if key!=key.lower() or key in values:refuse("ambiguous closure claim field")
+                    if sep and key.strip().lower() in ("claim","surface","status","evidence-surface","coverage","capture","evidence"):
+                        if key!=key.strip().lower() or key in values:refuse("ambiguous closure claim field")
                         values[key]=value.strip()
                 if values.get("status") not in ("verified","not-applicable"):refuse('unclosed required closure claim')
                 if values.get("coverage")=="full":
@@ -574,9 +574,9 @@ try:
                     if parts[1::2]!="IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE".split():
                         refuse("phase verification order")
                     results=parts[4]
-                    criteria=re.split(r"(?m)^## Acceptance criteria\b.*$",parts[2])
+                    criteria=re.split(r"(?im)^[ \t]*##[ \t]+Acceptance criteria\b.*$",parts[2])
                     if len(criteria)!=2:refuse("missing or duplicate acceptance criteria")
-                    section=re.split(r"(?m)^## |^---$",criteria[1])[0]
+                    section=re.split(r"(?m)^[ \t]*(?:##[ \t]+|---[ \t]*$)",criteria[1])[0]
                     items=re.findall(r"(?m)^\s*-\s+(.+)$",section)
                     verdicts=re.findall(r"(?im)^[ \t]*-[ \t]*\[([^]\n]+)\](?!\()[ \t]*(.*)$",results)
                     if not items or len(items)!=len(verdicts):refuse("phase has unverified required criterion")
@@ -598,7 +598,7 @@ try:
                 if 'Finding' in row and 'Status' in row and row['Status'].lower() not in {'closed','done','verified','resolved','not-applicable','deferred'}:refuse('nonterminal in-scope ledger item')
                 if row.get('Consequential','').lower()=='yes' and row.get('Disposition') in {'pending','unresolved',''}:refuse('unresolved consequential residual')
                 if row.get('Disposition') in {'deferred','transferred','owner-assigned','risk-accepted'} and not concrete(row.get('Owner / policy ref')):refuse('residual lacks owner/policy disposition')
-            deliverables=re.findall(r'(?ms)^## Deliverables\s*\n(.*?)(?=^## |\Z)',roadmap)
+            deliverables=re.findall(r'(?ms)^##[ \t]+Deliverables[ \t]*\n(.*?)(?=^##[ \t]+|\Z)',"\n".join(live_lines(roadmap)))
             for block in deliverables:
                 for line in block.splitlines():
                     if not line.strip():continue
@@ -1272,7 +1272,8 @@ if roadmap.is_file():
         n=row.get("#",row.get("Phase",""))
         if n.isdigit() and not (root/"phases"/("phase-"+n+".md")).is_file():
             raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
-        fallback.setdefault(n,family(row.get("Status","").lower()))
+        if n.isdigit() and n in fallback:raise ValueError("duplicate declared phase "+n)
+        fallback[n]=family(row.get("Status","").lower())
 if sys.argv[3]!="full":sys.exit(0)
 captures=set()
 for phase in sorted((root/"phases").rglob("phase-*.md")):
@@ -1665,7 +1666,7 @@ if [ -f "$state" ]; then
       sub(/[[:space:]]+$/, "", value)
       return value
     }
-    /^## / {
+    /^##[ \t]/ {
       section = tolower(trim(substr($0, 4)))
       if (section == "current phase") sections++
       if (section == "andon log") andon_sections++
@@ -1870,7 +1871,7 @@ if [ -f "$claim" ]; then
       if (f!="") {
         if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
       } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
-      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]].+)$/) found=1
+      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
     }
     END {if(!found)exit 1}
   ' "$sibling_state"; then

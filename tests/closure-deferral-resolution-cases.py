@@ -88,6 +88,39 @@ def history(root, *, residual='none'):
 
 def main():
     results = []
+    pending = 'closure evidence retains a pending or in-progress marker'
+    digest = 'receiving dependency digest differs'
+    unresolved = 'unresolved consequential residual'
+    assignment = "nonterminal disposition 'pending' blocks closure"
+    reasons = {
+        'pair-with-stale-history': digest,
+        'unpadded-predating-append': 'predates the decision',
+        'illustrative-': 'expected one selected STATE residual section',
+        'assignment-fenced-': assignment,
+        'history-fenced-': pending,
+        'neighbor-': unresolved,
+        'params': 'run(bound-without-value-or-range)',
+        'only': 'run(unbound)',
+        'unpaired': assignment,
+        'wrong-row-hash': 'deferral exact row identity differs',
+        'wrong-selected-state': unresolved,
+        'blank-separated-conflict': 'differs from the unique selected STATE residual',
+        'wrong-authority-hash': digest,
+        'wrong-bound-scope': 'phase(=1 vs bound 2)',
+        'compact-grant-date': 'invalid authority date',
+        'duplicate-pair': 'duplicate deferral-resolution identity',
+        'indented-pair': 'deferral-resolution must use its exact unindented key',
+        'pair-pending-proof-': pending,
+        'history-pending-proof-': pending,
+        'current-unresolved-quote': 'differs from the unique terminal selected STATE residual',
+        'non-quote-span': 'distinct Markdown quotation lines only',
+        'stale-history-hash': digest,
+        'mixed-current-and-history': pending,
+        'unmarked-current-quote': pending,
+        'pending-then-complete': pending,
+        'complete-then-pending': pending,
+        'omitted-inventory-evidence': 'applicable closure evidence inventory differs',
+    }
     with tempfile.TemporaryDirectory(prefix='deferral-resolution-') as temporary:
         parent = Path(temporary).resolve()
         def case(name, want, setup=None, change=None, terminal=False):
@@ -104,7 +137,11 @@ def main():
             before = yield_cases.inventory(root)
             result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, timeout=30)
             assert before == yield_cases.inventory(root), name + ': input mutation'
-            assert (result.returncode == 0) == want, name + '\n' + result.stdout + result.stderr
+            detail = name + '\n' + result.stdout + result.stderr
+            assert result.returncode == (0 if want else 1), detail
+            if not want:
+                reason, = [v for prefix, v in reasons.items() if name.startswith(prefix)]
+                assert reason in result.stderr, detail
             if terminal and want:
                 observed = json.loads(result.stdout.splitlines()[-1])
                 assert observed['authority'] == 'NONE' and observed['effect_authority'] is False

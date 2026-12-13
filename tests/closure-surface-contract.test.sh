@@ -936,6 +936,23 @@ expect_fail_diag 'fixtures/claim-boundaries/negative-proposed-block-omitted-anch
 
 # --- Fable review of PR #31: adversarial regressions -----------------------
 tmp="$(mktemp -d)"
+{
+  printf '~~~~example\n'
+  cat "$fx/residual-repeat-b.md"
+  printf '\n~~~~\n'
+} > "$tmp/illustrative-residual.md"
+bash "$scorer" --residual-routing "$fx/residual-repeat-a.md" "$tmp/illustrative-residual.md" >/dev/null \
+  || fail "illustrative row counted as a repeated residual"
+{
+  cat "$fx/residual-repeat-b.md"
+  printf '\n~~~~example\n'
+  cat "$fx/residual-routed-b.md"
+  printf '\n~~~~\n'
+} > "$tmp/unrouted.md"
+if out=$(bash "$scorer" --residual-routing "$fx/residual-repeat-a.md" "$tmp/unrouted.md" 2>&1) ||
+   [[ $out != *"has no durable tracker"* ]]; then
+  fail "illustrative tracker credited: $out"
+fi
 sed 's/still-producing: false/still-producing: true/' "$fx/terminal-restat-matches-PASS.md" > "$tmp/producing-terminal.md"
 expect_fail_diag "$tmp/producing-terminal.md" \
   'check-closure-surface: external evidence transcript-a: still-producing snapshot cannot support terminal use' \
@@ -963,6 +980,16 @@ printf '%s\n' \
   'claim: api-observation | surface: api | property: behavioral | status: verified | evidence-surface: api | external-kind: observation' \
   > "$tmp/external-observation.md"
 expect_pass "$tmp/external-observation.md"
+sed 's/external-kind: observation/external-kind:mutation/' \
+  "$tmp/external-observation.md" > "$tmp/compact.md"
+expect_fail_diag "$tmp/compact.md" \
+  'check-closure-surface: claim api-observation: external mutation requires external-mutation-record' \
+  'compact mutation without a linked record'
+
+for pair in 'status : failed | status: verified' 'status: verified | status : failed'; do
+  sed "s/status: verified/$pair/" "$tmp/external-observation.md" > "$tmp/padded.md"
+  expect_fail_diag "$tmp/padded.md" 'check-closure-surface: malformed status field' 'padded status'
+done
 
 printf '%s\n' \
   'claim: legacy-source-api-evidence | surface: source | property: structural | status: verified | evidence-surface: api' \
@@ -1379,6 +1406,14 @@ printf '%s\n' 'SUPERSEDED_BY: plan-b.md — authority narrowed' '# Plan A' \
   '- [ ] unfinished task | RECONCILIATION: TODO' > "$tmp/plan-a.md"
 bash "$scorer" "$tmp/two.md" --superseded-plan "$tmp/plan-a.md" >/dev/null 2>&1 \
   || fail "properly reconciled superseded plan rejected"
+printf '~~~~example\n~~~\n- [ ] illustrative\n~~~~\n' >> "$tmp/plan-a.md"
+bash "$scorer" "$tmp/two.md" --superseded-plan "$tmp/plan-a.md" >/dev/null \
+  || fail "illustrative unchecked task counted as live"
+printf 'SUPERSEDED_BY: other.md — conflicting header\n' >> "$tmp/plan-a.md"
+if out=$(bash "$scorer" "$tmp/two.md" --superseded-plan "$tmp/plan-a.md" 2>&1) ||
+   [[ $out != *"superseded plan lacks"* ]]; then
+  fail "ambiguous plan header did not refuse as intended: $out"
+fi
 mkdir "$tmp/steers"
 for n in 1 2 3; do printf '# round %s\n' "$n" > "$tmp/steers/ROUND-$n-STEER.md"; done
 if ! bash "$scorer" "$tmp/two.md" --steer-dir "$tmp/steers" >"$tmp/steer.out" 2>"$tmp/steer.err"; then
@@ -1498,7 +1533,13 @@ mkdir "$tmp/budget-repo"
   git config user.email test@example.invalid
   git config user.name 'Closure Contract Test'
   printf 'stochasticity_budget: 3\n' > budget.md
-  git add budget.md
+  printf '~~~~example\nstochasticity_budget: 3\n~~~~\n' > example.md
+  cat budget.md example.md > mixed.md
+  printf 'stochasticity_budget: 1\n' > smaller.md
+  cat smaller.md example.md > illustrated.md
+  cat smaller.md budget.md > conflict.md
+  cat budget.md smaller.md > reversed.md
+  git add budget.md example.md mixed.md illustrated.md conflict.md reversed.md
   git commit -qm 'declare budget'
   budget_start="$(git rev-parse HEAD)"
   printf 'verify\n' > marker.txt
@@ -1521,7 +1562,17 @@ EOF
     'equivalent_config_attempts: 3/1' 'terminal_qualification: QUALIFIED' \
     'stochasticity_budget: 3' "stochasticity_budget_anchor: $budget_start" \
     'stochasticity_budget_path: budget.md' >> closure.md
-  bash "$repo_root/$scorer" closure.md >/dev/null 2>&1
+  bash "$repo_root/$scorer" closure.md >/dev/null 2>&1 || exit 1
+  for name in mixed example illustrated conflict reversed; do
+    sed "s/path: budget.md/path: $name.md/" closure.md > selected.md
+    rc=0
+    out=$(bash "$repo_root/$scorer" selected.md 2>&1) || rc=$?
+    if [[ $name == mixed ]]; then
+      [[ $rc == 0 ]] || fail "live tracked budget beside example refused: $out"
+    elif [[ $rc != 1 || $out != *"not present in its tracked start-anchor declaration"* ]]; then
+      fail "wrong tracked budget outcome for $name ($rc): $out"
+    fi
+  done
 ) || fail "start-anchor-tracked stochasticity budget rejected"
 sed -e "s/AUDIT_VERIFY_ANCHOR: $verify_sha/AUDIT_VERIFY_ANCHOR: invalid/" \
     -e 's/equivalent_config_attempts: 3\/1/equivalent_config_attempts: 1\/0/' \
@@ -1534,9 +1585,35 @@ printf '%s\nAUDIT_START_ANCHOR: %s\nAUDIT_VERIFY_ANCHOR: %s\n%s\n%s\n%s\n%s\n' "
   'REANCHOR_DISPOSITION: unchanged' 'REANCHOR_EVIDENCE: none' \
   'equivalent_config_attempts: 1/0' 'terminal_qualification: QUALIFIED' \
   > "$tmp/zero-pass-qualified.md"
-if reanchor_check "$tmp/zero-pass-qualified.md" >/dev/null 2>&1; then
-  fail "zero-pass terminal accepted as QUALIFIED"
-fi
+refuse_anchor() {
+  local rc=0 out
+  out=$(reanchor_check "$1" 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"$2"* ]] || fail "expected $2, got $rc: $out"
+}
+refuse_anchor "$tmp/zero-pass-qualified.md" "AUDIT_VERIFY_ANCHOR must equal current HEAD"
+sed "s/$start_sha/$verify_sha/g" "$tmp/zero-pass-qualified.md" > "$tmp/current-zero.md"
+refuse_anchor "$tmp/current-zero.md" "a zero-pass equivalent configuration cannot be QUALIFIED"
+sed 's/attempts: 1\/0/attempts: 1\/1/' "$tmp/current-zero.md" > "$tmp/current-pass.md"
+reanchor_check "$tmp/current-pass.md" >/dev/null || fail "current one-pass rejected"
+
+# Change the nested artifact and its digest together to exercise selection.
+cp "$tmp/finding-r7.md" "$tmp/live-finding"
+for form in illustrative mixed contradictory; do
+  {
+    printf '~~~~example\n~~~\n'
+    cat "$tmp/live-finding"
+    printf '~~~~\n'
+    if [[ $form != illustrative ]]; then cat "$tmp/live-finding"; fi
+    if [[ $form == contradictory ]]; then printf 'Disposition: withdrawn\n'; fi
+  } > "$tmp/finding-r7.md"
+  hash=$(sha256sum "$tmp/finding-r7.md" | awk '{print $1}')
+  sed "s/$finding_hash/$hash/" "$tmp/reanchor-superseded.md" > "$tmp/nested.md"
+  if [[ $form == mixed ]]; then
+    reanchor_check "$tmp/nested.md" >/dev/null || fail "mixed finding refused"
+  else
+    refuse_anchor "$tmp/nested.md" "evidence artifact is not bound"
+  fi
+done
 
 # #89 R0010: publication verification is digest identity, not label identity.
 publication_identity_controls "$tmp"

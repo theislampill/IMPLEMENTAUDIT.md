@@ -97,7 +97,7 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
             entries['capture-error.txt'] = (type(error).__name__ + ': ' + str(error) + '\n').encode()
             emit_bundle(self._testMethodName, entries, complete=False)
             raise
-        emit_bundle(self._testMethodName, entries)
+        emit_bundle(self._testMethodName, entries, complete=self.setup_error is None)
 
     def collect_evidence(self, entries):
         def collect(directory, prefix):
@@ -111,8 +111,11 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
 
         # Only the owned run inputs and reader output, never the repository or
         # .git/config, environment values, credentials, or unrelated directories.
-        roots = [self.run] if hasattr(self, 'run') else sorted((self.repo / '.IMPLEMENTAUDIT/runs').glob('*'))
+        # Before claim succeeds, self.run is unittest.TestCase.run.
+        roots = [self.run] if 'run' in vars(self) else sorted((self.repo / '.IMPLEMENTAUDIT/runs').glob('*'))
         for number, run in enumerate(roots):
+            if run.is_symlink():
+                self.fail('unexpected aliased fixture root')
             if run.is_dir():
                 collect(run, 'inputs/' + str(number))
         entries.update({'initial/' + name: raw for name, raw in self.initial_inputs.items()})
