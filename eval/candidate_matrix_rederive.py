@@ -4323,7 +4323,7 @@ def _eval_rule(rule, texts, summary, exact=None):
         pattern = rule["pattern"]
         if (exact is not None and rule.get("role", "assistant") == "assistant"
                 and pattern[:2] == r"\A" and pattern[-2:] == r"\Z"):
-            return bool(re.search(pattern, exact["assistant"], re.IGNORECASE | re.MULTILINE))
+            return re.fullmatch(pattern, exact["assistant"]) is not None
         return search(pattern) is not None
     if kind == "absent":
         return search(rule["pattern"]) is None

@@ -81,6 +81,15 @@ cp fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md \
 bash scripts/check-cold-review-contract.sh --run-root "$successor_root" \
   >/dev/null 2>&1 || fail "#86 run-root mode rejected carried provisional findings"
 packet="$successor_root/issue-86-runtime-non-verdict-replacement.md"
+sed -i 's/^## Andon log/##\tAndon log/' "$successor_root/STATE.md"
+bash scripts/check-cold-review-contract.sh --run-root "$successor_root" >/dev/null \
+  || fail "tab-separated Andon heading lost its occurrence"
+sed -i '/^| 1 | o1/i ##\tNotes' "$successor_root/STATE.md"
+rc=0
+out=$(bash scripts/check-cold-review-contract.sh --run-root "$successor_root" 2>&1) || rc=$?
+[[ $rc == 1 && $out == *"predecessor_occurrence must resolve"* ]] \
+  || fail "Notes supplied transport evidence or wrong refusal: $rc $out"
+write_transport_state "$successor_root"
 (
   cp "$packet" "$successor_root/untouched.txt"
   sed -i '/^## finding-a/i ```' "$packet"

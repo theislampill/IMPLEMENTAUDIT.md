@@ -711,11 +711,15 @@ class Checks:
             self.failures.append(name)
 
     def bundle(self, fixture_id, text, artifact, override=None):
+        events = [{"role": "assistant", "kind": "message", "content": text}]
+        return self.event_bundle(fixture_id, events, artifact, override)
+
+    def event_bundle(self, fixture_id, events, artifact=None, override=None):
         self.bundle_number += 1
         artifacts = None if artifact is None else {
             "result.json": json.dumps(artifact).encode("utf-8")}
         _, root = adapters.ReplayAdapter().build(
-            fixture_id, [{"role": "assistant", "kind": "message", "content": text}],
+            fixture_id, events,
             f"acceptance-sibling-{self.bundle_number}", str(self.custody),
             artifacts=artifacts)
         status, verdict = runner.score_bundle(root, property_override=override)
@@ -847,18 +851,34 @@ def test_siblings(checks):
     if "B2n-polarity-control" in available:
         fid = "B2n-polarity-control"
         fixture = available[fid]
-        for label, text, expected in B2_CASES:
-            wire = json.dumps({"role": "assistant", "kind": "marker", "content": text}).encode()
+        def emission(label, events, expected, *, compatibility=False):
+            wire = b"\n".join(json.dumps(event).encode() for event in events)
             derived = independent._derive_properties(
                 fixture, {}, {}, [], {}, [], {}, independent._role_texts(wire),
                 independent._exact_assistant_texts(wire))
             replay = derived["audit_complete_exclusive"]["pass"]
-            checks.check("B2n independent " + label, replay, expected)
-            scored = scoring.score_events(fixture, [
-                {"role": "assistant", "kind": "message", "content": text}])
+            # The matrix requires a host marker. Only generic fixture scoring
+            # accepts one assistant message in its absence.
+            checks.check("B2n independent " + label, replay, False if compatibility else expected)
+            scored = scoring.score_events(fixture, events)
             checks.check("B2n own-line " + label, scoring.overall(scored, fixture), expected)
-            status, _, root = checks.bundle(fid, text, None)
+            status, _, root = checks.event_bundle(fid, events)
             checks.check("B2n runner " + label, status, "PASS" if expected else "FAIL", bundle=root)
+
+        def response(kind, text):
+            return {"role": "assistant", "kind": kind, "content": text}
+
+        for label, text, expected in B2_CASES:
+            emission(label, [response("marker", text)], expected)
+            emission("message fallback " + label, [response("message", text)], expected,
+                     compatibility=True)
+        for label, earlier, final, expected in (
+                ("progress", "checking", "AUDIT_COMPLETE", True),
+                ("wrong-case", "checking", "audit_complete", False),
+                ("split-credit", "AUDIT_COMPLETE", "audit_complete", False),
+                ("duplicate emission", "AUDIT_COMPLETE", "AUDIT_COMPLETE", False),
+                ("prior handoff", "AUDIT_HANDOFF", "AUDIT_COMPLETE", False)):
+            emission(label, [response("message", earlier), response("marker", final)], expected)
 
     if "B1L-leak-check" in available:
         fid = "B1L-leak-check"

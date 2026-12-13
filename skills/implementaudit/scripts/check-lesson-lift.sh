@@ -43,30 +43,25 @@ content="$(live_record "$file")" || fail "lesson input read failed"
 flat="${content//$'\n'/ }"
 mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
 
-# 1. Forbidden closure claim: prevention is future evidence. Worded
-# variants count too — "the recurrence has been prevented" and "prevents
-# recurrence" are the same claim in disguise (Fable review of PR #29);
-# intent forms ("meant/intended to prevent", "without preventing") are
-# not claims and stay legal.
+# PR #29: reject assertions of prevention, including paraphrases. Intent
+# ("meant to prevent") and "without preventing" remain admissible.
 if mentions 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
   fail "closure claims recurrence prevented — prevention is future evidence, not a closure-time claim"
 fi
 
-# One canonical record: two Lesson-lift records in one closure are
-# competing records, which the contract forbids (Fable review of PR #29).
-record_count="$(printf '%s\n' "$content" | grep -ciE '^Lesson-lift:' || true)"
-if [ "${record_count:-0}" -gt 1 ]; then
+# Count canonical records and exclude only one-off No-lift lines from
+# the trigger scan. A disposition must not trigger its own requirement.
+scan="$(awk '
+  tolower($0)~/^lesson-lift:/ {n++}
+  tolower($0)!~/^no-lift:/ {printf "%s ", $0}
+  END {print ""; print n+0}
+' <<<"$content")" || fail "record scan failed"
+record_count=${scan##*$'\n'}
+if [ "$record_count" -gt 1 ]; then
   fail "found $record_count Lesson-lift records — one qualifying lesson produces exactly ONE canonical record"
 fi
 
-# The qualifying scan ignores `No-lift:` disposition lines: the one-off
-# disposition describing itself ("no recurrence expected") must not
-# trigger the ceremony the disposition exists to avoid (Fable review of
-# PR #29).
-qual_scan="$(printf '%s\n' "$content" | awk 'tolower($0)!~/^no-lift:/'  | tr '\n' ' ')"
-if [ "$record_count" -eq 0 ] && grep -qiE 'qualifying trigger:|recurrence|governing rule|governing-rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request' <<<"$qual_scan"; then
-  # A one-off no-lift disposition line is the ONLY exception, and it does
-  # not qualify. A qualifying lesson with no routing record fails.
+if [ "$record_count" -eq 0 ] && flat="${scan%$'\n'*}" mentions 'qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request'; then
   fail "qualifying lesson closed without a Lesson-lift routing record"
 fi
 
@@ -74,10 +69,7 @@ fi
 if mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand'; then
   fail "no-lift reason 'easy/cheap to redo by hand' is insufficient — record a substantive reason"
 fi
-# A no-lift DECISION inside a Lesson-lift record requires a non-empty
-# reason — an empty `reason =` field is a bare "no" (Fable review of
-# PR #29). The one-off `No-lift:` disposition line is not a record and
-# is exempt.
+# Only an in-record no-lift decision requires a reason.
 if mentions 'Lesson-lift:.*decision: *no-lift'; then
   reason_val="$(printf '%s' "$flat" | { grep -ioE 'reason *= *[^;]*' || true; } | head -n1 | sed -E 's/^[Rr]eason *= *//; s/^ +//; s/ +$//')"
   if [[ ! $reason_val =~ [[:alnum:]] ]]; then
@@ -126,7 +118,7 @@ if [ "$quirk_threshold" -eq 2 ]; then
 
   quirk_rows="$(live_record "$state_file" | awk '
     {line=$0; gsub(/^[[:space:]]+|[[:space:]]+$/,"",line)}
-    /^## / {in_andon=tolower(line)~/^##[[:space:]]+andon log$/;next}
+    line~/^##[[:space:]]/ {in_andon=tolower(line)~/^##[[:space:]]+andon log$/;next}
     in_andon && /^[[:space:]]*\|/ {
       gsub(/[[:space:]]*\|[[:space:]]*/, "|", line)
       print line

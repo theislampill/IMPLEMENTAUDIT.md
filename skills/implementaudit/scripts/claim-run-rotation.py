@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 126111
-_INITIALIZATION_VALIDATOR_SHA256 = 'ea38e69b3198cce70d12804231284ce8d5e3afa1e9865b5fc21b6145d1985b8d'
+_INITIALIZATION_VALIDATOR_BYTES = 126180
+_INITIALIZATION_VALIDATOR_SHA256 = '00a425635d11aaefc7320937c5dd653526822abfd50abaafbaf8351f387f85a4'
 
 
 def _initialization_context(controller, run):
@@ -5939,7 +5939,7 @@ def _validate_initialized_content(context, population):
                 fence = mark[1]
             else:
                 yield line
-    sections = re.findall(r'(?ims)^##[ \t]+Current phase[ \t]*\n(.*?)(?=^##[ \t]|\Z)', '\n'.join(live('STATE.md')))
+    sections = re.findall(r'(?ims)^[ \t]*##[ \t]+Current phase[ \t]*\n(.*?)(?=^[ \t]*##[ \t]|\Z)', '\n'.join(live('STATE.md')))
     if len(sections)!=1:
         raise RotationError('initialization requires one Current phase')
     state = sections[0]
@@ -5947,7 +5947,7 @@ def _validate_initialized_content(context, population):
         found = re.findall(r'^[ \t]*\|[ \t]*' + re.escape(name) + r'[ \t]*\|([^|\n]*)\|[ \t]*$', state, re.M)
         if len(found) != 1:
             raise RotationError('initialized STATE requires one exact ' + name + ' row')
-        return found[0].strip().strip('`')
+        return found[0].strip().strip('\x60').strip()
     if (value('Run root') != context['run_root_identity'] or
             value('Baseline ref') != _git_text(context['repo'], 'rev-parse', 'HEAD')):
         raise RotationError('initialized STATE does not bind the real run and source baseline')

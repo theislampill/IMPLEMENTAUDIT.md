@@ -79,6 +79,20 @@ make_valid() {
 # ------------------------------------------------------------------
 check_pass "valid-full-spec fixture" fixtures/phase-validation/valid-full-spec.md
 
+# The shell surface alone cannot establish that ordered steps have verification.
+mkdir "$tmp/no-python"
+for tool in dirname sed cat; do
+  ln -s "$(command -v "$tool")" "$tmp/no-python/$tool"
+done
+for spec in valid-full-spec negative-multistep-no-per-step-verify; do
+  rc=0
+  out=$(PATH="$tmp/no-python" "$BASH" skills/implementaudit/scripts/validate-phase.sh \
+    "fixtures/phase-validation/$spec.md" 2>&1) || rc=$?
+  [[ $rc == 2 && $out == *"Python is required for phase validation"* ]] ||
+    { printf 'unexpected Python-free outcome: %s %s\n' "$rc" "$out" >&2; exit 1; }
+done
+PATH="$tmp/no-python" "$BASH" skills/implementaudit/scripts/validate-phase.sh --explain >/dev/null
+
 # ------------------------------------------------------------------
 # Unit independence and ceremony proportionality (#83)
 # ------------------------------------------------------------------
@@ -131,6 +145,10 @@ check_fail_contains "external mutation cannot be reversible-local" "$f" \
 sed -i '/^- gh release/i ## Notes\n\n## mandatory commands' "$f"
 check_fail_contains "later external command cannot be reversible-local" "$f" \
   "reversible-local cannot authorize external mutation commands"
+sed -i 's/publishes an external release/command 2 updates package/' "$f"
+check_fail_contains "numbered scope cannot hide an external command" "$f" \
+  "reversible-local cannot authorize external mutation commands"
+sed -i 's/command 2 updates package/publishes an external release/' "$f"
 sed -i 's/^change_class: reversible-local$/change_class: irreversible-local/' "$f"
 check_fail_contains "irreversible local class cannot cover external commands" "$f" \
   "irreversible-local cannot authorize external mutation commands"
@@ -147,6 +165,16 @@ check_pass "scope prose does not classify a command" "$f"
 sed -i 's/release inventory/branch update/;s/echo version v1.2.3/git push origin main/' "$f"
 check_fail_contains "later git push cannot be local" "$f" \
   "reversible-local cannot authorize external mutation commands"
+sed -i 's/git push origin main/git -C . push origin main/' "$f"
+check_fail_contains "git global options retain push classification" "$f" \
+  "reversible-local cannot authorize external mutation commands"
+sed -i 's/git -C . push origin main/bash scripts\/build-release-asset.sh --check/' "$f"
+check_pass "local release asset validation" "$f"
+sed -i 's/branch update/command 1 output/;s/^change_class: reversible-local$/change_class: irreversible-local/' "$f"
+check_pass "local action with numbered description" "$f"
+sed -i 's/bash scripts\/build-release-asset.sh --check/git push origin main/' "$f"
+check_fail_contains "numbered push description still classified" "$f" \
+  "irreversible-local cannot authorize external mutation commands"
 sed 's/^## Implementation steps/ ## Implementation steps/' \
   fixtures/phase-validation/negative-multistep-no-per-step-verify.md > "$tmp/indented.md"
 check_fail_contains "indented ordered steps need verification" "$tmp/indented.md" \

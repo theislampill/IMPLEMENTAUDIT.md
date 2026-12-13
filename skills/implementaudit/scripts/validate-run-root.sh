@@ -38,7 +38,7 @@ def live_lines(text):
         elif m:
             fence=m[1]
         else:
-            yield line
+            yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
 def record_rows(lines,title="## Current phase",padding=" \t\x60"):
     active=False
     for line in lines:
@@ -333,7 +333,7 @@ def fields(text,section=None):
         text=blocks[0]
     result={}
     for line in text.splitlines():
-        cells=[x.strip(' \t`') for x in line.split('|')[1:-1]] if line.startswith('|') else []
+        cells=[x.strip(' \t`') for x in line.split('|')[1:-1]] if line.lstrip().startswith('|') else []
         match=re.match(r'^(?:- )?([^:]+):\s*(.*)$',line)
         if len(cells)==2 and cells[0] not in {'Field','Input'} and not cells[0].startswith('---'):
             key,value=cells

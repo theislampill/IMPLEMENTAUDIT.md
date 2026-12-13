@@ -113,7 +113,8 @@ def main():
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
             passed &= expected_exit is None or completed.returncode == expected_exit
             if name == 'terminal-duplicate':
-                passed &= 'no disposition' in completed.stderr and not completed.stdout.strip()
+                passed &= (contains in completed.stderr.splitlines() and 'Traceback' not in completed.stderr
+                           and 'no disposition' in completed.stderr and not completed.stdout.strip())
             if expected and completed.returncode == 0:
                 try:
                     result = json.loads(completed.stdout.splitlines()[-1])
@@ -180,6 +181,27 @@ def main():
                 replace(path, header, (extra if live else illustrate(extra)) + header)
             case('r37-second-criteria-' + str(live), 'TERMINAL_CLOSURE', not live, criteria,
                  contains='duplicate acceptance criteria' if live else '', expected_exit=int(live))
+
+        for role, key in [('TERMINAL_CLOSURE', 'Audit object state'), ('AUDITED_HANDOFF', 'Next action')]:
+            for form in ('before', 'after', 'singleton', 'notes', 'fenced'):
+                def indented(root, record):
+                    state = root / 'STATE.md'
+                    text = state.read_text()
+                    original, = [line for line in text.splitlines() if line.startswith('| ' + key + ' |')]
+                    other = '  | ' + key + ' | conflicting |'
+                    if form == 'singleton':
+                        text = text.replace(original, '  ' + original)
+                    elif form == 'before':
+                        text = text.replace(original, other + '\n' + original)
+                    elif form == 'after':
+                        text = text.replace(original, original + '\n' + other)
+                    else:
+                        block = '  ## Notes\n' + other if form == 'notes' else illustrate(other)
+                        text = text.replace('\n## Andon log', '\n' + block + '\n## Andon log')
+                    state.write_text(text)
+                valid = form not in ('before', 'after')
+                case('r37-indented-' + role + form, role, valid, indented,
+                     contains='' if valid else 'duplicate record field: ' + key, expected_exit=int(not valid))
 
         def move_next_action(root, record):
             state = root / 'STATE.md'
@@ -350,7 +372,8 @@ def main():
         def quirk_heading(root,record,heading):
             quirk_rows(root,record)
             replace(root/'STATE.md','## Andon log',heading)
-        for name,heading in [('case','## ANDON LOG'),('illustration','## Andon log\n~~~\n## Example\n~~~')]:
+        for name,heading in [('case','## ANDON LOG'),('tab','##\tAndon log'),
+                             ('illustration','## Andon log\n~~~\n## Example\n~~~')]:
             case('r7-closure-repeat-'+name,'TERMINAL_CLOSURE',False,
                  lambda r,p:quirk_heading(r,p,heading),
                  contains='second distinct occurrence must use Blocker: environment-quirk',expected_exit=1)

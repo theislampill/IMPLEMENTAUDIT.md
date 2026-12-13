@@ -287,13 +287,23 @@ initialize_controller_fixture() {
 }
 # Exercise actual activation on fresh disposable claims. A held claim is
 # never repaired and retried. Record the full reference set on each side.
-for variant in table notes tab-notes conflicting example; do
+for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [ "$variant" = tab-notes ]; then
+  if [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
+    action='        '
+    if [ "$variant" = quoted-action ]; then action='inspect the constructed selection evidence'; fi
+    sed -i "s/^| Next action |.*/| Next action | \x60$action\x60 |/" "$init_repo/$rel/STATE.md"
+    grep -Fxq "| Next action | \`$action\` |" "$init_repo/$rel/STATE.md" || fail "action fixture differs"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = indent-notes ]; then
+    sed -i '/^| Next action |/i\  ## Notes' "$init_repo/$rel/STATE.md"
+    grep -Fxq '  ## Notes' "$init_repo/$rel/STATE.md" || fail "indented heading fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = tab-notes ]; then
     sed -i '/^| Next action |/i ##\tNotes' "$init_repo/$rel/STATE.md"
     reason='initialized STATE requires one exact Next action row'
   elif [ "$variant" = conflicting ]; then
@@ -320,7 +330,7 @@ for variant in table notes tab-notes conflicting example; do
   rc=0
   result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
   after="$(git -C "$init_repo" show-ref)"
-  if [ "$variant" = example ]; then
+  if [ "$variant" = example ] || [ "$variant" = quoted-action ]; then
     [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
   else
     [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"

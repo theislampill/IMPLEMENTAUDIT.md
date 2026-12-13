@@ -93,6 +93,7 @@ def main():
     unresolved = 'unresolved consequential residual'
     assignment = "nonterminal disposition 'pending' blocks closure"
     reasons = {
+        'outside-residual-': 'differs from the unique selected STATE residual',
         'pair-with-stale-history': digest,
         'unpadded-predating-append': 'predates the decision',
         'illustrative-': 'expected one selected STATE residual section',
@@ -170,6 +171,13 @@ def main():
         case('crlf-pair-carrier', True, append_pair, carrier_crlf)
         case('legitimate-deferred', True, lambda r: append_pair(r, disposition='deferred'))
         case('actual-terminal-pair', True, append_pair, terminal=True)
+        for composed in (False, True):
+            for label, heading in [('tab', '##\tNotes'), ('indent', '  ## Notes'),
+                                   ('fenced', '~~~~\n##\tNotes\n~~~~')]:
+                def separate(root):
+                    replace(root/'STATE.md', '| item-a | yes |', heading + '\n| item-a | yes |')
+                case(f'outside-residual-{label}-{composed}', label == 'fenced',
+                     append_pair, separate, terminal=composed)
         def illustrative(root):
             path=root/'STATE.md'
             replace(path,'## Occurrence resolution and residuals','~~~\n## Occurrence resolution and residuals')

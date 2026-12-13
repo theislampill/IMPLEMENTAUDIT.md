@@ -4,7 +4,7 @@
 # Usage: validate-phase.sh <path-to-phase-spec.md>
 #
 # Exits 0 if the spec has all required markers, sections, and non-placeholder content.
-# Exits 1 with specific errors otherwise. Exits 2 for usage errors.
+# Exits 1 on invalid input and 2 on usage errors or missing Python.
 
 set -uo pipefail
 
@@ -200,6 +200,7 @@ EXPLAIN
 fi
 
 [ -f "$phase_file" ] || fail "phase file not found: $phase_file"
+[ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for phase validation\n' >&2; exit 2; }
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 errors=0
@@ -209,8 +210,7 @@ err() {
   errors=$((errors + 1))
 }
 
-if [ "${#py[@]}" -gt 0 ]; then
-  content=$'\n'"$(phase_python "$phase_file" <<'PY'
+content=$'\n'"$(phase_python "$phase_file" <<'PY'
 import os,shlex
 
 text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")))
@@ -305,7 +305,7 @@ def check_units():
 
 def check_commands():
     PLACEHOLDER = re.compile(
-        PLACEHOLDERS + r"command [0-9]",
+        PLACEHOLDERS + r"^command [0-9]+$",
         re.IGNORECASE,
     )
     def shared_fields(item, names=SHARED_FIELD_NAMES):
@@ -351,11 +351,6 @@ def check_commands():
                 r"warning:\s*truncated output", item, re.I):
             die("truncation marker contradicts `coverage: full`: " + item)
 
-    items = [item for item in section_items("Mandatory commands")
-             if item and not PLACEHOLDER.search(item)]
-    if not items:
-        die("## Mandatory commands needs at least one non-placeholder list item")
-
     # #3: tag every new command with its tested property and scope. Authorization
     # is separate. A completely untagged legacy bank receives a warning.
 
@@ -379,14 +374,47 @@ def check_commands():
 
     change_class = field("change_class")
     local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
-    external = re.compile(
-        r"(?i)\b(publish|release|deploy|(?:git|docker)\s+push|kubectl\s+apply|terraform\s+apply)\b")
+    def external(command):
+        # Bound the heuristic to command words, not descriptions or filenames.
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|()")
+        lexer.whitespace_split = True
+        tool = None
+        try:
+            for word in lexer:
+                word = word.lower()
+                if re.fullmatch(r"[;&|()]+", word):
+                    tool = None
+                elif tool is None:
+                    if "=" in word or word in ("!", "env", "command", "sudo"):
+                        continue
+                    tool = os.path.basename(word)
+                    if tool in ("publish", "deploy", "release"):
+                        return True
+                elif word in ("-c", "--git-dir", "--work-tree") and tool == "git":
+                    next(lexer, None)
+                elif not word.startswith("-"):
+                    if tool in ("git", "docker") and word == "push":
+                        return True
+                    if tool in ("kubectl", "terraform") and word == "apply":
+                        return True
+                    if word in ("publish", "deploy", "release") and tool not in ("echo", "printf"):
+                        return True
+                    if tool == "git":
+                        tool = "git-argument"
+        except ValueError:
+            die("unresolved command quoting")
+        return False
+
+    items = []
     covered = []
     tagged = []
-    for item in items:
+    for item in section_items("Mandatory commands"):
         command, fields = command_row(item)
-        if local and external.search(command):
+        if local and external(command):
             die(f"{change_class} cannot authorize external mutation commands")
+        if not command or PLACEHOLDER.search(command):
+            continue
+        items.append(item)
         if "property" in fields or "coverage" in fields:
             if not usable(fields.get("expected")):
                 die("tagged mandatory command needs expected success shape: " + item)
@@ -414,6 +442,8 @@ def check_commands():
                     if not usable(fields.get(key)):
                         die(f"missing `{key}:`: " + item)
 
+    if not items:
+        die("## Mandatory commands needs at least one non-placeholder list item")
     for group, label, legacy in ((tagged, "tagged", "spec"), (covered, "coverage-tagged", "coverage bank")):
         if not group:
             sys.stderr.write(f"validate-phase: WARNING legacy {legacy} - new commands require property, scope and coverage\n")
@@ -734,10 +764,7 @@ for check in (check_units, check_commands, check_steps):
 sys.stdout.buffer.write(text.encode())
 sys.exit(failed)
 PY
-  )" || err "phase content validation failed"
-else
-  content=$'\n'"$(<"$phase_file")" || fail "cannot read phase"
-fi
+)" || err "phase content validation failed"
 
 for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
               AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do

@@ -2443,8 +2443,8 @@ def residual_table(raw, fail):
     found=False
     rows=[]
     for line in live_lines(raw.decode()):
-        if line.startswith("## "):
-            active=line.rstrip().casefold()=="## occurrence resolution and residuals"
+        if re.match(r"^[ \t]*##[ \t]", line):
+            active=line.strip()[2:].strip().casefold()=="occurrence resolution and residuals"
             sections+=active
         elif active and line.lstrip().startswith("|"):
             cells=[v.strip() for v in line.strip().strip("|").split("|")]

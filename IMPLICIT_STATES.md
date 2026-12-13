@@ -1458,6 +1458,14 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+Current fields include indented table rows. A padded duplicate is
+ambiguous. Indented headings and tab separators delimit the active
+section for initialization, lesson receiving, cold review, residual
+selection and disposition. An action must remain concrete after removing
+its backticks. Preserve the pending refs on invalid activation.
+See tests/continuity-contract.test.sh, tests/cold-review-contract.test.sh,
+tests/turn-disposition-cases.py and tests/closure-deferral-resolution-cases.py.
+
 A new section ends the active log even when a tab follows the heading
 marker. A resolution under Notes cannot discharge an open occurrence.
 The same boundary ends Current phase for yield and handoff. Restore
@@ -1526,6 +1534,12 @@ and tests/turn-disposition-cases.py.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+In validate-phase.sh, a numbered scope must not suppress its command.
+Classify the live command independently of its descriptive fields. A
+local script filename can mention release. Git options can precede a
+push. Missing Python leaves validation unavailable, including observation
+mode. See tests/phase-validation.test.sh.
 
 Determine legacy status from the sections used to receive ordered steps.
 Classify supported external actions in command text separately from
@@ -2495,6 +2509,12 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+The B2n synthetic control requires exact spelling on the designated
+response and transcript-wide exclusivity. An earlier hit cannot supply
+the final spelling. Compare identical marker events in scoring, replay
+and independent rederivation. The generic single-message fallback is a
+separate compatibility observation. See eval/test_acceptance_siblings.py.
 
 Reject malformed live claim and blocker labels, blank supersession
 reasons and whitespace-only packet identities. Preserve the original
