@@ -1076,16 +1076,27 @@ class SourceReceiving(unittest.TestCase):
   L=load(actual/LOADER,'current_v12_loader');E=L._Engine(L.R5_HOSTED_PROFILE,source_revision=L.R5_NATIVE_OWNER_PROFILE_SOURCE_REVISION).load()
   self.assertEqual(sha(E.SOURCES[COMPILER][0]),V12_COMPILER)
 
+ def supply_early_loader_inputs(self,raw,revision):
+  # These loaders predate relocation of the verifier as well as the
+  # compiler. Keep the mixed verifier as a separate adverse control.
+  L,capture=self.engine(revision)
+  verifier=capture.sources[L.QUALIFIER][0]
+  self.assertEqual(sha(verifier),'79e3250a654abff1c5c326908875da1fea575686bdfb0c1a291c73bc525ed33b')
+  (self.source/LOADER).write_bytes(raw)
+  prefix='scripts/qualify-work-graph-prefix.py'
+  (self.source/prefix).write_bytes((self.source/V12_ROOT/prefix).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
+  (self.source/COMPILER).write_bytes((self.source/V10_MEMBER).read_bytes())
+  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+L.QUALIFIER):self.current()
+  (self.source/L.QUALIFIER).write_bytes(verifier)
+  return self.current()
+
  def test_stale_v10_loader_keeps_its_exact_tuple(self):
   # The integrated V10 loader pair stays an exact historical row of the held reader; it has no
   # retained member for its compiler, so it refuses the actual compiler instead of adopting it.
   if BASELINE_V10 is None:self.skipTest('needs --baseline-v10-loader <integrated V10 loader>')
   raw=BASELINE_V10.read_bytes();self.assertEqual((len(raw),sha(raw)),V10_LOADER)
-  (self.source/LOADER).write_bytes(raw)
-  prefix='scripts/qualify-work-graph-prefix.py'
-  (self.source/prefix).write_bytes((self.source/V12_ROOT/prefix).read_bytes())
-  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
-  (self.source/COMPILER).write_bytes((self.source/V10_MEMBER).read_bytes());stale=self.current()
+  stale=self.supply_early_loader_inputs(raw,'R5_BUDGET5_BUILDER_SOURCE_REVISION')
   self.assertEqual(sha(stale.SOURCES[COMPILER][0]),V10_COMPILER)
   self.assertEqual(stale.B.SPEC['programs'][BUILDER],NEW_BASE[3])
 
@@ -1154,12 +1165,8 @@ class SourceReceiving(unittest.TestCase):
   # A stale owner is not silently current: its exact V9 tuple refuses the actual builder.
   if BASELINE is None:self.skipTest('needs --baseline-loader <8754 loader>')
   raw=BASELINE.read_bytes();self.assertEqual((len(raw),sha(raw)),(58016,'fb416808867945e763d5ed175d49722fc21ca4e4cc933deb5471fd43ada1a33c'))
-  (self.source/LOADER).write_bytes(raw)
-  prefix='scripts/qualify-work-graph-prefix.py'
-  (self.source/prefix).write_bytes((self.source/V12_ROOT/prefix).read_bytes())
-  with self.assertRaisesRegex(ValueError,'Unsupported fixed C5 execution member: '+COMPILER):self.current()
   # Its exact V9 tuple names the 8754 compiler at the logical path; supply those exact bytes.
-  (self.source/COMPILER).write_bytes((self.source/V10_MEMBER).read_bytes());stale=self.current()
+  stale=self.supply_early_loader_inputs(raw,'R5_DG17_COMPOSED_SOURCE_REVISION')
   self.assertEqual(sha(stale.SOURCES[COMPILER][0]),V10_COMPILER)
   self.assertEqual(stale.B.SPEC['programs'][BUILDER],OLD_BASE[3])
   with self.assertRaisesRegex(ValueError,'C5 original producer source differs: scripts/package-contract.py'):
