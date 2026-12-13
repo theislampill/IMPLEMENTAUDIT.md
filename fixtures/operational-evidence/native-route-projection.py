@@ -6,6 +6,7 @@ import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(sys.argv.pop(1)).resolve()
@@ -211,6 +212,23 @@ class NativeRouteProjectionTests(unittest.TestCase):
                          len(producer))
         self.assertNotIn(hashlib.sha256(producer + b"\n").hexdigest(), WG._NATIVE_ROUTE_PRODUCER_PROFILES_V1)
 
+    def test_compiler_allocation_does_not_enlarge_generic_reads(self):
+        # The D8 compiler allowance applies only to the selected compiler.
+        # Preserve the default bound and exercise each real refusal path.
+        self.assertEqual(oe._DG18_COMPILER_ALLOCATION_BYTES_V2, 524288)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'size-control'
+            for limit, options in ((262144, {}), (524288, {'maximum': oe._DG18_COMPILER_ALLOCATION_BYTES_V2})):
+                with self.subTest(limit=limit):
+                    data = b'x' * limit
+                    path.write_bytes(data)
+                    self.assertEqual(oe._native_file(path, '$fixture.boundary', **options), data)
+                    path.write_bytes(data + b'x')
+                    with self.assertRaises(oe.OperationalEvidenceError) as refusal:
+                        oe._native_file(path, '$fixture.boundary', **options)
+                    self.assertEqual(refusal.exception.code, 'OE_NATIVE_CURRENT_FILE')
+                    self.assertEqual(refusal.exception.path, '$fixture.boundary')
+
     def test_current_compiler_bound_and_ordered_profile_history(self):
         # Preserve the original plain fingerprint rows while checking the real reader.
         history = json.loads((ROOT / 'fixtures/work-graph-c5-inputs/r5-dg18-compiler-profile-history-v34.json').read_bytes())
@@ -285,8 +303,13 @@ class NativeRouteProjectionTests(unittest.TestCase):
         for subject, path in paths.items():
             with self.subTest(subject=subject):
                 raw = path.read_bytes()
-                self.assertLessEqual(len(raw), 256 * 1024)
-                self.assertEqual(oe._native_file(path, '$fixture.compiler_bound'), raw)
+                self.assertLessEqual(len(raw), 524288)
+                self.assertEqual(oe._native_file(path, '$fixture.compiler_bound',
+                                                 oe._DG18_COMPILER_ALLOCATION_BYTES_V2), raw)
+                if len(raw) > 262144:
+                    with self.assertRaises(oe.OperationalEvidenceError) as generic:
+                        oe._native_file(path, '$fixture.generic')
+                    self.assertEqual(generic.exception.code, 'OE_NATIVE_CURRENT_FILE')
                 owner = oe._native_module_from_bytes(raw, path, 'bounded_profile_' + subject, '$fixture.compiler')
                 for name, expected in history['ordered_profiles'][subject].items():
                     actual = [list(item) for item in getattr(owner, name).items()]
