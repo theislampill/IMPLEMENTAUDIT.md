@@ -20,6 +20,27 @@ EOF
 
 bash scripts/check-marker-order.sh "$tmp/valid.md"
 
+for marker in AUDIT_HANDOFF ANDON_HANDOFF FAILURE_HANDOFF; do
+  { printf '%s: x\302\240y\n' "$marker"; cat "$tmp/valid.md"; } > "$tmp/invalid-payload.md"
+  bash scripts/check-marker-order.sh "$tmp/invalid-payload.md"
+done
+for block in AUDIT_WARNING AUDIT_VERIFY IMPLEMENTAUDIT_PHASE_DONE; do
+  printf 'ANDON_PROBE\nANDON_ESCALATE\n%s\nNew evidence: unrelated\n' "$block" > "$tmp/boundary.md"
+  if bash scripts/check-marker-order.sh "$tmp/boundary.md" > "$tmp/diagnostic" 2>&1; then
+    echo "evidence leaked across $block" >&2
+    exit 1
+  fi
+  grep -q 'ANDON_ESCALATE block lacks' "$tmp/diagnostic"
+  printf 'ANDON_PROBE\nANDON_ESCALATE\n> %s\n~~~\n%s\n~~~\nNew evidence: local\n%s\n' "$block" "$block" "$block" > "$tmp/boundary.md"
+  bash scripts/check-marker-order.sh "$tmp/boundary.md"
+done
+printf 'ANDON_HANDOFF\nANDON_PROBE\n' > "$tmp/reversed.md"
+if bash scripts/check-marker-order.sh "$tmp/reversed.md" > "$tmp/diagnostic" 2>&1; then
+  echo 'handoff before probe was admitted' >&2
+  exit 1
+fi
+grep -q 'requires a preceding ANDON_PROBE' "$tmp/diagnostic"
+
 for data in 'ANDON_HANDOFF.md' 'andon_handoff' '> AUDIT_HANDOFF' $'~~~\nAUDIT_HANDOFF\n~~~'; do
   { printf '%s\n' "$data"; cat "$tmp/valid.md"; } > "$tmp/mention.md"
   bash scripts/check-marker-order.sh "$tmp/mention.md"

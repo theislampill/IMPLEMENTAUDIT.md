@@ -92,7 +92,8 @@ if [ "${1:-}" = "--mutation-authority" ]; then
   done
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
   [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
-  bash "$0" "$phase_file" --observe >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
+  observed="$(bash "$0" "$phase_file" --observe --digest 2>/dev/null)" &&
+    [[ $observed =~ ^[0-9a-f]{64}$ ]] || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   phase_work="$(mktemp -d)" || exit 1
   trap 'rm -rf "$phase_work"' EXIT
   phase_snapshot="$phase_work/pair"
@@ -105,9 +106,9 @@ if [ "${1:-}" = "--mutation-authority" ]; then
     3) roadmap_input="$run_root/ROADMAP.md" ;;
     *) printf 'validate-phase: canonical pair selection refused; root fallback is forbidden\n' >&2; exit 1 ;;
   esac
-  PYTHONDONTWRITEBYTECODE=1 phase_python "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" >"$phase_work/authority.json" <<'PY'
+  PYTHONDONTWRITEBYTECODE=1 phase_python "$phase_file" "$phase" "$step" "$repo_root" "$run_root" "$roadmap_input" "$observed" >"$phase_work/authority.json" <<'PY'
 import hashlib,json,os,stat
-phase_file,phase_text,step_text,repo_text,run_text,roadmap_input=sys.argv[1:]; phase_no=int(phase_text); step=int(step_text)
+phase_file,phase_text,step_text,repo_text,run_text,roadmap_input,observed=sys.argv[1:]; phase_no=int(phase_text); step=int(step_text)
 def die(s): print('validate-phase: mutation authority '+s,file=sys.stderr); raise SystemExit(1)
 if any(part in ('.','..') for part in Path(phase_file).parts):
  die('phase path must be canonical without dot components')
@@ -120,7 +121,9 @@ for p in (phase, phase.parent, run):
   if stat.S_ISLNK(os.lstat(p).st_mode): die(f'custody path is a symlink: {p}')
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
-text="\n".join(live_lines(phase.read_text(encoding='utf-8'), boundaries=True))
+raw=phase.read_bytes()
+if hashlib.sha256(raw).hexdigest()!=observed: die('phase changed after observation')
+text="\n".join(live_lines(raw.decode('utf-8'), boundaries=True))
 def one(name,source=text):
  rows=[line for line in source.splitlines() if re.match(re.escape(name)+r'[ \t]*:',line,re.I)]
  if len(rows)!=1 or not rows[0].startswith(name+':') or not rows[0].partition(':')[2].strip():
@@ -191,6 +194,13 @@ PY
     PYTHONDONTWRITEBYTECODE=1 "${py[@]}" -B "$reader" --run-root "$run_root" --output "$phase_snapshot" \
       --native-guards --verify-current || exit 1
   fi
+  # Preserve the actual phase path for capture validation. Recheck the
+  # original bytes after pair receiving and before exposing any JSON.
+  if [[ ! -f $phase_file || -L $phase_file ]] ||
+     ! actual="$(sha256sum < "$phase_file")" || [[ ${actual%% *} != "$observed" ]]; then
+    printf 'validate-phase: mutation authority phase changed before publication\n' >&2
+    exit 1
+  fi
   cat "$phase_work/authority.json"
   exit 0
 fi
@@ -254,9 +264,10 @@ err() {
 }
 
 content="$(phase_python "$phase_file" <<'PY'
-import os,shlex
+import hashlib,os,shlex
 
-text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace"), boundaries=True))
+phase_bytes = Path(sys.argv[1]).read_bytes()
+text = "\n".join(live_lines(phase_bytes.decode("utf-8", errors="replace"), boundaries=True))
 
 def die(message):
     sys.stderr.write("validate-phase: " + message + "\n")
@@ -457,13 +468,26 @@ def check_commands():
 
     assignment = r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?="
 
+    class Word(str):
+        """Cooked text with the original shell word's cardinality guard."""
+        def __new__(cls, raw):
+            value = super().__new__(cls, shlex.split(raw)[0])
+            # Quoted scalar expansions preserve one operand. Positional
+            # and array splices can still expand to zero or many words.
+            unquoted = re.sub(r"""'[^']*'|"(?:[^"\\]|\\.)*"|\\.""", "", raw)
+            value.unstable = bool(re.search(r"[$*?{]|\[", unquoted) or
+                                  re.search(r"\$(?:@|\{(?:@|[^}]*\[@\]))", raw))
+            return value
+
     def unresolved(selector):
-        return selector is None or bool(re.search(r"[$*?\[{}]", selector))
+        return selector is None or bool(selector and (selector.unstable or "$" in selector))
 
     def verb(tool, words):
         flags, values = (s.split() for s in options[tool])
         while words and words[-1].startswith("-"):
             opt = words.pop()
+            if opt.unstable:
+                return None
             if opt == "--":
                 break
             if opt in flags:
@@ -471,7 +495,8 @@ def check_commands():
             if tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
                 continue
             if opt in values and words:
-                words.pop()
+                if words.pop().unstable:
+                    return None
             elif not any(opt.startswith(k + "=") or
                          (len(k) == 2 and len(opt) > 2 and opt.startswith(k))
                          for k in values):
@@ -479,6 +504,8 @@ def check_commands():
         if tool in ("env", "sudo", "time"):
             while words and (re.match(assignment, words[-1]) or
                              (tool == "time" and words[-1] == "!")):
+                if tool != "time" and words[-1].unstable:
+                    return None
                 words.pop()
         return words.pop() if words else ""
 
@@ -513,8 +540,11 @@ def check_commands():
         if tool in build:
             while words:
                 goal = verb(tool, words)
-                if goal is None or ("=" not in goal and
-                        (goal.lower().split(":")[-1] in actions or unresolved(goal))):
+                if goal is None or (goal and goal.unstable):
+                    return True
+                if re.match(r"[A-Za-z_]\w*(?:[+:?]?=)", goal):
+                    continue
+                if unresolved(goal) or goal.lower().split(":")[-1] in actions:
                     return True
             return False
         action = verb(tool, words)
@@ -546,7 +576,7 @@ def check_commands():
                 if not re.fullmatch(r"'[^']*'", raw) and ("$(" in raw or "\x60" in raw):
                     return True
                 if not target:
-                    words.append(shlex.split(raw)[0])
+                    words.append(Word(raw))
                 target = False
             elif target:
                 return True
@@ -923,10 +953,13 @@ for check in (check_units, check_commands, check_steps):
 budget = budget_field(live_fields(lines), die)
 # Export the decision with this observation. Do not rediscover its trigger
 # through a second, narrower shell expression or read the file again here.
-sys.stdout.buffer.write((b"inactive\n" if budget in (None, "none") else b"active\n") + text.encode())
+sys.stdout.buffer.write(hashlib.sha256(phase_bytes).hexdigest().encode() + b"\n" +
+                        (b"inactive\n" if budget in (None, "none") else b"active\n") + text.encode())
 sys.exit(failed)
 PY
 )" || err "phase content validation failed"
+observed="${content%%$'\n'*}"
+content="${content#*$'\n'}"
 budget="${content%%$'\n'*}"
 content=$'\n'"${content#*$'\n'}"
 
@@ -971,4 +1004,8 @@ if [[ $budget == active ]]; then
     fail "rehearsal failed; repair manually and re-run"
 fi
 
-printf 'validate-phase: ok\n'
+if [[ ${2:-} == --observe && ${3:-} == --digest ]]; then
+  printf '%s\n' "$observed"
+else
+  printf 'validate-phase: ok\n'
+fi

@@ -1545,6 +1545,15 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Before discarding an option operand, distinguish one literal argument or
+a quoted scalar from expansion that can add or remove words. A build goal
+containing an equals sign is not necessarily a variable assignment.
+Observation hashes the actual phase bytes checked. The projection owner
+compares its independent read to that digest and rechecks the file after
+canonical-pair verification before returning JSON. Refuse drift without a
+grant. This checks observed content, not uninterrupted filesystem custody.
+See the controlled replacement cases in tests/phase-validation.test.sh.
+
 Assignment prefixes, including scalar append and indexed assignments,
 can follow a timing prefix. Use one assignment grammar for local selection
 and full capture. Refuse unresolved build goals. Neither a prefix nor a
@@ -2559,6 +2568,13 @@ rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
 
+Terminal proof accepts only exact markers padded with ASCII spaces or tabs.
+Payloads can establish conflict without granting positive credit. Names
+rejected by the terminal grammar cannot be reclaimed as generic events.
+An audit warning ends the preceding escalation block. Preserve probe-first
+order and local evidence even in the absence of an escalation. See
+tests/marker-order.test.sh and tests/turn-disposition-cases.py.
+
 Before issuing a new legacy receipt, require compatibility with the
 physical current-epoch lookup in claim-run.sh as well as the live epoch
 and original last-match extraction. A second physical header in an
@@ -2573,7 +2589,7 @@ their protocol as text blocks in the absence of a live protocol. Keep
 marker-order and response-record tests distinct from the independently
 implemented B2n synthetic score checks.
 
-Record syntax has a source and six independently transported projections.
+Record syntax has a source and seven independently transported projections.
 Run `python scripts/record-syntax.py --write` after changing that source.
 The default check rejects drift in any projection. Keep physical reads,
 hash inputs, tentative observations and issuing decisions local to their

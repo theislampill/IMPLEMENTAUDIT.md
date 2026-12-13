@@ -106,16 +106,30 @@ def first(text, marker):
 def transcript(lines):
     # Index emissions rather than mentions. Keep only the two evidence
     # labels needed by the escalation progress check, never their payloads.
-    names = phase_order + final_order + andon_order + ["IMPLEMENTAUDIT_PAUSE"]
+    # A rejected terminal spelling must never get a second interpretation
+    # as a generic event. Keep nonterminal boundaries even without an order
+    # constraint (in particular a new warning ends escalation evidence).
+    names = {name for name in phase_order + final_order + andon_order
+             if protocol_claim(name) is None}
+    names.update(("IMPLEMENTAUDIT_PAUSE", "AUDIT_WARNING"))
+    pending = None
     for line in lines:
         value = line.strip(" \t")
         claim = protocol_claim(value)
+        name = re.split(r"[ :\t]", value, maxsplit=1)[0]
         if claim:
             yield claim
-        elif value.partition(":")[0].partition(" ")[0] in names:
-            yield value.partition(":")[0].partition(" ")[0]
+        elif name in names:
+            yield name
         elif value.startswith(("New evidence:", "Changed approach:")):
-            yield value.partition(":")[0] + ":"
+            label, _, detail = value.partition(":")
+            pending = label + ":"
+            if not detail.strip():
+                continue
+            yield pending
+        elif pending and re.match(r"^[-*][ \t]+\S", value):
+            yield pending
+        pending = None
 
 
 for arg in sys.argv[1:]:
@@ -125,8 +139,7 @@ for arg in sys.argv[1:]:
         path.read_text(encoding="utf-8").splitlines(), blocks)))
     # The worked transcript fixtures use fenced text as their entire
     # protocol carrier. A live transcript never imports an example.
-    if not any(row in phase_order + final_order + andon_order or protocol_claim(row)
-               or row == "IMPLEMENTAUDIT_PAUSE" for row in rows):
+    if not any(row not in ("New evidence:", "Changed approach:") for row in rows):
         rows = list(transcript(line for language, body in blocks
                                if language == "text" for line in body.splitlines()))
     text = "\n".join(rows)
@@ -139,7 +152,8 @@ for arg in sys.argv[1:]:
     if "FAILURE_HANDOFF" in text and "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
         raise SystemExit(f"{path}: failure handoff transcript must not also complete")
     for marker in ("ANDON_ESCALATE", "ANDON_HANDOFF"):
-        if marker in text and "ANDON_PROBE" not in text:
+        if marker in rows and ("ANDON_PROBE" not in rows or
+                               rows.index("ANDON_PROBE") > rows.index(marker)):
             raise SystemExit(f"{path}: {marker} requires a preceding ANDON_PROBE")
 
     if "IMPLEMENTAUDIT_PAUSE" in text:
@@ -167,22 +181,10 @@ for arg in sys.argv[1:]:
     # be truthfully filled, the protocol routes to ANDON_HANDOFF condition
     # evaluation instead of escalating. Block = text from the marker to the
     # next marker (lightweight segmentation, not a transcript parser).
-    block_boundaries = (
-        "ANDON_PROBE",
-        "ANDON_ESCALATE",
-        "ANDON_HANDOFF",
-        "IMPLEMENTAUDIT_PHASE",
-        "AUDIT_",
-    )
-    for start in positions(text, "ANDON_ESCALATE"):
-        search_from = start + len("ANDON_ESCALATE")
-        end = len(text)
-        for marker in block_boundaries:
-            idx = text.find(marker, search_from)
-            if 0 <= idx < end:
-                end = idx
-        block = text[start:end]
-        if "New evidence:" not in block and "Changed approach:" not in block:
+    for start, row in enumerate(rows):
+        if row != "ANDON_ESCALATE":
+            continue
+        if rows[start+1:start+2] not in (["New evidence:"], ["Changed approach:"]):
             raise SystemExit(
                 f"{path}: ANDON_ESCALATE block lacks 'New evidence:' or "
                 f"'Changed approach:' (route to ANDON_HANDOFF conditions instead)"

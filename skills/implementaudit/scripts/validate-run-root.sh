@@ -502,7 +502,8 @@ try:
         def live_text(raw):
             return "\n".join(live_lines(raw.decode()))
         documents=[state]+[live_text(safe_read(p)[0]) for p in (closure,packet,response) if p]
-        markers=lambda text:re.findall(r'(?m)^\s*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)\s*$',text)
+        # Positive proof is deliberately narrower than conflict detection.
+        markers=lambda text:re.findall(r'(?m)^[ \t]*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t]*$',text)
         claims=[protocol_claim(line) for text in documents for line in text.splitlines()]
         terminal=any(m in claims for m in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE')) or current.get('Status')=='DONE' or current.get('Audit object state','').startswith('terminal')
         handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))

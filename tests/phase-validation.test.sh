@@ -204,7 +204,9 @@ local = ["cat release", "ls deploy", "mkdir deploy", "rm -rf deploy",
          "gh -R owner/repo release list", "git branch --list release", "docker image inspect release",
          "kubectl -n prod get pods", "npm --prefix app test", "echo 'git push | release'",
          "make -C deploy test", "cargo test", "mvn test", "dotnet publish -o ./release",
-         "echo 'make {test,deploy}'", "X+=1 git status", "time -p CI=yes git status"]
+         "echo 'make {test,deploy}'", "X+=1 git status", "time -p CI=yes git status",
+         'git -C "$folder" status', "make MODE=deploy test", 'make MODE="$value" test',
+         "echo 'make {MODE=x,deploy}'", "git -C 'dir with spaces' status"]
 refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unknown arg git push",
           "docker image push example:v1", "docker --context prod push img",
           "kubectl -n prod apply -f x.yaml", "npm --prefix app publish",
@@ -213,7 +215,11 @@ refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unkno
           "cargo publish", "mvn deploy", "make deploy", "docker stack --unknown x deploy",
           "./gradlew test :module:publish", "make -j4 test deploy", "twine upload dist/pkg",
           "make {test,deploy}", "make [d]eploy", "X+=1 git push", "time CI=yes git push",
-          "time -p ! git push", "time -p X[0]+=1 env -- git push"]
+          "time -p ! git push", "time -p X[0]+=1 env -- git push",
+          "make {MODE=ci,deploy} test", "git -C {.,push} origin main",
+          "make -C {.,deploy} test", "make --directory={src,deploy} test",
+          "make ${TASK:=deploy}", "mvn ${TASK:-deploy}", "gradle ${TASK:=publish}",
+          'git -C "$@" status', 'env -C $dirs git status', 'make MODE=$goals test']
 for prefix in ("env -C /tmp", "sudo -g wheel", 'time -f "%e"', "{fd}<input",
                'CI=yes env -u LANG command --', "2>errors sudo -u owner env --"):
     local.append(prefix + " git status")
@@ -626,7 +632,8 @@ for declaration in '  Scarce resource budget: 2 model-calls' 'Scarce resource bu
   test ! -s "$tmp/grant"
   grep -q 'mutation authority requires an ordinary valid phase' "$tmp/refusal"
 done
-for cmd in 'X+=1 git push' 'time CI=yes git push' 'make {test,deploy}'; do
+for cmd in 'X+=1 git push' 'time CI=yes git push' 'make {test,deploy}' \
+  'make {MODE=ci,deploy} test' 'git -C {.,push} origin main' 'make ${GOAL:=deploy}'; do
   sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
       -e "s/npm run build — property:/$cmd — property:/" "$authority_saved" > "$authority_phase"
   if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal"; then
@@ -637,6 +644,48 @@ for cmd in 'X+=1 git push' 'time CI=yes git push' 'make {test,deploy}'; do
   grep -q 'mutation authority requires an ordinary valid phase' "$tmp/refusal"
 done
 cp "$authority_saved" "$authority_phase"
+# Switch only the controlled phase after real observation. No declared
+# command or rehearsal is executed, and no projection may escape on drift.
+(
+  export CONTROL_PHASE_PATH="$authority_phase" CONTROL_REPLACEMENT="$tmp/replacement.md"
+  export CONTROL_SHELL="$BASH" CONTROL_SEEN="$tmp/after-observe"
+  mkdir "$tmp/hook"
+  cat > "$tmp/hook/bash" <<'HOOK'
+#!/bin/bash
+set -eu
+"$CONTROL_SHELL" "$@"
+if [[ $1 == *validate-phase.sh && ${3:-} == --observe ]]; then
+  cp "$CONTROL_REPLACEMENT" "$CONTROL_PHASE_PATH"
+  printf 'observed\n' > "$CONTROL_SEEN"
+fi
+HOOK
+  chmod +x "$tmp/hook/bash"
+  for variant in same budget action grant; do
+    cp "$authority_saved" "$authority_phase"
+    : > "$CONTROL_SEEN"
+    case "$variant" in
+      same) cp "$authority_saved" "$CONTROL_REPLACEMENT" ;;
+      budget) { cat "$authority_saved"; printf '\nScarce resource budget: 2 calls\n'; } > "$CONTROL_REPLACEMENT" ;;
+      action) sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
+                  -e 's/npm run build — property:/git push — property:/' "$authority_saved" > "$CONTROL_REPLACEMENT" ;;
+      grant) sed 's/"operation":"replace"/"operation":"delete"/' "$authority_saved" > "$CONTROL_REPLACEMENT" ;;
+    esac
+    rc=0
+    PATH="$tmp/hook:$PATH" "$CONTROL_SHELL" skills/implementaudit/scripts/validate-phase.sh \
+      --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" \
+      --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal" || rc=$?
+    test -s "$CONTROL_SEEN"
+    cmp "$CONTROL_REPLACEMENT" "$authority_phase"
+    if [[ $variant == same ]]; then
+      test "$rc" = 0
+      cmp "$authority_out" "$tmp/grant"
+    else
+      test "$rc" = 1 && test ! -s "$tmp/grant" || exit 1
+      grep -Fxq 'validate-phase: mutation authority phase changed after observation' "$tmp/refusal"
+    fi
+  done
+  cp "$authority_saved" "$authority_phase"
+)
 {
   cat "$authority_saved"
   printf '\n~~~\n'

@@ -209,7 +209,10 @@ changes, Cargo and Poetry publication, Twine uploads, Make, Maven and
 Gradle publication goals, and package publication including npm, pnpm and yarn run scripts
 named publish, deploy or release. A filename or branch has no such meaning.
 Unsupported selector options, dynamic verbs or build goals and opaque forms such as env -S
-and sh -c fail local admission. Supply a directly checkable declaration or
+and sh -c fail local admission. Before consuming an option value or a build
+assignment, require one stable argument. Quoted scalar operands can retain
+spaces. Expansion that could introduce or remove selectors requires
+reclassification. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and

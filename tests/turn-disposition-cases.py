@@ -718,6 +718,16 @@ def main():
              lambda r,p: replace(r/'STATE.md', '| IN_PHASE |', '| DONE |'))
         case('yield-terminal-response', 'NONTERMINAL_YIELD', False,
              lambda r,p: (p.write_text('AUDIT_COMPLETE\nIMPLEMENTAUDIT_RUN_COMPLETE\n'), ['--response-record', str(p)])[1])
+        for label, marker, proof, conflict in (
+                ('ascii', '  AUDIT_COMPLETE\t', True, True),
+                ('nbsp', 'AUDIT_COMPLETE\u00a0', False, False),
+                ('payload', 'AUDIT_COMPLETE: pending', False, True)):
+            case('r37-marker-proof-' + label, 'TERMINAL_CLOSURE', proof,
+                 lambda r,p: replace(p,'AUDIT_COMPLETE\n',marker+'\n'))
+            case('r37-marker-conflict-' + label, 'NONTERMINAL_YIELD', not conflict,
+                 lambda r,p: (p.write_text(marker+'\n'), ['--response-record', str(p)])[1])
+        case('r37-handoff-nbsp','AUDITED_HANDOFF',False,
+             lambda r,p: replace(p,'AUDIT_HANDOFF\n','AUDIT_HANDOFF\u00a0\n'))
         for label, message, valid in (
                 ('payload', 'AUDIT_HANDOFF: blocked', False),
                 ('space', 'ANDON_HANDOFF blocked', False),
