@@ -91,8 +91,8 @@ _COMMAND_EM_BOUNDARY = re.compile(
     re.I,
 )
 _COMMAND_TAIL_SHELL_OP = re.compile(
-    r"&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
-    r"|(?<!\S)(?:[0-9]+)?(?:>>?|<)(?![=])(?=[ \t]*[^\s=])"
+    r">>|<<|<>|>&|&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+    r"|[<>](?!=)(?=[ \t]*[^\s=])"
 )
 _COMMAND_TAIL_DASH_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
@@ -266,6 +266,8 @@ def _validate_command_tail(tail, refuse):
         val = m.group(3).strip()
         if val != _COMMAND_TAIL_TEMPLATE_ENUMS.get(norm):
             operators = val.replace("<run-root>/", "ROOT/")
+            if norm != "capture":
+                operators = re.sub(r"(?<=\d)[ \t]+[<>][ \t]+(?=\d)", " ", operators)
             if _COMMAND_TAIL_SHELL_OP.search(operators):
                 refuse("ambiguous command metadata boundary")
 
@@ -289,6 +291,13 @@ def mandatory_commands(lines):
             current += " " + text
     if current is not None:
         yield current
+
+def declared_capture(value):
+    # Metadata is a literal path with at most one enclosing pair. A quote
+    # inside the pair (including a final apostrophe) belongs to the name.
+    if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0]:
+        return value[1:-1]
+    return value
 
 def split_command_row(item, refuse):
     # Split only at a top-level boundary introducing a supported metadata tag.
@@ -324,12 +333,17 @@ def split_command_row(item, refuse):
         if cmd_hash is not None:
             if any((not cmd_top[m.start()]) and m.start() > cmd_hash for m in COMMAND_METADATA_BOUNDARY.finditer(command)):
                 refuse("unresolved command quoting before evidence tags")
+            if re.search(r"(?:^|;)\s*coverage\s*:", tail, re.I):
+                refuse("full capture requires direct redirection or the first tee without competing redirections")
+            refuse("command metadata hidden by comment")
         _validate_command_tail(tail, refuse)
         return command, tail
     if item_opaque or (all_matches and not item_balanced):
         refuse("unresolved command quoting before evidence tags")
     if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
         refuse("unresolved command quoting before evidence tags")
+    if hash_pos is not None and not item[:hash_pos].strip():
+        refuse("comment cannot supply a mandatory command")
     return item, ""
 # END generated record syntax
 
@@ -983,14 +997,25 @@ def check_commands():
         r'exit\s+(?P<quote>"?)\$(?(var)(?:\{(?P=var)\}|(?P=var))|\{PIPESTATUS\[0\]\})(?P=quote)\s*$')
 
 
-    def captures_all_streams(match, command):
+    def producer_end(match, syntax):
+        # Only live separators remain whitespace in syntax. Return the
+        # actual descriptor span so producer selection cannot rediscover
+        # a different join by matching raw, possibly escaped whitespace.
         if match.re is WHOLE_CAPTURE:
-            if match.group("operator") == "&>":
-                return True
-            return bool(re.match(
-                r"\s+2>&1(?=\s|;|\||$)", command[match.end():]))
-        prefix = command[:match.start()]
-        return bool(re.search(r"(?<!\S)2>&1\s*\|\s*$", prefix))
+            if match.group("operator") == "&>" or re.match(
+                    r"[ \t]+2>&1(?=[ \t;|]|$)", syntax[match.end():]):
+                return match.start()
+            return None
+        join = re.search(r"(?<!\S)2>&1[ \t]*\|[ \t]*$", syntax[:match.start()])
+        return join.start() if join else None
+
+    def matches_target(match, command, target):
+        operand = command[match.start("target"):match.end("target")]
+        try:
+            words = shlex.split(operand, comments=False)
+        except ValueError:
+            return False
+        return words == [target] and not (match.re is TEE_CAPTURE and target.startswith("-"))
 
 
     root = Path(sys.argv[1]).absolute().parent.parent
@@ -1002,30 +1027,34 @@ def check_commands():
         top, balanced, opaque, comment = _command_top_level(command)
         if opaque or not balanced:
             die("unresolved command quoting before evidence tags")
-        syntax = "".join("_" if not top[i] and c in "|;>&" else c
+        syntax = "".join("_" if not top[i] and (c in "|;>&" or c.isspace()) else c
                          for i, c in enumerate(command))
         capture_value = fields.get("capture", "")
         if not usable(capture_value):
             die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
         if re.search(r"(?<!\S)\*>[ \t]*\S+", syntax):
             die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
-        target = capture_value.strip("'\"")
+        target = declared_capture(capture_value)
+        if not usable(target):
+            die("full capture requires a nonempty literal target")
         key = os.path.normcase(os.path.normpath(root / target.removeprefix("<run-root>/")))
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)
         matches = [m for pattern in (WHOLE_CAPTURE, TEE_CAPTURE)
                    for m in pattern.finditer(syntax) if top[m.start()]
-                   and command[m.start("target"):m.end("target")].strip("'\"") == target]
+                   and matches_target(m, command, target)]
         if not matches:
             die("full capture requires real operators; coverage: full requires whole capture; add whole-output capture redirection to the declared file: " + item)
         pipes = list(PIPELINE.finditer(syntax))
         window = WINDOW_EXCERPT.search(syntax)
         if window and pipes and not any(m.start() < window.start() for m in matches):
             die("whole capture must write the declared file before the truncating stage: " + item)
-        capture = next((m for m in matches if captures_all_streams(m, syntax)), None)
-        if not capture:
+        capture = next(((m, end) for m in matches
+                        if (end := producer_end(m, syntax)) is not None), None)
+        if capture is None:
             die("whole capture must preserve both stdout and stderr in the declared file: " + item)
+        capture, end = capture
         setup = PIPEFAIL.match(syntax)
         status = STATUS.search(syntax)
         if pipes and not (setup or status and status.start() >= pipes[-1].end()):
@@ -1037,10 +1066,8 @@ def check_commands():
         # Bind the producer, before any filter. The run-root placeholder is data.
         tee = capture.re is TEE_CAPTURE
         redirects = 1 if tee or capture["operator"] == "&>" else 2
-        producer = command[start:capture.start()]
+        producer = command[start:end]
         try:
-            if tee:
-                producer = re.sub(r"2>&1\s*\|\s*$", "", producer)
             producer = re.sub(r"^(?:time\s+(?:-p\s+)?(?:--\s+)?)*", "", producer)
             if re.match(r"!(?=\s|$)", producer):
                 die("negation inverts the producer exit authority")

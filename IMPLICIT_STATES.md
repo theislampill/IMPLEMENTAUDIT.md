@@ -1545,6 +1545,14 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+A descriptor before tee requires a real word boundary. An escaped blank
+belongs to the prior word and cannot separate its argument from an IO
+number. Use the verified join position for producer selection. Compare
+one decoded command operand with the declared path, preserving literal
+quotes within the filename. An occupied plain file cannot substitute for
+a different declared name. See tests/lossless-evidence-capture.test.sh
+and tests/phase-validation.test.sh.
+
 The stateless command iterator clears continuation ownership on every
 section boundary. The phase and DONE readers consume the same logical
 rows but still acquire their inputs independently. Operators in parameter
@@ -2629,6 +2637,12 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Reject metadata hidden by a command comment. A comment alone supplies
+no command. In a metadata field an attached append operator is still an
+operator. Keep run-root placeholders, numeric comparisons and supported
+literal punctuation distinct. The DONE reader removes only one enclosing
+quote pair. See tests/turn-disposition-cases.py.
 
 For a completed phase, only continuations from the same Mandatory commands
 section can change an expected line. A later heading starts a fresh bank.

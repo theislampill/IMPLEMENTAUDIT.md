@@ -652,16 +652,31 @@ def main():
                 'hash': row.replace('echo verified','echo verified a#b'),
                 'parameter': row.replace('> evidence/check.log 2>&1','${x:- > evidence/check.log 2>&1 }'),
                 'redirect': row.replace('expected: output line verified','expected: exit 0 &> other.log'),
+                'attached': row.replace('scope: fixture;', 'scope: fixture>>other.log;'),
+                'wrong-path': row.replace('> evidence/check.log', '> "evidence/check.log\x27"'),
+                'quoted-path': row.replace('> evidence/check.log', '> "evidence/check.log"'),
+                'punctuated': row.replace('evidence/check.log', '"evidence/check.log\x27"'),
+                'tee-bad': row.replace('echo verified > evidence/check.log 2>&1', r'set -o pipefail; producer a#b\ 2>&1 | tee evidence/check.log'),
+                'tee-good': row.replace('echo verified > evidence/check.log 2>&1', r'set -o pipefail; producer a#b\  2>&1 | tee evidence/check.log'),
+                'comment': '- # annotation — property: structural; scope: app; expected: exit 0',
             }[variant]
             phase.write_text(source.replace(row, rows))
             (root/'evidence/check.log').write_text(expected+'\n')
             (root/'evidence/other.log').write_text('different\n')
+            if variant == 'punctuated':
+                (root/'evidence/check.log').write_text('stale\n')
+                (root/"evidence/check.log'").write_text(expected+'\n')
         mismatch = 'declared capture lacks its expected output line: evidence/check.log'
         for index, (variant, output, reason) in enumerate((
                 ('new-bank','verified',''), ('new-bank','verified appendix',mismatch),
                 ('continuation','verified appendix',''), ('continuation','verified',mismatch),
                 ('literal','Ready—done',''), ('literal','Ready-done',mismatch),
                 ('hash','verified',''), ('parameter','verified','full capture requires real operators'),
+                ('attached','verified','ambiguous command metadata boundary'),
+                ('wrong-path','verified','full capture requires real operators'),
+                ('quoted-path','verified',''), ('punctuated','verified',''),
+                ('tee-bad','verified','whole capture must preserve both stdout and stderr'),
+                ('tee-good','verified',''), ('comment','verified','command metadata hidden by comment'),
                 ('redirect','verified','ambiguous command metadata boundary'))):
             case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
                  lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))

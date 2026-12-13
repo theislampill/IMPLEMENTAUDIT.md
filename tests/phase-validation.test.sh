@@ -946,6 +946,27 @@ for reason, labels in (
     for label in labels.split():
         reasons['reject-'+label] = reason
 for cls in ('reversible-local', 'irreversible-external'):
+    full = ' — property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0'
+    stream = 'whole capture must preserve both stdout and stderr'
+    direct = 'producer > evidence/build.log 2>&1'
+    for label, command, tail, reason in (
+            ('quoted-target', 'producer > "evidence/build.log" 2>&1', full, ''),
+            ('wrong-target', 'producer > "evidence/build.log\x27" 2>&1', full, 'full capture requires real operators'),
+            ('true-target', 'producer > "evidence/build.log\x27" 2>&1', full.replace('capture: evidence/build.log', 'capture: "evidence/build.log\x27"'), ''),
+            ('tee-escaped', r'set -o pipefail; producer x\ 2>&1 | tee evidence/build.log', full, stream),
+            ('tee-tab', 'set -o pipefail; producer x\\\t2>&1 | tee evidence/build.log', full, stream),
+            ('tee-real', r'set -o pipefail; producer x\  2>&1 | tee evidence/build.log', full, ''),
+            ('tee-hash', r'set -o pipefail; producer a#b\ 2>&1 | tee evidence/build.log', full, stream),
+            ('append', direct, full.replace('app;', 'app>>other.log;'), boundary),
+            ('attached', direct, full.replace('app;', 'app>other.log;'), boundary),
+            ('comparison', direct, full.replace('app;', '3 > 2;'), ''),
+            ('comment-only', '# annotation', ' — property: structural; scope: app; expected: exit 0', 'command metadata hidden by comment'),
+            ('comment-tag', 'true # annotation', ' — property: structural; scope: app; expected: exit 0', 'command metadata hidden by comment')):
+        key = cls + '-' + label
+        template = base_cov if 'coverage:' in tail else base.replace(old_row2 + '\n','',1)
+        cases.append((key,template.replace('change_class: reversible-local','change_class: '+cls),'- '+command+tail, not reason))
+        if reason:
+            reasons[key] = reason
     for label, cmd, expected, reason in (
             ('parameter', 'producer ${x:- > evidence/build.log 2>&1 }', 'exit 0', 'full capture requires real operators'),
             ('both', 'producer ${x:- &> evidence/build.log }', 'exit 0', 'full capture requires real operators'),

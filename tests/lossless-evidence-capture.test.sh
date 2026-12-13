@@ -245,6 +245,28 @@ if bash "$phase_validator" "$tmp/root.md" >"$out" 2>&1; then ok
 else not_ok "run-root placeholder mistaken for stream redirection"; fi
 
 # Status fidelity cannot restore lines discarded before the named capture.
+for setup in pipefail immediate; do
+  for spaces in ' ' '  '; do
+    make_coverage_phase "$tmp/descriptor.md"
+    cmd="producer a#b\\${spaces}2>&1 | tee evidence/build.log"
+    if [[ $setup == pipefail ]]; then cmd="set -o pipefail; $cmd"
+    else cmd="$cmd"'; exit ${PIPESTATUS[0]}'; fi
+    "${py_cmd[@]}" - "$tmp/descriptor.md" "$cmd" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+raw = p.read_bytes()
+before = b"npm run build > evidence/build.log 2>&1"
+assert raw.count(before) == 1
+p.write_bytes(raw.replace(before, sys.argv[2].encode()))
+PY
+    rc=0
+    bash "$phase_validator" "$tmp/descriptor.md" >"$out" 2>&1 || rc=$?
+    if [[ $spaces == '  ' && $rc == 0 ]]; then ok
+    elif [[ $spaces == ' ' && $rc == 1 ]] && grep -q '^validate-phase: whole capture must preserve both stdout and stderr' "$out"; then ok
+    else not_ok "incorrect $setup descriptor separator"; fi
+  done
+done
 for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
            'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
            'set -o pipefail; producer | grep alpha 2>&1 | tee evidence/build.log' \

@@ -240,6 +240,11 @@ and flat parameter data can contain operator characters. A hash inside a
 word remains literal. To migrate a legacy inline shell substitution, use
 an independently reviewed named producer and declare its actual capture.
 This boundary applies to declaration checking and grants no runtime rights.
+Before tee, separate the stderr descriptor from the preceding argument
+with real whitespace. The capture field names the literal path produced
+after shell quoting. A quote inside an enclosing pair belongs to the name.
+Put metadata outside command comments and avoid attached redirections
+in its fields. A comment alone cannot declare a mandatory command.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.

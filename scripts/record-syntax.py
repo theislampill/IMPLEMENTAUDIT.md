@@ -112,8 +112,8 @@ _COMMAND_EM_BOUNDARY = re.compile(
     re.I,
 )
 _COMMAND_TAIL_SHELL_OP = re.compile(
-    r"&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
-    r"|(?<!\S)(?:[0-9]+)?(?:>>?|<)(?![=])(?=[ \t]*[^\s=])"
+    r">>|<<|<>|>&|&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+    r"|[<>](?!=)(?=[ \t]*[^\s=])"
 )
 _COMMAND_TAIL_DASH_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
@@ -287,6 +287,8 @@ def _validate_command_tail(tail, refuse):
         val = m.group(3).strip()
         if val != _COMMAND_TAIL_TEMPLATE_ENUMS.get(norm):
             operators = val.replace("<run-root>/", "ROOT/")
+            if norm != "capture":
+                operators = re.sub(r"(?<=\d)[ \t]+[<>][ \t]+(?=\d)", " ", operators)
             if _COMMAND_TAIL_SHELL_OP.search(operators):
                 refuse("ambiguous command metadata boundary")
 
@@ -310,6 +312,13 @@ def mandatory_commands(lines):
             current += " " + text
     if current is not None:
         yield current
+
+def declared_capture(value):
+    # Metadata is a literal path with at most one enclosing pair. A quote
+    # inside the pair (including a final apostrophe) belongs to the name.
+    if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0]:
+        return value[1:-1]
+    return value
 
 def split_command_row(item, refuse):
     # Split only at a top-level boundary introducing a supported metadata tag.
@@ -345,12 +354,17 @@ def split_command_row(item, refuse):
         if cmd_hash is not None:
             if any((not cmd_top[m.start()]) and m.start() > cmd_hash for m in COMMAND_METADATA_BOUNDARY.finditer(command)):
                 refuse("unresolved command quoting before evidence tags")
+            if re.search(r"(?:^|;)\s*coverage\s*:", tail, re.I):
+                refuse("full capture requires direct redirection or the first tee without competing redirections")
+            refuse("command metadata hidden by comment")
         _validate_command_tail(tail, refuse)
         return command, tail
     if item_opaque or (all_matches and not item_balanced):
         refuse("unresolved command quoting before evidence tags")
     if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
         refuse("unresolved command quoting before evidence tags")
+    if hash_pos is not None and not item[:hash_pos].strip():
+        refuse("comment cannot supply a mandatory command")
     return item, ""
 """
 
