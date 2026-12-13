@@ -167,8 +167,13 @@ def _tokens(item, refuse):
         if item[i] == "#":
             hidden = COMMAND_METADATA_BOUNDARY.search(item, i)
             comment = item[i:hidden.start() if hidden else n]
-            if any(mark in comment for mark in ("'", '"', "\x60", "\\", "${", "$(")):
-                refuse(_QUOTE_ERROR)
+            # A hidden boundary can interrupt a parameter. Consume complete
+            # expansions with the word grammar, without promoting any of
+            # the comment to live syntax (including an apparent status).
+            for pos, char in enumerate(comment):
+                if char in "'\"\x60\\" or (char == "$" and comment[pos+1:pos+2] in ("{", "(")
+                                           and not _PARAM.match(comment, pos)):
+                    refuse(_QUOTE_ERROR)
             if hidden:
                 if re.search(r"(?:^|;)\s*coverage\s*:", item[hidden.end():], re.I):
                     refuse("full capture requires direct redirection or the first tee without competing redirections")

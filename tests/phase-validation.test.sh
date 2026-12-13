@@ -1016,6 +1016,17 @@ for cls in ('reversible-local', 'irreversible-external'):
         tpl = base.replace(old_row2 + '\n','',1).replace('change_class: reversible-local','change_class: '+cls)
         cases.append((key,tpl,'- true # '+prefix+' - expected: exit 0',False))
         reasons[key] = 'command metadata hidden by comment' if index < 2 else quote
+    for index, fragment in enumerate(('${v:-ok}', '$(show)', '; exit ${PIPESTATUS[0]}', '${v:-', '$(show')):
+        for covered in (True,False):
+            key = f'comment-extent-{cls}-{index}-{covered}'
+            tpl = base_cov if covered else base.replace(old_row2 + '\n','',1)
+            tag = full if covered else ' - expected: exit 0'
+            cmd = 'check 2>&1 | tee evidence/build.log' if covered else 'check'
+            cases.append((key,tpl.replace('change_class: reversible-local','change_class: '+cls),
+                          '- '+cmd+' # '+fragment+tag,False))
+            reasons[key] = (quote if index >= 3 else
+                            'full capture requires direct redirection' if covered else
+                            'command metadata hidden by comment')
 assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:
