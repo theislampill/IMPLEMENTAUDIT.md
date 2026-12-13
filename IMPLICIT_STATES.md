@@ -1564,16 +1564,23 @@ including under a literal path or supported wrapper. An option continuation
 belongs to its bullet and a numeric comparison requires complete operands.
 See EV-041 and the paired declaration and disposition controls.
 
-Field extent owns the boundary decision. Rank a canonical separator only
-outside a whole quoted capture value. Refuse it when the superseded region
-already states `property`, `coverage` or `capture`. A saved status needs an
-ordinary scalar. Names Bash maintains or protects lose the value and `IFS`
-splits its own bare expansion. An interpreter is a display only with a fixed
-script path, and `awk` or `sed` only as `-f FILE`. Until `--` or a literal assignment, an `env` operand that
-begins with an expansion may be an option. Enforced in the generator and
-its phase and run-root projections. The interpreter, wrapper and special
-name vocabularies are finite. Other programs need separate inspection.
-See the boundary, carrier, display and env rows in tests/phase-validation.test.sh.
+Field extent owns the boundary decision. A quoted capture value closes at
+its first matching quote, and any remainder but blanks refuses the row.
+Rank a canonical separator only outside a whole quoted capture value.
+Refuse it when the superseded region already states `property`, `coverage`,
+`capture` or `expected`. Evidence rows read extent from the same owner. A
+saved status needs an ordinary scalar. No documented Bash variable and no
+`LC_*` name carries it, and `IFS` splits its own bare expansion. A display
+is positive: a closed set of read-only filters, or a runner with one fixed
+relative script file and listed options. Until `--`, a bare `-` or a literal
+assignment, an `env` operand that begins with an expansion may be an option.
+`sudo` resumes options after an assignment. An option-shaped word is never
+the wrapped program. Enforced in the generator and its phase and run-root
+projections. The display set is closed. The producer side stays open: its
+wrapper and launcher vocabularies are finite, an unknown launcher or inline
+interpreter code is not classified, and such programs need separate
+inspection. See the boundary, carrier, display, env and domain rows in
+tests/phase-validation.test.sh.
 
 A descriptor before tee requires a real word boundary. An escaped blank
 belongs to the prior word and cannot separate its argument from an IO
@@ -2896,6 +2903,14 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
+The phase validator applies the same logical anchor before DONE. DONE also
+requires the declared spelling to resolve to that place. A link at the
+capture, on the way to it or behind a parent segment is an aliased read.
+Hard links are not detected. A `time -o` file is not a `tee` recording, and redirect order around
+a here-string or substitution does not change the role. Open: DONE admits
+a lexical `..` or `.` alias inside the selected run that the disposition
+read set refuses; DONE existence does not require the `evidence/`
+directory unless an output line is expected.
 See the operand and operator crosses in tests/phase-validation.test.sh and
 the two-file DONE contrast in tests/run-root-validation.test.sh.
 

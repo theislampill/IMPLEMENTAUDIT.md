@@ -236,7 +236,8 @@ supported tag declarations without shell operators or nested metadata dashes.
 Decide field extent before ranking separators. Tag-like text inside a whole
 quoted capture value is that path's data and never moves the boundary. A
 later canonical boundary cannot replace an earlier region that already
-states `property`, `coverage` or `capture`; such a row is ambiguous.
+states `property`, `coverage`, `capture` or `expected`; such a row is
+ambiguous.
 An em dash within a literal such as `Ready—done` remains data. A new
 section ends any previous command continuation. Only actual top-level
 capture operators can support a full-capture declaration. Quotes, escapes
@@ -303,37 +304,62 @@ A pipeline connects stdout before the producer's explicit redirects.
 An input on descriptor 1 (also `01`) displaces that connection. A later
 direct output redirect can restore it before `2>&1` copies the destination.
 An ordinary stdin redirect leaves both output streams alone. A literal
-path ending in `/tee` can name the first recorder. A display is a simple
-named filter without redirection, inline code, negation or a second
-recorder. Resolve explicit paths and the enumerated wrappers before
-deciding its role. Confirm the real program and any side effects separately.
-Program text belongs in a file. A language interpreter is a display only
-when its first argument is a fixed script path. `awk` and `sed` qualify only
-as `-f FILE`. Code options, inline programs, module or stdin programs and an
-expanded script name cannot establish one. Use `head`, `tail`, `grep` or a
-named script. Other launchers are named programs to inspect separately.
+path ending in `/tee` can name the first recorder. A display has no
+redirection, negation or second recorder and takes one of two forms.
+Resolve explicit paths and the wrappers `env`, `sudo`, `time` and `command`
+before deciding which.
+
+The first form is a filter that can only read: `cat`, `cut`, `egrep`,
+`fgrep`, `fold`, `grep`, `head`, `nl`, `rev`, `tac`, `tail`, `tr` or `wc`.
+
+The second form runs one fixed script file. Program text belongs in that
+file. A language interpreter or `sh`, `bash`, `dash`, `zsh` or `ksh` names
+the file as its first operand. `awk` and `sed` name it once with `-f FILE`
+or `--file=FILE` and take no other operand. The file is a literal relative
+path that has a directory or an extension and no `..` segment. Only these
+options may precede it:
+
+- Python: `-B`, `-E`, `-I`, `-O`, `-OO`, `-P`, `-S`, `-b`, `-bb`, `-q`,
+  `-s`, `-u`. The `py` launcher also accepts a version such as `-3`.
+- Shells: `-e`, `-u`, `-x`, `-eu`.
+- `sed`: `-E`, `-n`, `-r`, `-s`, `-u`, `-z`, `--posix`, `--quiet`,
+  `--silent`.
+- `awk`: `-F` with its separator and `-v name=value`.
+- `deno` and `bun`: the word `run`.
+
+Every other display is refused. That includes any other program or
+launcher, a script run by its own path, `sort`, `uniq` and `jq`, a code
+or module option, an inline program, a bare subcommand such as `eval`, an
+absolute, home, device or stdin path and an expanded script name. Run a
+shell script as `sh FILE`. Confirm what the script does separately.
 
 A marker alone may introduce a command on the next indented line.
 It starts a separate record even when trailing blanks are absent. An
-empty record cannot supply a command. Inside a quoted capture field the
-closing quote is the first matching quote followed by optional blanks
-and a field separator or end of row. Internal apostrophes, semicolons
-and tag-like path text remain literal until that boundary.
+empty record cannot supply a command. A quoted capture field closes at
+its first matching quote. Inside single quotes, an apostrophe between two
+letters, digits or underscores is part of the name. Only blanks may follow
+the closing quote before the field separator or the end of the row. Any
+other remainder makes the row ambiguous. Semicolons and tag-like path text
+inside the quotes remain literal.
 
 Resolve `env` operands by the utility's `name=value` rule after decoding,
 including names with punctuation. Keep shell assignment prefixes distinct.
-Until `--` or a first literal assignment, an operand that begins with an
-expansion may still become an option, so it cannot bind the producer.
+Until `--`, a bare `-` or a first literal assignment, an operand that
+begins with an expansion may still become an option, so it cannot bind the
+producer. `sudo` accepts options again after each assignment. An
+option-shaped word after a wrapper's operands is never the program, and
+`env -0` takes no command.
 Bare group prefixes cannot establish a simple producer or display. Count
 every recognized file writer, including timing `-o` or `--output` options
 and producer-side `tee` file arguments. A full declaration permits only
 the designated recording, even when a second destination differs.
 Timing format operands are data. Use an ordinary mutable scalar such as
 `rc` for a saved exit status. Automatically updated shell variables such
-as `PIPESTATUS` cannot serve as that scalar. Neither can a name Bash
-maintains, protects or treats specially, such as `HISTCMD`, `LINENO`,
-`SECONDS`, `RANDOM`, `UID` or `BASH_SUBSHELL`. `IFS` keeps a value but splits
-its own bare expansion, so only its quoted expansion carries status.
+as `PIPESTATUS` cannot serve as that scalar. Neither can any name the Bash
+manual documents as a shell variable, such as `HISTCMD`, `LINENO`,
+`SECONDS`, `RANDOM`, `UID`, `PATH`, `HOME`, `BASH_COMPAT` or
+`POSIXLY_CORRECT`, nor a locale category `LC_*`. `IFS` keeps a value but
+splits its own bare expansion, so only its quoted expansion carries status.
 Runtime variable attributes, shell setup and the actual exit record still
 need independent inspection.
 A single-quoted or escaped dollar in the recorder operand names a literal
@@ -347,7 +373,8 @@ without a coverage field, this applies only when a live output redirect or
 `tee` names that exact word as its file. An argument, an input or a
 descriptor duplication keeps the literal lookup. A repository-relative
 `.IMPLEMENTAUDIT/` spelling may name only the selected run. A sibling run
-or another repository is an unsupported external read dependency.
+or another repository is an unsupported external read dependency. So is a
+capture that a link at the file or on the way to it places elsewhere.
 
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 

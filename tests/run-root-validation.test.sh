@@ -499,7 +499,49 @@ if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&
   exit 1
 fi
 sed -i 's@runs/other/evidence@runs/example/evidence@g' "$spec"
+# A run-relative spelling of a sibling run crosses the same boundary.
+sed -i 's@../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence@../other/evidence@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign run capture"* ]]; then
+  printf 'run-root-validation.test: run-relative sibling capture must fail as a foreign run\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's@../other/evidence@../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence@g' "$spec"
 bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
+# A link at the capture or above it inside the run reads somewhere else.
+(
+  root="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example"
+  outside="$tmp/repo-relative/outside"
+  mkdir "$outside"
+  mv "$root/evidence/mandatory.log" "$outside/mandatory.log"
+  if ln -s "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null && [ -L "$root/evidence/mandatory.log" ]; then
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'linked capture file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence/mandatory.log"; rmdir "$root/evidence"
+    ln -s "$outside" "$root/evidence"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'linked capture directory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence"; mkdir "$root/evidence"
+    # A parent segment behind a link leaves the run while its spelling stays inside.
+    mkdir "$outside/sub"; ln -s "$outside/sub" "$root/evidence/via"
+    sed -i 's@evidence/mandatory.log@evidence/via/../mandatory.log@g' "$spec"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'parent segment behind a link admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    sed -i 's@evidence/via/../mandatory.log@evidence/mandatory.log@g' "$spec"
+    rm "$root/evidence/via"; rmdir "$outside/sub"
+  else
+    rm -f "$root/evidence/mandatory.log"
+    printf 'run-root-validation.test: NOTE link controls not run: this platform creates no symbolic link here\n' >&2
+  fi
+  mv "$outside/mandatory.log" "$root/evidence/mandatory.log"
+  bash "$helper" "$root" >/dev/null
+) || {
+  printf 'run-root-validation.test: a linked capture must fail as an aliased read\n' >&2
+  exit 1
+}
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
 if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
   printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2
@@ -544,14 +586,24 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
       IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_DONE 'Status: done' > "$spec"
   }
   for command in "check > $path 2>&1" "check >> $path 2>&1" "check &> $path" \
+                 "check <<< input > $path 2>&1" "check > $path 2>&1 <<< input" \
+                 "check >| $path 2>&1" "check 1> $path 2>&1" "check >& $path" \
                  "set -o pipefail; check 2>&1 | tee -a \"$path\""; do
     row "$command"
     bash "$helper" "$root" >/dev/null || { printf 'historical recorder refused: %s\n' "$command" >&2; exit 1; }
   done
-  for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check; do
+  for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check \
+                 "check 2>&1 | time -o \"$path\" tee evidence/other.log"; do
     row "$command"
     if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
   done
+  # Either separator leaves the evidence directory for an expected line.
+  printf '%s\n' IMPLEMENTAUDIT_PHASE_START '## Mandatory commands' \
+    '- check — property: structural; scope: fixture; capture: evidence/..\STATE.md; expected: output line verified' \
+    IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_DONE 'Status: done' > "$spec"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"canonical run-local evidence"* ]]; then
+    printf 'backslash parent segment admitted\n%s\n' "$output" >&2; exit 1
+  fi
   mkdir -p "$root/"'$EVIDENCE_ROOT'
   printf 'verified\n' > "$root/$path"
   for command in "check $path" "check < $path" check; do

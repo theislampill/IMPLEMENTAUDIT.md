@@ -99,9 +99,11 @@ _COMMAND_TAIL_TEMPLATE_ENUMS = {
     "coverage": "{{full|partial}}",
     "acceptance": "{{free-text|non-textual}}",
 }
-_QUOTED_CAPTURE = re.compile(r"\s*capture:\s*(['\"\x60]).*?\1\s*(?=;|$)", re.I)
+_QUOTED_CAPTURE = re.compile(r"\s*capture:\s*(['\"\x60])", re.I)
+_CAPTURE_CLOSE = {"'": re.compile(r"(?<!\w)'|'(?!\w)"), '"': re.compile('"'), "\x60": re.compile("\x60")}
+_FIELD_END = re.compile(r"\s*(?=;|$)")
 _BOUNDARY_ERROR = "ambiguous command metadata boundary"
-_EVIDENCE_TAG = re.compile(r"(?:property|coverage|capture)\s*[:=]", re.I)
+_EVIDENCE_TAG = re.compile(r"(?:property|coverage|capture|expected)\s*[:=]", re.I)
 _QUOTE_ERROR = "unresolved command quoting before evidence tags"
 variable = "\x00"
 _ASSIGN = re.compile(r"[A-Za-z_]\w*(?:\[[a-zA-Z0-9_ +*/%-]+\])?\+?=")
@@ -121,20 +123,25 @@ class Lexeme(str):
         return token
 
 def _segments(tail):
-    # The one owner of field extent. A whole quoted capture value runs to
-    # the first matching quote followed by a field separator or the end.
+    # The one owner of field extent. A quoted capture value closes at its
+    # first matching quote. An apostrophe between two word characters is
+    # data. Only blanks may separate that quote from the field end. Any
+    # other remainder leaves the extent undecided: quoted is None.
     cursor = 0
     while cursor < len(tail):
-        quoted = _QUOTED_CAPTURE.match(tail, cursor)
-        end = quoted.end() if quoted else tail.find(";", cursor)
+        opened = _QUOTED_CAPTURE.match(tail, cursor)
+        close = opened and _CAPTURE_CLOSE[opened[1]].search(tail, opened.end())
+        ended = close and _FIELD_END.match(tail, close.end())
+        end = ended.end() if ended else tail.find(";", cursor)
         if end == -1:
             end = len(tail)
-        yield cursor, end, bool(quoted)
+        yield cursor, end, bool(ended) if ended or not opened else None
         cursor = end + 1
 
 def _canonical(item, start):
     # Rank separators only after field extent is known. Text inside a
     # whole quoted capture value is that field's data, never a separator.
+    # This tail is provisional, so an undecided extent hides nothing.
     tail = item[start:]
     return {start + found.start("delim") for left, right, quoted in _segments(tail) if not quoted
             for found in _COMMAND_EM_BOUNDARY.finditer(tail, left, right)}
@@ -265,7 +272,7 @@ def _metadata(tail, refuse, receiving):
     # punctuation in prose (e.g. an apostrophe) swallow a later field.
     for cursor, end, quoted in _segments(tail):
         segment = tail[cursor:end]
-        if not quoted and _COMMAND_TAIL_DASH_BOUNDARY.search(segment):
+        if quoted is None or not quoted and _COMMAND_TAIL_DASH_BOUNDARY.search(segment):
             refuse(_BOUNDARY_ERROR)
         segment = segment.strip()
         if not segment:
@@ -295,7 +302,7 @@ def _metadata(tail, refuse, receiving):
 
 # Options before the executable or action. Preserve case in option names.
 options = {
-    "env": ("- -i --ignore-environment -0 --null", "-u --unset -C --chdir"),
+    "env": ("- -i --ignore-environment", "-u --unset -C --chdir"),
     "time": ("-p -a -v --verbose --append --portability", "-f --format -o --output"),
     "command": ("-p", ""),
     "sudo": ("-n -E -H -S -k -b --non-interactive --preserve-env", "-g --group -u --user -h --host -C -D --chdir -p --prompt"),
@@ -328,44 +335,47 @@ def unresolved(selector):
 def verb(tool, words, build_state=None, invocation=None):
     flags, values = (s.split() for s in options[tool])
     terminated = False
-    while words and words[-1].startswith("-") and (
-            build_state is None or build_state["options"]):
-        opt = words.pop()
-        if opt.unstable:
-            return None
-        if opt == "--":
-            terminated = True
-            if invocation is not None:
-                invocation.options.append((tool, opt, None, None))
-            if build_state is not None:
-                build_state["options"] = False
-            break
-        key, operand, value = opt, None, None
-        if opt in flags or tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
-            pass
-        elif opt in values:
-            if not words:
+    while True:
+        while not terminated and words and words[-1].startswith("-") and (
+                build_state is None or build_state["options"]):
+            opt = words.pop()
+            if opt.unstable:
                 return None
-            value = operand = words.pop()
-            if operand.unstable:
-                return None
-        else:
-            for key in values:
-                if opt.startswith(key + "=") and len(key) > 2:
-                    value = opt[len(key)+1:]
-                    break
-                if len(key) == 2 and opt.startswith(key) and opt[2:].replace(variable, ""):
-                    value = opt[2:]
-                    break
+            if opt == "--" or tool == "env" and opt == "-":
+                # The bare env dash is its last option, like `--`.
+                terminated = True
+                if invocation is not None:
+                    invocation.options.append((tool, opt, None, None))
+                if build_state is not None:
+                    build_state["options"] = False
+                break
+            key, operand, value = opt, None, None
+            if opt in flags or tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
+                pass
+            elif opt in values:
+                if not words:
+                    return None
+                value = operand = words.pop()
+                if operand.unstable:
+                    return None
             else:
-                return None
-            operand = opt
-        if invocation is not None:
-            invocation.options.append((tool, opt, operand, value))
-            if tool == "time" and key in ("-o", "--output"):
-                invocation.writers.append((tool, operand, value))
-
-    if tool in ("env", "sudo", "time"):
+                for key in values:
+                    if opt.startswith(key + "=") and len(key) > 2:
+                        value = opt[len(key)+1:]
+                        break
+                    if len(key) == 2 and opt.startswith(key) and opt[2:].replace(variable, ""):
+                        value = opt[2:]
+                        break
+                else:
+                    return None
+                operand = opt
+            if invocation is not None:
+                invocation.options.append((tool, opt, operand, value))
+                if tool == "time" and key in ("-o", "--output"):
+                    invocation.writers.append((tool, operand, value))
+        if tool not in ("env", "sudo", "time"):
+            return words.pop() if words else ""
+        bound = False
         while words:
             arg = words[-1]
             if tool == "time":
@@ -385,9 +395,13 @@ def verb(tool, words, build_state=None, invocation=None):
             if tool != "time" and arg.unstable:
                 return None
             invocation.prefixes.append((tool, words.pop()))
-            terminated = True
+            bound = True
+            # sudo resumes option parsing after each assignment.
+            terminated |= tool != "sudo"
             if tool == "time" and arg.raw == "!":
                 invocation.negated = True
+        if not (bound and not terminated and words and words[-1].startswith("-")):
+            break
     return words.pop() if words else ""
 
 class Invocation:
@@ -399,24 +413,22 @@ class Invocation:
         self.prefixes, self.options, self.wrappers, self.writers = [], [], [], []
         self.negated = self.compound = False
         self.tool, self.executable, self.args = None, None, ()
-        pending = None
+        pending, opaque = None, False
         for t in parts:
-            if t.substitution:
-                return
+            # Bind every redirect before an opaque word decides the tool.
+            opaque |= t.substitution or t.kind == "io" and "<<" in t
             if pending is not None:
                 if t.kind != "word":
                     return
                 self.redirects.append((pending, t))
                 pending = None
             elif t.kind == "io":
-                if "<<" in t:
-                    return
                 pending = t
             elif t.kind == "word":
                 argv.append(t)
             else:
                 return
-        if pending is not None:
+        if pending is not None or opaque:
             return
         argv.reverse()
         while argv and (argv[-1].assignment or argv[-1].raw in ("!", "{", "}")):
@@ -443,6 +455,9 @@ class Invocation:
                 return
             self.wrappers.append(exe)
             exe = verb(tool, argv, invocation=self)
+            # An option-shaped word after the operands is never a program.
+            if exe is not None and exe.startswith("-"):
+                exe = None
 
     def stream_bindings(self, pipe, fail):
         # Start with the pipeline connection, then apply redirects in
@@ -462,22 +477,39 @@ class Invocation:
         return fd["1"], fd["2"]
 
 
-# Bash maintains these itself. Its manual marks each read-only, special
-# until unset or deaf to assignment, or an isolated false-pipeline control
-# lost the saved value. None can be assumed to retain a saved scalar.
-_SPECIAL_STATUS = frozenset(("_ PIPESTATUS BASH_COMMAND BASH_LINENO BASH_SOURCE BASH_ARGC BASH_ARGV "
-                             "BASH_REMATCH BASH_VERSINFO BASHPID BASHOPTS SHELLOPTS UID EUID PPID GROUPS "
-                             "FUNCNAME DIRSTACK RANDOM SRANDOM LINENO SECONDS EPOCHSECONDS EPOCHREALTIME "
-                             "HISTCMD BASH_ALIASES BASH_ARGV0 BASH_CMDS BASH_SUBSHELL COMP_WORDBREAKS").split())
+# Every name the Bash manual documents as a shell variable, and each
+# locale category. Bash maintains, protects or acts on an assignment to
+# these, so none can be assumed to carry a saved scalar unchanged.
+_SPECIAL_STATUS = frozenset((
+    "BASH BASHOPTS BASHPID BASH_ALIASES BASH_ARGC BASH_ARGV BASH_ARGV0 BASH_CMDS BASH_COMMAND "
+    "BASH_COMPAT BASH_ENV BASH_EXECUTION_STRING BASH_LINENO BASH_LOADABLES_PATH BASH_REMATCH "
+    "BASH_SOURCE BASH_SUBSHELL BASH_VERSINFO BASH_VERSION BASH_XTRACEFD CDPATH CHILD_MAX COLUMNS "
+    "COMPREPLY COMP_CWORD COMP_KEY COMP_LINE COMP_POINT COMP_TYPE COMP_WORDBREAKS COMP_WORDS "
+    "COPROC DIRSTACK EMACS ENV EPOCHREALTIME EPOCHSECONDS EUID EXECIGNORE FCEDIT FIGNORE FUNCNAME "
+    "FUNCNEST GLOBIGNORE GROUPS HISTCMD HISTCONTROL HISTFILE HISTFILESIZE HISTIGNORE HISTSIZE "
+    "HISTTIMEFORMAT HOME HOSTFILE HOSTNAME HOSTTYPE IGNOREEOF INPUTRC INSIDE_EMACS LANG LC_ALL "
+    "LC_COLLATE LC_CTYPE LC_MESSAGES LC_NUMERIC LC_TIME LINENO LINES MACHTYPE MAIL MAILCHECK "
+    "MAILPATH MAPFILE OLDPWD OPTARG OPTERR OPTIND OSTYPE PATH PIPESTATUS POSIXLY_CORRECT PPID "
+    "PROMPT_COMMAND PROMPT_DIRTRIM PS0 PS1 PS2 PS3 PS4 PWD RANDOM READLINE_ARGUMENT READLINE_LINE "
+    "READLINE_MARK READLINE_POINT REPLY SECONDS SHELL SHELLOPTS SHLVL SRANDOM TIMEFORMAT TMOUT "
+    "TMPDIR UID _ auto_resume histchars").split())
+_LOCALE_STATUS = re.compile(r"LC_\w+")
 # These retain a value yet govern the splitting of their own bare expansion.
 _SPLITTING_STATUS = frozenset(("IFS",))
 # Redirections whose word Bash opens as an output file. A descriptor
 # duplication, an input and a read-write open never record a producer.
 _FILE_OUTPUT = re.compile(r"&>>?|>&|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:>>|>\||>)")
-# Programs whose operand is program text. An interpreter takes a script
-# path first. A stream language takes its program inline unless `-f`.
+# A display has two positive modes. One is a filter from this closed set
+# that can only read. The other is a program runner with one fixed script
+# file: an interpreter or shell names it first, a stream language by `-f`.
+_FILTER = frozenset("cat cut egrep fgrep fold grep head nl rev tac tail tr wc".split())
 _INTERPRETER = re.compile(r"(?:python|pypy|perl|ruby|php|lua|luajit|tclsh|node|nodejs|deno|bun|rscript|julia|groovy|osascript|py)[0-9.]*")
+_SHELL = frozenset(("sh", "bash", "dash", "zsh", "ksh"))
 _STREAM_LANGUAGE = re.compile(r"[gmn]?awk|g?sed")
+# Options that carry no program text, module, file or command.
+_PYTHON_FLAGS = frozenset("-B -E -I -O -OO -P -S -b -bb -q -s -u".split())
+_SHELL_FLAGS = frozenset(("-e", "-u", "-x", "-eu"))
+_SED_FLAGS = frozenset("-E -n -r -s -u -z --posix --quiet --silent".split())
 
 class Declaration:
     def __init__(self, item, refuse, receiving=False):
@@ -495,18 +527,32 @@ class Declaration:
         self.capture = (value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60"
                         and value[-1] == value[0] else value)
 
+    @staticmethod
+    def repository(root):
+        # The selected run's repository, from the last run marker in its path.
+        return root.as_posix().rpartition("/.IMPLEMENTAUDIT/")[0]
+
     def location(self, root):
         # Logical anchor only. Containment, existence, link handling and
         # snapshot identity still belong to the physical evidence owner.
         name = self.capture
         local = name.removeprefix("<run-root>/")
-        repo, sep, _ = root.as_posix().partition("/.IMPLEMENTAUDIT/")
+        repo = self.repository(root)
         base = root
-        if (sep and not os.path.isabs(name) and ".IMPLEMENTAUDIT/" in name
+        if (repo and not os.path.isabs(name) and re.search(r"(?:^|/)\.IMPLEMENTAUDIT/", name)
                 and not name.startswith(("<run-root>/", "evidence/", "./evidence/"))):
             base = Path(repo)
         target = os.path.join(base, local)
         return base, local, target, os.path.normcase(os.path.abspath(target))
+
+    def foreign(self, root):
+        # Which boundary a capture outside the selected run crosses, if any.
+        key = Path(self.location(root)[3])
+        if key.is_relative_to(root):
+            return None
+        repo = self.repository(root)
+        runs = Path(repo) / ".IMPLEMENTAUDIT" / "runs"
+        return "run" if repo and key.is_relative_to(runs) and len(key.relative_to(runs).parts) > 1 else "repository"
 
     def legacy_reference(self, operand):
         # A historical unresolved variable never establishes a file read.
@@ -520,7 +566,7 @@ class Declaration:
         for stage in self.stages:
             named = [operand for redirect, operand in stage.redirects if _FILE_OUTPUT.fullmatch(redirect)]
             if stage.tool == "tee":
-                named += [operand for _, operand, _ in stage.writers]
+                named += [operand for writer, operand, _ in stage.writers if writer == "tee"]
             if any(map(self.legacy_reference, named)):
                 return True
         return False
@@ -540,16 +586,33 @@ class Declaration:
             return fixed(t) and t == self.capture
         def expansion(t, value):
             return t.raw in (value, '"' + value + '"')
-        def scripted(stage):
+        def script(name):
+            # One file inside the tree. An option, a device, a home or
+            # parent path and a bare word such as `eval` are not one.
+            return (not re.match(r"[-/\\~]|[A-Za-z]:", name) and ".." not in re.split(r"[/\\]", name)
+                    and bool(re.search(r"[/\\]|\.\w+$", name)))
+        def runner(stage):
             # Program text belongs in one fixed script file, not in the row.
-            script = stage.args
-            if _INTERPRETER.fullmatch(stage.tool):
-                script = script[:1]
-            elif _STREAM_LANGUAGE.fullmatch(stage.tool):
-                script = script[1:] if len(script) == 2 and script[0] == "-f" else ()
-            else:
-                return True
-            return bool(script) and fixed(script[0]) and script[0][:1] not in ("", "-")
+            tool, args = stage.tool, list(reversed(stage.args))
+            if _STREAM_LANGUAGE.fullmatch(tool):
+                files, awk = [], tool.endswith("awk")
+                while args:
+                    arg = args.pop()
+                    if arg in ("-f", "--file") and args and fixed(args[-1]):
+                        files.append(str(args.pop()))
+                    elif arg.startswith("--file=") and fixed(arg):
+                        files.append(arg[7:])
+                    elif awk and arg in ("-F", "-v") and args and fixed(args[-1]) and (arg == "-F" or re.match(r"[A-Za-z_]\w*=", args[-1])):
+                        args.pop()
+                    elif not (fixed(arg) and (re.fullmatch(r"-F.+", arg) if awk else arg in _SED_FLAGS)):
+                        return False
+                return len(files) == 1 and script(files[0])
+            flags = _SHELL_FLAGS if tool in _SHELL else _PYTHON_FLAGS if tool.startswith("py") else ()
+            while args and fixed(args[-1]) and (args[-1] in flags or tool == "py" and re.fullmatch(r"-[0-9][0-9.]*", args[-1])):
+                args.pop()
+            if tool in ("deno", "bun") and args and args[-1] == "run" and fixed(args[-1]):
+                args.pop()
+            return bool(args) and fixed(args[-1]) and script(args[-1])
         def producer(first, cut, pipe):
             if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
@@ -590,6 +653,7 @@ class Declaration:
                 name, _, value = p[-4].raw.partition("=")
                 bare = () if name in _SPLITTING_STATUS else ("$"+name, "${"+name+"}")
                 if (re.fullmatch(r"[a-zA-Z_]\w*", name) and name not in _SPECIAL_STATUS
+                        and not _LOCALE_STATUS.fullmatch(name)
                         and value in (code, '"'+code+'"')
                         and p[-1].raw in (*bare, '"$'+name+'"', '"${'+name+'}"')):
                     p, status = p[:-5], True
@@ -625,12 +689,13 @@ class Declaration:
                     fail("full capture requires simple downstream display stages outside compound syntax")
                 if stage and stage.writers:
                     fail("full capture requires simple downstream display stages without a competing writer")
-                if stage and stage.tool and not scripted(stage):
+                runs = stage and stage.tool and (stage.tool in _SHELL or _INTERPRETER.fullmatch(stage.tool)
+                                                 or _STREAM_LANGUAGE.fullmatch(stage.tool))
+                if runs and stage.tool not in _SHELL and not runner(stage):
                     fail("full capture requires simple downstream display stages without inline code")
                 if (not stage or not stage.tool or stage.negated or stage.redirects
                         or any(t.kind != "word" for t in display)
-                        or stage.tool in ("tee", "exec", "eval", "xargs", "nohup", "timeout", "builtin",
-                                          "sh", "bash", "dash", "zsh", "ksh", "cmd", "pwsh", "powershell")):
+                        or not (runner(stage) if runs else stage.tool in _FILTER)):
                     fail("full capture requires simple downstream display stages")
             producer(p[0], p[k-2].start, True)
             return recorder[1]
@@ -980,8 +1045,12 @@ def check_commands():
     def shared_fields(item, names=SHARED_FIELD_NAMES):
         """Parse the #74/#79 evidence-row fields once and reject near misses."""
         result = {}
-        for raw_segment in item.split(";"):
-            segment = raw_segment.strip()
+        for left, right, quoted in _segments(item):
+            # Field extent has one owner. An undecided quoted capture is
+            # never read as a shorter value.
+            if quoted is None:
+                die("ambiguous command metadata boundary: " + item)
+            segment = item[left:right].strip()
             match = re.match(
                 r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", segment)
             if not match:
@@ -1041,7 +1110,10 @@ def check_commands():
             return (not words or unresolved(words[-1]) or words[-1].startswith("-") or
                     tool == "cmd" and words[-1].startswith("/"))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
-                    "source", ".", "if", "then", "else", "while", "until", "for", "case"):
+                    "source", ".", "if", "then", "else", "while", "until", "for", "case", "coproc",
+                    "nice", "ionice", "stdbuf", "setsid", "chrt", "taskset", "flock", "doas", "busybox"):
+            # A keyword or a launcher that runs its operand hides the real
+            # program. This list is finite. Other launchers stay unknown.
             return True
         tool = {"mvnw": "mvn", "gradlew": "gradle", "gmake": "make"}.get(tool, tool)
         if tool not in options:
@@ -1120,7 +1192,7 @@ def check_commands():
         elif len(group) != len(items):
             die(f"## Mandatory commands mixes {label} and untagged items")
 
-    root = Path(sys.argv[1]).absolute().parent.parent
+    root = Path(os.path.abspath(sys.argv[1])).parent.parent
     captures = set()
     for row in covered:
         item, fields, target = row.source, row.fields, row.capture
@@ -1129,7 +1201,10 @@ def check_commands():
             die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
         if not usable(target):
             die("full capture requires a nonempty literal target")
-        key = row.location(root)[3]
+        key, outside = row.location(root)[3], row.foreign(root)
+        if outside:
+            # The same logical anchor that DONE uses. Physical checks stay there.
+            die("unsupported external read dependency: foreign " + outside + " capture: " + item)
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)

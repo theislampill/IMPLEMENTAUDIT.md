@@ -317,6 +317,19 @@ for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
   else not_ok "wrong census-count result"; fi
 done
 
+# Evidence rows take field extent from the same owner as command rows. A
+# quoted capture keeps its separators. An undecided quote is refused.
+for variant in closed undecided; do
+  make_coverage_phase "$tmp/extent.md"
+  value='"evidence/build; coverage: b.log"'
+  [ "$variant" = closed ] || value='"evidence/build; coverage: b.log" extra'
+  sed -i "s@^- Build command output.*@- claim: 2 of 2 widget checks observed; evidence: widget list; coverage: full; capture: $value; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/extent.md"
+  if bash "$phase_validator" "$tmp/extent.md" >"$out" 2>&1; then
+    if [ "$variant" = closed ]; then ok; else not_ok "undecided quoted capture accepted in an evidence row"; fi
+  elif [ "$variant" = undecided ] && grep -Fq 'ambiguous command metadata boundary' "$out"; then ok
+  else not_ok "wrong evidence-row extent result: $(head -c 300 "$out")"; fi
+done
+
 # R1-F2: whole-file redirection with coverage: full remains valid.
 f="$tmp/F2-whole-capture.md"
 make_coverage_phase "$f"

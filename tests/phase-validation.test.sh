@@ -1110,10 +1110,12 @@ for cls in ('reversible-local','irreversible-external'):
     local = cls == 'reversible-local'
     rows = []
     for path in ('evidence/a \u2014 scope: b', 'evidence/a \u2014 scope: x \u2014 claim: y', "evidence/owner's \u2014 scope: b"):
-        named = full.replace('capture: evidence/build.log', 'capture: "'+path+'"')
-        for outer in (' \u2014 ', ' - ', '; '):
-            rows.append(('check > "'+path+'" 2>&1', outer+named[3:], ''))
-            rows.append(('check > evidence/build.log 2>&1', outer+named[3:], 'full capture requires real operators'))
+        # The field quote owns the value even where shell quoting would not: backticks, and an apostrophe in single quotes.
+        for quote in ('"', '\x60', "'"):
+            named = full.replace('capture: evidence/build.log', 'capture: '+quote+path+quote)
+            for outer in (' \u2014 ', ' - ', '; '):
+                rows.append(('check > "'+path+'" 2>&1', outer+named[3:], ''))
+                rows.append(('check > evidence/build.log 2>&1', outer+named[3:], 'full capture requires real operators'))
     hidden = "property: structural; scope: app; coverage: full; capture: 'evidence/x \u2014 scope: y'; expected: exit 0"
     rows += [('check'+out+' && git push origin main', '; '+hidden, external if local else one),
              ('check'+out, ' - omission: a && git push origin main; '+hidden, boundary),
@@ -1129,8 +1131,8 @@ for cls in ('reversible-local','irreversible-external'):
             rows.append((piped+'; '+name+'=${PIPESTATUS[0]}; exit '+form, full, '' if ok else authority))
     rows.append((piped+'; rc=${PIPESTATUS[0]}; exit "$status"', full, authority))
     for stage,ok in [('python3 scripts/filter.py --strict',True),('/usr/bin/python3.12 scripts/filter.py',True),('perl scripts/filter.pl',True),
-                     ('pythonize -c x',True),('grep -c verified',True),('sed -f scripts/trim.sed',True),('awk -f scripts/columns.awk',True),
-                     ("sed -n '1,5p'",False),("awk '{print $1}'",False),('gawk -f scripts/columns.awk -v n=1',False),("sed -f scripts/trim.sed -e 1p",False),
+                     ('grep -c verified',True),('sed -f scripts/trim.sed',True),('awk -f scripts/columns.awk',True),
+                     ("sed -n '1,5p'",False),("awk '{print $1}'",False),("sed -f scripts/trim.sed -e 1p",False),
                      ("python3 -c 'print(1)'",False),("/usr/bin/python3.12 -c 'print(1)'",False),('python3',False),('python3 -',False),
                      ('python3 -m json.tool',False),('python3 "$script"',False),("perl -ne 'print'",False),("ruby -e 'puts 1'",False),
                      ('node -e "process.stdin.pipe(process.stdout)"',False),("command python3 -c 'print(1)'",False),("env PY=1 php -r 'echo 1;'",False)]:
@@ -1140,6 +1142,82 @@ for cls in ('reversible-local','irreversible-external'):
         rows.append(('env '+operands+' check'+out, full, '' if ok else external if local else producer))
     for index,(cmd,tag,reason) in enumerate(rows):
         key = f'extent-{cls}-{index}'
+        cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                      '- '+cmd+tag,not reason))
+        if reason:
+            reasons[key] = reason
+# Positive domain. A quoted capture closes at its first matching quote or the
+# row is refused. A display is a closed filter or a runner with one fixed
+# script file. A wrapper never resolves an option as the program. Each row
+# names its exact diagnostic. Labels come from the examination of 062dc0d8.
+for cls in ('reversible-local','irreversible-external'):
+    out = ' > evidence/build.log 2>&1'
+    piped = 'check 2>&1 | tee evidence/build.log'
+    pre = 'set -o pipefail; '+piped+' | '
+    one = 'full capture permits one verification producer'
+    authority = 'preserve producer exit authority'
+    plain = 'full capture requires simple downstream display stages: '
+    code = 'full capture requires simple downstream display stages without inline code'
+    producer = 'full capture requires a verification producer'
+    local = cls == 'reversible-local'
+    lead = ' — property: structural; scope: app; expected: exit 0; '
+    rows = [('check'+out, " — capture: 'evidence/build.log' — property: structural; scope: app; coverage: full; expected: 'exit 0'", boundary),
+            ('check', lead+'capture: "evidence/build.log" && git push origin main; coverage: full; claim: "ok"', boundary),
+            ('check', lead+'capture: "evidence/a; coverage: full; claim: "ok"', boundary),
+            ('check'+out, lead+'capture: "evidence/build.log" && git push origin main — claim: "ok"', boundary),
+            ('check'+out, ' - property: structural; scope: app; expected: exit 0; capture: "evidence/build.log"'+full[:-18]+'; expected: "exit 0"', boundary),
+            ('check'+out, full.replace('capture: evidence/build.log', 'capture: "evidence/build.log" extra'), boundary),
+            ('check'+out, full.replace('capture: evidence/build.log', 'capture: "evidence/build.log'), boundary),
+            ('check'+out, full.replace('capture: evidence/build.log', "capture: 'evidence/build.log' and 'evidence/other.log'"), boundary),
+            ('check - claim: "row; capture: \'x" && git push origin main', full.replace('capture: evidence/build.log', "capture: 'evidence/build.log'"), external if local else one),
+            ('check - claim: "row; capture: \'x"'+out, full.replace('capture: evidence/build.log', "capture: 'evidence/build.log'"), ''),
+            ('check'+out+' - expected: output line verified', full, boundary),
+            ('check'+out+'; expected: output line verified', full, boundary),
+            ('check'+out+' - scope: earlier', full, ''),
+            ('sudo CI=1 -n git push origin main'+out, full, external if local else ''),
+            ('sudo -n CI=1 -E git push origin main'+out, full, external if local else ''),
+            ('sudo CI=1 -n git status'+out, full, ''),
+            ('env - "${k}=v" check'+out, full, ''),
+            ('env - -u X check'+out, full, external if local else producer),
+            ('env CI=1 -i check'+out, full, external if local else producer),
+            ('env -0 check'+out, full, external if local else producer),
+            ('command -- -n check'+out, full, external if local else producer),
+            *((launcher+" sh -c 'git push origin main'"+out, full, external if local else '') for launcher in
+              ('nice', 'ionice -c3', 'stdbuf -oL', 'setsid', 'chrt -b 0', 'taskset 1', 'flock evidence/lock', 'doas', 'busybox')),
+            ('coproc git push origin main'+out, full, external if local else producer),
+            ('check > .IMPLEMENTAUDIT/runs/other/evidence/build.log 2>&1',
+             full.replace('capture: evidence/build.log', 'capture: .IMPLEMENTAUDIT/runs/other/evidence/build.log'),
+             'unsupported external read dependency: foreign run capture'),
+            ('check > ../other/evidence/build.log 2>&1',
+             full.replace('capture: evidence/build.log', 'capture: ../other/evidence/build.log'),
+             'unsupported external read dependency: foreign run capture'),
+            ('check > ../other.log 2>&1',
+             full.replace('capture: evidence/build.log', 'capture: ../other.log'),
+             'unsupported external read dependency: foreign repository capture'),
+            ('check > ../../../../.IMPLEMENTAUDIT-other/build.log 2>&1',
+             full.replace('capture: evidence/build.log', 'capture: ../../../../.IMPLEMENTAUDIT-other/build.log'),
+             'unsupported external read dependency: foreign repository capture')]
+    for name in ('BASH_COMPAT', 'BASH_XTRACEFD', 'HISTFILESIZE', 'POSIXLY_CORRECT', 'LC_ALL', 'LC_IDENTIFICATION', 'PATH', 'HOME', 'REPLY', 'TMOUT'):
+        rows.append((piped+'; '+name+'=${PIPESTATUS[0]}; exit "$'+name+'"', full, authority))
+    for stage in ('python3 -B scripts/filter.py', 'py -3 scripts/filter.py', 'python3 -I -u filter.py --strict', 'sed -n -f scripts/trim.sed',
+                  'sed --file=scripts/trim.sed', 'awk -F, -f scripts/columns.awk', 'gawk -f scripts/columns.awk -v n=1', 'sh scripts/filter.sh',
+                  'bash -eu scripts/filter.sh', 'deno run scripts/show.ts', 'cut -c1-80', 'wc -l', 'tr a b', 'env -i python3 filter.py', "cat '-c'"):
+        rows.append((pre+stage, full, ''))
+    for stage in ('python3 /dev/stdin', 'python3 /dev/fd/0', 'python3 /proc/self/fd/0', 'python3 ../../../dev/stdin', 'python3 ~/filter.py',
+                  'python3 filter', 'python3 -X dev scripts/filter.py', 'python3 -B -c pass', 'awk -f /dev/stdin', 'sed -f /dev/stdin',
+                  'sed -i -f scripts/trim.sed', 'awk -f a.awk -f b.awk', 'awk -f scripts/columns.awk input.txt', "deno eval 'console.log(1)'",
+                  'deno repl', 'deno run -', 'deno run -A scripts/show.ts', "bun eval 'console.log(1)'", 'bun x cowsay', 'node inspect'):
+        rows.append((pre+stage, full, code))
+    for stage in ('pythonize -c x', 'sedate x', 'sort', 'sort -o evidence/extra.log', 'jq .', 'dd of=evidence/extra.log', 'tsx -e 1',
+                  'pythonw -c 1', './scripts/filter.sh', 'sh /dev/stdin', 'less', 'uniq evidence/in evidence/out'):
+        rows.append((pre+stage, full, plain))
+    # The local class first refuses a keyword or launcher that hides its program.
+    for stage in ("stdbuf -oL sed -n '1,5p'", "nice sed -n '1,5p'", "busybox sed -n '1,5p'", "stdbuf -oL python3 -c 'print(1)'",
+                  'nice tee evidence/extra.log', 'source /dev/stdin', "sh -c 'cat'", 'bash -c cat scripts/filter.sh',
+                  "sudo CI=1 -n sh -c 'git push origin main'", 'coproc git push origin main'):
+        rows.append((pre+stage, full, external if local else plain))
+    for index,(cmd,tag,reason) in enumerate(rows):
+        key = f'domain-{cls}-{index}'
         cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
                       '- '+cmd+tag,not reason))
         if reason:
@@ -1174,6 +1252,20 @@ for name, tpl, row, want_ok in cases:
                 failures.append(f"{name} [{mode}]: missing {reason!r}: {proc.stderr!r}")
         if not want_ok and mode == 'mutation-authority' and proc.stdout.strip():
             failures.append(f"{name} [mutation-authority]: emitted stdout on refusal")
+# The selected run is the same run however the phase path is spelled.
+dest.write_bytes(base_cov.replace(old_row, '- check > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0', 1).encode())
+alias = str(dest.parent / '..' / dest.parent.name / dest.name)
+proc = subprocess.run(['bash', validator, alias], text=True, capture_output=True, timeout=20)
+if proc.returncode:
+    failures.append('parent segment in the phase path refused a contained capture: ' + proc.stderr.strip())
+# The run anchor is the last marker in the path and a whole component in the name.
+nested = dest.parent.parent / '.IMPLEMENTAUDIT' / 'tmp' / 'repo' / '.IMPLEMENTAUDIT' / 'runs' / 'example' / 'phases' / dest.name
+nested.parent.mkdir(parents=True)
+for name in ('.IMPLEMENTAUDIT/runs/example/evidence/build.log', 'notes.IMPLEMENTAUDIT/build.log'):
+    nested.write_bytes(base_cov.replace(old_row, f'- check > {name} 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: {name}; expected: exit 0', 1).encode())
+    proc = subprocess.run(['bash', validator, str(nested)], text=True, capture_output=True, timeout=20)
+    if proc.returncode:
+        failures.append(f'run anchor refused {name}: ' + proc.stderr.strip())
 if failures:
     raise SystemExit("\n".join(failures))
 PY
@@ -1184,6 +1276,16 @@ else
   fail=$((fail + 1))
 fi
 rm -rf "$authority_run"
+
+# Relations of the pure command-row grammar: field order, quoted extent,
+# superseded contracts, the closed display set, wrapper operands and status
+# carriers. They compare the grammar with itself and hold no expected rows.
+if "${py_cmd[@]}" -B tests/record-syntax-properties.py >/dev/null; then
+  pass=$((pass + 1))
+else
+  printf 'phase-validation.test: command-row grammar relations failed\n' >&2
+  fail=$((fail + 1))
+fi
 
 # ------------------------------------------------------------------
 # Summary
