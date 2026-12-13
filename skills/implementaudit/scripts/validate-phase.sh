@@ -52,6 +52,21 @@ def record_cells(line, padding=" \t\x60"):
 def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+
+
+def live_fields(lines):
+    result = {}
+    for line in lines:
+        key, sep, value = line.partition(":")
+        if sep:
+            result.setdefault(key.strip(" \t").casefold(), []).append(value.strip(" \t"))
+    return result
+
+def budget_field(fields, refuse):
+    values = fields.get("scarce resource budget", [])
+    if len(values) > 1 or values == [""]:
+        refuse("invalid Scarce resource budget")
+    return values[0] if values else None
 # END generated record syntax
 
 PY
@@ -238,7 +253,7 @@ err() {
   errors=$((errors + 1))
 }
 
-content=$'\n'"$(phase_python "$phase_file" <<'PY'
+content="$(phase_python "$phase_file" <<'PY'
 import os,shlex
 
 text = "\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace"), boundaries=True))
@@ -440,6 +455,11 @@ def check_commands():
     options.update(build)
     actions = {"publish", "deploy", "release"}
 
+    assignment = r"[A-Za-z_]\w*(?:\[[^\]]*\])?\+?="
+
+    def unresolved(selector):
+        return selector is None or bool(re.search(r"[$*?\[{}]", selector))
+
     def verb(tool, words):
         flags, values = (s.split() for s in options[tool])
         while words and words[-1].startswith("-"):
@@ -456,20 +476,21 @@ def check_commands():
                          (len(k) == 2 and len(opt) > 2 and opt.startswith(k))
                          for k in values):
                 return None
-        if tool in ("env", "sudo"):
-            while words and re.match(r"[A-Za-z_]\w*=", words[-1]):
+        if tool in ("env", "sudo", "time"):
+            while words and (re.match(assignment, words[-1]) or
+                             (tool == "time" and words[-1] == "!")):
                 words.pop()
         return words.pop() if words else ""
 
     def classify(words):
         words.reverse()
-        while words and (words[-1] in ("!", "{", "}") or re.match(r"[A-Za-z_]\w*=", words[-1])):
+        while words and (words[-1] in ("!", "{", "}") or re.match(assignment, words[-1])):
             words.pop()
         if not words:
             return False
         executable = words.pop()
         while True:
-            if not executable or re.search(r"[$*?\[]", executable):
+            if not executable or unresolved(executable):
                 return True
             tool = re.sub(r"\.exe$", "", os.path.basename(executable).lower())
             if tool not in ("env", "command", "time", "sudo"):
@@ -493,14 +514,14 @@ def check_commands():
             while words:
                 goal = verb(tool, words)
                 if goal is None or ("=" not in goal and
-                        (goal.lower().split(":")[-1] in actions or "$" in goal)):
+                        (goal.lower().split(":")[-1] in actions or unresolved(goal))):
                     return True
             return False
         action = verb(tool, words)
         if ((tool == "docker" and action in ("image", "stack", "compose")) or
                 (tool in ("npm", "pnpm", "yarn") and action in ("run", "run-script"))):
             action = verb(tool, words)
-        if action is None or re.search(r"[$*?\[]", action):
+        if unresolved(action):
             return True
         action = action.lower()
         if tool == "gh" and action == "release":
@@ -665,7 +686,7 @@ def check_commands():
             # Shell input operators do not require surrounding whitespace.
             # Quoted text is one word. Refuse unsupported compound prefixes.
             atom = r"""(?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|[^\s'"\x60\\<>()])"""
-            prefix = re.compile(rf"(?:[A-Za-z_]\w*(?:\[[^\]]*\])?\+?={atom}*|(?:\d*|\{{[A-Za-z_]\w*\}})<\s*{atom}+)\s*")
+            prefix = re.compile(rf"(?:{assignment}{atom}*|(?:\d*|\{{[A-Za-z_]\w*\}})<\s*{atom}+)\s*")
             pos = 0
             while part := prefix.match(producer, pos):
                 if re.search(r"\$\{",re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),"",part[0])):
@@ -899,10 +920,15 @@ for check in (check_units, check_commands, check_steps):
     except SystemExit as exc:
         if exc.code:
             failed = True
-sys.stdout.buffer.write(text.encode())
+budget = budget_field(live_fields(lines), die)
+# Export the decision with this observation. Do not rediscover its trigger
+# through a second, narrower shell expression or read the file again here.
+sys.stdout.buffer.write((b"inactive\n" if budget in (None, "none") else b"active\n") + text.encode())
 sys.exit(failed)
 PY
 )" || err "phase content validation failed"
+budget="${content%%$'\n'*}"
+content=$'\n'"${content#*$'\n'}"
 
 for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
               AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do
@@ -924,10 +950,10 @@ if (( errors > 0 )); then
 fi
 
 phase_values() {
-  sed -nE "s/^$1:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\\1/Ip" <<<"$content" | sed '/^$/d'
+  sed -nE "s/^[[:blank:]]*$1[[:blank:]]*:[[:blank:]]*(.*[^[:blank:]])?[[:blank:]]*$/\\1/Ip" <<<"$content"
 }
-budget="$(phase_values 'Scarce resource budget')" || exit 1
-if [[ -n $budget && $budget != none ]]; then
+[[ $budget == active || $budget == inactive ]] || fail "missing budget observation"
+if [[ $budget == active ]]; then
   [[ ${2:-} != --observe ]] || fail "observation cannot rehearse a scarce resource"
   phase_field() {
     local value

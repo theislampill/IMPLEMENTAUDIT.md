@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 127540
-_INITIALIZATION_VALIDATOR_SHA256 = '965e039805e3f215beadddab3a8ffabfcd31ac55436b3d1c441919cdd416068a'
+_INITIALIZATION_VALIDATOR_BYTES = 128263
+_INITIALIZATION_VALIDATOR_SHA256 = '0cc6c562ba95f17ae1556aaf8299838e9521af567303ad5e7ef1f64cf01e1289'
 
 
 def _initialization_context(controller, run):
@@ -5995,6 +5995,14 @@ def _current_fields(raw, legacy=False):
 
 def _require_live_epoch(state, epoch, boundary, head, tree):
     """Fresh issuance only. Never reinterpret archived receipts."""
+    # claim-run.sh --require-current-continuity selects every physical
+    # header via sed, then strips trailing newlines in command substitution.
+    # A last-match receipt cannot be relied on if discovery sees another
+    # epoch. Check these same retained bytes before any blob or ref write.
+    physical = [line[len(b'Current epoch: '):] for line in state.split(b'\n')
+                if line.startswith(b'Current epoch: ')]
+    if physical != [epoch.encode('ascii')]:
+        raise RotationError('legacy resume requires one discoverable physical epoch')
     lines = list(_live_record_lines(state))
     section = 'context epochs and instruction applicability'
     scoped = any(re.match(r'^##[ \t]', line) for line in lines)

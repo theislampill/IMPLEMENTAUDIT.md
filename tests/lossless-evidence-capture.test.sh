@@ -95,6 +95,19 @@ fi
 
 # Argument text cannot supply shell setup or phase evidence fields.
 make_coverage_phase "$tmp/status-base.md"
+for prefix in 'X+=1' 'time CI=yes' 'time -p X[0]+=1'; do
+  for verb in status push; do
+    sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
+        -e "s/npm run build >/$prefix git $verb >/" "$tmp/status-base.md" > "$tmp/prefixed.md"
+    if bash "$phase_validator" "$tmp/prefixed.md" --observe >"$out" 2>&1; then
+      if [ "$verb" = status ]; then ok; else not_ok "accepted local $prefix git push"; fi
+    elif [ "$verb" = push ] && grep -q 'reversible-local cannot authorize external mutation commands' "$out"; then
+      ok
+    else
+      not_ok "unexpected full-capture classification for $prefix git $verb"
+    fi
+  done
+done
 "${py_cmd[@]}" - "$tmp/status-base.md" <<'PY'
 from pathlib import Path
 import sys

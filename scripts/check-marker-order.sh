@@ -27,8 +27,43 @@ else
 fi
 
 "${py_cmd[@]}" - "$@" <<'PY'
-import sys
+import re, sys
 from pathlib import Path
+
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def protocol_claim(line):
+    # Negative evidence only. Never confer completion from a payload.
+    match = re.fullmatch(
+        r"((?:AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE)"
+        r"(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?", line.strip(" \t"))
+    return match[1] if match else None
+# END generated record syntax
 
 phase_order = [
     "IMPLEMENTAUDIT_PHASE_START",
@@ -68,9 +103,33 @@ def first(text, marker):
     return idx
 
 
+def transcript(lines):
+    # Index emissions rather than mentions. Keep only the two evidence
+    # labels needed by the escalation progress check, never their payloads.
+    names = phase_order + final_order + andon_order + ["IMPLEMENTAUDIT_PAUSE"]
+    for line in lines:
+        value = line.strip(" \t")
+        claim = protocol_claim(value)
+        if claim:
+            yield claim
+        elif value.partition(":")[0].partition(" ")[0] in names:
+            yield value.partition(":")[0].partition(" ")[0]
+        elif value.startswith(("New evidence:", "Changed approach:")):
+            yield value.partition(":")[0] + ":"
+
+
 for arg in sys.argv[1:]:
     path = Path(arg)
-    text = path.read_text()
+    blocks = []
+    rows = list(transcript(line for _,line in iter_declarations(
+        path.read_text(encoding="utf-8").splitlines(), blocks)))
+    # The worked transcript fixtures use fenced text as their entire
+    # protocol carrier. A live transcript never imports an example.
+    if not any(row in phase_order + final_order + andon_order or protocol_claim(row)
+               or row == "IMPLEMENTAUDIT_PAUSE" for row in rows):
+        rows = list(transcript(line for language, body in blocks
+                               if language == "text" for line in body.splitlines()))
+    text = "\n".join(rows)
 
     if "AUDIT_HANDOFF" in text and "IMPLEMENTAUDIT_RUN_COMPLETE" in text:
         raise SystemExit(f"{path}: handoff transcript must not also complete")

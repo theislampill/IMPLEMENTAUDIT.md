@@ -432,6 +432,13 @@ def main():
         case('active-rehearsal-does-not-execute', 'TERMINAL_CLOSURE', False,
             lambda r,p: (r/'phases/phase-1.md').write_text((r/'phases/phase-1.md').read_text()+'\nScarce resource budget: real-producer-launch\n') and None,
             contains='unsupported active rehearsal')
+        for label, budget, reason in (
+                ('padded', '  Scarce resource budget : 2 model-calls', 'unsupported active rehearsal'),
+                ('empty', 'Scarce resource budget: ', 'invalid Scarce resource budget'),
+                ('mixed', 'Scarce resource budget: none\n\tScarce resource budget: 2 calls', 'invalid Scarce resource budget')):
+            case('r37-budget-' + label, 'TERMINAL_CLOSURE', False,
+                 lambda r,p: (r/'phases/phase-1.md').write_text((r/'phases/phase-1.md').read_text()+'\n'+budget+'\n') and None,
+                 contains=reason)
         case('missing-andon-phase', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p),replace(p,'Phase: 1\n','')) and None, contains='phase mismatch')
         case('andon-handoff-positive', 'AUDITED_HANDOFF', True, andon)
@@ -711,6 +718,17 @@ def main():
              lambda r,p: replace(r/'STATE.md', '| IN_PHASE |', '| DONE |'))
         case('yield-terminal-response', 'NONTERMINAL_YIELD', False,
              lambda r,p: (p.write_text('AUDIT_COMPLETE\nIMPLEMENTAUDIT_RUN_COMPLETE\n'), ['--response-record', str(p)])[1])
+        for label, message, valid in (
+                ('payload', 'AUDIT_HANDOFF: blocked', False),
+                ('space', 'ANDON_HANDOFF blocked', False),
+                ('legacy', 'FAILURE_HANDOFF', False),
+                ('filename', 'ANDON_HANDOFF.md', True),
+                ('lowercase', 'andon_handoff', True),
+                ('quote', '> AUDIT_HANDOFF', True),
+                ('example', '~~~\nAUDIT_HANDOFF\n~~~', True)):
+            case('r37-response-' + label, 'NONTERMINAL_YIELD', valid,
+                 lambda r,p: (p.write_text(message+'\n'), ['--response-record', str(p)])[1],
+                 contains='' if valid else 'requested yield cannot downgrade actual claims')
         case('mixed-markers', 'TERMINAL_CLOSURE', False,
              lambda r,p: p.write_text(p.read_text() + 'AUDIT_HANDOFF\n') and None)
         case('structural-green-unverified', 'TERMINAL_CLOSURE', False,

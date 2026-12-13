@@ -20,6 +20,19 @@ EOF
 
 bash scripts/check-marker-order.sh "$tmp/valid.md"
 
+for data in 'ANDON_HANDOFF.md' 'andon_handoff' '> AUDIT_HANDOFF' $'~~~\nAUDIT_HANDOFF\n~~~'; do
+  { printf '%s\n' "$data"; cat "$tmp/valid.md"; } > "$tmp/mention.md"
+  bash scripts/check-marker-order.sh "$tmp/mention.md"
+done
+for live in 'AUDIT_HANDOFF: blocked' 'ANDON_HANDOFF blocked' 'FAILURE_HANDOFF'; do
+  { printf '%s\n' "$live"; cat "$tmp/valid.md"; } > "$tmp/conflict.md"
+  if bash scripts/check-marker-order.sh "$tmp/conflict.md" > "$tmp/diagnostic" 2>&1; then
+    echo 'live handoff allowed with completion' >&2
+    exit 1
+  fi
+  grep -q 'handoff transcript must not also complete' "$tmp/diagnostic"
+done
+
 cat >"$tmp/wrong-final-order.md" <<'EOF'
 IMPLEMENTAUDIT_PHASE_START
 IMPLEMENTAUDIT_PHASE_VERIFY

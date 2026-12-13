@@ -34,7 +34,6 @@ def require(value, label):
     if not value: fail(label)
 
 phase_path, rehearsal_path, launch_path = sys.argv[1:]
-fields={}
 # BEGIN generated record syntax (scripts/record-syntax.py)
 def iter_declarations(lines, blocks=None, boundaries=False):
     fence=""
@@ -60,18 +59,32 @@ def iter_declarations(lines, blocks=None, boundaries=False):
 def live_lines(text, boundaries=False):
     for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
         yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def live_fields(lines):
+    result = {}
+    for line in lines:
+        key, sep, value = line.partition(":")
+        if sep:
+            result.setdefault(key.strip(" \t").casefold(), []).append(value.strip(" \t"))
+    return result
+
+def budget_field(fields, refuse):
+    values = fields.get("scarce resource budget", [])
+    if len(values) > 1 or values == [""]:
+        refuse("invalid Scarce resource budget")
+    return values[0] if values else None
 # END generated record syntax
 
-for line in live_lines(P(phase_path).read_text(encoding="utf-8")):
-    key,sep,value=line.partition(":")
-    if sep:fields.setdefault(key.strip(" \t").casefold(),[]).append(value.strip(" \t"))
+fields=live_fields(live_lines(P(phase_path).read_text(encoding="utf-8")))
 
 def phase_value(name):
     values=fields.get(name.casefold(),[])
     require(len(values)==1 and values[0] and (name=="Scarce resource budget" or values[0].casefold()!="none"),f"invalid {name}")
     return values[0]
 
-budget=phase_value("Scarce resource budget")
+budget=budget_field(fields,fail)
+require(budget is not None, "invalid Scarce resource budget")
 if budget == "none":
     if rehearsal_path or launch_path:
         fail("a none budget accepts no rehearsal or launch artifact")

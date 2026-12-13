@@ -438,20 +438,26 @@ legacy_epoch_e2=e2
   state="$successor_root/STATE.md"
   cp "$state" "$tmp/epoch-before"
   row=$(grep '^| G0002 | host-reported-compaction |' "$state")
-  for case_name in illustrative duplicate conflicting; do
+  for case_name in illustrative duplicate conflicting earlier identical; do
     cp "$tmp/epoch-before" "$state"
+    reason="legacy resume requires one live reconciled epoch for this source"
     case "$case_name" in
       illustrative)
         sed -i '/^| G0002 |/s/| yes |/| no |/' "$state"
         printf '\n~~~~\n%s\n~~~~\n' "$row" >> "$state" ;;
       duplicate) sed -i '/^| G0002 |/p' "$state" ;;
-      conflicting) sed -i '/^Current epoch:/i Current epoch: G0001' "$state" ;;
+      conflicting) sed -i '/^Current epoch:/i Current epoch: G0001' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      earlier) sed -i '1i~~~\nCurrent epoch: G0001\n~~~' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      identical) printf '\n~~~\nCurrent epoch: G0002\n~~~\n' >> "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
     esac
     before=$(git -C "$successor_repo" show-ref)
     rc=0
     out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
       --boundary host-reported-compaction --epoch G0002 2>&1) || rc=$?
-    [[ $rc == 1 && $out == *"legacy resume requires one live reconciled epoch for this source"* &&
+    [[ $rc == 1 && $out == *"$reason"* &&
        $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong $case_name epoch outcome: $rc $out"
   done
   cp "$tmp/epoch-before" "$state"

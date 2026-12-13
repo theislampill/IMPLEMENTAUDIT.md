@@ -9,12 +9,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/implementaudit/scripts"
 TARGETS = {
-    SKILL / "validate-run-root.sh": ("declarations", "tables", "actions"),
+    SKILL / "validate-run-root.sh": ("declarations", "tables", "actions", "phase_fields", "claims"),
     SKILL / "claim-run-rotation.py": ("declarations", "tables", "actions"),
-    SKILL / "validate-phase.sh": ("declarations", "tables"),
+    SKILL / "validate-phase.sh": ("declarations", "tables", "phase_fields"),
     SKILL / "check-closure-surface.sh": ("declarations",),
-    SKILL / "check-authorization-binding.sh": ("declarations",),
+    SKILL / "check-authorization-binding.sh": ("declarations", "phase_fields"),
     ROOT / "scripts/check-cold-review-contract.sh": ("declarations",),
+    ROOT / "scripts/check-marker-order.sh": ("declarations", "claims"),
 }
 
 declarations = r"""
@@ -70,6 +71,31 @@ def check_action(value, key, refuse):
     if (re.search(template, value)
             or len(words) < 2 or not any(word not in ignored for word in words[1:])):
         refuse("non-actionable " + key)
+"""
+
+phase_fields = r"""
+def live_fields(lines):
+    result = {}
+    for line in lines:
+        key, sep, value = line.partition(":")
+        if sep:
+            result.setdefault(key.strip(" \t").casefold(), []).append(value.strip(" \t"))
+    return result
+
+def budget_field(fields, refuse):
+    values = fields.get("scarce resource budget", [])
+    if len(values) > 1 or values == [""]:
+        refuse("invalid Scarce resource budget")
+    return values[0] if values else None
+"""
+
+claims = r"""
+def protocol_claim(line):
+    # Negative evidence only. Never confer completion from a payload.
+    match = re.fullmatch(
+        r"((?:AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE)"
+        r"(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?", line.strip(" \t"))
+    return match[1] if match else None
 """
 
 START = "# BEGIN generated record syntax (scripts/record-syntax.py)"

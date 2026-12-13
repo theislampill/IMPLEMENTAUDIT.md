@@ -203,14 +203,17 @@ local = ["cat release", "ls deploy", "mkdir deploy", "rm -rf deploy",
          "grep -n publish README.md", "pytest -k release", "gh release view v0.4.1.0",
          "gh -R owner/repo release list", "git branch --list release", "docker image inspect release",
          "kubectl -n prod get pods", "npm --prefix app test", "echo 'git push | release'",
-         "make -C deploy test", "cargo test", "mvn test", "dotnet publish -o ./release"]
+         "make -C deploy test", "cargo test", "mvn test", "dotnet publish -o ./release",
+         "echo 'make {test,deploy}'", "X+=1 git status", "time -p CI=yes git status"]
 refuse = ["env -S \"git push\"", "sh -c \"git push origin main\"", "sudo --unknown arg git push",
           "docker image push example:v1", "docker --context prod push img",
           "kubectl -n prod apply -f x.yaml", "npm --prefix app publish",
           "gh -R owner/repo release create v1", "git --namespace foo push",
           "git 0<input push origin main", "git $verb", "echo ok && git push",
           "cargo publish", "mvn deploy", "make deploy", "docker stack --unknown x deploy",
-          "./gradlew test :module:publish", "make -j4 test deploy", "twine upload dist/pkg"]
+          "./gradlew test :module:publish", "make -j4 test deploy", "twine upload dist/pkg",
+          "make {test,deploy}", "make [d]eploy", "X+=1 git push", "time CI=yes git push",
+          "time -p ! git push", "time -p X[0]+=1 env -- git push"]
 for prefix in ("env -C /tmp", "sudo -g wheel", 'time -f "%e"', "{fd}<input",
                'CI=yes env -u LANG command --', "2>errors sudo -u owner env --"):
     local.append(prefix + " git status")
@@ -612,6 +615,28 @@ fi
 
 authority_saved="$tmp/authority-saved.md"
 cp "$authority_phase" "$authority_saved"
+for declaration in '  Scarce resource budget: 2 model-calls' 'Scarce resource budget : 2 calls' \
+  'Scarce resource budget: ' $'Scarce resource budget: none\n\tScarce resource budget: 1 call' \
+  $'Scarce resource budget: 1 call\n Scarce resource budget: none'; do
+  { cat "$authority_saved"; printf '\n%s\n' "$declaration"; } > "$authority_phase"
+  if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal"; then
+    echo "scarce budget escaped observation" >&2
+    exit 1
+  fi
+  test ! -s "$tmp/grant"
+  grep -q 'mutation authority requires an ordinary valid phase' "$tmp/refusal"
+done
+for cmd in 'X+=1 git push' 'time CI=yes git push' 'make {test,deploy}'; do
+  sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
+      -e "s/npm run build — property:/$cmd — property:/" "$authority_saved" > "$authority_phase"
+  if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$tmp/grant" 2>"$tmp/refusal"; then
+    echo "external selector escaped observation" >&2
+    exit 1
+  fi
+  test ! -s "$tmp/grant"
+  grep -q 'mutation authority requires an ordinary valid phase' "$tmp/refusal"
+done
+cp "$authority_saved" "$authority_phase"
 {
   cat "$authority_saved"
   printf '\n~~~\n'

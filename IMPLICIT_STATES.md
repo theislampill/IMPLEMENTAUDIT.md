@@ -1545,6 +1545,20 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Assignment prefixes, including scalar append and indexed assignments,
+can follow a timing prefix. Use one assignment grammar for local selection
+and full capture. Refuse unresolved build goals. Neither a prefix nor a
+redirection can become the producer. Preserve separate exit-status checks.
+See tests/phase-validation.test.sh and tests/lossless-evidence-capture.test.sh.
+
+The scarce-resource branch starts with the live key population at each
+read, including padded keys. An absent legacy declaration and a single
+explicit none permit the ordinary path. Empty and duplicate declarations
+refuse before routing. Observation, disposition and mutation projection
+cannot rehearse active resources. The binding owner retains fresh reads
+and exact receipt verification. See tests/scarce-resource-rehearsal-contract.test.sh
+and tests/turn-disposition-cases.py.
+
 Test supported wrapper options and input redirections before selecting
 the executable and its verb. A branch argument named release is not an
 action. Check option arity and interpreter availability before evaluating
@@ -2544,6 +2558,20 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Before issuing a new legacy receipt, require compatibility with the
+physical current-epoch lookup in claim-run.sh as well as the live epoch
+and original last-match extraction. A second physical header in an
+example can make an otherwise verifiable token undiscoverable. Refuse
+before writing, retain prior receipts and require entitled recovery for
+any already published effect. See tests/continuity-contract.test.sh.
+
+For conflict detection, a live handoff with a colon or space payload
+blocks yield and completion. Positive closure and packet proof still
+require their own exact markers. Transcript-order fixtures can supply
+their protocol as text blocks in the absence of a live protocol. Keep
+marker-order and response-record tests distinct from the independently
+implemented B2n synthetic score checks.
 
 Record syntax has a source and six independently transported projections.
 Run `python scripts/record-syntax.py --write` after changing that source.

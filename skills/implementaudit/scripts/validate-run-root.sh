@@ -79,6 +79,29 @@ def check_action(value, key, refuse):
     if (re.search(template, value)
             or len(words) < 2 or not any(word not in ignored for word in words[1:])):
         refuse("non-actionable " + key)
+
+
+def live_fields(lines):
+    result = {}
+    for line in lines:
+        key, sep, value = line.partition(":")
+        if sep:
+            result.setdefault(key.strip(" \t").casefold(), []).append(value.strip(" \t"))
+    return result
+
+def budget_field(fields, refuse):
+    values = fields.get("scarce resource budget", [])
+    if len(values) > 1 or values == [""]:
+        refuse("invalid Scarce resource budget")
+    return values[0] if values else None
+
+
+def protocol_claim(line):
+    # Negative evidence only. Never confer completion from a payload.
+    match = re.fullmatch(
+        r"((?:AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE)"
+        r"(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?", line.strip(" \t"))
+    return match[1] if match else None
 # END generated record syntax
 
 def record_rows(lines,title="## Current phase",padding=" \t\x60"):
@@ -480,9 +503,9 @@ try:
             return "\n".join(live_lines(raw.decode()))
         documents=[state]+[live_text(safe_read(p)[0]) for p in (closure,packet,response) if p]
         markers=lambda text:re.findall(r'(?m)^\s*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)\s*$',text)
-        claims=[m for text in documents for m in markers(text)]
+        claims=[protocol_claim(line) for text in documents for line in text.splitlines()]
         terminal=any(m in claims for m in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE')) or current.get('Status')=='DONE' or current.get('Audit object state','').startswith('terminal')
-        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF'))
+        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))
         if terminal and handoff:refuse('conflicting terminal and handoff claims')
         if args.disposition=='NONTERMINAL_YIELD' and (terminal or handoff):refuse('requested yield cannot downgrade actual claims')
         if args.disposition=='TERMINAL_CLOSURE' and (not terminal or handoff):refuse('closure claim mismatch')
@@ -509,7 +532,8 @@ try:
             phase_text=live_phase(phase)
             ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
             if set(ids)!={number}:refuse("phase identity differs")
-            if any(value.strip() not in {'','none'} for value in re.findall(r'(?mi)^Scarce resource budget:(.*)$',phase_text)):refuse('unsupported active rehearsal dependency')
+            if budget_field(live_fields(phase_text.splitlines()),refuse) not in (None,'none'):
+                refuse('unsupported active rehearsal dependency')
             run(['bash',str(owner/'validate-phase.sh'),str(phase),'--observe'])
             return phase_text
         for phase in (root/'phases').rglob('phase-*.md'):
@@ -2230,7 +2254,7 @@ if required('Audit object state') != 'open':
 for key in ('Phase', 'Last check', 'Owner/source', 'Authorization state', 'Re-entry condition'):
     required(key)
 action('Next action')
-if any(line.strip() in {'AUDIT_COMPLETE', 'IMPLEMENTAUDIT_RUN_COMPLETE', 'AUDIT_HANDOFF', 'ANDON_HANDOFF'} for line in lines):
+if any(protocol_claim(line) for line in lines):
     refuse("terminal or handoff claim cannot use the yield predicate")
 
 phase = fields['Phase']

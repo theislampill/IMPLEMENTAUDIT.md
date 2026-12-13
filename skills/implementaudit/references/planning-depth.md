@@ -201,13 +201,14 @@ The most consequential action sets the class; external mutation forbids a local 
 
 For local classes, validate-phase checks each live mandatory command as data.
 It selects literal executables and verbs across pipelines and lists, skipping
-assignments, simple file redirections and the explicitly enumerated options
+assignments (including append and indexed forms after timing prefixes),
+simple file redirections and the explicitly enumerated options
 of env, sudo, command, time and supported tools. It checks Git and Docker push,
 Docker image push and stack deploy, kubectl and Terraform apply, gh release
 changes, Cargo and Poetry publication, Twine uploads, Make, Maven and
 Gradle publication goals, and package publication including npm, pnpm and yarn run scripts
 named publish, deploy or release. A filename or branch has no such meaning.
-Unsupported selector options, dynamic verbs and opaque forms such as env -S
+Unsupported selector options, dynamic verbs or build goals and opaque forms such as env -S
 and sh -c fail local admission. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
 This finite screen cannot infer arbitrary program effects, aliases, config,
