@@ -2540,22 +2540,143 @@ fi
 # Known mutation residue constrains this same closure owner. This read-only
 # join does not establish durable completion or perform a recovery effect.
 mutation_run="${steer_dir:-$(dirname "$file")}"
+# Both closure routes select the same live residual table. Each caller
+# retains its own physical read, identity checks and final observation.
+residual_python() {
+  { cat <<'PY'
+import datetime as dt
+import hashlib,json,os,re,stat,subprocess,sys,tempfile
+from pathlib import Path
+
+def signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def no_alias(path):
+    for node in (path, *path.parents):
+        info = node.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            refuse("aliased receiving input: " + str(path))
+
+
+def read(path, optional=False):
+    path = Path(os.path.abspath(path))
+    if optional and not os.path.lexists(path):
+        if path in snapshots and snapshots[path] is not None:
+            refuse("receiving input disappeared")
+        snapshots[path] = None
+        return None
+    no_alias(path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        refuse("nonregular receiving input: " + str(path))
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            refuse("nonregular opened receiving input")
+        raw = handle.read()
+        after = os.fstat(handle.fileno())
+    if not signature(before) == signature(opened) == signature(after) == signature(path.lstat()):
+        refuse("receiving input changed during read")
+    value = (raw, signature(after))
+    if path in snapshots and snapshots[path] != value:
+        refuse("receiving input changed during receiving")
+    snapshots[path] = value
+    return raw
+
+
+def relative(name):
+    if not isinstance(name, str) or not name or "\\" in name or any(c in name for c in "\x00\r\n") or Path(name).is_absolute() or any(x in {"", ".", ".."} for x in name.split("/")):
+        refuse("receiving dependency requires a literal run-relative path")
+    return root / name
+
+
+def exact_file(name, expected):
+    if not isinstance(expected,str) or not re.fullmatch(r"[0-9a-f]{64}",expected):
+        refuse("receiving input requires an exact SHA-256")
+    raw=read(relative(name))
+    if hashlib.sha256(raw).hexdigest()!=expected or not raw.strip():
+        refuse("receiving dependency digest differs or evidence is empty")
+    return raw
+
+
+def run(command):
+    if os.name == "nt" and str(command[0]) == "bash":
+        command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"),
+                   *(str(value).replace("\\", "/") for value in command[1:])]
+    result = subprocess.run(list(map(str, command)), text=True, capture_output=True, timeout=10)
+    if result.returncode:
+        refuse("receiving owner refused: " + result.stdout.strip() + " " + result.stderr.strip())
+    return result.stdout
+
+
+def bind_assignment(helper,name,values):
+    if any(any(c in value for c in "\r\n\x00") for value in values.values()):
+        refuse("multiline assignment outside supported profile")
+    with tempfile.TemporaryDirectory(prefix="assignment-") as directory:
+        invocation=Path(directory)/"invocation.txt"
+        invocation.write_text("".join(f"param.{k}: {v}\n" for k,v in values.items()),encoding="utf-8")
+        run(["bash",helper,"--auth",relative(name),"--invocation",invocation])
+
+
+def authority_fields(raw,action):
+    keys={"source","issued_at","grant_quote","scope","action"}
+    data={}
+    for line in raw.decode().splitlines():
+        key,sep,value=line.partition(":")
+        key=key.casefold()
+        if key in keys:
+            if not sep or key in data or not value.strip():
+                refuse("ambiguous authority metadata")
+            data[key]=value.strip()
+    if data.keys()!=keys or data["action"]!=action:
+        refuse("missing authority metadata or wrong action")
+    date=data["issued_at"]
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",date):
+        refuse("invalid authority date")
+    try:dt.date.fromisoformat(date)
+    except ValueError:refuse("invalid authority date")
+    return data
+
+
+def residual_table(raw, fail):
+    active=False
+    sections=0
+    fence=""
+    header=["Residual","Consequential","Disposition","Owner / policy ref","Evidence"]
+    found=False
+    rows=[]
+    for line in raw.decode("utf-8").splitlines():
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():fence=""
+        elif m:
+            fence=m[1]
+        elif line.startswith("## "):
+            active=line.rstrip().casefold()=="## occurrence resolution and residuals"
+            sections+=active
+        elif active and line.startswith("|"):
+            cells=[v.strip() for v in line.strip().strip("|").split("|")]
+            if cells==header:
+                if found:fail("duplicate selected STATE residual table")
+                found=True
+            elif found and not all(re.fullmatch(r":?-+:?",v) for v in cells):
+                if len(cells)!=len(header):fail("ambiguous selected STATE residual row")
+                rows.append(dict(zip(header,cells)))
+    if sections!=1:fail("expected one selected STATE residual section")
+    return rows
+PY
+    cat
+  } | "${py_cmd[@]}" - "$@"
+}
+
 if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || grep -Eqi '^[[:space:]]*mutation-return\b' "$file"; then
   ensure_python
   mutation_owner="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  if ! mutation_receiving="$("${py_cmd[@]}" - "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
-import datetime as dt
-import hashlib
-import json
+  if ! mutation_receiving="$(residual_python "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
 import math
-import os
-from pathlib import Path, PurePosixPath
-import re
-import stat
-import subprocess
-import sys
-import tempfile
-
+from pathlib import PurePosixPath
 root, closure, selected_state, owner = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:])
 snapshots = {}
 directories = {}
@@ -2580,44 +2701,6 @@ def digest(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def signature(info):
-    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
-
-
-def no_alias(path):
-    for node in (path, *path.parents):
-        info = node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-            refuse("aliased mutation receiving input: " + str(path))
-
-
-def read(path, optional=False):
-    path = Path(os.path.abspath(path))
-    if optional and not os.path.lexists(path):
-        if path in snapshots and snapshots[path] is not None:
-            refuse("mutation receiving input disappeared")
-        snapshots[path] = None
-        return None
-    no_alias(path)
-    before = path.lstat()
-    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
-        refuse("nonregular mutation receiving input: " + str(path))
-    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-    with os.fdopen(fd, "rb") as handle:
-        opened = os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            refuse("nonregular opened mutation input")
-        raw = handle.read()
-        after = os.fstat(handle.fileno())
-    if not signature(before) == signature(opened) == signature(after) == signature(path.lstat()):
-        refuse("mutation input changed during read")
-    value = (raw, signature(after))
-    if path in snapshots and snapshots[path] != value:
-        refuse("mutation input changed during receiving")
-    snapshots[path] = value
-    return raw
-
-
 def children(path, optional=False):
     if optional and not os.path.lexists(path):
         value = None
@@ -2631,19 +2714,6 @@ def children(path, optional=False):
         refuse("mutation namespace changed during receiving")
     directories[path] = value
     return [] if value is None else [path / name for name in value[1]]
-
-
-def relative(name):
-    if not isinstance(name, str) or not name or "\\" in name or any(c in name for c in "\x00\r\n") or Path(name).is_absolute() or any(x in {"", ".", ".."} for x in name.split("/")):
-        refuse("mutation dependency requires a literal run-relative path")
-    return root / name
-
-
-def exact_file(name, expected):
-    raw = read(relative(name))
-    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected) or digest(raw) != expected or not raw.strip():
-        refuse("mutation dependency digest differs or evidence is empty")
-    return raw
 
 
 def transaction_custody(tx):
@@ -2687,16 +2757,6 @@ def decode(raw):
     return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
                       parse_float=finite,
                       parse_constant=lambda value: refuse("nonfinite mutation JSON"))
-
-
-def run(command):
-    if os.name == "nt" and str(command[0]) == "bash":
-        command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"),
-                   *(str(value).replace("\\", "/") for value in command[1:])]
-    result = subprocess.run(list(map(str, command)), text=True, capture_output=True, timeout=10)
-    if result.returncode:
-        refuse("mutation receiving owner refused: " + result.stdout.strip() + " " + result.stderr.strip())
-    return result.stdout
 
 
 result_keys = set("schema transaction_id claim_id phase step authority_binding_sha256 coordination_scope operation status reason_code source_path destination_path pre_identities candidate_identities post_identities planned_effect_set planned_effect_set_sha256 actual_effect_set residue".split())
@@ -2975,24 +3035,7 @@ def result_binding(record):
 def state_residual(transaction):
     if selected_state is None:
         refuse("mutation disposition requires the already selected STATE")
-    text = read(selected_state).decode("utf-8")
-    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
-    if len(sections) != 1:
-        refuse("expected one selected STATE residual section")
-    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
-    found, rows = False, []
-    for line in sections[0].splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [v.strip() for v in line.strip().strip("|").split("|")]
-        if cells == header:
-            if found:
-                refuse("duplicate selected STATE residual table")
-            found = True
-        elif found and not all(re.fullmatch(r":?-+:?", v) for v in cells):
-            if len(cells) != len(header):
-                refuse("ambiguous selected STATE residual row")
-            rows.append(dict(zip(header, cells)))
+    rows=residual_table(read(selected_state),refuse)
     matches = [row for row in rows if row["Residual"] == transaction]
     if len(matches) != 1:
         refuse("mutation disposition requires one exact selected STATE residual")
@@ -3125,27 +3168,14 @@ try:
         evidence = exact_file(disposition["evidence_file"], disposition["evidence_sha256"])
         proof_evidence.add(relative(disposition["evidence_file"]))
         grant = exact_file(disposition["authority_file"], disposition["authority_sha256"])
-        metadata = {}
-        for line in grant.decode("utf-8").splitlines():
-            key, separator, value = line.partition(":")
-            key = key.casefold()
-            if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
-                if not separator or key in metadata or not value.strip():
-                    refuse("mutation resolving source metadata is ambiguous")
-                metadata[key] = value.strip()
-        if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"} or metadata["action"] != "dispose-mutation-residue" or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
-            refuse("mutation resolving source metadata is incomplete")
-        dt.date.fromisoformat(metadata["issued_at"])
+        metadata=authority_fields(grant,"dispose-mutation-residue")
         residual = state_residual(transaction)
         if residual["Disposition"] != disposition["disposition"] or residual["Evidence"] != disposition["evidence_file"] or residual["Owner / policy ref"] != metadata["source"] or residual["Consequential"] not in {"yes", "no"}:
             refuse("mutation disposition differs from selected STATE owner/evidence")
         values = {"claim_id": claim["claim_id"], "transaction_id": transaction, "subject_sha256": digest(canonical(subject)),
             "disposition": disposition["disposition"], "unblock_sha256": digest(disposition["unblock"].encode("utf-8")),
             "evidence_sha256": digest(evidence)}
-        with tempfile.TemporaryDirectory(prefix="mutation-disposition-") as temporary:
-            invocation = Path(temporary) / "invocation.txt"
-            invocation.write_text("".join("param." + key + ": " + value + "\n" for key, value in values.items()), encoding="utf-8")
-            run(["bash", owner / "check-authorization-binding.sh", "--auth", relative(disposition["authority_file"]), "--invocation", invocation])
+        bind_assignment(owner/"check-authorization-binding.sh",disposition["authority_file"],values)
         # Actual entitlement and unblock meaning require independent receiving.
         # This record join never performs recovery or establishes an effect.
     if returns:
@@ -3184,18 +3214,7 @@ if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidenc
   ensure_python
   deferral_error=""
   authority_helper="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-authorization-binding.sh"
-  if ! deferral_error="$("${py_cmd[@]}" - "$deferrals_file" "$file" "$selected_state" "$authority_helper" "${closure_evidence[@]}" <<'PY'
-import datetime as dt
-import hashlib
-import json
-import os
-from pathlib import Path
-import re
-import stat
-import subprocess
-import sys
-import tempfile
-
+  if ! deferral_error="$(residual_python "$deferrals_file" "$file" "$selected_state" "$authority_helper" "${closure_evidence[@]}" <<'PY'
 path, closure, selected_state, authority_helper, *evidence_paths = sys.argv[1:]
 root = Path(os.path.abspath(closure)).parent
 keys = ["ts", "phase", "what", "why", "owner", "unblock", "disposition"]
@@ -3210,45 +3229,10 @@ def die(message):
     raise SystemExit(1)
 
 
-def read_file(filename):
-    filename = Path(os.path.abspath(filename))
-    for part in (filename, *filename.parents):
-        info = part.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-            die("aliased deferral input: " + str(filename))
-    info = filename.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-        die("nonregular deferral input: " + str(filename))
-    signature = lambda item: (item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns, item.st_ctime_ns)
-    fd = os.open(filename, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-    with os.fdopen(fd, "rb") as handle:
-        opened = os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            die("nonregular opened deferral input")
-        raw = handle.read()
-        after = os.fstat(handle.fileno())
-    if not signature(info) == signature(opened) == signature(after) == signature(filename.lstat()):
-        die("deferral input changed during read")
-    value = (raw, signature(after))
-    if filename in snapshots and snapshots[filename] != value:
-        die("deferral input changed during receiving")
-    snapshots[filename] = value
-    return raw
-
-
-def contained(name):
-    if not name or "\\" in name or "\x00" in name or Path(name).is_absolute() or any(p in {"", ".", ".."} for p in name.split("/")):
-        die("deferral dependency must be a literal run-relative path")
-    return root / name
-
-
-def bound_file(name, digest):
-    if not re.fullmatch(r"[0-9a-f]{64}", digest):
-        die("deferral input requires an exact SHA-256")
-    raw = read_file(contained(name))
-    if hashlib.sha256(raw).hexdigest() != digest or not raw.strip():
-        die("deferral input digest differs or evidence is empty: " + name)
-    return raw
+# Every observation is fresh. Reuse the mutation reader's stronger
+# signature, with the error disposition and snapshots of this consumer.
+refuse=die
+read_file=read
 
 
 def unique_object(pairs):
@@ -3318,31 +3302,7 @@ for line in closure_text.splitlines():
 def selected_residuals():
     if not selected_state:
         die("resolution requires the already selected --state-file")
-    text = read_file(selected_state).decode("utf-8")
-    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
-    if len(sections) != 1:
-        die("deferral resolution requires one selected STATE residual section")
-    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
-    residuals = []
-    in_table = False
-    table_count = 0
-    for line in sections[0].splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if cells == header:
-            table_count += 1
-            if table_count > 1:
-                die("duplicate STATE residual table")
-            in_table = True
-            continue
-        if in_table and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
-            continue
-        if in_table:
-            if len(cells) != len(header):
-                die("ambiguous selected STATE residual row")
-            residuals.append(dict(zip(header, cells)))
-    return residuals
+    return residual_table(read_file(selected_state),die)
 
 residuals = selected_residuals() if declarations else []
 if declarations:
@@ -3373,26 +3333,11 @@ for fields in declarations:
     residual = matches[0]
     if residual["Consequential"] not in {"yes", "no"} or residual["Evidence"] != fields["evidence-file"]:
         die("deferral resolution evidence differs from selected STATE")
-    evidence = bound_file(fields["evidence-file"], fields["evidence-sha256"])
-    deciding_evidence.add(contained(fields["evidence-file"]))
-    authority = bound_file(fields["authority-file"], fields["authority-sha256"])
-    metadata = {}
-    for line in authority.decode("utf-8").splitlines():
-        key, separator, value = line.partition(":")
-        key = key.casefold()
-        if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
-            if not separator or key in metadata or not value.strip():
-                die("deferral authority has absent or duplicate source metadata")
-            metadata[key] = value.strip()
-    if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"}:
-        die("deferral authority requires source/date/quote/scope/action")
-    try:
-        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
-            raise ValueError
-        dt.date.fromisoformat(metadata["issued_at"])
-    except ValueError:
-        die("deferral authority date is invalid")
-    if metadata["source"] != residual["Owner / policy ref"] or metadata["action"] != "dispose-deferral":
+    evidence = exact_file(fields["evidence-file"], fields["evidence-sha256"])
+    deciding_evidence.add(relative(fields["evidence-file"]))
+    authority = exact_file(fields["authority-file"], fields["authority-sha256"])
+    metadata=authority_fields(authority,"dispose-deferral")
+    if metadata["source"] != residual["Owner / policy ref"]:
         die("deferral authority differs from selected STATE owner/policy")
     # This receives the existing owner's assignment; it does not mint authority.
     # Actual actor/policy applicability and the evidence's meaning need receiving.
@@ -3403,19 +3348,7 @@ for fields in declarations:
         "owner": new["owner"], "unblock": new["unblock"],
         "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
     }
-    if any(any(char in value for char in "\r\n\x00") for value in values.values()):
-        die("multiline deferral binding is outside the supported profile")
-    with tempfile.TemporaryDirectory(prefix="deferral-binding-") as directory:
-        invocation = Path(directory) / "invocation.txt"
-        invocation.write_text("".join(f"param.{key}: {value}\n" for key, value in values.items()), encoding="utf-8")
-        command = ["bash", authority_helper, "--auth", str(contained(fields["authority-file"])), "--invocation", str(invocation)]
-        if os.name == "nt":
-            # Same explicit Git Bash owner as the terminal composer.
-            command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"), *(value.replace("\\", "/") for value in command[1:])]
-        result = subprocess.run(command, capture_output=True, timeout=10)
-        if result.returncode:
-            die("deferral resolving authority does not bind the actual assignment: " +
-                result.stderr.decode("utf-8", errors="replace").strip())
+    bind_assignment(authority_helper,fields["authority-file"],values)
     resolved.add(old_number)
     used.add(new_number)
 
@@ -3447,19 +3380,19 @@ for line in closure_text.splitlines():
     history_names.add(fields["resolved-history"])
     histories.append(fields)
 
-deciding_evidence.update(contained(fields["resolution-file"]) for fields in histories)
+deciding_evidence.update(relative(fields["resolution-file"]) for fields in histories)
 declared = {Path(os.path.abspath(name)) for name in evidence_paths} | deciding_evidence
 omitted = {}
 if histories and read_file(closure).decode("utf-8") != closure_text:
     die("closure input changed before history receiving")
 for fields in histories:
-    evidence_path = contained(fields["evidence-file"])
+    evidence_path = relative(fields["evidence-file"])
     if evidence_path not in declared:
         die("resolved-history evidence is not explicitly declared")
     if fields["evidence-file"] == fields["resolution-file"]:
         die("resolved-history requires separate resolution evidence")
-    raw = bound_file(fields["evidence-file"], fields["evidence-sha256"])
-    bound_file(fields["resolution-file"], fields["resolution-sha256"])
+    raw = exact_file(fields["evidence-file"], fields["evidence-sha256"])
+    exact_file(fields["resolution-file"], fields["resolution-sha256"])
     lines = raw.split(b"\n")
     if lines[-1] == b"":
         lines.pop()

@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+PHASE_PHYSICAL_PROFILE = 'dg18-phase-physical-v1'
 PHASE_LIVE_PROFILE = 'dg18-phase-live-v1'
 PHASE_INTERVAL_PROFILE = 'dg18-phase-interval-v1'
 PHASE_OUTCOME_PROFILE = 'dg18-phase-outcome-v1'
@@ -2828,7 +2829,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -2940,6 +2941,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        phase_physical = retained_profiles.pop(PHASE_PHYSICAL_PROFILE)
+        self.assertIn(phase_physical, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(phase_physical))
         phase_live = retained_profiles.pop(PHASE_LIVE_PROFILE)
         self.assertIn(phase_live, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(phase_live))
@@ -3088,7 +3092,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[PHASE_LIVE_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[PHASE_PHYSICAL_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -3984,7 +3988,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "ceac4c314c1fd127d670f40a9a72907f1c2dfc56c3172c4847dd217d457caf0d"
+        expected = "5421219691e7f5c54d94083dcb9edc1cca2c44ebeeb856092a466a2103eb3276"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

@@ -53,7 +53,7 @@ if [ "${1:-}" = "--mutation-authority" ]; then
     [[ $n =~ ^[0-9]+$ ]] && [ "$n" -gt 0 ] 2>/dev/null || { printf 'validate-phase: mutation authority phase and step must be positive decimals\n' >&2; exit 1; }
   done
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
-  bash "$0" "$phase_file" >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
+  bash "$0" "$phase_file" --observe >/dev/null 2>&1 || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
   phase_work="$(mktemp -d)" || exit 1
   trap 'rm -rf "$phase_work"' EXIT
@@ -84,10 +84,10 @@ for p in (phase, phase.parent, run):
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
 text="\n".join(live_lines(phase.read_text(encoding='utf-8')))
 def one(name):
- rows=re.findall(rf'(?m)^{re.escape(name)}:\s*(\S.*)$',text)
+ rows=re.findall(rf'(?m)^{re.escape(name)}:[ \t]*(\S.*)$',text)
  if len(rows)!=1: die(f'expected exactly one {name}: field')
  return rows[0].strip()
-pm=re.findall(r'(?m)^Phase:\s*([1-9][0-9]*)\b',text)
+pm=re.findall(r'(?m)^Phase:[ \t]*([1-9][0-9]*)\b',text)
 if len(pm)!=1 or int(pm[0])!=phase_no: die('Phase header does not equal requested phase')
 if one('Run root')!=run_rel: die('Run root field does not equal supplied run root')
 baseline=one('Baseline ref'); owner=one('Owner/source')
@@ -99,7 +99,7 @@ roadmap=Path(roadmap_input)
 count=0
 lines=list(live_lines(roadmap.read_text(encoding="utf-8"))) if roadmap.is_file() else []
 # Retain the isolated headerless number/objective pair.
-active=len(lines)==1 and bool(re.fullmatch(r"\|\s*\d+\s*\|[^|]+\|",lines[0]))
+active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|[^|]+\|",lines[0]))
 for line in lines:
  cells=[c.strip(" \t\x60").lower() for c in line.split("|")[1:-1]]
  if not line.startswith("|"):active=False
@@ -109,11 +109,11 @@ if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
  return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
 def section(name):
- blocks=re.findall(r'(?ms)^##[ \t]+'+name+r'\b(.*?)(?=^##\s+|^---\s*$|\Z)',text)
+ blocks=re.findall(r'(?ms)^##[ \t]+'+name+r'\b(.*?)(?=^##[ \t]+|^---[ \t]*$|\Z)',text)
  if len(blocks)!=1:die('expected one '+name+' section')
  return blocks[0]
 sm=section('Scope boundaries')
-rows=re.findall(r'(?m)^Mutation scope:\s*(\{[^\r\n]*\})\s*$',sm)
+rows=re.findall(r'(?m)^Mutation scope:[ \t]*(\{[^\r\n]*\})[ \t]*$',sm)
 if len(rows)!=1: die('expected exactly one Mutation scope line')
 def unique_pairs(pairs):
  d={}
@@ -129,10 +129,12 @@ if list(scope)!=['in','out'] or not all(isinstance(scope.get(k),list) for k in (
 for k in ('in','out'):
  if not all(pathok(x) for x in scope[k]) or scope[k]!=sorted(set(scope[k]),key=str.encode): die(f'Mutation scope {k} paths must be unique sorted literals')
 text=section('Implementation steps')
-steps=re.findall(r'(?m)^- Step\s+([1-9][0-9]*):',text)
+steps=re.findall(r'(?m)^- Step[ \t]+([1-9][0-9]*):',text)
 if len(steps)!=len(set(steps)): die('Step numbers are not unique')
-rows=re.findall(rf'(?m)^- Step\s+{step}:.*\n  mutation-authority:\s*(\{{[^\r\n]*\}})\s*$',text)
+rows=re.findall(rf'(?m)^- Step[ \t]+{step}:.*\n  mutation-authority:[ \t]*(\{{[^\r\n]*\}})[ \t]*$',text)
 if len(rows)!=1: die('requested Step must carry exactly one immediate mutation-authority line')
+if len(re.findall(r'(?m)^[ \t]*mutation-authority:',text))!=len(re.findall(r'(?m)^- Step[ \t]+[1-9][0-9]*:.*\n  mutation-authority:',text)):
+ die('detached mutation-authority line')
 auth=parse('mutation-authority',rows)
 if list(auth)!=['operation','source','destination']: die('mutation-authority keys/order must be operation, source, destination')
 op,source,dest=auth['operation'],auth['source'],auth['destination']
@@ -755,10 +757,11 @@ if (( errors > 0 )); then
 fi
 
 phase_values() {
-  sed -nE "s/^$1:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\\1/p" <<<"$content" | sed '/^$/d'
+  sed -nE "s/^$1:[[:space:]]*(.*[^[:space:]])?[[:space:]]*$/\\1/Ip" <<<"$content" | sed '/^$/d'
 }
 budget="$(phase_values 'Scarce resource budget')" || exit 1
 if [[ -n $budget && $budget != none ]]; then
+  [[ ${2:-} != --observe ]] || fail "observation cannot rehearse a scarce resource"
   phase_field() {
     local value
     value="$(phase_values "$1")" || exit 1
@@ -771,7 +774,7 @@ if [[ -n $budget && $budget != none ]]; then
   producer_stub="$(phase_field 'Rehearsal producer stub')" || exit 1
   for field in 'command hash' 'terminal artifact' 'environment keys'; do phase_field "Rehearsal $field" >/dev/null; done
   IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="$producer_stub" \
-    "$script_dir/check-authorization-binding.sh" --phase "$phase_file" --rehearsal "$rehearsal" --launch "$launch" ||
+    bash "$script_dir/check-authorization-binding.sh" --phase "$phase_file" --rehearsal "$rehearsal" --launch "$launch" ||
     fail "rehearsal failed; repair manually and re-run"
 fi
 

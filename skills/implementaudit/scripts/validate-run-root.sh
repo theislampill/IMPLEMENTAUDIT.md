@@ -344,6 +344,9 @@ def concrete(value):
 def filled(value):
     return concrete(value) and "{{" not in value and not re.fullmatch(r"<[^>]*>",value)
 
+def criterion(label):
+    return bool(label and "{{" not in label and not re.fullmatch(r"<[^>]*>|tbd|todo|n/a|none|unknown|pending|placeholder|criterion [0-9]+|work bullet|command [0-9]+|evidence [0-9]+|why one sentence|one.?line.?task",label,re.I))
+
 def needed(mapping,key):
     value=mapping.get(key,'')
     if not concrete(value): refuse('missing concrete '+key)
@@ -458,8 +461,8 @@ try:
             phase_text=live_phase(phase)
             ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
             if set(ids)!={number}:refuse("phase identity differs")
-            if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',phase_text)):refuse('unsupported active rehearsal dependency')
-            run(['bash',str(owner/'validate-phase.sh'),str(phase)])
+            if any(value.strip() not in {'','none'} for value in re.findall(r'(?mi)^Scarce resource budget:(.*)$',phase_text)):refuse('unsupported active rehearsal dependency')
+            run(['bash',str(owner/'validate-phase.sh'),str(phase),'--observe'])
             return phase_text
         for phase in (root/'phases').rglob('phase-*.md'):
             # Check dependencies here; their owner decides DONE captures.
@@ -559,7 +562,7 @@ try:
                     if not items or len(items)!=len(verdicts):refuse("phase has unverified required criterion")
                     for item,(verdict,detail) in zip(items,verdicts):
                         label=re.sub(r"^\[[xX]\]\s*","",item).strip()+":"
-                        if item.startswith("[ ]") or verdict.lower()!="pass" or not filled(label[:-1]) or not detail.startswith(label) or not filled(detail[len(label):].strip()):
+                        if item.startswith("[ ]") or verdict.lower()!="pass" or not criterion(label[:-1]) or not detail.startswith(label) or not filled(detail[len(label):].strip()):
                             refuse("phase has unverified required criterion")
             cursor=current.get("Phase","")
             last=max(numbers,key=int)
@@ -606,8 +609,9 @@ try:
                 if data.get('Handoff trigger') not in {'owner-decision','unsafe-scope','missing-authorization','external-dependency','irreproducibility','missing-tool-or-access','no-bounded-countermeasure'}:refuse('not an existing Andon handoff condition')
                 if not re.fullmatch(r'[1-9][0-9]*',data.get('Phase','')) or data.get('Phase')!=current.get('Phase'):refuse('Andon handoff phase mismatch')
                 if data['Remaining blocker']!=current['Blocker'] or data['Next owner action']!=current['Next action']:refuse('Andon handoff record differs from current blocker/action')
-                if not re.match(r"blocked\b",phase_status(checked_phase(data["Phase"]))):refuse('Andon handoff lacks blocked phase evidence')
+                if phase_status(checked_phase(data["Phase"]))!="blocked":refuse('Andon handoff lacks blocked phase evidence')
                 if not any(row['phase']==data['Phase'] and row['outcome']=='blocked (handoff condition)'
+                           and row['class'] in "failed-criterion regression hung-command substituted-command owner-unclear generated-artifact-mismatch stale-sidecar policy-conflict impossible-criterion evidence-mismatch transport-infrastructure misplacement false-closure".split()
                            and row['rerun evidence']==current['Handoff evidence'] for row in current_andon_rows(state)):
                     refuse('Andon handoff lacks exact blocked log/evidence')
             else:refuse('handoff basis must be owner-request or andon')
@@ -1185,8 +1189,7 @@ check_background_chains() {
         err "background/$id closed verification window lacks a full-SHA closed_at"
       fi
     fi
-    if [ -f "$state" ] &&
-       grep -Eq '^\|[[:space:]]*Status[[:space:]]*\|[[:space:]]*DONE[[:space:]]*\|' "$state" &&
+    if [ "$root_done" = yes ] &&
        intent_has_open_window "$intent"; then
       err "background/$id verification window remains open at run-root closure"
     fi
@@ -1216,7 +1219,7 @@ check_background_chains() {
     fi
     polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! awk -v n="$budget" 'index(tolower($0),"hung-command")&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
+       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^## /{log_section=tolower($0)=="## andon log"} log_section && NF>=9 && /^\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
       err "background/$id poll_budget exceeded without matching hung-command Andon"
     fi
     if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
@@ -1616,14 +1619,31 @@ if [ -f "$claim" ]; then
   done
 fi
 
+live_state="$validation_snapshots/live"
+if [ -f "$state" ]; then
+    { live_record_syntax; cat <<'PY'
+sys.stdout.buffer.write("\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8"))).encode())
+PY
+    } | "${python_cmd[@]}" -B - "$state" > "$live_state" || exit 1
+fi
+root_done=no
+state_flags=""
+if [ -f "$live_state" ]; then
+  state_flags="$(awk -F'|' '
+    function trim(v) {gsub(/^[ \t\x60]+|[ \t\x60]+$/, "", v);return v}
+    /^## / {section=tolower(trim(substr($0,4)));next}
+    trim($1)=="" && NF>=3 {
+      k=trim($2);v=trim($3)
+      if (k=="Status" && (section=="current phase" || !section)) status[section]=v
+      if ((section=="runtime artifacts" || !section) && tolower(v)=="complete" && k~/^<run-root>\/[A-Za-z]+\.md$/) print k
+    }
+    END {if (("current phase" in status ? status["current phase"] : status[""])=="DONE") print "DONE"}
+  ' "$live_state")" || exit 1
+  [[ $'\n'$state_flags$'\n' != *$'\nDONE\n'* ]] || root_done=yes
+fi
 if [ "$mode" = micro ]; then
   [ -f "$state" ] || err "missing required artifact: STATE.md"
 else
-  root_done=no
-  if grep -Eq '^\|[[:space:]]*Status[[:space:]]*\|[[:space:]]*DONE[[:space:]]*\|' \
-    "$state" 2>/dev/null; then
-    root_done=yes
-  fi
   template_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
   for f in STATE.md PROTOCOL.md; do
     artifact_path="$run_root/$f"; [ "$f" != STATE.md ] || artifact_path="$state"
@@ -1632,13 +1652,9 @@ else
   done
   for f in ROADMAP.md THINKING.md sidecars.md tools.md context.md; do
     artifact_path="$run_root/$f"; [ "$f" != ROADMAP.md ] || artifact_path="$roadmap"
-    artifact_status="$(awk -F'|' -v artifact="<run-root>/$f" '
-      function trim(v) { gsub(/^[ \t`]+|[ \t`]+$/, "", v); return v }
-      trim($2) == artifact { print tolower(trim($3)); exit }
-    ' "$state" 2>/dev/null)"
     if [ ! -f "$artifact_path" ]; then err "missing planning artifact: $f (required for dispatched phase runs)"
     elif ! has_non_whitespace "$artifact_path"; then err "planning artifact is blank: $f"; fi
-    if [ "$root_done" = yes ] && [ "$artifact_status" = complete ] &&
+    if [ "$root_done" = yes ] && [[ $state_flags == *"<run-root>/$f"* ]] &&
        [ -f "$artifact_path" ] &&
        cmp -s "$artifact_path" "$template_dir/$f"; then
       err "planning artifact remains an unfilled template at DONE: $f"
@@ -1655,10 +1671,7 @@ if [ -f "$state" ]; then
   legacy=0
   if [ "$selection_rc" -eq 3 ] && [ ! -e "$claim" ] && [ ! -L "$claim" ]; then legacy=1; fi
   if ! readiness_error="$(
-    { live_record_syntax; cat <<'PY'
-sys.stdout.buffer.write("\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8"))).encode())
-PY
-    } | "${python_cmd[@]}" -B - "$state" > "$validation_snapshots/live" && awk -F'|' -v legacy="$legacy" -v mode="$mode" '
+    awk -F'|' -v legacy="$legacy" -v mode="$mode" '
     function trim(value) {
       sub(/^[[:space:]]+/, "", value)
       sub(/[[:space:]]+$/, "", value)
@@ -1754,19 +1767,19 @@ PY
           break
         }
     }
-  ' "$validation_snapshots/live")"; then
+  ' "$live_state")"; then
     err "could not read STATE.md Current phase and Andon records"
   elif [ -n "$readiness_error" ]; then
     err "$readiness_error"
   fi
-  check_recurrence_decision "$state"
+  check_recurrence_decision "$live_state"
 
   if [ "$mode" = micro ]; then
-    terminal_line="$(awk 'NF { last=$0 } END { print last }' "$state")"
+    terminal_line="$(awk 'NF { last=$0 } END { print last }' "$live_state")"
     case "$terminal_line" in
       AUDIT_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF) : ;;
       IMPLEMENTAUDIT_RUN_COMPLETE)
-        grep -qx 'AUDIT_COMPLETE' "$state" || err "STATE.md ends with IMPLEMENTAUDIT_RUN_COMPLETE but has no preceding AUDIT_COMPLETE"
+        grep -qx 'AUDIT_COMPLETE' "$live_state" || err "STATE.md ends with IMPLEMENTAUDIT_RUN_COMPLETE but has no preceding AUDIT_COMPLETE"
         ;;
       *) err "micro STATE.md final nonblank line is not a terminal marker (AUDIT_COMPLETE / IMPLEMENTAUDIT_RUN_COMPLETE / AUDIT_HANDOFF / ANDON_HANDOFF)" ;;
     esac
@@ -2079,10 +2092,10 @@ if [ -f "$state" ]; then
         bad("epoch row(s) with invalid boundary provenance",e)
       }
       if (failed) exit 1
-    }' "$validation_snapshots/live" || err "state evidence validation failed"
+    }' "$live_state" || err "state evidence validation failed"
 fi
 
-check_background_chains "$run_root" "$state"
+check_background_chains "$run_root" "$live_state"
 
 # R0037's additive record predicate shares the selected canonical pair and the
 # ordinary structural checks above. It neither binds a host session nor grants

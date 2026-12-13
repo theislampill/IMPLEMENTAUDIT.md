@@ -126,6 +126,13 @@ def main():
         case('crlf-pair-carrier', True, append_pair, carrier_crlf)
         case('legitimate-deferred', True, lambda r: append_pair(r, disposition='deferred'))
         case('actual-terminal-pair', True, append_pair, terminal=True)
+        def illustrative(root):
+            path=root/'STATE.md'
+            replace(path,'## Occurrence resolution and residuals','~~~\n## Occurrence resolution and residuals')
+            replace(path,'Occurrence resolution: resolved\n','')
+            replace(path,'\n## Final closure checker inputs','\n~~~\n## Final closure checker inputs')
+        for composed in (False,True):
+            case('illustrative-'+str(composed),False,append_pair,illustrative,terminal=composed)
         case('unpaired', False, append_pair, lambda r: replace(r / 'closure.md', 'deferral-resolution:', 'undeclared-resolution:'))
         case('wrong-row-hash', False, append_pair, lambda r: replace(r / 'closure.md', 'decision-sha256: ', 'decision-sha256: 0'))
         case('wrong-selected-state', False, append_pair, lambda r: replace(r / 'STATE.md', '| validated-resolved |', '| unresolved |'), terminal=True)

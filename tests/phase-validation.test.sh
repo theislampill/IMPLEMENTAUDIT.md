@@ -502,6 +502,26 @@ cp "$authority_phase" "$authority_saved"
 } > "$authority_phase"
 bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/with-example"
 cmp "$authority_out" "$tmp/with-example"
+for field in 'Mutation scope' '  mutation-authority' Phase; do
+  for gap in blank fenced; do
+    "${py_cmd[@]}" - "$authority_saved" "$authority_phase" "$field" "$gap" <<'PY'
+from pathlib import Path
+import sys
+source, dest, field, gap = sys.argv[1:]
+text=Path(source).read_text(encoding="utf-8")
+label=field+":"
+assert text.count(label)==1
+separator="\n~~~\nexample\n~~~\n" if gap=="fenced" else "\n\n"
+Path(dest).write_text(text.replace(label,label+separator),encoding="utf-8")
+PY
+    if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/grant" 2>"$tmp/refusal"; then
+      echo "detached $field accepted" >&2
+      exit 1
+    fi
+    test ! -s "$tmp/grant"
+    grep -Eq 'Phase header|exactly one Mutation scope|one immediate mutation-authority' "$tmp/refusal"
+  done
+done
 for region in '/^Mutation scope:/p' '/^- Step 1:/,/^  mutation-authority:/p'; do
   sed -n "$region" "$authority_saved" > "$tmp/region"
   test -s "$tmp/region"

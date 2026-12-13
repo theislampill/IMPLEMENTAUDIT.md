@@ -34,16 +34,25 @@ def require(value, label):
     if not value: fail(label)
 
 phase_path, rehearsal_path, launch_path = sys.argv[1:]
-phase_text = P(phase_path).read_text(encoding="utf-8")
+fields={}
+fence=""
+for line in P(phase_path).read_text(encoding="utf-8").splitlines():
+    marker=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+    if fence:
+        if marker and marker[1].startswith(fence) and not marker[2].strip():
+            fence=""
+    elif marker:
+        fence=marker[1]
+    else:
+        key,sep,value=line.partition(":")
+        if sep:fields.setdefault(key.casefold(),[]).append(value.strip(" \t"))
 
 def phase_value(name):
-    values = re.findall(rf"(?mi)^{re.escape(name)}:[ \\t]*(.*?)[ \\t]*$", phase_text)
-    require(len(values) == 1 and values[0] and values[0].casefold() != "none", f"invalid {name}")
+    values=fields.get(name.casefold(),[])
+    require(len(values)==1 and values[0] and (name=="Scarce resource budget" or values[0].casefold()!="none"),f"invalid {name}")
     return values[0]
 
-budget_lines = re.findall(r"(?mi)^Scarce resource budget:[ \t]*(.*?)[ \t]*$", phase_text)
-require(len(budget_lines) == 1, "invalid Scarce resource budget")
-budget = budget_lines[0]
+budget=phase_value("Scarce resource budget")
 if budget == "none":
     if rehearsal_path or launch_path:
         fail("a none budget accepts no rehearsal or launch artifact")
@@ -111,7 +120,7 @@ if not extras:
     if r["disposition"] != "PASS" or components != ["producer"]: fail("invalid PASS components")
 else:
     if r["disposition"] != "PASS_WITH_SCOPE_GAP": fail("scope-gap disposition required")
-    residuals = re.findall(r"(?mi)^Residual risk:[ \t]*(.*?)[ \t]*$", phase_text)
+    residuals = fields.get("residual risk",[])
     missing = [item for item in extras if not any(item in line for line in residuals)]
     if missing: fail(f"residual risk omits {missing}")
 

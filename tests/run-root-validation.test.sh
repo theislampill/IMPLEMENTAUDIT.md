@@ -457,6 +457,7 @@ sed -i 's#| `<run-root>/tools.md` | open |#| `<run-root>/tools.md` | complete |#
 for f in ROADMAP.md THINKING.md sidecars.md context.md; do
   printf '\nfixture populated\n' >> "$tmp/template-only-done/$f"
 done
+sed -i '/^## Runtime artifacts/a ~~~\n| `<run-root>/tools.md` | open | |\n~~~' "$tmp/template-only-done/STATE.md"
 template_output="$(bash "$helper" "$tmp/template-only-done" 2>&1 || true)"
 if ! grep -Fq 'planning artifact remains an unfilled template at DONE: tools.md' \
   <<<"$template_output"; then
@@ -777,6 +778,14 @@ printf '%s\n' "$recurrence_output" | grep -Fq 'Mechanism-replacement decision:' 
   exit 1
 }
 
+cp -r "$fixture_root/recurrence-3-with-continue-decision/root" "$tmp/fenced-decision"
+sed -i '/^Mechanism-replacement decision:/{i ~~~
+a ~~~
+}' "$tmp/fenced-decision/STATE.md"
+if output=$(bash "$helper" --micro "$tmp/fenced-decision" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "illustrative recurrence decision was not discriminated" >&2
+  exit 1
+fi
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \
@@ -871,6 +880,12 @@ probe: 8 | command: check-chain | result: running
 probe: 9 | command: check-chain | result: running
 probe: 10 | command: check-chain | result: running' '' fail
 
+printf '\n~~~\nhung-command supervision-overrun (poll_budget 3 exceeded)\n~~~\n' >> "$tmp/poll-budget-red/STATE.md"
+if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded"* ]]; then
+  echo "illustrative supervision citation was not discriminated" >&2
+  exit 1
+fi
+
 bg_case poll-budget-green "$new_intent" 'probe: 1 | command: check-chain | result: running
 probe: 2 | command: check-chain | result: running
 probe: 3 | command: check-chain | result: running
@@ -954,6 +969,16 @@ if bash "$helper" "$window_root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: terminal root with open verification window must fail\n' >&2
   exit 1
 fi
+
+sed -i 's/| Status | DONE |/| `Status` | DONE |/' "$window_root/STATE.md"
+if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
+  echo "quoted status escaped window receiving" >&2
+  exit 1
+fi
+sed -i 's/| `Status` | DONE |/| Status | open |/' "$window_root/STATE.md"
+printf '\n~~~\n| Status | DONE |\n~~~\n' >>"$window_root/STATE.md"
+bash "$helper" "$window_root"
+sed -i 's/| Status | open |/| Status | DONE |/' "$window_root/STATE.md"
 
 sed -i 's/state: open/state: closed/' "$window_root/background/chain-a/launch-intent.md"
 if bash "$helper" "$window_root" >/dev/null 2>&1; then

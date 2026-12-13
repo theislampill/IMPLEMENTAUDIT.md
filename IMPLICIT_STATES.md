@@ -1448,6 +1448,13 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+The selected live STATE governs recurrence, template completion,
+verification windows and poll overruns. Illustrations cannot close
+a duty or supply a missing citation. Keep the original file in the
+read set. A terminal handoff requires live blocked status and the
+corresponding classified occurrence. See tests/run-root-validation.test.sh
+and tests/turn-disposition-cases.py.
+
 - Scope: the full run-root check before governor dispatch. The authoritative
   phase status and Andon rows are in the selected STATE. A validator result
   supplies a structural guard. The governor and scheduler decide dispatch.
@@ -1499,6 +1506,15 @@ limit. It cannot determine why an author edited packaged text.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+Keep each grant value on its label line. An empty label cannot reach
+across an example to borrow a later value. Observation of mutation
+authority must not invoke a scarce-resource rehearsal. The projection
+refuses a live active budget before launch. Ordinary deliberate phase
+validation still invokes the bound helper through Bash. Fenced risk
+statements cannot cover an interposed component. Reconcile a prior
+terminal before any further action. See tests/phase-validation.test.sh
+and tests/scarce-resource-rehearsal-contract.test.sh.
 
 The ordinary declaration, mutation projection, portable dependency scan
 and DONE capture check must agree on live records. Illustrative scope
@@ -2436,6 +2452,13 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+For a mutation disposition or deferral, check-closure-surface.sh
+receives the selected live residual table from independently observed
+STATE bytes. Keep the source grant and append identities separate.
+Never treat a fenced assignment as resolving a current duty. See
+tests/closure-deferral-resolution-cases.py. This does not dispense with
+the independent assessment of actual entitlement or the evidence.
 
 Yield discovery and final readback must agree on the live phase and
 cold attestation dependencies. A missing illustrative file cannot veto

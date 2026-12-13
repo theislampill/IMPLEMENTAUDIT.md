@@ -238,7 +238,8 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_statics.append(['ce9268ae690f3144532c948a4196912a13abcb8251546498dda21cc14c30aca3', 492220])
         parent_statics.append(['ed87c00a460661f16a440040fb900a5d531ea55c968f9fb4b4350887f50b5276', 493497])
         parent_statics.append(['3bc035128639a846deb5ae80c471d76265483a10d4bf49f38212c3202275ea7b', 494774])
-        current_static = ['35c7a710f59fb74ff8ec4711dd4681ed07e1d7fdc37cc2b2a8bd4e843b8396e4', 496051]
+        parent_statics.append(['35c7a710f59fb74ff8ec4711dd4681ed07e1d7fdc37cc2b2a8bd4e843b8396e4', 496051])
+        current_static = ['1c8ed025947a8d6e35df8701c0c2d439cc3e3c79132642a826f96f003bcb1f02', 497328]
         parent_routes.append(['47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390', 415283])
         parent_routes.append(['ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647', 415524])
         parent_routes.append(['fceece21593503e853adcdee80e39e00c80377e8748e2c2b60bd1edfdfb46a51', 415765])
@@ -251,7 +252,8 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_routes.append(['203d99f6f573bba256b4e6b2502b168d63e66f468454753a80540a19d534ce48', 417452])
         parent_routes.append(['4f225b3da8cfeaa8c1243bd0daf95527e70569714fcec6f3d6dbd193d5e8683c', 417693])
         parent_routes.append(['1adbe40d82aa35a119adb92d1ec306f42002ada5153c30ec0a173f42b858265b', 417934])
-        current_route = ['6aa88f47a63570e6b3b4d4363b30c476c30a4e8436394a62211072f12dde5124', 418175]
+        parent_routes.append(['6aa88f47a63570e6b3b4d4363b30c476c30a4e8436394a62211072f12dde5124', 418175])
+        current_route = ['d6cd99ff1a8242beac782be7425818aa62465dc9435fff3abc38ec3aac31617b', 418416]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()

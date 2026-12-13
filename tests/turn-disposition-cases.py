@@ -146,7 +146,7 @@ def main():
             replace(state, '| Handoff basis | owner-request |', '| Handoff basis | andon |')
             replace(state, 'Owner request request-17 requires another executor', 'provider request-17 is unavailable')
             replace(state, 'Owner executor receives checkpoint C1 and revalidates inputs', 'Owner supplies the terminal request-17 result')
-            state.write_text(state.read_text() + '| 1 | occ-17 | 1 | dependency | provider unavailable | bounded probe request-17 | evidence/owner-request.md | blocked (handoff condition) |\n')
+            state.write_text(state.read_text() + '| 1 | occ-17 | 1 | transport-infrastructure | provider unavailable | bounded probe request-17 | evidence/owner-request.md | blocked (handoff condition) |\n')
             phase = root / 'phases/phase-1.md'
             replace(phase, 'Status recorded here.', 'Status: blocked')
             replace(packet, 'AUDIT_HANDOFF', 'ANDON_HANDOFF')
@@ -300,7 +300,7 @@ def main():
             state = root / 'STATE.md'
             text = state.read_text()
             header = next(line for line in text.splitlines() if line.startswith('| # | Occ | Phase | Class |'))
-            row = '| 1 | occ-17 | 1 | dependency |'
+            row = '| 1 | occ-17 | 1 | transport-infrastructure |'
             assert text.count(row) == 1
             state.write_text(text.replace(row, '\n## Prior Andon history\n\n' + header + '\n' + row))
 
@@ -308,7 +308,7 @@ def main():
             andon(root, packet)
             state = root / 'STATE.md'
             state.write_text(state.read_text() +
-                '| 2 | occ-17 | 1 | dependency | verified recovery | rerun | evidence/owner-request.md | resolved |\n')
+                '| 2 | occ-17 | 1 | transport-infrastructure | verified recovery | rerun | evidence/owner-request.md | resolved |\n')
 
         case('r37-andon-handoff-outside-current-table', 'AUDITED_HANDOFF', False,
              hide_andon_in_history, contains='Andon handoff lacks exact blocked log/evidence')
@@ -323,6 +323,12 @@ def main():
         case('missing-andon-phase', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p),replace(p,'Phase: 1\n','')) and None, contains='phase mismatch')
         case('andon-handoff-positive', 'AUDITED_HANDOFF', True, andon)
+        case('andon-unofficial-class','AUDITED_HANDOFF',False,
+             lambda r,p: (andon(r,p),replace(r/'STATE.md','| transport-infrastructure | provider unavailable','| dependency | provider unavailable')) and None,
+             contains='lacks exact blocked log')
+        case('andon-ambiguous-status','AUDITED_HANDOFF',False,
+             lambda r,p: (andon(r,p),replace(r/'phases/phase-1.md','Status: blocked','Status: blocked / done')) and None,
+             contains='lacks blocked phase evidence')
         case('andon-no-count-cap', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p), replace(p, 'Handoff trigger: external-dependency', 'Handoff trigger: retry-cap')) and None)
         case('applicable-plan-positive', 'TERMINAL_CLOSURE', True, plans)
@@ -507,11 +513,11 @@ def main():
             elif root.name=='status':
                 s=s.replace('Status: done','## Other\nStatus: done')
             else:
-                label='{{CRITERION_2}}' if root.name=='placeholder' else 'additional observation'
+                label='{{CRITERION_2}}' if root.name=='placeholder' else 'placeholder' if root.name=='placeholder-text' else root.name
                 s=s.replace("reads 'Hello'\n","reads 'Hello'\n- "+label+'\n').replace('constructed greeting fixture first-line check','constructed greeting fixture first-line check\n- [pass] '+label+': constructed second check')
             path.write_text(s)
         for name,reason in [('status','mismatched disposition'),('other-status',''),('link',''),
-                            ('placeholder','unverified required criterion'),('label',''),
+                            ('placeholder','unverified required criterion'),('label',''),('TLS',''),('criterion 2','unverified required criterion'),('placeholder-text','unverified required criterion'),
                             ('coldExample',''),('coldLive','absent-example.md'),('phase-example','')]:
             mode='NONTERMINAL_YIELD' if name.startswith('cold') or name=='phase-example' else 'TERMINAL_CLOSURE'
             case(name,mode,not reason,live_case,contains=reason,expected_exit=int(bool(reason)))
