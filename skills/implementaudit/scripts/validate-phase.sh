@@ -145,7 +145,8 @@ def _tokens(item, refuse):
             continue
         if item[i] == "#":
             hidden = COMMAND_METADATA_BOUNDARY.search(item, i)
-            if re.search(r"['\"\x60\\\\]|\\$[{(']", item[i:hidden.start() if hidden else n]):
+            comment = item[i:hidden.start() if hidden else n]
+            if any(mark in comment for mark in ("'", '"', "\x60", "\\", "${", "$(")):
                 refuse(_QUOTE_ERROR)
             if hidden:
                 if re.search(r"(?:^|;)\s*coverage\s*:", item[hidden.end():], re.I):

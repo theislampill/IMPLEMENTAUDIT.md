@@ -1008,6 +1008,14 @@ for cls in ('reversible-local','irreversible-external'):
                           '- '+direct+full.replace('app;',value+';'),quoted))
             if not quoted:
                 reasons[key] = boundary
+# Comments have no live selectors. Preserve the syntax diagnostic for
+# an expansion opener obscuring a boundary in either command class.
+for cls in ('reversible-local', 'irreversible-external'):
+    for index, prefix in enumerate(('plain', 'amount$', '${v:-', '$(show', '"', '\\')):
+        key = f'comment-boundary-{cls}-{index}'
+        tpl = base.replace(old_row2 + '\n','',1).replace('change_class: reversible-local','change_class: '+cls)
+        cases.append((key,tpl,'- true # '+prefix+' - expected: exit 0',False))
+        reasons[key] = 'command metadata hidden by comment' if index < 2 else quote
 assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:
