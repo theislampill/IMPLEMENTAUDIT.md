@@ -581,6 +581,14 @@ class Receiver:
 
     def dispatch(self, decision, permit):
         """Consume an independent action permit once. No free-form command execution."""
+        # Match the publisher's Windows route custody through the entry and
+        # return checks. Each observation still reads the refs again.
+        if os.name == 'nt' and self.plan['role'] == 'rotation':
+            with claim._CUSTODY.git_scope(self.repo, claim.fixed_git(), claim.git_environment()):
+                return self._dispatch(decision, permit)
+        return self._dispatch(decision, permit)
+
+    def _dispatch(self, decision, permit):
         approved = self.current(decision)
         require(approved['phase'] == 'affirmed', 'read-only reconciliation required')
         vetoes = dict.fromkeys(approved['fields']['vetoes'])

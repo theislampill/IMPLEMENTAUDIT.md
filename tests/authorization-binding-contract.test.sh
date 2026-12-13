@@ -250,6 +250,16 @@ commit_row="$(grant_row commit commit)"
 push_row="$(grant_row push push)"
 both_rows="$(printf '%s\n%s' "$commit_row" "$push_row")"
 grant_state yes no no "$commit_row"
+for example in "$commit_row" "Commit authorized: yes"; do
+  grant_state yes no no "$commit_row"
+  awk -v sample="$example" '$0==sample {print "~~~~example";print;print "~~~~";next}1' \
+    "$grant_dir/STATE.md" > "$grant_dir/example.md"
+  mv "$grant_dir/example.md" "$grant_dir/STATE.md"
+  check_grant_case refuse illustrative-only commit commit 'AUTHORIZATION INCONSISTENT'
+done
+grant_state yes no no "$(printf '%s\n~~~~example\n%s\n~~~~' "$commit_row" "$commit_row")"
+check_grant_case accept live-with-example commit commit
+grant_state yes no no "$commit_row"
 check_grant_case accept single-commit commit commit
 grant_state no yes no "$push_row"
 check_grant_case accept single-push push push
@@ -263,6 +273,18 @@ check_grant_case refuse reciprocal-parameter-separation push commit 'AUTHORITY D
 printf 'param.operation: commit\nparam.diff_scope: remote-only\n' > "$grant_dir/drift.inv"
 check_grant_case refuse selected-scope-drift commit drift 'AUTHORITY DRIFT'
 
+write_grant stage stage commit local-only
+grant_state no no no "$(grant_row stage stage)"
+check_grant_case accept stage-is-not-tag stage commit
+grant_state no no yes "$(grant_row stage stage)"
+check_grant_case refuse stage-cannot-authorize-tag stage commit 'AUTHORIZATION INCONSISTENT'
+for status in revoked superseded expired ambiguous; do
+  prior="$(grant_row commit commit "$status")"
+  for rows in "$(printf '%s\n%s' "$commit_row" "$prior")" "$(printf '%s\n%s' "$prior" "$commit_row")"; do
+    grant_state yes no no "$rows"
+    check_grant_case refuse "conflicting-same-grant/$status" commit commit 'AUTHORIZATION INCONSISTENT'
+  done
+done
 for withdrawn_status in revoked superseded expired; do
   grant_state yes no no "$(printf '%s\n%s' "$commit_row" "$(grant_row push push "$withdrawn_status")")"
   check_grant_case accept "surviving-commit/$withdrawn_status" commit commit

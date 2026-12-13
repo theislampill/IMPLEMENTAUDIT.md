@@ -355,8 +355,8 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 417109
-expected_sha256 = "1c3cc99614fd72e1c12198385e8d70585e391adb77de6dfc89b4da785b6d5e87"
+expected_bytes = 417657
+expected_sha256 = "e8770b3b828ed86174298bf8b1c1666458ae5f285942e96d490907596dacad11"
 nodes = []
 descriptor = None
 def identity(info):
@@ -605,9 +605,18 @@ for sibling in "$base"/*; do
   [ -d "$sibling" ] || continue
   [ "$sibling" = "$run_root" ] && continue
   sibling_state="$sibling/STATE.md"
-  if [ ! -f "$sibling_state" ] || ! grep -Eq \
-    '^(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF|COMPLETE|HANDOFF|SUPERSEDED_BY:[[:space:]].+|PARALLEL:[[:space:]].+)$' \
-    "$sibling_state"; then
+  if [ ! -f "$sibling_state" ] || ! awk '
+    {
+      sub(/\r$/, "")
+      s=$0
+      gsub(/^[ \t]+|[ \t]+$/, "", s)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+      } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]].+)$/) found=1
+    }
+    END {if(!found)exit 1}
+  ' "$sibling_state"; then
     printf 'claim-run: undispositioned sibling root: %s\n' "$sibling" >&2
   fi
 done

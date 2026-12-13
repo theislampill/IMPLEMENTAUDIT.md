@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 124537
-_INITIALIZATION_VALIDATOR_SHA256 = '0bbe158c8c7212bc7d58d7b39f4fc6969418af99260ce66b08e5d5b30075dcc2'
+_INITIALIZATION_VALIDATOR_BYTES = 125804
+_INITIALIZATION_VALIDATOR_SHA256 = 'bc28929ba4f9ebec17c354b710b4011633912b18fbb2e227f350788c693262e9'
 
 
 def _initialization_context(controller, run):
@@ -5928,9 +5928,23 @@ def _validate_initialized_content(context, population):
         raw = read_regular(root / name, max_bytes=1024 * 1024)
         if not raw.strip() or '\x00' in raw.decode('utf-8', 'strict'):
             raise RotationError('initialized template is blank or malformed: ' + name)
-    state = read_regular(root / 'STATE.md').decode('utf-8', 'strict')
+    def live(name):
+        fence = ''
+        for line in read_regular(root / name).decode().splitlines():
+            mark = re.match(r'^\s*(\x60{3,}|~{3,})(.*)$',line)
+            if fence:
+                if mark and mark[1].startswith(fence) and not mark[2].strip():
+                    fence = ''
+            elif mark:
+                fence = mark[1]
+            else:
+                yield line
+    sections = re.findall(r'(?ims)^##[ \t]+Current phase[ \t]*\n(.*?)(?=^## |\Z)', '\n'.join(live('STATE.md')))
+    if len(sections)!=1:
+        raise RotationError('initialization requires one Current phase')
+    state = sections[0]
     def value(name):
-        found = re.findall(r'^\|\s*' + re.escape(name) + r'\s*\|([^|]*)\|\s*$', state, re.M)
+        found = re.findall(r'^[ \t]*\|[ \t]*' + re.escape(name) + r'[ \t]*\|([^|\n]*)\|[ \t]*$', state, re.M)
         if len(found) != 1:
             raise RotationError('initialized STATE requires one exact ' + name + ' row')
         return found[0].strip().strip('`')
@@ -5945,15 +5959,14 @@ def _validate_initialized_content(context, population):
     phase_path = 'phases/phase-' + phase + '.md'
     if phase_path not in {row['path'] for row in population['files']}:
         raise RotationError('initialization lacks its actual declared phase specification')
-    roadmap = read_regular(root / 'ROADMAP.md').decode('utf-8', 'strict')
     phase_rows = []
     columns = None
-    for line in roadmap.splitlines():
+    for line in live('ROADMAP.md'):
         if not line.startswith('|'):
             columns = None
             continue
         cells = [cell.strip().strip('`') for cell in line.strip('|').split('|')]
-        if cells and cells[0] in {'#', 'Phase'} and 'Status' in cells:
+        if (cells[:1]==['Phase'] or cells[:2]==['#','Phase']) and 'Status' in cells:
             columns = cells
             continue
         if columns and cells and cells[0] == phase:
@@ -5987,7 +6000,7 @@ def _validate_initialized_content(context, population):
         for row in population['files']:
             if re.fullmatch(r'phases/phase-[1-9][0-9]*\.md', row['path']):
                 result = _initialization_validation_process(
-                    context, 'validate-phase.sh', [str(target / row['path'])])
+                    context, 'validate-phase.sh', [str(target / row['path']), '--observe'])
                 if result.returncode:
                     raise RotationError('initialization phase validation refused: ' +
                                         result.stderr[-4096:].decode('utf-8', 'replace').strip())
@@ -6539,7 +6552,7 @@ def _typed_validate_native_view(context, views, files):
             raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', str(exc)) from exc
         for path in sorted(files):
             if re.fullmatch(r'phases/phase-[1-9][0-9]*\.md', path):
-                result = _initialization_validation_process(context, 'validate-phase.sh', [str(target / path)])
+                result = _initialization_validation_process(context, 'validate-phase.sh', [str(target / path), '--observe'])
                 if result.returncode:
                     raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', result.stderr[-4096:].decode(
                         'utf-8', 'replace').strip())

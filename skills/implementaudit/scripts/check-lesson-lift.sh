@@ -25,15 +25,30 @@ case "$quirk_threshold" in
   *) fail "IMPLEMENTAUDIT_QUIRK_THRESHOLD must be 0 or 2" ;;
 esac
 
-content="$(cat "$file")"
-flat="$(printf '%s' "$content" | tr '\n' ' ')"
+live_record() {
+  awk '
+    {
+      line=$0
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      if (fence!="") {
+        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
+        next
+      }
+      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);next}
+    }
+    {print}
+  ' "$1"
+}
+content="$(live_record "$file")" || fail "lesson input read failed"
+flat="${content//$'\n'/ }"
+mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
 
 # 1. Forbidden closure claim: prevention is future evidence. Worded
 # variants count too — "the recurrence has been prevented" and "prevents
 # recurrence" are the same claim in disguise (Fable review of PR #29);
 # intent forms ("meant/intended to prevent", "without preventing") are
 # not claims and stay legal.
-if printf '%s' "$flat" | grep -qiE 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
+if mentions 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
   fail "closure claims recurrence prevented — prevention is future evidence, not a closure-time claim"
 fi
 
@@ -48,31 +63,24 @@ fi
 # disposition describing itself ("no recurrence expected") must not
 # trigger the ceremony the disposition exists to avoid (Fable review of
 # PR #29).
-qual_scan="$(printf '%s\n' "$content" | grep -viE '^No-lift:' | tr '\n' ' ')"
-qualifies=0
-printf '%s' "$qual_scan" | grep -qiE 'qualifying trigger:|recurrence|governing rule|governing-rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request' \
-  && qualifies=1
-
-has_record=0
-printf '%s' "$content" | grep -qiE '^Lesson-lift:' && has_record=1
-
-if [ "$qualifies" -eq 1 ] && [ "$has_record" -eq 0 ]; then
+qual_scan="$(printf '%s\n' "$content" | awk 'tolower($0)!~/^no-lift:/'  | tr '\n' ' ')"
+if [ "$record_count" -eq 0 ] && grep -qiE 'qualifying trigger:|recurrence|governing rule|governing-rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request' <<<"$qual_scan"; then
   # A one-off no-lift disposition line is the ONLY exception, and it does
   # not qualify. A qualifying lesson with no routing record fails.
   fail "qualifying lesson closed without a Lesson-lift routing record"
 fi
 
 # 2. No-lift reason quality.
-if printf '%s' "$flat" | grep -qiE '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand'; then
+if mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand'; then
   fail "no-lift reason 'easy/cheap to redo by hand' is insufficient — record a substantive reason"
 fi
 # A no-lift DECISION inside a Lesson-lift record requires a non-empty
 # reason — an empty `reason =` field is a bare "no" (Fable review of
 # PR #29). The one-off `No-lift:` disposition line is not a record and
 # is exempt.
-if printf '%s' "$flat" | grep -qiE 'Lesson-lift:.*decision: *no-lift'; then
+if mentions 'Lesson-lift:.*decision: *no-lift'; then
   reason_val="$(printf '%s' "$flat" | { grep -ioE 'reason *= *[^;]*' || true; } | head -n1 | sed -E 's/^[Rr]eason *= *//; s/^ +//; s/ +$//')"
-  if ! printf '%s' "$reason_val" | grep -q '[[:alnum:]]'; then
+  if [[ ! $reason_val =~ [[:alnum:]] ]]; then
     fail "no-lift decision with an empty reason — rejecting a lift requires a recorded reason"
   fi
 fi
@@ -114,38 +122,27 @@ if [ "$quirk_threshold" -eq 2 ]; then
   declare -A quirk_counts=()
   declare -A quirk_repeat_key=()
   declare -A quirk_discriminator=()
-  declare -A quirk_workaround=()
-  declare -A quirk_refusal=()
+  declare -A quirk_decision=()
 
-  quirk_rows="$(awk '
-    {
-      line=$0
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
-      if (fence!="") {
-        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
-        next
-      }
-      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);next}
-    }
+  quirk_rows="$(live_record "$state_file" | awk '
+    {line=$0; gsub(/^[[:space:]]+|[[:space:]]+$/,"",line)}
     /^## / {in_andon=tolower(line)~/^##[[:space:]]+andon log$/;next}
     in_andon && /^[[:space:]]*\|/ {
       gsub(/[[:space:]]*\|[[:space:]]*/, "|", line)
       print line
     }
-  ' "$state_file")" || fail "cannot read STATE occurrence rows"
+  ')" || fail "cannot read STATE occurrence rows"
 
   while IFS='|' read -r _ row_num occ phase class abnormality countermeasure rerun outcome _rest; do
     has_discriminator=0
-    printf '%s' "$abnormality" | grep -qiE 'Blocker:[[:space:]]*environment-quirk[[:space:]]*\(' \
-      && has_discriminator=1
-    if [ "$class" != "transport-infrastructure" ]; then
-      [ "$has_discriminator" -eq 0 ] || fail "environment-quirk discriminator must use Class transport-infrastructure"
-      continue
-    fi
-    raw_signature="$abnormality"
-    if [ "$has_discriminator" -eq 1 ]; then
+    if [[ ${abnormality,,} =~ blocker:[[:space:]]*environment-quirk[[:space:]]*\( ]]; then
+      [ "$class" = transport-infrastructure ] || fail "environment-quirk discriminator must use Class transport-infrastructure"
+      has_discriminator=1
       raw_signature="${abnormality#*(}"
       raw_signature="${raw_signature%)*}"
+    else
+      [ "$class" = transport-infrastructure ] || continue
+      raw_signature="$abnormality"
     fi
     signature="$(normalize_quirk_signature "$raw_signature")"
     [ -n "$signature" ] || continue
@@ -158,54 +155,40 @@ if [ "$quirk_threshold" -eq 2 ]; then
       fi
     fi
     [ "$has_discriminator" -eq 1 ] && quirk_discriminator[$occurrence_key]=1
-    if [[ $countermeasure == *"Workaround:"* ]]; then
-      disposition="$(printf '%s' "$countermeasure" | sed -E 's/.*Workaround:[[:space:]]*//; s/[[:space:]]*;.*$//')"
-      [[ $disposition =~ [[:alnum:]] ]] \
-        || fail "Workaround: requires nonempty text"
-      quirk_workaround[$occurrence_key]=1
-    fi
-    if [[ $countermeasure == *"Not memoized:"* ]]; then
-      disposition="$(printf '%s' "$countermeasure" | sed -E 's/.*Not memoized:[[:space:]]*//; s/[[:space:]]*;.*$//')"
-      [[ $disposition =~ [[:alnum:]] ]] \
-        || fail "Not memoized: requires a nonempty reason"
-      quirk_refusal[$occurrence_key]=1
-    fi
+    for label in Workaround 'Not memoized'; do
+      [[ $countermeasure == *"$label:"* ]] || continue
+      value="${countermeasure##*"$label:"}"
+      if [[ ! ${value%%;*} =~ [[:alnum:]] ]]; then
+        [ "$label" != Workaround ] || fail "Workaround: requires nonempty text"
+        fail "Not memoized: requires a nonempty reason"
+      fi
+      if [[ ${quirk_decision[$occurrence_key]:-$label} != "$label" ]]; then
+        fail "conflicting memoization decisions for the same occurrence"
+      fi
+      quirk_decision[$occurrence_key]="$label"
+    done
   done <<< "$quirk_rows"
 
-  for signature in "${!quirk_counts[@]}"; do
-    [ "${quirk_counts[$signature]}" -ge "$quirk_threshold" ] || continue
+  for signature in "${!quirk_repeat_key[@]}"; do
     repeat_key="${quirk_repeat_key[$signature]}"
     [ -n "${quirk_discriminator[$repeat_key]+x}" ] \
       || fail "second distinct occurrence must use Blocker: environment-quirk"
-    if [ -z "${quirk_workaround[$repeat_key]+x}" ] && [ -z "${quirk_refusal[$repeat_key]+x}" ]; then
-      fail "environment-quirk signature '$signature' reached 2 distinct occurrences without Workaround: or Not memoized:"
-    fi
-    if [ -n "${quirk_workaround[$repeat_key]+x}" ] && [ -z "${quirk_refusal[$repeat_key]+x}" ]; then
-      host_notes="$repo_root/.IMPLEMENTAUDIT/host-notes.md"
-      if git -C "$repo_root" rev-parse --git-common-dir >/dev/null 2>&1; then
-        common_dir="$(git -C "$repo_root" rev-parse --path-format=absolute --git-common-dir 2>/dev/null || true)"
-        if [ -z "$common_dir" ]; then
-          common_dir="$(git -C "$repo_root" rev-parse --git-common-dir)"
-          case "$common_dir" in
-            /*|[A-Za-z]:/*|[A-Za-z]:\\*) ;;
-            *) common_dir="$(cd "$repo_root" && cd "$(dirname "$common_dir")" && printf '%s/%s' "$(pwd -P)" "$(basename "$common_dir")")" ;;
-          esac
-        fi
-        shared_root="$(cd "$(dirname "$common_dir")" && pwd -P)"
-        host_notes="$shared_root/.IMPLEMENTAUDIT/host-notes.md"
+    decision="${quirk_decision[$repeat_key]:-}"
+    [ -n "$decision" ] || fail "environment-quirk signature '$signature' reached 2 distinct occurrences without Workaround: or Not memoized:"
+    if [ "$decision" = Workaround ]; then
+      shared_root="$repo_root"
+      if common_dir="$(git -C "$repo_root" rev-parse --git-common-dir 2>/dev/null)"; then
+        shared_root="$(unset CDPATH; cd -- "$repo_root" && cd -- "$(dirname -- "$common_dir")" && pwd -P)"
       fi
+      host_notes="$shared_root/.IMPLEMENTAUDIT/host-notes.md"
       note_count=0
       if [ -f "$host_notes" ]; then
         note_count="$(awk -F'|' -v wanted="$signature" '
           /^[[:space:]]*#/ || /^[[:space:]]*$/ { next }
           NF == 4 {
-            timestamp = $1; value = tolower($2); workaround = $3; first_seen = $4
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", timestamp)
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", workaround)
-            gsub(/^[[:space:]]+|[[:space:]]+$/, "", first_seen)
-            if (timestamp != "" && value == wanted && workaround != "" &&
-                first_seen ~ /^first-seen-run:[[:space:]]*[^[:space:]]/) count++
+            for (i=1;i<=4;i++) gsub(/^[[:space:]]+|[[:space:]]+$/, "", $i)
+            if ($1!="" && tolower($2)==wanted && $3!="" &&
+                $4~/^first-seen-run:[[:space:]]*[^[:space:]]/) count++
           }
           END { print count + 0 }
         ' "$host_notes")"
@@ -219,14 +202,12 @@ fi
 # 3. checker/test destination claimed active => target must be non-empty and
 # exercised red once. Until then the encoding is ADOPTED_UNENFORCED and cannot
 # be cited as a countermeasure.
-if printf '%s' "$flat" | grep -qiE 'destination: *(checker or deterministic test|checker|deterministic test)'; then
-  cited=0
-  printf '%s' "$flat" | grep -qiE 'cited as countermeasure: *yes' && cited=1
-  if printf '%s' "$flat" | grep -qiE 'enforcement state: *ADOPTED_UNENFORCED|mechanically active: *no'; then
-    [ "$cited" -eq 0 ] || fail "ADOPTED_UNENFORCED remediation cited as a countermeasure"
+if mentions 'destination: *(checker or deterministic test|checker|deterministic test)'; then
+  if mentions 'enforcement state: *ADOPTED_UNENFORCED|mechanically active: *no'; then
+    ! mentions 'cited as countermeasure: *yes' || fail "ADOPTED_UNENFORCED remediation cited as a countermeasure"
   fi
-  if printf '%s' "$flat" | grep -qiE 'mechanically active: *yes|active: *yes'; then
-    printf '%s' "$flat" | grep -qiE 'enforcement state: *ACTIVE' \
+  if mentions 'mechanically active: *yes|active: *yes'; then
+    mentions 'enforcement state: *ACTIVE' \
       || fail "checker destination claims active without enforcement state ACTIVE"
     target="$(printf '%s' "$content" | { grep -ioE 'target: *[^ ;,]+' || true; } | head -n1 | sed 's/[Tt]arget: *//')"
     [ -n "$target" ] || fail "checker destination claims active but names no target file"
@@ -234,7 +215,7 @@ if printf '%s' "$flat" | grep -qiE 'destination: *(checker or deterministic test
     if [ ! -s "$tpath" ]; then
       fail "claimed-vs-active mismatch: destination is a checker/test claimed active, but target '$target' is missing/empty"
     fi
-    printf '%s' "$flat" | grep -qiE 'red exercise: *[^;]+exit[ =:]+[1-9][0-9]*' \
+    mentions 'red exercise: *[^;]+exit[ =:]+[1-9][0-9]*' \
       || fail "checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
   fi
 fi

@@ -141,6 +141,17 @@ def main():
                             'pass': bool(passed), 'output': output})
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
+        claim = 'claim: C1 | surface: source | status: verified | evidence-surface: source'
+        for order in ('verified | status: failed', 'failed | status: verified'):
+            case('r37-conflicting-claim-' + order.split()[0], 'TERMINAL_CLOSURE', False,
+                 lambda r, p: replace(p, claim, claim.replace('verified', order)),
+                 contains='ambiguous closure claim field', expected_exit=1)
+        example = '~~~~example\n' + claim + '\n~~~~'
+        case('r37-example-claim-only', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, claim, example), contains='unclosed required closure claim', expected_exit=1)
+        case('r37-live-plus-example-claim', 'TERMINAL_CLOSURE', True,
+             lambda r, p: replace(p, claim, example + '\n' + claim))
+
         def andon(root, packet):
             state = root / 'STATE.md'
             replace(state, '| Handoff basis | owner-request |', '| Handoff basis | andon |')

@@ -762,6 +762,16 @@ bash "$helper" --micro "$fixture_root/sibling-declared-parallel/root" >/dev/null
   exit 1
 }
 
+cp -R "$fixture_root/sibling-declared-parallel" "$tmp/parallel"
+peer="$tmp/parallel/old-root/STATE.md"
+printf '~~~~sample\nPARALLEL: example only\n~~~\nAUDIT_COMPLETE\n~~~~\n' >"$peer"
+if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *"undispositioned sibling: old-root"* ]]; then
+  echo "illustrative sibling marker not discriminated: $output" >&2
+  exit 1
+fi
+printf 'PARALLEL: independent objective authorized by owner\n' >>"$peer"
+bash "$helper" --micro "$tmp/parallel/root"
+
 # 7g. Transcript-only closure is not on-disk terminal evidence.
 if bash "$helper" --micro "$fixture_root/terminal-marker-transcript-only/root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: micro root without terminal marker must fail\n' >&2
@@ -843,6 +853,24 @@ if bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/decision-after
   printf 'run-root-validation.test: decision after AUDIT_COMPLETE must fail\n' >&2
   exit 1
 fi
+
+sed 's/^## Andon log/##  Andon log/' "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/padded.md"
+sed '/^| 3 |/a | 4 | o2 | direct | regression | repeat | repair; owner/source=eval/third.py | checked | resolved |' \
+  "$fixture_root/recurrence-3-different-files/root/STATE.md" > "$tmp/repaired.md"
+trigger="$fixture_root/direct-ledger-substrate/trigger-no-decision.md"
+sed '/^| 3 |/i Mechanism-replacement decision: continue (only two occurrences so far)
+s/^| 3 |.*/| 3 | o3 | direct | regression | third failure | pending | - | open |/' "$trigger" > "$tmp/early.md"
+cp "$trigger" "$tmp/status.md"
+printf '\n| 4 | o3 | direct | regression | status | pending | - | open |\n' >> "$tmp/status.md"
+for ledger in "$tmp/status.md" "$tmp/early.md" "$tmp/padded.md" "$tmp/repaired.md"; do
+  if output=$(bash "$helper" --ledger "$ledger" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo 'live recurrence not discriminated' >&2
+    exit 1
+  fi
+  sed -i '/^AUDIT_COMPLETE/d' "$ledger"
+  printf '\nMechanism-replacement decision: continue (fresh answer needed)\nAUDIT_COMPLETE\n' >>"$ledger"
+  bash "$helper" --ledger "$ledger"
+done
 
 mkdir "$tmp/failed-reader"
 printf '%s\n' '#!/bin/sh' 'exit 72' > "$tmp/failed-reader/awk"

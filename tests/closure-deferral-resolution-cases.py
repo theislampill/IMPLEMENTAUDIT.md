@@ -112,6 +112,13 @@ def main():
 
         case('absent', True)
         case('empty', True, lambda r: (r / 'deferrals.jsonl').write_bytes(b''))
+        def combined(root):
+            append_pair(root)
+            return history(root)
+        case('pair-with-history', True, combined)
+        case('pair-with-history-terminal', True, combined, terminal=True)
+        case('pair-with-stale-history', False, combined,
+             lambda r: replace(r / 'history.txt', 'COMPLETE', 'IN PROGRESS'))
         case('exact-pair', True, append_pair)
         case('exact-cr-payload', True, lambda r: append_pair(r, cr=True))
         case('unpadded-predating-append', False, lambda r: append_pair(r,
@@ -142,13 +149,30 @@ def main():
             for mode in (False,True):
                 case(label+'-fenced-'+str(mode),False,setup,fenced_binding,terminal=mode)
         for name,sep in [('adjacent',''),('blank','\n'),('prose','\nExplanation\n'),
-                         ('resolved','\n'),('illustrative','~~~\n')]:
+                         ('resolved','\n'),('illustrative','~~~\n'),('indented','  '),('indented-live','  ')]:
             def extra(root):
                 line='| item-b | yes | unresolved | other-source | other.txt |\n'
-                if name=='resolved':line=line.replace('unresolved','validated-resolved')
+                if name in ('resolved','indented-live'):line=line.replace('unresolved','validated-resolved')
                 if name=='illustrative':line+='~~~\n'
                 replace(root/'STATE.md','proof.txt |\n\n## Final','proof.txt |\n'+sep+line+'\n## Final')
-            case('neighbor-'+name,name in ('resolved','illustrative'),append_pair,extra,terminal=True)
+            case('neighbor-'+name,name in ('resolved','illustrative','indented-live'),append_pair,extra,terminal=True)
+        def grant_example(root):
+            target=root/'authority.txt'
+            digest=sha(target.read_bytes())
+            pre,sep,tail=target.read_text().partition('binds: ')
+            assert sep and tail
+            data=sep+tail
+            if root.name.startswith('params'):
+                data=data.replace('run: ','~~~\nrun: ',1)+'~~~\n'
+            elif root.name.startswith('dup'):
+                data=data+'~~~\n'+data+'~~~\n'
+            else:
+                data='~~~\n'+data+'~~~\n'
+            target.write_text(pre+data)
+            replace(root/'closure.md',digest,sha(target.read_bytes()))
+        for mode in (True,False):
+            for label in ('params','dup','only'):
+                case(label+str(mode),label=='dup',append_pair,grant_example,terminal=mode)
         case('unpaired', False, append_pair, lambda r: replace(r / 'closure.md', 'deferral-resolution:', 'undeclared-resolution:'))
         case('wrong-row-hash', False, append_pair, lambda r: replace(r / 'closure.md', 'decision-sha256: ', 'decision-sha256: 0'))
         case('wrong-selected-state', False, append_pair, lambda r: replace(r / 'STATE.md', '| validated-resolved |', '| unresolved |'), terminal=True)

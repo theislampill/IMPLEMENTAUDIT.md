@@ -133,6 +133,18 @@ quirk_pass "first occurrence" quirk-first-occurrence-PASS.md
 quirk_pass "distinct signatures" quirk-two-distinct-classes-PASS.md
 quirk_pass "duplicate occurrence id" quirk-duplicate-occurrence-PASS.md
 quirk_pass "documented refusal" quirk-documented-refusal-PASS.md
+for variant in same-row same-occ; do
+  example="$tmp/contradictory-$variant.md"
+  if [ "$variant" = same-row ]; then
+    sed 's/Not memoized:/Workaround: use local parser; Not memoized:/' "$fx/quirk-documented-refusal-PASS.md" >"$example"
+  else
+    cat "$fx/quirk-documented-refusal-PASS.md" >"$example"
+    sed -n '/^| 2 |/{s/^| 2 |/| 3 |/;s/Not memoized:/Workaround:/;p;}' "$fx/quirk-documented-refusal-PASS.md" >>"$example"
+  fi
+  if output=$(bash "$scorer" "$example" --repo-root "$quirk_root" 2>&1) || [[ $output != *"conflicting memoization decisions"* ]]; then
+    fail "contradictory $variant must refuse"
+  fi
+done
 quirk_pass "outside Andon log" quirk-outside-andon-PASS.md
 quirk_fail "wrong class" quirk-wrong-class-FAIL.md \
   "environment-quirk discriminator must use Class transport-infrastructure"

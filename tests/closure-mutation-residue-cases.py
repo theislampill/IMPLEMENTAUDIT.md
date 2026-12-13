@@ -519,6 +519,19 @@ def qualify(out, info):
 
     observe('wrong-phase', wrong_phase, False, 'phase-2.md')
 
+    def grant_example(duplicate):
+        p = run / 'resolution/owner-grant.txt'
+        pre, sep, rest = p.read_text().partition('binds: ')
+        assert sep and rest
+        live = sep + rest
+        put(p, pre + (live if duplicate else '') + '~~~\n' + live + '~~~\n')
+        d = load('disposition.json')
+        d['authority_sha256'] = sha(p.read_bytes())
+        save(d, 'disposition.json')
+
+    observe('fenced-assignment', lambda: grant_example(False), False, 'AUTHORITY DRIFT')
+    observe('live-plus-example', lambda: grant_example(True), True)
+
     def wrong_owner_source():
         p = run / 'resolution/owner-grant.txt'; text = p.read_text()
         text = '\n'.join('source: different-not-entitled-source' if line.startswith('source:') else line for line in text.splitlines()) + '\n'
@@ -545,7 +558,7 @@ def qualify(out, info):
     observe('good-selected-state-shadow-wrong', good_selected_bad_shadow, True,
             direct_state=lambda: run / 'selected-good-state.md', terminal=False)
 
-    def no_change(existing):
+    def no_change(existing, adverse=None):
         record = load()
         if not existing:
             no_tx()
@@ -554,10 +567,22 @@ def qualify(out, info):
         record.update(transaction_id=None, status='NO_CHANGE', reason_code='NONE',
                       planned_effect_set=[], planned_effect_set_sha256=sha(b'[]'), actual_effect_set=[], residue=[])
         record['pre_identities'] = [{'path': 'app.txt', 'identity': identity(repo / 'app.txt')}]
+        if adverse in ('pre_identities','candidate_identities'):
+            record[adverse]=[]
+        elif adverse=='post':
+            record['post_identities'][0]['identity']['sha256']='0'*64
+        elif adverse=='reason':
+            record['reason_code']='PREIMAGE_DRIFT'
+        elif adverse=='transaction':
+            record['transaction_id']=info['transaction_id']
         live_return(record, 0)
 
     observe('genuine-shape-no-change-no-transaction', lambda: no_change(False), True)
     observe('same-step-no-change-does-not-erase-pending', lambda: no_change(True), False, 'existing transaction')
+
+    for mode in ('pre_identities','candidate_identities','post','reason','transaction'):
+        observe('inconsistent-no-change-'+mode, lambda mode=mode: no_change(False,mode),
+                False, 'inconsistent NO_CHANGE')
 
     def replay_return(prior_clean):
         record = clean_record() if prior_clean else load()

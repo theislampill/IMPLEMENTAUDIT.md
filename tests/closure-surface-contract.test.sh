@@ -27,6 +27,15 @@ EOF
   bash "$scorer" "$work/publication-stable.md" >/dev/null \
     || fail 'stable publication digest identity was rejected'
 
+  sed '/^publication-identity:/i ~~~~example
+/^publication-identity:/a ~~~~' "$work/publication-stable.md" > "$work/identity-example.md"
+  if out=$(bash "$scorer" "$work/identity-example.md" 2>&1) || [[ $out != *"publication identity rows must match"* ]]; then
+    fail "illustrative identity substituted for a live publication receipt: $out"
+  fi
+  cat "$work/identity-example.md" > "$work/identity-both.md"
+  grep '^publication-identity:' "$work/publication-stable.md" >> "$work/identity-both.md"
+  bash "$scorer" "$work/identity-both.md" >/dev/null || fail "illustration displaced live publication identity"
+
   printf '%s\n' "$live_digest" > "$work/publication-drift.sha256"
   drift_file_hash="$(sha256sum "$work/publication-drift.sha256" | awk '{print $1}')"
   cat > "$work/publication-drift-verified.md" <<EOF
@@ -1168,6 +1177,13 @@ expect_fail_diag "$tmp/proposed-anchor-unresolved.md" \
   "check-closure-surface: proposed commit message: Evidence anchor claim 'missing-claim' is unresolved" \
   'unresolved proposed-message anchor was accepted'
 
+printf '%s\n' '~~~~example' \
+  'claim: missing-claim | surface: source | status: verified | evidence-surface: source' \
+  '~~~~' >> "$tmp/proposed-anchor-unresolved.md"
+expect_fail_diag "$tmp/proposed-anchor-unresolved.md" \
+  "check-closure-surface: proposed commit message: Evidence anchor claim 'missing-claim' is unresolved" \
+  'illustrative claim supplied an anchor for a live proposed message'
+
 sed 's/status: verified/status: unverified/' \
   "$fx/external-close-readback-PASS.md" > "$tmp/proposed-anchor-unverified.md"
 expect_fail_diag "$tmp/proposed-anchor-unverified.md" \
@@ -1207,6 +1223,21 @@ printf '%s\n%s\n' \
 if bash "$scorer" "$tmp/caps.md" >/dev/null 2>&1; then
   fail "capitalized near-miss claim row silently skipped"
 fi
+
+# The last live record is binding even without a trailing newline.
+for kind in claim blocker; do
+  printf '%s\n' 'claim: live | surface: source | status: verified | evidence-surface: source' > "$tmp/end.md"
+  if [ "$kind" = claim ]; then
+    printf '%s' 'claim: tail | surface: deployed-service | status: verified | evidence-surface: source' >> "$tmp/end.md"
+    reason='layer promotion'
+  else
+    printf '%s' 'blocker: tail | blocked_scope: current' >> "$tmp/end.md"
+    reason='requires blocked_scope and unblocked_work'
+  fi
+  if out=$(bash "$scorer" "$tmp/end.md" 2>&1) || [[ $out != *"$reason"* ]]; then
+    fail "unterminated $kind not checked: $out"
+  fi
+done
 
 # Control: two DISTINCT claims at different surfaces remain valid.
 printf '%s\n%s\n' \
@@ -1434,6 +1465,13 @@ reanchor_output=""
 if ! reanchor_output="$(reanchor_check "$tmp/reanchor-superseded.md" 2>&1)"; then
   fail "hash-bound per-finding concurrent-mutation supersession rejected: ${reanchor_output:-no scorer diagnostic}"
 fi
+sed '/^residual: identity /i ~~~~example
+/^residual: identity /a ~~~~' "$tmp/reanchor-superseded.md" > "$tmp/reanchor-example.md"
+if out=$(reanchor_check "$tmp/reanchor-example.md" 2>&1) || [[ $out != *"moved closure requires exactly one"* ]]; then
+  fail "illustrative supersession substituted for a live re-anchor: $out"
+fi
+grep '^residual: identity ' "$tmp/reanchor-superseded.md" >> "$tmp/reanchor-example.md"
+reanchor_check "$tmp/reanchor-example.md" >/dev/null || fail "live supersession alongside illustration refused"
 sed '/^residual: identity /d' "$tmp/reanchor-superseded.md" > "$tmp/reanchor-missing-finding.md"
 if reanchor_check "$tmp/reanchor-missing-finding.md" >/dev/null 2>&1; then
   fail "moved closure anchor accepted without one structured row per claim"

@@ -121,7 +121,7 @@ if not extras:
 else:
     if r["disposition"] != "PASS_WITH_SCOPE_GAP": fail("scope-gap disposition required")
     residuals = fields.get("residual risk",[])
-    missing = [item for item in extras if not any(re.search(r"(?<![\w.-])"+re.escape(item)+r"(?![\w.-])",line) for line in residuals)]
+    missing = [item for item in extras if not any(re.search(r"(?<![\w.-])"+re.escape(item)+r"(?![\w-]|\.\w)",line) for line in residuals)]
     if missing: fail(f"residual risk omits {missing}")
 
 stub_raw = os.environ.get("IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB")
@@ -266,12 +266,26 @@ while [ "$#" -gt 0 ]; do
 done
 [ -z "$state" ] || [ -f "$state" ] || fail "STATE file not found: $state"
 
+live_record() {
+  awk '
+    {
+      sub(/\r$/,"")
+      s=$0
+      gsub(/^[[:space:]]+|[[:space:]]+$/,"",s)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+      } else if(match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+      else print
+    }' "$1"
+}
+if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE read failed"; fi
+
 # Durable intake mode (#137). An ungranted STATE stays cheap default-deny.
 # A claimed authorization supplies the full record -> STATE -> invocation
 # chain; partial carriers fail closed.
 if [ -n "$state" ] && [ -z "$auth$inv" ]; then
-  if grep -qiE '^.+ authorized:[[:space:]]*yes[[:space:]]*$' "$state" \
-    || { grep -E '\|[[:space:]]*standing-authorization[[:space:]]*\|' "$state" \
+  if grep -qiE '^.+ authorized:[[:space:]]*yes[[:space:]]*$' <<<"$state_rows" \
+    || { grep -E '\|[[:space:]]*standing-authorization[[:space:]]*\|' <<<"$state_rows" \
       | grep -Eq '\|[[:space:]]*active[[:space:]]*\|'; }; then
     fail "missing grant source for authorized STATE action"
   fi
@@ -284,97 +298,73 @@ fi
 [ -f "$auth" ] || fail "auth file not found: $auth"
 [ -f "$inv" ] || fail "invocation file not found: $inv"
 
-val() { { grep -iE "^$2:" "$1" || true; } | head -n1 | sed "s/^[^:]*: *//" | tr -d '\r' | sed 's/[[:space:]]*$//'; }
-
-dup_check() {
-  local record="${2:-$auth}" n
-  n="$({ grep -ciE "^$1:" "$record" || true; })"
-  [ "${n:-0}" -le 1 ] || fail "malformed authorization: key '$1' appears $n times — one value per key"
+# Compare each contributing grant to its own active row. Only the selected
+# grant supplies invocation bounds. No other source can lend its parameters.
+set -f
+read_grant() {
+  local record="$1" name spec key
+  [ -f "$record" ] || fail "auth file not found: $record"
+  grant="$(live_record "$record")" || fail "authorization read failed"
+  if [ -n "$state" ]; then
+    for key in source issued_at grant_quote scope lifecycle action; do
+      [ -n "$(value "$key")" ] || fail "missing grant source metadata: $key"
+    done
+    [ "$(value lifecycle)" = standing-authorization ] || fail "authorization lifecycle must be standing-authorization"
+    [[ $(value issued_at) =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "authorization issued_at must be YYYY-MM-DD"
+  fi
+  names="$(value binds)"
+  for name in ${names//,/ }; do
+    spec="$(value "$name")"
+    [[ $record == "$auth" || -n $spec ]] || fail "malformed authorization: contributing bound parameter '$name' lacks a value or range"
+  done
 }
-dup_check binds
-binds="$(val "$auth" binds)"
-for k in $(printf '%s' "$binds" | tr ',' ' '); do
-  dup_check "$k"
-done
+value() {
+  awk -v key="$1" '
+    index(tolower($0),tolower(key) ":")==1 {
+      sub(/^[^:]*:[[:space:]]*/, "");sub(/[[:space:]]*$/, "");v=$0;n++
+    }
+    END {if(n>1)exit 1; if(n) print v}' <<<"$grant" || fail "malformed authorization: duplicate or unreadable key $1"
+}
+read_grant "$auth"
+binds="$names"
+selected="$grant"
 
 if [ -n "$state" ]; then
-  check_grant_metadata() {
-    local record="$1" key
-    [ -f "$record" ] || fail "auth file not found: $record"
-    for key in source issued_at grant_quote scope lifecycle action; do
-      dup_check "$key" "$record"
-      [ -n "$(val "$record" "$key")" ] \
-        || fail "missing grant source metadata: $key"
-    done
-    [ "$(val "$record" lifecycle)" = standing-authorization ] \
-      || fail "authorization lifecycle must be standing-authorization"
-    printf '%s\n' "$(val "$record" issued_at)" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' \
-      || fail "authorization issued_at must be YYYY-MM-DD"
-  }
-  check_grant_metadata "$auth"
-  source_ref="$(val "$auth" source)"
-  lifecycle="$(val "$auth" lifecycle)"
-  action="$(val "$auth" action)"
-
-  check_state_grant() {
-    local state_rows
-    state_rows="$(awk -F '|' -v ref="$1" -v kind="$2" \
-      -v action="$3" -v evidence="$4" '
-      function trim(s) { gsub(/^[[:space:]]+|[[:space:]]+$/, "", s); return s }
-      NF >= 11 && trim($3) == ref && trim($4) == kind && trim($5) == "owner" \
-        && trim($6) == action && trim($8) == "active" \
-        && trim($9) == evidence { print }
-    ' "$state")"
-    [ "$(printf '%s\n' "$state_rows" | sed '/^$/d' | wc -l | tr -d ' ')" = 1 ] \
-      || { printf 'check-authorization-binding: AUTHORIZATION INCONSISTENT (STATE lacks one active source-bound authorization row)\n' >&2; exit 1; }
-  }
-  check_state_grant "$source_ref" "$lifecycle" "$action" "$auth"
-
-  # STATE summarizes all active owner grants. The selected grant alone still
-  # binds this invocation; another grant never supplies its parameter values.
-  active_grants="$(awk -F '|' '
-    function trim(s) { gsub(/^[[:space:]]+|[[:space:]]+$/, "", s); return s }
-    NF >= 11 && trim($4) == "standing-authorization" && trim($5) == "owner" \
-      && trim($8) == "active" { print trim($3) "|" trim($6) "|" trim($9) }
-  ' "$state")"
-  expected_commit=no; expected_push=no; expected_release=no
-  while IFS='|' read -r grant_source grant_action grant_record; do
-    check_grant_metadata "$grant_record"
-    [ "$(val "$grant_record" source)" = "$grant_source" ] \
-      && [ "$(val "$grant_record" action)" = "$grant_action" ] \
-      || fail "AUTHORIZATION INCONSISTENT (active grant metadata does not match STATE)"
-    check_state_grant "$grant_source" standing-authorization "$grant_action" "$grant_record"
-    if [ "$grant_record" != "$auth" ]; then
-      dup_check binds "$grant_record"
-      grant_binds="$(val "$grant_record" binds)"
-      for k in $(printf '%s' "$grant_binds" | tr ',' ' '); do
-        dup_check "$k" "$grant_record"
-        [ -n "$(val "$grant_record" "$k")" ] \
-          || fail "malformed authorization: contributing bound parameter '$k' lacks a value or range"
-      done
+  inconsistent() { fail "AUTHORIZATION INCONSISTENT ($*)"; }
+  active_grants="$(awk -F "|" '
+    NF>=11 {
+      for(i=3;i<=9;i++)gsub(/^[[:space:]]+|[[:space:]]+$/, "", $i)
+      if($4=="standing-authorization" && $5=="owner") {
+        row=$3 "|" $6 "|" $9
+        if($8=="active") {
+          if(seen[row]++)exit 1
+          print row
+        } else withdrawn[row]=1
+      }
+    }
+    END {for(row in withdrawn) if(row in seen)exit 1}' <<<"$state_rows")" || inconsistent "duplicate, withdrawn or unreadable active grant"
+  found=no; commit=no; push=no; release=no
+  while IFS="|" read -r ref action record; do
+    [ -n "$record" ] || inconsistent "missing active grant"
+    read_grant "$record"
+    [[ $(value source) == "$ref" && $(value action) == "$action" ]] || inconsistent "grant metadata differs from STATE"
+    if [ "$record" = "$auth" ]; then
+      [[ $found == no && $grant == "$selected" ]] || inconsistent "ambiguous or changed selected grant"
+      found=yes
     fi
-    case "$grant_action" in *commit*) expected_commit=yes;; esac
-    case "$grant_action" in *push*) expected_push=yes;; esac
-    case "$grant_action" in *tag*|*release*|*publish*|*publication*|*provenance*) expected_release=yes;; esac
-  done <<< "$active_grants"
-
-  state_flag() {
-    local label="$1" line
-    line="$({ grep -iE "^$label authorized:" "$state" || true; })"
-    [ "$(printf '%s\n' "$line" | sed '/^$/d' | wc -l | tr -d ' ')" = 1 ] \
-      || { printf 'check-authorization-binding: AUTHORIZATION INCONSISTENT (STATE field %s authorized is missing or duplicated)\n' "$label" >&2; exit 1; }
-    printf '%s' "$line" | sed 's/^[^:]*:[[:space:]]*//' | tr '[:upper:]' '[:lower:]' | sed 's/[[:space:]]*$//'
-  }
-  check_state_action() {
-    local label="$1" expected="$2" actual
-    actual="$(state_flag "$label")"
-    [ "$actual" = "$expected" ] \
-      || { printf 'check-authorization-binding: AUTHORIZATION INCONSISTENT (%s authorized: %s, active source grants: %s)\n' "$label" "$actual" "$expected" >&2; exit 1; }
-  }
-  check_state_action Commit "$expected_commit"
-  check_state_action Push "$expected_push"
-  check_state_action 'Tag/release/publication/provenance' "$expected_release"
+    [[ $action =~ (^|[^[:alnum:]])commit([^[:alnum:]]|$) ]] && commit=yes
+    [[ $action =~ (^|[^[:alnum:]])push([^[:alnum:]]|$) ]] && push=yes
+    [[ $action =~ (^|[^[:alnum:]])(tag|release|publish|publication|provenance)([^[:alnum:]]|$) ]] && release=yes
+  done <<<"$active_grants"
+  [ "$found" = yes ] || inconsistent "STATE lacks one active source-bound authorization row"
+  grant="$state_rows"
+  for label in Commit Push 'Tag/release/publication/provenance'; do
+    case "$label" in Commit) expected=$commit;; Push) expected=$push;; *) expected=$release;; esac
+    flag="$(value "$label authorized")" || inconsistent "duplicate authorization flag"
+    [[ ${flag,,} == "$expected" ]] || inconsistent "$label authorized: $flag, active source grants: $expected"
+  done
 fi
+grant="$selected"
 
 in_range() {  # value, spec
   local v="$1" spec="$2"
@@ -382,41 +372,34 @@ in_range() {  # value, spec
     *..*) local lo="${spec%%..*}" hi="${spec##*..}"
           [ "$spec" = "$lo..$hi" ] || return 1
           [ "$v" -ge "$lo" ] 2>/dev/null && [ "$v" -le "$hi" ] 2>/dev/null ;;
-    *"|"*) while :; do
-            [ "$v" = "${spec%%|*}" ] && return 0
-            case "$spec" in
-              *"|"*) spec="${spec#*|}";;
-              *) return 1;;
-            esac
-          done ;;
-    *) [ "$v" = "$spec" ] ;;
+    *) [[ $v != *"|"* && "|$spec|" == *"|$v|"* ]] ;;
   esac
 }
 
+invocation="$(live_record "$inv")" || fail "invocation read failed"
 drifted=""
-while IFS= read -r line || [ -n "$line" ]; do
-  case "$line" in
-    param.*) : ;;
-    [pP][aA][rR][aA][mM].*) fail "malformed invocation: parameter prefix must be param.";;
-    *) continue;;
-  esac
-  key="$(printf '%s' "$line" | sed -n 's/^\(param\.[a-zA-Z0-9_-]*\):.*/\1/p')"
-  short="${key#param.}"
-  v="$(printf '%s' "$line" | sed "s/^[^:]*: *//" | tr -d '\r' | sed 's/[[:space:]]*$//')"
+supplied=","
+while IFS= read -r line; do
+  [[ ${line,,} == param.* ]] || continue
+  [[ $line =~ ^param\.([a-zA-Z0-9_-]+):[\ ]*(.*)$ ]] || fail "malformed invocation: expected param.name: value"
+  short="${BASH_REMATCH[1]}"
+  supplied+="$short,"
+  v="${BASH_REMATCH[2]}"
+  v="${v%"${v##*[![:space:]]}"}"
   case ",$binds," in
     *",$short,"*) : ;;
     *) drifted="$drifted $short(unbound)"; continue;;
   esac
-  spec="$(val "$auth" "$short")"
+  spec="$(value "$short")"
   if [ -z "$spec" ]; then
     drifted="$drifted $short(bound-without-value-or-range)"
   elif ! in_range "$v" "$spec"; then
     drifted="$drifted $short(=$v vs bound $spec)"
   fi
-done < "$inv"
+done <<<"$invocation"
 
-for k in $(printf '%s' "$binds" | tr ',' ' '); do
-  grep -qiE "^param\.$k:" "$inv" \
+for k in ${binds//,/ }; do
+  [[ $supplied == *",$k,"* ]] \
     || drifted="$drifted $k(bound-but-unsupplied — runtime value unknown; defaults are never implicitly adopted)"
 done
 

@@ -285,6 +285,42 @@ initialize_controller_fixture() {
     --purpose 'Qualify explicit controller continuity, transfer and refusal semantics on this disposable subject' \
     --next-action "$action" "$@" >/dev/null
 }
+# Exercise actual activation on fresh disposable claims. A held claim is
+# never repaired and retried. Record the full reference set on each side.
+for variant in table notes example; do
+  init_repo="$tmp/selection-$variant"
+  git init -q "$init_repo"
+  git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
+  rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
+  initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
+  if [ "$variant" = notes ]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row="$(grep '^| Next action |' "$state_path")"
+    sed -i '/^| Next action |/d' "$state_path"
+    printf '\n## Notes\n%s\n' "$row" >> "$state_path"
+    reason='initialized STATE requires one exact Next action row'
+  else
+    roadmap_path="$init_repo/$rel/ROADMAP.md"
+    table="$(sed -n '/^| # | Phase/,/^| 1 |/p' "$roadmap_path")"
+    if [ "$variant" = table ]; then
+      sed -i '/^| # | Phase/,/^| 1 |/d' "$roadmap_path"
+    fi
+    printf '\n~~~~example\n%s\n~~~~\n' "$table" >> "$roadmap_path"
+    reason='initialized roadmap must identify exactly one declared initial phase'
+  fi
+  token="$(cd "$init_repo" && bash "$claim_helper" --inspect-controller-initialization selection --run-root "$rel" |
+    "${py_cmd[@]}" -c 'import json,sys; print(json.load(sys.stdin)["initialization_token"])')"
+  before="$(git -C "$init_repo" show-ref)"
+  rc=0
+  result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
+  after="$(git -C "$init_repo" show-ref)"
+  if [ "$variant" = example ]; then
+    [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
+  else
+    [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
+  fi
+done
+
 resume_repo="$tmp/resume-repo"; successor_repo="$tmp/resume-successor"
 mkdir -p "$resume_repo"
 git -C "$resume_repo" init -q

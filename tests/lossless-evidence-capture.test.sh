@@ -111,6 +111,8 @@ cases = {
     "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
     "no-array": s.replace("npm run build", "X=(one two)"),
     "no-array-append": s.replace("npm run build", "X+=(one two)"),
+    "no-descriptor": s.replace("npm run build", "{fd}<input.txt"),
+    "no-later-bank": s + "\n## Mandatory commands\n- ONLY=1 > evidence/fake.log 2>&1 \u2014 property: structural; scope: test; expected: exit 0; coverage: full; capture: evidence/fake.log\n",
     "no-command-word": s.replace("npm run build", "\x24{v:+}"),
     "no-command-after": s.replace("npm run build", "X=1 \x24{v:+}"),
     "no-expansion": s.replace("npm run build", "X=\x24{v:-a b}"),
@@ -150,7 +152,7 @@ cases = {
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
@@ -225,7 +227,7 @@ PY
   else not_ok "wrong misplaced-capture refusal"; fi
 done
 
-for variant in literal actual; do
+for variant in literal actual wildcard; do
   make_coverage_phase "$tmp/option.md"
   "${py_cmd[@]}" - "$tmp/option.md" "$variant" <<'PY'
 from pathlib import Path
@@ -236,10 +238,11 @@ after=("npm run build --label=' > evidence/build.log 2>&1 '" if sys.argv[2]=="li
        else "npm run build --label='one > two' > evidence/build.log 2>&1")
 s=p.read_text(encoding='utf-8')
 assert s.count(before)==1
+if sys.argv[2]=="wildcard":after=after.replace("one > two","one *> two")
 p.write_text(s.replace(before,after),encoding='utf-8')
 PY
   if bash "$phase_validator" "$tmp/option.md" >"$out" 2>&1; then
-    if [ "$variant" = actual ]; then ok; else not_ok "literal-only capture"; fi
+    if [ "$variant" != literal ]; then ok; else not_ok "literal-only capture"; fi
   elif [ "$variant" = literal ] && grep -Fq 'requires whole capture' "$out"; then ok
   else not_ok "wrong attached-option decision"; fi
 done

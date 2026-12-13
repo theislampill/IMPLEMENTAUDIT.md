@@ -5,6 +5,12 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The direct ledger in `validate-run-root.sh` tracks distinct occurrences
+and repair order separately. A status update cannot erase the last two
+repairs. The required decision follows both the qualifying occurrence
+and repairs and precedes terminal accounting. Sibling disposition also
+requires live evidence. See `tests/run-root-validation.test.sh`.
+
 Historical final receiving at 1d0c64bf accepted two distinct repeated errors without the required decision under an uppercase heading in a disposable fixture. Preserve earlier decisions at their recorded scopes. Corrective ownership and receiving remain with #265.
 
 A selected Andon section retains its live occurrences across heading case variations and illustrative subsections. Recovered commands do not excuse a missing repeat decision. Compare the distinct, duplicate and different-signature cases in tests/turn-disposition-cases.py.
@@ -2331,6 +2337,13 @@ The driver writes RESULT, the lifetime owner records FORCED and RETIRED, and
 the appointed receiver alone owns receiving decisions. The issuer separately
 authorizes each action. These identities are cooperative operating assignments.
 
+- For a Windows rotation-role dispatch, \`Receiver.dispatch\` holds one
+  \`canonical_custody.git_scope\` through admission and the final observation.
+  Nested calls retain the repository, executable and fixed environment.
+  Reuse of the reader never permits reuse of an earlier ref value. The
+  absolute cutoff still includes final receiving. PG40 on 203d0965
+  landed G0003 before forced retirement was reconciled. Its failed time
+  gate is spent. A release record alone cannot establish timely completion.
 - Enroll an exact controller before relying on delivery. Its exclusive
   refs/implementaudit/receiving/<controller> head advances by expected-old
   transaction from pending to affirmed to attempt to received. Per-operation
@@ -2463,7 +2476,25 @@ rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
 
+For durable intake, `check-authorization-binding.sh` compares live owner
+rows by reference, action and record path. A conflicting inactive row
+for that grant prevents reliance in either order. An independent inactive
+grant does not withdraw the selected grant. Reconcile contradictory
+source rows before proceeding. This check cannot grant entitlement.
+See `tests/authorization-binding-contract.test.sh`.
+
 A repository root reached through a Windows junction and its resolved target must use the same path basis for generated-owner inspection. The inspection lead is distinct from a proven output. The analogous POSIX symlink control already preserved the reference.
+
+Closure declarations, re-anchor evidence, publication identities and
+external records use the live population. Literal operation blocks and
+the proposed commit body retain their own inspection paths. Fenced rows
+cannot supply evidence to a live claim. An EOF-terminated final claim or
+blocker still counts. See tests/closure-surface-contract.test.sh.
+
+Initial controller activation requires a live phase table and a next
+action in the selected Current phase. An example or a note cannot bind
+the pending controller. Refusal leaves the pending reference unchanged.
+See tests/continuity-contract.test.sh.
 
 Separate live closure bindings from illustrations, retaining original evidence bytes and current pending checks. A blank or explanatory line cannot hide the next consequential residual. The interposed component must be named as a distinct identifier. See tests/closure-deferral-resolution-cases.py and tests/scarce-resource-rehearsal-contract.test.sh.
 

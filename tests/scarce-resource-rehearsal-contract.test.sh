@@ -484,6 +484,14 @@ fi
 grep -Fq 'residual risk omits' "$tmp/near"
 test ! -e "$tmp/rehearsal-gap-terminal.json"
 
+sed 's/^Residual risk: .*/Residual risk: Interposed terminal-writer.v2/' "$tmp/phase-gap.md" > "$tmp/dotted.md"
+if IMPLEMENTAUDIT_TEST_SCOPE_GAP=1 run_production_rehearsal rehearse "$tmp/dotted.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json" >"$tmp/dotted" 2>&1; then
+  fail "dotted component alias received credit"
+fi
+grep -Fq 'residual risk omits' "$tmp/dotted"
+test ! -e "$tmp/rehearsal-gap-terminal.json"
+sed -i 's/^Residual risk: .*/Residual risk: Interposed terminal-writer./' "$tmp/phase-gap.md"
+
 # F9: a self-consistent receipt and launch declaration cannot establish a
 # rehearsal while the declared production wrapper and bounded producer stub
 # have not executed. This was intentionally RED against the former inert

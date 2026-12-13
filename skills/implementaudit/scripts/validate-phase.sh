@@ -250,13 +250,14 @@ def section_items(name, continuation=True, free=False):
         value = line.strip()
         if re.match(r"^##\s+" + name + boundary, value, re.I):
             active = True
+            start = len(items)
         elif active:
             if re.match(r"^##\s+", value) or (
                     (continuation or name == "Maintenance notes") and value == "---"):
-                break
-            if value.startswith("-"):
+                active = False
+            elif value.startswith("-"):
                 items.append(value[1:].strip())
-            elif items and value and continuation and (free or line[:1].isspace()):
+            elif len(items)>start and value and continuation and (free or line[:1].isspace()):
                 items[-1] += " " + value
     return [item for item in items if item] if free else items
 
@@ -455,7 +456,7 @@ def check_commands():
         capture_value = fields.get("capture", "")
         if not usable(capture_value):
             die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
-        if re.search(r"(?<!\S)\*>[ \t]*\S+", command):
+        if re.search(r"(?<!\S)\*>[ \t]*\S+", syntax):
             die('PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows: ' + item)
         target = capture_value.strip("'\"")
         key = os.path.normcase(os.path.normpath(root / target.removeprefix("<run-root>/")))
@@ -495,7 +496,7 @@ def check_commands():
             # Shell input operators do not require surrounding whitespace.
             # Quoted text is one word. Refuse unsupported compound prefixes.
             atom = r"""(?:'[^']*'|"(?:\\.|[^"\\])*"|\\.|[^\s'"\x60\\<>()])"""
-            prefix = re.compile(rf"(?:[A-Za-z_]\w*(?:\[[^\]]*\])?\+?={atom}*|\d*<\s*{atom}+)\s*")
+            prefix = re.compile(rf"(?:[A-Za-z_]\w*(?:\[[^\]]*\])?\+?={atom}*|(?:\d*|\{{[A-Za-z_]\w*\}})<\s*{atom}+)\s*")
             pos = 0
             while part := prefix.match(producer, pos):
                 if re.search(r"\$\{",re.sub(r"""'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),"",part[0])):

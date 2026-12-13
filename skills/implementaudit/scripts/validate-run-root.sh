@@ -43,9 +43,9 @@ def record_rows(lines,title="## Current phase",padding=" \t\x60"):
     active=False
     for line in lines:
         if line.startswith("## "):
-            active=line==title
-        elif active and line.startswith("|"):
-            yield [cell.strip(padding) for cell in line.split("|")[1:-1]]
+            active=line[3:].strip().casefold()==title[3:].casefold()
+        elif active and line.lstrip().startswith("|"):
+            yield [cell.strip(padding) for cell in line.strip().split("|")[1:-1]]
 
 PY
 }
@@ -99,8 +99,9 @@ import os,shlex
 def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
     header=None
     for line in text.splitlines():
+        if decision_columns:line=line.lstrip()
         if not line.startswith('|'):
-            if line.startswith('## ') or not header or 'Consequential' not in header:
+            if line.startswith('## ') or not header or not decision:
                 header=None
             continue
         cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
@@ -433,7 +434,9 @@ try:
         roadmap_path=pair/'native-ROADMAP.md' if selected.returncode==0 else root/'ROADMAP.md'
         state="\n".join(live_lines(safe_read(state_path)[0].decode("utf-8")));roadmap=safe_read(roadmap_path)[0].decode('utf-8')
         current=fields(state,'Current phase')
-        documents=[state]+[safe_read(p)[0].decode('utf-8') for p in (closure,packet,response) if p]
+        def live_text(raw):
+            return "\n".join(live_lines(raw.decode()))
+        documents=[state]+[live_text(safe_read(p)[0]) for p in (closure,packet,response) if p]
         markers=lambda text:re.findall(r'(?m)^\s*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)\s*$',text)
         claims=[m for text in documents for m in markers(text)]
         terminal=any(m in claims for m in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE')) or current.get('Status')=='DONE' or current.get('Audit object state','').startswith('terminal')
@@ -480,7 +483,7 @@ try:
         structural=ahead.result() if ahead else run(['bash',str(helper),str(root)])
         if structural.returncode==3:refuse('unsupported yield read-set profile: '+structural.stderr.strip())
         if closure:
-            text=safe_read(closure)[0].decode('utf-8');data=fields(text)
+            text=live_text(safe_read(closure)[0]);data=fields(text)
             if closure.parent!=root:refuse('closure record must be a run-root sibling of deferrals.jsonl')
             if current.get('Status')!='DONE' or current.get('Audit object state')!='terminal verified closure':refuse('closure requires DONE and terminal verified closure')
             sequence=markers(text)
@@ -497,7 +500,21 @@ try:
             from fractions import Fraction
             if numerator!=fresh or fresh+prior<=0 or abs(Fraction(coverage[0][3])-Fraction(fresh,fresh+prior))>Fraction(1,10000):refuse('coverage arithmetic does not match its nonzero population')
             claim_rows=[line for line in text.splitlines() if line.startswith('claim:')]
-            if not claim_rows or any(not re.search(r'\|\s*status:\s*(verified|not-applicable)(?:\s*\||\s*$)',line) for line in claim_rows):refuse('unclosed required closure claim')
+            if not claim_rows:refuse('unclosed required closure claim')
+            for row in claim_rows:
+                values={}
+                for part in row.split("|"):
+                    key,sep,value=part.strip().partition(":")
+                    if sep and key.lower() in ("claim","surface","status","evidence-surface","coverage","capture","evidence"):
+                        if key!=key.lower() or key in values:refuse("ambiguous closure claim field")
+                        values[key]=value.strip()
+                if values.get("status") not in ("verified","not-applicable"):refuse('unclosed required closure claim')
+                if values.get("coverage")=="full":
+                    for name in ("capture","evidence"):
+                        value=values.get(name,"")
+                        if not value or "://" in value:continue
+                        if value.startswith("\x60") and value.endswith("\x60"):value=value[1:-1]
+                        contained(value,optional=name=="evidence")
             # Dynamic publication retrieval needs its own authorized receiver.
             if re.search(r'(?m)^publication-identity:|^claim:.*\|\s*surface:\s*publication\b',text):refuse('unsupported dynamic publication dependency')
             for rel in re.findall(r'(?:evidence-file|record-file|readback-file):\s*([^|\n]+)',text):contained(rel.strip())
@@ -595,13 +612,13 @@ try:
                 for path in paths:command.extend([flag,str(path)])
             run(command)
         if packet:
-            text=safe_read(packet)[0].decode('utf-8');data=fields(text)
+            packet_raw=safe_read(packet)[0];text=live_text(packet_raw);data=fields(text)
             if current.get('Status')!='BLOCKED' or current.get('Audit object state')!='open':refuse('handoff requires BLOCKED/open state')
             for key in ('Blocker','Owner/source','Next action','Re-entry condition'):needed(current,key)
             evidence=contained(needed(current,'Handoff evidence'))
             if not safe_read(evidence)[0].strip():refuse('empty handoff evidence')
             if not re.fullmatch(r'[0-9a-f]{64}',data.get('packet_content_hash','')):refuse('handoff requires exact SHA-256 packet content hash')
-            body=''.join(line for line in text.splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
+            body=''.join(line for line in packet_raw.decode().splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
             if hashlib.sha256(body.encode('utf-8')).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
             packet_markers=markers(text)
             if len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}:refuse('one exclusive handoff marker is required')
@@ -1086,8 +1103,7 @@ check_recurrence_decision() {
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
-    /^## [Aa][Nn][Dd][Oo][Nn] [Ll][Oo][Gg][[:space:]]*$/ { in_andon=1; new_format=0; next }
-    in_andon && /^## / { in_andon=0; new_format=0 }
+    /^## / {in_andon=tolower(trim(substr($0,4)))=="andon log";new_format=0;next}
     in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
@@ -1098,8 +1114,12 @@ check_recurrence_decision() {
       if (!(key in seen)) {
         seen[key]=1
         count[cls]++
+        last_line[cls]=NR
+      }
+      owner=owner_source($7)
+      if (owner!="") {
         previous_owner[cls]=last_owner[cls]
-        last_owner[cls]=owner_source($7)
+        last_owner[cls]=owner
         last_line[cls]=NR
       }
     }
@@ -1475,7 +1495,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='c2f4a7bae548d0daa70c60b8b726544636be77be06ca912a6c5abb139d6689a9':
+            if records[str(path.absolute())][1]!='e0b9308dd0fb79cb110cdc0ebfeea22c3ea8dca9b7dfc6c385a1972a409b4d0e':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1842,9 +1862,18 @@ if [ -f "$claim" ]; then
     esac
     [ "$sibling_result" != state ] || { err "yield read-set sibling STATE capture failed"; continue; }
     sibling_track --capture "$sibling_state" "$sibling_snapshot.state"
-    if [ ! -f "$sibling_state" ] || ! grep -Eq \
-      '^(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF|COMPLETE|HANDOFF|SUPERSEDED_BY:[[:space:]].+|PARALLEL:[[:space:]].+)$' \
-      "$sibling_state"; then
+    if [ ! -f "$sibling_state" ] || ! awk '
+    {
+      sub(/\r$/, "")
+      s=$0
+      gsub(/^[ \t]+|[ \t]+$/, "", s)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+      } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]].+)$/) found=1
+    }
+    END {if(!found)exit 1}
+  ' "$sibling_state"; then
       err "newly claimed root has undispositioned sibling: $(basename "$sibling")"
     fi
   done
@@ -2061,7 +2090,7 @@ if [ -f "$state" ]; then
       if (++resolutions>1 || $0!~/^Occurrence resolution:[ \t]*(not-applicable|unresolved|partially-resolved|resolved)$/)
         bad("invalid Occurrence resolution",$0)
     }
-    residual && /^\|/ {
+    residual && /^[ \t]*\|/ {
       r=trim($2); d=trim($4)
       if (r=="Residual" || r~/^-*$/) next
       if (d!~/^(unresolved|deferred|transferred|owner-assigned|risk-accepted|validated-resolved|SUPERSEDED_BY_CONCURRENT_MUTATION)$/)

@@ -161,7 +161,7 @@ andon_occurrences = {}
 andon_source = (base / "STATE.md") if path.is_dir() else path
 if andon_source.is_file() and not andon_source.is_symlink():
     andon_lines = contract_lines(andon_source)
-    headings = [index for index, line in enumerate(andon_lines) if line == "## Andon log"]
+    headings = [index for index, line in enumerate(andon_lines) if re.fullmatch(r"## [ \t]*Andon log[ \t]*",line,re.I)]
     if len(headings) > 1:
         die("canonical Andon surface requires exactly one ## Andon log section")
     section = []
@@ -169,7 +169,7 @@ if andon_source.is_file() and not andon_source.is_symlink():
         for line in andon_lines[headings[0] + 1:]:
             if line.startswith("## "):
                 break
-            section.append(line)
+            section.append(line.lstrip())
     for index, line in enumerate(section):
         if not line.startswith("|"):
             continue
@@ -180,7 +180,7 @@ if andon_source.is_file() and not andon_source.is_symlink():
         class_index = header.index("Class")
         for row_line in section[index + 1:]:
             if not row_line.startswith("|"):
-                break
+                continue
             cells = [cell.strip() for cell in row_line.strip().strip("|").split("|")]
             if not cells or all(re.fullmatch(r":?-+:?", cell) for cell in cells):
                 continue
