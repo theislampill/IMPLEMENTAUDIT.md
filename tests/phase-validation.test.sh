@@ -830,41 +830,47 @@ base = saved.read_text(encoding='utf-8').replace(
     1,
 )
 old_row = '- npm run build \u2014 property: behavioral; acceptance: non-textual; scope: the app compiles from current sources; expected: exit 0 with no errors'
-assert old_row in base
+old_row2 = '- npm test -- --testPathPattern=settings \u2014 property: behavioral; acceptance: non-textual; scope: settings behavior under the test suite, not full-app correctness; expected: exit 0 with settings tests passing'
+assert old_row in base and old_row2 in base
+base_cov = base.replace(
+    old_row2,
+    '- npm test -- --testPathPattern=settings > evidence/settings.log 2>&1 \u2014 property: behavioral; acceptance: non-textual; scope: settings behavior under the test suite, not full-app correctness; coverage: full; capture: evidence/settings.log; expected: exit 0 with settings tests passing',
+    1,
+)
 
 cases = [
-    ("reject-dash-assign-chaining",
+    ("reject-dash-assign-chaining", base_cov,
      "- printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      False),
-    ("reject-dash-colon-chaining",
+    ("reject-dash-colon-chaining", base_cov,
      "- printf '%s' > evidence/build.log 2>&1 - NOTE: ok && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      False),
-    ("reject-emdash-assign-chaining",
+    ("reject-emdash-assign-chaining", base_cov,
      "- printf '%s' > evidence/build.log 2>&1 \u2014 MODE=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      False),
-    ("reject-malformed-known-tag-equals",
+    ("reject-malformed-known-tag-equals", base_cov,
      "- printf '%s' > evidence/build.log 2>&1 - scope=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      False),
-    ("reject-unresolved-quote-before-expected",
+    ("reject-unresolved-quote-before-expected", base_cov,
      "- printf '%s > evidence/build.log 2>&1 \u2014 expected: exit 0",
      False),
-    ("accept-literal-dash-assign-before-metadata",
+    ("accept-literal-dash-assign-before-metadata", base_cov,
      "- printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      True),
-    ("accept-literal-stdin-dash",
+    ("accept-literal-stdin-dash", base_cov,
      "- diff - other.txt > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      True),
-    ("accept-legacy-ascii-expected",
+    ("accept-legacy-ascii-expected", base.replace(old_row2 + '\n', '', 1),
      "- npm run build - expected: exit 0",
      True),
-    ("accept-quoted-property-text",
+    ("accept-quoted-property-text", base_cov,
      "- producer --label 'note - property: fake' > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      True),
 ]
 validator = str(repo_root / 'skills/implementaudit/scripts/validate-phase.sh')
 failures = []
-for name, row, want_ok in cases:
-    dest.write_text(base.replace(old_row, row, 1), encoding='utf-8')
+for name, tpl, row, want_ok in cases:
+    dest.write_text(tpl.replace(old_row, row, 1), encoding='utf-8')
     modes = [
         ('ordinary', [str(dest)]),
         ('observe', [str(dest), '--observe']),

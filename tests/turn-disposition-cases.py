@@ -746,7 +746,7 @@ def main():
             phase.write_text(phase.read_text() + '\n## Mandatory commands\n\n- ' + row + '\n')
         case('o441-phase-capture-literal-dash-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: ../outside.log; expected: exit 0"),
-             contains='foreign repository capture', expected_exit=1)
+             contains='foreign repository capture', expected_exit=3)
         case('o441-phase-capture-literal-dash-valid', 'NONTERMINAL_YIELD', True,
              lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0", create_log=True))
         case('o441-phase-capture-malformed-equals', 'NONTERMINAL_YIELD', False,
