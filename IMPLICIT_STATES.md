@@ -1545,6 +1545,16 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Each `Invocation` resolves the executable and argument roles once, for both
+plain and Markdown display words. The stage owns its redirects in lexical
+order. Direct capture resets the output binding. A pipe is established
+before redirects, so an input on descriptor 1 can displace it. Descriptor
+duplication copies the binding at that point. Only a matching final pair
+can support full output. A second known recorder cannot be a display,
+including under a literal path or supported wrapper. An option continuation
+belongs to its bullet and a numeric comparison requires complete operands.
+See EV-041 and the paired declaration and disposition controls.
+
 A descriptor before tee requires a real word boundary. An escaped blank
 belongs to the prior word and cannot separate its argument from an IO
 number. Use the verified join position for producer selection. Compare
@@ -1563,8 +1573,8 @@ the false operator alone under both local and external classes. See
 tests/phase-validation.test.sh and tests/turn-disposition-cases.py.
 
 Command-to-metadata boundaries in `validate-phase.sh` and `validate-run-root.sh`
-(`phase_captures`) share the stateless `split_command_row` projection from
-`scripts/record-syntax.py`. A bounded declarative 4-state command scanner (not
+(`phase_captures`) share the stateless `Declaration` projection from
+`scripts/record-syntax.py`. A bounded declarative command scanner (not
 an open-world POSIX/bash shell simulator) tracks single-quoted literals,
 double-quoted strings with POSIX escapes, flat `${...}` parameter expansions
 without nested quotes, escapes, `$`, backticks or em-dashes (preserving literal
@@ -1572,20 +1582,20 @@ without nested quotes, escapes, `$`, backticks or em-dashes (preserving literal
 parity, and inert index-0 Markdown inline-code spans (e.g., `` `true` ``). Nested-quote
 or nested-substitution `${...}`, compound `$(...)` (including `case` and `[[`),
 shell backtick substitutions, ANSI-C `$'...'`, dangling escapes and
-quotes or escapes hidden by comments set `opaque=True` and fail closed.
+quotes or escapes hidden by comments fail closed with the quoting diagnostic.
 Escaped whitespace directly before a dash fails the delimiter-position
 check. A suppressed boundary after a real comment fails a separate
 comment-position check. Canonical em-dash (`—`) boundaries take
 precedence over earlier ASCII dashes or semicolons; literal dashes followed by
 unknown words or shell assignments remain command data; malformed tag
 separators (`=`, padded `:`), duplicate metadata fields, shell operators
-(permitting `|` only in the exact per-tag shipped template enum placeholders)
+(permitting `|` in quoted data and exact per-tag shipped template enum placeholders)
 or nested metadata dashes inside metadata tails, unkeyed/unknown metadata
 segments and unresolved quoting before evidence tags fail closed. Backticks in
 non-executed metadata prose (e.g., `expected:` in
 `fixtures/e2e-mini-audit-loop/phase-1.md:54`) remain permitted for legacy
-fixture compatibility and are never executed. `validate-phase.sh:Word` also
-retains defense-in-depth excluding `'` from `scalar` and treating unquoted
+fixture compatibility and are never executed. The `Lexeme` projection also
+retains defense-in-depth excluding `'` from `_SCALAR` and treating unquoted
 ANSI-C `$'` and non-scalar `${...}` expansions containing nested quotes,
 backslashes or substitution characters conservatively while preserving literal
 `{` in `${prefix:-{}`. Static classification does not establish runtime-effect
@@ -2848,7 +2858,10 @@ Mandatory declaration interpretation (`scripts/record-syntax.py`, grammar in
 `skills/implementaudit/references/planning-depth.md`) starts each bank empty.
 The phase author supplies a bullet and continuations. Each reader independently
 acquires its input and projects the live row into typed spans and unique fields.
-Only live operators can change stage or redirect ownership. Phase admission,
+Only live operators can change stage or redirect ownership. The common
+invocation and descriptor rules in DG17-PHASE-OUTPUT-ADMISSION apply
+before relying on the declared recorder. A folded suffix is part of the
+expected output even if it begins with an option. Phase admission,
 observation and mutation projection retain selector and producer decisions.
 Run-root disposition checks dependencies. DONE binds a full capture to the
 same decoded operand before independent containment, snapshot and line checks.

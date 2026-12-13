@@ -288,6 +288,22 @@ on the page. They neither execute shell syntax nor attest to runtime results.
   Use a whole quoted capture field to include a semicolon in a filename.
   A literal quote within the outer pair remains part of the path.
 
+Use a hyphen followed by space or tab for a new bullet. Indented `-q`
+and `--quiet` lines continue the current row, including a literal expected
+line. Initial Markdown display delimiters leave assignment and selector
+roles intact. A comparison uses complete whitespace-delimited signed or
+unsigned decimal numbers, with spaces around the operator. Digits inside a
+word or filename are data and cannot turn a redirect into a comparison.
+
+A pipeline connects stdout before the producer's explicit redirects.
+An input on descriptor 1 (also `01`) displaces that connection. A later
+direct output redirect can restore it before `2>&1` copies the destination.
+An ordinary stdin redirect leaves both output streams alone. A literal
+path ending in `/tee` can name the first recorder. A display is a simple
+named filter without redirection, inline code, negation or a second
+recorder. Resolve explicit paths and the enumerated wrappers before
+deciding its role. Confirm the real program and any side effects separately.
+
 DONE checks full declarations against the same operand and stream rules
 before relying on a recording. An unresolved historical variable path
 without a required output line may be retained as an unresolved reference

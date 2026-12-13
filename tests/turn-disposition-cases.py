@@ -646,6 +646,14 @@ def main():
             row = next(line for line in source.splitlines() if line.startswith('- echo verified'))
             second = row.replace('verified', 'different').replace('check.log','other.log')
             rows = {
+                'folded-option': row.replace('echo verified','echo\n  --quiet verified'),
+                'folded-literal': row+'\n  --strict',
+                'display-alone': row.replace('echo verified','\x60CI=yes\x60'),
+                'display-producer': row.replace('echo verified','\x60CI=yes echo verified\x60'),
+                'displaced': row.replace('echo verified > evidence/check.log 2>&1','set -o pipefail; echo verified 01<input 2>&1 | tee evidence/check.log'),
+                'restored': row.replace('echo verified >','echo verified 1<input >'),
+                'writer': row.replace('echo verified > evidence/check.log 2>&1','set -o pipefail; echo verified 2>&1 | tee evidence/check.log | head -1 | /bin/tee evidence/check.log'),
+                'numeric-prefix': row.replace('scope: fixture;', 'scope: build3 > 2.log;'),
                 'new-bank': row+'\n\n## Mandatory commands\n  appendix\n'+second,
                 'continuation': row+'\n  appendix\n\n## Mandatory commands\n'+second,
                 'literal': row.replace('verified','Ready—done'),
@@ -677,7 +685,14 @@ def main():
                 ('quoted-path','verified',''), ('punctuated','verified',''),
                 ('tee-bad','verified','whole capture must preserve both stdout and stderr'),
                 ('tee-good','verified',''), ('comment','verified','command metadata hidden by comment'),
-                ('redirect','verified','ambiguous command metadata boundary'))):
+                ('redirect','verified','ambiguous command metadata boundary'),
+                ('folded-option','verified',''),('folded-literal','verified --strict',''),
+                ('folded-literal','verified',mismatch),
+                ('display-alone','verified','full capture requires a verification producer'),
+                ('display-producer','verified',''),('restored','verified',''),
+                ('displaced','verified','whole capture must preserve both stdout and stderr'),
+                ('writer','verified','full capture requires simple downstream'),
+                ('numeric-prefix','verified','ambiguous command metadata boundary'))):
             case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
                  lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))
         def live_case(root,record):

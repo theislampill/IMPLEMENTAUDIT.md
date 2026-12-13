@@ -126,12 +126,12 @@ def _tokens(item, refuse):
         refuse(_QUOTE_ERROR)
     if item.startswith("\x60"):
         stop = item.find("\x60", 1)
-        if (stop < 2 or not re.fullmatch(r"[\w./:=+@% -]+", item[1:stop])
+        if (stop < 2 or not item[1:stop].strip() or not re.fullmatch(r"[\w./:=+@% -]+", item[1:stop])
                 or item[stop+1:stop+2] not in ("", " ", "\t", ";")):
             refuse(_QUOTE_ERROR)
-        for m in re.finditer(r"[^ ]+", item[1:stop]):
-            parts.append(Lexeme(item, m.start()+1, m.end()+1, "word"))
-        i = stop + 1
+        # Blank just the two display delimiters in the lexical view.
+        # Every token still indexes the original row at the same offsets.
+        item = " " + item[1:stop] + " " + item[stop+1:]
     while i < n:
         boundary = COMMAND_METADATA_BOUNDARY.match(item, i)
         if boundary:
@@ -225,7 +225,7 @@ def _tokens(item, refuse):
 # and numeric comparisons. Only exact template alternatives may contain
 # bare pipes. Parentheses in explanatory text are ordinary punctuation.
 _TEXT_ATOM = re.compile(
-    r'(?P<comparison>(?<=\d[ \t])[<>]=?(?=[ \t]\d))|<run-root>/|'
+    r'(?P<comparison>(?<!\S)[+-]?[0-9]+(?:\.[0-9]+)?[ \t]+[<>]=?[ \t]+[+-]?[0-9]+(?:\.[0-9]+)?(?!\S))|<run-root>/|'
     r'"[^"$]*"|\'[^\']*\'|[^\s<>&|$\'"]+|[ \t]+|\$(?!\()|[\'"]')
 def _metadata(tail, refuse, receiving):
     fields = {}
@@ -267,11 +267,138 @@ def _metadata(tail, refuse, receiving):
         fields[key] = value
     return fields
 
+# Options before the executable or action. Preserve case in option names.
+options = {
+    "env": ("-i --ignore-environment -0 --null", "-u --unset -C --chdir"),
+    "time": ("-p -a -v --verbose --append --portability", "-f --format -o --output"),
+    "command": ("-p", ""),
+    "sudo": ("-n -E -H -S -k -b --non-interactive --preserve-env", "-g --group -u --user -h --host -C -D --chdir -p --prompt"),
+    "git": ("-p -P --paginate --no-pager --bare --no-optional-locks --no-replace-objects", "-C -c --git-dir --work-tree --namespace --config-env"),
+    "docker": ("-D --debug --tls --tlsverify", "--context -c --config -H --host -l --log-level"),
+    "kubectl": ("--insecure-skip-tls-verify", "-n --namespace --context --cluster --kubeconfig --user --server -s --as --as-group --request-timeout"),
+    "gh": ("", "-R --repo --hostname"),
+    "terraform": ("", "-chdir"),
+    "npm": ("-s --silent -g --global --workspaces", "--prefix --workspace -w --registry --userconfig"),
+    "pnpm": ("-r --recursive -s --silent", "-C --dir --filter --registry"),
+    "yarn": ("--silent --offline", "--cwd --registry"),
+    "cargo": ("-q --quiet -v --verbose --locked --frozen --offline", "--config --color"),
+    "poetry": ("-q --quiet -v --verbose --no-interaction", "-C --directory -P --project"),
+    "twine": ("", ""),
+}
+
+# These build drivers accept multiple targets. Options with arguments
+# must not hide a later goal or promote a directory to a goal.
+build = {
+    "make": ("-s --silent -k --keep-going -n --dry-run -j --jobs", "-C --directory -f --file"),
+    "mvn": ("-B --batch-mode -q --quiet -o --offline -U", "-f --file -P -D -pl -s"),
+    "gradle": ("--no-daemon --offline -q --quiet", "-p --project-dir -P -D"),
+}
+options.update(build)
+actions = {"publish", "deploy", "release"}
+
+def unresolved(selector):
+    return selector is None or bool(selector and (selector.unstable or variable in selector))
+
+def verb(tool, words, build_state=None, invocation=None):
+    flags, values = (s.split() for s in options[tool])
+    while words and words[-1].startswith("-") and (
+            build_state is None or build_state["options"]):
+        opt = words.pop()
+        if opt.unstable:
+            return None
+        if opt == "--":
+            if build_state is not None:
+                build_state["options"] = False
+            break
+        if opt in flags:
+            continue
+        if tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
+            continue
+        if opt in values and words:
+            if words.pop().unstable:
+                return None
+        elif not any(opt.startswith(k + "=") or
+                     (len(k) == 2 and opt.startswith(k) and opt[2:].replace(variable, ""))
+                     for k in values):
+            return None
+    if tool in ("env", "sudo", "time"):
+        while words and ((words[-1].assignment if tool == "time" else re.match(r"[A-Za-z_]\w*\+?=", words[-1])) or
+                         (tool == "time" and words[-1].raw == "!")):
+            if tool != "time" and words[-1].unstable:
+                return None
+            prefix = words.pop()
+            if tool == "time" and prefix.raw == "!":
+                invocation.negated = True
+    return words.pop() if words else ""
+
+class Invocation:
+    # A command position is a role, independent of spelling, quoting or
+    # display. Bind each operand exactly once before selecting the tool.
+    def __init__(self, parts):
+        self.parts = parts
+        self.redirects, argv = [], []
+        self.negated = False
+        self.tool, self.executable, self.args = None, None, ()
+        pending = None
+        for t in parts:
+            if t.substitution:
+                return
+            if pending is not None:
+                if t.kind != "word":
+                    return
+                self.redirects.append((pending, t))
+                pending = None
+            elif t.kind == "io":
+                if "<<" in t:
+                    return
+                pending = t
+            elif t.kind == "word":
+                argv.append(t)
+            else:
+                return
+        if pending is not None:
+            return
+        argv.reverse()
+        while argv and (argv[-1].assignment or argv[-1].raw in ("!", "{", "}")):
+            self.negated |= argv.pop().raw == "!"
+        if not argv:
+            self.tool = ""
+            return
+        exe = argv.pop()
+        while exe and not unresolved(exe):
+            tool = re.sub(r"\.exe$", "", exe.replace("\\", "/").rsplit("/", 1)[-1].lower())
+            if tool not in ("env", "sudo", "time", "command"):
+                self.tool, self.executable, self.args = tool, exe, tuple(reversed(argv))
+                return
+            exe = verb(tool, argv, invocation=self)
+
+    def stream_bindings(self, pipe, fail):
+        # Start with the pipeline connection, then apply redirects in
+        # lexical order. Duplication snapshots a destination, not an alias.
+        fd = {"1": "pipe" if pipe else "stdout", "2": "stderr"}
+        for t, operand in self.redirects:
+            if re.fullmatch(r"(?:[0-9]+|\{[a-zA-Z_]\w*\})?<", t):
+                fd[t[:-1].lstrip("0") or "0"] = "input"
+            elif t in (">", "1>"):
+                fd["1"] = "capture"
+            elif t == "&>":
+                fd["1"] = fd["2"] = "capture"
+            elif t == "2>&" and operand.raw == "1":
+                fd["2"] = fd["1"]
+            else:
+                fail("full capture requires direct redirection or the first tee without competing redirections")
+        return fd["1"], fd["2"]
+
+
 class Declaration:
     def __init__(self, item, refuse, receiving=False):
         self.source = item
         parts, stop, tail = _tokens(item, refuse)
         self.command, self.parts = item[:stop], tuple(parts)
+        starts = [-1]+[i for i, part in enumerate(parts) if part.kind == "stop"]+[len(parts)]
+        self.stages = tuple(Invocation(self.parts[left+1:right])
+                            for left, right in zip(starts, starts[1:]) if left+1 < right)
+        self.at = {stage.parts[0].start: stage for stage in self.stages}
         if not parts:
             refuse("mandatory declaration needs a command")
         self.fields = _metadata(item[tail:], refuse, receiving)
@@ -296,29 +423,6 @@ class Declaration:
         # A historical unresolved variable never establishes a file read.
         return bool(re.fullmatch(r"\$(?:[A-Za-z_]\w*|\{[A-Za-z_]\w*\})/[\w./+-]+", self.capture))
 
-    def stages(self):
-        words, target = [], False
-        for part in self.parts:
-            if part.kind == "word":
-                if part.substitution:
-                    yield None
-                    return
-                if not target:
-                    words.append(part)
-                target = False
-            elif target:
-                yield None
-                return
-            elif part.kind == "io":
-                if "<<" in part:
-                    yield None
-                    return
-                target = True
-            else:
-                yield words
-                words = []
-        yield None if target else words
-
     def whole(self, refuse, legacy=False):
         def fail(reason):
             refuse(reason + ": " + self.source)
@@ -334,42 +438,24 @@ class Declaration:
             return fixed(t) and t == self.capture
         def expansion(t, value):
             return t.raw in (value, '"' + value + '"')
-        def producer(seq):
-            words = []
-            i = 0
-            while i < len(seq):
-                t = seq[i]
-                i += 1
-                if t.kind == "io" and re.fullmatch(r"(?:[0-9]+|\{[a-zA-Z_]\w*\})?<", t):
-                    if i == len(seq) or seq[i].kind != "word":
-                        fail("full capture requires a verification producer with an input operand")
-                    i += 1
-                elif t.kind == "word":
-                    words.append(t)
-                elif t.kind == "stop" and t in ("(", ")"):
-                    fail("full capture requires a verification producer outside compound syntax")
-                else:
-                    fail("full capture requires direct redirection or the first tee without competing redirections")
-            j = 0
-            while j < len(words):
-                if words[j].assignment:
-                    j += 1
-                elif words[j].raw == "time":
-                    j += 1
-                    for flag in ("-p", "--"):
-                        if j < len(words) and words[j].raw == flag:
-                            j += 1
-                else:
-                    break
-            if j < len(words) and words[j].raw == "!":
-                fail("negation inverts the producer exit authority")
-            if j == len(words) or not fixed(words[j]) or not words[j] or words[j].raw in (
-                    "{", "}", "if", "then", "else", "while", "until", "for", "case", "function", "[[", "coproc"):
+        def producer(first, cut, pipe):
+            if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
-            if words[j].raw == "set" and any(t == "pipefail" for t in words[j+1:]):
-                fail("full capture requires a verification producer after setup")
-            if words[j].rsplit("/", 1)[-1].lower() in ("tail", "head", "select-object"):
+            stage = self.at[first.start]
+            if stage.negated:
+                fail("negation inverts the producer exit authority")
+            if (not stage.tool or stage.executable.start >= cut or
+                    stage.executable.raw in ("if", "then", "else", "while", "until", "for", "case", "function", "[[", "coproc")
+                    or stage.tool == "set" and "pipefail" in stage.args):
+                fail("full capture requires a verification producer")
+            if stage.tool in ("tail", "head", "select-object"):
                 fail("mandatory command captures only a tail/head window instead of whole output")
+            destination = "pipe" if pipe else "capture"
+            if stage.stream_bindings(pipe, fail) != (destination, destination):
+                fail(streams)
+            for redirect, operand in stage.redirects:
+                if redirect.start < cut and not redirect.endswith("<"):
+                    fail("full capture requires direct redirection or the first tee without competing redirections")
 
         p = self.parts
         if any(t.raw == "*" and op(n, ">") and t.end == n.start for t, n in zip(p, p[1:])):
@@ -404,7 +490,10 @@ class Declaration:
             k = pipes[0]
             stages = [p[a+1:b] for a, b in zip(pipes, pipes[1:]+[len(p)])]
             recorder = stages[0]
-            if not recorder or recorder[0].raw != "tee":
+            recording = self.at.get(recorder[0].start) if recorder else None
+            if (not recording or recording.tool != "tee" or
+                    recording.executable.rsplit("/", 1)[-1] != "tee" or
+                    recording.executable is not recorder[0]):
                 if any(s and s[0].lower() in ("head", "tail", "select-object") for s in stages):
                     fail("whole capture must write the declared file before the truncating stage")
                 fail(missing)
@@ -412,10 +501,14 @@ class Declaration:
                 fail(missing)
             if k < 2 or not joined(p[k-2:k]):
                 fail(streams)
-            if any(not stage or not fixed(stage[0]) or not stage[0] or stage[0].assignment or stage[0] == "tee"
-                   or any(t.kind != "word" for t in stage) for stage in stages[1:]):
-                fail("full capture requires simple downstream display stages")
-            producer(p[:k-2])
+            for display in stages[1:]:
+                stage = self.at.get(display[0].start) if display else None
+                if (not stage or not stage.tool or stage.negated or stage.redirects
+                        or any(t.kind != "word" for t in display)
+                        or stage.tool in ("tee", "exec", "eval", "xargs", "nohup", "timeout", "builtin",
+                                          "sh", "bash", "dash", "zsh", "ksh", "cmd", "pwsh", "powershell")):
+                    fail("full capture requires simple downstream display stages")
+            producer(p[0], p[k-2].start, True)
         else:
             for i, t in enumerate(p[:-1]):
                 if t.kind == "io" and t in (">", "1>", "&>") and saves(p[i+1]):
@@ -424,8 +517,8 @@ class Declaration:
                         if not joined(p[end:]):
                             fail(streams)
                         end += 2
-                    producer(p[:i])
-                    if any(t.kind != "word" for t in p[end:]):
+                    producer(p[0], t.start, False)
+                    if any(t.kind == "stop" or t.kind == "io" and not t.endswith("<") for t in p[end:]):
                         fail("full capture requires direct redirection or the first tee without competing redirections")
                     return
             fail(missing)
@@ -442,7 +535,7 @@ def mandatory_commands(lines):
                 yield current
             current = None
             active = bool(heading and re.match(r"^##\s+Mandatory commands\b", text, re.I))
-        elif active and text.startswith("-"):
+        elif active and re.match(r"^-[ \t]+", text):
             if current is not None:
                 yield current
             current = text[1:].strip()
@@ -811,84 +904,11 @@ def check_commands():
     # This is a declaration check. Never evaluate any part of the command.
     # Keep lexical adjacency (an IO number must touch its redirect) and
     # distinguish quoted data from control operators before removing quotes.
-    # Options before the executable or action. Preserve case in option names.
-    options = {
-        "env": ("-i --ignore-environment -0 --null", "-u --unset -C --chdir"),
-        "time": ("-p -a -v --verbose --append --portability", "-f --format -o --output"),
-        "command": ("-p", ""),
-        "sudo": ("-n -E -H -S -k -b --non-interactive --preserve-env", "-g --group -u --user -h --host -C -D --chdir -p --prompt"),
-        "git": ("-p -P --paginate --no-pager --bare --no-optional-locks --no-replace-objects", "-C -c --git-dir --work-tree --namespace --config-env"),
-        "docker": ("-D --debug --tls --tlsverify", "--context -c --config -H --host -l --log-level"),
-        "kubectl": ("--insecure-skip-tls-verify", "-n --namespace --context --cluster --kubeconfig --user --server -s --as --as-group --request-timeout"),
-        "gh": ("", "-R --repo --hostname"),
-        "terraform": ("", "-chdir"),
-        "npm": ("-s --silent -g --global --workspaces", "--prefix --workspace -w --registry --userconfig"),
-        "pnpm": ("-r --recursive -s --silent", "-C --dir --filter --registry"),
-        "yarn": ("--silent --offline", "--cwd --registry"),
-        "cargo": ("-q --quiet -v --verbose --locked --frozen --offline", "--config --color"),
-        "poetry": ("-q --quiet -v --verbose --no-interaction", "-C --directory -P --project"),
-        "twine": ("", ""),
-    }
-
-    # These build drivers accept multiple targets. Options with arguments
-    # must not hide a later goal or promote a directory to a goal.
-    build = {
-        "make": ("-s --silent -k --keep-going -n --dry-run -j --jobs", "-C --directory -f --file"),
-        "mvn": ("-B --batch-mode -q --quiet -o --offline -U", "-f --file -P -D -pl -s"),
-        "gradle": ("--no-daemon --offline -q --quiet", "-p --project-dir -P -D"),
-    }
-    options.update(build)
-    actions = {"publish", "deploy", "release"}
-
-    def unresolved(selector):
-        return selector is None or bool(selector and (selector.unstable or variable in selector))
-
-    def verb(tool, words, build_state=None):
-        flags, values = (s.split() for s in options[tool])
-        while words and words[-1].startswith("-") and (
-                build_state is None or build_state["options"]):
-            opt = words.pop()
-            if opt.unstable:
-                return None
-            if opt == "--":
-                if build_state is not None:
-                    build_state["options"] = False
-                break
-            if opt in flags:
-                continue
-            if tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
-                continue
-            if opt in values and words:
-                if words.pop().unstable:
-                    return None
-            elif not any(opt.startswith(k + "=") or
-                         (len(k) == 2 and opt.startswith(k) and opt[2:].replace(variable, ""))
-                         for k in values):
-                return None
-        if tool in ("env", "sudo", "time"):
-            while words and ((words[-1].assignment if tool == "time" else re.match(r"[A-Za-z_]\w*\+?=", words[-1])) or
-                             (tool == "time" and words[-1].raw == "!")):
-                if tool != "time" and words[-1].unstable:
-                    return None
-                words.pop()
-        return words.pop() if words else ""
-
-    def classify(words):
-        words.reverse()
-        while words and (words[-1].raw in ("!", "{", "}") or words[-1].assignment):
-            words.pop()
-        if not words:
-            return False
-        executable = words.pop()
-        while True:
-            if not executable or unresolved(executable):
-                return True
-            tool = re.sub(r"\.exe$", "", os.path.basename(executable).lower())
-            if tool not in ("env", "command", "time", "sudo"):
-                break
-            executable = verb(tool, words)
-            if executable == "":
-                return bool(words)
+    def classify(stage):
+        if stage.tool is None:
+            return True
+        tool = stage.tool
+        words = list(reversed(stage.args))
         if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):
             # A named script remains supported. Inline or stdin code is opaque.
             while words and words[-1] in ("-e", "-u", "-x", "-eu", "--noprofile", "--norc"):
@@ -935,7 +955,7 @@ def check_commands():
     for item in mandatory_commands(lines):
         row = Declaration(item, die)
         command, fields = row.command, row.fields
-        if local and any(stage is None or classify(stage) for stage in row.stages()):
+        if local and any(classify(stage) for stage in row.stages):
             die(f"{change_class} cannot authorize external mutation commands")
         if not command or PLACEHOLDER.search(command):
             continue

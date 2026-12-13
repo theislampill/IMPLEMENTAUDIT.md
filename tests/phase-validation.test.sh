@@ -1027,6 +1027,45 @@ for cls in ('reversible-local', 'irreversible-external'):
             reasons[key] = (quote if index >= 3 else
                             'full capture requires direct redirection' if covered else
                             'command metadata hidden by comment')
+# Roles should survive presentation, path qualification, folding and
+# alternative descriptor spellings. The labels do not call the lexer.
+for cls in ('reversible-local', 'irreversible-external'):
+    rows = []
+    direct = ' > evidence/build.log 2>&1'
+    pipe = ' 2>&1 | tee evidence/build.log'
+    for wrap in ('', '\x60'):
+        for action,reason in (('','full capture requires a verification producer'),
+                              (' git status',''),(' git push',external if cls=='reversible-local' else '')):
+            cmd = wrap+'CI=yes'+action+wrap
+            rows.extend([(cmd+direct,full,reason),(cmd+pipe+'; exit ${PIPESTATUS[0]}',full,reason)])
+    for fd in ('', '0','1','01','2','3'):
+        cmd = 'check '+fd+'<input'
+        rows.append((cmd+direct,full,''))
+        reason = stream if fd in ('1','01') else ''
+        rows.extend([('set -o pipefail; '+cmd+pipe,full,reason),
+                     (cmd+pipe+'; exit "${PIPESTATUS[0]}"',full,reason)])
+    rows.extend([('check'+direct+' <input',full,''),
+                 ('check'+direct+' 1<input',full,stream),
+                 ('check'+direct+' 02<input',full,stream),
+                 ('set -o pipefail; check 2>&1 | /usr/bin/tee evidence/build.log',full,'')])
+    for display,reason in (('head -1',''),('/usr/bin/tail -1',''),('env -- cat',''),
+                           ('tee x','full capture requires simple downstream'),
+                           ('/usr/bin/tee -a evidence/build.log','full capture requires simple downstream'),
+                           ('command tee x','full capture requires simple downstream'),
+                           ('env -i /bin/tee x','full capture requires simple downstream')):
+        rows.append(('set -o pipefail; check'+pipe+' | '+display,full,reason))
+    for value,reason in [('3 > 2',''),('rate 3.5 <= 4',''),('build3 > 2.log',boundary),
+                         ('3 > 2log',boundary),('"build3 > 2.log"','')]:
+        rows.append(('check'+direct,full.replace('app;',value+';'),reason))
+    for split in (' ','\n  '):
+        for opt in ('-q','--quiet'):
+            rows.append(('check'+split+opt+direct,full,''))
+    for index,(cmd,tag,reason) in enumerate(rows):
+        key = f'invocation-{cls}-{index}'
+        cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
+                      '- '+cmd+tag,not reason))
+        if reason:
+            reasons[key] = reason
 assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:
