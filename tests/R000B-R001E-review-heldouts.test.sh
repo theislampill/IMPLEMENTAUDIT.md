@@ -250,7 +250,7 @@ if os.name == "nt":
     result = subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     raise SystemExit(1 if result.returncode == 0 else 0)
 try: os.kill(pid, 0)
-except OSError: raise SystemExit(0)
+except ProcessLookupError: raise SystemExit(0)
 os.kill(pid, 9)
 raise SystemExit(1)
 PY

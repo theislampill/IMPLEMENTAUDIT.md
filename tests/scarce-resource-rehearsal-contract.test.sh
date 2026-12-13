@@ -312,7 +312,7 @@ if os.name == "nt":
     raise SystemExit(1 if result.returncode == 0 else 0)
 try:
     os.kill(pid, 0)
-except OSError:
+except ProcessLookupError:
     raise SystemExit(0)
 os.kill(pid, 9)
 raise SystemExit(1)

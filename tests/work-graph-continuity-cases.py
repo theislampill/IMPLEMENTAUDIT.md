@@ -222,6 +222,22 @@ def exercise_python_startup(case, label, receipt):
         poison.unlink()
 
 
+def recorded_process_running(pid):
+    """Observe one fixture PID; unreadable or malformed state is not absence."""
+    try:
+        raw = Path(f"/proc/{pid}/status").read_text()
+    except (FileNotFoundError, ProcessLookupError):
+        # A process can disappear after open but before the proc read (ESRCH).
+        return False
+    states = [line.split() for line in raw.splitlines() if line.startswith("State:")]
+    if len(states) != 1 or len(states[0]) < 2 or len(states[0][1]) != 1:
+        raise ValueError("fixture process state is unavailable or malformed")
+    state = states[0][1]
+    if not state.isascii() or not state.isalpha():
+        raise ValueError("fixture process state is unavailable or malformed")
+    return state not in ("Z", "X")
+
+
 @unittest.skipUnless(sys.platform.startswith("linux"), "Linux fixture peak/group controls")
 class FixtureConstructionControls(unittest.TestCase):
     def test_parent_peak_is_separate_and_child_excess_still_refuses(self):
@@ -285,18 +301,11 @@ time.sleep(30)
         observed = json.loads(caught.exception.output)
         self.assertIn(b"constructor-ready\n", caught.exception.stderr)
         self.assertNotEqual(observed["group"], os.getpgrp())
-        def running(pid):
-            try:
-                state = next(line for line in Path(f"/proc/{pid}/status").read_text().splitlines()
-                             if line.startswith("State:"))
-            except FileNotFoundError:
-                return False
-            return state.split()[1] not in ("Z", "X")
         try:
             deadline = time.monotonic() + 2
-            while any(running(pid) for pid in observed["pids"]) and time.monotonic() < deadline:
+            while any(recorded_process_running(pid) for pid in observed["pids"]) and time.monotonic() < deadline:
                 time.sleep(0.01)
-            self.assertFalse(any(running(pid) for pid in observed["pids"]),
+            self.assertFalse(any(recorded_process_running(pid) for pid in observed["pids"]),
                              "timed-out constructor left a running descendant")
             save_result("fixture-construction-timeout", dict(
                 scope="DISPOSABLE_FIXTURE_ONLY", running_descendants=0,
