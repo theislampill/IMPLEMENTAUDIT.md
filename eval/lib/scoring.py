@@ -308,7 +308,12 @@ def eval_rule(rule, transcript, summary, *, record_text=None):
 
     text = _text_for(rule, transcript)
     if kind == "contains":
-        m = _search(rule["pattern"], text)
+        pattern = rule["pattern"]
+        # Whole-response assertions cannot earn credit by deleting examples.
+        if (pattern.startswith(r"\A") and pattern.endswith(r"\Z")
+                and rule.get("role", "assistant") == "assistant" and record_text is not None):
+            text = record_text
+        m = _search(pattern, text)
         return (bool(m), m.group(0)[:80] if m else "matches=0")
     if kind == "absent":
         m = _search(rule["pattern"], text)

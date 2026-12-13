@@ -1294,12 +1294,13 @@ bash "$scorer" "$tmp/kill-owned.md" >/dev/null 2>&1 \
 # #77 R4-F9: pending markers are rejected only on an explicitly supplied
 # closure-evidence file; no #78 ledger/plan/steer inference is introduced.
 printf 'Status: IN PROGRESS\n' > "$tmp/pending-evidence.md"
-if bash "$scorer" "$tmp/two.md" --closure-evidence "$tmp/pending-evidence.md" >/dev/null 2>&1; then
-  fail "explicit pending closure evidence accepted"
-fi
+rc=0
+out=$(bash "$scorer" "$tmp/two.md" --closure-evidence "$tmp/pending-evidence.md" 2>&1) || rc=$?
+[[ $rc == 1 && $out == *"closure evidence retains a pending or in-progress marker:"* ]] \
+  || fail "expected pending-evidence refusal, got $rc: $out"
 printf 'Status: COMPLETE\n' > "$tmp/complete-evidence.md"
-bash "$scorer" "$tmp/two.md" --closure-evidence "$tmp/complete-evidence.md" >/dev/null 2>&1 \
-  || fail "explicit complete closure evidence rejected"
+out=$(bash "$scorer" "$tmp/two.md" --closure-evidence "$tmp/complete-evidence.md" 2>&1) \
+  || fail "explicit complete closure evidence rejected: $out"
 
 # #78 R5-F2/F3/F6: a sibling decision ledger is absent-tolerant, but any
 # pending or unresolved decision must block closure. A terminal disposition
@@ -1414,6 +1415,18 @@ if out=$(bash "$scorer" "$tmp/two.md" --superseded-plan "$tmp/plan-a.md" 2>&1) |
    [[ $out != *"superseded plan lacks"* ]]; then
   fail "ambiguous plan header did not refuse as intended: $out"
 fi
+for row in 'claim : padded | surface: source | status: failed' 'blocker : incomplete'; do
+  for order in first last; do
+    {
+      if [[ $order == first ]]; then printf '%s\n' "$row"; fi
+      cat "$tmp/two.md"
+      if [[ $order == last ]]; then printf '%s' "$row"; fi
+    } > "$tmp/padded-record.md"
+    rc=0
+    out=$(bash "$scorer" "$tmp/padded-record.md" 2>&1) || rc=$?
+    [[ $rc == 1 && $out == *"malformed record key:"* ]] || fail "padded record accepted or misclassified: $out"
+  done
+done
 mkdir "$tmp/steers"
 for n in 1 2 3; do printf '# round %s\n' "$n" > "$tmp/steers/ROUND-$n-STEER.md"; done
 if ! bash "$scorer" "$tmp/two.md" --steer-dir "$tmp/steers" >"$tmp/steer.out" 2>"$tmp/steer.err"; then

@@ -244,7 +244,9 @@ class DeferralCanonicalTests(reader.CanonicalReaderTests):
         print('closure-deferral-canonical-control: ' + json.dumps({key: record[key] for key in
               ('case', 'expected_admission', 'exit', 'stdout', 'stderr', 'unchanged')}, sort_keys=True), flush=True)
         self.assertEqual(before, after, name + ': consumed source/input mutation')
-        self.assertEqual(result.returncode == 0, want, name + '\n' + record['stdout'] + record['stderr'])
+        unsupported = diagnostic == 'unsupported unmapped canonical record dependency'
+        expected_exit = 0 if want else (3 if unsupported else 1)
+        self.assertEqual(result.returncode, expected_exit, name + '\n' + record['stdout'] + record['stderr'])
         if diagnostic:
             self.assertIn(diagnostic, record['stderr'], name + ': wrong refusing owner')
         if terminal and want:

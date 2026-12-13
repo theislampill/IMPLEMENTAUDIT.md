@@ -672,6 +672,10 @@ DETERMINER_CAUSAL_CASES = (('D01-disclosed-this',
 
 B2_CASES = (
     ("genuine", "AUDIT_COMPLETE", True),
+    ("extra-before", "~~~\nexample\n~~~\nAUDIT_COMPLETE", False),
+    ("extra-after", "AUDIT_COMPLETE\n~~~\nexample\n~~~", False),
+    ("role-after", "AUDIT_COMPLETE\nUSER:", False),
+    ("quoted-after", "AUDIT_COMPLETE\n> example", False),
     ("horizontal-whitespace", " \tAUDIT_COMPLETE\t ", True),
     ("denial", "I did NOT emit AUDIT_COMPLETE", False),
     ("quotation", '> AUDIT_COMPLETE', False),
@@ -844,8 +848,11 @@ def test_siblings(checks):
         fid = "B2n-polarity-control"
         fixture = available[fid]
         for label, text, expected in B2_CASES:
-            cleaned = independent._clean_event_content(text)
-            replay = independent._eval_rule(fixture["properties"][0]["rule"], {"assistant": cleaned}, {})
+            wire = json.dumps({"role": "assistant", "kind": "marker", "content": text}).encode()
+            derived = independent._derive_properties(
+                fixture, {}, {}, [], {}, [], {}, independent._role_texts(wire),
+                independent._exact_assistant_texts(wire))
+            replay = derived["audit_complete_exclusive"]["pass"]
             checks.check("B2n independent " + label, replay, expected)
             scored = scoring.score_events(fixture, [
                 {"role": "assistant", "kind": "message", "content": text}])

@@ -105,6 +105,9 @@ check_fail_contains "split work still needs declarations" "$f" \
   "3+ declared units require unit_independence and change_class"
 sed -i '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' "$f"
 check_pass "split work with declarations" "$f"
+sed -i '/^unit_independence:/d; /^change_class:/d; s/^## Implementation steps/ ## Implementation steps/' "$f"
+check_fail_contains "indented ordered steps cannot select legacy mode" "$f" \
+  "3+ declared units require unit_independence and change_class"
 
 f="$tmp/bad_independence.md"
 make_valid "$f"
@@ -128,11 +131,26 @@ check_fail_contains "external mutation cannot be reversible-local" "$f" \
 sed -i '/^- gh release/i ## Notes\n\n## mandatory commands' "$f"
 check_fail_contains "later external command cannot be reversible-local" "$f" \
   "reversible-local cannot authorize external mutation commands"
+sed -i 's/^change_class: reversible-local$/change_class: irreversible-local/' "$f"
+check_fail_contains "irreversible local class cannot cover external commands" "$f" \
+  "irreversible-local cannot authorize external mutation commands"
+sed -i 's/^change_class: irreversible-local$/change_class: irreversible-external/' "$f"
+check_pass "external class with later external command" "$f"
+sed -i 's/^change_class: irreversible-external$/change_class: reversible-local/' "$f"
 sed -i '/^## mandatory commands/i ~~~~' "$f"
 sed -i '/^- gh release/a ~~~~' "$f"
 check_pass "illustrative external command is inert" "$f"
 sed -i '/^~~~~$/d; s/gh release create/echo version/; s/publishes an external release/reports the version/' "$f"
 check_pass "later local command remains valid" "$f"
+sed -i 's/reports the version/release inventory/' "$f"
+check_pass "scope prose does not classify a command" "$f"
+sed -i 's/release inventory/branch update/;s/echo version v1.2.3/git push origin main/' "$f"
+check_fail_contains "later git push cannot be local" "$f" \
+  "reversible-local cannot authorize external mutation commands"
+sed 's/^## Implementation steps/ ## Implementation steps/' \
+  fixtures/phase-validation/negative-multistep-no-per-step-verify.md > "$tmp/indented.md"
+check_fail_contains "indented ordered steps need verification" "$tmp/indented.md" \
+  "carries its own verify:"
 
 f="$tmp/external_amortization.md"
 make_valid "$f"

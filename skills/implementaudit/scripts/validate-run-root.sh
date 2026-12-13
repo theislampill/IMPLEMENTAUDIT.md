@@ -42,7 +42,7 @@ def live_lines(text):
 def record_rows(lines,title="## Current phase",padding=" \t\x60"):
     active=False
     for line in lines:
-        if line.startswith("## "):
+        if line.startswith(("## ", "##\t")):
             active=line[3:].strip().casefold()==title[3:].casefold()
         elif active and line.lstrip().startswith("|"):
             yield [cell.strip(padding) for cell in line.strip().split("|")[1:-1]]
@@ -101,7 +101,7 @@ def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=
     for line in text.splitlines():
         if decision_columns:line=line.lstrip()
         if not line.startswith('|'):
-            if line.startswith('## ') or not header or not decision:
+            if line.startswith(('## ', '##\t')) or not header or not decision:
                 header=None
             continue
         cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
@@ -328,7 +328,7 @@ def run(command,allowed=(0,)):
 
 def fields(text,section=None):
     if section:
-        blocks=re.findall(r'(?ms)^## '+re.escape(section)+r'\s*\n(.*?)(?=^## |\Z)',text)
+        blocks=re.findall(r'(?ms)^##[ \t]+'+re.escape(section)+r'[ \t]*\n(.*?)(?=^##[ \t]|\Z)',text)
         if len(blocks)!=1: refuse('expected one '+section+' section')
         text=blocks[0]
     result={}
@@ -358,7 +358,7 @@ def needed(mapping,key):
 
 def current_andon_rows(state):
     sections=[body for title,_,body in
-              (part.partition('\n') for part in re.split(r'(?m)^## ',state)[1:])
+              (part.partition('\n') for part in re.split(r'(?m)^##[ \t]+',state)[1:])
               if title.strip().lower()=='andon log']
     if len(sections)!=1:refuse('expected one current Andon log')
     # Match normal readiness: keep pipe rows across blank and prose lines.
@@ -538,7 +538,7 @@ try:
                         for key in ('authority_file','evidence_file'):
                             if not isinstance(assignment.get(key),str):refuse('missing mutation disposition dependency')
                             contained(assignment[key])
-            inventory_sections=re.findall(r'(?ms)^(?:## Final closure checker inputs|Final closure checker inputs:)\s*\n(.*?)(?=^## |\Z)',state)
+            inventory_sections=re.findall(r'(?ms)^(?:##[ \t]+Final closure checker inputs|Final closure checker inputs:)[ \t]*\n(.*?)(?=^##[ \t]|\Z)',state)
             if len(inventory_sections)!=1:refuse('expected one Final closure checker inputs inventory')
             inventory_fields=fields(inventory_sections[0])
             for key,provided in (('Superseded plans',plans),('Cycle-accounted plans',cycles)):
@@ -591,7 +591,7 @@ try:
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
-                if re.search(r'(?m)^## '+section+r'\s*$',state) and fields(state,section).get('Status') not in allowed:refuse('nonterminal '+section)
+                if re.search(r'(?m)^##[ \t]+'+section+r'\s*$',state) and fields(state,section).get('Status') not in allowed:refuse('nonterminal '+section)
             if any(row['outcome']!='resolved' for row in current_andon_rows(state)):
                 refuse('unresolved current Andon outcome prevents terminal closure')
             for row in table_rows(state, decision_columns=(('Finding','Status'),('Consequential',),('Disposition',))):
@@ -1103,7 +1103,7 @@ check_recurrence_decision() {
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
-    /^## / {in_andon=tolower(trim(substr($0,4)))=="andon log";new_format=0;next}
+    /^##[ \t]/ {in_andon=tolower(trim(substr($0,4)))=="andon log";new_format=0;next}
     in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
@@ -1245,7 +1245,7 @@ check_background_chains() {
     fi
     polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^## /{log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/} log_section && NF>=9 && /^[ \t]*\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
+       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^##[ \t]/{log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/} log_section && NF>=9 && /^[ \t]*\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
       err "background/$id poll_budget exceeded without matching hung-command Andon"
     fi
     if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
@@ -1272,7 +1272,7 @@ if roadmap.is_file():
         n=row.get("#",row.get("Phase",""))
         if n.isdigit() and not (root/"phases"/("phase-"+n+".md")).is_file():
             raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
-        if n.isdigit() and n in fallback:raise ValueError("duplicate declared phase "+n)
+        if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
         fallback[n]=family(row.get("Status","").lower())
 if sys.argv[3]!="full":sys.exit(0)
 captures=set()
@@ -2080,9 +2080,9 @@ if [ -f "$state" ]; then
       }
     }
     /^Current epoch: / {epoch=substr($0,16);epochs++}
-    /^## / {
-      active=tolower($0)~/^## context epochs and instruction applicability/
-      residual=tolower($0)~/^## occurrence resolution and residuals/
+    /^##[ \t]/ {
+      active=tolower($0)~/^##[ \t]+context epochs and instruction applicability/
+      residual=tolower($0)~/^##[ \t]+occurrence resolution and residuals/
       if (active) required=1
       if (residual) check_resolution=1
       next
@@ -2151,7 +2151,7 @@ def read_regular(path):
         refuse("unreadable record: " + str(exc))
 
 lines = list(read_regular(state))
-if lines.count('## Current phase') != 1:
+if sum(bool(re.fullmatch(r'##[ \t]+Current phase[ \t]*',line,re.I)) for line in lines) != 1:
     refuse("exactly one Current phase section is required")
 fields = {}
 for cells in record_rows(lines):

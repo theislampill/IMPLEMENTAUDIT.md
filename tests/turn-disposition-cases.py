@@ -112,6 +112,8 @@ def main():
             output = completed.stdout + completed.stderr
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
             passed &= expected_exit is None or completed.returncode == expected_exit
+            if name == 'terminal-duplicate':
+                passed &= 'no disposition' in completed.stderr and not completed.stdout.strip()
             if expected and completed.returncode == 0:
                 try:
                     result = json.loads(completed.stdout.splitlines()[-1])
@@ -178,6 +180,42 @@ def main():
                 replace(path, header, (extra if live else illustrate(extra)) + header)
             case('r37-second-criteria-' + str(live), 'TERMINAL_CLOSURE', not live, criteria,
                  contains='duplicate acceptance criteria' if live else '', expected_exit=int(live))
+
+        def move_next_action(root, record):
+            state = root / 'STATE.md'
+            lines = state.read_text().splitlines()
+            action, = [line for line in lines if line.startswith('| Next action |')]
+            lines.remove(action)
+            start = lines.index('## Andon log')
+            lines[start:start] = ['##\tNotes', action, '']
+            state.write_text('\n'.join(lines) + '\n')
+        for role in ('NONTERMINAL_YIELD', 'AUDITED_HANDOFF'):
+            case('r37-tab-notes-' + role, role, False, move_next_action,
+                 contains='missing concrete Next action', expected_exit=1)
+        case('r37-blank-sender', 'AUDITED_HANDOFF', False,
+             lambda r,p: replace(p, sender, 'sender_run_id: \t'),
+             contains='missing required identity field: sender_run_id', expected_exit=1)
+
+        for form in ('live', 'example', 'missing'):
+            def deliverable(root, record):
+                path = root / 'ROADMAP.md'
+                section = '## Deliverables\n- \x60declared.txt\x60\n'
+                if form == 'live':
+                    (root/'declared.txt').write_text('completed work')
+                if form == 'example':
+                    section = illustrate(section)
+                path.write_text(path.read_text() + '\n' + section)
+            case('r37-deliverable-' + form, 'TERMINAL_CLOSURE', form != 'missing', deliverable,
+                 contains='declared.txt' if form == 'missing' else '', expected_exit=int(form == 'missing'))
+
+        for kind, row in [('claim', 'claim : C2 | surface: source | status: failed'),
+                          ('blocker', 'blocker : incomplete')]:
+            for hidden in (False, True):
+                def append_row(root, record):
+                    tail = illustrate(row) if hidden else row
+                    record.write_text(record.read_text() + tail)
+                case(f'r37-padded-{kind}-{hidden}', 'TERMINAL_CLOSURE', hidden, append_row,
+                     contains='' if hidden else 'malformed record key', expected_exit=int(not hidden))
 
         def andon(root, packet):
             state = root / 'STATE.md'
@@ -270,6 +308,12 @@ def main():
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','resolved')]))
         case('r37-closure-andon-resolved-history', 'TERMINAL_CLOSURE', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)'),('o17','evidence-mismatch','resolved')]))
+        def misplaced_resolution(root, record):
+            andon_rows(root, record, [('o17','evidence-mismatch','open (rerun pending)'),
+                                      ('o17','evidence-mismatch','resolved')])
+            replace(root/'STATE.md', '| 2 | o17', '##\tNotes\n| 2 | o17')
+        case('r37-andon-in-notes', 'TERMINAL_CLOSURE', False, misplaced_resolution,
+             contains='unresolved current Andon', expected_exit=1)
         case('r37-closure-andon-unrelated-resolution', 'TERMINAL_CLOSURE', False,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)'),('o18','evidence-mismatch','resolved')]), contains='Andon')
         case('r37-closure-andon-cross-class-resolution', 'TERMINAL_CLOSURE', False,
@@ -377,6 +421,12 @@ def main():
         case('andon-no-count-cap', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p), replace(p, 'Handoff trigger: external-dependency', 'Handoff trigger: retry-cap')) and None)
         case('applicable-plan-positive', 'TERMINAL_CLOSURE', True, plans)
+        def empty_reason(root, record):
+            args = plans(root, record)
+            replace(Path(args[1]), 'accepted refinement', '  \t')
+            return args
+        case('r37-empty-reason', 'TERMINAL_CLOSURE', False, empty_reason,
+             contains='superseded plan lacks', expected_exit=1)
         for live in (False, True):
             def plan_example(root, record):
                 args = plans(root, record)
@@ -468,7 +518,7 @@ def main():
                 if mode=='outside':text='Owner decision: unrelated item\n'+text
                 else:text+='\nOwner decision: '+('{{OWNER_DECISION}}' if mode=='empty' else 'defer reviewed item')+'\n'
                 path.write_text(text)
-        for name,reason in [('duplicate','duplicate terminal phase'),('identity','phase identity differs'),
+        for name,reason in [('duplicate','duplicate declared phase 1'),('identity','phase identity differs'),
                             ('failed','unverified required criterion'),('unfilled','unverified required criterion'),
                             ('verified',''),('outside','deferred phase lacks owner decision'),
                             ('empty','deferred phase lacks owner decision'),('template','')]:

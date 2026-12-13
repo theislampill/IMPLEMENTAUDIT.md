@@ -234,7 +234,6 @@ SHARED_FIELD_NAMES = {
 
 
 lines = text.splitlines()
-new_format = bool(re.search(r"(?mi)^##\s+Implementation steps", text))
 PLACEHOLDERS = r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|"
 
 def sections(name, continuation=True, free=False):
@@ -267,6 +266,8 @@ def section_items(name, continuation=True, free=False):
                 items[-1] += " " + value
     return [item for item in items if item] if free else items
 
+new_format = any(sections("Implementation steps", free=True))
+
 def check_units():
     independence = field("unit_independence")
     change_class = field("change_class")
@@ -297,12 +298,6 @@ def check_units():
                    "irreversible-local irreversible-external unknown".split())
     if change_class not in approved:
         die("invalid change_class")
-
-    external_command = re.compile(
-        r"(?i)\b(publish|release|deploy|docker\s+push|kubectl\s+apply|terraform\s+apply)\b")
-    if change_class in {"reversible-local", "reversible-local-multi"} \
-            and any(external_command.search("\n".join(bank)) for bank in sections("Mandatory commands")):
-        die("reversible-local cannot authorize external mutation commands")
 
     if change_class in {"irreversible-external", "unknown"} and re.search(
             r"(?i)\b(per\s+batch|one\s+review\s+per\s+batch|amortiz\w*)\b", text):
@@ -382,10 +377,16 @@ def check_commands():
         return item, {}
 
 
+    change_class = field("change_class")
+    local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
+    external = re.compile(
+        r"(?i)\b(publish|release|deploy|(?:git|docker)\s+push|kubectl\s+apply|terraform\s+apply)\b")
     covered = []
     tagged = []
     for item in items:
         command, fields = command_row(item)
+        if local and external.search(command):
+            die(f"{change_class} cannot authorize external mutation commands")
         if "property" in fields or "coverage" in fields:
             if not usable(fields.get("expected")):
                 die("tagged mandatory command needs expected success shape: " + item)

@@ -208,7 +208,9 @@ class MutationCanonicalTests(reader.CanonicalReaderTests):
         self.assertEqual(after['target']['identity'], self.target_before, name + ': target identity changed')
         self.assertEqual(target_before_bytes, target_after_bytes, name + ': target bytes changed')
         self.assertEqual(before, after, name + ': consumed source/input mutation')
-        self.assertEqual(result.returncode == 0, want, name + '\n' + record['stdout'] + record['stderr'])
+        unsupported = diagnostic == 'unsupported unmapped canonical record dependency'
+        expected_exit = 0 if want else (3 if unsupported else 1)
+        self.assertEqual(result.returncode, expected_exit, name + '\n' + record['stdout'] + record['stderr'])
         if diagnostic:
             self.assertIn(diagnostic, record['stderr'], name + ': wrong refusing owner')
         if terminal and want:

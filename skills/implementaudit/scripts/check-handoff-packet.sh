@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Receiving-side handoff packet inspection (#15). Read-only. Verifies a
-# packet's mechanically recomputable Class-1 claims against live state and
-# enforces the three-class reconciliation contract.
-#
+# Read-only handoff verification (#15).
 #   check-handoff-packet.sh <packet-file> [--repo-root <dir>]
 #     [--receiver-requires-reproduction]
 #
-# Flat key: value fields, grouped by receiver requirement. Class-3
-# owner_acceptance is verbatim. claimed_clean and has_state_claims are yes/no.
+# Flat key: value fields. Both claimed_clean and has_state_claims are yes/no.
 identity=(packet_id packet_version packet_content_hash sender_run_id)
 required=(implementation_identity_present frozen_denominator_present
           acceptance_oracle_present reproduction_inputs_present
@@ -24,11 +20,8 @@ for k in "${identity[@]}" "${required[@]}" "${references[@]}" "${optional[@]}" \
   recognized[$k]=1
 done
 
-# Exit 0 = accept/proceed (with a one-line verification note or a
-# "nothing mechanical to verify" note). Exit 1 = contradicted or unverifiable Class-1
-# claim: a named abnormality is emitted and dependent execution BLOCKS.
-# Class-3 owner authorization is always echoed verbatim, never recomputed.
-
+# Exit 0 for confirmed or absent Class-1 claims. Contradicted or
+# unverifiable claims block dependent execution with a named error.
 fail() { printf 'check-handoff-packet: %s\n' "$*" >&2; exit 1; }
 
 unverifiable() {
@@ -101,9 +94,8 @@ while IFS= read -r line; do
   fi
 done <<<"$packet_bytes"
 
-# Packet identity is required.
 for k in "${identity[@]}"; do
-  [ -n "${packet[$k]-}" ] || fail "packet missing required identity field: $k"
+  [[ ${packet[$k]-} == *[![:space:]]* ]] || fail "packet missing required identity field: $k"
 done
 
 # A SHA-256 binds identity and Class-3 text. Report opaque tokens as
@@ -127,8 +119,7 @@ else
   printf 'check-handoff-packet: content hash not verifiable (non-sha256 token) — identity binding rests on the issuer\n'
 fi
 
-# Class 3 (owner/authorization) is preserved verbatim, regardless of any
-# Class-1 mismatch below.
+# Echo Class-3 owner text verbatim even on a Class-1 mismatch.
 owner="${packet[owner_acceptance]-}"
 [ -n "$owner" ] && printf 'check-handoff-packet: Class-3 preserved verbatim: %s\n' "$owner"
 
@@ -335,8 +326,7 @@ claimed_branch="${packet[claimed_branch]-}"
 claimed_tree="${packet[claimed_tree]-}"
 claimed_clean="${packet[claimed_clean]-}"
 has_claims="${packet[has_state_claims]-}"
-# A sender's denial cannot erase a populated Class-1 claim. Only a genuinely
-# empty claim population may skip the existing live comparisons below.
+# A denial cannot suppress populated claims.
 if [ "${has_claims,,}" = "no" ] &&
    [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
@@ -344,7 +334,6 @@ if [ "${has_claims,,}" = "no" ] &&
   exit 0
 fi
 
-# Class 1: recompute continuation-critical state and compare.
 note=""
 
 if [ -n "$claimed_repo" ]; then
@@ -362,9 +351,7 @@ if [ -n "$claimed_branch" ]; then
 fi
 
 if [ -n "$claimed_tree" ]; then
-  # Full-SHA equality only: a prefix (even 39 chars) is never confirmed
-  # tree identity — short tokens are display, not authority (#4; Fable
-  # review of PR #30 found a 4-char prefix was accepted).
+  # PR #30: compare full SHAs, never display prefixes.
   if ! printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$'; then
     note+=" tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
   else

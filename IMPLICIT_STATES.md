@@ -1458,6 +1458,12 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+A new section ends the active log even when a tab follows the heading
+marker. A resolution under Notes cannot discharge an open occurrence.
+The same boundary ends Current phase for yield and handoff. Restore
+the actual row inside its authoritative section and revalidate.
+See validate-run-root.sh and tests/turn-disposition-cases.py.
+
 Use the selected status to decide the verification window. Confirm the ledger reader completed before interpreting an empty result. See tests/run-root-validation.test.sh.
 
 A direct ledger reader failure gives no evidence of an empty occurrence set. Inline code before a table delimiter cannot supply a competing status. See tests/run-root-validation.test.sh.
@@ -1520,6 +1526,13 @@ and tests/turn-disposition-cases.py.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+Determine legacy status from the sections used to receive ordered steps.
+Classify supported external actions in command text separately from
+evidence descriptions. Irreversible local work is still local. An
+external mutation requires reclassification before proceeding. This
+check cannot determine the effect of an arbitrary shell program.
+See tests/phase-validation.test.sh.
 
 Before admitting a phase, `validate-phase.sh` must count units and
 classify external commands across every live Work and Mandatory commands
@@ -2482,6 +2495,13 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+Reject malformed live claim and blocker labels, blank supersession
+reasons and whitespace-only packet identities. Preserve the original
+hash input. For B2n, the live marker and the original response shape
+are separate predicates. Extra examples cannot be removed to earn
+bare-response credit. See tests/closure-surface-contract.test.sh,
+tests/turn-disposition-cases.py and eval/test_acceptance_siblings.py.
 
 The receiving owner must distinguish the physical artifact from its live
 declarations. Preserve original bytes for hashes, operation records and

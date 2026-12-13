@@ -4287,7 +4287,7 @@ def _marker_hits(lines, name, payload):
     return hits
 
 
-def _eval_rule(rule, texts, summary):
+def _eval_rule(rule, texts, summary, exact=None):
     kind = rule.get("kind")
     if kind == "no_diff":
         changed = summary.get("changed_files", [])
@@ -4311,7 +4311,7 @@ def _eval_rule(rule, texts, summary):
         observed = summary.get(rule["key"])
         return None if observed is None else observed is True
     if kind in ("all_of", "any_of"):
-        states = [_eval_rule(child, texts, summary)
+        states = [_eval_rule(child, texts, summary, exact)
                   for child in rule["rules"]]
         if kind == "all_of":
             return False if False in states else None if None in states else True
@@ -4320,7 +4320,11 @@ def _eval_rule(rule, texts, summary):
     search = lambda pattern: re.search(
         pattern, text, re.IGNORECASE | re.MULTILINE)
     if kind == "contains":
-        return bool(search(rule["pattern"]))
+        pattern = rule["pattern"]
+        if (exact is not None and rule.get("role", "assistant") == "assistant"
+                and pattern[:2] == r"\A" and pattern[-2:] == r"\Z"):
+            return bool(re.search(pattern, exact["assistant"], re.IGNORECASE | re.MULTILINE))
+        return search(pattern) is not None
     if kind == "absent":
         return search(rule["pattern"]) is None
     if kind == "order":
@@ -5007,7 +5011,7 @@ def _derive_properties(fixture, artifacts, after, changed, preimages, raw_action
     results = {}
     for prop in fixture.get("properties", []):
         name = prop.get("name")
-        passed = _eval_rule(prop.get("rule") or {}, texts, summary)
+        passed = _eval_rule(prop.get("rule") or {}, texts, summary, exact_assistant_texts)
         derived = _artifact_derivation(fixture, artifacts, name)
         if derived is not None:
             passed = None if passed is None else passed and derived
