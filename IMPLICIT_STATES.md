@@ -1545,6 +1545,15 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+The stateless command iterator clears continuation ownership on every
+section boundary. The phase and DONE readers consume the same logical
+rows but still acquire their inputs independently. Operators in parameter
+data, quoted arguments and escaped text cannot prove output capture.
+Capture checks use the command scanner's original offsets and word-start
+comment decision. Verify both real redirects following literal data and
+the false operator alone under both local and external classes. See
+tests/phase-validation.test.sh and tests/turn-disposition-cases.py.
+
 Command-to-metadata boundaries in `validate-phase.sh` and `validate-run-root.sh`
 (`phase_captures`) share the stateless `split_command_row` projection from
 `scripts/record-syntax.py`. A bounded declarative 4-state command scanner (not
@@ -1554,10 +1563,11 @@ without nested quotes, escapes, `$`, backticks or em-dashes (preserving literal
 `{` inside `${prefix:-{}`), single-word `$(...)` for local-class diagnostic
 parity, and inert index-0 Markdown inline-code spans (e.g., `` `true` ``). Nested-quote
 or nested-substitution `${...}`, compound `$(...)` (including `case` and `[[`),
-shell backtick substitutions, ANSI-C `$'...'`, dangling escapes, escaped
-whitespace directly before a dash boundary, and `#` comments followed by
-quotes, escapes, substitutions or suppressed metadata boundaries set
-`opaque=True` and fail closed. Canonical em-dash (`—`) boundaries take
+shell backtick substitutions, ANSI-C `$'...'`, dangling escapes and
+quotes or escapes hidden by comments set `opaque=True` and fail closed.
+Escaped whitespace directly before a dash fails the delimiter-position
+check. A suppressed boundary after a real comment fails a separate
+comment-position check. Canonical em-dash (`—`) boundaries take
 precedence over earlier ASCII dashes or semicolons; literal dashes followed by
 unknown words or shell assignments remain command data; malformed tag
 separators (`=`, padded `:`), duplicate metadata fields, shell operators
@@ -2619,6 +2629,12 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+For a completed phase, only continuations from the same Mandatory commands
+section can change an expected line. A later heading starts a fresh bank.
+Retain unspaced em dashes and in-word hashes as literal data. Refuse
+redirect syntax in the metadata tail. The tests require the particular
+expected line or rejection reason even when another predicate could refuse.
 
 In `scripts/check-marker-order.sh`, final `AUDIT_HANDOFF` and `AUDIT_COMPLETE`
 terminate audit round ordering and clear active Andon probe state: any

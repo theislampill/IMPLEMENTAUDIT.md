@@ -233,6 +233,13 @@ substitutions, shell backtick substitutions, ANSI-C `$'...'` quoting, and
 comment-hidden quotes or boundaries fail closed. Canonical em-dash boundaries
 take precedence over earlier ASCII dashes, and metadata tails must contain only
 supported tag declarations without shell operators or nested metadata dashes.
+An em dash within a literal such as `Ready—done` remains data. A new
+section ends any previous command continuation. Only actual top-level
+capture operators can support a full-capture declaration. Quotes, escapes
+and flat parameter data can contain operator characters. A hash inside a
+word remains literal. To migrate a legacy inline shell substitution, use
+an independently reviewed named producer and declare its actual capture.
+This boundary applies to declaration checking and grants no runtime rights.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.

@@ -906,8 +906,11 @@ cases = [
      '- printf \'%s\' > evidence/build.log 2>&1 "${x:-"\'"}" && git push origin main && echo "${y:-"\'"}" \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0',
      False),
     ("reject-escaped-space-before-emdash", base_cov,
-     "- echo foo\\ \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     "- echo foo > evidence/build.log 2>&1 foo\\ \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      False),
+    ("accept-escaped-then-real-space", base_cov,
+     "- echo foo > evidence/build.log 2>&1 foo\\  \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     True),
     ("accept-literal-brace-in-param-expansion", base_cov,
      '- echo "${prefix:-{}" > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0',
      True),
@@ -931,9 +934,37 @@ cases = [
      True),
 ]
 validator = str(repo_root / 'skills/implementaudit/scripts/validate-phase.sh')
+boundary = 'ambiguous command metadata boundary'
+quote = 'unresolved command quoting before evidence tags'
+external = 'reversible-local cannot authorize external mutation commands'
+reasons = {}
+for reason, labels in (
+        (external, 'dash-assign-chaining dash-colon-chaining emdash-assign-chaining greedy-omission-emdash-chaining'),
+        (boundary, 'malformed-known-tag-equals semicolon-expected-or-chaining double-emdash-boundary template-braces-pipe-dash template-braces-pipe-semicolon template-braces-pipe-nospace escaped-space-before-emdash'),
+        ('ambiguous command metadata segment', 'tail-semicolon-unkeyed-command'),
+        (quote, 'unresolved-quote-before-expected nested-dquote-param-chaining nested-dquote-param-cmdsub scalar-squote-cmdsub-bypass ansic-untagged-cmdsub dquote-backtick-nonlocal c3b1-backtick-triple-bs-nonlocal c3b2-backtick-bs-sq-nonlocal c3b3-dparam-backtick-nonlocal c3b4-dbracket-paren-cmdsub-nonlocal c3nb2-nonlocal-full-capture-nested-param')):
+    for label in labels.split():
+        reasons['reject-'+label] = reason
+for cls in ('reversible-local', 'irreversible-external'):
+    for label, cmd, expected, reason in (
+            ('parameter', 'producer ${x:- > evidence/build.log 2>&1 }', 'exit 0', 'full capture requires real operators'),
+            ('both', 'producer ${x:- &> evidence/build.log }', 'exit 0', 'full capture requires real operators'),
+            ('real-after', 'producer ${x:-x>z} > evidence/build.log 2>&1', 'exit 0', ''),
+            ('literal-hash', 'producer a#b > evidence/build.log 2>&1', 'exit 0', ''),
+            ('escaped-hash', "echo foo\\ # 'bar' > evidence/build.log 2>&1", 'exit 0', ''),
+            ('literal-dash', 'echo Ready—done > evidence/build.log 2>&1', 'output line Ready—done', ''),
+            ('tail', 'producer > evidence/build.log 2>&1', 'exit 0 &> other.log', boundary)):
+        key = cls + '-' + label
+        row = '- ' + cmd + ' — property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: ' + expected
+        cases.append((key, base_cov.replace('change_class: reversible-local','change_class: '+cls), row, not reason))
+        if reason:
+            reasons[key] = reason
+assert set(reasons) == {name for name, _, _, want in cases if not want}
 failures = []
 for name, tpl, row, want_ok in cases:
-    dest.write_text(tpl.replace(old_row, row, 1), encoding='utf-8')
+    assert tpl.count(old_row) == 1
+    original = tpl.replace(old_row, row, 1).encode()
+    dest.write_bytes(original)
     modes = [
         ('ordinary', [str(dest)]),
         ('observe', [str(dest), '--observe']),
@@ -942,8 +973,12 @@ for name, tpl, row, want_ok in cases:
     for mode, argv in modes:
         proc = subprocess.run(['bash', validator, *argv], text=True, capture_output=True, timeout=20)
         ok = proc.returncode == 0
-        if ok != want_ok:
+        if proc.returncode != int(not want_ok) or dest.read_bytes() != original:
             failures.append(f"{name} [{mode}]: rc={proc.returncode} want_ok={want_ok} stderr={proc.stderr.strip()!r}")
+        if not want_ok:
+            reason = 'mutation authority requires an ordinary valid phase' if mode == 'mutation-authority' else reasons[name]
+            if not any(line.startswith('validate-phase: '+reason) for line in proc.stderr.splitlines()):
+                failures.append(f"{name} [{mode}]: missing {reason!r}: {proc.stderr!r}")
         if not want_ok and mode == 'mutation-authority' and proc.stdout.strip():
             failures.append(f"{name} [mutation-authority]: emitted stdout on refusal")
 if failures:

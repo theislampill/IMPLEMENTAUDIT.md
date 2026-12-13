@@ -639,6 +639,32 @@ def main():
                             ('wrong-line','lacks its expected output line'),('example',''),
                             ('fenced','Mandatory commands needs at least one')]:
             case(name,'TERMINAL_CLOSURE',not reason,command_example,contains=reason,expected_exit=int(bool(reason)))
+        def bank_control(root, record, variant, expected):
+            command_example(root,record)
+            phase = root/'phases/phase-1.md'
+            source = phase.read_text()
+            row = next(line for line in source.splitlines() if line.startswith('- echo verified'))
+            second = row.replace('verified', 'different').replace('check.log','other.log')
+            rows = {
+                'new-bank': row+'\n\n## Mandatory commands\n  appendix\n'+second,
+                'continuation': row+'\n  appendix\n\n## Mandatory commands\n'+second,
+                'literal': row.replace('verified','Ready—done'),
+                'hash': row.replace('echo verified','echo verified a#b'),
+                'parameter': row.replace('> evidence/check.log 2>&1','${x:- > evidence/check.log 2>&1 }'),
+                'redirect': row.replace('expected: output line verified','expected: exit 0 &> other.log'),
+            }[variant]
+            phase.write_text(source.replace(row, rows))
+            (root/'evidence/check.log').write_text(expected+'\n')
+            (root/'evidence/other.log').write_text('different\n')
+        mismatch = 'declared capture lacks its expected output line: evidence/check.log'
+        for index, (variant, output, reason) in enumerate((
+                ('new-bank','verified',''), ('new-bank','verified appendix',mismatch),
+                ('continuation','verified appendix',''), ('continuation','verified',mismatch),
+                ('literal','Ready—done',''), ('literal','Ready-done',mismatch),
+                ('hash','verified',''), ('parameter','verified','full capture requires real operators'),
+                ('redirect','verified','ambiguous command metadata boundary'))):
+            case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
+                 lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))
         def live_case(root,record):
             if root.name.startswith('cold'):
                 row='cold-review: disposition: PASS | attestation: absent-example.md | base_sha: '+head+' | head_sha: '+head

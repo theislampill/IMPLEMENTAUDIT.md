@@ -112,7 +112,8 @@ _COMMAND_EM_BOUNDARY = re.compile(
     re.I,
 )
 _COMMAND_TAIL_SHELL_OP = re.compile(
-    r"&&|\|\||(?<![|])\|(?![|])|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+    r"&&|\|\||(?<![|])\|(?![|])|&>|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+    r"|(?<!\S)(?:[0-9]+)?(?:>>?|<)(?![=])(?=[ \t]*[^\s=])"
 )
 _COMMAND_TAIL_DASH_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
@@ -208,7 +209,7 @@ def _command_top_level(text):
                 opaque = True
             elif c == "$" and i + 1 < n and text[i + 1] in "('":
                 opaque = True
-        if c == "#" and (i == 0 or text[i - 1] in " \t;|&()<>"):
+        if c == "#" and (i == 0 or (top[i - 1] and text[i - 1] in " \t;|&()<>")):
             if hash_pos is None:
                 hash_pos = i
             i += 1
@@ -271,7 +272,7 @@ def _match_split_pos(m, top):
 def _validate_command_tail(tail, refuse):
     # Every semicolon-separated segment in a metadata tail must be a supported
     # tag declaration with no shell control operators or nested metadata dashes.
-    if _COMMAND_TAIL_DASH_BOUNDARY.search(tail) or "\u2014" in tail:
+    if _COMMAND_TAIL_DASH_BOUNDARY.search(tail):
         refuse("ambiguous command metadata boundary")
     for raw_seg in tail.split(";"):
         seg = raw_seg.strip()
@@ -285,17 +286,41 @@ def _validate_command_tail(tail, refuse):
             refuse("ambiguous command metadata field: " + m.group(1))
         val = m.group(3).strip()
         if val != _COMMAND_TAIL_TEMPLATE_ENUMS.get(norm):
-            if _COMMAND_TAIL_SHELL_OP.search(val):
+            operators = val.replace("<run-root>/", "ROOT/")
+            if _COMMAND_TAIL_SHELL_OP.search(operators):
                 refuse("ambiguous command metadata boundary")
 
-def split_command_row(item, refuse=None):
+def mandatory_commands(lines):
+    # A new section owns no continuation until it supplies a bullet.
+    active = False
+    current = None
+    for line in lines:
+        text = line.strip()
+        heading = re.match(r"^##\s+", text)
+        if heading or text == "---":
+            if current is not None:
+                yield current
+            current = None
+            active = bool(heading and re.match(r"^##\s+Mandatory commands\b", text, re.I))
+        elif active and text.startswith("-"):
+            if current is not None:
+                yield current
+            current = text[1:].strip()
+        elif active and current is not None and text and line[:1].isspace():
+            current += " " + text
+    if current is not None:
+        yield current
+
+def split_command_row(item, refuse):
     # Split only at a top-level boundary introducing a supported metadata tag.
     # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
+    if not callable(refuse):
+        raise TypeError("command row requires a refusal handler")
     top, item_balanced, item_opaque, hash_pos = _command_top_level(item)
     em_matches = []
     for m in _COMMAND_EM_BOUNDARY.finditer(item):
         sp = _match_split_pos(m, top)
-        if sp == -1 and refuse is not None:
+        if sp == -1:
             refuse("ambiguous command metadata boundary")
         elif sp is not None and sp >= 0:
             em_matches.append((sp, m))
@@ -303,14 +328,12 @@ def split_command_row(item, refuse=None):
     top_matches = []
     for m in all_matches:
         sp = _match_split_pos(m, top)
-        if sp == -1 and refuse is not None:
+        if sp == -1:
             refuse("ambiguous command metadata boundary")
         elif sp is not None and sp >= 0:
             top_matches.append((sp, m))
     if len(em_matches) > 1:
-        if refuse is not None:
-            refuse("ambiguous command metadata boundary")
-        return item, ""
+        refuse("ambiguous command metadata boundary")
     chosen_pair = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
     if chosen_pair is not None:
         split_pos, chosen = chosen_pair
@@ -318,20 +341,16 @@ def split_command_row(item, refuse=None):
         tail = item[chosen.end():]
         cmd_top, cmd_balanced, cmd_opaque, cmd_hash = _command_top_level(command)
         if not cmd_balanced or cmd_opaque:
-            if refuse is not None:
-                refuse("unresolved command quoting before evidence tags")
-            return item, ""
-        if cmd_hash is not None and refuse is not None:
+            refuse("unresolved command quoting before evidence tags")
+        if cmd_hash is not None:
             if any((not cmd_top[m.start()]) and m.start() > cmd_hash for m in COMMAND_METADATA_BOUNDARY.finditer(command)):
                 refuse("unresolved command quoting before evidence tags")
-        if refuse is not None:
-            _validate_command_tail(tail, refuse)
+        _validate_command_tail(tail, refuse)
         return command, tail
-    if refuse is not None:
-        if item_opaque or (all_matches and not item_balanced):
-            refuse("unresolved command quoting before evidence tags")
-        if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
-            refuse("unresolved command quoting before evidence tags")
+    if item_opaque or (all_matches and not item_balanced):
+        refuse("unresolved command quoting before evidence tags")
+    if hash_pos is not None and any(m.start() > hash_pos for m in all_matches):
+        refuse("unresolved command quoting before evidence tags")
     return item, ""
 """
 

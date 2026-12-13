@@ -186,8 +186,11 @@ for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
 for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls dash-assign-chaining nested-dquote-chaining greedy-omission-chaining semicolon-or-chaining scalar-squote-cmdsub template-braces-pipe nonlocal-nested-param-chaining valid-literal-dash-assign valid-literal-brace-param; do
-  if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
+  status=0
+  bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1 || status=$?
+  if [ "$status" -eq 0 ]; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
+  elif [ "$status" -ne 1 ]; then not_ok "$name returned unexpected exit $status"
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
   else
     case "$name" in
@@ -197,7 +200,9 @@ for name in no-descriptor no-later-bank no-command-word no-command-after no-expa
       argument-only) reason='needs expected success shape' ;;
       negated*|time*) reason='negation inverts' ;;
       wrong-recorder) reason='requires whole capture' ;;
-      dash-assign-chaining|nested-dquote-chaining|greedy-omission-chaining|semicolon-or-chaining|scalar-squote-cmdsub|template-braces-pipe|nonlocal-nested-param-chaining) reason='full capture permits one verification producer|cannot authorize external|ambiguous command metadata|unresolved command quoting|duplicate evidence field|full capture requires' ;;
+      dash-assign-chaining|greedy-omission-chaining) reason='^validate-phase: full capture permits one verification producer:' ;;
+      nested-dquote-chaining|scalar-squote-cmdsub|nonlocal-nested-param-chaining) reason='^validate-phase: unresolved command quoting before evidence tags$' ;;
+      semicolon-or-chaining|template-braces-pipe) reason='^validate-phase: ambiguous command metadata boundary$' ;;
       *) reason='producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' ;;
     esac
     if grep -Eq "$reason" "$out"; then ok; else not_ok "unexpected refusal for $name"; fi
