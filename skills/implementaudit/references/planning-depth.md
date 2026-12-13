@@ -220,6 +220,11 @@ reclassify. Ordinary named scripts still require separate inspection.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.
+Command-to-metadata boundaries require an unquoted dash or em-dash introducing
+a supported metadata tag (or a semicolon before `property`, `coverage`,
+`capture`, or `expected`); literal dashes followed by unknown words or
+assignments stay inside the command, while malformed tag separators or
+unresolved quoting before evidence tags fail closed.
 This finite screen cannot infer arbitrary program effects, aliases, config,
 script contents or remote targets. Verify actual effects, authority and
 evidence independently before relying on any command.

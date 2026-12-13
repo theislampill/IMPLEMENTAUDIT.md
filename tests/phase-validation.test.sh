@@ -814,6 +814,78 @@ sed -i 's|"source":"src/routes/settings.ts"|"source":"src/routes/settings.ts","s
 if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >/dev/null 2>&1; then
   printf 'phase-validation.test: duplicate authority JSON key must fail\n' >&2; fail=$((fail + 1))
 else pass=$((pass + 1)); fi
+
+# ------------------------------------------------------------------
+# o441: Command-to-metadata boundary must not split on literal dashes
+# before unknown words/assignments (all data inert, never executed).
+# ------------------------------------------------------------------
+if "${py_cmd[@]}" - "$authority_saved" "$authority_phase" "$authority_run" "$repo_root" <<'PY'
+import subprocess, sys
+from pathlib import Path
+
+saved, dest, run_root, repo_root = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
+base = saved.read_text(encoding='utf-8').replace(
+    'Depends on phases: none',
+    'Depends on phases: none\nunit_independence: independent\nchange_class: reversible-local',
+    1,
+)
+old_row = '- npm run build \u2014 property: build succeeds; scope: app; expected: exit 0'
+assert old_row in base
+
+cases = [
+    ("reject-dash-assign-chaining",
+     "- printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     False),
+    ("reject-dash-colon-chaining",
+     "- printf '%s' > evidence/build.log 2>&1 - NOTE: ok && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     False),
+    ("reject-emdash-assign-chaining",
+     "- printf '%s' > evidence/build.log 2>&1 \u2014 MODE=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     False),
+    ("reject-malformed-known-tag-equals",
+     "- printf '%s' > evidence/build.log 2>&1 - scope=x && git push origin main; property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     False),
+    ("reject-unresolved-quote-before-expected",
+     "- printf '%s > evidence/build.log 2>&1 \u2014 expected: exit 0",
+     False),
+    ("accept-literal-dash-assign-before-metadata",
+     "- printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     True),
+    ("accept-literal-stdin-dash",
+     "- diff - other.txt > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     True),
+    ("accept-legacy-ascii-expected",
+     "- npm run build - expected: exit 0",
+     True),
+    ("accept-quoted-property-text",
+     "- producer --label 'note - property: fake' > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
+     True),
+]
+validator = str(repo_root / 'skills/implementaudit/scripts/validate-phase.sh')
+failures = []
+for name, row, want_ok in cases:
+    dest.write_text(base.replace(old_row, row, 1), encoding='utf-8')
+    modes = [
+        ('ordinary', [str(dest)]),
+        ('observe', [str(dest), '--observe']),
+        ('mutation-authority', ['--mutation-authority', str(dest), '--phase', '2', '--step', '1', '--repo-root', str(repo_root), '--run-root', str(run_root)]),
+    ]
+    for mode, argv in modes:
+        proc = subprocess.run(['bash', validator, *argv], text=True, capture_output=True, timeout=20)
+        ok = proc.returncode == 0
+        if ok != want_ok:
+            failures.append(f"{name} [{mode}]: rc={proc.returncode} want_ok={want_ok} stderr={proc.stderr.strip()!r}")
+        if not want_ok and mode == 'mutation-authority' and proc.stdout.strip():
+            failures.append(f"{name} [mutation-authority]: emitted stdout on refusal")
+if failures:
+    raise SystemExit("\n".join(failures))
+PY
+then
+  pass=$((pass + 1))
+else
+  printf 'phase-validation.test: o441 command-metadata boundary checks failed\n' >&2
+  fail=$((fail + 1))
+fi
 rm -rf "$authority_run"
 
 # ------------------------------------------------------------------

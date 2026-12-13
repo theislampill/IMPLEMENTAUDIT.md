@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+FENCE_BOUNDARY_PROFILE = 'dg18-fence-boundary-v1'
 HANDOFF_EXCLUSIVE_PROFILE = 'dg18-handoff-exclusive-v1'
 PHASE_OBSERVATION_PROFILE = 'dg18-phase-observation-v1'
 DISCOVERY_PROFILE = 'dg18-discovery-v1'
@@ -1962,7 +1963,7 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_EXCLUSIVE_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG18_FENCE_BOUNDARY_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
                              dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
@@ -2001,6 +2002,12 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(hashlib.sha256(historical_v58.Q.LOADED_COMPILER).hexdigest(),
                              "e2913d6500b37fde7875097b9443eefb2cb840d80f49aef334a366e04f5c6dfc")
             self.assertNotEqual(historical_v58.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v59 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_EXCLUSIVE_SOURCE_REVISION).load()
+            self.assertEqual(historical_v59.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(hashlib.sha256(historical_v59.Q.LOADED_COMPILER).hexdigest(),
+                             "a29e0c789da24c0d44a766c239c9e524f965773c45b09abb830d0bc317f2ff25")
+            self.assertNotEqual(historical_v59.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v55 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG21_COMPOSED_SOURCE_REVISION).load()
             self.assertEqual(historical_v55.B.SPEC["programs"][builder],
@@ -2022,7 +2029,7 @@ class CompositeSourceCases(unittest.TestCase):
                 with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
                     with self.assertRaises(ValueError) as refusal:
                         live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
-                            source_revision=live_loader.R5_DG18_EXCLUSIVE_SOURCE_REVISION)
+                            source_revision=live_loader.R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION)
                     self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
@@ -2881,7 +2888,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -2993,6 +3000,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        fence_boundary = retained_profiles.pop(FENCE_BOUNDARY_PROFILE)
+        self.assertIn(fence_boundary, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(fence_boundary))
         handoff_exclusive = retained_profiles.pop(HANDOFF_EXCLUSIVE_PROFILE)
         self.assertIn(handoff_exclusive, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(handoff_exclusive))
@@ -3177,7 +3187,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[HANDOFF_EXCLUSIVE_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[FENCE_BOUNDARY_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -4080,7 +4090,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "85c176a5c56e68a38f5699cb7e7cf9192ed2be364d0e4e1aa8f127b3e37eb8b1"
+        expected = "c684336f723a9943e11c87ebeda8d271e166b71da92e6e2f5d881e6aa898f6a0"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

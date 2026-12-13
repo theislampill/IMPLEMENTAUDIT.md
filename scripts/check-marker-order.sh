@@ -144,13 +144,20 @@ for arg in sys.argv[1:]:
     probing = phase_started = completed = handed_off = False
     for name, exact in events:
         if name == "IMPLEMENTAUDIT_PHASE_START":
+            if completed or handed_off:
+                raise SystemExit(f"{path}: phase round after terminal emission")
             if not saw_phase_start and phase_rank >= 0:
                 raise SystemExit(f"{path}: phase event before first phase start")
             saw_phase_start = True
             phase_rank, probing, phase_started = -1, False, True
-        if name == "IMPLEMENTAUDIT_PAUSE" and not phase_started:
-            raise SystemExit(f"{path}: IMPLEMENTAUDIT_PAUSE requires an active phase")
+        if name == "IMPLEMENTAUDIT_PAUSE":
+            if completed or handed_off:
+                raise SystemExit(f"{path}: {name} after terminal emission")
+            if not phase_started:
+                raise SystemExit(f"{path}: IMPLEMENTAUDIT_PAUSE requires an active phase")
         if name in phase_order:
+            if completed or handed_off:
+                raise SystemExit(f"{path}: {name} after terminal emission")
             rank = phase_order.index(name)
             if rank < phase_rank:
                 raise SystemExit(f"{path}: {name} out of phase order")
@@ -158,6 +165,8 @@ for arg in sys.argv[1:]:
             if name == "IMPLEMENTAUDIT_PHASE_DONE":
                 phase_started = False
         if name == "ANDON_PROBE":
+            if completed or handed_off:
+                raise SystemExit(f"{path}: {name} after terminal emission")
             probing = True
         if name in ("ANDON_ESCALATE", "ANDON_HANDOFF") and not probing:
             raise SystemExit(f"{path}: {name} requires a preceding ANDON_PROBE")
@@ -175,10 +184,14 @@ for arg in sys.argv[1:]:
                 raise SystemExit(f"{path}: audit round after terminal emission")
             audit_rank = -1
         if name in final_order:
+            if handed_off:
+                raise SystemExit(f"{path}: {name} after AUDIT_HANDOFF")
             rank = final_order.index(name)
             if rank < audit_rank:
                 raise SystemExit(f"{path}: {name} out of final audit order")
             audit_rank = rank
+        if name == "AUDIT_WARNING" and (completed or handed_off):
+            raise SystemExit(f"{path}: {name} after terminal emission")
         # The skeleton also uses AUDIT_GAPS with Remaining: none.
         # Its presence affects order. The closure owner judges disposition.
         if name == "AUDIT_COMPLETE":

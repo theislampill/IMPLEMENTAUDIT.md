@@ -1545,6 +1545,17 @@ and tests/turn-disposition-cases.py.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
 
+Command-to-metadata boundaries in `validate-phase.sh` and `validate-run-root.sh`
+(`phase_captures`) share the stateless `split_command_row` projection from
+`scripts/record-syntax.py`. A dash or em-dash splits a mandatory-command row
+only outside quotes and only before a supported metadata tag; literal dashes
+followed by unknown words or shell assignments remain command data so they
+cannot truncate a trailing command or external mutation before classification
+and single-producer capture checks. Malformed tag separators (`=`, padded `:`)
+and unresolved quoting before evidence tags fail closed. Static classification
+does not establish runtime-effect authority. See `tests/phase-validation.test.sh`,
+`tests/lossless-evidence-capture.test.sh` and `tests/turn-disposition-cases.py`.
+
 Retain end-of-options state across every build goal. Scan dollar signs
 and command substitution in quote context. Compare the final file digest
 as exact ASCII bytes, independent of native text newline translation.
@@ -1856,9 +1867,20 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   unknown schemas, invalid numeric types and changed source/issuer/caller
   identities refuse. No ambient compiler input gains admission.
 - Current operational compiler reads and native JOIN compiler acquisition have
-  the finite 524288-byte limit. Unrelated input and graph read ceilings remain
-  unchanged. Source closure must propagate actual current compiler identities
-  while retaining every historical producer/consumer map and physical specimen.
+  the finite 524288-byte limit. Both C03 closing file fences in
+  `scripts/operational-evidence.py` (`$native.final_file_fence` before
+  provisional yield and `$native.closed_file_fence` on context closure) retain
+  each observed member's exact opening allocation through `_native_check_file_fence_v1`
+  (524288 bytes for the selected compiler and route validator, 262144 bytes for
+  generic hot inputs and continuity scripts, 16384 bytes for `.claimed`, and
+  1024 bytes for `.controller`), preserving full byte-equality checks and
+  independent physical reads at both boundaries. Unrelated input and graph read
+  ceilings remain unchanged. Source closure must propagate actual current
+  compiler identities while retaining every historical producer/consumer map
+  and physical specimen (including retained C5 V59 at `4dafd1fd`). See
+  `test_c03_closing_file_fences_preserve_compiler_allocation` in
+  `fixtures/operational-evidence/native-route-projection.py`; constructed
+  controls earn no native credit.
 - Composite package revision 7 selected 720896 bytes per contractual artifact
   with a separate mandatory 2000-byte reserve (718896 usable). Revision 8 now selects
   786432 bytes with the same 2000-byte reserve (784432 usable). See
@@ -2579,6 +2601,21 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+In `scripts/check-marker-order.sh`, final `AUDIT_HANDOFF` terminates audit
+round ordering: any subsequent final-audit marker (`AUDIT_START`,
+`AUDIT_VERIFY`, `AUDIT_GAPS`, `AUDIT_COMPLETE`, `IMPLEMENTAUDIT_RUN_COMPLETE`),
+`AUDIT_WARNING`, phase marker or `IMPLEMENTAUDIT_PAUSE` fails closed while
+preserving phase-local `ANDON_HANDOFF` before phase completion and final audit.
+In `skills/implementaudit/scripts/validate-run-root.sh` (`--turn-disposition
+TERMINAL_CLOSURE`), closure records must begin their audit sequence with
+`AUDIT_START`, maintain non-decreasing audit-round order across all earlier
+rounds before the clean final round, carry exact `['AUDIT_COMPLETE',
+'IMPLEMENTAUDIT_RUN_COMPLETE']` as their sole live `protocol_claim` population,
+and reject non-exact payload-bearing completion claims across consumed
+documents as well as adverse payload-bearing `AUDIT_GAPS`/`AUDIT_VERIFY`
+events, while preserving valid gap/fix rounds and quoted or fenced examples.
+See `tests/marker-order.test.sh` and `tests/turn-disposition-cases.py`.
 
 The first phase or audit start cannot erase an earlier reversed event.
 Phase done ends pause eligibility. Conflicting handoff claims bar bare

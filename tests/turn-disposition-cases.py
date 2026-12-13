@@ -706,6 +706,53 @@ def main():
         case('r37-m04-p06-fresh-repaired-audit-round-withheld', 'TERMINAL_CLOSURE', False,
              lambda root, record: p06_repaired_proposal(root, record, fresh_round=False),
              contains='last audit round retains gaps or lacks verification', counterfactual=mutant)
+
+        # o440: Terminal closure must preserve earlier adverse emissions and reject
+        # duplicate/payload completion claims across live documents, while keeping
+        # valid earlier gap/fix rounds, pre-completion warnings, and quoted/fenced text.
+        case('o440-pre-start-gaps', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text('AUDIT_GAPS\n' + p.read_text()) and None,
+             contains='final audit start/verify record is absent', expected_exit=1)
+        case('o440-earlier-reversed-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text('AUDIT_START\nAUDIT_GAPS\nAUDIT_VERIFY\n' + p.read_text()) and None,
+             contains='earlier audit round order is invalid', expected_exit=1)
+        case('o440-duplicate-payload-audit-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_COMPLETE: secondary\nAUDIT_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-duplicate-payload-run-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'IMPLEMENTAUDIT_RUN_COMPLETE: draft\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-response-payload-audit-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: ((r/'response.md').write_text('AUDIT_COMPLETE: secondary\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-payload-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS: remaining\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING: late caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-valid-earlier-gap-fix-round', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('AUDIT_START\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
+        case('o440-valid-quoted-and-fenced-adverse', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('> AUDIT_GAPS\n~~~\nAUDIT_COMPLETE: secondary\nAUDIT_GAPS\n~~~\n' + p.read_text()) and None)
+        case('o440-valid-warning-before-complete', 'TERMINAL_CLOSURE', True,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_WARNING: trust-prior > 30%\nAUDIT_COMPLETE\n'))
+
+        # o441: Cross-consumer command-to-metadata boundary in validate-run-root.sh phase_captures.
+        def add_phase_command(root, row, create_log=False):
+            phase = root / 'phases/phase-1.md'
+            if create_log:
+                (root / 'evidence/build.log').write_text('ok\n')
+            phase.write_text(phase.read_text() + '\n## Mandatory commands\n\n- ' + row + '\n')
+        case('o441-phase-capture-literal-dash-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=1)
+        case('o441-phase-capture-literal-dash-valid', 'NONTERMINAL_YIELD', True,
+             lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0", create_log=True))
+        case('o441-phase-capture-malformed-equals', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - scope=x; capture: evidence/build.log; expected: exit 0"),
+             contains='malformed command metadata field', expected_exit=1)
+
         case('owner-handoff-positive', 'AUDITED_HANDOFF', True)
         for index, value in enumerate(('Run <command>', 'wait for it', 'Inspect src/a[0] with $TOOL')):
             def substitute(root, packet):

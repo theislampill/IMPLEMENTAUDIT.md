@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/implementaudit/scripts"
 TARGETS = {
-    SKILL / "validate-run-root.sh": ("declarations", "tables", "actions", "phase_fields", "claims"),
+    SKILL / "validate-run-root.sh": ("declarations", "tables", "actions", "phase_fields", "command_rows", "claims"),
     SKILL / "claim-run-rotation.py": ("declarations", "tables", "actions"),
-    SKILL / "validate-phase.sh": ("declarations", "tables", "phase_fields"),
+    SKILL / "validate-phase.sh": ("declarations", "tables", "phase_fields", "command_rows"),
     SKILL / "check-closure-surface.sh": ("declarations",),
     SKILL / "check-authorization-binding.sh": ("declarations", "phase_fields"),
     ROOT / "scripts/check-cold-review-contract.sh": ("declarations",),
@@ -87,6 +87,41 @@ def budget_field(fields, refuse):
     if len(values) > 1 or values == [""]:
         refuse("invalid Scarce resource budget")
     return values[0] if values else None
+"""
+
+command_rows = r"""
+import shlex
+
+COMMAND_METADATA_TAGS = (
+    r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
+    r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
+    r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
+    r"|forbidden[_\s-]+instruction[_\s-]+phrases"
+)
+COMMAND_METADATA_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
+    r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
+    re.I,
+)
+
+def split_command_row(item, refuse=None):
+    # Split only at an unquoted boundary introducing a supported metadata tag.
+    # Literal dashes followed by unknown words or assignments remain command data.
+    saw_boundary = False
+    for boundary in COMMAND_METADATA_BOUNDARY.finditer(item):
+        saw_boundary = True
+        command = item[:boundary.start()]
+        try:
+            shlex.split(command)
+        except ValueError:
+            continue
+        return command, item[boundary.end():]
+    if saw_boundary and refuse is not None:
+        try:
+            shlex.split(item)
+        except ValueError:
+            refuse("unresolved command quoting before evidence tags")
+    return item, ""
 """
 
 claims = r"""

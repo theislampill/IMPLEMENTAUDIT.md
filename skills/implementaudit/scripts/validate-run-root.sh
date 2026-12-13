@@ -96,6 +96,40 @@ def budget_field(fields, refuse):
     return values[0] if values else None
 
 
+import shlex
+
+COMMAND_METADATA_TAGS = (
+    r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
+    r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
+    r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
+    r"|forbidden[_\s-]+instruction[_\s-]+phrases"
+)
+COMMAND_METADATA_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
+    r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
+    re.I,
+)
+
+def split_command_row(item, refuse=None):
+    # Split only at an unquoted boundary introducing a supported metadata tag.
+    # Literal dashes followed by unknown words or assignments remain command data.
+    saw_boundary = False
+    for boundary in COMMAND_METADATA_BOUNDARY.finditer(item):
+        saw_boundary = True
+        command = item[:boundary.start()]
+        try:
+            shlex.split(command)
+        except ValueError:
+            continue
+        return command, item[boundary.end():]
+    if saw_boundary and refuse is not None:
+        try:
+            shlex.split(item)
+        except ValueError:
+            refuse("unresolved command quoting before evidence tags")
+    return item, ""
+
+
 def protocol_claim(line):
     # Negative evidence only. Never confer completion from a payload.
     match = re.fullmatch(
@@ -225,43 +259,49 @@ def phase_captures(source,root,seen=None):
         elif active and rows and line[:1].isspace() and text:
             rows[-1]+=" "+text
     if seen is None:seen=set()
+    def bad_command_row(message):
+        raise ValueError(message)
     for row in rows:
-        for m in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",row,re.I):
-            try:
-                shlex.split(row[:m.start()])
-            except ValueError:
-                continue
-            fields={}
-            for part in row[m.end():].split(";"):
-                name,sep,value=part.strip().partition(":")
-                name=name.casefold()
-                if sep and name in ("expected","capture"):
-                    if name in fields:
-                        raise ValueError("duplicate "+name)
-                    fields[name]=value.strip()
-            capture=fields.get("capture","").strip("\x60\"'")
-            match=re.fullmatch(r"output\s+line(?:\s+(.*))?",fields.get("expected",""),re.I)
-            if match and not (match[1] and capture):
-                raise ValueError("expected output line requires capture and literal")
-            if capture:
-                local=capture.removeprefix("<run-root>/")
-                base=root
-                repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
-                if sep and not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")) and ".IMPLEMENTAUDIT/" in capture:
-                    base=Path(repo)
-                target=None if capture.startswith("$") and not match else os.path.join(base,local)
-                key=os.path.normcase(os.path.abspath(target or capture))
-                if target and not Path(key).is_relative_to(root):
-                    if base==root or not Path(key).is_relative_to(base/".IMPLEMENTAUDIT"):
-                        raise ValueError("unsupported external read dependency: foreign repository capture")
-                if key in seen:
-                    raise ValueError("duplicate capture")
-                seen.add(key)
-                if match and (not local.startswith("evidence/") or
-                              any(x in ("",".","..") for x in local.split("/"))):
-                    raise ValueError("expected output requires canonical run-local evidence")
-                yield capture,target,match[1] if match else ""
-            break
+        _, tail = split_command_row(row, bad_command_row)
+        if not tail:
+            continue
+        fields={}
+        for part in tail.split(";"):
+            segment=part.strip()
+            malformed=re.match(r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$",segment)
+            if malformed:
+                raw_name,sep,raw_val=malformed.groups()
+                norm=re.sub(r"[-\s]+","_",raw_name.casefold())
+                if norm in ("property","scope","expected","claim","coverage","capture","range","omission","acceptance","population_definition","population_size","examined_count","enumeration_source","paraphrase_control","inversion_control","forbidden_instruction_phrases"):
+                    raw_prefix=segment[:malformed.start(2)]
+                    if sep!=":" or raw_prefix!=raw_prefix.rstrip() or raw_name.casefold()!=norm:
+                        raise ValueError("malformed command metadata field")
+                    if norm in ("expected","capture"):
+                        if norm in fields:
+                            raise ValueError("duplicate "+norm)
+                        fields[norm]=raw_val.strip()
+        capture=fields.get("capture","").strip("\x60\"'")
+        match=re.fullmatch(r"output\s+line(?:\s+(.*))?",fields.get("expected",""),re.I)
+        if match and not (match[1] and capture):
+            raise ValueError("expected output line requires capture and literal")
+        if capture:
+            local=capture.removeprefix("<run-root>/")
+            base=root
+            repo,sep,_=root.as_posix().partition("/.IMPLEMENTAUDIT/")
+            if sep and not os.path.isabs(capture) and not capture.startswith(("<run-root>/","evidence/","./evidence/")) and ".IMPLEMENTAUDIT/" in capture:
+                base=Path(repo)
+            target=None if capture.startswith("$") and not match else os.path.join(base,local)
+            key=os.path.normcase(os.path.abspath(target or capture))
+            if target and not Path(key).is_relative_to(root):
+                if base==root or not Path(key).is_relative_to(base/".IMPLEMENTAUDIT"):
+                    raise ValueError("unsupported external read dependency: foreign repository capture")
+            if key in seen:
+                raise ValueError("duplicate capture")
+            seen.add(key)
+            if match and (not local.startswith("evidence/") or
+                          any(x in ("",".","..") for x in local.split("/"))):
+                raise ValueError("expected output requires canonical run-local evidence")
+            yield capture,target,match[1] if match else ""
 PY
 }
 
@@ -553,11 +593,37 @@ try:
             text=live_text(safe_read(closure)[0]);data=fields(text)
             if closure.parent!=root:refuse('closure record must be a run-root sibling of deferrals.jsonl')
             if current.get('Status')!='DONE' or current.get('Audit object state')!='terminal verified closure':refuse('closure requires DONE and terminal verified closure')
-            sequence=markers(text)
-            if sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1:refuse('exclusive final terminal marker order is missing')
-            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence.index('AUDIT_VERIFY')<sequence.index('AUDIT_START'):refuse('final audit start/verify record is absent')
+            audit_order={'AUDIT_START':0,'AUDIT_VERIFY':1,'AUDIT_VERIFY:payload':1,'AUDIT_GAPS':2,'AUDIT_COMPLETE':3,'IMPLEMENTAUDIT_RUN_COMPLETE':4}
+            closure_claims=[c for line in text.splitlines() if (c:=protocol_claim(line))]
+            # Keep bare positive proof for start/verify/completion while capturing
+            # payload-bearing AUDIT_START/AUDIT_VERIFY/AUDIT_GAPS as round events.
+            sequence=[];seen_complete=False;warning_after_complete=False
+            for line in text.splitlines():
+                stripped=line.strip(' \t')
+                if stripped in ('AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE','AUDIT_HANDOFF','ANDON_HANDOFF'):
+                    sequence.append(stripped)
+                    if stripped=='AUDIT_COMPLETE':seen_complete=True
+                elif re.fullmatch(r'AUDIT_START[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                    sequence.append('AUDIT_START:payload')
+                elif re.fullmatch(r'AUDIT_GAPS[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                    sequence.append('AUDIT_GAPS')
+                elif re.fullmatch(r'AUDIT_VERIFY[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                    sequence.append('AUDIT_VERIFY:payload')
+                elif seen_complete and re.fullmatch(r'AUDIT_WARNING(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?',stripped):
+                    warning_after_complete=True
+            if (warning_after_complete or sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1
+                    or closure_claims!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']
+                    or any((c:=protocol_claim(line)) in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE') and line.strip(' \t')!=c for doc in documents for line in doc.splitlines())):
+                refuse('exclusive final terminal marker order is missing')
+            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence[0]!='AUDIT_START' or sequence.index('AUDIT_VERIFY')<sequence.index('AUDIT_START'):refuse('final audit start/verify record is absent')
             last_start=max(i for i,m in enumerate(sequence) if m=='AUDIT_START')
             if sequence[last_start:]!=['AUDIT_START','AUDIT_VERIFY','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']:refuse('last audit round retains gaps or lacks verification')
+            rank=-1
+            for marker in sequence[:last_start]:
+                if marker in ('AUDIT_START','AUDIT_START:payload'):rank=0;continue
+                next_rank=audit_order.get(marker,-1)
+                if next_rank<rank:refuse('earlier audit round order is invalid')
+                rank=next_rank
             for key in ('AUDIT_START_ANCHOR','AUDIT_VERIFY_ANCHOR','REANCHOR_DISPOSITION','REANCHOR_EVIDENCE','equivalent_config_attempts','stochasticity_budget','terminal_qualification'):
                 if not data.get(key):refuse('required final audit identity missing: '+key)
             if data['terminal_qualification']!='QUALIFIED':refuse('final candidate is not QUALIFIED')

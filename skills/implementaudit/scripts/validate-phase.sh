@@ -67,6 +67,40 @@ def budget_field(fields, refuse):
     if len(values) > 1 or values == [""]:
         refuse("invalid Scarce resource budget")
     return values[0] if values else None
+
+
+import shlex
+
+COMMAND_METADATA_TAGS = (
+    r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
+    r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
+    r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
+    r"|forbidden[_\s-]+instruction[_\s-]+phrases"
+)
+COMMAND_METADATA_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
+    r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
+    re.I,
+)
+
+def split_command_row(item, refuse=None):
+    # Split only at an unquoted boundary introducing a supported metadata tag.
+    # Literal dashes followed by unknown words or assignments remain command data.
+    saw_boundary = False
+    for boundary in COMMAND_METADATA_BOUNDARY.finditer(item):
+        saw_boundary = True
+        command = item[:boundary.start()]
+        try:
+            shlex.split(command)
+        except ValueError:
+            continue
+        return command, item[boundary.end():]
+    if saw_boundary and refuse is not None:
+        try:
+            shlex.split(item)
+        except ValueError:
+            refuse("unresolved command quoting before evidence tags")
+    return item, ""
 # END generated record syntax
 
 PY
@@ -423,17 +457,9 @@ def check_commands():
 
 
     def command_row(item):
-        # Split outside quoted arguments. The old mini-loop uses an ASCII dash.
-        for boundary in re.finditer(r"\s+[\u2014-]\s+(?=[\w -]+\s*[:=])|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])", item, re.I):
-            command = item[:boundary.start()]
-            try:
-                shlex.split(command)
-            except ValueError:
-                continue
-            return command, shared_fields(item[boundary.end():], COMMAND_FIELDS)
-        if re.search(r"\s[\u2014-]\s+property:", item, re.I):
-            die("unresolved command quoting before evidence tags")
-        return item, {}
+        # Split outside quoted arguments only at a supported metadata tag boundary.
+        command, tail = split_command_row(item, die)
+        return command, shared_fields(tail, COMMAND_FIELDS) if tail else {}
 
 
     change_class = field("change_class")

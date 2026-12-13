@@ -1,10 +1,12 @@
 """Frozen route-projection controls; constructed data grants no native credit."""
 import ast
+import contextlib
 import copy
 import hashlib
 import importlib.util
 import json
 from pathlib import Path, PurePosixPath
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -268,7 +270,8 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_statics.append(['928fa38f9f6b1873e60bd8df2e4bd110babe2056f6f1fe188813ce278839b6d0', 507544])
         parent_statics.append(['b9d219cdf46cbf419f2549b46f1275fbcf4c2ae4f589fe7ee2fa71bfb6461124', 508821])
         parent_statics.append(['5447dc3507c0d3d182dc4127597c00dfe377d223b799aacc55aa66f37652b163', 510098])
-        current_static = ['e5b29700380acb8efb4d32ff54554998b8141d122c660377011a85d77ea2d045', 511375]
+        parent_statics.append(['e5b29700380acb8efb4d32ff54554998b8141d122c660377011a85d77ea2d045', 511375])
+        current_static = ['5905dd8d47e023f1690120941fc5095e910d163ce9adae3e63f8a43a37ce3030', 512766]
         parent_routes.append(['47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390', 415283])
         parent_routes.append(['ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647', 415524])
         parent_routes.append(['fceece21593503e853adcdee80e39e00c80377e8748e2c2b60bd1edfdfb46a51', 415765])
@@ -293,7 +296,8 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_routes.append(['aed861ad1ef5ff9ef820ac69886a0c77a3ad10295266a6cc99e9b705a19ff8e0', 420344])
         parent_routes.append(['1dabfbbb29e13c6ba2527d3e25db73888e0d753968556adde12fb901cd6e6d6a', 420585])
         parent_routes.append(['11f90293a6203eb57c263c47ba0c8ebcfd81330af9f955cd586c24def810bc20', 420826])
-        current_route = ['98187961dc7be35f5ef5c97703cb9f31e7c98ccc89dc676ce7153c3d1869346f', 421067]
+        parent_routes.append(['98187961dc7be35f5ef5c97703cb9f31e7c98ccc89dc676ce7153c3d1869346f', 421067])
+        current_route = ['e620d8333fd2ce59a9a8aacbd790fb343eb6279823316df2f75c2a5d795aac51', 421308]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()
@@ -482,6 +486,286 @@ class NativeRouteProjectionTests(unittest.TestCase):
             oe.diff_snapshots(value, value)
             for family in oe.FAMILIES:
                 oe.query_family(value, family)
+
+    def test_c03_closing_file_fences_preserve_compiler_allocation(self):
+        # Constructed C03 observation spanning both closing file fences with
+        # current canonical and peer compilers; earns no native credit.
+        def run_git(repo, *args):
+            return subprocess.check_output(
+                ["git", "--no-replace-objects", "-C", str(repo), *args],
+                stderr=subprocess.PIPE,
+            )
+
+        def write_raw(path, raw):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+
+        def blob_oid(repo, raw):
+            return subprocess.run(
+                ["git", "--no-replace-objects", "-C", str(repo), "hash-object", "-w", "--stdin"],
+                input=raw, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True,
+            ).stdout.decode("ascii").strip()
+
+        def cjson(obj):
+            return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+        fixture = json.loads((ROOT / "fixtures/operational-evidence/native-current.json").read_bytes())
+        oe_raw = (ROOT / "scripts/operational-evidence.py").read_bytes()
+        qpolicy_raw = (ROOT / "scripts/operational_query_policy.py").read_bytes()
+        schema_raw = (ROOT / "docs/operational-evidence-schema.json").read_bytes()
+        route_raw = (PEERS / "route-transaction.py").read_bytes()
+        route_policy_raw = (PEERS / "route_request_policy.py").read_bytes()
+        claim_sh_raw = (ROOT / "skills/implementaudit/scripts/claim-run.sh").read_bytes()
+        validate_sh_raw = (ROOT / "skills/implementaudit/scripts/validate-run-root.sh").read_bytes()
+        canonical_comp = (ROOT / "skills/implementaudit/scripts/compile-work-graph.py").read_bytes()
+        peer_comp = (PEERS / "compile-work-graph.py").read_bytes()
+        self.assertGreater(len(canonical_comp), 262144)
+        self.assertGreater(len(peer_comp), 262144)
+
+        def build_repo(base, name, compiler_bytes):
+            repo = (base / name).resolve()
+            repo.mkdir(parents=True)
+            run_git(repo, "init", "--quiet")
+            run_git(repo, "config", "user.name", "Fixture")
+            run_git(repo, "config", "user.email", "fixture@example.invalid")
+            staged = [
+                ("scripts/operational-evidence.py", oe_raw),
+                ("scripts/operational_query_policy.py", qpolicy_raw),
+                ("docs/operational-evidence-schema.json", schema_raw),
+                ("skills/implementaudit/scripts/route-transaction.py", route_raw),
+                ("skills/implementaudit/scripts/route_request_policy.py", route_policy_raw),
+                ("skills/implementaudit/scripts/claim-run.sh", claim_sh_raw),
+                ("skills/implementaudit/scripts/validate-run-root.sh", validate_sh_raw),
+                ("skills/implementaudit/scripts/compile-work-graph.py", compiler_bytes),
+                ("tracked.txt", b"c03-fence-control\n"),
+                (fixture["route_request_input"]["path"], fixture["route_request_input"]["content"].encode("utf-8")),
+            ]
+            for rel, raw in staged:
+                write_raw(repo / rel, raw)
+            run_git(repo, "add", *[rel for rel, _ in staged])
+            run_git(repo, "commit", "--quiet", "-m", "c03-fence-control")
+            with (repo / ".git/info/exclude").open("a", encoding="utf-8") as handle:
+                handle.write(".IMPLEMENTAUDIT/\n")
+            repo_top = Path(run_git(repo, "rev-parse", "--path-format=absolute", "--show-toplevel").decode().strip()).resolve()
+            head = run_git(repo, "rev-parse", "HEAD").decode().strip()
+            tree = run_git(repo, "rev-parse", "HEAD^{tree}").decode().strip()
+            common = run_git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir").decode().strip()
+            controller, claim, run_id, generation = (
+                fixture["controller_id"], fixture["claim_id"], fixture["run_id"], fixture["generation"]
+            )
+            run_rel = f".IMPLEMENTAUDIT/runs/{run_id}"
+            run_root = repo_top / run_rel
+            run_root.mkdir(parents=True)
+            for fname in ("STATE.md", "PROTOCOL.md", "ROADMAP.md", "THINKING.md", "sidecars.md", "tools.md", "context.md"):
+                write_raw(run_root / fname, f"# {fname}\n".encode())
+            write_raw(run_root / ".claimed", ("\n".join([
+                "schema=implementaudit.run-claim.v2",
+                f"claim_id={claim}",
+                "claimed_at_utc=2026-08-20T00:00:00Z",
+                "mode=full",
+                "templates=STATE.md PROTOCOL.md ROADMAP.md THINKING.md sidecars.md tools.md context.md",
+                f"repo_root={repo_top.as_posix()}",
+                f"git_common_dir={common}",
+                "run_base=.IMPLEMENTAUDIT/runs",
+                f"run_root={run_rel}",
+                f"run_name={run_id}",
+            ]) + "\n").encode())
+            write_raw(run_root / ".controller", f"controller_id={controller}\n".encode())
+            instr = fixture["active_instruction"]
+            state_raw = ("\n".join([
+                "# Native current fixture", "", f"Current epoch: {generation}", "",
+                "## Current phase", "", "| Field | Value |", "|---|---|",
+                f"| Run root | `{run_rel}` |", "| Phase | native-current fixture |",
+                "| Status | IN_PHASE |", f"| Andon state | {fixture['andon_state']} |",
+                "| Audit object state | open |", f"| Next action | {fixture['next_action']} |", "",
+                "## Instruction lifecycle", "",
+                "| Instr | Reference | Kind | Authority | Subject | Issued epoch | Status | Status evidence | Supersedes/by | Scope end |",
+                "|---|---|---|---|---|---|---|---|---|---|",
+                "| {id} | {reference} | {kind} | {authority} | {subject} | {issued_epoch} | {status} | {status_evidence} | {supersedes_by} | {scope_end} |".format(**instr), "",
+                "## Reconciliation", "",
+                "| Epoch | Boundary provenance | Established at | Repo identity | Reconciled | Notes |",
+                "|---|---|---|---|---|---|",
+                f"| {generation} | manual-resume | 2026-08-20T00:00:00Z | {head} {tree} | yes | constructed |", "",
+            ])).encode("utf-8")
+            roadmap_raw = b"# Native current roadmap\n\nConstructed fixture.\n"
+            graph_raw = cjson(fixture["work_graph"])
+            write_raw(run_root / "STATE.md", state_raw)
+            write_raw(run_root / "ROADMAP.md", roadmap_raw)
+            write_raw(run_root / "WORK_GRAPH.json", graph_raw)
+            controller_oid = blob_oid(repo, f"implementaudit.controller-current.v1\t{controller}\t{claim}\t{run_root.as_posix()}\n".encode())
+            run_git(repo, "update-ref", f"refs/implementaudit/controllers/{controller}", controller_oid)
+            invalidation_oid = blob_oid(repo, f"implementaudit.continuity-invalidation.v1\t{controller}\t{controller_oid}\t{claim}\tmanual-resume\tfixture-boundary\n".encode())
+            run_git(repo, "update-ref", f"refs/implementaudit/continuity-invalidations/{controller}", invalidation_oid)
+            state_sha = hashlib.sha256(state_raw).hexdigest()
+            roadmap_sha = hashlib.sha256(roadmap_raw).hexdigest()
+            graph_sha = hashlib.sha256(graph_raw).hexdigest()
+            manifest_raw = cjson({"schema": "implementaudit.state-generation-manifest.v1"})
+            manifest_oid = blob_oid(repo, manifest_raw)
+            manifest_sha = hashlib.sha256(manifest_raw).hexdigest()
+            pred_ref = f"refs/implementaudit/continuity-receipts/{controller}/G0001"
+            pred_oid = blob_oid(repo, (
+                f"implementaudit.continuity-receipt.v2\t{controller}\t{controller_oid}\t{claim}\t"
+                f"{head}\t{tree}\t{state_sha}\t{roadmap_sha}\t{invalidation_oid}\tmanual-resume\tG0001\tfixture predecessor\n"
+            ).encode())
+            run_git(repo, "update-ref", pred_ref, pred_oid)
+            pointer_body = {
+                "schema_version": "implementaudit.state-generation-pointer.v1",
+                "controller_id": controller, "claim_id": claim, "run_id": run_id,
+                "generation_id": generation, "predecessor_pointer_oid": None,
+                "predecessor_pointer_digest": None, "generation_manifest_oid": manifest_oid,
+                "generation_manifest_digest": manifest_sha, "cold_high_water": "00000000000000000001",
+                "hot_state_digest": state_sha, "hot_roadmap_digest": roadmap_sha,
+                "work_graph_path": "WORK_GRAPH.json", "work_graph_digest": graph_sha,
+                "query_contract_version": "implementaudit.history-query.v1",
+                "source_epoch": generation, "degraded_state": "NONE",
+            }
+            pointer = {**pointer_body, "pointer_digest": hashlib.sha256(cjson(pointer_body)).hexdigest()}
+            pointer_ref = f"refs/implementaudit/current-generations/{controller}"
+            pointer_oid = blob_oid(repo, cjson(pointer))
+            run_git(repo, "update-ref", pointer_ref, pointer_oid)
+            receipt_ref = f"refs/implementaudit/continuity-receipts/{controller}/{generation}"
+            receipt_oid = blob_oid(repo, (
+                f"implementaudit.continuity-receipt.v3\t{controller}\t{claim}\t{run_id}\t{generation}\t"
+                f"{invalidation_oid}\t{pointer_ref}\t{pointer_oid}\t{pointer['pointer_digest']}\t"
+                f"{state_sha}\t{roadmap_sha}\tWORK_GRAPH.json\t{graph_sha}\t{manifest_oid}\t{manifest_sha}\t"
+                f"00000000000000000001\t{fixture['next_action']}\t{pred_ref}@{pred_oid}\n"
+            ).encode())
+            run_git(repo, "update-ref", receipt_ref, receipt_oid)
+            marker_oid = blob_oid(repo, (
+                f"implementaudit.current-generation-migration.v1\t{controller}\t{claim}\t{run_id}\t{generation}\t"
+                f"{pointer_ref}\timplementaudit.state-generation-pointer.v1\t{receipt_ref}\t{receipt_oid}\ttrue"
+            ).encode())
+            run_git(repo, "update-ref", f"refs/implementaudit/current-generation-migrations/{controller}", marker_oid)
+            route_ref = f"refs/implementaudit/route-decisions/{controller}"
+            route_oid = blob_oid(repo, cjson({"schema": "constructed-route-sentinel", "controller": controller}) + b"\n")
+            run_git(repo, "update-ref", route_ref, route_oid)
+            route_summary = {
+                "controller_id": controller, "controller_record_oid": controller_oid,
+                "ref": route_ref, "record_oid": route_oid, "record_identity": "sha256:" + "a" * 64,
+                "decision": "NOT_REQUIRED", "classification": "PURE_BOUNDED_READ_OR_VALIDATION",
+                "route_transaction_id": "sha256:" + "b" * 64, "obligation_id": None, "route_state": None,
+            }
+            return repo_top, run_root, route_summary
+
+        def load_oe(repo, tag):
+            mod_spec = importlib.util.spec_from_file_location(tag, repo / "scripts/operational-evidence.py")
+            mod = importlib.util.module_from_spec(mod_spec)
+            mod_spec.loader.exec_module(mod)
+            return mod
+
+        def flip_one_byte(raw):
+            last = b"#" if raw[-1:] != b"#" else b" "
+            return raw[:-1] + last
+
+        pad_512k = canonical_comp + b"\n# " + b"p" * (524288 - len(canonical_comp) - 4) + b"\n"
+        self.assertEqual(len(pad_512k), 524288)
+        over_512k = pad_512k + b"x"
+        self.assertEqual(len(over_512k), 524289)
+
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            # Positive controls across both real fences: current canonical, current peer, and exact 524,288 bytes.
+            for idx, (label, comp_bytes) in enumerate((
+                ("canonical", canonical_comp),
+                ("peer", peer_comp),
+                ("exact-524288", pad_512k),
+            )):
+                with self.subTest(positive=label):
+                    repo, run_root, route_summary = build_repo(base, f"pos-{idx}-{label}", comp_bytes)
+                    mod = load_oe(repo, f"oe_c03_pos_{idx}")
+
+                    @contextlib.contextmanager
+                    def stub_obs(*args, **kwargs):
+                        yield route_summary, None
+
+                    with patch.object(mod, "_native_current_observation_v1", side_effect=stub_obs):
+                        result = mod.collect_native_current()
+                    self.assertEqual(result["hot"]["work_graph_compiler_sha256"], hashlib.sha256(comp_bytes).hexdigest())
+
+            # Opening overflow at 524,289 bytes must fail closed.
+            with self.subTest(negative="opening-524289"):
+                repo, _, route_summary = build_repo(base, "neg-open-524289", over_512k)
+                mod = load_oe(repo, "oe_c03_open_over")
+
+                @contextlib.contextmanager
+                def stub_obs(*args, **kwargs):
+                    yield route_summary, None
+
+                with patch.object(mod, "_native_current_observation_v1", side_effect=stub_obs), \
+                        self.assertRaises(mod.OperationalEvidenceError) as err:
+                    mod.collect_native_current()
+                self.assertEqual(err.exception.code, "OE_NATIVE_CURRENT_FILE")
+
+            # Drift and bound enforcement independently at BOTH closing fences for both compilers and generic hot files.
+            for idx, (label, comp_bytes) in enumerate((("canonical", canonical_comp), ("peer", peer_comp))):
+                repo, run_root, route_summary = build_repo(base, f"fences-{idx}-{label}", comp_bytes)
+                mod = load_oe(repo, f"oe_c03_fences_{idx}")
+                comp_path = repo / "skills/implementaudit/scripts/compile-work-graph.py"
+                state_path = run_root / "STATE.md"
+                orig_state = state_path.read_bytes()
+                real_refs_match = mod._native_refs_match_v1
+
+                @contextlib.contextmanager
+                def stub_obs(*args, **kwargs):
+                    yield route_summary, None
+
+                for target_path, mutated, expected_code, expected_path, sublabel in (
+                    (comp_path, flip_one_byte(comp_bytes), "OE_NATIVE_CURRENT_CHANGED", "$native.hot", "same-size-drift"),
+                    (comp_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.final_file_fence", "compiler-524289"),
+                    (state_path, b"x" * 262145, "OE_NATIVE_CURRENT_FILE", "$native.final_file_fence", "generic-262145"),
+                ):
+                    with self.subTest(fence="final", subject=label, case=sublabel):
+                        comp_path.write_bytes(comp_bytes)
+                        state_path.write_bytes(orig_state)
+                        calls = [0]
+
+                        def refs_then_mutate(*a, **kw):
+                            calls[0] += 1
+                            ok = real_refs_match(*a, **kw)
+                            if calls[0] == 1:
+                                target_path.write_bytes(mutated)
+                            return ok
+
+                        yielded = False
+                        with patch.object(mod, "_native_current_observation_v1", side_effect=stub_obs), \
+                                patch.object(mod, "_native_refs_match_v1", side_effect=refs_then_mutate), \
+                                self.assertRaises(mod.OperationalEvidenceError) as err:
+                            with mod._observe_native_current_v1():
+                                yielded = True
+                        self.assertFalse(yielded)
+                        self.assertEqual(err.exception.code, expected_code)
+                        self.assertEqual(err.exception.path, expected_path)
+
+                for target_path, mutated, expected_code, expected_path, sublabel in (
+                    (comp_path, flip_one_byte(comp_bytes), "OE_NATIVE_CURRENT_CHANGED", "$native.hot", "same-size-drift"),
+                    (comp_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.closed_file_fence", "compiler-524289"),
+                    (state_path, b"x" * 262145, "OE_NATIVE_CURRENT_FILE", "$native.closed_file_fence", "generic-262145"),
+                ):
+                    with self.subTest(fence="closed", subject=label, case=sublabel):
+                        comp_path.write_bytes(comp_bytes)
+                        state_path.write_bytes(orig_state)
+                        yielded = False
+                        with patch.object(mod, "_native_current_observation_v1", side_effect=stub_obs), \
+                                self.assertRaises(mod.OperationalEvidenceError) as err:
+                            with mod._observe_native_current_v1():
+                                yielded = True
+                                target_path.write_bytes(mutated)
+                        self.assertTrue(yielded)
+                        self.assertEqual(err.exception.code, expected_code)
+                        self.assertEqual(err.exception.path, expected_path)
+
+            # Direct helper boundary proof for non-256 KiB members (.claimed 16 KiB, .controller 1 KiB).
+            for name, limit in (("claimed", 16 * 1024), ("controller", 1024)):
+                with self.subTest(helper_bound=name, limit=limit):
+                    probe = base / f"fence-{name}"
+                    exact = b"a" * limit
+                    probe.write_bytes(exact)
+                    oe._native_check_file_fence_v1({probe: (exact, limit)}, "$native.closed_file_fence", "changed")
+                    probe.write_bytes(exact + b"b")
+                    with self.assertRaises(oe.OperationalEvidenceError) as err:
+                        oe._native_check_file_fence_v1({probe: (exact, limit)}, "$native.closed_file_fence", "changed")
+                    self.assertEqual(err.exception.code, "OE_NATIVE_CURRENT_FILE")
+                    self.assertEqual(err.exception.path, "$native.closed_file_fence")
 
     def test_legacy_native_facts_preserve_mandatory_mapping_omission(self):
         collections = copy.deepcopy(SEED["collections"])

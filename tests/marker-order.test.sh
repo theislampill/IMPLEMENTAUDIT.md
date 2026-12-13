@@ -253,4 +253,33 @@ if bash scripts/check-marker-order.sh "$tmp/two-round-wrong-final-order.md" >/de
   exit 1
 fi
 
+# o440: AUDIT_HANDOFF is terminal for audit/phase/warning/probe emissions,
+# separately from phase-local ANDON_HANDOFF.
+for invalid in \
+  'AUDIT_START AUDIT_HANDOFF AUDIT_VERIFY' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF AUDIT_GAPS' \
+  'AUDIT_HANDOFF AUDIT_VERIFY' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF AUDIT_WARNING' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF IMPLEMENTAUDIT_PHASE_START' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF ANDON_PROBE' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE AUDIT_WARNING' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE IMPLEMENTAUDIT_PHASE_START' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE ANDON_PROBE'; do
+  printf '%s\n' $invalid > "$tmp/post-terminal.md"
+  if bash scripts/check-marker-order.sh "$tmp/post-terminal.md" > "$tmp/diagnostic" 2>&1; then
+    echo "accepted post-terminal sequence: $invalid" >&2
+    exit 1
+  fi
+  grep -Eq 'after AUDIT_HANDOFF|after terminal emission' "$tmp/diagnostic"
+done
+
+for valid in \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_GAPS AUDIT_HANDOFF'; do
+  printf '%s\n' $valid > "$tmp/valid-handoff.md"
+  bash scripts/check-marker-order.sh "$tmp/valid-handoff.md"
+done
+printf 'AUDIT_START\nAUDIT_VERIFY\nAUDIT_WARNING: trust-prior > 30%%\nAUDIT_COMPLETE\nIMPLEMENTAUDIT_RUN_COMPLETE\n' > "$tmp/valid-warning.md"
+bash scripts/check-marker-order.sh "$tmp/valid-warning.md"
+
 printf 'marker-order.test: ok\n'

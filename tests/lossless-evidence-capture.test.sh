@@ -171,11 +171,13 @@ cases = {
     "valid-literal": s.replace("npm run build", "producer --label 'one|two; precision > 0'"),
     "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
         "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
+    "dash-assign-chaining": s.replace("npm run build > evidence/build.log 2>&1 — property: structural;", "printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: structural;", 1),
+    "valid-literal-dash-assign": s.replace("npm run build > evidence/build.log 2>&1", "printf '%s' - MODE=x > evidence/build.log 2>&1", 1),
 }
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls; do
+for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls dash-assign-chaining valid-literal-dash-assign; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"

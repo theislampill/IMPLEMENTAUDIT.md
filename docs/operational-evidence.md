@@ -382,8 +382,13 @@ R0038 projects result, acceptance, receiving, physical custody and occurrences s
 The C03 read can hold the fixed R0035 owner observation open through its own
 read-only consumption. R0035 retains its source, input, continuity and R0033
 semantic checks on both sides; C03 corroborates the exact current identity and
-rechecks its own refs and bytes after owner closure. Historical peers retain the
-full separate reads. No serialized capture supplies this live observation.
+rechecks its own refs and bytes at both closing fences
+(`$native.final_file_fence` before provisional yield and
+`$native.closed_file_fence` after owner closure), preserving each member's
+exact opening allocation (including the 524,288-byte prospective compiler
+allocation and 262,144-byte generic hot-file limit) and full byte equality.
+Historical peers retain the full separate reads. No serialized capture supplies
+this live observation.
 For a canonical route selecting an unrelated role, the ordinary source adapter
 may return only an unavailable observation with null canonical facts; it does
 not prove currentness or absence of a route obligation. Applicable ordinary
