@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# validate-phase.sh â€” verify a phase spec has the required structure
+# validate-phase.sh — verify a phase spec has the required structure
 #
 # Usage: validate-phase.sh <path-to-phase-spec.md>
 #
@@ -190,7 +190,7 @@ phase_file="${1:-}"
 
 if [ "$phase_file" = "--explain" ]; then
   cat <<'EXPLAIN'
-validate-phase: a filled phase spec requires â€”
+validate-phase: a filled phase spec requires —
   markers: IMPLEMENTAUDIT_PHASE_START, IMPLEMENTAUDIT_PHASE_VERIFY,
            AGENTS_UPDATE_DECISION, CONTINUITY_DECISION, IMPLEMENTAUDIT_PHASE_DONE
   header fields: Task, Type, Run root, Baseline ref, Owner/source,
@@ -313,7 +313,7 @@ def check_units():
         if new_format:
             die("3+ declared units require unit_independence and change_class")
         sys.stderr.write(
-            "validate-phase: WARNING legacy spec â€” 3+ unit declarations lack "
+            "validate-phase: WARNING legacy spec — 3+ unit declarations lack "
             "unit_independence and change_class; newly authored specs require both\n")
         return
 
@@ -829,7 +829,7 @@ def check_steps():
 
     if not new_format:
         sys.stderr.write(
-            "validate-phase: WARNING legacy spec â€” no ordered `## Implementation "
+            "validate-phase: WARNING legacy spec — no ordered `## Implementation "
             "steps` section; newly authored specs carry ordered steps with "
             "per-step verification (see templates/phase-goal.txt)\n")
         return
@@ -854,7 +854,7 @@ def check_steps():
                  if not (re.search(r"verify:\s*\S", s, re.IGNORECASE)
                          and EXPECTED.search(s))]
     if no_verify:
-        die("each implementation step carries its own verify: command with expected success shape â€” commands only at the end of the phase do not reconstruct multi-step work: "
+        die("each implementation step carries its own verify: command with expected success shape — commands only at the end of the phase do not reconstruct multi-step work: "
             + "; ".join(no_verify[:3]))
 
     if (not re.search(r"(?mi)^##\s+Scope boundaries", text)

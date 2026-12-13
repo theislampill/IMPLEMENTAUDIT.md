@@ -1832,6 +1832,14 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   required. Historical package failures and previous budget records are intact;
   this source policy change is not a measured fit claim.
 
+  A builder change also changes the semantic-preservation evidence manifest
+  and the hosted C5 base selection. The V56 loader selects the revision 8
+  builder via its own base and execution members. V55 retains revision 7.
+  The setup owner checks the loader length and digest before selecting
+  a tuple. Mixed members must refuse before producer dispatch. See
+  test_hosted_current_reader_loads_actual_source_without_dispatch in
+  tests/composite-source-cases.py. Source loading confers no execution credit.
+
 ## DG18-PROSPECTIVE-WINDOWS-PERFORMANCE
 
 - The adopted complete-operation profile allows 60000 ms elapsed and

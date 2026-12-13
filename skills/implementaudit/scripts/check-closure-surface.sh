@@ -3187,7 +3187,7 @@ fi
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
   plan_rows="$(live_record "$plan")" || fail "cannot read superseded plan: $plan"
-  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* â€” [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
+  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
     || fail "superseded plan lacks SUPERSEDED_BY path and reason: $plan"
   bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' <<<"$plan_rows" \
     | grep -Ev '\|[[:space:]]*RECONCILIATION:[[:space:]]*(STALE|TODO|BLOCKED)[[:space:]]*$' \

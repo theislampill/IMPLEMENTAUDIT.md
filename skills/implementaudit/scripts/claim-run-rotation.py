@@ -5999,14 +5999,18 @@ def _require_live_epoch(state, epoch, boundary, head, tree):
     section = 'context epochs and instruction applicability'
     scoped = any(re.match(r'^##[ \t]', line) for line in lines)
     active = not scoped
+    preamble = True
     headers, rows = [], []
     count = 0
     for line in lines:
         if re.match(r'^##[ \t]', line):
+            preamble = False
             active = line[3:].strip().casefold() == section
             count += active
         elif re.match(r'^[ \t]*current epoch[ \t]*:', line, re.I):
-            headers.append((active, line))
+            # Typed projections put the header before all sections. The
+            # authoring template places it with the live epoch table.
+            headers.append((preamble or active, line))
         elif active and line.lstrip().startswith('|'):
             cells = record_cells(line)
             if cells[:1] == [epoch]:

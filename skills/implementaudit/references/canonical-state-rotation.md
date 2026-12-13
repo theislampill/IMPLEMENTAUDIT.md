@@ -1,4 +1,4 @@
-# Canonical current-state rotation â€” R0039
+# Canonical current-state rotation — R0039
 
 Status: **portable candidate; shared integration and native qualification are
 separate**. Related to #215. No lifecycle, closure, release, occurrence-observation, pending-consumption or model-routing authority.
