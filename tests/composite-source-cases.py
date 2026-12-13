@@ -3736,6 +3736,10 @@ else:
         # same physical original73 specimen as the finite-leaf receiver.
         routing = "scripts/check-audit-object-routing-contract.sh"
         retained_inputs = load("prefix_historical_inputs", ROOT / "tests/work-graph-historical-fixture.py")
+        marker = "scripts/check-marker-order.sh"
+        programs[marker] = {"sha256": hashlib.sha256(retained_inputs.original(marker)).hexdigest()}
+        self.assertEqual(programs[marker]["sha256"], prefix.PROGRAM_PINS[marker])
+        self.assertNotEqual(programs[marker], live_programs[marker])
         previous_routing = {"sha256": hashlib.sha256(retained_inputs.original(routing)).hexdigest()}
         self.assertEqual(previous_routing["sha256"], prefix.PROGRAM_PINS[routing])
         self.assertNotEqual(previous_routing, live_programs[routing])
@@ -3761,6 +3765,9 @@ else:
         stage_b = programs | {claim_checker: previous_checker, scanner: previous_scanner,
                               builder: {"sha256": hashlib.sha256(previous_builder).hexdigest()}}
         prefix.validate_programs({"files": stage_b}, profile=prefix.STAGE_B_COMPOSITE_PROFILE)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": stage_b | {marker: live_programs[marker]}},
+                                     profile=prefix.STAGE_B_COMPOSITE_PROFILE)
         # The closed shared-successor profile binds the previous repo-only builder.
         with self.assertRaisesRegex(ValueError, "executable"):
             prefix.validate_programs({"files": programs}, profile=prefix.SHARED_SUCCESSOR_COMPOSITE_PROFILE)

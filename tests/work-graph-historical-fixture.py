@@ -23,6 +23,10 @@ assert MANIFEST["scope"] == "HISTORICAL_INPUTS_ONLY_NOT_CURRENT_ACCEPTANCE"
 # Previously unchanged files absent from the original fixture manifest.
 # Retain exact cbb616cc bytes without editing that manifest or its source pins.
 SUPPLEMENTAL = {
+    "scripts/check-marker-order.sh": {
+        "specimen": "marker-order-before-live-claims/scripts/check-marker-order.sh", "bytes": 4672,
+        "sha256": "9764979aa3e1324e217828684e45ef67f40f14427537502a62ce3d66b6872b31", "mode": 0o755,
+    },
     "tests/cold-review-contract.test.sh": {
         "specimen": "original73-review/tests/cold-review-contract.test.sh", "bytes": 13130,
         "sha256": "a8ae7ee4004f594ef05be735e8e4ec702354ee1ff3b6adcef5b2e8d3f5e97d52", "mode": 0o644,
