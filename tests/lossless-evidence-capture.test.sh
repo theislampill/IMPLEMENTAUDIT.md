@@ -171,9 +171,10 @@ cases = {
     "valid-literal": s.replace("npm run build", "producer --label 'one|two; precision > 0'"),
     "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
         "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
-    "dash-assign-chaining": s.replace("npm run build > evidence/build.log 2>&1 — property: structural;", "printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: structural;", 1),
-    "valid-literal-dash-assign": s.replace("npm run build > evidence/build.log 2>&1", "printf '%s' - MODE=x > evidence/build.log 2>&1", 1),
+    "dash-assign-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: behavioral;", 1),
+    "valid-literal-dash-assign": s.replace(before, "printf '%s' - MODE=x > evidence/build.log 2>&1", 1),
 }
+assert cases["dash-assign-chaining"] != s and cases["valid-literal-dash-assign"] != s
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
@@ -189,6 +190,7 @@ for name in no-descriptor no-later-bank no-command-word no-command-after no-expa
       argument-only) reason='needs expected success shape' ;;
       negated*|time*) reason='negation inverts' ;;
       wrong-recorder) reason='requires whole capture' ;;
+      dash-assign-chaining) reason='full capture permits one verification producer|cannot authorize external' ;;
       *) reason='producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' ;;
     esac
     if grep -Eq "$reason" "$out"; then ok; else not_ok "unexpected refusal for $name"; fi

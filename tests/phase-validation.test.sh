@@ -829,7 +829,7 @@ base = saved.read_text(encoding='utf-8').replace(
     'Depends on phases: none\nunit_independence: independent\nchange_class: reversible-local',
     1,
 )
-old_row = '- npm run build \u2014 property: build succeeds; scope: app; expected: exit 0'
+old_row = '- npm run build \u2014 property: behavioral; acceptance: non-textual; scope: the app compiles from current sources; expected: exit 0 with no errors'
 assert old_row in base
 
 cases = [
