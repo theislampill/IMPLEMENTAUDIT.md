@@ -121,7 +121,7 @@ if not extras:
 else:
     if r["disposition"] != "PASS_WITH_SCOPE_GAP": fail("scope-gap disposition required")
     residuals = fields.get("residual risk",[])
-    missing = [item for item in extras if not any(item in line for line in residuals)]
+    missing = [item for item in extras if not any(re.search(r"(?<![\w.-])"+re.escape(item)+r"(?![\w.-])",line) for line in residuals)]
     if missing: fail(f"residual risk omits {missing}")
 
 stub_raw = os.environ.get("IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB")

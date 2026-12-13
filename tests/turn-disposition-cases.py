@@ -265,6 +265,13 @@ def main():
         ):
             case('r7-closure-state-' + name, 'TERMINAL_CLOSURE', True,
                 lambda r,p,options=options: quirk_rows(r,p,**options))
+        def quirk_heading(root,record,heading):
+            quirk_rows(root,record)
+            replace(root/'STATE.md','## Andon log',heading)
+        for name,heading in [('case','## ANDON LOG'),('illustration','## Andon log\n~~~\n## Example\n~~~')]:
+            case('r7-closure-repeat-'+name,'TERMINAL_CLOSURE',False,
+                 lambda r,p:quirk_heading(r,p,heading),
+                 contains='second distinct occurrence must use Blocker: environment-quirk',expected_exit=1)
         case('r7-closure-state-repeat-missing-discriminator', 'TERMINAL_CLOSURE', False,
             quirk_rows, contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
         for name, options in (
@@ -515,9 +522,11 @@ def main():
             else:
                 label='{{CRITERION_2}}' if root.name=='placeholder' else 'placeholder' if root.name=='placeholder-text' else root.name
                 s=s.replace("reads 'Hello'\n","reads 'Hello'\n- "+label+'\n').replace('constructed greeting fixture first-line check','constructed greeting fixture first-line check\n- [pass] '+label+': constructed second check')
+            if root.name=='empty-proof':
+                s=s.replace('empty-proof: constructed second check','empty-proof: placeholder')
             path.write_text(s)
         for name,reason in [('status','mismatched disposition'),('other-status',''),('link',''),
-                            ('placeholder','unverified required criterion'),('label',''),('TLS',''),('criterion 2','unverified required criterion'),('placeholder-text','unverified required criterion'),
+                            ('placeholder','unverified required criterion'),('label',''),('TLS',''),('empty-proof','unverified required criterion'),('criterion 2','unverified required criterion'),('placeholder-text','unverified required criterion'),
                             ('coldExample',''),('coldLive','absent-example.md'),('phase-example','')]:
             mode='NONTERMINAL_YIELD' if name.startswith('cold') or name=='phase-example' else 'TERMINAL_CLOSURE'
             case(name,mode,not reason,live_case,contains=reason,expected_exit=int(bool(reason)))

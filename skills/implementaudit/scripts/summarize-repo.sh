@@ -19,8 +19,9 @@ import re
 import sys
 
 target = pathlib.Path(sys.argv[1]).resolve(strict=True)
-if target.is_relative_to(pathlib.Path.cwd()):
-    target = target.relative_to(pathlib.Path.cwd())
+base = pathlib.Path.cwd().resolve(strict=True)
+if target.is_relative_to(base):
+    target = target.relative_to(base)
 text = target.read_text(encoding="utf-8")
 hand_authored = re.search(
     r"(?<![\w-])[\"']?generator[\"']?\s*:\s*[\"']?hand-authored[\"']?(?![\w-])",

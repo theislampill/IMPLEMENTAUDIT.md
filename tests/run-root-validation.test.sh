@@ -786,6 +786,15 @@ if output=$(bash "$helper" --micro "$tmp/fenced-decision" 2>&1) || [[ $output !=
   echo "illustrative recurrence decision was not discriminated" >&2
   exit 1
 fi
+if output=$(bash "$helper" --ledger "$tmp/fenced-decision/STATE.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "direct ledger counted illustrative decision" >&2
+  exit 1
+fi
+sed 's/^| 3 /  | 3 /' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/indented.md"
+if output=$(bash "$helper" --ledger "$tmp/indented.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "indented occurrence was lost" >&2
+  exit 1
+fi
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \
@@ -832,6 +841,15 @@ if bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/invalid-empty-
 fi
 if bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/decision-after-audit-complete.md" >/dev/null 2>&1; then
   printf 'run-root-validation.test: decision after AUDIT_COMPLETE must fail\n' >&2
+  exit 1
+fi
+
+mkdir "$tmp/failed-reader"
+printf '%s\n' '#!/bin/sh' 'exit 72' > "$tmp/failed-reader/awk"
+chmod +x "$tmp/failed-reader/awk"
+if output=$(PATH="$tmp/failed-reader:$PATH" bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" 2>&1) ||
+   [[ $output != *"Andon ledger read failed"* ]]; then
+  echo 'unavailable ledger reader was not discriminated' >&2
   exit 1
 fi
 
@@ -970,6 +988,11 @@ if bash "$helper" "$window_root" >/dev/null 2>&1; then
   exit 1
 fi
 
+sed -i '/^| Status | DONE |/a `| Status | open |`' "$window_root/STATE.md"
+if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
+  echo "inline example cancelled a live window refusal" >&2
+  exit 1
+fi
 sed -i 's/| Status | DONE |/| `Status` | DONE |/' "$window_root/STATE.md"
 if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
   echo "quoted status escaped window receiving" >&2

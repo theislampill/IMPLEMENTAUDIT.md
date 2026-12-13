@@ -113,30 +113,39 @@ if [ "$quirk_threshold" -eq 2 ]; then
   declare -A quirk_occurrences=()
   declare -A quirk_counts=()
   declare -A quirk_repeat_key=()
-  declare -A quirk_transport=()
   declare -A quirk_discriminator=()
   declare -A quirk_workaround=()
   declare -A quirk_refusal=()
 
+  quirk_rows="$(awk '
+    {
+      line=$0
+      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      if (fence!="") {
+        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
+        next
+      }
+      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);next}
+    }
+    /^## / {in_andon=tolower(line)~/^##[[:space:]]+andon log$/;next}
+    in_andon && /^[[:space:]]*\|/ {
+      gsub(/[[:space:]]*\|[[:space:]]*/, "|", line)
+      print line
+    }
+  ' "$state_file")" || fail "cannot read STATE occurrence rows"
+
   while IFS='|' read -r _ row_num occ phase class abnormality countermeasure rerun outcome _rest; do
-    trim() { local value="$1"; value="${value#"${value%%[![:space:]]*}"}"; value="${value%"${value##*[![:space:]]}"}"; printf '%s' "$value"; }
-    occ="$(trim "$occ")"
-    class="$(trim "$class")"
-    abnormality="$(trim "$abnormality")"
-    countermeasure="$(trim "$countermeasure")"
     has_discriminator=0
     printf '%s' "$abnormality" | grep -qiE 'Blocker:[[:space:]]*environment-quirk[[:space:]]*\(' \
       && has_discriminator=1
-    if [ "$has_discriminator" -eq 1 ] && [ "$class" != "transport-infrastructure" ]; then
-      fail "environment-quirk discriminator must use Class transport-infrastructure"
+    if [ "$class" != "transport-infrastructure" ]; then
+      [ "$has_discriminator" -eq 0 ] || fail "environment-quirk discriminator must use Class transport-infrastructure"
+      continue
     fi
+    raw_signature="$abnormality"
     if [ "$has_discriminator" -eq 1 ]; then
       raw_signature="${abnormality#*(}"
       raw_signature="${raw_signature%)*}"
-    elif [ "$class" = "transport-infrastructure" ]; then
-      raw_signature="$abnormality"
-    else
-      continue
     fi
     signature="$(normalize_quirk_signature "$raw_signature")"
     [ -n "$signature" ] || continue
@@ -148,31 +157,24 @@ if [ "$quirk_threshold" -eq 2 ]; then
         quirk_repeat_key[$signature]="$occurrence_key"
       fi
     fi
-    [ "$class" = "transport-infrastructure" ] && quirk_transport[$occurrence_key]=1
     [ "$has_discriminator" -eq 1 ] && quirk_discriminator[$occurrence_key]=1
-    if printf '%s' "$countermeasure" | grep -q 'Workaround:'; then
+    if [[ $countermeasure == *"Workaround:"* ]]; then
       disposition="$(printf '%s' "$countermeasure" | sed -E 's/.*Workaround:[[:space:]]*//; s/[[:space:]]*;.*$//')"
-      printf '%s' "$disposition" | grep -q '[[:alnum:]]' \
+      [[ $disposition =~ [[:alnum:]] ]] \
         || fail "Workaround: requires nonempty text"
       quirk_workaround[$occurrence_key]=1
     fi
-    if printf '%s' "$countermeasure" | grep -q 'Not memoized:'; then
+    if [[ $countermeasure == *"Not memoized:"* ]]; then
       disposition="$(printf '%s' "$countermeasure" | sed -E 's/.*Not memoized:[[:space:]]*//; s/[[:space:]]*;.*$//')"
-      printf '%s' "$disposition" | grep -q '[[:alnum:]]' \
+      [[ $disposition =~ [[:alnum:]] ]] \
         || fail "Not memoized: requires a nonempty reason"
       quirk_refusal[$occurrence_key]=1
     fi
-  done < <(awk '
-    /^## Andon log[[:space:]]*$/ { in_andon = 1; next }
-    /^## / && in_andon { exit }
-    in_andon && /^\|/ { print }
-  ' "$state_file")
+  done <<< "$quirk_rows"
 
   for signature in "${!quirk_counts[@]}"; do
     [ "${quirk_counts[$signature]}" -ge "$quirk_threshold" ] || continue
     repeat_key="${quirk_repeat_key[$signature]}"
-    [ -n "${quirk_transport[$repeat_key]+x}" ] \
-      || fail "second distinct occurrence must use Class transport-infrastructure"
     [ -n "${quirk_discriminator[$repeat_key]+x}" ] \
       || fail "second distinct occurrence must use Blocker: environment-quirk"
     if [ -z "${quirk_workaround[$repeat_key]+x}" ] && [ -z "${quirk_refusal[$repeat_key]+x}" ]; then

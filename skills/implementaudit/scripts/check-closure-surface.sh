@@ -2623,7 +2623,7 @@ def bind_assignment(helper,name,values):
 def authority_fields(raw,action):
     keys={"source","issued_at","grant_quote","scope","action"}
     data={}
-    for line in raw.decode().splitlines():
+    for line in live_lines(raw.decode()):
         key,sep,value=line.partition(":")
         key=key.casefold()
         if key in keys:
@@ -2640,20 +2640,49 @@ def authority_fields(raw,action):
     return data
 
 
-def residual_table(raw, fail):
-    active=False
-    sections=0
+def live_lines(text):
     fence=""
-    header=["Residual","Consequential","Disposition","Owner / policy ref","Evidence"]
-    found=False
-    rows=[]
-    for line in raw.decode("utf-8").splitlines():
+    for line in text.splitlines():
         m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():fence=""
         elif m:
             fence=m[1]
-        elif line.startswith("## "):
+        else:
+            yield line
+
+
+def bindings(text,kind,keys):
+    seen=set()
+    rows=[]
+    for line in live_lines(text):
+        if not re.match(r"(?i)^\s*"+kind+r"\b",line):
+            continue
+        if not line.startswith(kind+":"):
+            refuse(kind+" must use its exact unindented key")
+        fields={}
+        for part in line.split("|"):
+            key,sep,value=part.strip().partition(":")
+            if not sep or key in fields or not value.strip():
+                refuse("malformed or duplicate "+kind+" field")
+            fields[key]=value.strip()
+        if fields.keys()!=keys or not re.fullmatch(r"[A-Za-z0-9._-]+",fields[kind]):
+            refuse(kind+" requires the exact binding fields")
+        if fields[kind] in seen:
+            refuse("duplicate "+kind+" identity")
+        seen.add(fields[kind])
+        rows.append(fields)
+    return rows
+
+
+def residual_table(raw, fail):
+    active=False
+    sections=0
+    header=["Residual","Consequential","Disposition","Owner / policy ref","Evidence"]
+    found=False
+    rows=[]
+    for line in live_lines(raw.decode()):
+        if line.startswith("## "):
             active=line.rstrip().casefold()=="## occurrence resolution and residuals"
             sections+=active
         elif active and line.startswith("|"):
@@ -3045,21 +3074,7 @@ def state_residual(transaction):
 try:
     population = children(root / "mutation-transactions", optional=True)
     closure_text = read(closure).decode("utf-8")
-    declarations = []
-    names = set()
-    for line in closure_text.splitlines():
-        if not re.match(r"(?i)^\s*mutation-return\b", line):
-            continue
-        fields = {}
-        for part in line.split("|"):
-            key, separator, value = part.strip().partition(":")
-            if not separator or key in fields or not value.strip():
-                refuse("malformed mutation-return declaration")
-            fields[key] = value.strip()
-        if not line.startswith("mutation-return:") or set(fields) != {"mutation-return", "evidence-file", "evidence-sha256", "exit"} or not re.fullmatch(r"[A-Za-z0-9._-]+", fields["mutation-return"]) or fields["mutation-return"] in names:
-            refuse("ambiguous mutation-return declaration")
-        names.add(fields["mutation-return"])
-        declarations.append(fields)
+    declarations=bindings(closure_text,"mutation-return",{"mutation-return","evidence-file","evidence-sha256","exit"})
     if not population and not declarations:
         raise SystemExit(0)
     repo = Path(run(["git", "-C", root, "rev-parse", "--show-toplevel"]).strip())
@@ -3276,28 +3291,10 @@ for number, raw in enumerate(ledger.split(b"\n"), 1):
     # A later LF appended to an unterminated final row changes no old payload.
     records[number] = (row, hashlib.sha256(raw).hexdigest())
 
-declarations = []
-names = set()
 wanted = {"deferral-resolution", "decision-line", "decision-sha256", "resolution-line",
           "resolution-sha256", "authority-file", "authority-sha256", "evidence-file", "evidence-sha256"}
 closure_text = Path(closure).read_bytes().decode("utf-8")
-for line in closure_text.splitlines():
-    if not re.match(r"(?i)^\s*deferral-resolution\b", line):
-        continue
-    if not line.startswith("deferral-resolution:"):
-        die("deferral-resolution must use its exact unindented key")
-    fields = {}
-    for part in line.split("|"):
-        key, separator, value = part.strip().partition(":")
-        if not separator or key in fields or not value.strip():
-            die("malformed or duplicate deferral-resolution field")
-        fields[key] = value.strip()
-    if set(fields) != wanted or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("deferral-resolution", "")):
-        die("deferral-resolution requires the exact binding fields")
-    if fields["deferral-resolution"] in names:
-        die("duplicate deferral-resolution identity")
-    names.add(fields["deferral-resolution"])
-    declarations.append(fields)
+declarations=bindings(closure_text,"deferral-resolution",wanted)
 
 def selected_residuals():
     if not selected_state:
@@ -3358,27 +3355,9 @@ for number, (row, digest) in records.items():
 
 # Only an exact declared historical quotation is exempt. Every other byte in
 # every supplied evidence file retains the ordinary current-pending predicate.
-histories = []
-history_names = set()
 history_keys = {"resolved-history", "evidence-file", "evidence-sha256", "first-line",
                 "last-line", "resolution-file", "resolution-sha256", "residual"}
-for line in closure_text.splitlines():
-    if not re.match(r"(?i)^\s*resolved-history\b", line):
-        continue
-    if not line.startswith("resolved-history:"):
-        die("resolved-history must use its exact unindented key")
-    fields = {}
-    for part in line.split("|"):
-        key, separator, value = part.strip().partition(":")
-        if not separator or key in fields or not value.strip():
-            die("malformed or duplicate resolved-history field")
-        fields[key] = value.strip()
-    if set(fields) != history_keys or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("resolved-history", "")):
-        die("resolved-history requires the exact binding fields")
-    if fields["resolved-history"] in history_names:
-        die("duplicate resolved-history identity")
-    history_names.add(fields["resolved-history"])
-    histories.append(fields)
+histories=bindings(closure_text,"resolved-history",history_keys)
 
 deciding_evidence.update(relative(fields["resolution-file"]) for fields in histories)
 declared = {Path(os.path.abspath(name)) for name in evidence_paths} | deciding_evidence

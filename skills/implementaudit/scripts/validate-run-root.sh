@@ -99,7 +99,10 @@ import os,shlex
 def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
     header=None
     for line in text.splitlines():
-        if not line.startswith('|'): header=None;continue
+        if not line.startswith('|'):
+            if line.startswith('## ') or not header or 'Consequential' not in header:
+                header=None
+            continue
         cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
         if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
         if header is None:
@@ -342,7 +345,7 @@ def fields(text,section=None):
 def concrete(value):
     return bool(value and len(value.strip())>3 and value.lower() not in {'none','unknown','pending','todo','tbd','continue','wait'})
 def filled(value):
-    return concrete(value) and "{{" not in value and not re.fullmatch(r"<[^>]*>",value)
+    return concrete(value) and criterion(value)
 
 def criterion(label):
     return bool(label and "{{" not in label and not re.fullmatch(r"<[^>]*>|tbd|todo|n/a|none|unknown|pending|placeholder|criterion [0-9]+|work bullet|command [0-9]+|evidence [0-9]+|why one sentence|one.?line.?task",label,re.I))
@@ -1053,7 +1056,7 @@ PY
 fi
 
 check_recurrence_decision() {
-  local ledger="$1" findings invalid_lines missing_classes
+  local ledger="$1" findings
   findings="$(awk -F'|' '
     function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
     function owner_source(v) {
@@ -1064,11 +1067,20 @@ check_recurrence_decision() {
       while (v ~ /^\.\//) sub(/^\.\//, "", v)
       return v
     }
+    {
+      sub(/\r$/, "")
+      mark=trim($0)
+      if (fence!="") {
+        if (index(mark,fence)==1 && mark~/^(````*|~~~~*)$/) fence=""
+        next
+      }
+      if (match(mark,/^(````*|~~~~*)/)) {fence=substr(mark,1,RLENGTH);next}
+    }
     /^Mechanism-replacement decision:/ {
       if ($0 ~ /^Mechanism-replacement decision:[ \t]*(replace-mechanism|continue|escalate-to-convergence-mode)[ \t]*\([^()]*[[:alnum:]][^()]*\)[ \t]*$/) {
         valid_decision[NR]=1
       } else {
-        print "invalid\t" NR
+        invalid=invalid " " NR
       }
     }
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
@@ -1079,7 +1091,7 @@ check_recurrence_decision() {
     in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
-    in_andon && new_format && /^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
+    in_andon && new_format && /^[ \t]*\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
       occ=trim($3); cls=trim($5)
       if (occ == "" || cls == "") next
       key=cls SUBSEP occ
@@ -1099,18 +1111,12 @@ check_recurrence_decision() {
           if ((line + 0) > last_line[cls] &&
               (audit_complete_line == 0 || (line + 0) < audit_complete_line)) found=1
         }
-        if (!found) print "missing\t" cls
+        if (!found) missing=missing " " cls
       }
-    }' "$ledger")"
-
-  invalid_lines="$(printf '%s\n' "$findings" | awk -F'\t' '$1 == "invalid" { print $2 }' | tr '\n' ' ')"
-  if [ -n "$invalid_lines" ]; then
-    err "invalid Mechanism-replacement decision: line(s) $invalid_lines (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
-  fi
-  missing_classes="$(printf '%s\n' "$findings" | awk -F'\t' '$1 == "missing" { print $2 }' | tr '\n' ' ')"
-  if [ -n "$missing_classes" ]; then
-    err "Andon class(es) $missing_classes reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
-  fi
+      if (invalid!="") print "invalid Mechanism-replacement decision: line(s)" invalid " (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
+      if (missing!="") print "Andon class(es)" missing " reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
+    }' "$ledger")" || { err "Andon ledger read failed"; return; }
+  [ -z "$findings" ] || err "$findings"
 }
 
 intent_value() { sed -n "s/^$2:[[:space:]]*//p" "$1" | head -n1; }
@@ -1219,7 +1225,7 @@ check_background_chains() {
     fi
     polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^## /{log_section=tolower($0)=="## andon log"} log_section && NF>=9 && /^\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
+       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^## /{log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/} log_section && NF>=9 && /^[ \t]*\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
       err "background/$id poll_budget exceeded without matching hung-command Andon"
     fi
     if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
@@ -1628,44 +1634,6 @@ PY
 fi
 root_done=no
 state_flags=""
-if [ -f "$live_state" ]; then
-  state_flags="$(awk -F'|' '
-    function trim(v) {gsub(/^[ \t\x60]+|[ \t\x60]+$/, "", v);return v}
-    /^## / {section=tolower(trim(substr($0,4)));next}
-    trim($1)=="" && NF>=3 {
-      k=trim($2);v=trim($3)
-      if (k=="Status" && (section=="current phase" || !section)) status[section]=v
-      if ((section=="runtime artifacts" || !section) && tolower(v)=="complete" && k~/^<run-root>\/[A-Za-z]+\.md$/) print k
-    }
-    END {if (("current phase" in status ? status["current phase"] : status[""])=="DONE") print "DONE"}
-  ' "$live_state")" || exit 1
-  [[ $'\n'$state_flags$'\n' != *$'\nDONE\n'* ]] || root_done=yes
-fi
-if [ "$mode" = micro ]; then
-  [ -f "$state" ] || err "missing required artifact: STATE.md"
-else
-  template_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
-  for f in STATE.md PROTOCOL.md; do
-    artifact_path="$run_root/$f"; [ "$f" != STATE.md ] || artifact_path="$state"
-    if [ ! -f "$artifact_path" ]; then err "missing required artifact: $f"
-    elif ! has_non_whitespace "$artifact_path"; then err "required artifact is blank: $f"; fi
-  done
-  for f in ROADMAP.md THINKING.md sidecars.md tools.md context.md; do
-    artifact_path="$run_root/$f"; [ "$f" != ROADMAP.md ] || artifact_path="$roadmap"
-    if [ ! -f "$artifact_path" ]; then err "missing planning artifact: $f (required for dispatched phase runs)"
-    elif ! has_non_whitespace "$artifact_path"; then err "planning artifact is blank: $f"; fi
-    if [ "$root_done" = yes ] && [[ $state_flags == *"<run-root>/$f"* ]] &&
-       [ -f "$artifact_path" ] &&
-       cmp -s "$artifact_path" "$template_dir/$f"; then
-      err "planning artifact remains an unfilled template at DONE: $f"
-    fi
-  done
-fi
-
-if [ -d "$run_root/phases" ]; then
-  check_done_phase_captures
-fi
-
 if [ -f "$state" ]; then
   # Use one selected Andon table for both structural checks and readiness.
   legacy=0
@@ -1684,10 +1652,17 @@ if [ -f "$state" ]; then
       next
     }
     trim($1) != "" || NF < 2 { next }
+    {
+      field=$2
+      gsub(/^[[:space:]\x60]+|[[:space:]\x60]+$/, "", field)
+      if (section=="runtime artifacts" || section=="") {
+        value=$3
+        gsub(/^[[:space:]\x60]+|[[:space:]\x60]+$/, "", value)
+        if (tolower(value)=="complete" && field~/^<run-root>\/[A-Za-z]+\.md$/) artifacts=artifacts " " field
+      }
+    }
     section == "current phase" || (legacy && section == "") {
       table = section == "" ? "legacy" : "current"
-      field = $2
-      gsub(/^[[:space:]`]+|[[:space:]`]+$/, "", field)
       if (field == "Phase" || field == "Status") {
         seen[table,field]++
         if (NF != 4 || trim($4) != "") malformed[table] = 1
@@ -1758,6 +1733,7 @@ if [ -f "$state" ]; then
       }
       if (status !~ /^(open|READY_TO_DISPATCH|IN_PHASE|PAUSED|BLOCKED|INTERRUPTED|DONE)$/)
         print "STATE.md Status is not a contract token: " status
+      else if (status=="DONE") print "DONE" artifacts
       else if (status == "READY_TO_DISPATCH")
         for (key in unresolved) {
           phase = occurrence_phase[key]
@@ -1769,9 +1745,39 @@ if [ -f "$state" ]; then
     }
   ' "$live_state")"; then
     err "could not read STATE.md Current phase and Andon records"
+  elif [[ $readiness_error == DONE* ]]; then
+    root_done=yes
+    state_flags="$readiness_error"
   elif [ -n "$readiness_error" ]; then
     err "$readiness_error"
   fi
+fi
+if [ "$mode" = micro ]; then
+  [ -f "$state" ] || err "missing required artifact: STATE.md"
+else
+  template_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
+  for f in STATE.md PROTOCOL.md; do
+    artifact_path="$run_root/$f"; [ "$f" != STATE.md ] || artifact_path="$state"
+    if [ ! -f "$artifact_path" ]; then err "missing required artifact: $f"
+    elif ! has_non_whitespace "$artifact_path"; then err "required artifact is blank: $f"; fi
+  done
+  for f in ROADMAP.md THINKING.md sidecars.md tools.md context.md; do
+    artifact_path="$run_root/$f"; [ "$f" != ROADMAP.md ] || artifact_path="$roadmap"
+    if [ ! -f "$artifact_path" ]; then err "missing planning artifact: $f (required for dispatched phase runs)"
+    elif ! has_non_whitespace "$artifact_path"; then err "planning artifact is blank: $f"; fi
+    if [ "$root_done" = yes ] && [[ $state_flags == *"<run-root>/$f"* ]] &&
+       [ -f "$artifact_path" ] &&
+       cmp -s "$artifact_path" "$template_dir/$f"; then
+      err "planning artifact remains an unfilled template at DONE: $f"
+    fi
+  done
+fi
+
+if [ -d "$run_root/phases" ]; then
+  check_done_phase_captures
+fi
+
+if [ -f "$state" ]; then
   check_recurrence_decision "$live_state"
 
   if [ "$mode" = micro ]; then

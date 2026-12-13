@@ -5,6 +5,10 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Historical final receiving at 1d0c64bf accepted two distinct repeated errors without the required decision under an uppercase heading in a disposable fixture. Preserve earlier decisions at their recorded scopes. Corrective ownership and receiving remain with #265.
+
+A selected Andon section retains its live occurrences across heading case variations and illustrative subsections. Recovered commands do not excuse a missing repeat decision. Compare the distinct, duplicate and different-signature cases in tests/turn-disposition-cases.py.
+
 - Owner: `check-lesson-lift.sh` receives recurrence rows from the explicitly
   selected STATE input while the closure record supplies the canonical
   policy-lift decision. Selection follows the existing canonical read rule;
@@ -1448,6 +1452,10 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+Use the selected status to decide the verification window. Confirm the ledger reader completed before interpreting an empty result. See tests/run-root-validation.test.sh.
+
+A direct ledger reader failure gives no evidence of an empty occurrence set. Inline code before a table delimiter cannot supply a competing status. See tests/run-root-validation.test.sh.
+
 The selected live STATE governs recurrence, template completion,
 verification windows and poll overruns. Illustrations cannot close
 a duty or supply a missing citation. Keep the original file in the
@@ -1506,6 +1514,8 @@ and tests/turn-disposition-cases.py.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+Enumerate live labels before accepting same-line values. A detached second label is still ambiguous. Quoted option text cannot supply a physical redirect. Match operators against their unquoted spans and names against the original text. See tests/phase-validation.test.sh and tests/lossless-evidence-capture.test.sh.
 
 Keep each grant value on its label line. An empty label cannot reach
 across an example to borrow a later value. Observation of mutation
@@ -2452,6 +2462,10 @@ Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+A repository root reached through a Windows junction and its resolved target must use the same path basis for generated-owner inspection. The inspection lead is distinct from a proven output. The analogous POSIX symlink control already preserved the reference.
+
+Separate live closure bindings from illustrations, retaining original evidence bytes and current pending checks. A blank or explanatory line cannot hide the next consequential residual. The interposed component must be named as a distinct identifier. See tests/closure-deferral-resolution-cases.py and tests/scarce-resource-rehearsal-contract.test.sh.
 
 For a mutation disposition or deferral, check-closure-surface.sh
 receives the selected live residual table from independently observed

@@ -133,6 +133,22 @@ def main():
             replace(path,'\n## Final closure checker inputs','\n~~~\n## Final closure checker inputs')
         for composed in (False,True):
             case('illustrative-'+str(composed),False,append_pair,illustrative,terminal=composed)
+        def fenced_binding(root):
+            path=root/'closure.md'
+            lines=path.read_text().splitlines(True)
+            path.write_text(''.join('~~~\n'+line+'~~~\n' if line.startswith(
+                ('deferral-resolution:','resolved-history:')) else line for line in lines))
+        for label,setup in [('assignment',append_pair),('history',history)]:
+            for mode in (False,True):
+                case(label+'-fenced-'+str(mode),False,setup,fenced_binding,terminal=mode)
+        for name,sep in [('adjacent',''),('blank','\n'),('prose','\nExplanation\n'),
+                         ('resolved','\n'),('illustrative','~~~\n')]:
+            def extra(root):
+                line='| item-b | yes | unresolved | other-source | other.txt |\n'
+                if name=='resolved':line=line.replace('unresolved','validated-resolved')
+                if name=='illustrative':line+='~~~\n'
+                replace(root/'STATE.md','proof.txt |\n\n## Final','proof.txt |\n'+sep+line+'\n## Final')
+            case('neighbor-'+name,name in ('resolved','illustrative'),append_pair,extra,terminal=True)
         case('unpaired', False, append_pair, lambda r: replace(r / 'closure.md', 'deferral-resolution:', 'undeclared-resolution:'))
         case('wrong-row-hash', False, append_pair, lambda r: replace(r / 'closure.md', 'decision-sha256: ', 'decision-sha256: 0'))
         case('wrong-selected-state', False, append_pair, lambda r: replace(r / 'STATE.md', '| validated-resolved |', '| unresolved |'), terminal=True)

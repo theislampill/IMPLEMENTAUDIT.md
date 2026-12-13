@@ -225,6 +225,25 @@ PY
   else not_ok "wrong misplaced-capture refusal"; fi
 done
 
+for variant in literal actual; do
+  make_coverage_phase "$tmp/option.md"
+  "${py_cmd[@]}" - "$tmp/option.md" "$variant" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+before="npm run build > evidence/build.log 2>&1"
+after=("npm run build --label=' > evidence/build.log 2>&1 '" if sys.argv[2]=="literal"
+       else "npm run build --label='one > two' > evidence/build.log 2>&1")
+s=p.read_text(encoding='utf-8')
+assert s.count(before)==1
+p.write_text(s.replace(before,after),encoding='utf-8')
+PY
+  if bash "$phase_validator" "$tmp/option.md" >"$out" 2>&1; then
+    if [ "$variant" = actual ]; then ok; else not_ok "literal-only capture"; fi
+  elif [ "$variant" = literal ] && grep -Fq 'requires whole capture' "$out"; then ok
+  else not_ok "wrong attached-option decision"; fi
+done
+
 for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
   make_coverage_phase "$tmp/count.md"
   sed -i "s@^- Build command output.*@- claim: $claim widget checks observed; evidence: widget list; coverage: full; capture: evidence\\/build.log; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/count.md"

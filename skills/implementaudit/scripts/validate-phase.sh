@@ -83,12 +83,13 @@ for p in (phase, phase.parent, run):
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
 text="\n".join(live_lines(phase.read_text(encoding='utf-8')))
-def one(name):
- rows=re.findall(rf'(?m)^{re.escape(name)}:[ \t]*(\S.*)$',text)
- if len(rows)!=1: die(f'expected exactly one {name}: field')
- return rows[0].strip()
-pm=re.findall(r'(?m)^Phase:[ \t]*([1-9][0-9]*)\b',text)
-if len(pm)!=1 or int(pm[0])!=phase_no: die('Phase header does not equal requested phase')
+def one(name,source=text):
+ rows=[line for line in source.splitlines() if re.match(re.escape(name)+r'[ \t]*:',line,re.I)]
+ if len(rows)!=1 or not rows[0].startswith(name+':') or not rows[0].partition(':')[2].strip():
+  die(f'expected exactly one {name}: field')
+ return rows[0].partition(':')[2].strip()
+pm=re.match(r'([1-9][0-9]*)(?=\s|$)',one('Phase'))
+if not pm or int(pm[1])!=phase_no:die('Phase header does not equal requested phase')
 if one('Run root')!=run_rel: die('Run root field does not equal supplied run root')
 baseline=one('Baseline ref'); owner=one('Owner/source')
 try: claim=(run/'.claimed').read_text(encoding='utf-8').splitlines()
@@ -112,20 +113,18 @@ def section(name):
  blocks=re.findall(r'(?ms)^##[ \t]+'+name+r'\b(.*?)(?=^##[ \t]+|^---[ \t]*$|\Z)',text)
  if len(blocks)!=1:die('expected one '+name+' section')
  return blocks[0]
-sm=section('Scope boundaries')
-rows=re.findall(r'(?m)^Mutation scope:[ \t]*(\{[^\r\n]*\})[ \t]*$',sm)
-if len(rows)!=1: die('expected exactly one Mutation scope line')
+scope_line=one('Mutation scope',section('Scope boundaries'))
 def unique_pairs(pairs):
  d={}
  for k,v in pairs:
   if k in d: raise ValueError('duplicate JSON key')
   d[k]=v
  return d
-def parse(name,rows):
- try:return json.loads(rows[0],object_pairs_hook=unique_pairs)
+def parse(name,line):
+ try:return json.loads(line,object_pairs_hook=unique_pairs)
  except ValueError:die(name+' is not unique-key JSON')
-scope=parse('Mutation scope',rows)
-if list(scope)!=['in','out'] or not all(isinstance(scope.get(k),list) for k in ('in','out')): die('Mutation scope keys must be exactly in, out')
+scope=parse('Mutation scope',scope_line)
+if type(scope)!=dict or list(scope)!=['in','out'] or not all(isinstance(scope.get(k),list) for k in ('in','out')): die('Mutation scope keys must be exactly in, out')
 for k in ('in','out'):
  if not all(pathok(x) for x in scope[k]) or scope[k]!=sorted(set(scope[k]),key=str.encode): die(f'Mutation scope {k} paths must be unique sorted literals')
 text=section('Implementation steps')
@@ -135,8 +134,8 @@ rows=re.findall(rf'(?m)^- Step[ \t]+{step}:.*\n  mutation-authority:[ \t]*(\{{[^
 if len(rows)!=1: die('requested Step must carry exactly one immediate mutation-authority line')
 if len(re.findall(r'(?m)^[ \t]*mutation-authority:',text))!=len(re.findall(r'(?m)^- Step[ \t]+[1-9][0-9]*:.*\n  mutation-authority:',text)):
  die('detached mutation-authority line')
-auth=parse('mutation-authority',rows)
-if list(auth)!=['operation','source','destination']: die('mutation-authority keys/order must be operation, source, destination')
+auth=parse('mutation-authority',rows[0])
+if type(auth)!=dict or list(auth)!=['operation','source','destination']: die('mutation-authority keys/order must be operation, source, destination')
 op,source,dest=auth['operation'],auth['source'],auth['destination']
 if op not in {'replace','patch','delete','move'} or not pathok(source): die('invalid operation or source')
 if (op=='move' and (not pathok(dest) or dest==source)) or (op!='move' and dest is not None): die('invalid destination')
@@ -451,7 +450,7 @@ def check_commands():
         value = fields["coverage"].casefold()
         # Mask literal punctuation for operator checks only. Always match
         # the capture target against the original bytes at the same offsets.
-        syntax = re.sub(r"""(?<!\S)(?:'[^']*'|"[^"$\\\x60]*")(?=\s|$)""",
+        syntax = re.sub(r"""\\.|'[^']*'|"(?:\\.|[^"\\])*" """.rstrip(),
                          lambda m: re.sub(r"[|;>&]", "_", m[0]), command)
         capture_value = fields.get("capture", "")
         if not usable(capture_value):
@@ -464,15 +463,15 @@ def check_commands():
             die("mandatory commands must not share a capture file")
         captures.add(key)
         matches = [m for pattern in (WHOLE_CAPTURE, TEE_CAPTURE)
-                   for m in pattern.finditer(command)
-                   if m["target"].strip("'\"") == target]
+                   for m in pattern.finditer(syntax)
+                   if command[m.start("target"):m.end("target")].strip("'\"") == target]
         if not matches:
-            die("coverage: full requires whole capture; add whole-output capture redirection to the declared file: " + item)
+            die("full capture requires real operators; coverage: full requires whole capture; add whole-output capture redirection to the declared file: " + item)
         pipes = list(PIPELINE.finditer(syntax))
         window = WINDOW_EXCERPT.search(syntax)
         if window and pipes and not any(m.start() < window.start() for m in matches):
             die("whole capture must write the declared file before the truncating stage: " + item)
-        capture = next((m for m in matches if captures_all_streams(m, command)), None)
+        capture = next((m for m in matches if captures_all_streams(m, syntax)), None)
         if not capture:
             die("whole capture must preserve both stdout and stderr in the declared file: " + item)
         setup = PIPEFAIL.match(syntax)

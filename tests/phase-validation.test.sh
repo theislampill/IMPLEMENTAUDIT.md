@@ -519,8 +519,30 @@ PY
       exit 1
     fi
     test ! -s "$tmp/grant"
-    grep -Eq 'Phase header|exactly one Mutation scope|one immediate mutation-authority' "$tmp/refusal"
+    grep -Eq 'Phase header|exactly one Phase: field|exactly one Mutation scope|one immediate mutation-authority' "$tmp/refusal"
   done
+done
+for field in 'Mutation scope' Phase 'Baseline ref' 'Run root' Owner/source fractional; do
+  "${py_cmd[@]}" - "$authority_saved" "$authority_phase" "$field" <<'PY'
+from pathlib import Path
+import sys
+source, dest, field=sys.argv[1:]
+text=Path(source).read_text(encoding="utf-8")
+if field=="fractional":
+    text=text.replace("Phase: 2 of", "Phase: 2.5 of")
+else:
+    label=field+":"
+    other='{"in":[],"out":["src/routes/settings.ts"]}' if field=="Mutation scope" else "9"
+    assert text.count(label)==1
+    text=text.replace(label,label+"\n\n"+other+"\n"+label)
+Path(dest).write_text(text,encoding="utf-8")
+PY
+  if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/grant" 2>"$tmp/refusal"; then
+    echo "ambiguous phase field accepted: $field" >&2
+    exit 1
+  fi
+  test ! -s "$tmp/grant"
+  grep -Eq 'Phase header|exactly one .*: field' "$tmp/refusal"
 done
 for region in '/^Mutation scope:/p' '/^- Step 1:/,/^  mutation-authority:/p'; do
   sed -n "$region" "$authority_saved" > "$tmp/region"
