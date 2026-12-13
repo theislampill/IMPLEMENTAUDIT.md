@@ -79,13 +79,13 @@
     ]
   },
   "budget_revision": {
-    "revision": 7,
+    "revision": 8,
     "applicability": "prospective",
-    "owner": "DG18",
-    "supersedes_revision": 6,
+    "owner": "PORTFOLIO_COMPLETION",
+    "supersedes_revision": 7,
     "owner_approval": {
-      "path": "package/budgets/dg18-v7-owner-approval.md",
-      "sha256": "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30"
+      "path": "package/budgets/portfolio-v8-owner-approval.md",
+      "sha256": "13a90cd5817d5e7ed9522c4fe06c263563bf20aeadd0446b1d951fa09e9401bf"
     }
   },
   "budget_history": {
@@ -204,24 +204,42 @@
         "reserve_bytes": 2000,
         "owner": "PR255_COMPOSITE"
       }
+    },
+    "7": {
+      "canonical_plugin": {
+        "artifact_role": "canonical_plugin",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 720896,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      },
+      "standalone_compatibility": {
+        "artifact_role": "standalone_compatibility",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 720896,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      }
     }
   },
   "budgets": {
     "canonical_plugin": {
       "artifact_role": "canonical_plugin",
       "measurement": "final_deterministic_compressed_bytes",
-      "rounding_unit_bytes": 65536,
-      "cap_bytes": 720896,
+      "rounding_unit_bytes": 1,
+      "cap_bytes": 722000,
       "reserve_bytes": 2000,
-      "owner": "DG18"
+      "owner": "PORTFOLIO_COMPLETION"
     },
     "standalone_compatibility": {
       "artifact_role": "standalone_compatibility",
       "measurement": "final_deterministic_compressed_bytes",
-      "rounding_unit_bytes": 65536,
-      "cap_bytes": 720896,
+      "rounding_unit_bytes": 1,
+      "cap_bytes": 722000,
       "reserve_bytes": 2000,
-      "owner": "DG18"
+      "owner": "PORTFOLIO_COMPLETION"
     }
   },
   "generic_activegraph_dependency": false

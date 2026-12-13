@@ -46,8 +46,9 @@ s3e_contract_out="$tmp/s3e-w01-contract.out"
 if "${py_cmd[@]}" - "$fixture" \
     skills/implementaudit/references/phase-design.md \
     skills/implementaudit/SKILL.md \
-    >"$s3e_contract_out" <<'PY'
+    >"$s3e_contract_out" 2>&1 <<'PY'
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -68,14 +69,195 @@ phase = Path(sys.argv[2]).read_text(encoding="utf-8")
 skill = Path(sys.argv[3]).read_text(encoding="utf-8")
 if "Rule P4-17 — Triggered state-synthesis acceptance" not in phase:
     raise SystemExit("S3E-W01 RED: phase-design missing triggered state-synthesis acceptance")
-if "triggered state-synthesis acceptance and automated-action risk bounds" not in " ".join(skill.split()):
-    raise SystemExit("S3E-W01 RED: bootloader does not route automated-action decisions to phase-design")
+
+def phase_design_action_route(text):
+    """Recognize supported active-map and affirmative-clause forms, fail closed."""
+    active = []
+    fence = None
+    comment = False
+    for line in text.splitlines():
+        if comment:
+            if "-->" in line:
+                if line.split("-->", 1)[1].strip():
+                    return False
+                comment = False
+            continue
+        marker = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
+        if fence:
+            if re.fullmatch(r" {0,3}" + re.escape(fence[0]) +
+                            "{%d,}[ \t]*" % fence[1], line):
+                fence = None
+            continue
+        if marker:
+            if marker[1][0] == chr(96) and chr(96) in line[marker.end():]:
+                return False  # Invalid backtick info text is not an inert fence.
+            fence = (marker[1][0], len(marker[1]))
+            continue
+        # Inspect comment delimiters outside code spans, retaining the original
+        # line and literal destination bytes; never erase text to invent a path.
+        visible = re.sub(r"(\x60+).*?\1", "", line)
+        if "<!--" in visible:
+            before, after = visible.split("<!--", 1)
+            if before.strip() or ("-->" in after and after.split("-->", 1)[1].strip()):
+                return False  # Refuse mixed carriers; never erase active text.
+            comment = "-->" not in after
+            continue
+        active.append(line)
+    headers = [i for i, line in enumerate(active) if line == "## Reference Load Map"]
+    if len(headers) != 1:
+        return False
+    section = []
+    for line in active[headers[0] + 1:]:
+        if re.match(r"^#{1,2} ", line):
+            break
+        section.append(line)
+    preamble = " ".join(line.strip() for line in section[:next(
+        (i for i, line in enumerate(section) if re.match(r"^[-+*] ", line)), len(section))])
+    # Quote/lazy-continuation evidence is retained here, not deleted into a rule.
+    if not re.fullmatch(
+        r"Load references only (?:when the current gate needs them|as needed for the current gate):",
+        preamble.strip()):
+        return False
+    entries = []
+    entry = None
+    for line in section:
+        match = re.match(r"^[-+*] \x60references/phase-design\.md\x60:\s*(.*)$", line)
+        if re.match(r"^[-+*] ", line):
+            entry = [match[1]] if match else None
+            if entry is not None:
+                entries.append(entry)
+        elif entry is not None and line.strip():
+            # Receive attached/lazy continuation, including unsupported shapes.
+            # Never manufacture an affirmative entry by discarding its suffix.
+            entry.append(line.strip())
+    if len(entries) != 1:
+        return False
+    route = " ".join(" ".join(entries[0]).casefold().split())
+    scope = r"(?:automated and automation-proposed|automation-proposed and automated) actions?"
+    gate = r"the six-axis fail-closed gate for " + scope
+    purpose = (r"(?:(?:triggered )?state-synthesis acceptance and automated-action risk bounds"
+               r"|automated-action risk bounds and (?:triggered )?state-synthesis acceptance)")
+    prefix = r"(?:(?:phase slicing, critique(?:,| and) quality, )|(?:load (?:this reference )?for ))?"
+    purpose_seen = gate_seen = False
+    for sentence in re.split(r"\.\s*", route):
+        clause = sentence.strip()
+        if not clause:
+            continue
+        relation = re.fullmatch(prefix + purpose + r"(?:, (?P<gate>including|with) " + gate + r")?", clause)
+        if relation:
+            purpose_seen = True
+            gate_seen = gate_seen or relation["gate"] is not None
+        elif re.fullmatch(
+                r"(?:it owns|this reference owns) " + gate +
+                r"|the six-axis fail-closed gate (?:governs|applies to|is required for) " + scope +
+                r"|" + gate + r" is (?:required|mandatory)", clause):
+            gate_seen = True
+        elif re.fullmatch(r"(?:the )?(?:action )?gate is (?:required(?:, not optional)?|mandatory|not optional)", clause):
+            pass  # Clarification cannot establish a missing six-axis obligation.
+        elif re.fullmatch(
+                r"(?:this route|this reference) does not (?:grant|confer|provide) "
+                r"(?:release|publication|deployment|integration) (?:authority|authorization|permission)"
+                r"|(?:release|publication|deployment|integration) (?:authority|authorization|permission) "
+                r"(?:must be obtained|is required) separately"
+                r"|separate (?:release|publication|deployment|integration) "
+                r"(?:authority|authorization|permission) is required", clause):
+            pass  # A complete independent authority limit cannot waive this gate.
+        elif re.fullmatch(r"phase slicing, critique(?:,| and) quality", clause):
+            pass
+        elif re.fullmatch(
+                r"load also for (?:decision-governing measurement, evaluator, empirical, model or joint-system"
+                r"|evaluator) claims(?:, even without phases)?", clause):
+            pass  # B4's separate claim route is not S3E gate evidence.
+        else:
+            # Unknown or contradictory modifiers are not affirmative evidence.
+            # This finite correspondence grammar makes no universal prose claim.
+            return False
+    return purpose_seen and gate_seen
+
+# P4-12/P4-16: the same predicate must accept equivalent operative routes and
+# reject known-bad polarity, destination and inert/disconnected-text witnesses.
+# These are bounded source-correspondence controls, not a general language oracle.
+item = "- " + chr(96) + "references/phase-design.md" + chr(96) + ": "
+header = "## Reference Load Map\nLoad references only when the current gate needs them:\n\n"
+incumbent = item + (
+    "phase slicing, critique, quality, triggered state-synthesis acceptance and "
+    "automated-action risk bounds, including the six-axis fail-closed gate for "
+    "automated and automation-proposed action.")
+current = incumbent.replace("triggered ", "") + " Load also for evaluator claims, even without phases."
+paraphrase = item + (
+    "automated-action risk bounds and state-synthesis acceptance. The six-axis "
+    "fail-closed gate governs automated and automation-proposed action.")
+inverted = item + (
+    "Do not load this reference for triggered state-synthesis acceptance and "
+    "automated-action risk bounds. Do not apply the six-axis fail-closed gate to "
+    "automated and automation-proposed action.")
+basic = item + "phase slicing and critique."
+route_controls = (
+    ("incumbent", header + incumbent, True),
+    ("current-paraphrase-with-unphased-route", header + current, True),
+    ("clause-reordered-paraphrase", header + paraphrase, True),
+    ("conditional-load-paraphrase", (header + current).replace(
+        "when the current gate needs them", "as needed for the current gate"), True),
+    ("polarity-inversion", header + inverted, False),
+    ("passive-polarity-inversion", header + inverted.replace(
+        "Do not load this reference for", "This reference must not be used for"), False),
+    ("wrong-destination", header + incumbent.replace("phase-design.md", "unrelated.md"), False),
+    ("duplicate-destination", header + incumbent + "\n" + incumbent, False),
+    ("disconnected-words", header + basic + "\n\n## Other\n" + incumbent, False),
+    ("quoted-map", "\n".join("> " + line for line in (header + incumbent).splitlines()), False),
+    ("commented-map", "<!--\n" + header + incumbent + "\n-->", False),
+    ("fenced-map", "~~~text\n" + header + incumbent + "\n~~~", False),
+    ("missing-risk-bounds", header + incumbent.replace("risk bounds", "context"), False),
+    ("missing-six-axis-gate", header + incumbent.replace("six-axis", "advisory"), False),
+    ("fail-open-gate", header + incumbent.replace("fail-closed", "fail-open"), False),
+    ("missing-automation-proposed-scope", header + incumbent.replace(" and automation-proposed", ""), False),
+    ("unconditional-loading", (header + incumbent).replace(
+        "Load references only when the current gate needs them:", "Load every reference for every task:"), False),
+    ("required-not-optional-clarification", header + current + " The action gate is required, not optional.", True),
+    ("separate-authority-limit", header + current + " This route does not grant release authority.", True),
+    ("nonclosing-fence-carrier", "~~~text\n~~~not-a-closer\n" + header + incumbent + "\n~~~", False),
+    ("literal-comment-in-destination", header + incumbent.replace(
+        "phase-design.md", "phase<!--literal-->-design.md"), False),
+    ("duplicate-alternate-bullet", header + incumbent + "\n" + incumbent.replace("- ", "* ", 1), False),
+    ("lazy-quoted-preamble", (header + incumbent).replace(
+        "Load references only", "> Quoted carrier\nLoad references only"), False),
+    ("unavailable-gate", header + item + (
+        "state-synthesis acceptance and automated-action risk bounds. The six-axis "
+        "fail-closed gate for automated and automation-proposed action is unavailable."), False),
+    ("separate-authority-paraphrase", header + current +
+        " Publication authorization must be obtained separately.", True),
+    ("authority-waiver-of-gate", header + incumbent +
+        " The preceding requirement is waived for release authorization.", False),
+    ("lazy-active-contradiction", header + incumbent +
+        "\nThis reference must not be used for automated and automation-proposed action.", False),
+    ("indented-active-contradiction", header + incumbent +
+        "\n    This reference must not be used for automated and automation-proposed action.", False),
+    ("lazy-affirmative-clarification", header + incumbent +
+        "\nThe action gate is required, not optional.", True),
+    ("indented-affirmative-clarification", header + incumbent +
+        "\n    The action gate is required, not optional.", True),
+    ("interrogative-gate", (header + paraphrase).replace("action.", "action?"), False),
+    ("b4-clause-waiver", header + incumbent +
+        " Load also for evaluator claims, even without phases; the preceding requirement is waived.", False),
+    ("standalone-inert-comment", header + incumbent + "\n<!-- annotation -->", True),
+    ("mixed-active-comment-contradiction", header + incumbent +
+        "\n  This reference must not be used for automated and automation-proposed action. <!-- note -->", False),
+    ("active-comment-closing-suffix", header + incumbent +
+        "\n<!-- annotation\n--> This reference must not be used for automated action.", False),
+    ("invalid-backtick-fence-carrier", header + incumbent + "\n" +
+        chr(96) * 3 + "bad" + chr(96) + "info\nThis reference must not be used for automated action.\n" +
+        chr(96) * 3, False),
+)
+for name, text, expected_acceptance in route_controls:
+    if phase_design_action_route(text) != expected_acceptance:
+        raise SystemExit(f"S3E-W01 RED: route correspondence control failed: {name}")
+if not phase_design_action_route(skill):
+    raise SystemExit("S3E-W01 RED: positive bounded phase-design action-route correspondence not established")
+print(f"S3E-W01 route correspondence: ok ({len(route_controls)} named controls)")
 normalized_phase = " ".join(phase.split())
 if ("automated or automation-proposed consequential action" not in normalized_phase or
         "if any is unbounded, block the action" not in normalized_phase):
     raise SystemExit("S3E-W01 RED: six-axis action envelope is not fail-closed for automation-proposed action")
-if "six-axis fail-closed gate" not in " ".join(skill.split()):
-    raise SystemExit("S3E-W01 RED: bootloader route does not expose the fail-closed action gate")
 if "held-outs without exposing answers/distractors" not in phase:
     raise SystemExit("P4-16 RED: distractors missing from the non-exposure boundary")
 if "Easier assertions, goldens, answers," not in phase:

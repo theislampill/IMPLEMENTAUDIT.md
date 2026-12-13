@@ -33,6 +33,7 @@ import ast
 import io
 import json
 import hashlib
+import functools
 import re
 import shlex
 import signal
@@ -309,31 +310,62 @@ def python_array_invokes(helper, content):
     return False
 
 
-def captured_python_library(helper, content):
-    # A package library must be loaded from the physical sibling and executed
-    # from the captured buffer. Merely mentioning a filename is not a route.
+@functools.lru_cache(maxsize=None)
+def python_library_facts(content):
+    # Reuse immutable syntax facts only for these exact owner bytes in this
+    # invocation. Each helper still receives its own source/identity decision.
     try:
         tree = ast.parse(content)
     except SyntaxError:
-        return False
-    constants = {target.id: node.value.value for node in tree.body if isinstance(node, ast.Assign)
-                 and isinstance(node.value, ast.Constant) for target in node.targets if isinstance(target, ast.Name)}
+        return None
+    constants = tuple((target.id, node.value.value) for node in tree.body if isinstance(node, ast.Assign)
+                      and isinstance(node.value, ast.Constant) for target in node.targets if isinstance(target, ast.Name))
+    functions = tuple((node, tuple(ast.walk(node))) for node in tree.body if isinstance(node, ast.FunctionDef))
+    call_edges = tuple((function.name, frozenset(node.func.id for node in nodes
+                        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name)))
+                       for function, nodes in functions)
+    main_dispatch = []
+    for function, nodes in functions:
+        if function.name != "main":
+            continue
+        choices = tuple(ast.unparse(keyword.value) for node in nodes if isinstance(node, ast.Call)
+                        and isinstance(node.func, ast.Attribute) and isinstance(node.func.value, ast.Name)
+                        and node.func.value.id == "parser" and node.func.attr == "add_argument"
+                        and node.args and isinstance(node.args[0], ast.Constant) and node.args[0].value == "command"
+                        for keyword in node.keywords if keyword.arg == "choices")
+        tests = tuple(ast.unparse(node.test) for node in function.body if isinstance(node, ast.If)
+                      and len(node.body) == 1 and isinstance(node.body[0], ast.Return)
+                      and isinstance(node.body[0].value, ast.Call)
+                      and isinstance(node.body[0].value.func, ast.Name)
+                      and node.body[0].value.func.id == "_typed_pair_main"
+                      and len(node.body[0].value.args) == 1 and not node.body[0].value.keywords
+                      and isinstance(node.body[0].value.args[0], ast.Name) and node.body[0].value.args[0].id == "args")
+        main_dispatch.append((choices, tests))
+    named_calls = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            named_calls.setdefault(node.func.id, []).append(node.lineno)
     # A top-level wrapper whose body directly exec()s one positional
     # parameter executes the compiled buffer passed in that position.
     exec_wrappers = {}
-    for wrapper in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
+    for wrapper, nodes in functions:
         params = [arg.arg for arg in wrapper.args.args]
-        for node in ast.walk(wrapper):
+        for node in nodes:
             if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "exec"
                     and node.args and isinstance(node.args[0], ast.Name) and node.args[0].id in params):
                 exec_wrappers[wrapper.name] = params.index(node.args[0].id)
-    for function in (node for node in tree.body if isinstance(node, ast.FunctionDef)):
-        nodes = list(ast.walk(function))
-        calls = [node for node in nodes if isinstance(node, ast.Call)]
-        if not any(isinstance(node, ast.Constant) and node.value == helper for node in nodes):
-            continue
+    facts, compiler_assignments = [], ()
+    for function, nodes in functions:
         if not any(isinstance(node, ast.Name) and node.id == "__file__" for node in nodes):
             continue
+        calls = [node for node in nodes if isinstance(node, ast.Call)]
+        siblings = frozenset(arg.value for call in calls
+                             if isinstance(call.func, ast.Attribute) and call.func.attr in {"with_name", "join"}
+                             for arg in call.args if isinstance(arg, ast.Constant) and isinstance(arg.value, str))
+        if not siblings:
+            continue
+        literals = frozenset(node.value for node in nodes
+                             if isinstance(node, ast.Constant) and isinstance(node.value, str))
         captured = set()
         for node in nodes:
             if not isinstance(node, ast.Assign) or not isinstance(node.value, ast.Call):
@@ -360,22 +392,48 @@ def captured_python_library(helper, content):
                                and len(call.args) > exec_wrappers[call.func.id]
                                and compiled_capture(call.args[exec_wrappers[call.func.id]])))
                        for call in calls)
-        invoked = any(isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
-                      and node.func.id == function.name and not function.lineno <= node.lineno <= function.end_lineno
-                      for node in ast.walk(tree))
-        sibling = any(isinstance(call.func, ast.Attribute) and call.func.attr in {"with_name", "join"}
-                      and any(isinstance(arg, ast.Constant) and arg.value == helper for arg in call.args)
-                      for call in calls)
-        if not (captured and executed and invoked and sibling):
+        # The selected compiler loader retains a compiled local until its
+        # source/selection checks finish. Keep this additional shape separate
+        # from the existing direct-buffer library checks.
+        compiler_executed = False
+        if function.name == "_load_typed_compiler":
+            compiler_assignments = tuple(ast.unparse(node) for node in nodes if isinstance(node, ast.Assign))
+            compiled_names = {target.id for node in nodes if isinstance(node, ast.Assign)
+                              and isinstance(node.value, ast.IfExp)
+                              and isinstance(node.value.test, ast.Name) and node.value.test.id == "execute"
+                              and compiled_capture(node.value.body)
+                              and isinstance(node.value.orelse, ast.Constant) and node.value.orelse.value is None
+                              for target in node.targets if isinstance(target, ast.Name)}
+            compiler_executed = any(isinstance(call.func, ast.Name) and call.func.id in exec_wrappers
+                                    and len(call.args) > exec_wrappers[call.func.id]
+                                    and isinstance(call.args[exec_wrappers[call.func.id]], ast.Name)
+                                    and call.args[exec_wrappers[call.func.id]].id in compiled_names
+                                    for call in calls)
+        invoked = any(not function.lineno <= line <= function.end_lineno
+                      for line in named_calls.get(function.name, ()))
+        guards = tuple(ast.unparse(node.test) for node in nodes if isinstance(node, ast.If)
+                       and any(isinstance(child, ast.Raise) for child in node.body))
+        facts.append((function.name, literals, bool(captured), executed, invoked, siblings, guards, compiler_executed))
+    return constants, tuple(facts), call_edges, compiler_assignments, tuple(main_dispatch)
+
+
+def captured_python_library(helper, content):
+    # A package library must be loaded from the physical sibling and executed
+    # from the captured buffer. Merely mentioning a filename is not a route.
+    parsed = python_library_facts(content)
+    if parsed is None:
+        return False
+    constants, facts, _edges, _assignments, _dispatch = parsed
+    constants = dict(constants)
+    for _name, literals, captured, executed, invoked, siblings, guards, _compiler in facts:
+        if helper not in literals or helper not in siblings or not (captured and executed and invoked):
             continue
         if helper == "canonical_hot_projection.py":
             raw = projection_payloads["standalone_compatibility"]["scripts/" + helper]
             if (constants.get("_HOT_PROJECTION_MODULE_BYTES") != len(raw)
                     or constants.get("_HOT_PROJECTION_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
                 return False
-            guards = [node for node in nodes if isinstance(node, ast.If)
-                      and any(isinstance(child, ast.Raise) for child in node.body)]
-            if not any(all(token in ast.unparse(guard.test) for token in
+            if not any(all(token in guard for token in
                            ("len(_source)", "_HOT_PROJECTION_MODULE_BYTES", "sha256(_source)", "_HOT_PROJECTION_MODULE_SHA256"))
                        for guard in guards):
                 return False
@@ -384,9 +442,7 @@ def captured_python_library(helper, content):
             if (constants.get("_TYPED_PAIR_MODULE_BYTES") != len(raw)
                     or constants.get("_TYPED_PAIR_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
                 return False
-            guards = [node for node in nodes if isinstance(node, ast.If)
-                      and any(isinstance(child, ast.Raise) for child in node.body)]
-            if not any(all(token in ast.unparse(guard.test) for token in
+            if not any(all(token in guard for token in
                            ("len(raw)", "_TYPED_PAIR_MODULE_BYTES", "sha256(raw)", "_TYPED_PAIR_MODULE_SHA256"))
                        for guard in guards):
                 return False
@@ -395,14 +451,99 @@ def captured_python_library(helper, content):
             if (constants.get("NATIVE_INPUT_MODULE_BYTES") != len(raw)
                     or constants.get("NATIVE_INPUT_MODULE_SHA256") != hashlib.sha256(raw).hexdigest()):
                 return False
-            guards = [node for node in nodes if isinstance(node, ast.If)
-                      and any(isinstance(child, ast.Raise) for child in node.body)]
-            if not any(all(token in ast.unparse(guard.test) for token in
+            if not any(all(token in guard for token in
                            ("len(raw)", "NATIVE_INPUT_MODULE_BYTES", "sha256(raw)", "NATIVE_INPUT_MODULE_SHA256"))
                        for guard in guards):
                 return False
         return True
     return False
+
+
+def typed_compiler_consumer(content, shell_content):
+    # A bounded recognizer for the existing typed-pair consumer, not a general
+    # Python call-graph proof or admission decision. The actual loader is also
+    # exercised by the existing helper test wrapper with inert source fixtures.
+    parsed = python_library_facts(content)
+    if parsed is None:
+        return False
+    constants, facts, edge_rows, assignments, main_dispatch = parsed
+    # Evaluate only the known argument selector's literal/boolean syntax as
+    # data. A named call behind a false condition supplies no dispatch. This
+    # does not execute candidate code or infer arbitrary Python control flow.
+    def selects(node, command):
+        if isinstance(node, ast.Constant) and type(node.value) is bool:
+            return node.value
+        if isinstance(node, ast.BoolOp) and isinstance(node.op, (ast.And, ast.Or)):
+            values = [selects(value, command) for value in node.values]
+            if any(value is None for value in values):
+                return None
+            return all(values) if isinstance(node.op, ast.And) else any(values)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.Not):
+            value = selects(node.operand, command)
+            return None if value is None else not value
+        if (isinstance(node, ast.Compare) and len(node.ops) == len(node.comparators) == 1
+                and isinstance(node.left, ast.Attribute) and node.left.attr == "command"
+                and isinstance(node.left.value, ast.Name) and node.left.value.id == "args"):
+            try:
+                value = ast.literal_eval(node.comparators[0])
+            except (ValueError, TypeError, SyntaxError):
+                return None
+            if isinstance(node.ops[0], (ast.In, ast.NotIn)) and isinstance(value, (tuple, list, set)):
+                if not all(type(item) is str for item in value):
+                    return None
+                return (command in value) if isinstance(node.ops[0], ast.In) else (command not in value)
+            if isinstance(node.ops[0], (ast.Eq, ast.NotEq)) and type(value) is str:
+                return (command == value) if isinstance(node.ops[0], ast.Eq) else (command != value)
+        return None
+    if len(main_dispatch) != 1:
+        return False
+    choices, tests = main_dispatch[0]
+    if len(choices) != 1 or len(tests) != 1:
+        return False
+    try:
+        commands = ast.literal_eval(choices[0])
+        test = ast.parse(tests[0], mode="eval").body
+    except (ValueError, TypeError, SyntaxError):
+        return False
+    if not isinstance(commands, (tuple, list, set)) or not all(type(command) is str for command in commands):
+        return False
+    expected = {"typed-prepare", "typed-publish"}
+    if not expected <= set(commands) or any(selects(test, command) is not (command in expected) for command in commands):
+        return False
+    required_edges = {
+        "main": {"_typed_pair_main"},
+        "_typed_pair_main": {"prepare_typed_pair_v1", "publish_typed_pair_v1"},
+        "prepare_typed_pair_v1": {"_typed_compiler_admission", "typed_pair_helper"},
+        "publish_typed_pair_v1": {"_typed_compiler_admission", "typed_pair_helper", "_publish_progress"},
+        "_publish_progress": {"_typed_compiler_admission", "typed_pair_helper"},
+        "typed_pair_helper": {"_load_typed_pair_module", "_load_typed_compiler"},
+        "_load_typed_compiler": {"_check_typed_compiler_admission", "_exec_typed_module"},
+    }
+    for name, calls in required_edges.items():
+        selected = [edges for function, edges in edge_rows if function == name]
+        if len(selected) != 1 or not calls <= selected[0]:
+            return False
+    for operation in ("prepare", "publish"):
+        if not re.search(r'^  --' + operation + r'-typed-pair\) rotation_operation=typed-' + operation + r' ;;$',
+                         shell_content, re.M):
+            return False
+    if dict(constants).get("_TYPED_COMPILER_PATH") != "skills/implementaudit/scripts/compile-work-graph.py":
+        return False
+    required_assignments = {
+        "record = _check_typed_compiler_admission(admission['record'])",
+        "source = Path(__file__).absolute().with_name('compile-work-graph.py')",
+        "pinned = stack.enter_context(PinnedFile(source, max_bytes=_typed_admission_limit(record)))",
+        "buffer = pinned.read()", "digest = _sha256(buffer)",
+    }
+    if not required_assignments <= set(assignments):
+        return False
+    selected = [fact for fact in facts if fact[0] == "_load_typed_compiler"]
+    if len(selected) != 1:
+        return False
+    _name, literals, captured, _executed, invoked, siblings, guards, compiler_executed = selected[0]
+    return ("compile-work-graph.py" in literals & siblings and captured and invoked and compiler_executed
+            and "len(buffer) != record['bytes']" in guards and "digest != record['sha256']" in guards)
+
 
 def captured_shell_companion(helper, content):
     # Recognize the reviewed buffer launcher as an actual shell command. Do not
@@ -667,6 +808,17 @@ for helper in helpers:
             raise SystemExit(f"check-helper-reachability: caller does not invoke {helper}: {caller_rel}")
     elif caller_rel != "-":
         raise SystemExit(f"check-helper-reachability: nonautomatic helper declares caller: {helper}")
+
+# One primary applicability class remains per member. The compiler's later
+# internal use supplements its standalone diagnostic row at the existing modes.
+compiler_owner = selected_owner("R#typed-pair-preparation-and-publication", "compile-work-graph.py", "consumer owner")[1]
+if not all(token in compiler_owner for token in
+           ("compile-work-graph.py", "claim-run-rotation.py", "typed_pair_helper", "_load_typed_compiler")):
+    raise SystemExit("check-helper-reachability: typed compiler consumer declaration absent")
+if not typed_compiler_consumer(
+        selected_owner("scripts/claim-run-rotation.py", "compile-work-graph.py", "consumer")[1],
+        selected_owner("scripts/claim-run.sh", "compile-work-graph.py", "consumer dispatch")[1]):
+    raise SystemExit("check-helper-reachability: typed compiler consumer route/capture absent")
 
 if not census_only:
     # These bounded source probes execute the documented Python commands from

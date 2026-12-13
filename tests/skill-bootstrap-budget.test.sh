@@ -115,6 +115,21 @@ governor.write_text(text.replace(route, " ".join(route.split())), encoding="utf-
 check("equivalent-route-reflow", None)
 governor.write_bytes(original_governor)
 
+# Owner-directed R0021 instructions stay operative after source rebinding.
+# Use independent source literals: reading expected text from the evaluator
+# would make a deleted guard invisible to this regression test.
+for label, instruction in (
+    ("five-whys", "Use 5 Whys\nfor root cause, not loops."),
+    ("poka-yoke", "Poka-yoke means structural prevention through"),
+    ("result-description", "In later summaries or final responses, describe the result without reprinting\nits already-emitted completion marker."),
+    ("unphased-claims", "Load also for decision-governing\n  measurement, evaluator, empirical, model or joint-system claims, even without phases."),
+):
+    assert text.count(instruction) == 1, label
+    for mode, replacement in (("missing", ""), ("commented", "<!--" + instruction + "-->")):
+        governor.write_text(text.replace(instruction, replacement), encoding="utf-8", newline="")
+        check(mode + "-" + label, "active restored guidance missing: " + label)
+governor.write_bytes(original_governor)
+
 for label, content in (
     ("missing-owner", None),
     ("wrong-version-owner", original_owner.replace(b"### Stage 5 -", b"### Stage X -", 1)),

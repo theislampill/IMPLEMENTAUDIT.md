@@ -393,4 +393,20 @@ do
     exit 1
   }
 done
+# R0019's typed/domain-error boundary remains loadable after reference reflow.
+# Keep the current G08 process-history additions and both other error outcomes.
+cp skills/implementaudit/references/plan-lifecycle.md "$tmp/fixture-only/skills/implementaudit/references/plan-lifecycle.md"
+sed 's#specific typed/domain error#specific error#' \
+  skills/implementaudit/references/audit-playbook.md \
+  > "$tmp/fixture-only/skills/implementaudit/references/audit-playbook.md"
+if bash scripts/check-audit-object-routing-contract.sh --scan-root "$tmp/fixture-only" >"$tmp/typed-domain-error.out" 2>&1; then
+  printf 'audit-object-routing-contract.test: missing typed/domain-error boundary passed\n' >&2
+  exit 1
+fi
+grep -F 'missing in skills/implementaudit/references/audit-playbook.md: raises a specific typed/domain error' \
+  "$tmp/typed-domain-error.out" >/dev/null || {
+  cat "$tmp/typed-domain-error.out" >&2
+  printf 'audit-object-routing-contract.test: wrong typed/domain-error failure\n' >&2
+  exit 1
+}
 printf 'audit-object-routing-contract.test: ok\n'

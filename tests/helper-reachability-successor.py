@@ -16,6 +16,34 @@ checker=repo/'scripts/check-helper-reachability.sh'
 env=os.environ.copy(); env['PYTHONDONTWRITEBYTECODE']='1'
 results=[]
 
+def posix_recorded_process_running(pid):
+    """Receive a fixture PID observation without accepting query errors as exit."""
+    if type(pid) is not int or pid <= 0:
+        raise ValueError('fixture process PID must be a positive integer')
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    listed = subprocess.run(['ps', '-o', 'stat=', '-p', str(pid)],
+                            capture_output=True, text=True, timeout=5)
+    if listed.returncode == 1 and listed.stdout == '' and listed.stderr == '':
+        # ps can omit a PID that exits during its query; confirm actual absence.
+        try:
+            os.kill(pid, 0)
+        except ProcessLookupError:
+            return False
+        raise RuntimeError('fixture process query returned no state for a present PID')
+    if listed.returncode != 0 or listed.stderr != '':
+        raise RuntimeError('fixture process query failed; retirement is unverified')
+    rows = listed.stdout.splitlines()
+    if len(rows) != 1 or not re.fullmatch(r'[DISRTtWXZ][<NLsl+]*', rows[0].strip()):
+        raise ValueError('fixture process query state is unavailable or malformed')
+    state = rows[0].strip()
+    modifiers = state[1:]
+    if len(set(modifiers)) != len(modifiers) or ('<' in modifiers and 'N' in modifiers):
+        raise ValueError('fixture process query modifiers are malformed')
+    return not state.startswith('Z')
+
 def write(path,text):
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(text,encoding='utf-8',newline='\n')
@@ -166,8 +194,7 @@ with tempfile.TemporaryDirectory(prefix='r001e-successor-') as raw:
         alive='"'+str(pid)+'"' in listed.stdout
         if alive:subprocess.run(['taskkill','/PID',str(pid),'/T','/F'],capture_output=True,check=False)
     else:
-        listed=subprocess.run(['ps','-o','stat=','-p',str(pid)],capture_output=True,text=True)
-        alive=bool(listed.stdout.strip()) and not listed.stdout.lstrip().startswith('Z')
+        alive=posix_recorded_process_running(pid)
         if alive:os.kill(pid,9)
     assert not alive,'Python probe child survived its bounded parent'
     print('helper-reachability-successor: Python probe child termination observed',flush=True)

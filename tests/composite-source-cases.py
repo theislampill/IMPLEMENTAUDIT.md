@@ -1914,6 +1914,11 @@ class CompositeSourceCases(unittest.TestCase):
         live_loader = load("hosted_scan_source_loader", ROOT / "scripts/load-work-graph-c5-executor.py")
         fixture = load("retained_c5_selector_fixture", ROOT / "tests/c5-selected-source-fixture.py")
         archive = fixture.pre_f_members(ROOT)
+        # V55 retains its producer. Revision 8 changes the current builder only;
+        # receive the exact old bytes before the no-dispatch source-loading fence.
+        builder = "scripts/package-contract.py"
+        retained_builder = fixture._git(ROOT, "show",
+            "e4b18d00fd0d95390508a4f6036596ded6bc5040:" + builder)
         historical = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="c5-retained-profiles-")))
         revisions = (
             live_loader.R5_HOST02_RUNTIME_SOURCE_REVISION, live_loader.R5_CANONICAL02_RUNTIME_SOURCE_REVISION,
@@ -1962,8 +1967,19 @@ class CompositeSourceCases(unittest.TestCase):
                          loader.R5_CANONICAL02_RUNTIME_PROVIDER_SELECTION,
                          loader.R5_CANONICAL02_RUNTIME_EXECUTION_SELECTION):
                 self.assertEqual(retained_canonical02.SOURCES[name][0], (ROOT / name).read_bytes())
-            builder = "scripts/package-contract.py"
-            self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
+            self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256(retained_builder).hexdigest())
+            producer_members = set(selected.B.SPEC["programs"]) | set(selected.B.SPEC["payload_sources"])
+            retained_state = {"files": {name: {"sha256": hashlib.sha256(
+                retained_builder if name == builder else (ROOT / name).read_bytes()).hexdigest()}
+                for name in producer_members}}
+            self.assertEqual(selected.B._producer_contract(retained_state)["selected_programs"],
+                             selected.B.SPEC["programs"])
+            # Loading an engine is not admission of a changed producer or native run.
+            current_digest = hashlib.sha256((ROOT / builder).read_bytes()).hexdigest()
+            self.assertNotEqual(current_digest, selected.B.SPEC["programs"][builder])
+            retained_state["files"][builder]["sha256"] = current_digest
+            with self.assertRaisesRegex(ValueError, "^C5 original producer source differs: scripts/package-contract[.]py$"):
+                selected.B._producer_contract(retained_state)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
             predecessor = loader._Engine(loader.R5_HOSTED_PROFILE,
@@ -3643,6 +3659,12 @@ else:
         self.assertEqual(previous_routing["sha256"], prefix.PROGRAM_PINS[routing])
         self.assertNotEqual(previous_routing, live_programs[routing])
         programs[routing] = previous_routing
+        # The strengthened current evaluator is not a historical prefix owner.
+        evaluator = "fixtures/semantic-preservation/evaluate.py"
+        previous_evaluator = {"sha256": hashlib.sha256(retained_inputs.original(evaluator)).hexdigest()}
+        self.assertEqual(previous_evaluator["sha256"], prefix.PROGRAM_PINS[evaluator])
+        self.assertNotEqual(previous_evaluator, live_programs[evaluator])
+        programs[evaluator] = previous_evaluator
         # Historical prefix profiles retain the physical pre-inventory scanner.
         scanner = "scripts/check-installed-payload-self-contained.sh"
         retained_scanner = (ROOT / "test-support/work-graph-registry"
@@ -3675,6 +3697,9 @@ else:
             with self.subTest(current_routing=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": selected_programs | {routing: live_programs[routing]}},
                                          profile=selected_profile)
+            with self.subTest(current_evaluator=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
+                prefix.validate_programs({"files": selected_programs | {evaluator: live_programs[evaluator]}},
+                                         profile=selected_profile)
             with self.subTest(current_scanner=selected_profile), self.assertRaisesRegex(ValueError, "executable"):
                 prefix.validate_programs({"files": selected_programs | {scanner: programs[scanner]}},
                                          profile=selected_profile)
@@ -3699,6 +3724,9 @@ else:
         prefix.validate_programs({"files": historical_programs}, profile=profile)
         with self.assertRaisesRegex(ValueError, "executable"):
             prefix.validate_programs({"files": historical_programs | {routing: live_programs[routing]}},
+                                     profile=profile)
+        with self.assertRaisesRegex(ValueError, "executable"):
+            prefix.validate_programs({"files": historical_programs | {evaluator: live_programs[evaluator]}},
                                      profile=profile)
         for name in retained:
             with self.subTest(live_program=name), self.assertRaisesRegex(ValueError, "executable"):

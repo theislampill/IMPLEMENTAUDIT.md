@@ -177,6 +177,8 @@ seed_candidate() {
   cp -R skills "$candidate/skills"
   cp scripts/package-contract.py "$candidate/scripts/package-contract.py"
   cp package/implementaudit-package.json "$candidate/package/implementaudit-package.json"
+  mkdir -p "$candidate/package/budgets"
+  cp package/budgets/portfolio-v8-owner-approval.md "$candidate/package/budgets/"
   cp tests/scarce-resource-rehearsal-contract.test.sh "$candidate/tests/"
   cp fixtures/scarce-resource-rehearsal/cases.json "$candidate/fixtures/scarce-resource-rehearsal/"
   cp fixtures/run-root-example/phases/phase-1.md "$candidate/fixtures/run-root-example/phases/"
@@ -248,7 +250,7 @@ if os.name == "nt":
     result = subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     raise SystemExit(1 if result.returncode == 0 else 0)
 try: os.kill(pid, 0)
-except OSError: raise SystemExit(0)
+except ProcessLookupError: raise SystemExit(0)
 os.kill(pid, 9)
 raise SystemExit(1)
 PY

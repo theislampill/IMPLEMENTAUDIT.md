@@ -91,6 +91,11 @@ SUPPLEMENTAL = {
         "specimen": "original117-qualification/fixtures/semantic-preservation/test-cases.sh", "bytes": 3388,
         "sha256": "d1e398c230f2762c10580409d4ffb6a47ce64075dff6b641ea1d322b769c7194", "mode": 0o644,
     },
+    # Exact cbb616cc evaluator before R0021's separately bound guidance restoration.
+    "fixtures/semantic-preservation/evaluate.py": {
+        "specimen": "original117-semantic-preservation/fixtures/semantic-preservation/evaluate.py", "bytes": 29583,
+        "sha256": "e0dbc9006ff8be8cb312e3f0cd9eeba6507a73cba2a4011112f860b2381cb895", "mode": 0o644,
+    },
     "fixtures/e2e-mini-audit-loop/phase-1.md": {
         "specimen": "original117-qualification/fixtures/e2e-mini-audit-loop/phase-1.md", "bytes": 5194,
         "sha256": "44a48a1a22e8bb7a783aa0b4c3608e2d75afe4ad4d74ac720931f759b7cde06b", "mode": 0o644,

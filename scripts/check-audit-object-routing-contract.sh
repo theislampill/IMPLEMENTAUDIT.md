@@ -419,6 +419,7 @@ reject_text "$playbook_ref" "plus a durable evidence compendium before synthesis
 for text in \
   "Error-handling honesty" \
   "sanitizes an untrusted or unknown input" \
+  "raises a specific typed/domain error" \
   "terminalizes honestly" \
   "declared INVALID/ERROR terminal is the target shape" \
   "Type strength" \

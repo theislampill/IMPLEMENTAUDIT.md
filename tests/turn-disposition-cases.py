@@ -37,6 +37,21 @@ def p06_input(name):
     return raw
 
 
+def recorded_process_running(pid):
+    """Observe one fixture PID; unreadable or malformed state is not absence."""
+    try:
+        raw = Path(f"/proc/{pid}/status").read_text()
+    except (FileNotFoundError, ProcessLookupError):
+        return False
+    states = [line.split() for line in raw.splitlines() if line.startswith("State:")]
+    if len(states) != 1 or len(states[0]) < 2 or len(states[0][1]) != 1:
+        raise ValueError("fixture process state is unavailable or malformed")
+    state = states[0][1]
+    if not state.isascii() or not state.isalpha():
+        raise ValueError("fixture process state is unavailable or malformed")
+    return state not in ("Z", "X")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--helper', type=Path, default=ROOT / 'skills/implementaudit/scripts/validate-run-root.sh')
@@ -133,8 +148,7 @@ def main():
             pid_record = root / 'closure.md.pids'
             if pid_record.is_file():
                 for pid in pid_record.read_text().split():
-                    status = Path('/proc') / pid / 'stat'
-                    if status.exists() and status.read_text().split()[2] not in {'Z','X'}:
+                    if recorded_process_running(pid):
                         passed = False
                         output += '\nLaunched process remains active: ' + pid
             results.append({'case': name, 'expected_accept': expected, 'exit': completed.returncode,
