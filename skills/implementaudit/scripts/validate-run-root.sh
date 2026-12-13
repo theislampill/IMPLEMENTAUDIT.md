@@ -164,9 +164,14 @@ def _command_top_level(text):
                     frames.append('d`"')
                     i += 2
                     continue
+                if nxt == "`" and complex_pos is None:
+                    complex_pos = i
                 if nxt in ("`", "\\", "$"):
                     i += 2
                     continue
+            if c == '"':
+                if complex_pos is None:
+                    complex_pos = i
             if c == "`":
                 frames.pop()
                 i += 1
@@ -175,14 +180,21 @@ def _command_top_level(text):
                 frames.append("'")
                 i += 1
                 continue
+            if c == "#" and (i == 0 or text[i - 1] in " \t;|&({`"):
+                if complex_pos is None:
+                    complex_pos = i
+            if text[i:i + 4] == "case" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 4 < n and text[i + 4] in " \t;|&()\"'$"):
+                if complex_pos is None:
+                    complex_pos = i
+            if text[i:i + 2] == "[[" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 2 < n and text[i + 2] in " \t"):
+                if complex_pos is None:
+                    complex_pos = i
             if c == "$" and i + 1 < n and text[i + 1] == "'":
                 ansi_c = True
                 frames.append("'")
                 i += 2
                 continue
             if c == "$" and i + 1 < n and text[i + 1] in "{(":
-                if text[i + 1] == "(" and complex_pos is None:
-                    complex_pos = i
                 frames.append("${" if text[i + 1] == "{" else "$(")
                 i += 2
                 continue
@@ -197,23 +209,29 @@ def _command_top_level(text):
                 i += 1
                 continue
             if c == "$" and i + 1 < n and text[i + 1] in "{(":
-                if text[i + 1] == "(" and complex_pos is None:
-                    complex_pos = i
                 frames.append("d${" if text[i + 1] == "{" else "$(")
                 i += 2
                 continue
             if c == "`":
-                if complex_pos is None:
-                    complex_pos = i
                 frames.append("d`")
                 i += 1
                 continue
             i += 1
             continue
-        if not frames and c == "#" and (i == 0 or text[i - 1] in " \t;|&()"):
+        in_sub = bool(frames and frames[-1] in ("$(", "(", "`"))
+        if (not frames or in_sub) and c == "#" and (i == 0 or text[i - 1] in " \t;|&({`"):
             if complex_pos is None:
                 complex_pos = i
+        if in_sub:
+            if text[i:i + 4] == "case" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 4 < n and text[i + 4] in " \t;|&()\"'$"):
+                if complex_pos is None:
+                    complex_pos = i
+            elif text[i:i + 2] == "[[" and (i == 0 or text[i - 1] in " \t;|&({`") and (i + 2 < n and text[i + 2] in " \t"):
+                if complex_pos is None:
+                    complex_pos = i
         if c == "\\" and i + 1 < n:
+            if frames and frames[-1] == "`" and text[i + 1] == "`" and complex_pos is None:
+                complex_pos = i
             i += 2
             continue
         if c == "$" and i + 1 < n and text[i + 1] == "'":
@@ -230,8 +248,6 @@ def _command_top_level(text):
             i += 1
             continue
         if c == "$" and i + 1 < n and text[i + 1] in "{(":
-            if text[i + 1] == "(" and complex_pos is None:
-                complex_pos = i
             frames.append("${" if text[i + 1] == "{" else "$(")
             i += 2
             continue
@@ -239,8 +255,6 @@ def _command_top_level(text):
             if frames and frames[-1] == "`":
                 frames.pop()
             else:
-                if complex_pos is None:
-                    complex_pos = i
                 frames.append("`")
             i += 1
             continue
@@ -256,6 +270,9 @@ def _command_top_level(text):
             frames.pop()
             i += 1
             continue
+        if c == ")" and not (frames and frames[-1] in ("$(", "(")):
+            if complex_pos is None:
+                complex_pos = i
         i += 1
     return top, (not frames), ansi_c, complex_pos
 

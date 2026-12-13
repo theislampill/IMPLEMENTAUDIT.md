@@ -802,6 +802,9 @@ def main():
         case('o441-phase-capture-case-in-cmdsub-ascii-hide', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'printf \'%s\' "$(case x in a) echo "don\'t";; esac)" - capture: ../outside.log; expected: don\'t fail; expected: exit 0'),
              contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-dbracket-regex-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$([[ $x =~ ) ]] && echo "don\'t")" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
         case('o441-phase-capture-literal-brace-param-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, 'echo "${x:-{a}" \u2014 capture: ../outside.log; expected: ok"}ok"'),
              contains='foreign repository capture', expected_exit=3)
