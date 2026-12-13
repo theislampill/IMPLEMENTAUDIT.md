@@ -21,7 +21,7 @@
       "consumer": {
         "path": "scripts/check-marker-order.sh",
         "revision": "WORKTREE",
-        "sha256": "510dc611c644bca1881e5d96a65e885e2f051229c90f428ee3b4c039f768deea",
+        "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       }
     }
@@ -250,7 +250,7 @@
           "required": true,
           "path": "scripts/check-marker-order.sh",
           "revision": "WORKTREE",
-          "sha256": "510dc611c644bca1881e5d96a65e885e2f051229c90f428ee3b4c039f768deea",
+          "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
           "route_anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
         }
       ]
@@ -274,7 +274,7 @@
           "required": true,
           "path": "scripts/check-marker-order.sh",
           "revision": "WORKTREE",
-          "sha256": "510dc611c644bca1881e5d96a65e885e2f051229c90f428ee3b4c039f768deea",
+          "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
           "route_anchor": "DEFINITELY_NOT_A_MARKER"
         }
       ]

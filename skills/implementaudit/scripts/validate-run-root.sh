@@ -124,21 +124,68 @@ _COMMAND_TAIL_DASH_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
     re.I,
 )
+_COMMAND_TAIL_TEMPLATE_ENUMS = {
+    "property": "{{structural|behavioral|provenance}}",
+    "coverage": "{{full|partial}}",
+    "acceptance": "{{free-text|non-textual}}",
+}
 
 def _command_top_level(text):
     # Single-pass POSIX-aware quote/expansion nesting scan; avoids shlex desync
-    # on nested "${x:-"..."}" and "$(... "...")" constructs.
+    # on nested "${x:-"..."}" / "$(... "...")" / "`...\"...\"`" constructs.
     n = len(text)
     top = [False] * n
     frames = []
     i = 0
     ansi_c = False
+    complex_pos = None
     while i < n:
         c = text[i]
         top[i] = not frames
         if frames and frames[-1] == "'":
             if c == "'":
                 frames.pop()
+            i += 1
+            continue
+        if frames and frames[-1] == 'd`"':
+            if c == "\\" and i + 1 < n and text[i + 1] == '"':
+                frames.pop()
+                i += 2
+                continue
+            if c == "\\" and i + 1 < n:
+                i += 2
+                continue
+            i += 1
+            continue
+        if frames and frames[-1] == "d`":
+            if c == "\\" and i + 1 < n:
+                nxt = text[i + 1]
+                if nxt == '"':
+                    frames.append('d`"')
+                    i += 2
+                    continue
+                if nxt in ("`", "\\", "$"):
+                    i += 2
+                    continue
+            if c == "`":
+                frames.pop()
+                i += 1
+                continue
+            if c == "'":
+                frames.append("'")
+                i += 1
+                continue
+            if c == "$" and i + 1 < n and text[i + 1] == "'":
+                ansi_c = True
+                frames.append("'")
+                i += 2
+                continue
+            if c == "$" and i + 1 < n and text[i + 1] in "{(":
+                if text[i + 1] == "(" and complex_pos is None:
+                    complex_pos = i
+                frames.append("${" if text[i + 1] == "{" else "$(")
+                i += 2
+                continue
             i += 1
             continue
         if frames and frames[-1] == '"':
@@ -150,15 +197,22 @@ def _command_top_level(text):
                 i += 1
                 continue
             if c == "$" and i + 1 < n and text[i + 1] in "{(":
+                if text[i + 1] == "(" and complex_pos is None:
+                    complex_pos = i
                 frames.append("d${" if text[i + 1] == "{" else "$(")
                 i += 2
                 continue
             if c == "`":
-                frames.append("`")
+                if complex_pos is None:
+                    complex_pos = i
+                frames.append("d`")
                 i += 1
                 continue
             i += 1
             continue
+        if not frames and c == "#" and (i == 0 or text[i - 1] in " \t;|&()"):
+            if complex_pos is None:
+                complex_pos = i
         if c == "\\" and i + 1 < n:
             i += 2
             continue
@@ -176,6 +230,8 @@ def _command_top_level(text):
             i += 1
             continue
         if c == "$" and i + 1 < n and text[i + 1] in "{(":
+            if text[i + 1] == "(" and complex_pos is None:
+                complex_pos = i
             frames.append("${" if text[i + 1] == "{" else "$(")
             i += 2
             continue
@@ -183,14 +239,12 @@ def _command_top_level(text):
             if frames and frames[-1] == "`":
                 frames.pop()
             else:
+                if complex_pos is None:
+                    complex_pos = i
                 frames.append("`")
             i += 1
             continue
-        if c == "{" and frames and frames[-1] in ("${", "d${", "{"):
-            frames.append("{")
-            i += 1
-            continue
-        if c == "}" and frames and frames[-1] in ("${", "d${", "{"):
+        if c == "}" and frames and frames[-1] in ("${", "d${"):
             frames.pop()
             i += 1
             continue
@@ -203,14 +257,12 @@ def _command_top_level(text):
             i += 1
             continue
         i += 1
-    return top, (not frames), ansi_c
+    return top, (not frames), ansi_c, complex_pos
 
 def _validate_command_tail(tail, refuse):
     # Every semicolon-separated segment in a metadata tail must be a supported
     # tag declaration with no shell control operators or nested metadata dashes.
-    clean = re.sub(r"\{\{[A-Za-z0-9_| -]+\}\}", "", tail)
-    if (_COMMAND_TAIL_SHELL_OP.search(clean)
-            or _COMMAND_TAIL_DASH_BOUNDARY.search(tail) or "\u2014" in tail):
+    if _COMMAND_TAIL_DASH_BOUNDARY.search(tail) or "\u2014" in tail:
         refuse("ambiguous command metadata boundary")
     for raw_seg in tail.split(";"):
         seg = raw_seg.strip()
@@ -222,14 +274,23 @@ def _validate_command_tail(tail, refuse):
         norm = re.sub(r"[-\s]+", "_", m.group(1).casefold())
         if norm not in COMMAND_METADATA_NAMES:
             refuse("ambiguous command metadata field: " + m.group(1))
+        val = m.group(3).strip()
+        if val != _COMMAND_TAIL_TEMPLATE_ENUMS.get(norm):
+            if _COMMAND_TAIL_SHELL_OP.search(val):
+                refuse("ambiguous command metadata boundary")
 
 def split_command_row(item, refuse=None):
     # Split only at a top-level boundary introducing a supported metadata tag.
     # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
-    top, _, _ = _command_top_level(item)
+    top, item_balanced, item_ansi_c, complex_pos = _command_top_level(item)
+    if item_ansi_c and refuse is not None:
+        refuse("unresolved command quoting before evidence tags")
     em_matches = [m for m in _COMMAND_EM_BOUNDARY.finditer(item) if top[m.start()]]
     all_matches = list(COMMAND_METADATA_BOUNDARY.finditer(item))
     top_matches = [m for m in all_matches if top[m.start()]]
+    if refuse is not None and complex_pos is not None:
+        if any((not top[m.start()]) and m.start() > complex_pos for m in all_matches):
+            refuse("unresolved command quoting before evidence tags")
     if len(em_matches) > 1:
         if refuse is not None:
             refuse("ambiguous command metadata boundary")
@@ -238,7 +299,7 @@ def split_command_row(item, refuse=None):
     if chosen is not None:
         command = item[:chosen.start()]
         tail = item[chosen.end():]
-        _, cmd_balanced, cmd_ansi_c = _command_top_level(command)
+        _, cmd_balanced, cmd_ansi_c, _ = _command_top_level(command)
         if not cmd_balanced or cmd_ansi_c:
             if refuse is not None:
                 refuse("unresolved command quoting before evidence tags")
@@ -247,7 +308,6 @@ def split_command_row(item, refuse=None):
             _validate_command_tail(tail, refuse)
         return command, tail
     if all_matches and refuse is not None:
-        _, item_balanced, item_ansi_c = _command_top_level(item)
         if not item_balanced or item_ansi_c:
             refuse("unresolved command quoting before evidence tags")
     return item, ""
@@ -884,8 +944,10 @@ try:
             if hashlib.sha256(body.encode('utf-8')).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
             packet_markers=markers(text)
             packet_claims=[claim for line in text.splitlines() if (claim:=protocol_claim(line))]
+            non_packet_docs=[state]+[live_text(safe_read(p)[0]) for p in (closure,response) if p]
             if (len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}
-                    or packet_claims!=packet_markers):
+                    or packet_claims!=packet_markers
+                    or any(protocol_claim(line) in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF') for doc in non_packet_docs for line in doc.splitlines())):
                 refuse('one exclusive handoff marker is required')
             handoff_post_markers={'AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_WARNING','IMPLEMENTAUDIT_PHASE_START','IMPLEMENTAUDIT_PHASE_VERIFY','AGENTS_UPDATE_DECISION','IMPLEMENTAUDIT_PHASE_DONE','IMPLEMENTAUDIT_PAUSE','ANDON_PROBE','ANDON_ESCALATE','CONTINUITY_DECISION','IMPLEMENTAUDIT_CONTINUITY_SAVED'}
             seen_handoff=False

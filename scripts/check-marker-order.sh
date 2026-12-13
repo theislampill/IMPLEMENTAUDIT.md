@@ -180,6 +180,8 @@ for arg in sys.argv[1:]:
                 raise SystemExit(f"{path}: audit handoff after completion")
             handed_off = True
             probing = False
+        if name == "FAILURE_HANDOFF" and (completed or handed_off):
+            raise SystemExit(f"{path}: {name} after terminal emission")
         if name == "AUDIT_START":
             if not saw_audit_start and audit_rank >= 0:
                 raise SystemExit(f"{path}: audit event before first audit start")

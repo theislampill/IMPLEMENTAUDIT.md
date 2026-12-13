@@ -99,7 +99,7 @@ class SealedContinuity(unittest.TestCase):
         previous = t.SOURCE_PROFILES_V1["dg18-handoff-exclusive-v1"]
         self.assertEqual(t.source_budget_v1((previous,)), 1163504)
         profile = t.SOURCE_PROFILES_V1[CURRENT]
-        self.assertEqual(t.source_budget_v1((profile,)), 1172723)
+        self.assertEqual(t.source_budget_v1((profile,)), 1175294)
         self.assertEqual(len(profile), 9)
         self.assertEqual(profile[-2][0], "canonical_typed_pair.py")
         self.assertEqual(t.source_budget_v1((profile,)), sum(r[1] for r in profile))

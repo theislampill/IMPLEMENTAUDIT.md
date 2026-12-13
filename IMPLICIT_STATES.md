@@ -1548,17 +1548,21 @@ and tests/turn-disposition-cases.py.
 Command-to-metadata boundaries in `validate-phase.sh` and `validate-run-root.sh`
 (`phase_captures`) share the stateless `split_command_row` projection from
 `scripts/record-syntax.py`. A single-pass POSIX-aware quote and expansion
-scanner tracks single quotes, double quotes, escapes, nested `${...}` / `$(...)`
-/ backtick scopes and ANSI-C `$'...'` so nested quotes cannot desynchronize the
-boundary. Canonical em-dash (`—`) boundaries take precedence over earlier ASCII
-dashes or semicolons; literal dashes followed by unknown words or shell
-assignments remain command data; malformed tag separators (`=`, padded `:`),
-duplicate metadata fields, shell operators or nested metadata dashes inside
-metadata tails, unkeyed/unknown metadata segments and unresolved quoting before
-evidence tags fail closed. `validate-phase.sh:Word` also treats non-scalar
-`${...}` expansions containing nested quotes or substitution characters
-conservatively. Static classification does not establish runtime-effect
-authority. See `tests/phase-validation.test.sh`,
+scanner tracks single quotes, double quotes, escapes, nested `${...}` (treating
+literal `{` inside `${...}` per POSIX), `$(...)`, backtick and double-quoted
+backtick (`\"`) scopes, unquoted `#` comments and ANSI-C `$'...'` so nested
+quotes or complex subshells cannot desynchronize or hide a metadata boundary.
+Canonical em-dash (`—`) boundaries take precedence over earlier ASCII dashes or
+semicolons; literal dashes followed by unknown words or shell assignments remain
+command data; malformed tag separators (`=`, padded `:`), duplicate metadata
+fields, shell operators (permitting `|` only in the exact shipped template enum
+placeholders) or nested metadata dashes inside metadata tails, unkeyed/unknown
+metadata segments, ANSI-C `$'...'` rows and unresolved quoting before evidence
+tags fail closed. `validate-phase.sh:Word` excludes `'` from `scalar`, treats
+unquoted ANSI-C `$'` and non-scalar `${...}` expansions containing nested
+quotes, backslashes or substitution characters conservatively, while preserving
+literal `{` in `${prefix:-{}`. Static classification does not establish
+runtime-effect authority. See `tests/phase-validation.test.sh`,
 `tests/lossless-evidence-capture.test.sh` and `tests/turn-disposition-cases.py`.
 
 Retain end-of-options state across every build goal. Scan dollar signs
@@ -2612,8 +2616,9 @@ terminate audit round ordering and clear active Andon probe state: any
 subsequent final-audit marker (`AUDIT_START`, `AUDIT_VERIFY`, `AUDIT_GAPS`,
 `AUDIT_COMPLETE`, `IMPLEMENTAUDIT_RUN_COMPLETE`), `AUDIT_WARNING`, phase marker,
 `IMPLEMENTAUDIT_PAUSE`, `ANDON_PROBE`, `ANDON_ESCALATE`, `ANDON_HANDOFF`,
-`CONTINUITY_DECISION` or `IMPLEMENTAUDIT_CONTINUITY_SAVED` fails closed while
-preserving phase-local `ANDON_HANDOFF` before phase completion and final audit.
+`FAILURE_HANDOFF`, `CONTINUITY_DECISION` or `IMPLEMENTAUDIT_CONTINUITY_SAVED`
+fails closed while preserving phase-local `ANDON_HANDOFF` before phase
+completion and final audit (and legacy `FAILURE_HANDOFF -> AUDIT_HANDOFF`).
 In `skills/implementaudit/scripts/validate-run-root.sh` (`--turn-disposition
 TERMINAL_CLOSURE`), closure records must open with `AUDIT_START` (allowing
 payload-bearing `AUDIT_START:` on earlier rounds while requiring bare
@@ -2624,10 +2629,11 @@ exact `['AUDIT_COMPLETE', 'IMPLEMENTAUDIT_RUN_COMPLETE']` as their sole live
 `protocol_claim` population, reject any live completion claim (bare or
 payload-bearing) replayed in non-closure documents (`STATE.md` or
 `--response-record`), and reject post-completion protocol events. In
-`--turn-disposition AUDITED_HANDOFF`, any protocol marker following the
-exclusive `AUDIT_HANDOFF` or `ANDON_HANDOFF` marker fails closed. Valid earlier
-gap/fix rounds, pre-completion `AUDIT_WARNING` and quoted or fenced examples
-remain preserved. See `tests/marker-order.test.sh` and
+`--turn-disposition AUDITED_HANDOFF`, conflicting or duplicate handoff claims in
+non-packet documents (`STATE.md` or `--response-record`) and any protocol marker
+following the exclusive `AUDIT_HANDOFF` or `ANDON_HANDOFF` marker fail closed.
+Valid earlier gap/fix rounds, pre-completion `AUDIT_WARNING` and quoted or
+fenced examples remain preserved. See `tests/marker-order.test.sh` and
 `tests/turn-disposition-cases.py`.
 
 The first phase or audit start cannot erase an earlier reversed event.

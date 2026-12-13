@@ -755,6 +755,9 @@ def main():
         case('o440-post-handoff-payload-gaps', 'AUDITED_HANDOFF', False,
              lambda r, p: p.write_text(p.read_text() + 'AUDIT_GAPS\tpost-handoff\n') and None,
              contains='post-handoff protocol event is forbidden', expected_exit=1)
+        case('o440-handoff-conflicting-response-marker', 'AUDITED_HANDOFF', False,
+             lambda r, p: ((r/'response.md').write_text('ANDON_HANDOFF\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='one exclusive handoff marker is required', expected_exit=1)
         case('o440-valid-earlier-gap-fix-round', 'TERMINAL_CLOSURE', True,
              lambda r, p: p.write_text('AUDIT_START\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
         case('o440-valid-earlier-payload-start-round', 'TERMINAL_CLOSURE', True,
@@ -793,6 +796,27 @@ def main():
         case('o441-phase-capture-duplicate-property', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 \u2014 property: structural; property: behavioral; capture: evidence/build.log; expected: exit 0"),
              contains='duplicate property', expected_exit=1)
+        case('o441-phase-capture-case-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$(case x in a) echo "don\'t";; esac)" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-case-in-cmdsub-ascii-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$(case x in a) echo "don\'t";; esac)" - capture: ../outside.log; expected: don\'t fail; expected: exit 0'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-literal-brace-param-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "${x:-{a}" \u2014 capture: ../outside.log; expected: ok"}ok"'),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-dquote-backtick-escape-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"don\'t\\"`" \u2014 capture: ../outside.log; expected: don\'t fail`"'),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-comment-quote-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo ok # ' \u2014 capture: ../outside.log; expected: don't fail"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-template-braces-pipe', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - expected: exit 0 {{a|publish|true}}; capture: evidence/build.log"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
+        case('o441-phase-capture-ansic-untagged', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo $'\\'' $(git push origin main) exit 0 \\'"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
 
         case('owner-handoff-positive', 'AUDITED_HANDOFF', True)
         for index, value in enumerate(('Run <command>', 'wait for it', 'Inspect src/a[0] with $TOOL')):
