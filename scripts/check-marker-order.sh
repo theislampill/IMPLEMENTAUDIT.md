@@ -168,14 +168,18 @@ for arg in sys.argv[1:]:
             if completed or handed_off:
                 raise SystemExit(f"{path}: {name} after terminal emission")
             probing = True
-        if name in ("ANDON_ESCALATE", "ANDON_HANDOFF") and not probing:
-            raise SystemExit(f"{path}: {name} requires a preceding ANDON_PROBE")
+        if name in ("ANDON_ESCALATE", "ANDON_HANDOFF"):
+            if completed or handed_off:
+                raise SystemExit(f"{path}: {name} after terminal emission")
+            if not probing:
+                raise SystemExit(f"{path}: {name} requires a preceding ANDON_PROBE")
         if name in ("ANDON_HANDOFF", "IMPLEMENTAUDIT_PHASE_DONE"):
             probing = False
         if name == "AUDIT_HANDOFF":
             if completed:
                 raise SystemExit(f"{path}: audit handoff after completion")
             handed_off = True
+            probing = False
         if name == "AUDIT_START":
             if not saw_audit_start and audit_rank >= 0:
                 raise SystemExit(f"{path}: audit event before first audit start")
@@ -183,6 +187,7 @@ for arg in sys.argv[1:]:
             if completed or handed_off:
                 raise SystemExit(f"{path}: audit round after terminal emission")
             audit_rank = -1
+            probing = False
         if name in final_order:
             if handed_off:
                 raise SystemExit(f"{path}: {name} after AUDIT_HANDOFF")
@@ -190,7 +195,7 @@ for arg in sys.argv[1:]:
             if rank < audit_rank:
                 raise SystemExit(f"{path}: {name} out of final audit order")
             audit_rank = rank
-        if name == "AUDIT_WARNING" and (completed or handed_off):
+        if name in ("AUDIT_WARNING", "CONTINUITY_DECISION", "IMPLEMENTAUDIT_CONTINUITY_SAVED") and (completed or handed_off):
             raise SystemExit(f"{path}: {name} after terminal emission")
         # The skeleton also uses AUDIT_GAPS with Remaining: none.
         # Its presence affects order. The closure owner judges disposition.
@@ -198,6 +203,7 @@ for arg in sys.argv[1:]:
             if not exact or handed_off:
                 raise SystemExit(f"{path}: expected bare completion without an audit handoff")
             completed = True
+            probing = False
         if name == "IMPLEMENTAUDIT_RUN_COMPLETE" and (not exact or not completed):
             raise SystemExit(f"{path}: AUDIT_COMPLETE must precede IMPLEMENTAUDIT_RUN_COMPLETE")
 

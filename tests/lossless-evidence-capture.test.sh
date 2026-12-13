@@ -172,13 +172,16 @@ cases = {
     "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
         "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
     "dash-assign-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: behavioral;", 1),
+    "nested-dquote-chaining": s.replace(before + " \u2014 property: behavioral;", 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"a - scope: ok"}" && git push origin main; property: behavioral;', 1),
+    "greedy-omission-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - omission: a && git push origin main \u2014 property: behavioral;", 1),
+    "semicolon-or-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1; expected: exit 0 || git push origin main; property: behavioral;", 1),
     "valid-literal-dash-assign": s.replace(before, "printf '%s' - MODE=x > evidence/build.log 2>&1", 1),
 }
-assert cases["dash-assign-chaining"] != s and cases["valid-literal-dash-assign"] != s
+assert all(cases[k] != s for k in ("dash-assign-chaining", "nested-dquote-chaining", "greedy-omission-chaining", "semicolon-or-chaining", "valid-literal-dash-assign"))
 for name, data in cases.items():
     p.with_name(name + ".md").write_text(data)
 PY
-for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls dash-assign-chaining valid-literal-dash-assign; do
+for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls dash-assign-chaining nested-dquote-chaining greedy-omission-chaining semicolon-or-chaining valid-literal-dash-assign; do
   if bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1; then
     if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
   elif [[ $name == valid-* ]]; then not_ok "$name rejected"
@@ -190,7 +193,7 @@ for name in no-descriptor no-later-bank no-command-word no-command-after no-expa
       argument-only) reason='needs expected success shape' ;;
       negated*|time*) reason='negation inverts' ;;
       wrong-recorder) reason='requires whole capture' ;;
-      dash-assign-chaining) reason='full capture permits one verification producer|cannot authorize external' ;;
+      dash-assign-chaining|nested-dquote-chaining|greedy-omission-chaining|semicolon-or-chaining) reason='full capture permits one verification producer|cannot authorize external|ambiguous command metadata' ;;
       *) reason='producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' ;;
     esac
     if grep -Eq "$reason" "$out"; then ok; else not_ok "unexpected refusal for $name"; fi

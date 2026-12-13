@@ -271,7 +271,7 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_statics.append(['b9d219cdf46cbf419f2549b46f1275fbcf4c2ae4f589fe7ee2fa71bfb6461124', 508821])
         parent_statics.append(['5447dc3507c0d3d182dc4127597c00dfe377d223b799aacc55aa66f37652b163', 510098])
         parent_statics.append(['e5b29700380acb8efb4d32ff54554998b8141d122c660377011a85d77ea2d045', 511375])
-        current_static = ['5905dd8d47e023f1690120941fc5095e910d163ce9adae3e63f8a43a37ce3030', 512766]
+        current_static = ['d3227b6f009c5f59ad36db9a520cdd1c7802b611f9ee73669377701d17dee524', 512766]
         parent_routes.append(['47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390', 415283])
         parent_routes.append(['ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647', 415524])
         parent_routes.append(['fceece21593503e853adcdee80e39e00c80377e8748e2c2b60bd1edfdfb46a51', 415765])
@@ -297,7 +297,7 @@ class NativeRouteProjectionTests(unittest.TestCase):
         parent_routes.append(['1dabfbbb29e13c6ba2527d3e25db73888e0d753968556adde12fb901cd6e6d6a', 420585])
         parent_routes.append(['11f90293a6203eb57c263c47ba0c8ebcfd81330af9f955cd586c24def810bc20', 420826])
         parent_routes.append(['98187961dc7be35f5ef5c97703cb9f31e7c98ccc89dc676ce7153c3d1869346f', 421067])
-        current_route = ['e620d8333fd2ce59a9a8aacbd790fb343eb6279823316df2f75c2a5d795aac51', 421308]
+        current_route = ['deb0ce6d21cee5e8cb1d3d71c7cd5574abd8735e2f03860e8bc3459206b9ff72', 421308]
         for path, expected in [(ROOT / 'scripts/operational-evidence.py', current_static),
                                (PEERS / 'route-transaction.py', current_route)]:
             raw = path.read_bytes()
@@ -701,6 +701,7 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 repo, run_root, route_summary = build_repo(base, f"fences-{idx}-{label}", comp_bytes)
                 mod = load_oe(repo, f"oe_c03_fences_{idx}")
                 comp_path = repo / "skills/implementaudit/scripts/compile-work-graph.py"
+                route_path = repo / "skills/implementaudit/scripts/route-transaction.py"
                 state_path = run_root / "STATE.md"
                 orig_state = state_path.read_bytes()
                 real_refs_match = mod._native_refs_match_v1
@@ -712,10 +713,12 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 for target_path, mutated, expected_code, expected_path, sublabel in (
                     (comp_path, flip_one_byte(comp_bytes), "OE_NATIVE_CURRENT_CHANGED", "$native.hot", "same-size-drift"),
                     (comp_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.final_file_fence", "compiler-524289"),
+                    (route_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.final_file_fence", "route-524289"),
                     (state_path, b"x" * 262145, "OE_NATIVE_CURRENT_FILE", "$native.final_file_fence", "generic-262145"),
                 ):
                     with self.subTest(fence="final", subject=label, case=sublabel):
                         comp_path.write_bytes(comp_bytes)
+                        route_path.write_bytes(route_raw)
                         state_path.write_bytes(orig_state)
                         calls = [0]
 
@@ -739,10 +742,12 @@ class NativeRouteProjectionTests(unittest.TestCase):
                 for target_path, mutated, expected_code, expected_path, sublabel in (
                     (comp_path, flip_one_byte(comp_bytes), "OE_NATIVE_CURRENT_CHANGED", "$native.hot", "same-size-drift"),
                     (comp_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.closed_file_fence", "compiler-524289"),
+                    (route_path, over_512k, "OE_NATIVE_CURRENT_FILE", "$native.closed_file_fence", "route-524289"),
                     (state_path, b"x" * 262145, "OE_NATIVE_CURRENT_FILE", "$native.closed_file_fence", "generic-262145"),
                 ):
                     with self.subTest(fence="closed", subject=label, case=sublabel):
                         comp_path.write_bytes(comp_bytes)
+                        route_path.write_bytes(route_raw)
                         state_path.write_bytes(orig_state)
                         yielded = False
                         with patch.object(mod, "_native_current_observation_v1", side_effect=stub_obs), \

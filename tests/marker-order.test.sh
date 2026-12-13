@@ -264,7 +264,9 @@ for invalid in \
   'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF ANDON_PROBE' \
   'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE AUDIT_WARNING' \
   'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE IMPLEMENTAUDIT_PHASE_START' \
-  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE ANDON_PROBE'; do
+  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE ANDON_PROBE' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF CONTINUITY_DECISION' \
+  'AUDIT_START AUDIT_VERIFY AUDIT_COMPLETE IMPLEMENTAUDIT_RUN_COMPLETE IMPLEMENTAUDIT_CONTINUITY_SAVED'; do
   printf '%s\n' $invalid > "$tmp/post-terminal.md"
   if bash scripts/check-marker-order.sh "$tmp/post-terminal.md" > "$tmp/diagnostic" 2>&1; then
     echo "accepted post-terminal sequence: $invalid" >&2
@@ -272,6 +274,21 @@ for invalid in \
   fi
   grep -Eq 'after AUDIT_HANDOFF|after terminal emission' "$tmp/diagnostic"
 done
+
+# Unclosed ANDON_PROBE must not authorize post-terminal ANDON_ESCALATE/ANDON_HANDOFF.
+printf 'ANDON_PROBE\nAUDIT_START\nAUDIT_VERIFY\nAUDIT_HANDOFF\nANDON_ESCALATE\nNew evidence: post-handoff\nANDON_HANDOFF\n' > "$tmp/post-handoff-andon.md"
+if bash scripts/check-marker-order.sh "$tmp/post-handoff-andon.md" > "$tmp/diagnostic" 2>&1; then
+  echo "accepted post-handoff ANDON_ESCALATE/ANDON_HANDOFF" >&2
+  exit 1
+fi
+grep -q 'after terminal emission' "$tmp/diagnostic"
+
+printf 'ANDON_PROBE\nAUDIT_START\nAUDIT_VERIFY\nAUDIT_COMPLETE\nIMPLEMENTAUDIT_RUN_COMPLETE\nANDON_ESCALATE\nNew evidence: post-completion\n' > "$tmp/post-complete-andon.md"
+if bash scripts/check-marker-order.sh "$tmp/post-complete-andon.md" > "$tmp/diagnostic" 2>&1; then
+  echo "accepted post-completion ANDON_ESCALATE" >&2
+  exit 1
+fi
+grep -q 'after terminal emission' "$tmp/diagnostic"
 
 for valid in \
   'AUDIT_START AUDIT_VERIFY AUDIT_HANDOFF' \

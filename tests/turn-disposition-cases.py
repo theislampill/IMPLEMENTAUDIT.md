@@ -731,8 +731,34 @@ def main():
         case('o440-warning-after-complete', 'TERMINAL_CLOSURE', False,
              lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING: late caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
              contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-tab-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS\tremaining: blocker\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-nbsp-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS: remaining\u00a0blocker\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-tab-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING\tlate caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-nbsp-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING: late\u00a0caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-response-bare-completion-replay', 'TERMINAL_CLOSURE', False,
+             lambda r, p: ((r/'response.md').write_text('IMPLEMENTAUDIT_RUN_COMPLETE\nAUDIT_COMPLETE\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-post-closure-phase-and-probe', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text(p.read_text() + 'IMPLEMENTAUDIT_PHASE_START\nANDON_PROBE\n') and None,
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-post-handoff-payload-verify', 'AUDITED_HANDOFF', False,
+             lambda r, p: p.write_text(p.read_text() + 'AUDIT_VERIFY: post-handoff\n') and None,
+             contains='post-handoff protocol event is forbidden', expected_exit=1)
+        case('o440-post-handoff-payload-gaps', 'AUDITED_HANDOFF', False,
+             lambda r, p: p.write_text(p.read_text() + 'AUDIT_GAPS\tpost-handoff\n') and None,
+             contains='post-handoff protocol event is forbidden', expected_exit=1)
         case('o440-valid-earlier-gap-fix-round', 'TERMINAL_CLOSURE', True,
              lambda r, p: p.write_text('AUDIT_START\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
+        case('o440-valid-earlier-payload-start-round', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('AUDIT_START: round 1\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
         case('o440-valid-quoted-and-fenced-adverse', 'TERMINAL_CLOSURE', True,
              lambda r, p: p.write_text('> AUDIT_GAPS\n~~~\nAUDIT_COMPLETE: secondary\nAUDIT_GAPS\n~~~\n' + p.read_text()) and None)
         case('o440-valid-warning-before-complete', 'TERMINAL_CLOSURE', True,
@@ -747,11 +773,26 @@ def main():
         case('o441-phase-capture-literal-dash-foreign', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: ../outside.log; expected: exit 0"),
              contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-nested-dquote-param-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"a - property: fake"}" \u2014 capture: ../outside.log; expected: exit 0'),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-nested-cmdsub-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "$(printf "a - property: fake")" \u2014 capture: ../outside.log; expected: exit 0'),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-greedy-omission-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - omission: a \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=3)
         case('o441-phase-capture-literal-dash-valid', 'NONTERMINAL_YIELD', True,
              lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0", create_log=True))
         case('o441-phase-capture-malformed-equals', 'NONTERMINAL_YIELD', False,
              lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - scope=x; capture: evidence/build.log; expected: exit 0"),
              contains='malformed command metadata field', expected_exit=1)
+        case('o441-phase-capture-tail-shell-op', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1; expected: exit 0 || git push origin main; capture: evidence/build.log"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
+        case('o441-phase-capture-duplicate-property', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 \u2014 property: structural; property: behavioral; capture: evidence/build.log; expected: exit 0"),
+             contains='duplicate property', expected_exit=1)
 
         case('owner-handoff-positive', 'AUDITED_HANDOFF', True)
         for index, value in enumerate(('Run <command>', 'wait for it', 'Inspect src/a[0] with $TOOL')):

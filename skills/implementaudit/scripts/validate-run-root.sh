@@ -96,36 +96,159 @@ def budget_field(fields, refuse):
     return values[0] if values else None
 
 
-import shlex
-
 COMMAND_METADATA_TAGS = (
     r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
     r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
     r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
     r"|forbidden[_\s-]+instruction[_\s-]+phrases"
 )
+COMMAND_METADATA_NAMES = {
+    "property", "scope", "expected", "claim", "coverage", "capture", "range",
+    "omission", "acceptance", "population_definition", "population_size",
+    "examined_count", "enumeration_source", "paraphrase_control",
+    "inversion_control", "forbidden_instruction_phrases",
+}
 COMMAND_METADATA_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
     r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
     re.I,
 )
+_COMMAND_EM_BOUNDARY = re.compile(
+    r"\s+\u2014\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+_COMMAND_TAIL_SHELL_OP = re.compile(
+    r"&&|\|\||(?<![|])\|(?![|])|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+)
+_COMMAND_TAIL_DASH_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+
+def _command_top_level(text):
+    # Single-pass POSIX-aware quote/expansion nesting scan; avoids shlex desync
+    # on nested "${x:-"..."}" and "$(... "...")" constructs.
+    n = len(text)
+    top = [False] * n
+    frames = []
+    i = 0
+    ansi_c = False
+    while i < n:
+        c = text[i]
+        top[i] = not frames
+        if frames and frames[-1] == "'":
+            if c == "'":
+                frames.pop()
+            i += 1
+            continue
+        if frames and frames[-1] == '"':
+            if c == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if c == '"':
+                frames.pop()
+                i += 1
+                continue
+            if c == "$" and i + 1 < n and text[i + 1] in "{(":
+                frames.append("d${" if text[i + 1] == "{" else "$(")
+                i += 2
+                continue
+            if c == "`":
+                frames.append("`")
+                i += 1
+                continue
+            i += 1
+            continue
+        if c == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if c == "$" and i + 1 < n and text[i + 1] == "'":
+            ansi_c = True
+            frames.append("'")
+            i += 2
+            continue
+        if c == "'" and not (frames and frames[-1] == "d${"):
+            frames.append("'")
+            i += 1
+            continue
+        if c == '"':
+            frames.append('"')
+            i += 1
+            continue
+        if c == "$" and i + 1 < n and text[i + 1] in "{(":
+            frames.append("${" if text[i + 1] == "{" else "$(")
+            i += 2
+            continue
+        if c == "`":
+            if frames and frames[-1] == "`":
+                frames.pop()
+            else:
+                frames.append("`")
+            i += 1
+            continue
+        if c == "{" and frames and frames[-1] in ("${", "d${", "{"):
+            frames.append("{")
+            i += 1
+            continue
+        if c == "}" and frames and frames[-1] in ("${", "d${", "{"):
+            frames.pop()
+            i += 1
+            continue
+        if c == "(" and frames and frames[-1] in ("$(", "("):
+            frames.append("(")
+            i += 1
+            continue
+        if c == ")" and frames and frames[-1] in ("$(", "("):
+            frames.pop()
+            i += 1
+            continue
+        i += 1
+    return top, (not frames), ansi_c
+
+def _validate_command_tail(tail, refuse):
+    # Every semicolon-separated segment in a metadata tail must be a supported
+    # tag declaration with no shell control operators or nested metadata dashes.
+    clean = re.sub(r"\{\{[A-Za-z0-9_| -]+\}\}", "", tail)
+    if (_COMMAND_TAIL_SHELL_OP.search(clean)
+            or _COMMAND_TAIL_DASH_BOUNDARY.search(tail) or "\u2014" in tail):
+        refuse("ambiguous command metadata boundary")
+    for raw_seg in tail.split(";"):
+        seg = raw_seg.strip()
+        if not seg:
+            continue
+        m = re.match(r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", seg)
+        if not m:
+            refuse("ambiguous command metadata segment")
+        norm = re.sub(r"[-\s]+", "_", m.group(1).casefold())
+        if norm not in COMMAND_METADATA_NAMES:
+            refuse("ambiguous command metadata field: " + m.group(1))
 
 def split_command_row(item, refuse=None):
-    # Split only at an unquoted boundary introducing a supported metadata tag.
-    # Literal dashes followed by unknown words or assignments remain command data.
-    saw_boundary = False
-    for boundary in COMMAND_METADATA_BOUNDARY.finditer(item):
-        saw_boundary = True
-        command = item[:boundary.start()]
-        try:
-            shlex.split(command)
-        except ValueError:
-            continue
-        return command, item[boundary.end():]
-    if saw_boundary and refuse is not None:
-        try:
-            shlex.split(item)
-        except ValueError:
+    # Split only at a top-level boundary introducing a supported metadata tag.
+    # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
+    top, _, _ = _command_top_level(item)
+    em_matches = [m for m in _COMMAND_EM_BOUNDARY.finditer(item) if top[m.start()]]
+    all_matches = list(COMMAND_METADATA_BOUNDARY.finditer(item))
+    top_matches = [m for m in all_matches if top[m.start()]]
+    if len(em_matches) > 1:
+        if refuse is not None:
+            refuse("ambiguous command metadata boundary")
+        return item, ""
+    chosen = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
+    if chosen is not None:
+        command = item[:chosen.start()]
+        tail = item[chosen.end():]
+        _, cmd_balanced, cmd_ansi_c = _command_top_level(command)
+        if not cmd_balanced or cmd_ansi_c:
+            if refuse is not None:
+                refuse("unresolved command quoting before evidence tags")
+            return item, ""
+        if refuse is not None:
+            _validate_command_tail(tail, refuse)
+        return command, tail
+    if all_matches and refuse is not None:
+        _, item_balanced, item_ansi_c = _command_top_level(item)
+        if not item_balanced or item_ansi_c:
             refuse("unresolved command quoting before evidence tags")
     return item, ""
 
@@ -265,20 +388,21 @@ def phase_captures(source,root,seen=None):
         _, tail = split_command_row(row, bad_command_row)
         if not tail:
             continue
-        fields={}
+        fields={};seen_tags=set()
         for part in tail.split(";"):
             segment=part.strip()
             malformed=re.match(r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$",segment)
             if malformed:
                 raw_name,sep,raw_val=malformed.groups()
                 norm=re.sub(r"[-\s]+","_",raw_name.casefold())
-                if norm in ("property","scope","expected","claim","coverage","capture","range","omission","acceptance","population_definition","population_size","examined_count","enumeration_source","paraphrase_control","inversion_control","forbidden_instruction_phrases"):
+                if norm in COMMAND_METADATA_NAMES:
                     raw_prefix=segment[:malformed.start(2)]
                     if sep!=":" or raw_prefix!=raw_prefix.rstrip() or raw_name.casefold()!=norm:
                         raise ValueError("malformed command metadata field")
+                    if norm in seen_tags:
+                        raise ValueError("duplicate "+norm)
+                    seen_tags.add(norm)
                     if norm in ("expected","capture"):
-                        if norm in fields:
-                            raise ValueError("duplicate "+norm)
                         fields[norm]=raw_val.strip()
         capture=fields.get("capture","").strip("\x60\"'")
         match=re.fullmatch(r"output\s+line(?:\s+(.*))?",fields.get("expected",""),re.I)
@@ -593,29 +717,33 @@ try:
             text=live_text(safe_read(closure)[0]);data=fields(text)
             if closure.parent!=root:refuse('closure record must be a run-root sibling of deferrals.jsonl')
             if current.get('Status')!='DONE' or current.get('Audit object state')!='terminal verified closure':refuse('closure requires DONE and terminal verified closure')
-            audit_order={'AUDIT_START':0,'AUDIT_VERIFY':1,'AUDIT_VERIFY:payload':1,'AUDIT_GAPS':2,'AUDIT_COMPLETE':3,'IMPLEMENTAUDIT_RUN_COMPLETE':4}
+            audit_order={'AUDIT_START':0,'AUDIT_START:payload':0,'AUDIT_VERIFY':1,'AUDIT_VERIFY:payload':1,'AUDIT_GAPS':2,'AUDIT_COMPLETE':3,'IMPLEMENTAUDIT_RUN_COMPLETE':4}
+            post_terminal_markers={'IMPLEMENTAUDIT_PHASE_START','IMPLEMENTAUDIT_PHASE_VERIFY','AGENTS_UPDATE_DECISION','IMPLEMENTAUDIT_PHASE_DONE','IMPLEMENTAUDIT_PAUSE','ANDON_PROBE','ANDON_ESCALATE','ANDON_HANDOFF','AUDIT_WARNING','CONTINUITY_DECISION','IMPLEMENTAUDIT_CONTINUITY_SAVED'}
             closure_claims=[c for line in text.splitlines() if (c:=protocol_claim(line))]
-            # Keep bare positive proof for start/verify/completion while capturing
-            # payload-bearing AUDIT_START/AUDIT_VERIFY/AUDIT_GAPS as round events.
-            sequence=[];seen_complete=False;warning_after_complete=False
+            non_closure_docs=[state]+[live_text(safe_read(p)[0]) for p in (packet,response) if p]
+            # Keep bare positive proof for the final round while matching
+            # check-marker-order.sh [ :\t] delimiter semantics on round/post-terminal events.
+            sequence=[];seen_complete=False;post_complete_adverse=False
             for line in text.splitlines():
                 stripped=line.strip(' \t')
+                if not stripped:continue
+                head_tok=re.split(r'[ :\t]',stripped,maxsplit=1)[0]
                 if stripped in ('AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE','AUDIT_HANDOFF','ANDON_HANDOFF'):
                     sequence.append(stripped)
                     if stripped=='AUDIT_COMPLETE':seen_complete=True
-                elif re.fullmatch(r'AUDIT_START[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                elif head_tok=='AUDIT_START':
                     sequence.append('AUDIT_START:payload')
-                elif re.fullmatch(r'AUDIT_GAPS[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                elif head_tok=='AUDIT_GAPS':
                     sequence.append('AUDIT_GAPS')
-                elif re.fullmatch(r'AUDIT_VERIFY[ :][^\x00-\x08\x0a-\x1f\xa0]*',stripped):
+                elif head_tok=='AUDIT_VERIFY':
                     sequence.append('AUDIT_VERIFY:payload')
-                elif seen_complete and re.fullmatch(r'AUDIT_WARNING(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?',stripped):
-                    warning_after_complete=True
-            if (warning_after_complete or sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1
+                elif seen_complete and head_tok in post_terminal_markers:
+                    post_complete_adverse=True
+            if (post_complete_adverse or sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1
                     or closure_claims!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']
-                    or any((c:=protocol_claim(line)) in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE') and line.strip(' \t')!=c for doc in documents for line in doc.splitlines())):
+                    or any(protocol_claim(line) in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE') for doc in non_closure_docs for line in doc.splitlines())):
                 refuse('exclusive final terminal marker order is missing')
-            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence[0]!='AUDIT_START' or sequence.index('AUDIT_VERIFY')<sequence.index('AUDIT_START'):refuse('final audit start/verify record is absent')
+            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence[0] not in ('AUDIT_START','AUDIT_START:payload'):refuse('final audit start/verify record is absent')
             last_start=max(i for i,m in enumerate(sequence) if m=='AUDIT_START')
             if sequence[last_start:]!=['AUDIT_START','AUDIT_VERIFY','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']:refuse('last audit round retains gaps or lacks verification')
             rank=-1
@@ -759,6 +887,15 @@ try:
             if (len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}
                     or packet_claims!=packet_markers):
                 refuse('one exclusive handoff marker is required')
+            handoff_post_markers={'AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_WARNING','IMPLEMENTAUDIT_PHASE_START','IMPLEMENTAUDIT_PHASE_VERIFY','AGENTS_UPDATE_DECISION','IMPLEMENTAUDIT_PHASE_DONE','IMPLEMENTAUDIT_PAUSE','ANDON_PROBE','ANDON_ESCALATE','CONTINUITY_DECISION','IMPLEMENTAUDIT_CONTINUITY_SAVED'}
+            seen_handoff=False
+            for line in text.splitlines():
+                stripped=line.strip(' \t')
+                if not stripped:continue
+                if stripped==packet_markers[0]:
+                    seen_handoff=True;continue
+                if seen_handoff and re.split(r'[ :\t]',stripped,maxsplit=1)[0] in handoff_post_markers:
+                    refuse('post-handoff protocol event is forbidden')
             if current.get('Handoff basis')=='owner-request':
                 if packet_markers[0]!='AUDIT_HANDOFF':refuse('owner-request handoff is AUDIT_HANDOFF')
             elif current.get('Handoff basis')=='andon':

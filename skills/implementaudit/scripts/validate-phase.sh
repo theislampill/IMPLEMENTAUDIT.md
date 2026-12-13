@@ -69,36 +69,159 @@ def budget_field(fields, refuse):
     return values[0] if values else None
 
 
-import shlex
-
 COMMAND_METADATA_TAGS = (
     r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
     r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
     r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
     r"|forbidden[_\s-]+instruction[_\s-]+phrases"
 )
+COMMAND_METADATA_NAMES = {
+    "property", "scope", "expected", "claim", "coverage", "capture", "range",
+    "omission", "acceptance", "population_definition", "population_size",
+    "examined_count", "enumeration_source", "paraphrase_control",
+    "inversion_control", "forbidden_instruction_phrases",
+}
 COMMAND_METADATA_BOUNDARY = re.compile(
     r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
     r"|;\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
     re.I,
 )
+_COMMAND_EM_BOUNDARY = re.compile(
+    r"\s+\u2014\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+_COMMAND_TAIL_SHELL_OP = re.compile(
+    r"&&|\|\||(?<![|])\|(?![|])|(?<![&>])&(?![&>])|\$\(|<\(|>\("
+)
+_COMMAND_TAIL_DASH_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+
+def _command_top_level(text):
+    # Single-pass POSIX-aware quote/expansion nesting scan; avoids shlex desync
+    # on nested "${x:-"..."}" and "$(... "...")" constructs.
+    n = len(text)
+    top = [False] * n
+    frames = []
+    i = 0
+    ansi_c = False
+    while i < n:
+        c = text[i]
+        top[i] = not frames
+        if frames and frames[-1] == "'":
+            if c == "'":
+                frames.pop()
+            i += 1
+            continue
+        if frames and frames[-1] == '"':
+            if c == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if c == '"':
+                frames.pop()
+                i += 1
+                continue
+            if c == "$" and i + 1 < n and text[i + 1] in "{(":
+                frames.append("d${" if text[i + 1] == "{" else "$(")
+                i += 2
+                continue
+            if c == "`":
+                frames.append("`")
+                i += 1
+                continue
+            i += 1
+            continue
+        if c == "\\" and i + 1 < n:
+            i += 2
+            continue
+        if c == "$" and i + 1 < n and text[i + 1] == "'":
+            ansi_c = True
+            frames.append("'")
+            i += 2
+            continue
+        if c == "'" and not (frames and frames[-1] == "d${"):
+            frames.append("'")
+            i += 1
+            continue
+        if c == '"':
+            frames.append('"')
+            i += 1
+            continue
+        if c == "$" and i + 1 < n and text[i + 1] in "{(":
+            frames.append("${" if text[i + 1] == "{" else "$(")
+            i += 2
+            continue
+        if c == "`":
+            if frames and frames[-1] == "`":
+                frames.pop()
+            else:
+                frames.append("`")
+            i += 1
+            continue
+        if c == "{" and frames and frames[-1] in ("${", "d${", "{"):
+            frames.append("{")
+            i += 1
+            continue
+        if c == "}" and frames and frames[-1] in ("${", "d${", "{"):
+            frames.pop()
+            i += 1
+            continue
+        if c == "(" and frames and frames[-1] in ("$(", "("):
+            frames.append("(")
+            i += 1
+            continue
+        if c == ")" and frames and frames[-1] in ("$(", "("):
+            frames.pop()
+            i += 1
+            continue
+        i += 1
+    return top, (not frames), ansi_c
+
+def _validate_command_tail(tail, refuse):
+    # Every semicolon-separated segment in a metadata tail must be a supported
+    # tag declaration with no shell control operators or nested metadata dashes.
+    clean = re.sub(r"\{\{[A-Za-z0-9_| -]+\}\}", "", tail)
+    if (_COMMAND_TAIL_SHELL_OP.search(clean)
+            or _COMMAND_TAIL_DASH_BOUNDARY.search(tail) or "\u2014" in tail):
+        refuse("ambiguous command metadata boundary")
+    for raw_seg in tail.split(";"):
+        seg = raw_seg.strip()
+        if not seg:
+            continue
+        m = re.match(r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", seg)
+        if not m:
+            refuse("ambiguous command metadata segment")
+        norm = re.sub(r"[-\s]+", "_", m.group(1).casefold())
+        if norm not in COMMAND_METADATA_NAMES:
+            refuse("ambiguous command metadata field: " + m.group(1))
 
 def split_command_row(item, refuse=None):
-    # Split only at an unquoted boundary introducing a supported metadata tag.
-    # Literal dashes followed by unknown words or assignments remain command data.
-    saw_boundary = False
-    for boundary in COMMAND_METADATA_BOUNDARY.finditer(item):
-        saw_boundary = True
-        command = item[:boundary.start()]
-        try:
-            shlex.split(command)
-        except ValueError:
-            continue
-        return command, item[boundary.end():]
-    if saw_boundary and refuse is not None:
-        try:
-            shlex.split(item)
-        except ValueError:
+    # Split only at a top-level boundary introducing a supported metadata tag.
+    # Canonical em-dash boundaries take precedence over ASCII dash/semicolon.
+    top, _, _ = _command_top_level(item)
+    em_matches = [m for m in _COMMAND_EM_BOUNDARY.finditer(item) if top[m.start()]]
+    all_matches = list(COMMAND_METADATA_BOUNDARY.finditer(item))
+    top_matches = [m for m in all_matches if top[m.start()]]
+    if len(em_matches) > 1:
+        if refuse is not None:
+            refuse("ambiguous command metadata boundary")
+        return item, ""
+    chosen = em_matches[0] if em_matches else (top_matches[0] if top_matches else None)
+    if chosen is not None:
+        command = item[:chosen.start()]
+        tail = item[chosen.end():]
+        _, cmd_balanced, cmd_ansi_c = _command_top_level(command)
+        if not cmd_balanced or cmd_ansi_c:
+            if refuse is not None:
+                refuse("unresolved command quoting before evidence tags")
+            return item, ""
+        if refuse is not None:
+            _validate_command_tail(tail, refuse)
+        return command, tail
+    if all_matches and refuse is not None:
+        _, item_balanced, item_ansi_c = _command_top_level(item)
+        if not item_balanced or item_ansi_c:
             refuse("unresolved command quoting before evidence tags")
     return item, ""
 # END generated record syntax
@@ -536,6 +659,21 @@ def check_commands():
                     next_char = raw[pos:pos+1] or following
                     if next_char == "(":
                         substitution = True
+                    if not part and next_char == "{":
+                        depth, scan, inner = 0, pos, []
+                        while scan < len(raw):
+                            ch = raw[scan]
+                            if ch == "{":
+                                depth += 1
+                            elif ch == "}":
+                                depth -= 1
+                                if depth == 0:
+                                    break
+                            else:
+                                inner.append(ch)
+                            scan += 1
+                        if depth != 0 or any(ch in "\"'$\x60" for ch in inner):
+                            substitution = True
                     if not part and not (next_char and next_char in "@{[(") and not (
                             not quote and next_char in ("'", '"')):
                         literal.append(c)
