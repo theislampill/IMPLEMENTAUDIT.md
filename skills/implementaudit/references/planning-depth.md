@@ -239,11 +239,16 @@ take precedence over earlier ASCII dashes, and metadata tails must contain only
 supported tag declarations without shell operators or nested metadata dashes.
 Decide field extent before ranking separators, and read each later
 canonical separator as command text too. Inside a whole quoted capture
-value it is that path's data only when that capture's opening quote also
-opened in the command reading, no shell control, redirect or substitution
-appeared before it, no same-stage apostrophe split added command words, and
-the name before it holds nothing a command could run: no operator,
-expansion, substitution, glob, escape or comment mark. Otherwise it is live,
+value after a legacy boundary it is that path's data only when the initial
+legacy boundary declared an evidence contract (`property`/`coverage`/`capture`/`expected`),
+every semicolon-separated segment before the separator starts with a recognized
+metadata `<tag>:`, that capture's opening quote also opened in the command reading,
+no shell control, redirect or substitution appeared before it, no zero-semicolon
+same-stage apostrophe split added command words, the command prefix has no
+unstable or classified build/external/interpreter/shell/launcher tool, the
+superseded tail holds no external action/goal word, and the name before it holds
+nothing a command could run: no operator, expansion, substitution, glob, escape
+or comment mark (use double quotes otherwise). Otherwise it is live,
 so a quote or escape in an earlier value cannot invert quote parity or hide
 a command behind it. A
 later canonical boundary cannot replace an earlier region that already
@@ -431,7 +436,7 @@ descriptor duplication keeps the literal lookup. A repository-relative
 or another repository is an unsupported external read dependency. So is a
 capture that a link at the file or on the way to it places elsewhere, a
 capture file with a second hard link, and a phase file (or `phases/`
-directory or subdirectory, including symlink+`..` traversal, `phases/phases/` shadowing, NTFS junctions, and broken or file symlinks at `phases/`) that is a link or carries a second hard link (enforced symmetrically by `validate-phase.sh` via `realpath` correspondence against the selected run's `phases/` anchor and by `validate-run-root.sh`). Metadata tails enforce whole-tail POSIX quote parity left-to-right (use double quotes when combining apostrophes with single-quoted operators, and avoid `&|<>$(` inside backtick-quoted `capture:` names).
+directory or subdirectory, including symlink+`..` traversal, `phases/phases/` shadowing, NTFS junctions, and broken or file symlinks at `phases/` or any entry under `phases/`) that is a link or carries a second hard link (enforced symmetrically by `validate-phase.sh` via `realpath` correspondence against the selected run's `phases/` anchor and by `validate-run-root.sh`). Metadata tails enforce whole-tail POSIX quote parity left-to-right (use double quotes when combining apostrophes with single-quoted operators, and avoid `&|<>$(` inside backtick-quoted `capture:` names).
 Phase validation applies the logical boundary to every declared capture,
 with or without a coverage field and in evidence rows too. A run under
 `runs/` is another run even when a flat legacy root contains it.

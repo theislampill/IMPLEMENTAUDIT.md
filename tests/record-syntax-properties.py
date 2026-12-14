@@ -469,6 +469,100 @@ for bad_disc in (
 ):
     expect(read(bad_disc) == (False, AMBIGUOUS), "f3 discriminating control admitted", bad_disc)
 
+
+# V73 F-01, F-02, O-03, and O-04 controls (reordered fields, stage-1 expected goal, glued :deploy,
+# untagged semicolon stages, .exe/shell/unstable producers, Capture: case, Rscript case, and seed-73 fuzz).
+for bad_v73 in (
+    "make -k - scope: deploy; expected: exit 0; capture: 'a'b — property: behavioral'",
+    'make -k > "evidence/a\'b — property: behavioral" 2>&1 - scope: deploy; property: structural; expected: exit 0; coverage: full; capture: \'evidence/a\'b — property: behavioral\'',
+    'make -k > "evidence/a\'b — claim: x" 2>&1 - expected: exit 0 deploy; property: structural; scope: app; coverage: full; capture: \'evidence/a\'b — claim: x\'',
+    'mvn -B > "evidence/a\'b:deploy — scope: app" 2>&1 - capture: \'evidence/a\'b:deploy — scope: app\'; property: structural; scope: app; coverage: full; expected: exit 0',
+    "check - property: structural; capture: 'a'b deploy — scope: log'; expected: exit 0",
+    "make -k - scope: deploy; Capture: 'a'b — property: behavioral'; expected: exit 0",
+    "check - property: structural; bash evil.sh; capture: 'a'b — scope: log'; expected: exit 0",
+    "check - property: structural; rm -rf tmp; capture: 'a'b — scope: log'; expected: exit 0",
+    "check - property: structural; make evil; capture: 'a'b — scope: log'; expected: exit 0",
+    "make.exe -k - property: structural; expected: exit 0; capture: 'a'b — scope: log'",
+    "pwsh - property: structural; expected: exit 0; capture: 'a'b — scope: log'",
+    "$BUILD -k - property: structural; expected: exit 0; capture: 'a'b — scope: log'",
+):
+    expect(read(bad_v73) == (False, AMBIGUOUS), "v73 apostrophe-split bypass admitted", bad_v73)
+for good_v73 in (
+    "check - property: structural; scope: app; expected: exit 0; Capture: 'evidence/owner's — scope: log'",
+    "check - property: structural; scope: app; expected: exit 0; CAPTURE: 'evidence/owner's — scope: log'",
+    'make -k > "evidence/a\'b — property: behavioral" 2>&1 — property: structural; scope: app; coverage: full; capture: "evidence/a\'b — property: behavioral"; expected: exit 0',
+    'make -k > "evidence/a\'b — property: behavioral" 2>&1 - property: structural; scope: app; coverage: full; capture: "evidence/a\'b — property: behavioral"; expected: exit 0',
+    PRE + "Rscript tools/show.R" + FULL,
+):
+    expect(read(good_v73)[0], "v73 positive control refused", good_v73)
+expect(not read(PRE + "rscript tools/show.R" + FULL)[0], "lowercase rscript display admitted", PRE + "rscript tools/show.R" + FULL)
+
+def _posix_words_v73(cmd):
+    # Quote- and escape-aware backtick collapsing before shlex so \` inside
+    # unquoted text or backticks inside single quotes keep POSIX semantics.
+    out, i, n, q = [], 0, len(cmd), None
+    while i < n:
+        ch = cmd[i]
+        if q is None:
+            if ch == "\\":
+                out.append(cmd[i:i+2]); i += 2; continue
+            if ch in ("'", '"'):
+                q = ch; out.append(ch); i += 1; continue
+            if ch == "`":
+                end = cmd.find("`", i + 1)
+                if end == -1:
+                    return None
+                out.append("x"); i = end + 1; continue
+            out.append(ch); i += 1
+        elif q == "'":
+            out.append(ch); i += 1
+            if ch == "'":
+                q = None
+        else:
+            if ch == "\\":
+                out.append(cmd[i:i+2]); i += 2; continue
+            if ch == "`":
+                end = cmd.find("`", i + 1)
+                if end == -1:
+                    return None
+                out.append("x"); i = end + 1; continue
+            out.append(ch); i += 1
+            if ch == '"':
+                q = None
+    if q is not None:
+        return None
+    try:
+        return list(shlex.shlex("".join(out), posix=True, punctuation_chars=True))
+    except ValueError:
+        return None
+
+V73_STARTS = ["make -k - ", "mvn -B - ", "check - property: structural; ", "check - scope: deploy; ", "make.exe -k - "]
+V73_ATOMS = [
+    "scope: deploy; ", "expected: exit 0; ", "expected: exit 0 deploy; ", "property: structural; ",
+    "capture: ", "Capture: ", "CAPTURE: ", "'a'b", "'a'b:deploy", "'a'b deploy", "'evidence/owner's",
+    "; bash evil.sh; ", "; rm -rf tmp; ", " && git push origin main",
+    EM + "property: behavioral'", EM + "scope: log'", EM + "claim: x'", "; expected: exit 0",
+]
+rng73, judged73 = random.Random(73), 0
+for _ in range(20000):
+    row = rng73.choice(V73_STARTS) + "".join(rng73.choice(V73_ATOMS) for _ in range(rng73.randint(2, 5)))
+    admitted, detail = read(row)
+    if not admitted:
+        continue
+    for sep in SEPARATOR.finditer(row):
+        before = _posix_words_v73(row[:sep.start()])
+        if before is not None:
+            judged73 += 1
+            cw = _posix_words_v73(detail[0]) or ()
+            for op in ("&&", "||", "|"):
+                expect(op not in before or op in cw, "v73 fuzz dropped operator", row)
+            for hazard in ("deploy", "bash", "evil.sh", "rm"):
+                if any(w.lower() == hazard or w.lower().endswith(":" + hazard) for w in before):
+                    expect(any(w.lower() == hazard or w.lower().endswith(":" + hazard) for w in cw),
+                           "v73 fuzz dropped build goal or smuggled stage", row)
+            break
+expect(judged73 >= 100, "v73 fuzz judged too few readings", str(judged73))
+
 if failures:
     for line in failures[:40]:
         sys.stderr.write(line.encode("ascii", "backslashreplace").decode() + "\n")

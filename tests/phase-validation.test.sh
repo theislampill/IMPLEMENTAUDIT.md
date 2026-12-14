@@ -1444,6 +1444,44 @@ proc = subprocess.run(['bash', validator, str(run_root / 'phases/../phases/phase
 if proc.returncode != 0:
     failures.append(f'real-phases-dotdot-admit: rc={proc.returncode} err={proc.stderr!r}')
 real_dotdot_phase.unlink()
+# V73 M22, M25, and O-01 controls: unanchored via/../real.md, ancestor named `phases` above .IMPLEMENTAUDIT, and sibling prefix r1 vs r10
+unanch_dir = run_root.parent / 'unanch-f01'
+unanch_dir.mkdir(exist_ok=True)
+unanch_ext = run_root.parent / 'unanch-ext'
+(unanch_ext / 'sub').mkdir(parents=True, exist_ok=True)
+(unanch_ext / 'real.md').write_bytes(base_cov.replace(old_row, nested_row, 1).encode())
+unanch_via = unanch_dir / 'via'
+try:
+    unanch_via.symlink_to(unanch_ext / 'sub')
+except OSError:
+    unanch_via = None
+if unanch_via is not None:
+    proc = subprocess.run(['bash', validator, str(unanch_dir / 'via/../real.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'unanchored-via-dotdot: rc={proc.returncode} err={proc.stderr!r}')
+    unanch_via.unlink()
+anc_phases_run = run_root.parent / 'phases/repo/.IMPLEMENTAUDIT/runs/r-anc'
+(anc_phases_run / 'phases/sub').mkdir(parents=True, exist_ok=True)
+(anc_phases_run / 'evidence').mkdir(parents=True, exist_ok=True)
+(anc_phases_run / 'evidence/build.log').write_text('ok\n', encoding='utf-8')
+anc_row = '- check > .IMPLEMENTAUDIT/runs/r-anc/evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: .IMPLEMENTAUDIT/runs/r-anc/evidence/build.log; expected: exit 0'
+anc_phase = anc_phases_run / 'phases/sub/phase-1.md'
+anc_phase.write_bytes(base_cov.replace(old_row, anc_row, 1).encode())
+proc = subprocess.run(['bash', validator, str(anc_phase)], text=True, capture_output=True, timeout=20)
+if proc.returncode != 0:
+    failures.append(f'ancestor-named-phases-admit: rc={proc.returncode} err={proc.stderr!r}')
+# O-01 sibling prefix check: r10 is not inside r1
+sib_base = run_root.parent / 'sib-o01/.IMPLEMENTAUDIT/runs'
+(sib_base / 'r1/phases').mkdir(parents=True, exist_ok=True)
+(sib_base / 'r1/evidence').mkdir(parents=True, exist_ok=True)
+(sib_base / 'r1/evidence/build.log').write_text('ok\n', encoding='utf-8')
+(sib_base / 'r10').mkdir(parents=True, exist_ok=True)
+sib_row = '- check > .IMPLEMENTAUDIT/runs/r1/evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: .IMPLEMENTAUDIT/runs/r1/evidence/build.log; expected: exit 0'
+sib_phase = sib_base / 'r1/phases/phase-1.md'
+sib_phase.write_bytes(base_cov.replace(old_row, sib_row, 1).encode())
+proc = subprocess.run(['bash', validator, str(sib_base / 'r1/phases/../phases/phase-1.md')], text=True, capture_output=True, timeout=20)
+if proc.returncode != 0:
+    failures.append(f'o01-real-dotdot-admit: rc={proc.returncode} err={proc.stderr!r}')
 if failures:
     raise SystemExit("\n".join(failures))
 

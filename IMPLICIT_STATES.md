@@ -1571,9 +1571,13 @@ stray quote. It holds no semicolon and field name, so both readings have
 the same fields.
 Every canonical separator after a legacy boundary is a candidate, and its
 command reading decides whether it is live. Inside a whole quoted capture
-value it is name text only when that capture's opening quote also opened in
-the command reading, no runnable operator or same-stage apostrophe split
-preceded it, and that name holds nothing runnable before it; metadata text
+value after a legacy boundary it is name text only when the initial legacy
+boundary declared `property`/`coverage`/`capture`/`expected`, every
+semicolon-separated segment before the separator begins with a recognized
+`<tag>:`, that capture's opening quote also opened in the command reading, no
+runnable operator, unstable/classified producer, external action/goal word, or
+zero-semicolon same-stage apostrophe split preceded it, and that name holds
+nothing runnable before it; metadata text
 matching preserves POSIX double-quote escapes and scalar `$` inside double
 quotes so earlier values cannot invert quote parity. A
 comment or an open quote ends that reading. A candidate outside a capture
@@ -1590,7 +1594,7 @@ or outermost builtin `command` (never `command` after `env`). A display is
 positive and every part of its stage is read: a closed set of read-only
 filters, or a runner with one fixed relative script file of ordinary names
 and listed options, with every wrapper (`command` bare; `env`/`sudo`/`time`
-plain or `/bin`/`/usr/bin`), exact-case program (`Rscript` excepted), and
+plain or `/bin`/`/usr/bin`), exact-case program (`Rscript` keeping its capital `R`), and
 fixed valid wrapper option operand validated explicitly. Its assignments
 are listed presentation settings with plain values or, before a filter,
 `env` operands with plain values that name no variable.

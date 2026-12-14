@@ -39,7 +39,10 @@ def main():
             for field in ('_NATIVE_STATIC_OWNER_PROFILES_V1','_NATIVE_ROUTE_PRODUCER_PROFILES_V1'):
                 assert getattr(old_comp,field).items()<=getattr(new_comp,field).items(),(rev,path,field)
     selected = dict(transport.SOURCE_PROFILES_V1)
-    successor = selected.pop('dg18-alias-boundary-v1')
+    successor = selected.pop('dg18-apostrophe-alias-v1')
+    alias_boundary = selected.pop('dg18-alias-boundary-v1')
+    assert alias_boundary == load(tr, "7d08e648e86e2bf86644446fab0fd2bb48c7a989").SOURCE_PROFILES_V1['dg18-alias-boundary-v1']
+    assert alias_boundary in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((alias_boundary,)) == 1213607
     quote_wrapper = selected.pop('dg18-quote-wrapper-v1')
     assert quote_wrapper == load(tr, "fd14654980df0caeda3e416f5e9c6dfb8c8f07bf").SOURCE_PROFILES_V1['dg18-quote-wrapper-v1']
     assert quote_wrapper in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((quote_wrapper,)) == 1212956
@@ -162,7 +165,7 @@ def main():
     assert previous in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1 and transport.source_budget_v1((previous,)) == 1153585
     assert selected==expected
     assert successor in owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1
-    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1213607
+    assert len(successor)==9 and transport.source_budget_v1((successor,))==sum(row[1] for row in successor)==1216209
     for name, size, digest, mode in successor:
         data=(ROOT/CORE/name).read_bytes()
         assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
@@ -185,7 +188,7 @@ def main():
     assert current.Q.LOADED_COMPILER==(ROOT/C).read_bytes()
     current.CHECK()
     assert current.SPEC['selection_origins']==dict(loader.R5_DG18_BUDGET8_ORIGINS)
-    assert set(current.SOURCES)=={loader.LOADER,*loader.R5_DG18_ALIAS_PINS}
-    assert hashlib.sha256(current.Q.LOADED_COMPILER).hexdigest()==loader.R5_DG18_ALIAS_PINS[loader.COMPILER]
-    print('Both parent profile populations, actual V44/V45/V54/V72 receiving and mixed-source refusal passed')
+    assert set(current.SOURCES)=={loader.LOADER,*loader.R5_DG18_APOSTROPHE_PINS}
+    assert hashlib.sha256(current.Q.LOADED_COMPILER).hexdigest()==loader.R5_DG18_APOSTROPHE_PINS[loader.COMPILER]
+    print('Both parent profile populations, actual V44/V45/V54/V73 receiving and mixed-source refusal passed')
 if __name__=='__main__':main()

@@ -173,6 +173,17 @@ def _segments(tail):
         yield cursor, end, bool(ended) if ended or not opened else None
         cursor = end + 1
 
+# Classified shells/keywords/launchers (complementing `options`, `_SHELL`, `_INTERPRETER`)
+# and external action/goal words that must never pair with an apostrophe-exposed unquoted `—`.
+_APOSTROPHE_CLASSIFIED_PRODUCERS = frozenset(
+    "pwsh powershell cmd publish deploy release eval exec xargs nohup timeout builtin "
+    "source . if then else while until for case coproc nice ionice stdbuf setsid "
+    "chrt taskset flock doas busybox".split()
+)
+_APOSTROPHE_ACTION_WORDS = frozenset(
+    "publish deploy release upload push apply send-email delete destroy merge tag install".split()
+)
+_TAG_STAGE = re.compile(r"(?:" + COMMAND_METADATA_TAGS + r")\s*:", re.I)
 # Text that the command reading could run, expand or redirect.
 _RUNS = re.compile(r"[;|&()<>$\x60\\#*?\[{]")
 def _canonical(item, start):
@@ -192,7 +203,7 @@ def _canonical(item, start):
 def _tokens(item, refuse):
     # The first live ASCII or semicolon boundary owns the row unless a
     # canonical separator after it is live in the command reading.
-    parts, fallback, canonical, superseded, contract_at = [], None, None, False, None
+    parts, fallback, canonical, superseded, fallback_declares = [], None, None, False, False
     names, opened_names, named = (), set(), False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
@@ -217,9 +228,7 @@ def _tokens(item, refuse):
                 canonical = boundary["delim"] != "\u2014" and _canonical(item, boundary.end())
                 if not canonical:
                     return parts, i, boundary.end()
-                fallback, superseded = (parts[:], i, boundary.end()), declares
-                if declares:
-                    contract_at = boundary.end()
+                fallback, superseded, fallback_declares = (parts[:], i, boundary.end()), declares, declares
                 names = set(canonical.values()) - {None}
                 named = None not in canonical.values()
             elif boundary.start("delim") in canonical:
@@ -235,13 +244,46 @@ def _tokens(item, refuse):
                     and not has_semi
                     and sum(1 for t in tail_parts if t.kind == "word" and t.end > name) > 1
                 )
-                uncontracted_prior_stage = (
+                untagged_tail_stage = False
+                if name is not None and has_semi:
+                    stages_after, cur = [], []
+                    for t in tail_parts:
+                        if t.kind == "stop" and t.raw == ";":
+                            stages_after.append(cur)
+                            cur = []
+                        else:
+                            cur.append(t)
+                    stages_after.append(cur)
+                    for st in stages_after[1:]:
+                        if not st or not _TAG_STAGE.match(item, st[0].start):
+                            untagged_tail_stage = True
+                            break
+                classified_producer = False
+                if name is not None and fallback[0]:
+                    for tok in fallback[0]:
+                        if tok.kind == "word" and not tok.assignment:
+                            if tok.unstable or tok.substitution:
+                                classified_producer = True
+                                break
+                            base_exe = re.sub(r"\.exe$", "", tok.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower())
+                            base_exe = {"mvnw": "mvn", "gradlew": "gradle", "gmake": "make"}.get(base_exe, base_exe)
+                            if (base_exe in options or base_exe in _APOSTROPHE_CLASSIFIED_PRODUCERS
+                                    or _INTERPRETER.fullmatch(base_exe) or base_exe in _SHELL):
+                                classified_producer = True
+                                break
+                action_in_tail = (
                     name is not None
-                    and has_semi
-                    and (contract_at is None or contract_at >= item.rfind("capture", fallback[1], name))
+                    and any(
+                        t.kind == "word" and (
+                            t.lower() in _APOSTROPHE_ACTION_WORDS
+                            or t.lower().split(":")[-1] in _APOSTROPHE_ACTION_WORDS
+                        )
+                        for t in tail_parts
+                    )
                 )
                 if (name is None or name not in opened_names or ran_before
-                        or same_stage_split or uncontracted_prior_stage
+                        or same_stage_split or not fallback_declares
+                        or untagged_tail_stage or classified_producer or action_in_tail
                         or _RUNS.search(item, name + 1, i)):
                     # Superseded text is command text. A row cannot both state
                     # an evidence contract there and replace it after the
@@ -253,8 +295,6 @@ def _tokens(item, refuse):
                 # The separator is text of a quoted capture name whose opening
                 # quote opened in command lexing, with nothing runnable before it.
             else:
-                if declares and contract_at is None:
-                    contract_at = boundary.end()
                 superseded |= declares
         if item[i] in " \t":
             while i < n and item[i] in " \t":
@@ -825,7 +865,7 @@ class Declaration:
                 fail("full capture requires simple downstream display stages without inline code")
             at = next((i for i, t in enumerate(words) if t is stage.executable), None)
             named = at is not None and _PLAIN_PROGRAM.fullmatch(stage.executable.raw)
-            program_case = bool(named and (named[1] == stage.tool or named[1] == "Rscript"))
+            program_case = bool(named and (named[1] == "Rscript" if stage.tool == "rscript" else named[1] == stage.tool))
             if (not program_case or stage.redirects or stage.negated
                     or not all(wrapper_ok(wrapper) for wrapper in stage.wrappers)
                     or not all(inert(owner, word, runs) for owner, word in stage.prefixes)
@@ -2237,6 +2277,13 @@ check_done_phase_captures() {
 root,roadmap=map(Path,sys.argv[1:3])
 root=Path(os.path.abspath(root))
 fallback={}
+phases_dir=root/"phases"
+def is_rep(p):
+    if p.is_symlink():return True
+    try:return bool(getattr(p.lstat(),"st_file_attributes",0)&0x400)
+    except OSError:return False
+if not os.path.lexists(phases_dir):sys.exit(0)
+if is_rep(phases_dir):raise ValueError("unsupported external read dependency: aliased phase")
 if roadmap.is_file():
     for row in phase_rows(roadmap.read_text(encoding="utf-8")):
         n=row.get("#",row.get("Phase",""))
@@ -2246,9 +2293,6 @@ if roadmap.is_file():
         fallback[n]=family(row.get("Status","").lower())
 if sys.argv[3]!="full":sys.exit(0)
 captures=set()
-phases_dir=root/"phases"
-is_rep=lambda p:p.is_symlink() or bool(getattr(p.lstat(),"st_file_attributes",0)&0x400 if p.exists() else 0)
-if is_rep(phases_dir):raise ValueError("unsupported external read dependency: aliased phase")
 real_root=os.path.realpath(root)
 found_phases=[]
 for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False):
@@ -2257,10 +2301,11 @@ for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False):
     for d in dirs:
         if is_rep(pdir/d):raise ValueError("unsupported external read dependency: aliased phase")
     for fn in files:
+        if is_rep(pdir/fn):raise ValueError("unsupported external read dependency: aliased phase")
         if fn.startswith("phase-") and fn.endswith(".md"):
             found_phases.append(pdir/fn)
 for phase in sorted(found_phases):
-    if phase.is_symlink():raise ValueError("unsupported external read dependency: aliased phase")
+    if is_rep(phase):raise ValueError("unsupported external read dependency: aliased phase")
     logical_phase=os.path.join(real_root,os.path.relpath(os.path.abspath(phase),root))
     if os.path.normcase(os.path.realpath(phase))!=os.path.normcase(logical_phase):
         raise ValueError("unsupported external read dependency: aliased phase")
@@ -2791,7 +2836,7 @@ else
   done
 fi
 
-if [ -d "$run_root/phases" ] || [ -L "$run_root/phases" ]; then
+if [ -d "$run_root/phases" ] || [ -L "$run_root/phases" ] || [ -e "$run_root/phases" ] || [ -n "${WINDIR:-}" ]; then
   check_done_phase_captures
 fi
 

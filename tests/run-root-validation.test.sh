@@ -1709,4 +1709,50 @@ with tempfile.TemporaryDirectory(prefix="f02-root-") as td:
         print(f"PASS F-02 {kind} phases/ refused as aliased phase")
 PY
 
+# V73 F-03 & O-02 controls: valid positive run root (rc==0, valid CLI) + broken/file symlinks at phases/ and phases/sub.
+"${py_cmd[@]}" - <<'PY'
+import pathlib, shutil, subprocess, tempfile
+
+validator = "skills/implementaudit/scripts/validate-run-root.sh"
+with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
+    td = pathlib.Path(td)
+    ext_file = td / "outside.txt"
+    ext_file.write_text("not a dir\n", encoding="utf-8")
+    ext_empty = td / "outside-empty"
+    ext_empty.mkdir()
+    pos_run = td / "pos/.IMPLEMENTAUDIT/runs/r1"
+    shutil.copytree("fixtures/run-root-example", pos_run)
+    p0 = subprocess.run(["bash", validator, str(pos_run)], capture_output=True, text=True)
+    if p0.returncode != 0:
+        raise SystemExit(f"V73 positive control failed: rc={p0.returncode} out={p0.stdout!r} err={p0.stderr!r}")
+    print("PASS V73 positive valid run-root control (rc=0)")
+    for kind, target in (("sub-broken-symlink", td / "no-such-target"), ("sub-file-symlink", ext_file)):
+        run = td / f"r-{kind}/.IMPLEMENTAUDIT/runs/r1"
+        shutil.copytree("fixtures/run-root-example", run)
+        link = run / "phases/sub"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
+            continue
+        p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
+        if p.returncode == 0 or "aliased phase" not in (p.stdout + p.stderr):
+            raise SystemExit(f"V73 {kind} failed: rc={p.returncode} out={p.stdout!r} err={p.stderr!r}")
+        print(f"PASS V73 {kind} refused as aliased phase")
+    for kind, target in (("phases-broken-symlink", td / "no-such-dir"), ("phases-file-symlink", ext_file), ("phases-empty-symlink", ext_empty)):
+        run = td / f"r-{kind}/.IMPLEMENTAUDIT/runs/r1"
+        shutil.copytree("fixtures/run-root-example", run)
+        shutil.rmtree(run / "phases")
+        link = run / "phases"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
+            continue
+        p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
+        if p.returncode == 0 or "aliased phase" not in (p.stdout + p.stderr):
+            raise SystemExit(f"V73 {kind} failed: rc={p.returncode} out={p.stdout!r} err={p.stderr!r}")
+        print(f"PASS V73 {kind} refused as aliased phase")
+PY
+
 printf 'run-root-validation.test: ok\n'
