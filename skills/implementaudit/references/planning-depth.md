@@ -239,10 +239,13 @@ take precedence over earlier ASCII dashes, and metadata tails must contain only
 supported tag declarations without shell operators or nested metadata dashes.
 Decide field extent before ranking separators, and read each later
 canonical separator as command text too. Inside a whole quoted capture
-value it is that path's data while the name before it holds nothing a
-command could run: no operator, expansion, substitution, glob, escape or
-comment mark. Otherwise it is live, so a quote in an earlier value cannot
-hide a command behind it. A
+value it is that path's data only when that capture's opening quote also
+opened in the command reading, no shell control, redirect or substitution
+appeared before it, no same-stage apostrophe split added command words, and
+the name before it holds nothing a command could run: no operator,
+expansion, substitution, glob, escape or comment mark. Otherwise it is live,
+so a quote or escape in an earlier value cannot invert quote parity or hide
+a command behind it. A
 later canonical boundary cannot replace an earlier region that already
 states `property`, `coverage`, `capture` or `expected`; such a row is
 ambiguous.
@@ -290,9 +293,14 @@ on the page. They neither execute shell syntax nor attest to runtime results.
   producer only. A display that stops reading early ends the recorder and
   the file is cut short, and that status cannot show it. Behind a saved
   status a display must therefore read all of its input: `cat` with no
-  operand, or `tail` with a positive line count such as `tail -20`, bare
-  or behind `env` or `command` only. `sudo` can decline to start the
-  program and `time` can be missing. Use `set -o pipefail` with every other display. A second writer, another
+  operand, or `tail` with a positive 32-bit line count (`1` through
+  `2147483647`) such as `tail -20`, bare or behind plain `env` or outermost
+  builtin `command` only (`command` cannot follow `env`, `sudo` can decline
+  and `time` can be missing). A saved status still reports only producer exit
+  and discards `tee` failures, so prefer direct redirection or `set -o pipefail`
+  without a trailing saved status whenever recorder-exit binding is needed,
+  and confirm recorder completion independently at runtime when a saved status
+  is used. Use `set -o pipefail` with every other display. A second writer, another
   redirect, negation, compound producer or substituted filename cannot prove
   this shape. The exact decoded operand must equal the declared path before
   checking logical aliases. Quote a path with spaces or operator punctuation
@@ -317,11 +325,13 @@ word or filename are data and cannot turn a redirect into a comparison.
 A pipeline connects stdout before the producer's explicit redirects.
 An input on descriptor 1 (also `01`) displaces that connection. A later
 direct output redirect can restore it before `2>&1` copies the destination.
-An ordinary stdin redirect leaves both output streams alone. A literal
-path ending in `/tee` can name the first recorder. A display has no
+An ordinary stdin redirect leaves both output streams alone. A display has no
 redirection, negation or second recorder and takes one of two forms.
-Every part of a display stage is read. Name the recorder and the display
-program plainly or from `/bin` or `/usr/bin`. A display takes an
+Every part of a display stage is read. Name the recorder, each display
+wrapper (`env`, `sudo`, `time`), and the display program plainly (with exact
+case; `Rscript` keeps its capital `R`) or from `/bin` or `/usr/bin`; name
+builtin `command` plainly only. Every wrapper option operand must be fixed
+and valid (no expansions, empty values, leading `-`, or `=` in `env -u`). A display takes an
 assignment only of a presentation setting with a plain value, never a
 path from the root or through a parent: `CI`,
 `COLUMNS`, `LANG`, an `LC_` name, `LINES`, `NO_COLOR`, `TERM` or `TZ`,
@@ -420,7 +430,8 @@ descriptor duplication keeps the literal lookup. A repository-relative
 `.IMPLEMENTAUDIT/` spelling may name only the selected run. A sibling run
 or another repository is an unsupported external read dependency. So is a
 capture that a link at the file or on the way to it places elsewhere, a
-capture file with a second hard link, and a phase file that is a link.
+capture file with a second hard link, and a phase file (or `phases/`
+directory or subdirectory) that is a link or carries a second hard link.
 Phase validation applies the logical boundary to every declared capture,
 with or without a coverage field and in evidence rows too. A run under
 `runs/` is another run even when a flat legacy root contains it.

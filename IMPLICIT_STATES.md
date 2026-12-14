@@ -1571,7 +1571,11 @@ stray quote. It holds no semicolon and field name, so both readings have
 the same fields.
 Every canonical separator after a legacy boundary is a candidate, and its
 command reading decides whether it is live. Inside a whole quoted capture
-value it is name text while that name holds nothing runnable before it. A
+value it is name text only when that capture's opening quote also opened in
+the command reading, no runnable operator or same-stage apostrophe split
+preceded it, and that name holds nothing runnable before it; metadata text
+matching preserves POSIX double-quote escapes and scalar `$` inside double
+quotes so earlier values cannot invert quote parity. A
 comment or an open quote ends that reading. A candidate outside a capture
 name needs the whole tail to read as a command.
 Refuse a live one when the superseded region already states `property`, `coverage`,
@@ -1580,11 +1584,14 @@ saved status needs a lower-case name, the namespace POSIX leaves to
 applications, other than `auto_resume` and `histchars`. No upper-case name
 carries it but `IFS` in a quoted expansion, which Bash reads and never
 writes. A saved status cannot see the recorder stop, so behind it a
-display reads all of its input: `cat` alone or `tail` with a positive
-count, behind no wrapper but `env` or `command`. A display is positive and every part of its stage is read: a
-closed set of read-only filters, or a runner with one fixed relative
-script file of ordinary names and listed options, named plainly or from
-`/bin` or `/usr/bin`, with listed wrapper options only. Its assignments
+display reads all of its input: `cat` alone or `tail` with a positive 32-bit
+count (`1..2147483647`), behind no wrapper but plain/`/bin`/`/usr/bin` `env`
+or outermost builtin `command` (never `command` after `env`). A display is
+positive and every part of its stage is read: a closed set of read-only
+filters, or a runner with one fixed relative script file of ordinary names
+and listed options, with every wrapper (`command` bare; `env`/`sudo`/`time`
+plain or `/bin`/`/usr/bin`), exact-case program (`Rscript` excepted), and
+fixed valid wrapper option operand validated explicitly. Its assignments
 are listed presentation settings with plain values or, before a filter,
 `env` operands with plain values that name no variable.
 A wrapper option table is closed, so each option has a decision. Until
@@ -2939,7 +2946,9 @@ executed witness on the qualified platform. DONE
 also requires the declared spelling to resolve to that place. A link at
 the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
-looks at the file. A linked phase file is refused, not skipped. A change
+looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
+hard-linked phase file are refused at DONE, and ordinary `validate-phase.sh`
+refuses a linked phase file and resolves nested `phases/` against the run root. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures
 its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around

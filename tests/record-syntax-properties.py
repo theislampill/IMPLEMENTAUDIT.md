@@ -192,23 +192,47 @@ for row, name in ((LEGACY + "capture: 'evidence/owner's" + EM + "scope: log'", "
 # first separator that ends a complete command, and an admitted reading
 # keeps every command before it. The sequence is fixed by its seed.
 SEPARATOR = re.compile(r"\s+\u2014\s+(?=(?:" + space["COMMAND_METADATA_TAGS"] + r")\s*[:=])", re.I)
-ATOMS = ["a", "b c", "it's", "owners'", "'", '"', "\x60", "'x'", '"y"', "\x60z\x60", PUSH.strip(), EM + "scope: s", EM + "claim: c", " - scope: t",
+ATOMS = ["a", "b c", "it's", "owners'", "'", '"', "\x60", "'x'", '"y"', "\x60z\x60", '"a $x"', '"a\\""', '\\"', "\\'", "$x",
+         PUSH.strip(), "|| git push", "| sh", EM + "scope: s", EM + "claim: c", " - scope: t",
          "; capture: ", "; claim: ", "; expected: ", "; coverage: full", "; scope: ", "capture: ", "evidence/build.log", "#", " ", " ", "'s", 's"',
          "$(reboot)", "\\"]
 STARTS = ["check - property: structural; ", "check > evidence/build.log 2>&1 - property: structural; scope: app; ", "check - claim: ",
-          "check; expected: exit 0; ", "check - scope: app; capture: "]
+          "check - scope: ", "check; expected: exit 0; ", "check - scope: app; capture: ", "echo ok" + EM + "scope: "]
+# Direct F-3 quote-parity inversion and quote-polarity smuggling controls.
+for bad_f3 in (
+    'echo ok > evidence/build.log 2>&1' + EM + 'property: structural; scope: "a $x" && git push "; coverage: full; capture: evidence/build.log; expected: exit 0',
+    r'echo ok > evidence/build.log 2>&1' + EM + r'property: structural; scope: "a\"" && git push "; coverage: full; capture: evidence/build.log; expected: exit 0',
+    r'echo ok > evidence/build.log 2>&1' + EM + r'property: structural; scope: \" && git push "; coverage: full; capture: evidence/build.log; expected: exit 0',
+    'echo ok > "b' + EM + 'property: behavioral" 2>&1 - property: structural; scope: "a $x" && git push " ; coverage: full; capture: "b' + EM + 'property: behavioral"; expected: exit 0',
+    r'echo ok > "b' + EM + r'property: behavioral" 2>&1 - property: structural; scope: "a\"" && git push " ; coverage: full; capture: "b' + EM + r'property: behavioral"; expected: exit 0',
+    'echo ok - scope: "a $x" && git push " ; capture: "b' + EM + 'property: behavioral"; expected: exit 0',
+    'make - scope: "x; capture: " deploy' + EM + 'property: behavioral"; expected: exit 0',
+    "make - capture: 'a'b deploy" + EM + "property: behavioral'; expected: exit 0",
+    r'echo ok' + EM + r'scope: \| sh',
+):
+    expect(read(bad_f3) == (False, AMBIGUOUS), "quote-role mismatch or metadata operator inversion was admitted", bad_f3)
 chance, judged = random.Random(70), 0
 for _ in range(60000):
     row = chance.choice(STARTS) + "".join(chance.choice(ATOMS) for _ in range(chance.randint(2, 9)))
-    if PUSH.strip() not in row:
+    if not any(op in row for op in (PUSH.strip(), "|| git push", "| sh")):
         row += chance.choice(["", PUSH + EM + "scope: z" + chance.choice(["", "'", '"', "\x60"])])
     admitted, detail = read(row)
-    for separator in SEPARATOR.finditer(row) if admitted else ():
+    if not admitted:
+        continue
+    for separator in SEPARATOR.finditer(row):
         before = words(row[:separator.start()])
         if before is not None:
             judged += 1
-            expect("&&" not in before or PUSH.strip() in detail[0], "an admitted reading dropped a command", row)
+            cmd_words = words(detail[0]) or ()
+            for op in ("&&", "||", "|"):
+                expect(op not in before or op in cmd_words, "an admitted reading dropped a command", row)
             break
+    for k, v in detail[1]:
+        if k == "capture" and len(v) >= 2 and v[0] in "'\"\x60" and v[-1] == v[0]:
+            continue
+        if v not in space["_COMMAND_TAIL_TEMPLATE_ENUMS"].values() and any(op in v for op in ("&&", "||", "|")):
+            vt = words(v)
+            expect(vt is None or not any(op in vt for op in ("&&", "||", "|")), "unquoted operator survived metadata check", row)
 expect(judged >= 900, "the drawn rows judged too few readings", str(judged))
 # Outside a decided capture name it stays a candidate, so its tail must read as a command.
 for row in (LEGACY + 'claim: "a' + EM + 'scope: b"; expected: owner\'s rows', LEGACY + "claim: all owners' rows" + EM + "scope: app"):
@@ -279,7 +303,19 @@ for wrapper, kept in INERT.items():
         expect(read(row)[0] == (option in kept.split()), "a wrapper option on a display was misjudged", row)
         row = PRE + wrapper + " " + option + operand + "python3 scripts/filter.py" + FULL
         expect(read(row)[0] == (option in kept.split()), "a wrapper option on a runner display was misjudged", row)
-expect(sorted(space["_DISPLAY_OPTION"]) == sorted(INERT) and sorted(space["_MOVES_DIRECTORY"]) == ["env", "sudo"], "the wrapper tables changed", "tables")
+expect(sorted(space["_DISPLAY_FLAGS"]) == sorted(INERT) and sorted(space["_DISPLAY_VALUE_OPTS"]) == sorted(INERT)
+       and sorted(space["_MOVES_DIRECTORY"]) == ["env", "sudo"], "the wrapper tables changed", "tables")
+# Every wrapper spelling and option operand on a display is validated explicitly.
+for bad_wrap in ("./env ", "../env ", "/tmp/env ", "/usr/local/bin/env ", "./sudo ", "/tmp/sudo ", "/bin/command ", "/usr/bin/command ",
+                 "./command ", "./time ", "ENV ", "SUDO ", "COMMAND ", "'env' ", '"env" ', "env.exe ",
+                 "env -u a=b ", "env -u '' ", "env -u=x ", "env --unset= ", "env --unset=a=b ", "env -u -x ", 'env -u "$X" ', 'env --unset="$X" ',
+                 "sudo -u '' ", "sudo --user= ", 'sudo -u "$X" ', "sudo -g '' ", 'sudo -g "$X" ', "sudo -u -x ",
+                 "time -f '' ", "time --format= ", 'time -f "$X" '):
+    row = PRE + bad_wrap + "cat" + FULL
+    expect(not read(row)[0], "invalid display wrapper or wrapper operand was admitted", row)
+for bad_case in ("CAT", "TAIL -1", "HEAD -1", "PYTHON3 scripts/filter.py", "SH scripts/filter.sh"):
+    row = PRE + bad_case + FULL
+    expect(not read(row)[0], "wrong-case display program was admitted", row)
 for stage in ADMITTED:
     row = PRE + stage + FULL
     expect(read(row)[0], "a supported display was refused", row)
@@ -331,12 +367,14 @@ expect(set(vars(stage)) == {"parts", "redirects", "prefixes", "options", "wrappe
                             "executable", "args"}, "a stage attribute has no display decision", repr(sorted(vars(stage))))
 # A saved producer status cannot see the recorder stop, so with it a display
 # must read all of its input: `cat` alone or `tail` with a positive count.
-DRAINS = ["cat", "tail -1", "tail -n 5", "tail -n5", "tail -20", "/usr/bin/tail -3", "/bin/cat", "env cat", "env -- tail -1",
-          "env -i cat", "command -p tail -2", "env -u NAME command -- cat", "/usr/bin/env cat", "CI=yes cat",
+DRAINS = ["cat", "tail -1", "tail -n 5", "tail -n5", "tail -20", "tail -2147483647", "/usr/bin/tail -3", "/bin/cat", "env cat", "env -- tail -1",
+          "env -i cat", "command -p tail -2", "command -p env -u NAME cat", "/usr/bin/env cat", "CI=yes cat",
           "env LC_ALL=C tail -1", "env CI-BUILD=1 cat"]
 STOPS = ["head -1", "head", "grep ok", "grep -q ok", "grep -m1 ok", "cat notes.txt", "cat -n", "tail", "tail -n 0", "tail -0", "tail -f",
-         "tail -n +2", "tail -c 5", "tail -1 notes.txt", "tail --version", "tail -n 5 -q", "wc -l", "cut -c1-80", "tr a b", "nl", "rev", "tac",
+         "tail -n +2", "tail -c 5", "tail -1 notes.txt", "tail --version", "tail -n 5 -q", "tail -2147483648", "tail -99999999999999999999999999",
+         "wc -l", "cut -c1-80", "tr a b", "nl", "rev", "tac",
          "fold -w 80", "egrep a", "fgrep a", 'tail "-1"', "env head -1", "env -- cat notes.txt", "env -- /bin/cat evidence/other.log",
+         "env command cat", "env -u NAME command -- cat",
          "sudo -g team /bin/cat evidence/other.log", "command -p /bin/cat evidence/other.log", "time -p /bin/cat evidence/other.log",
          # A wrapper that may decline to start its program, or may be missing, stops the display as well.
          "sudo cat", "sudo -n tail -2", "sudo -u owner cat", "env sudo -n cat", "time sudo cat", "sudo time cat", "time cat", "time -p tail -2",
@@ -358,6 +396,10 @@ for ending in ("; exit ${PIPESTATUS[0]}", '; exit "${PIPESTATUS[0]}"', "; rc=${P
             row = "check 2>&1 | tee evidence/build.log | " + stage + ending + FULL
             expect(not read(row)[0], "a display that may stop reading kept a saved status", row)
         expect(read(PRE + stage + FULL)[0], "pipefail did not admit a listed filter", PRE + stage + FULL)
+# Combined pipefail + saved status overrides pipefail and states so explicitly on a non-draining display.
+expect(read("set -o pipefail; check 2>&1 | tee evidence/build.log | head -1; exit ${PIPESTATUS[0]}" + FULL)
+       == (False, "saved status overrides pipefail; a display that may stop reading requires pipefail to preserve recorder completion"),
+       "overridden pipefail diagnostic was unclear", "pipefail+status")
 
 # 6. A wrapper never resolves an option as the program.
 for prefix in ("sudo A=1 -n", "sudo -n A=1 -E", "env -i", "env -u X", "env A=1", "env - A=1", "command", "command -p", "time -p"):
@@ -404,6 +446,16 @@ expect(space["capture_foreign"]("notes.IMPLEMENTAUDIT/build.log", nested) is Non
 d = space["Declaration"]("check" + OUT + FULL, refuse)
 expect(d.foreign(Path(os.path.abspath(anchor))) is None and d.location(anchor) == space["capture_location"](d.capture, anchor),
        "a declaration reads its capture through another owner", "location")
+
+
+for bad_tail in (
+    "make - capture: 'a'b && git push'; coverage: fullit's; expected: exit 0",
+    "check - scope: a it's; expected: exit 0it's&& git push'a'b",
+    'check - scope: "; coverage: fullevidence/a.log"a\\"""&& git push"a $x"',
+    "check - scope: '; coverage: full'evidence/a.log&& git push'a'b",
+    'check - scope: "a \\\\" && git push"',
+):
+    expect(not read(bad_tail)[0], "f3 whole-tail quote parity and inner-apostrophe operator refused", bad_tail)
 
 if failures:
     for line in failures[:40]:

@@ -532,13 +532,23 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
     fi
     sed -i 's@evidence/via/../mandatory.log@evidence/mandatory.log@g' "$spec"
     rm "$root/evidence/via"; rmdir "$outside/sub"
-    # A linked phase file is refused, not skipped.
+    # A linked phase file, linked phases/ directory, or linked phases/ subdir is refused, not skipped.
     cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
     mv "$spec" "$outside/phase-1.md"; ln -s "$outside/phase-1.md" "$spec"
-    if output=$(bash "$helper" "$root" 2>&1); then
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'linked phase file admitted\n%s\n' "$output" >&2; exit 1
     fi
-    rm "$spec"; mv "$outside/phase-1.md" "$spec"; rm "$root/evidence/mandatory.log"
+    rm "$spec"; mv "$outside/phase-1.md" "$spec"
+    mv "$root/phases" "$outside/phases"; ln -s "$outside/phases" "$root/phases"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'linked phases directory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases"; mv "$outside/phases" "$root/phases"
+    mkdir "$outside/subphases"; ln -s "$outside/subphases" "$root/phases/sub"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'linked phases subdirectory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases/sub"; rmdir "$outside/subphases"; rm "$root/evidence/mandatory.log"
   else
     rm -f "$root/evidence/mandatory.log"
     printf 'run-root-validation.test: NOTE link controls not run: this platform creates no symbolic link here\n' >&2
@@ -549,6 +559,12 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
       printf 'hard-linked capture admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$root/evidence/mandatory.log"
+    cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
+    ln "$spec" "$outside/phase-hardlink.md"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'hard-linked phase file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$outside/phase-hardlink.md" "$root/evidence/mandatory.log"
   else
     printf 'run-root-validation.test: NOTE hard-link control not run: this platform creates no hard link here\n' >&2
   fi

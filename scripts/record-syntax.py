@@ -158,7 +158,8 @@ def _segments(tail):
         close = opened and _CAPTURE_CLOSE[opened[1]].search(tail, opened.end())
         ended = close and _FIELD_END.match(tail, close.end())
         if (ended and opened[1] in tail[opened.end():close.start()]
-                and _HIDDEN_FIELD.search(tail, opened.end(), close.start())):
+                and (_HIDDEN_FIELD.search(tail, opened.end(), close.start())
+                     or re.search(r"[&|<>]|\$\(", tail[opened.end():close.start()]))):
             ended = None
         end = ended.end() if ended else tail.find(";", cursor)
         if end == -1:
@@ -186,7 +187,7 @@ def _tokens(item, refuse):
     # The first live ASCII or semicolon boundary owns the row unless a
     # canonical separator after it is live in the command reading.
     parts, fallback, canonical, superseded = [], None, None, False
-    names, named = (), False
+    names, opened_names, named = (), set(), False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
         refuse(_QUOTE_ERROR)
@@ -215,16 +216,27 @@ def _tokens(item, refuse):
                 named = None not in canonical.values()
             elif boundary.start("delim") in canonical:
                 name = canonical[boundary.start("delim")]
-                if name is None or _RUNS.search(item, name + 1, i):
+                tail_parts = parts[len(fallback[0]):]
+                ran_before = any(
+                    (t.kind == "stop" and t.raw != ";") or t.kind == "io" or t.substitution
+                    for t in tail_parts
+                )
+                same_stage_split = (
+                    name is not None
+                    and not any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
+                    and sum(1 for t in tail_parts if t.kind == "word" and t.end > name) > 1
+                )
+                if (name is None or name not in opened_names or ran_before
+                        or same_stage_split or _RUNS.search(item, name + 1, i)):
                     # Superseded text is command text. A row cannot both state
                     # an evidence contract there and replace it after the
-                    # separator. A capture name is such a statement.
+                    # separator. A capture name is such a statement, and its
+                    # opening quote must keep that same role in command lexing.
                     if superseded or name is not None:
                         refuse(_BOUNDARY_ERROR)
                     return parts, i, boundary.end()
-                # The separator is text of a quoted capture name, and that
-                # name holds nothing up to here that the command reading
-                # could run. The separator stays name text.
+                # The separator is text of a quoted capture name whose opening
+                # quote opened in command lexing, with nothing runnable before it.
             else:
                 superseded |= declares
         if item[i] in " \t":
@@ -288,8 +300,11 @@ def _tokens(item, refuse):
                 i += 1
             elif not quote and c in "'\"":
                 quote = c
+                if i - 1 in names:
+                    opened_names.add(i - 1)
             elif c == "\x60" and not quote and i - 1 in names:
                 quote = c
+                opened_names.add(i - 1)
             elif c == "\x60":
                 refuse(_QUOTE_ERROR)
             elif c == "$":
@@ -323,7 +338,7 @@ def _tokens(item, refuse):
 # bare pipes. Parentheses in explanatory text are ordinary punctuation.
 _TEXT_ATOM = re.compile(
     r'(?P<comparison>(?<!\S)[+-]?[0-9]+(?:\.[0-9]+)?[ \t]+[<>]=?[ \t]+[+-]?[0-9]+(?:\.[0-9]+)?(?!\S))|<run-root>/|'
-    r'"[^"$]*"|\'[^\']*\'|[^\s<>&|$\'"]+|[ \t]+|\$(?!\()|[\'"]')
+    r'"(?:[^"$\\]|\\.|\$(?!\())*"|(?<!\w)\'[^\']*\'|\'[^\'<>&|$]*\'|\\[^<>&|$]|[^\s<>&|$\'"\\]+|[ \t]+|\$(?!\()|[\'"]|\\$')
 def _metadata(tail, refuse, receiving):
     fields = {}
     # A whole quoted path may contain literal separators. Do not let
@@ -356,6 +371,55 @@ def _metadata(tail, refuse, receiving):
             refuse("duplicate " + key if receiving else
                    f"duplicate evidence field `{key}:` in row: {tail}")
         fields[key] = value
+    # Whole-tail POSIX quote parity check: an unmatched quote in an earlier
+    # segment cannot flip quoting so that a shell operator or command
+    # substitution in a later segment looks quoted per-field while unquoted
+    # across the metadata tail.
+    q = None
+    for cursor, end, quoted in _segments(tail):
+        seg = tail[cursor:end]
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)", seg.strip())
+        key = re.sub(r"[-\s]+", "_", m[1].casefold())
+        val = m[3]
+        if not quoted and val == _COMMAND_TAIL_TEMPLATE_ENUMS.get(key):
+            continue
+        pos = 0
+        while pos < len(val):
+            if q is None:
+                c_match = _TEXT_ATOM.match(val, pos)
+                if c_match and c_match.lastgroup == "comparison":
+                    pos = c_match.end()
+                    continue
+                if val.startswith("<run-root>/", pos):
+                    pos += 11
+                    continue
+                ch = val[pos]
+                if ch == "\\":
+                    if pos + 1 < len(val) and val[pos + 1] in "<>&|$":
+                        refuse(_BOUNDARY_ERROR)
+                    pos += 2 if pos + 1 < len(val) else 1
+                elif ch in "'\"":
+                    q = ch
+                    pos += 1
+                elif ch in "<>&|" or val.startswith("$(", pos):
+                    refuse(_BOUNDARY_ERROR)
+                else:
+                    pos += 1
+            elif q == "'":
+                if val[pos] == "'":
+                    q = None
+                pos += 1
+            else:
+                ch = val[pos]
+                if ch == "\\":
+                    pos += 2 if pos + 1 < len(val) else 1
+                elif ch == '"':
+                    q = None
+                    pos += 1
+                elif val.startswith("$(", pos):
+                    refuse(_BOUNDARY_ERROR)
+                else:
+                    pos += 1
     return fields
 
 # Options before the executable or action. Preserve case in option names.
@@ -560,15 +624,27 @@ _STREAM_LANGUAGE = re.compile(r"[gmn]?awk|g?sed")
 _PYTHON_FLAGS = frozenset("-B -E -I -O -OO -P -S -b -bb -q -s -u".split())
 _SHELL_FLAGS = frozenset(("-e", "-u", "-x", "-eu"))
 _SED_FLAGS = frozenset("-E -n -r -s -u -z --posix --quiet --silent".split())
-_DISPLAY_OPTION = {
-    "env": re.compile(r"--?|-i|--ignore-environment|-u.*|--unset(?:=.*)?"),
-    "sudo": re.compile(r"--|-n|--non-interactive|-[gu].*|--(?:group|user)(?:=.*)?"),
-    "command": re.compile(r"--|-p"),
-    "time": re.compile(r"--|-p|--portability|-f.*|--format(?:=.*)?"),
+# Display wrapper options and their required operand rules. Every tuple element
+# of `stage.options` `(tool, option, operand, value)` is validated explicitly.
+_DISPLAY_FLAGS = {
+    "env": frozenset(("-", "--", "-i", "--ignore-environment")),
+    "sudo": frozenset(("--", "-n", "--non-interactive")),
+    "command": frozenset(("--", "-p")),
+    "time": frozenset(("--", "-p", "--portability")),
 }
-# Wrappers that are sure to start their program. `sudo` can decline and
-# `time` can be missing.
-_STARTS = frozenset(("env", "command"))
+_DISPLAY_VALUE_OPTS = {
+    "env": (("-u", "--unset"), re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*")),
+    "sudo": (("-g", "--group", "-u", "--user"), re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*|#[0-9]+")),
+    "command": ((), None),
+    "time": (("-f", "--format"), re.compile(r".+")),
+}
+_PLAIN_WRAPPER = re.compile(r"(?:(?:/usr)?/bin/)?(?:env|sudo|time)")
+# Wrappers guaranteed to start their program when named cleanly. `command` is a
+# shell builtin (bare only); `sudo` can decline and `time` can be missing.
+_DRAIN_WRAPPERS = frozenset(("env", "/bin/env", "/usr/bin/env", "command"))
+_DRAIN_CAT = frozenset(("cat", "/bin/cat", "/usr/bin/cat"))
+_DRAIN_TAIL = frozenset(("tail", "/bin/tail", "/usr/bin/tail"))
+_DRAIN_TAIL_MAX = 2147483647
 # An assignment a display may carry has a plain value: a name, never a
 # path from the root or through a parent and never program text. Its
 # name is a setting that only tells a program how to present output.
@@ -705,11 +781,22 @@ class Declaration:
             if variable in word or word.unstable or word.substitution:
                 return False
             return bool(_PRESENTATION.fullmatch(word) or owner == "env" and not runs and _OPERAND.fullmatch(word) and not _VARIABLE.match(word))
+        def wrapper_ok(wrapper):
+            return fixed(wrapper) and (wrapper.raw == "command" or bool(_PLAIN_WRAPPER.fullmatch(wrapper.raw)))
+        def option_ok(tool, option, operand, value):
+            if option in _DISPLAY_FLAGS[tool] and operand is None and value is None:
+                return True
+            names, pattern = _DISPLAY_VALUE_OPTS[tool]
+            if not names or operand is None or value is None or not fixed(operand):
+                return False
+            matched = (option in names
+                       or any(len(k) == 2 and option.startswith(k) for k in names)
+                       or any(len(k) > 2 and option.startswith(k + "=") for k in names))
+            return matched and bool(pattern.fullmatch(value))
         def display(stage, words):
-            # Read every component and return the program with its
-            # operands. A wrapper option outside the table, a redirect,
-            # another spelling of the program or an assignment that
-            # could select code is refused.
+            # Read every component of the invocation: wrappers, wrapper options
+            # and their operands/values, prefixes, executable spelling, args,
+            # redirects, writers, negation and compound syntax.
             if stage is None or not stage.tool:
                 fail("full capture requires simple downstream display stages")
             if stage.compound:
@@ -721,21 +808,37 @@ class Declaration:
                 fail("full capture requires simple downstream display stages without inline code")
             at = next((i for i, t in enumerate(words) if t is stage.executable), None)
             named = at is not None and _PLAIN_PROGRAM.fullmatch(stage.executable.raw)
-            if (not named or named[1].lower() != stage.tool or stage.redirects or stage.negated
+            program_case = bool(named and (named[1] == stage.tool or named[1] == "Rscript"))
+            if (not program_case or stage.redirects or stage.negated
+                    or not all(wrapper_ok(wrapper) for wrapper in stage.wrappers)
                     or not all(inert(owner, word, runs) for owner, word in stage.prefixes)
                     or any(t.kind != "word" for t in words)
-                    or not all(_DISPLAY_OPTION[tool].fullmatch(option) for tool, option, _, _ in stage.options)
+                    or not all(option_ok(tool, option, operand, value) for tool, option, operand, value in stage.options)
                     or not (runner(stage) if runs else stage.tool in _FILTER)):
                 fail("full capture requires simple downstream display stages")
             return stage, [] if runs else words[at:]
         def drains(stage, words):
-            # Reads all of its input whatever arrives: `cat` alone, or
-            # `tail` with a positive line count. A runner may stop, and
-            # so may a wrapper that can decline to start its program.
-            if not words or not all(wrapper.rsplit("/", 1)[-1] in _STARTS for wrapper in stage.wrappers):
+            # Reads all of its input whatever arrives: `cat` alone, or `tail`
+            # with a bounded positive line count, behind plain `env` or builtin
+            # `command` only (`command` is a shell builtin and cannot follow an
+            # external wrapper such as `env`). Every wrapper and option operand
+            # is already validated by `display`.
+            if not words or not all(wrapper.raw in _DRAIN_WRAPPERS for wrapper in stage.wrappers):
                 return False
-            name, args = words[0].raw.rsplit("/", 1)[-1], " ".join(word.raw for word in words[1:])
-            return name == "cat" and not args or name == "tail" and bool(re.fullmatch(r"-(?:n ?)?[1-9][0-9]*", args))
+            seen_external = False
+            for wrapper in stage.wrappers:
+                if wrapper.raw == "command":
+                    if seen_external:
+                        return False
+                else:
+                    seen_external = True
+            exe = stage.executable.raw
+            if exe in _DRAIN_CAT:
+                return not stage.args
+            if exe in _DRAIN_TAIL and stage.args and all(fixed(a) and a.raw == a for a in stage.args):
+                m = re.fullmatch(r"-(?:n ?)?([1-9][0-9]{0,9})", " ".join(a.raw for a in stage.args))
+                return bool(m) and 1 <= int(m[1]) <= _DRAIN_TAIL_MAX
+            return False
         def producer(first, cut, pipe):
             if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
@@ -809,8 +912,9 @@ class Declaration:
             shown = [display(self.at.get(words[0].start) if words else None, words) for words in stages[1:]]
             if status and not all(drains(stage, words) for stage, words in shown):
                 # A display that stops reading ends the recorder early, and
-                # a saved producer status cannot see that.
-                fail("a display that may stop reading requires pipefail to preserve recorder completion")
+                # a saved producer status cannot see that even if pipefail was set earlier.
+                prefix = "saved status overrides pipefail; " if setup else ""
+                fail(prefix + "a display that may stop reading requires pipefail to preserve recorder completion")
             producer(p[0], p[k-2].start, True)
             return recorder[1]
         else:

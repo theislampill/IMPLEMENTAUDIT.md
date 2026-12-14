@@ -1147,11 +1147,11 @@ for cls in ('reversible-local','irreversible-external'):
         if reason:
             reasons[key] = reason
 # Positive domain. A quoted capture closes at its first matching quote and
-# holds no field label, or the row is refused. A display is a listed filter
-# named plainly or from a system directory, with no other stage component.
-# Nothing programmable runs after the recorder. A wrapper never resolves an
-# option as the program. Each row names its exact diagnostic. Labels come
-# from the examinations of 062dc0d8 and d518b977.
+# holds no field label, or the row is refused. A display is a listed filter or
+# a script runner with one fixed relative script file, named plainly or from
+# /bin or /usr/bin, with every wrapper, option operand and assignment checked.
+# A wrapper never resolves an option as the program. Each row names its exact
+# diagnostic. Labels come from the examinations of 062dc0d8, d518b977 and 9400bdfe.
 for cls in ('reversible-local','irreversible-external'):
     out = ' > evidence/build.log 2>&1'
     piped = 'check 2>&1 | tee evidence/build.log'
@@ -1211,7 +1211,9 @@ for cls in ('reversible-local','irreversible-external'):
                      ('grep -m1 ok',False), ('cat notes.txt',False), ('wc -l',False), ('tail -f',False), ('tail -n +2',False), ('cat | head -1',False),
                      # A wrapper that may decline to start its program stops the display too.
                      ('env -i cat',True), ('command -p tail -2',True), ('sudo -n cat',False), ('time -p tail -2',False),
-                     ('command /usr/bin/time -f-o cat',False), ('env -- /bin/cat evidence/other.log',False), ('env CI=yes cat',True)):
+                     ('command /usr/bin/time -f-o cat',False), ('env -- /bin/cat evidence/other.log',False), ('env CI=yes cat',True),
+                     ('command -p env -u NAME cat',True), ('tail -2147483647',True),
+                     ('env command cat',False), ('env -u NAME command -- cat',False), ('tail -2147483648',False), ('tail -99999999999999999999999999',False)):
         rows.append((piped+' | '+stage+'; exit ${PIPESTATUS[0]}', full, '' if ok else stops))
         rows.append((piped+' | '+stage+'; rc=${PIPESTATUS[0]}; exit "$rc"', full, '' if ok else stops))
     for stage in ('python3 -B scripts/filter.py', 'py -3 scripts/filter.py', 'python3 -I -u filter.py --strict', 'sed -n -f scripts/trim.sed',
@@ -1244,7 +1246,9 @@ for cls in ('reversible-local','irreversible-external'):
                   'sudo -E cat', 'sudo --chdir=/dev cat', 'env -C/dev cat', 'time -v cat',
                   './cat', 'scripts/cat', '/tmp/cat', '/usr/local/bin/cat', '"cat"', 'cat > evidence/extra.log', 'cat < notes.txt',
                   'BASH_ENV=/dev/stdin bash scripts/filter.sh', './python3 scripts/filter.py', '/tmp/python3 scripts/filter.py',
-                  'scripts/sh scripts/filter.sh'):
+                  'scripts/sh scripts/filter.sh',
+                  './env cat', '/tmp/evil/sudo cat', '/bin/command cat', 'ENV cat', 'CAT', "'env' cat",
+                  'env -u a=b cat', "env -u '' cat", 'env --unset=a=b cat', 'env -u "$X" cat', 'sudo -u "$X" cat', 'time -f "$X" cat'):
         rows.append((pre+stage, full, plain))
     # A shell that reads a device, another path or under a moved directory is opaque to the local class.
     for stage in ('sh /dev/stdin', 'bash /dev/fd/0', 'sh /proc/self/fd/0', 'sh ../x.sh', 'sh ~/x.sh', 'sh /tmp/x.sh', 'env -C /dev sh fd/0',
@@ -1286,6 +1290,12 @@ for cls in ('reversible-local','irreversible-external'):
             ("check - property: structural; scope: app; expected: exit 0; claim: 'a; capture: \"b' && git push origin main"+tags+"claim: 5\"", boundary),
             ("check - property: structural; scope: app; expected: exit 0; capture: 'b's && git push origin main \u2014 claim: x'", boundary),
             ("check - claim: \"row; capture: 'x\" && git push origin main \u2014 property: structural; scope: app; expected: all owners'", boundary),
+            ('echo ok > evidence/build.log 2>&1 \u2014 property: structural; scope: "a $x" && git push "; coverage: full; capture: evidence/build.log; expected: exit 0', boundary),
+            (r'echo ok > evidence/build.log 2>&1 ' + '\u2014' + r' property: structural; scope: "a\"" && git push "; coverage: full; capture: evidence/build.log; expected: exit 0', boundary),
+            ('echo ok > "b \u2014 property: behavioral" 2>&1 - property: structural; scope: "a $x" && git push " ; coverage: full; capture: "b \u2014 property: behavioral"; expected: exit 0', boundary),
+            ('echo ok - scope: "a $x" && git push " ; capture: "b \u2014 property: behavioral"; expected: exit 0', boundary),
+            ('make - scope: "x; capture: " deploy \u2014 property: behavioral"; expected: exit 0', boundary),
+            ("make - capture: 'a'b deploy \u2014 property: behavioral'; expected: exit 0", boundary),
             ('check > "evidence/owner\x27s \u2014 scope: log" 2>&1 - property: structural; scope: app; expected: exit 0; capture: '
              "'evidence/owner's \u2014 scope: log'", ''))):
         key = f'legacy-{cls}-{index}'
@@ -1336,8 +1346,57 @@ for name in ('.IMPLEMENTAUDIT/runs/example/evidence/build.log', 'notes.IMPLEMENT
     proc = subprocess.run(['bash', validator, str(nested)], text=True, capture_output=True, timeout=20)
     if proc.returncode:
         failures.append(f'run anchor refused {name}: ' + proc.stderr.strip())
+# Ordinary mode refuses a symlinked phase file and resolves nested phases/ against the run root.
+sym_target = run_root.parent / 'outside-phase.md'
+sym_target.write_bytes(base_cov.encode())
+sym_phase = run_root / 'phases/phase-sym.md'
+try:
+    sym_phase.symlink_to(sym_target)
+except OSError:
+    sym_phase = None
+if sym_phase is not None:
+    proc = subprocess.run(['bash', validator, str(sym_phase)], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'symlink-phase-ordinary: rc={proc.returncode} err={proc.stderr!r}')
+    sym_phase.unlink()
+nested_phase = run_root / 'phases/sub/phase-nested.md'
+nested_phase.parent.mkdir(parents=True, exist_ok=True)
+nested_row = '- check > .IMPLEMENTAUDIT/runs/authority-Ab3Kx9/evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: .IMPLEMENTAUDIT/runs/authority-Ab3Kx9/evidence/build.log; expected: exit 0'
+nested_phase.write_bytes(base_cov.replace(old_row, nested_row, 1).encode())
+proc = subprocess.run(['bash', validator, str(nested_phase)], text=True, capture_output=True, timeout=20)
+if proc.returncode != 0:
+    failures.append(f'nested-phase-root: rc={proc.returncode} err={proc.stderr!r}')
+nested_phase.unlink(); nested_phase.parent.rmdir()
+# F-4 symmetric phase-alias controls: symlinked phases/ directory and hard-linked phase file
+symdir_run = run_root.parent / 'f4-symdir'
+(symdir_run / 'evidence').mkdir(parents=True, exist_ok=True)
+(symdir_run / 'evidence/ok.log').write_text('ok\n', encoding='utf-8')
+ext_phases = run_root.parent / 'ext-phases-f4'
+ext_phases.mkdir(exist_ok=True)
+(ext_phases / 'phase-1.md').write_bytes(base_cov.encode())
+symdir_link = symdir_run / 'phases'
+try:
+    symdir_link.symlink_to(ext_phases)
+except OSError:
+    symdir_link = None
+if symdir_link is not None:
+    proc = subprocess.run(['bash', validator, str(symdir_link / 'phase-1.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'symlink-phases-dir-ordinary: rc={proc.returncode} err={proc.stderr!r}')
+    symdir_link.unlink()
+hlink_phase = run_root / 'phases/phase-hlink.md'
+try:
+    hlink_phase.hardlink_to(sym_target)
+except OSError:
+    hlink_phase = None
+if hlink_phase is not None:
+    proc = subprocess.run(['bash', validator, str(hlink_phase)], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'hardlink-phase-ordinary: rc={proc.returncode} err={proc.stderr!r}')
+    hlink_phase.unlink()
 if failures:
     raise SystemExit("\n".join(failures))
+
 PY
 then
   pass=$((pass + 1))
