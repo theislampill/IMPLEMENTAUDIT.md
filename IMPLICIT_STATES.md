@@ -2952,7 +2952,7 @@ the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
 hard-linked phase file (including broken/file symlinks and live/broken NTFS junctions at `$run_root/phases`, at ROADMAP-named `phases/phase-N.md` before `.is_file()`, or at any entry under `phases/`, entered via `[ -d ] || [ -L ] || [ -e ] || [ -n "${WINDIR:-}" ]` and checked via `is_rep(phases_dir)` before ROADMAP checks) are refused at DONE, and ordinary `validate-phase.sh`
-symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A change
+symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A phase path with no `.IMPLEMENTAUDIT` run shape takes the parent of its nearest `phases` directory as the run root, so a directory named `phases` above the run never widens capture containment beyond the root that DONE checks. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures
 its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around

@@ -51,7 +51,7 @@ def expect(condition, relation, row):
 
 
 # 1. Field order is not meaning for balanced-quote fields. Every order of those fields reads the same.
-for payload in ("evidence/build.log", '"evidence/a; scope: b"', "'evidence/owner's — b'", "\x60evidence/a - claim: b\x60", "'evidence/a b'"):
+for payload in ("evidence/build.log", '"evidence/a; scope: b"', "'evidence/owner's — b'", "'evidence/owner's — scope: b'", "\x60evidence/a - claim: b\x60", "'evidence/a b'"):
     fields = [f if not f.startswith("capture:") else "capture: " + payload for f in FIELDS]
     target = payload.strip("\"'\x60") if payload != "evidence/build.log" else payload
     command = "check > " + ('"' + target + '"' if " " in target else target) + " 2>&1"
@@ -162,6 +162,22 @@ for value, name, close in itertools.product(("claim: 'a", 'claim: "a', "claim: i
         admitted, detail = read(row)
         expect(not admitted or PUSH.strip() in detail[0], "a separator hid a command", row)
 expect(hidden >= 60, "the hidden command relation lost its rows", str(hidden))
+# Outside a quote an escaped operator in a tail is refused, in the first value and after a closed quote.
+for value in ("a\\$(reboot)", "a\\| sh", "a\\&\\& git push", "a\\> x", "a\\< x", '"; scope: "\\$(reboot)"', "'a' \\| sh"):
+    expect(read("check - claim: " + value) == (False, AMBIGUOUS), "an escaped operator outside a quote was read as text", value)
+# Inside a quote that the whole tail still holds, the same text is data.
+expect(read('check - claim: ok; scope: "\\$(reboot)"')[0], "an escaped operator inside a quote was refused", 'scope: "\\$(reboot)"')
+# A substitution that the whole tail leaves inside double quotes is live, whatever quote the field shows.
+for tail, twin in (("property: structural; scope: app; expected: \"'$(reboot)'\"", "property: structural; scope: app; expected: \"'literal'\""),
+                   ("property: structural; scope: app; claim: \"a; expected: '$(reboot)'\"", "property: structural; scope: app; expected: '$(reboot)'"),
+                   ('capture: "evidence/$(reboot)"; expected: ok', 'capture: "evidence/build.log"; expected: ok')):
+    expect(read("check" + EM + tail) == (False, AMBIGUOUS), "a substitution inside double quotes in a tail was read as text", tail)
+    expect(read("check" + EM + twin)[0], "a tail with no live substitution was refused", twin)
+# A redirect with no word records nothing, also where another redirect follows it.
+for command, want in (("check > $OUT/log 2>&1", True), ("check > $OUT/log <<< foo", True), ("check > $OUT/log >", False),
+                      ("check > $OUT/log > 2>&1", False), ("check > $OUT/log > >", False), ("check > $OUT/log 2> >&1", False)):
+    role = space["Declaration"](command + EM + "capture: $OUT/log; expected: passes", refuse).historical()
+    expect(role is want, "an incomplete redirect decided the recorder role", command)
 # A capture name states a contract, so a live separator inside one never becomes the boundary.
 for row in ("check - claim: \"row; capture: 'x\"" + PUSH + EM + "property: structural; scope: app; expected: all owners'",
             "check - claim: a; capture: 'b's" + PUSH + EM + "scope: z'",
@@ -226,6 +242,7 @@ for _ in range(60000):
             cmd_words = words(detail[0]) or ()
             for op in ("&&", "||", "|"):
                 expect(op not in before or op in cmd_words, "an admitted reading dropped a command", row)
+            expect("&&" not in before or PUSH.strip() in detail[0], "an admitted reading dropped the pushed command", row)
             break
     for k, v in detail[1]:
         if k == "capture" and len(v) >= 2 and v[0] in "'\"\x60" and v[-1] == v[0]:
@@ -579,6 +596,31 @@ for good_v74 in (
     '"${BUILD:-make}" -k - property: structural; scope: app; expected: exit 0; capture: "evidence/owner\'s — scope: log"',
 ):
     expect(read(good_v74)[0], "v74 positive control refused", good_v74)
+
+# The apostrophe rule keeps two word lists by hand. Each must hold every word
+# that the phase classifier judges: a shell, a launcher, a tool with an option
+# table or its alias as the producer, and an action word in the superseded
+# text. This binds the lists to that vocabulary. It decides no other row.
+phase_reader = (ROOT / "skills/implementaudit/scripts/validate-phase.sh").read_text(encoding="utf-8")
+judge = phase_reader[phase_reader.index("    def classify(stage):\n"):]
+judge = judge[:judge.index("\n    items = []\n")]
+quoted = lambda found: re.findall(r'"([^"]+)"', found[0]) if found else []
+shells = quoted(re.search(r'if tool in \("sh".*?\):', judge))
+launchers = quoted(re.search(r'if tool in \("publish".*?\):', judge, re.S))
+aliases = re.findall(r'"(\w+)": "\w+"', (re.search(r"tool = \{.*?\}\.get", judge) or [""])[0])
+judged_actions = sorted(set(space["actions"]) | set(re.findall(r'action == "([\w-]+)"', judge)))
+expect(len(shells) >= 8 and len(launchers) >= 28 and len(aliases) >= 3 and len(space["options"]) >= 18 and len(judged_actions) >= 6,
+       "the classifier vocabulary was not read", "%d shells, %d launchers, %d aliases, %d tools, %d actions"
+       % (len(shells), len(launchers), len(aliases), len(space["options"]), len(judged_actions)))
+EXPOSED = "; expected: exit 0; capture: 'evidence/owner's" + EM + "scope: log'"
+expect(read("check - property: structural; scope: app" + EXPOSED)[0], "the parity twin was refused", "check")
+for producer in shells + launchers + aliases + sorted(space["options"]):
+    for spelled in (producer, "/usr/bin/" + producer, producer + ".exe"):
+        expect(read(spelled + " - property: structural; scope: app" + EXPOSED) == (False, AMBIGUOUS),
+               "a classified producer passed the apostrophe rule", spelled)
+for action in judged_actions:
+    expect(read("check - property: structural; scope: " + action + EXPOSED) == (False, AMBIGUOUS),
+           "a classified action word passed the apostrophe rule", action)
 
 if failures:
     for line in failures[:40]:

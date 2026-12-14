@@ -571,6 +571,9 @@ class Invocation:
             opaque |= t.substitution or t.kind == "io" and "<<" in t
             if pending is not None:
                 if t.kind != "word":
+                    # A redirect with no word opens no file. Nothing before
+                    # it in the stage counts as a recording.
+                    self.redirects = []
                     return
                 self.redirects.append((pending, t))
                 pending = None
@@ -1208,9 +1211,11 @@ def _phase_run_root_and_anchor(abs_p):
                 anchor = Path(*parts[: idx + 4])
                 return anchor.parent, anchor
             break
-    outer = next((p for p in reversed(abs_p.parents) if p.name == "phases"), None)
-    if outer is not None:
-        return outer.parent, outer
+    # No canonical shape. The nearest `phases` owns the run, so no directory
+    # above it widens containment. The link walk still runs to the outermost.
+    named = [p for p in abs_p.parents if p.name == "phases"]
+    if named:
+        return named[0].parent, named[-1]
     return abs_p.parent.parent, None
 
 raw_arg = sys.argv[1]
@@ -1422,7 +1427,10 @@ def check_commands():
                 words.pop()
             moved = any(wrapper in _MOVES_DIRECTORY and _MOVES_DIRECTORY[wrapper].match(option)
                         for wrapper, option, _, _ in stage.options)
-            return (not words or unresolved(words[-1]) or moved or
+            # Windows PowerShell reads a bare first word as a command to
+            # run, never as a file. Only a word with a directory names a script.
+            inline = tool == "powershell" and bool(words) and "/" not in words[-1].replace("\\", "/")
+            return (not words or unresolved(words[-1]) or moved or inline or
                     not _SCRIPT_FILE.fullmatch(words[-1].replace("\\", "/")))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
                     "source", ".", "if", "then", "else", "while", "until", "for", "case", "coproc",

@@ -220,7 +220,9 @@ reclassify. Ordinary named scripts still require separate inspection.
 A shell runs a named script only as one relative path of ordinary names
 inside the tree. A device, an absolute, home or parent path, and a wrapper
 option that moves the directory (`env -C`, `sudo -D`, `--chdir`) leave the
-script unknown and fail local admission like `sh -c`.
+script unknown and fail local admission like `sh -c`. Windows PowerShell
+(`powershell`) runs a bare first word as a command, so there only a path
+with a directory names a script.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.

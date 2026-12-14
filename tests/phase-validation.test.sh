@@ -1256,8 +1256,11 @@ for cls in ('reversible-local','irreversible-external'):
         rows.append((pre+stage, full, external if local else plain))
         rows.append((stage+' < payload.sh'+out, full, external if local else ''))
     for stage in ('sh scripts/build.sh', 'bash -eu ./scripts/build.sh', 'env CI=1 sh scripts/build.sh', 'env -i sh scripts/build.sh',
-                  'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh'):
+                  'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh', 'powershell scripts/build.ps1', 'pwsh build.ps1'):
         rows.append((stage+out, full, ''))
+    # Windows PowerShell runs a bare first word as a command. It names no file.
+    for stage in ('powershell git push origin main', 'powershell.exe git push origin main', 'powershell build.ps1', 'POWERSHELL npm publish'):
+        rows.append((stage+out, full, external if local else ''))
     # The local class first refuses a keyword or launcher that hides its program.
     for stage in ("stdbuf -oL sed -n '1,5p'", "nice sed -n '1,5p'", "busybox sed -n '1,5p'", "stdbuf -oL python3 -c 'print(1)'",
                   'nice tee evidence/extra.log', 'source /dev/stdin', "sh -c 'cat'", 'bash -c cat scripts/filter.sh',
@@ -1347,8 +1350,15 @@ for name in ('.IMPLEMENTAUDIT/runs/example/evidence/build.log', 'notes.IMPLEMENT
     if proc.returncode:
         failures.append(f'run anchor refused {name}: ' + proc.stderr.strip())
 # Ordinary mode refuses a symlinked phase file and resolves nested phases/ against the run root.
+# One valid body for every alias control. Each refusal below has a twin: the
+# same file, named by its own path with no link, is admitted.
+alias_body = base_cov.replace(old_row, '- check > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0', 1)
+alias_twins = []
 sym_target = run_root.parent / 'outside-phase.md'
-sym_target.write_bytes(base_cov.encode())
+sym_target.write_bytes(alias_body.encode())
+alias_twins.append(('outside-symlink-phase', sym_target))
+(run_root / 'phases/phase-alias-twin.md').write_bytes(alias_body.encode())
+alias_twins.append(('symlink-phase-ordinary, hardlink-phase-ordinary, symlink-dotdot-in-phases, symlink-dotdot-to-phases', run_root / 'phases/phase-alias-twin.md'))
 sym_phase = run_root / 'phases/phase-sym.md'
 try:
     sym_phase.symlink_to(sym_target)
@@ -1373,7 +1383,7 @@ symdir_run = run_root.parent / 'f4-symdir'
 (symdir_run / 'evidence/ok.log').write_text('ok\n', encoding='utf-8')
 ext_phases = run_root.parent / 'ext-phases-f4'
 ext_phases.mkdir(exist_ok=True)
-(ext_phases / 'phase-1.md').write_bytes(base_cov.encode())
+(ext_phases / 'phase-1.md').write_bytes(alias_body.encode())
 symdir_link = symdir_run / 'phases'
 try:
     symdir_link.symlink_to(ext_phases)
@@ -1384,6 +1394,10 @@ if symdir_link is not None:
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
         failures.append(f'symlink-phases-dir-ordinary: rc={proc.returncode} err={proc.stderr!r}')
     symdir_link.unlink()
+    # The twin: the same run with a real phases directory that holds the same bytes.
+    symdir_link.mkdir()
+    (symdir_link / 'phase-1.md').write_bytes(alias_body.encode())
+    alias_twins.append(('symlink-phases-dir-ordinary', symdir_link / 'phase-1.md'))
 hlink_phase = run_root / 'phases/phase-hlink.md'
 try:
     hlink_phase.hardlink_to(sym_target)
@@ -1397,9 +1411,10 @@ if hlink_phase is not None:
 # F-01 & M20 controls: symlink+.. traversal, phases/phases/ shadowing, standalone outside symlink, and positive real phases/../phases/
 ext_via = run_root.parent / 'ext-via-f01'
 (ext_via / 'sub').mkdir(parents=True, exist_ok=True)
-(ext_via / 'phase-1.md').write_bytes(base_cov.encode())
+(ext_via / 'phase-1.md').write_bytes(alias_body.encode())
 (ext_via / 'phases').mkdir(exist_ok=True)
-(ext_via / 'phases/phase-1.md').write_bytes(base_cov.encode())
+(ext_via / 'phases/phase-1.md').write_bytes(alias_body.encode())
+alias_twins.append(('symlink-phases-shadow', ext_via / 'phases/phase-1.md'))
 via_in_phases = run_root / 'phases/via'
 via_in_run = run_root / 'via'
 try:
@@ -1438,6 +1453,11 @@ if outside_link is not None:
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
         failures.append(f'outside-symlink-phase: rc={proc.returncode} err={proc.stderr!r}')
     outside_link.unlink()
+for label, twin in alias_twins:
+    proc = subprocess.run(['bash', validator, str(twin)], text=True, capture_output=True, timeout=20)
+    if proc.returncode != 0:
+        failures.append(f'alias control body is not valid on its own ({label}): rc={proc.returncode} err={proc.stderr!r}')
+(run_root / 'phases/phase-alias-twin.md').unlink()
 real_dotdot_phase = run_root / 'phases/phase-dotdot-ok.md'
 real_dotdot_phase.write_bytes(base_cov.replace(old_row, nested_row, 1).encode())
 proc = subprocess.run(['bash', validator, str(run_root / 'phases/../phases/phase-dotdot-ok.md')], text=True, capture_output=True, timeout=20)
@@ -1470,6 +1490,21 @@ anc_phase.write_bytes(base_cov.replace(old_row, anc_row, 1).encode())
 proc = subprocess.run(['bash', validator, str(anc_phase)], text=True, capture_output=True, timeout=20)
 if proc.returncode != 0:
     failures.append(f'ancestor-named-phases-admit: rc={proc.returncode} err={proc.stderr!r}')
+# Without a canonical shape the nearest `phases` owns the run. A directory
+# named `phases` above the run does not widen what a capture may name.
+plain_run = saved.parent / 'anchor-plain/run'
+outer_run = saved.parent / 'anchor-outer/phases/project/run'
+assert '.IMPLEMENTAUDIT' not in outer_run.parts
+for label, place in (('plain', plain_run), ('outer-phases', outer_run)):
+    (place / 'phases').mkdir(parents=True, exist_ok=True)
+    beside = (place.parent / 'beside.log').as_posix()
+    inside = (place / 'evidence/build.log').as_posix()
+    for capture, want in (('evidence/build.log', 0), (inside, 0), (beside, 1), ('../beside.log', 1)):
+        anchor_row = f'- check > {capture} 2>&1 \u2014 property: structural; scope: app; expected: exit 0; capture: {capture}'
+        (place / 'phases/phase-1.md').write_bytes(base.replace(old_row, anchor_row, 1).encode())
+        proc = subprocess.run(['bash', validator, str(place / 'phases/phase-1.md')], text=True, capture_output=True, timeout=20)
+        if proc.returncode != want or (want and 'foreign repository capture' not in proc.stderr):
+            failures.append(f'nearest-phases-owns-the-run {label} {capture}: rc={proc.returncode} err={proc.stderr!r}')
 # O-01 sibling prefix check: r10 is not inside r1
 sib_base = run_root.parent / 'sib-o01/.IMPLEMENTAUDIT/runs'
 (sib_base / 'r1/phases').mkdir(parents=True, exist_ok=True)

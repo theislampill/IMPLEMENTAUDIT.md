@@ -592,6 +592,9 @@ class Invocation:
             opaque |= t.substitution or t.kind == "io" and "<<" in t
             if pending is not None:
                 if t.kind != "word":
+                    # A redirect with no word opens no file. Nothing before
+                    # it in the stage counts as a recording.
+                    self.redirects = []
                     return
                 self.redirects.append((pending, t))
                 pending = None

@@ -598,6 +598,9 @@ class Invocation:
             opaque |= t.substitution or t.kind == "io" and "<<" in t
             if pending is not None:
                 if t.kind != "word":
+                    # A redirect with no word opens no file. Nothing before
+                    # it in the stage counts as a recording.
+                    self.redirects = []
                     return
                 self.redirects.append((pending, t))
                 pending = None
@@ -2855,7 +2858,8 @@ if [ -f "$state" ]; then
       *) err "micro STATE.md final nonblank line is not a terminal marker (AUDIT_COMPLETE / IMPLEMENTAUDIT_RUN_COMPLETE / AUDIT_HANDOFF / ANDON_HANDOFF)" ;;
     esac
 
-    if find "$run_root/phases" -type f -name 'phase-*.md' -print -quit 2>/dev/null | grep -q .; then
+    # A link is an entry of the root as much as a file is.
+    if find "$run_root/phases" \( -type f -o -type l \) -name 'phase-*.md' -print -quit 2>/dev/null | grep -q .; then
       err "micro root contains phase specs; phased dispatch requires a full run root"
     fi
     if [ -f "$roadmap" ]; then
@@ -2871,7 +2875,7 @@ PY
     if grep -Eq '^[[:space:]]*(Stage 6\.i|Stage 6\.2|Independent cold-review disposition|Review disposition):' "$live_state"; then
       err "micro root contains a Stage 6.i (legacy 6.2) disposition; executor-facing review requires a full run root"
     fi
-    extra_micro_files="$(cd "$run_root" && find . -type f \
+    extra_micro_files="$(cd "$run_root" && find . \( -type f -o -type l \) \
       ! -path './.claimed' ! -path './STATE.md' ! -path './deferrals.jsonl' \
       -print 2>/dev/null || true)"
     if [ -n "$extra_micro_files" ]; then

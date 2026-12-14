@@ -633,7 +633,8 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   done
   # An incomplete redirect after the file proves no recorder either.
   for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check \
-                 "check 2>&1 | time -o \"$path\" tee evidence/other.log" "check > $path >" "check > $path 2>"; do
+                 "check 2>&1 | time -o \"$path\" tee evidence/other.log" "check > $path >" "check > $path 2>" \
+                 "check > $path > 2>&1" "check > $path > >" "check > $path 2> >&1"; do
     row "$command"
     if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
   done
@@ -940,6 +941,29 @@ if bash "$helper" --micro "$fixture_root/micro-with-phase-specs/root" >/dev/null
   printf 'run-root-validation.test: micro root with phase specs must fail\n' >&2
   exit 1
 fi
+# A link named as a phase spec is one too, and any link is extra payload.
+# The same root with no link passes first.
+(
+  root="$tmp/micro-link/root"
+  mkdir -p "$tmp/micro-link" "$tmp/micro-link-out"
+  cp -r "$fixture_root/micro-conformant/root" "$root"
+  bash "$helper" --micro "$root" >/dev/null || { printf 'micro copy refused\n' >&2; exit 1; }
+  printf 'IMPLEMENTAUDIT_PHASE_START\n' > "$tmp/micro-link-out/phase-1.md"
+  mkdir "$root/phases"
+  if ln -s "$tmp/micro-link-out/phase-1.md" "$root/phases/phase-1.md" 2>/dev/null && [ -L "$root/phases/phase-1.md" ]; then
+    if output=$(bash "$helper" --micro "$root" 2>&1) || [[ $output != *"micro root contains phase specs"* ]]; then
+      printf 'linked phase spec admitted in a micro root\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases/phase-1.md"; rmdir "$root/phases"
+    ln -s "$tmp/micro-link-out/phase-1.md" "$root/notes.md"
+    if output=$(bash "$helper" --micro "$root" 2>&1) || [[ $output != *"undeclared extra payload"* ]]; then
+      printf 'linked payload admitted in a micro root\n%s\n' "$output" >&2; exit 1
+    fi
+  fi
+) || {
+  printf 'run-root-validation.test: a link in a micro root must be refused\n' >&2
+  exit 1
+}
 if bash "$helper" --micro "$fixture_root/micro-with-roadmap-phase-table/root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: micro root with ROADMAP phase table must fail\n' >&2
   exit 1
