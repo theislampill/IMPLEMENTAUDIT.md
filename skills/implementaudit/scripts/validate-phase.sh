@@ -235,7 +235,7 @@ def _tokens(item, refuse):
                 if name is not None and fallback[0]:
                     for tok in fallback[0]:
                         if tok.kind == "word" and not tok.assignment:
-                            if tok.unstable or tok.substitution:
+                            if tok.unstable or tok.substitution or variable in tok:
                                 classified_producer = True
                                 break
                             base_exe = re.sub(r"\.exe$", "", tok.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower())

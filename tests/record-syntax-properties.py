@@ -563,6 +563,23 @@ for _ in range(20000):
             break
 expect(judged73 >= 100, "v73 fuzz judged too few readings", str(judged73))
 
+
+# V74 V73-F1 (double-quoted scalar producers) and NB-5 single-guard controls (M14, M16, M20).
+for bad_v74 in (
+    '"$BUILD" -k - property: structural; expected: exit 0; capture: \'a\'b — scope: log\'',
+    '"${BUILD:-make}" -k - expected: exit 0 dist; property: structural; scope: app; capture: \'a\'b — scope: log\'',
+    'm"$A"ke -k - expected: exit 0 dist; property: structural; scope: app; capture: \'a\'b — scope: log\'',
+    'check - property: structural; scope: "x; capture: " foo — property: behavioral"; expected: exit 0',
+    "check - capture: 'a'b extra — scope: log'",
+    "check - scope: app; expected: exit 0; capture: 'a'b — scope: log'",
+):
+    expect(read(bad_v74) == (False, AMBIGUOUS), "v74 scalar-producer or single-guard bypass admitted", bad_v74)
+for good_v74 in (
+    '"${BUILD:-make}" -k — property: structural; scope: app; expected: exit 0; capture: \'evidence/owner\'s — scope: log\'',
+    '"${BUILD:-make}" -k - property: structural; scope: app; expected: exit 0; capture: "evidence/owner\'s — scope: log"',
+):
+    expect(read(good_v74)[0], "v74 positive control refused", good_v74)
+
 if failures:
     for line in failures[:40]:
         sys.stderr.write(line.encode("ascii", "backslashreplace").decode() + "\n")

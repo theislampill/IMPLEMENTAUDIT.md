@@ -262,7 +262,7 @@ def _tokens(item, refuse):
                 if name is not None and fallback[0]:
                     for tok in fallback[0]:
                         if tok.kind == "word" and not tok.assignment:
-                            if tok.unstable or tok.substitution:
+                            if tok.unstable or tok.substitution or variable in tok:
                                 classified_producer = True
                                 break
                             base_exe = re.sub(r"\.exe$", "", tok.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower())
@@ -2287,8 +2287,10 @@ if is_rep(phases_dir):raise ValueError("unsupported external read dependency: al
 if roadmap.is_file():
     for row in phase_rows(roadmap.read_text(encoding="utf-8")):
         n=row.get("#",row.get("Phase",""))
-        if n.isdigit() and not (root/"phases"/("phase-"+n+".md")).is_file():
-            raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
+        if n.isdigit():
+            pfile=root/"phases"/("phase-"+n+".md")
+            if is_rep(pfile):raise ValueError("unsupported external read dependency: aliased phase")
+            if not pfile.is_file():raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
         if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
         fallback[n]=family(row.get("Status","").lower())
 if sys.argv[3]!="full":sys.exit(0)

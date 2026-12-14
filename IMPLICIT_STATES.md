@@ -1575,7 +1575,7 @@ value after a legacy boundary it is name text only when the initial legacy
 boundary declared `property`/`coverage`/`capture`/`expected`, every
 semicolon-separated segment before the separator begins with a recognized
 `<tag>:`, that capture's opening quote also opened in the command reading, no
-runnable operator, unstable/classified producer, external action/goal word, or
+runnable operator, unresolved/unstable/classified producer, external action/goal word, or
 zero-semicolon same-stage apostrophe split preceded it, and that name holds
 nothing runnable before it; metadata text
 matching preserves POSIX double-quote escapes and scalar `$` inside double
@@ -2951,7 +2951,7 @@ also requires the declared spelling to resolve to that place. A link at
 the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
-hard-linked phase file (including broken/file symlinks at `$run_root/phases` via `[ -d ] || [ -L ]`) are refused at DONE, and ordinary `validate-phase.sh`
+hard-linked phase file (including broken/file symlinks and live/broken NTFS junctions at `$run_root/phases`, at ROADMAP-named `phases/phase-N.md` before `.is_file()`, or at any entry under `phases/`, entered via `[ -d ] || [ -L ] || [ -e ] || [ -n "${WINDIR:-}" ]` and checked via `is_rep(phases_dir)` before ROADMAP checks) are refused at DONE, and ordinary `validate-phase.sh`
 symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures

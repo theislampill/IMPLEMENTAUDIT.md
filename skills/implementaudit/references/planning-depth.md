@@ -245,7 +245,7 @@ every semicolon-separated segment before the separator starts with a recognized
 metadata `<tag>:`, that capture's opening quote also opened in the command reading,
 no shell control, redirect or substitution appeared before it, no zero-semicolon
 same-stage apostrophe split added command words, the command prefix has no
-unstable or classified build/external/interpreter/shell/launcher tool, the
+unresolved/unstable or classified build/external/interpreter/shell/launcher tool, the
 superseded tail holds no external action/goal word, and the name before it holds
 nothing a command could run: no operator, expansion, substitution, glob, escape
 or comment mark (use double quotes otherwise). Otherwise it is live,

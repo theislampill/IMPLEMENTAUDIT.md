@@ -1475,13 +1475,23 @@ sib_base = run_root.parent / 'sib-o01/.IMPLEMENTAUDIT/runs'
 (sib_base / 'r1/phases').mkdir(parents=True, exist_ok=True)
 (sib_base / 'r1/evidence').mkdir(parents=True, exist_ok=True)
 (sib_base / 'r1/evidence/build.log').write_text('ok\n', encoding='utf-8')
-(sib_base / 'r10').mkdir(parents=True, exist_ok=True)
+(sib_base / 'r10-real').mkdir(parents=True, exist_ok=True)
 sib_row = '- check > .IMPLEMENTAUDIT/runs/r1/evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: .IMPLEMENTAUDIT/runs/r1/evidence/build.log; expected: exit 0'
 sib_phase = sib_base / 'r1/phases/phase-1.md'
 sib_phase.write_bytes(base_cov.replace(old_row, sib_row, 1).encode())
 proc = subprocess.run(['bash', validator, str(sib_base / 'r1/phases/../phases/phase-1.md')], text=True, capture_output=True, timeout=20)
 if proc.returncode != 0:
     failures.append(f'o01-real-dotdot-admit: rc={proc.returncode} err={proc.stderr!r}')
+sib_link = sib_base / 'r10'
+try:
+    sib_link.symlink_to(sib_base / 'r10-real')
+except OSError:
+    sib_link = None
+if sib_link is not None:
+    proc = subprocess.run(['bash', validator, str(sib_base / 'r10/../r1/phases/phase-1.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode != 0:
+        failures.append(f'o01-sibling-prefix-r10-admit: rc={proc.returncode} err={proc.stderr!r}')
+    sib_link.unlink()
 if failures:
     raise SystemExit("\n".join(failures))
 
