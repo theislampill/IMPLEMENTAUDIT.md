@@ -1394,6 +1394,56 @@ if hlink_phase is not None:
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
         failures.append(f'hardlink-phase-ordinary: rc={proc.returncode} err={proc.stderr!r}')
     hlink_phase.unlink()
+# F-01 & M20 controls: symlink+.. traversal, phases/phases/ shadowing, standalone outside symlink, and positive real phases/../phases/
+ext_via = run_root.parent / 'ext-via-f01'
+(ext_via / 'sub').mkdir(parents=True, exist_ok=True)
+(ext_via / 'phase-1.md').write_bytes(base_cov.encode())
+(ext_via / 'phases').mkdir(exist_ok=True)
+(ext_via / 'phases/phase-1.md').write_bytes(base_cov.encode())
+via_in_phases = run_root / 'phases/via'
+via_in_run = run_root / 'via'
+try:
+    via_in_phases.symlink_to(ext_via / 'sub')
+    via_in_run.symlink_to(ext_via / 'sub')
+except OSError:
+    via_in_phases = via_in_run = None
+if via_in_phases is not None:
+    proc = subprocess.run(['bash', validator, str(run_root / 'phases/via/../phase-1.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'symlink-dotdot-in-phases: rc={proc.returncode} err={proc.stderr!r}')
+    proc = subprocess.run(['bash', validator, str(run_root / 'via/../phases/phase-1.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'symlink-dotdot-to-phases: rc={proc.returncode} err={proc.stderr!r}')
+    via_in_phases.unlink(); via_in_run.unlink()
+shadow_run = run_root.parent / '.IMPLEMENTAUDIT/runs/f01-shadow'
+(shadow_run / 'evidence').mkdir(parents=True, exist_ok=True)
+(shadow_run / 'evidence/build.log').write_text('ok\n', encoding='utf-8')
+shadow_link = shadow_run / 'phases'
+try:
+    shadow_link.symlink_to(ext_via)
+except OSError:
+    shadow_link = None
+if shadow_link is not None:
+    proc = subprocess.run(['bash', validator, str(shadow_link / 'phases/phase-1.md')], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'symlink-phases-shadow: rc={proc.returncode} err={proc.stderr!r}')
+    shadow_link.unlink()
+outside_link = run_root.parent / 'standalone-outside-link.md'
+try:
+    outside_link.symlink_to(sym_target)
+except OSError:
+    outside_link = None
+if outside_link is not None:
+    proc = subprocess.run(['bash', validator, str(outside_link)], text=True, capture_output=True, timeout=20)
+    if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
+        failures.append(f'outside-symlink-phase: rc={proc.returncode} err={proc.stderr!r}')
+    outside_link.unlink()
+real_dotdot_phase = run_root / 'phases/phase-dotdot-ok.md'
+real_dotdot_phase.write_bytes(base_cov.replace(old_row, nested_row, 1).encode())
+proc = subprocess.run(['bash', validator, str(run_root / 'phases/../phases/phase-dotdot-ok.md')], text=True, capture_output=True, timeout=20)
+if proc.returncode != 0:
+    failures.append(f'real-phases-dotdot-admit: rc={proc.returncode} err={proc.stderr!r}')
+real_dotdot_phase.unlink()
 if failures:
     raise SystemExit("\n".join(failures))
 

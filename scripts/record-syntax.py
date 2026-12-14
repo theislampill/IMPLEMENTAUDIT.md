@@ -186,7 +186,7 @@ def _canonical(item, start):
 def _tokens(item, refuse):
     # The first live ASCII or semicolon boundary owns the row unless a
     # canonical separator after it is live in the command reading.
-    parts, fallback, canonical, superseded = [], None, None, False
+    parts, fallback, canonical, superseded, contract_at = [], None, None, False, None
     names, opened_names, named = (), set(), False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
@@ -212,6 +212,8 @@ def _tokens(item, refuse):
                 if not canonical:
                     return parts, i, boundary.end()
                 fallback, superseded = (parts[:], i, boundary.end()), declares
+                if declares:
+                    contract_at = boundary.end()
                 names = set(canonical.values()) - {None}
                 named = None not in canonical.values()
             elif boundary.start("delim") in canonical:
@@ -221,13 +223,20 @@ def _tokens(item, refuse):
                     (t.kind == "stop" and t.raw != ";") or t.kind == "io" or t.substitution
                     for t in tail_parts
                 )
+                has_semi = any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
                 same_stage_split = (
                     name is not None
-                    and not any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
+                    and not has_semi
                     and sum(1 for t in tail_parts if t.kind == "word" and t.end > name) > 1
                 )
+                uncontracted_prior_stage = (
+                    name is not None
+                    and has_semi
+                    and (contract_at is None or contract_at >= item.rfind("capture", fallback[1], name))
+                )
                 if (name is None or name not in opened_names or ran_before
-                        or same_stage_split or _RUNS.search(item, name + 1, i)):
+                        or same_stage_split or uncontracted_prior_stage
+                        or _RUNS.search(item, name + 1, i)):
                     # Superseded text is command text. A row cannot both state
                     # an evidence contract there and replace it after the
                     # separator. A capture name is such a statement, and its
@@ -238,6 +247,8 @@ def _tokens(item, refuse):
                 # The separator is text of a quoted capture name whose opening
                 # quote opened in command lexing, with nothing runnable before it.
             else:
+                if declares and contract_at is None:
+                    contract_at = boundary.end()
                 superseded |= declares
         if item[i] in " \t":
             while i < n and item[i] in " \t":

@@ -165,7 +165,7 @@ def _canonical(item, start):
 def _tokens(item, refuse):
     # The first live ASCII or semicolon boundary owns the row unless a
     # canonical separator after it is live in the command reading.
-    parts, fallback, canonical, superseded = [], None, None, False
+    parts, fallback, canonical, superseded, contract_at = [], None, None, False, None
     names, opened_names, named = (), set(), False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
@@ -191,6 +191,8 @@ def _tokens(item, refuse):
                 if not canonical:
                     return parts, i, boundary.end()
                 fallback, superseded = (parts[:], i, boundary.end()), declares
+                if declares:
+                    contract_at = boundary.end()
                 names = set(canonical.values()) - {None}
                 named = None not in canonical.values()
             elif boundary.start("delim") in canonical:
@@ -200,13 +202,20 @@ def _tokens(item, refuse):
                     (t.kind == "stop" and t.raw != ";") or t.kind == "io" or t.substitution
                     for t in tail_parts
                 )
+                has_semi = any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
                 same_stage_split = (
                     name is not None
-                    and not any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
+                    and not has_semi
                     and sum(1 for t in tail_parts if t.kind == "word" and t.end > name) > 1
                 )
+                uncontracted_prior_stage = (
+                    name is not None
+                    and has_semi
+                    and (contract_at is None or contract_at >= item.rfind("capture", fallback[1], name))
+                )
                 if (name is None or name not in opened_names or ran_before
-                        or same_stage_split or _RUNS.search(item, name + 1, i)):
+                        or same_stage_split or uncontracted_prior_stage
+                        or _RUNS.search(item, name + 1, i)):
                     # Superseded text is command text. A row cannot both state
                     # an evidence contract there and replace it after the
                     # separator. A capture name is such a statement, and its
@@ -217,6 +226,8 @@ def _tokens(item, refuse):
                 # The separator is text of a quoted capture name whose opening
                 # quote opened in command lexing, with nothing runnable before it.
             else:
+                if declares and contract_at is None:
+                    contract_at = boundary.end()
                 superseded |= declares
         if item[i] in " \t":
             while i < n and item[i] in " \t":
@@ -1138,19 +1149,65 @@ err() {
 content="$(phase_python "$phase_file" <<'PY'
 import hashlib,os
 
-phase_path = Path(sys.argv[1])
-abs_phase_path = Path(os.path.abspath(sys.argv[1]))
-phases_anchor = next((p for p in abs_phase_path.parents if p.name == "phases"), None)
-if phase_path.is_symlink():
+def _is_reparse(p):
+    if p.is_symlink():
+        return True
+    try:
+        return bool(getattr(p.lstat(), "st_file_attributes", 0) & 0x400)
+    except OSError:
+        return False
+
+def _phase_run_root_and_anchor(abs_p):
+    parts = abs_p.parts
+    for idx in range(len(parts) - 1, -1, -1):
+        if parts[idx] == ".IMPLEMENTAUDIT":
+            if idx + 1 < len(parts) and parts[idx + 1] == "phases":
+                anchor = Path(*parts[: idx + 2])
+                return anchor.parent, anchor
+            if idx + 3 < len(parts) and parts[idx + 1] == "runs" and parts[idx + 3] == "phases":
+                anchor = Path(*parts[: idx + 4])
+                return anchor.parent, anchor
+            break
+    outer = next((p for p in reversed(abs_p.parents) if p.name == "phases"), None)
+    if outer is not None:
+        return outer.parent, outer
+    return abs_p.parent.parent, None
+
+raw_arg = sys.argv[1]
+phase_path = Path(raw_arg)
+abs_phase_path = Path(os.path.abspath(raw_arg))
+run_root_anchor, phases_anchor = _phase_run_root_and_anchor(abs_phase_path)
+if _is_reparse(phase_path):
+    raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
+real_raw = os.path.normcase(os.path.realpath(raw_arg))
+real_abs = os.path.normcase(os.path.realpath(str(abs_phase_path)))
+if real_raw != real_abs:
     raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
 if phases_anchor is not None:
     cur = abs_phase_path
     while True:
-        if cur.is_symlink():
+        if _is_reparse(cur):
             raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
         if cur == phases_anchor:
             break
         cur = cur.parent
+    real_root = os.path.realpath(str(run_root_anchor))
+    logical_phase = os.path.join(real_root, os.path.relpath(str(abs_phase_path), str(run_root_anchor)))
+    if real_raw != os.path.normcase(logical_phase):
+        raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
+if ".." in phase_path.parts:
+    raw_cur = Path(os.getcwd()) if not os.path.isabs(raw_arg) else Path(os.path.splitdrive(raw_arg)[0] + os.sep)
+    norm_anchor = os.path.normcase(str(run_root_anchor))
+    for part in phase_path.parts:
+        if part in ("", os.sep, "/", "."):
+            continue
+        if part == "..":
+            raw_cur = raw_cur.parent
+            continue
+        raw_cur = raw_cur / part
+        if _is_reparse(raw_cur):
+            if phases_anchor is None or os.path.normcase(os.path.abspath(str(raw_cur))).startswith(norm_anchor):
+                raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
 if phase_path.is_file() and phase_path.lstat().st_nlink != 1:
     raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
 phase_bytes = phase_path.read_bytes()
@@ -1368,7 +1425,18 @@ def check_commands():
     covered = []
     tagged = []
     abs_phase = Path(os.path.abspath(sys.argv[1]))
-    root = next((p.parent for p in abs_phase.parents if p.name == "phases"), abs_phase.parent.parent)
+    parts = abs_phase.parts
+    root = None
+    for idx in range(len(parts) - 1, -1, -1):
+        if parts[idx] == ".IMPLEMENTAUDIT":
+            if idx + 1 < len(parts) and parts[idx + 1] == "phases":
+                root = Path(*parts[: idx + 1])
+            elif idx + 3 < len(parts) and parts[idx + 1] == "runs" and parts[idx + 3] == "phases":
+                root = Path(*parts[: idx + 3])
+            break
+    if root is None:
+        outer = next((p for p in reversed(abs_phase.parents) if p.name == "phases"), None)
+        root = outer.parent if outer is not None else abs_phase.parent.parent
     def contained(capture, item):
         # The same logical anchor that DONE uses. Physical checks stay there.
         outside = capture_foreign(capture, root) if usable(capture) else None

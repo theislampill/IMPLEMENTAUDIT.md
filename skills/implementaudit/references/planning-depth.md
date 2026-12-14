@@ -331,7 +331,7 @@ Every part of a display stage is read. Name the recorder, each display
 wrapper (`env`, `sudo`, `time`), and the display program plainly (with exact
 case; `Rscript` keeps its capital `R`) or from `/bin` or `/usr/bin`; name
 builtin `command` plainly only. Every wrapper option operand must be fixed
-and valid (no expansions, empty values, leading `-`, or `=` in `env -u`). A display takes an
+and valid (no expansions, empty values, leading `-` on `env -u`/`sudo -u`/`sudo -g`, or `=` in `env -u`; `time -f`/`--format` format strings are data and may start with `-`). A display takes an
 assignment only of a presentation setting with a plain value, never a
 path from the root or through a parent: `CI`,
 `COLUMNS`, `LANG`, an `LC_` name, `LINES`, `NO_COLOR`, `TERM` or `TZ`,
@@ -431,7 +431,7 @@ descriptor duplication keeps the literal lookup. A repository-relative
 or another repository is an unsupported external read dependency. So is a
 capture that a link at the file or on the way to it places elsewhere, a
 capture file with a second hard link, and a phase file (or `phases/`
-directory or subdirectory) that is a link or carries a second hard link.
+directory or subdirectory, including symlink+`..` traversal, `phases/phases/` shadowing, NTFS junctions, and broken or file symlinks at `phases/`) that is a link or carries a second hard link (enforced symmetrically by `validate-phase.sh` via `realpath` correspondence against the selected run's `phases/` anchor and by `validate-run-root.sh`). Metadata tails enforce whole-tail POSIX quote parity left-to-right (use double quotes when combining apostrophes with single-quoted operators, and avoid `&|<>$(` inside backtick-quoted `capture:` names).
 Phase validation applies the logical boundary to every declared capture,
 with or without a coverage field and in evidence rows too. A run under
 `runs/` is another run even when a flat legacy root contains it.

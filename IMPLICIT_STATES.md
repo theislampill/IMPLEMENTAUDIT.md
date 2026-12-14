@@ -2947,8 +2947,8 @@ also requires the declared spelling to resolve to that place. A link at
 the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
-hard-linked phase file are refused at DONE, and ordinary `validate-phase.sh`
-refuses a linked phase file and resolves nested `phases/` against the run root. A change
+hard-linked phase file (including broken/file symlinks at `$run_root/phases` via `[ -d ] || [ -L ]`) are refused at DONE, and ordinary `validate-phase.sh`
+symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures
 its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around

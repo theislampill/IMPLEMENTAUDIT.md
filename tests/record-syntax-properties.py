@@ -50,7 +50,7 @@ def expect(condition, relation, row):
         failures.append(relation + ": " + row)
 
 
-# 1. Field order is not meaning. Every order of the same fields reads the same.
+# 1. Field order is not meaning for balanced-quote fields. Every order of those fields reads the same.
 for payload in ("evidence/build.log", '"evidence/a; scope: b"', "'evidence/owner's — b'", "\x60evidence/a - claim: b\x60", "'evidence/a b'"):
     fields = [f if not f.startswith("capture:") else "capture: " + payload for f in FIELDS]
     target = payload.strip("\"'\x60") if payload != "evidence/build.log" else payload
@@ -456,6 +456,18 @@ for bad_tail in (
     'check - scope: "a \\\\" && git push"',
 ):
     expect(not read(bad_tail)[0], "f3 whole-tail quote parity and inner-apostrophe operator refused", bad_tail)
+
+
+# Discriminating F-3 and mutant-binding controls (M13, M14, M15, M17, M18, F-03).
+for bad_disc in (
+    "check — scope: it's; expected: \\| sh",
+    'make - property: structural; scope: "x; capture: " deploy — property: behavioral"; expected: exit 0',
+    "check - expected: 3 > 2; capture: 'evidence/owner's — scope: log'",
+    "check — property: structural; scope: app; capture: 'a && git push b's'; expected: exit 0",
+    "check — scope: it's && git push'a",
+    "make -k - scope: deploy; capture: 'a'b — property: behavioral'; expected: exit 0",
+):
+    expect(read(bad_disc) == (False, AMBIGUOUS), "f3 discriminating control admitted", bad_disc)
 
 if failures:
     for line in failures[:40]:

@@ -1677,4 +1677,36 @@ fi
 "${py_cmd[@]}" tests/nonterminal-yield-cases.py
 "${py_cmd[@]}" tests/turn-disposition-cases.py
 
+# F-02 & M24 controls: broken symlink, file symlink, and empty-dir symlink at $run_root/phases must fail closed in full mode.
+"${py_cmd[@]}" - <<'PY'
+import pathlib, subprocess, tempfile
+
+validator = "skills/implementaudit/scripts/validate-run-root.sh"
+with tempfile.TemporaryDirectory(prefix="f02-root-") as td:
+    td = pathlib.Path(td)
+    ext_file = td / "outside.txt"
+    ext_file.write_text("not a dir\n", encoding="utf-8")
+    ext_empty = td / "outside-empty"
+    ext_empty.mkdir()
+    for kind, target in (
+        ("broken-symlink", td / "does-not-exist"),
+        ("file-symlink", ext_file),
+        ("empty-dir-symlink", ext_empty),
+    ):
+        run = td / f"r-{kind}/.IMPLEMENTAUDIT/runs/r1"
+        (run / "evidence").mkdir(parents=True)
+        (run / "STATE.md").write_text("# STATE\n\n- Current Phase: Phase 1\n- Status: DONE\n", encoding="utf-8")
+        (run / "ROADMAP.md").write_text("# ROADMAP\n\n| Phase | Title | Status |\n|---|---|---|\n", encoding="utf-8")
+        link = run / "phases"
+        try:
+            link.symlink_to(target)
+        except OSError:
+            print(f"NOTE F-02 {kind} control skipped: symlinks unavailable")
+            continue
+        p = subprocess.run(["bash", validator, str(run), "--mode", "full"], capture_output=True, text=True)
+        if p.returncode == 0 or "aliased phase" not in (p.stdout + p.stderr):
+            raise SystemExit(f"F-02 {kind} failed: rc={p.returncode} out={p.stdout!r} err={p.stderr!r}")
+        print(f"PASS F-02 {kind} phases/ refused as aliased phase")
+PY
+
 printf 'run-root-validation.test: ok\n'
