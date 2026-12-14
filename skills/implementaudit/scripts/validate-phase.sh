@@ -101,6 +101,7 @@ _COMMAND_TAIL_TEMPLATE_ENUMS = {
 }
 _QUOTED_CAPTURE = re.compile(r"\s*capture:\s*(['\"\x60])", re.I)
 _CAPTURE_CLOSE = {"'": re.compile(r"(?<!\w)'|'(?!\w)"), '"': re.compile('"'), "\x60": re.compile("\x60")}
+_HIDDEN_FIELD = re.compile(r";\s*(?:" + COMMAND_METADATA_TAGS + r")\s*[:=]", re.I)
 _FIELD_END = re.compile(r"\s*(?=;|$)")
 _BOUNDARY_ERROR = "ambiguous command metadata boundary"
 _EVIDENCE_TAG = re.compile(r"(?:property|coverage|capture|expected)\s*[:=]", re.I)
@@ -123,33 +124,48 @@ class Lexeme(str):
         return token
 
 def _segments(tail):
-    # The one owner of field extent. A quoted capture value closes at its
-    # first matching quote. An apostrophe between two word characters is
-    # data. Only blanks may separate that quote from the field end. Any
-    # other remainder leaves the extent undecided: quoted is None.
+    # The one owner of field extent. A quoted capture value is one file
+    # name and its text is data. It closes at its first matching quote; an
+    # apostrophe inside a word is data too. Only blanks may separate the
+    # closing quote from the field end. A name that holds an apostrophe
+    # has a second reading in which a quote is stray. It then holds no
+    # separator followed by a field label, so both readings have the same
+    # fields. Anything else leaves the extent undecided: quoted is None.
     cursor = 0
     while cursor < len(tail):
         opened = _QUOTED_CAPTURE.match(tail, cursor)
         close = opened and _CAPTURE_CLOSE[opened[1]].search(tail, opened.end())
         ended = close and _FIELD_END.match(tail, close.end())
+        if (ended and opened[1] in tail[opened.end():close.start()]
+                and _HIDDEN_FIELD.search(tail, opened.end(), close.start())):
+            ended = None
         end = ended.end() if ended else tail.find(";", cursor)
         if end == -1:
             end = len(tail)
         yield cursor, end, bool(ended) if ended or not opened else None
         cursor = end + 1
 
+# Text that the command reading could run, expand or redirect.
+_RUNS = re.compile(r"[;|&()<>$\x60\\#*?\[{]")
 def _canonical(item, start):
-    # Rank separators only after field extent is known. Text inside a
-    # whole quoted capture value is that field's data, never a separator.
-    # This tail is provisional, so an undecided extent hides nothing.
-    tail = item[start:]
-    return {start + found.start("delim") for left, right, quoted in _segments(tail) if not quoted
-            for found in _COMMAND_EM_BOUNDARY.finditer(tail, left, right)}
+    # Every canonical separator in a legacy tail is a candidate. Its
+    # command reading decides whether it is live, by shell quoting. The
+    # field extent of this provisional tail does not: a quote in an
+    # earlier value can open a capture there and hide the separator.
+    # Each candidate maps to the opening quote of the decided quoted
+    # capture name that holds it, if one does.
+    tail, found = item[start:], {}
+    for left, right, quoted in _segments(tail):
+        name = start + _QUOTED_CAPTURE.match(tail, left).end() - 1 if quoted else None
+        for candidate in _COMMAND_EM_BOUNDARY.finditer(tail, left, right):
+            found[start + candidate.start("delim")] = name
+    return found
 
 def _tokens(item, refuse):
     # The first live ASCII or semicolon boundary owns the row unless a
-    # canonical separator is live both in its tail and in the command.
+    # canonical separator after it is live in the command reading.
     parts, fallback, canonical, superseded = [], None, None, False
+    names, named = (), False
     i, n = 0, len(item)
     if any(ord(c) < 32 and c != "\t" for c in item):
         refuse(_QUOTE_ERROR)
@@ -162,6 +178,10 @@ def _tokens(item, refuse):
         # Every token still indexes the original row at the same offsets.
         item = " " + item[1:stop] + " " + item[stop+1:]
     while i < n:
+        if named and i > max(canonical):
+            # Every candidate was text of a capture name and none is left.
+            # The first boundary owns the row. Its tail is field text.
+            return fallback
         boundary = COMMAND_METADATA_BOUNDARY.match(item, i)
         if boundary:
             declares = bool(_EVIDENCE_TAG.match(item, boundary.end()))
@@ -170,12 +190,20 @@ def _tokens(item, refuse):
                 if not canonical:
                     return parts, i, boundary.end()
                 fallback, superseded = (parts[:], i, boundary.end()), declares
+                names = set(canonical.values()) - {None}
+                named = None not in canonical.values()
             elif boundary.start("delim") in canonical:
-                # Superseded text is command text. A row cannot both state an
-                # evidence contract there and replace it after the separator.
-                if superseded:
-                    refuse(_BOUNDARY_ERROR)
-                return parts, i, boundary.end()
+                name = canonical[boundary.start("delim")]
+                if name is None or _RUNS.search(item, name + 1, i):
+                    # Superseded text is command text. A row cannot both state
+                    # an evidence contract there and replace it after the
+                    # separator. A capture name is such a statement.
+                    if superseded or name is not None:
+                        refuse(_BOUNDARY_ERROR)
+                    return parts, i, boundary.end()
+                # The separator is text of a quoted capture name, and that
+                # name holds nothing up to here that the command reading
+                # could run. The separator stays name text.
             else:
                 superseded |= declares
         if item[i] in " \t":
@@ -183,6 +211,9 @@ def _tokens(item, refuse):
                 i += 1
             continue
         if item[i] == "#":
+            if named:
+                # The command reading ends here, so no later separator is live.
+                return fallback
             hidden = COMMAND_METADATA_BOUNDARY.search(item, i)
             comment = item[i:hidden.start() if hidden else n]
             # A hidden boundary can interrupt a parameter. Consume complete
@@ -236,6 +267,8 @@ def _tokens(item, refuse):
                 i += 1
             elif not quote and c in "'\"":
                 quote = c
+            elif c == "\x60" and not quote and i - 1 in names:
+                quote = c
             elif c == "\x60":
                 refuse(_QUOTE_ERROR)
             elif c == "$":
@@ -253,6 +286,10 @@ def _tokens(item, refuse):
                 unstable |= not quote and (c in "*?{[" or c == "~" and i == start+1)
                 literal.append(c)
         if quote:
+            if named:
+                # The command reading cannot end at any separator that
+                # follows an open quote, so none of them is live.
+                return fallback
             refuse(_QUOTE_ERROR)
         word = Lexeme(item, start, i, "word", "".join(literal))
         word.assignment = bool(assignment)
@@ -428,6 +465,8 @@ class Invocation:
                 argv.append(t)
             else:
                 return
+        if pending is not None:
+            self.redirects = []
         if pending is not None or opaque:
             return
         argv.reverse()
@@ -477,31 +516,21 @@ class Invocation:
         return fd["1"], fd["2"]
 
 
-# Every name the Bash manual documents as a shell variable, and each
-# locale category. Bash maintains, protects or acts on an assignment to
-# these, so none can be assumed to carry a saved scalar unchanged.
-_SPECIAL_STATUS = frozenset((
-    "BASH BASHOPTS BASHPID BASH_ALIASES BASH_ARGC BASH_ARGV BASH_ARGV0 BASH_CMDS BASH_COMMAND "
-    "BASH_COMPAT BASH_ENV BASH_EXECUTION_STRING BASH_LINENO BASH_LOADABLES_PATH BASH_REMATCH "
-    "BASH_SOURCE BASH_SUBSHELL BASH_VERSINFO BASH_VERSION BASH_XTRACEFD CDPATH CHILD_MAX COLUMNS "
-    "COMPREPLY COMP_CWORD COMP_KEY COMP_LINE COMP_POINT COMP_TYPE COMP_WORDBREAKS COMP_WORDS "
-    "COPROC DIRSTACK EMACS ENV EPOCHREALTIME EPOCHSECONDS EUID EXECIGNORE FCEDIT FIGNORE FUNCNAME "
-    "FUNCNEST GLOBIGNORE GROUPS HISTCMD HISTCONTROL HISTFILE HISTFILESIZE HISTIGNORE HISTSIZE "
-    "HISTTIMEFORMAT HOME HOSTFILE HOSTNAME HOSTTYPE IGNOREEOF INPUTRC INSIDE_EMACS LANG LC_ALL "
-    "LC_COLLATE LC_CTYPE LC_MESSAGES LC_NUMERIC LC_TIME LINENO LINES MACHTYPE MAIL MAILCHECK "
-    "MAILPATH MAPFILE OLDPWD OPTARG OPTERR OPTIND OSTYPE PATH PIPESTATUS POSIXLY_CORRECT PPID "
-    "PROMPT_COMMAND PROMPT_DIRTRIM PS0 PS1 PS2 PS3 PS4 PWD RANDOM READLINE_ARGUMENT READLINE_LINE "
-    "READLINE_MARK READLINE_POINT REPLY SECONDS SHELL SHELLOPTS SHLVL SRANDOM TIMEFORMAT TMOUT "
-    "TMPDIR UID _ auto_resume histchars").split())
-_LOCALE_STATUS = re.compile(r"LC_\w+")
-# These retain a value yet govern the splitting of their own bare expansion.
-_SPLITTING_STATUS = frozenset(("IFS",))
+# A saved status needs a name Bash never maintains. Every variable Bash
+# documents is upper case except `auto_resume` and `histchars`, so a
+# carrier is a lower-case name other than those two.
+_CARRIER = re.compile(r"(?!(?:auto_resume|histchars)$)[a-z][a-z0-9_]*")
 # Redirections whose word Bash opens as an output file. A descriptor
 # duplication, an input and a read-write open never record a producer.
 _FILE_OUTPUT = re.compile(r"&>>?|>&|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:>>|>\||>)")
 # A display has two positive modes. One is a filter from this closed set
 # that can only read. The other is a program runner with one fixed script
 # file: an interpreter or shell names it first, a stream language by `-f`.
+# Either is named plainly or from a system directory, and so is the
+# recorder. Every other component of the stage is read. An enumerated
+# wrapper may stand before the program with options from the table below,
+# which change no directory, program text or output file. An assignment
+# and every other option are refused.
 _FILTER = frozenset("cat cut egrep fgrep fold grep head nl rev tac tail tr wc".split())
 _INTERPRETER = re.compile(r"(?:python|pypy|perl|ruby|php|lua|luajit|tclsh|node|nodejs|deno|bun|rscript|julia|groovy|osascript|py)[0-9.]*")
 _SHELL = frozenset(("sh", "bash", "dash", "zsh", "ksh"))
@@ -510,6 +539,63 @@ _STREAM_LANGUAGE = re.compile(r"[gmn]?awk|g?sed")
 _PYTHON_FLAGS = frozenset("-B -E -I -O -OO -P -S -b -bb -q -s -u".split())
 _SHELL_FLAGS = frozenset(("-e", "-u", "-x", "-eu"))
 _SED_FLAGS = frozenset("-E -n -r -s -u -z --posix --quiet --silent".split())
+_DISPLAY_OPTION = {
+    "env": re.compile(r"--?|-i|--ignore-environment|-u.*|--unset(?:=.*)?"),
+    "sudo": re.compile(r"--|-n|--non-interactive|-[gu].*|--(?:group|user)(?:=.*)?"),
+    "command": re.compile(r"--|-p"),
+    "time": re.compile(r"--|-p|--portability|-f.*|--format(?:=.*)?"),
+}
+# Wrappers that are sure to start their program. `sudo` can decline and
+# `time` can be missing.
+_STARTS = frozenset(("env", "command"))
+# An assignment a display may carry has a plain value: a name, never a
+# path from the root or through a parent and never program text. Its
+# name is a setting that only tells a program how to present output.
+# Before a filter `env` may also take a name that is no variable name.
+_PLAIN = r"(?:[A-Za-z0-9_@+,-][A-Za-z0-9_.@+,-]*(?:/[A-Za-z0-9_+-]+)*)?"
+_PRESENTATION = re.compile(r"(?:CI|COLUMNS|LANG|LC_[A-Z]+|LINES|NO_COLOR|TERM|TZ)=" + _PLAIN)
+_VARIABLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+_OPERAND = re.compile(r"[^=]+=" + _PLAIN)
+# A wrapper option that moves the directory a script path is read from.
+_MOVES_DIRECTORY = {"env": re.compile(r"-C|--chdir"), "sudo": re.compile(r"-D|--chdir")}
+_PLAIN_PROGRAM = re.compile(r"(?:(?:/usr)?/bin/)?([A-Za-z0-9_.+-]+)")
+_PLAIN_TEE = re.compile(r"(?:(?:/usr)?/bin/)?tee")
+# A script file inside the tree: a relative path of ordinary names.
+_SCRIPT_FILE = re.compile(r"(?:\./)?(?:(?!\.\.?/)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*/)*(?!\.\.?$)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*")
+
+def capture_name(value):
+    # The declared file name without its one pair of outer quotes.
+    return value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0] else value
+
+def capture_repository(root):
+    # The selected run's repository, from the last run marker in its path.
+    # A flat legacy root ends at the marker itself.
+    return (root.as_posix() + "/").rpartition("/.IMPLEMENTAUDIT/")[0]
+
+def capture_location(name, root):
+    # Logical anchor only. Containment, existence, link handling and
+    # snapshot identity still belong to the physical evidence owner.
+    local = name.removeprefix("<run-root>/")
+    spelled = name.replace("\\", "/") if os.sep == "\\" else name
+    repo = capture_repository(root)
+    base = root
+    if (repo and not os.path.isabs(name) and re.search(r"(?:^|/)\.IMPLEMENTAUDIT/", spelled)
+            and not spelled.startswith(("<run-root>/", "evidence/", "./evidence/"))):
+        base = Path(repo)
+    target = os.path.join(base, local)
+    return base, local, target, os.path.normcase(os.path.abspath(target))
+
+def capture_foreign(name, root):
+    # Which boundary a capture outside the selected run crosses, if any.
+    # Another run is foreign even when a flat root lexically contains it.
+    key = Path(capture_location(name, root)[3])
+    inside = key.is_relative_to(root)
+    repo = capture_repository(root)
+    runs = Path(repo) / ".IMPLEMENTAUDIT" / "runs"
+    if repo and key.is_relative_to(runs) and len(key.relative_to(runs).parts) > 1:
+        run = runs / key.relative_to(runs).parts[0]
+        return None if inside and Path(root).is_relative_to(run) else "run"
+    return None if inside else "repository"
 
 class Declaration:
     def __init__(self, item, refuse, receiving=False):
@@ -523,36 +609,13 @@ class Declaration:
         if not parts:
             refuse("mandatory declaration needs a command")
         self.fields = _metadata(item[tail:], refuse, receiving)
-        value = self.fields.get("capture", "")
-        self.capture = (value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60"
-                        and value[-1] == value[0] else value)
-
-    @staticmethod
-    def repository(root):
-        # The selected run's repository, from the last run marker in its path.
-        return root.as_posix().rpartition("/.IMPLEMENTAUDIT/")[0]
+        self.capture = capture_name(self.fields.get("capture", ""))
 
     def location(self, root):
-        # Logical anchor only. Containment, existence, link handling and
-        # snapshot identity still belong to the physical evidence owner.
-        name = self.capture
-        local = name.removeprefix("<run-root>/")
-        repo = self.repository(root)
-        base = root
-        if (repo and not os.path.isabs(name) and re.search(r"(?:^|/)\.IMPLEMENTAUDIT/", name)
-                and not name.startswith(("<run-root>/", "evidence/", "./evidence/"))):
-            base = Path(repo)
-        target = os.path.join(base, local)
-        return base, local, target, os.path.normcase(os.path.abspath(target))
+        return capture_location(self.capture, root)
 
     def foreign(self, root):
-        # Which boundary a capture outside the selected run crosses, if any.
-        key = Path(self.location(root)[3])
-        if key.is_relative_to(root):
-            return None
-        repo = self.repository(root)
-        runs = Path(repo) / ".IMPLEMENTAUDIT" / "runs"
-        return "run" if repo and key.is_relative_to(runs) and len(key.relative_to(runs).parts) > 1 else "repository"
+        return capture_foreign(self.capture, root)
 
     def legacy_reference(self, operand):
         # A historical unresolved variable never establishes a file read.
@@ -587,10 +650,10 @@ class Declaration:
         def expansion(t, value):
             return t.raw in (value, '"' + value + '"')
         def script(name):
-            # One file inside the tree. An option, a device, a home or
-            # parent path and a bare word such as `eval` are not one.
-            return (not re.match(r"[-/\\~]|[A-Za-z]:", name) and ".." not in re.split(r"[/\\]", name)
-                    and bool(re.search(r"[/\\]|\.\w+$", name)))
+            # One file inside the tree, by a relative path of ordinary
+            # names. A scheme, a device, an option and a bare word such
+            # as `eval` are not one.
+            return bool(_SCRIPT_FILE.fullmatch(name)) and bool(re.search(r"/|\.\w+$", name))
         def runner(stage):
             # Program text belongs in one fixed script file, not in the row.
             tool, args = stage.tool, list(reversed(stage.args))
@@ -613,6 +676,45 @@ class Declaration:
             if tool in ("deno", "bun") and args and args[-1] == "run" and fixed(args[-1]):
                 args.pop()
             return bool(args) and fixed(args[-1]) and script(args[-1])
+        def inert(owner, word, runs):
+            # A listed presentation setting with a plain value. Before a
+            # filter, also an `env` operand with a plain value whose name
+            # is no variable name. No loader reads such a name, and a
+            # plain value cannot define a shell function.
+            if variable in word or word.unstable or word.substitution:
+                return False
+            return bool(_PRESENTATION.fullmatch(word) or owner == "env" and not runs and _OPERAND.fullmatch(word) and not _VARIABLE.match(word))
+        def display(stage, words):
+            # Read every component and return the program with its
+            # operands. A wrapper option outside the table, a redirect,
+            # another spelling of the program or an assignment that
+            # could select code is refused.
+            if stage is None or not stage.tool:
+                fail("full capture requires simple downstream display stages")
+            if stage.compound:
+                fail("full capture requires simple downstream display stages outside compound syntax")
+            if stage.writers:
+                fail("full capture requires simple downstream display stages without a competing writer")
+            runs = stage.tool in _SHELL or _INTERPRETER.fullmatch(stage.tool) or _STREAM_LANGUAGE.fullmatch(stage.tool)
+            if runs and stage.tool not in _SHELL and not runner(stage):
+                fail("full capture requires simple downstream display stages without inline code")
+            at = next((i for i, t in enumerate(words) if t is stage.executable), None)
+            named = at is not None and _PLAIN_PROGRAM.fullmatch(stage.executable.raw)
+            if (not named or named[1].lower() != stage.tool or stage.redirects or stage.negated
+                    or not all(inert(owner, word, runs) for owner, word in stage.prefixes)
+                    or any(t.kind != "word" for t in words)
+                    or not all(_DISPLAY_OPTION[tool].fullmatch(option) for tool, option, _, _ in stage.options)
+                    or not (runner(stage) if runs else stage.tool in _FILTER)):
+                fail("full capture requires simple downstream display stages")
+            return stage, [] if runs else words[at:]
+        def drains(stage, words):
+            # Reads all of its input whatever arrives: `cat` alone, or
+            # `tail` with a positive line count. A runner may stop, and
+            # so may a wrapper that can decline to start its program.
+            if not words or not all(wrapper.rsplit("/", 1)[-1] in _STARTS for wrapper in stage.wrappers):
+                return False
+            name, args = words[0].raw.rsplit("/", 1)[-1], " ".join(word.raw for word in words[1:])
+            return name == "cat" and not args or name == "tail" and bool(re.fullmatch(r"-(?:n ?)?[1-9][0-9]*", args))
         def producer(first, cut, pipe):
             if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
@@ -651,11 +753,11 @@ class Declaration:
                 p, status = p[:-3], True
             elif len(p) >= 5 and op(p[-5], ";") and p[-4].assignment:
                 name, _, value = p[-4].raw.partition("=")
-                bare = () if name in _SPLITTING_STATUS else ("$"+name, "${"+name+"}")
-                if (re.fullmatch(r"[a-zA-Z_]\w*", name) and name not in _SPECIAL_STATUS
-                        and not _LOCALE_STATUS.fullmatch(name)
-                        and value in (code, '"'+code+'"')
-                        and p[-1].raw in (*bare, '"$'+name+'"', '"${'+name+'}"')):
+                quoted = ('"$'+name+'"', '"${'+name+'}"')
+                # Bash reads `IFS` and never writes it, so it carries a
+                # status that a quoted expansion keeps whole.
+                if (value in (code, '"'+code+'"') and (_CARRIER.fullmatch(name) and p[-1].raw in ("$"+name, "${"+name+"}", *quoted)
+                                                         or name == "IFS" and p[-1].raw in quoted)):
                     p, status = p[:-5], True
         if pipes and not (setup or status):
             i = pipes[0]+1
@@ -674,7 +776,7 @@ class Declaration:
             recorder = stages[0]
             recording = self.at.get(recorder[0].start) if recorder else None
             if (not recording or recording.tool != "tee" or
-                    recording.executable.rsplit("/", 1)[-1] != "tee" or
+                    not _PLAIN_TEE.fullmatch(recording.executable.raw) or
                     recording.executable is not recorder[0]):
                 if any(s and s[0].lower() in ("head", "tail", "select-object") for s in stages):
                     fail("whole capture must write the declared file before the truncating stage")
@@ -683,20 +785,11 @@ class Declaration:
                 fail(missing)
             if k < 2 or not joined(p[k-2:k]):
                 fail(streams)
-            for display in stages[1:]:
-                stage = self.at.get(display[0].start) if display else None
-                if stage and stage.compound:
-                    fail("full capture requires simple downstream display stages outside compound syntax")
-                if stage and stage.writers:
-                    fail("full capture requires simple downstream display stages without a competing writer")
-                runs = stage and stage.tool and (stage.tool in _SHELL or _INTERPRETER.fullmatch(stage.tool)
-                                                 or _STREAM_LANGUAGE.fullmatch(stage.tool))
-                if runs and stage.tool not in _SHELL and not runner(stage):
-                    fail("full capture requires simple downstream display stages without inline code")
-                if (not stage or not stage.tool or stage.negated or stage.redirects
-                        or any(t.kind != "word" for t in display)
-                        or not (runner(stage) if runs else stage.tool in _FILTER)):
-                    fail("full capture requires simple downstream display stages")
+            shown = [display(self.at.get(words[0].start) if words else None, words) for words in stages[1:]]
+            if status and not all(drains(stage, words) for stage, words in shown):
+                # A display that stops reading ends the recorder early, and
+                # a saved producer status cannot see that.
+                fail("a display that may stop reading requires pipefail to preserve recorder completion")
             producer(p[0], p[k-2].start, True)
             return recorder[1]
         else:
@@ -1067,6 +1160,9 @@ def check_commands():
             if normalized in result:
                 die(f"duplicate evidence field `{normalized}:` in row: {item}")
             result[normalized] = raw_value.strip()
+        if "capture" in result:
+            result["capture"] = capture_name(result["capture"])
+            contained(result["capture"], item)
         return result
 
 
@@ -1104,11 +1200,14 @@ def check_commands():
         tool = stage.tool
         words = list(reversed(stage.args))
         if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):
-            # A named script remains supported. Inline or stdin code is opaque.
+            # A named script inside the tree remains supported. Inline code,
+            # a device, any other path and a moved directory are opaque.
             while words and words[-1] in ("-e", "-u", "-x", "-eu", "--noprofile", "--norc"):
                 words.pop()
-            return (not words or unresolved(words[-1]) or words[-1].startswith("-") or
-                    tool == "cmd" and words[-1].startswith("/"))
+            moved = any(wrapper in _MOVES_DIRECTORY and _MOVES_DIRECTORY[wrapper].match(option)
+                        for wrapper, option, _, _ in stage.options)
+            return (not words or unresolved(words[-1]) or moved or
+                    not _SCRIPT_FILE.fullmatch(words[-1].replace("\\", "/")))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
                     "source", ".", "if", "then", "else", "while", "until", "for", "case", "coproc",
                     "nice", "ionice", "stdbuf", "setsid", "chrt", "taskset", "flock", "doas", "busybox"):
@@ -1149,6 +1248,12 @@ def check_commands():
     items = []
     covered = []
     tagged = []
+    root = Path(os.path.abspath(sys.argv[1])).parent.parent
+    def contained(capture, item):
+        # The same logical anchor that DONE uses. Physical checks stay there.
+        outside = capture_foreign(capture, root) if usable(capture) else None
+        if outside:
+            die("unsupported external read dependency: foreign " + outside + " capture: " + item)
     for item in mandatory_commands(lines):
         row = Declaration(item, die)
         command, fields = row.command, row.fields
@@ -1157,6 +1262,7 @@ def check_commands():
         if not command or PLACEHOLDER.search(command):
             continue
         items.append(item)
+        contained(row.capture, item)
         if "property" in fields or "coverage" in fields:
             if not usable(fields.get("expected")):
                 die("tagged mandatory command needs expected success shape: " + item)
@@ -1192,7 +1298,6 @@ def check_commands():
         elif len(group) != len(items):
             die(f"## Mandatory commands mixes {label} and untagged items")
 
-    root = Path(os.path.abspath(sys.argv[1])).parent.parent
     captures = set()
     for row in covered:
         item, fields, target = row.source, row.fields, row.capture
@@ -1201,10 +1306,7 @@ def check_commands():
             die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
         if not usable(target):
             die("full capture requires a nonempty literal target")
-        key, outside = row.location(root)[3], row.foreign(root)
-        if outside:
-            # The same logical anchor that DONE uses. Physical checks stay there.
-            die("unsupported external read dependency: foreign " + outside + " capture: " + item)
+        key = row.location(root)[3]
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)

@@ -217,6 +217,10 @@ vanishes. Indirect name and array splices are unresolved. Expansion that
 could introduce or remove selectors requires
 reclassification. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
+A shell runs a named script only as one relative path of ordinary names
+inside the tree. A device, an absolute, home or parent path, and a wrapper
+option that moves the directory (`env -C`, `sudo -D`, `--chdir`) leave the
+script unknown and fail local admission like `sh -c`.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.
@@ -233,8 +237,12 @@ substitutions, shell backtick substitutions, ANSI-C `$'...'` quoting, and
 comment-hidden quotes or boundaries fail closed. Canonical em-dash boundaries
 take precedence over earlier ASCII dashes, and metadata tails must contain only
 supported tag declarations without shell operators or nested metadata dashes.
-Decide field extent before ranking separators. Tag-like text inside a whole
-quoted capture value is that path's data and never moves the boundary. A
+Decide field extent before ranking separators, and read each later
+canonical separator as command text too. Inside a whole quoted capture
+value it is that path's data while the name before it holds nothing a
+command could run: no operator, expansion, substitution, glob, escape or
+comment mark. Otherwise it is live, so a quote in an earlier value cannot
+hide a command behind it. A
 later canonical boundary cannot replace an earlier region that already
 states `property`, `coverage`, `capture` or `expected`; such a row is
 ambiguous.
@@ -278,7 +286,13 @@ on the page. They neither execute shell syntax nor attest to runtime results.
   stages. Use leading `set -o pipefail;` (optionally include e or u before o)
   or immediate `; exit ${PIPESTATUS[0]}`. An immediate assignment of that
   expansion followed by exit of the same variable also carries status.
-  Double quotes can protect either expansion. A second writer, another
+  Double quotes can protect either expansion. A saved status reports the
+  producer only. A display that stops reading early ends the recorder and
+  the file is cut short, and that status cannot show it. Behind a saved
+  status a display must therefore read all of its input: `cat` with no
+  operand, or `tail` with a positive line count such as `tail -20`, bare
+  or behind `env` or `command` only. `sudo` can decline to start the
+  program and `time` can be missing. Use `set -o pipefail` with every other display. A second writer, another
   redirect, negation, compound producer or substituted filename cannot prove
   this shape. The exact decoded operand must equal the declared path before
   checking logical aliases. Quote a path with spaces or operator punctuation
@@ -306,8 +320,28 @@ direct output redirect can restore it before `2>&1` copies the destination.
 An ordinary stdin redirect leaves both output streams alone. A literal
 path ending in `/tee` can name the first recorder. A display has no
 redirection, negation or second recorder and takes one of two forms.
-Resolve explicit paths and the wrappers `env`, `sudo`, `time` and `command`
-before deciding which.
+Every part of a display stage is read. Name the recorder and the display
+program plainly or from `/bin` or `/usr/bin`. A display takes an
+assignment only of a presentation setting with a plain value, never a
+path from the root or through a parent: `CI`,
+`COLUMNS`, `LANG`, an `LC_` name, `LINES`, `NO_COLOR`, `TERM` or `TZ`,
+as a shell prefix or as an `env` or `sudo` operand. Any other variable
+can change which program runs or what it loads. Before a filter, `env`
+may also carry an operand with a plain value whose name is no variable
+name, such as `CI-BUILD=1`. No loader reads such a name, and a plain
+value cannot define a shell function.
+The wrappers `env`, `sudo`, `time` and `command` may stand before the
+program with these options only:
+
+- `env`: `-`, `--`, `-i`, `--ignore-environment`, `-u NAME`,
+  `--unset=NAME`.
+- `sudo`: `--`, `-n`, `--non-interactive`, `-g GROUP`, `--group=GROUP`,
+  `-u USER`, `--user=USER`.
+- `command`: `--`, `-p`.
+- `time`: `--`, `-p`, `--portability`, `-f FORMAT`, `--format=FORMAT`.
+
+Any other wrapper option refuses the display. That includes a directory
+change such as `env -C` or `sudo -D`.
 
 The first form is a filter that can only read: `cat`, `cut`, `egrep`,
 `fgrep`, `fold`, `grep`, `head`, `nl`, `rev`, `tac`, `tail`, `tr` or `wc`.
@@ -316,8 +350,10 @@ The second form runs one fixed script file. Program text belongs in that
 file. A language interpreter or `sh`, `bash`, `dash`, `zsh` or `ksh` names
 the file as its first operand. `awk` and `sed` name it once with `-f FILE`
 or `--file=FILE` and take no other operand. The file is a literal relative
-path that has a directory or an extension and no `..` segment. Only these
-options may precede it:
+path that has a directory or an extension and no `..` segment. Each
+segment starts with a letter, digit, `_`, `.` or `@` and continues with
+those, `+` or `-`. A scheme such as `data:`, `file:`, `https:`, `jsr:` or
+`php:` is not a file. Only these options may precede it:
 
 - Python: `-B`, `-E`, `-I`, `-O`, `-OO`, `-P`, `-S`, `-b`, `-bb`, `-q`,
   `-s`, `-u`. The `py` launcher also accepts a version such as `-3`.
@@ -328,10 +364,13 @@ options may precede it:
 - `deno` and `bun`: the word `run`.
 
 Every other display is refused. That includes any other program or
-launcher, a script run by its own path, `sort`, `uniq` and `jq`, a code
-or module option, an inline program, a bare subcommand such as `eval`, an
-absolute, home, device or stdin path and an expanded script name. Run a
-shell script as `sh FILE`. Confirm what the script does separately.
+launcher, a program named by another path such as `./cat`, a script run
+by its own path, `sort`, `uniq` and `jq`, a code or module option, an
+inline program, a bare subcommand such as `eval`, a scheme, an absolute,
+home, device or stdin path and an expanded script name. Run a shell
+script as `sh FILE`. Confirm what the script does separately. A bare
+program name still resolves through the caller's `PATH`. The declaration
+does not decide which binary that is.
 
 A marker alone may introduce a command on the next indented line.
 It starts a separate record even when trailing blanks are absent. An
@@ -340,7 +379,12 @@ its first matching quote. Inside single quotes, an apostrophe between two
 letters, digits or underscores is part of the name. Only blanks may follow
 the closing quote before the field separator or the end of the row. Any
 other remainder makes the row ambiguous. Semicolons and tag-like path text
-inside the quotes remain literal.
+inside the quotes remain literal. One case is refused. A single-quoted
+name that holds an apostrophe can also be read with a stray quote, and
+then a semicolon followed by a field name inside it would be a field of
+its own. Such a row is ambiguous. Write that name in double quotes. In an
+evidence row the capture names the file without its quotes, and an empty
+name is no capture.
 
 Resolve `env` operands by the utility's `name=value` rule after decoding,
 including names with punctuation. Keep shell assignment prefixes distinct.
@@ -353,15 +397,16 @@ Bare group prefixes cannot establish a simple producer or display. Count
 every recognized file writer, including timing `-o` or `--output` options
 and producer-side `tee` file arguments. A full declaration permits only
 the designated recording, even when a second destination differs.
-Timing format operands are data. Use an ordinary mutable scalar such as
-`rc` for a saved exit status. Automatically updated shell variables such
-as `PIPESTATUS` cannot serve as that scalar. Neither can any name the Bash
-manual documents as a shell variable, such as `HISTCMD`, `LINENO`,
-`SECONDS`, `RANDOM`, `UID`, `PATH`, `HOME`, `BASH_COMPAT` or
-`POSIXLY_CORRECT`, nor a locale category `LC_*`. `IFS` keeps a value but
-splits its own bare expansion, so only its quoted expansion carries status.
-Runtime variable attributes, shell setup and the actual exit record still
-need independent inspection.
+Timing format operands are data. Use a lower-case name such as `rc` or
+`status` for a saved exit status: a lower-case letter, then lower-case
+letters, digits or underscores. POSIX reserves names with lower-case
+letters for applications. Bash keeps its own variables in upper case,
+except `auto_resume` and `histchars`, which cannot carry status either.
+No other name carries it, except `IFS` in a quoted expansion: Bash reads
+`IFS` and never writes it. That refuses `PIPESTATUS`, a bare `$IFS`, `HISTCMD`,
+`PATH`, every `LC_*` name, an ordinary upper-case name such as `STATUS`
+and any name a later Bash defines. Runtime variable attributes, shell
+setup and the actual exit record still need independent inspection.
 A single-quoted or escaped dollar in the recorder operand names a literal
 file. Only an actual expansion can invoke historical variable compatibility.
 
@@ -374,7 +419,11 @@ without a coverage field, this applies only when a live output redirect or
 descriptor duplication keeps the literal lookup. A repository-relative
 `.IMPLEMENTAUDIT/` spelling may name only the selected run. A sibling run
 or another repository is an unsupported external read dependency. So is a
-capture that a link at the file or on the way to it places elsewhere.
+capture that a link at the file or on the way to it places elsewhere, a
+capture file with a second hard link, and a phase file that is a link.
+Phase validation applies the logical boundary to every declared capture,
+with or without a coverage field and in evidence rows too. A run under
+`runs/` is another run even when a flat legacy root contains it.
 
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 

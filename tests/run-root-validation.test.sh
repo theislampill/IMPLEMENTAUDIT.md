@@ -532,12 +532,35 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
     fi
     sed -i 's@evidence/via/../mandatory.log@evidence/mandatory.log@g' "$spec"
     rm "$root/evidence/via"; rmdir "$outside/sub"
+    # A linked phase file is refused, not skipped.
+    cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
+    mv "$spec" "$outside/phase-1.md"; ln -s "$outside/phase-1.md" "$spec"
+    if output=$(bash "$helper" "$root" 2>&1); then
+      printf 'linked phase file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$spec"; mv "$outside/phase-1.md" "$spec"; rm "$root/evidence/mandatory.log"
   else
     rm -f "$root/evidence/mandatory.log"
     printf 'run-root-validation.test: NOTE link controls not run: this platform creates no symbolic link here\n' >&2
   fi
+  # A second name for the capture file is an alias as well.
+  if ln "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null; then
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'hard-linked capture admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence/mandatory.log"
+  else
+    printf 'run-root-validation.test: NOTE hard-link control not run: this platform creates no hard link here\n' >&2
+  fi
   mv "$outside/mandatory.log" "$root/evidence/mandatory.log"
   bash "$helper" "$root" >/dev/null
+  # A parent segment in the run root spelling never turns a contained
+  # capture into a foreign one. Canonical selection refuses that spelling
+  # first wherever it owns the ancestry walk.
+  if ! output=$(bash "$helper" "$root/../other/../example" 2>&1) &&
+     [[ $output != *"lexical path alias"* || $output == *"unsupported external read dependency"* ]]; then
+    printf 'parent segment in the run root misjudged a contained capture\n%s\n' "$output" >&2; exit 1
+  fi
 ) || {
   printf 'run-root-validation.test: a linked capture must fail as an aliased read\n' >&2
   exit 1
@@ -592,8 +615,9 @@ bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
     row "$command"
     bash "$helper" "$root" >/dev/null || { printf 'historical recorder refused: %s\n' "$command" >&2; exit 1; }
   done
+  # An incomplete redirect after the file proves no recorder either.
   for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check \
-                 "check 2>&1 | time -o \"$path\" tee evidence/other.log"; do
+                 "check 2>&1 | time -o \"$path\" tee evidence/other.log" "check > $path >" "check > $path 2>"; do
     row "$command"
     if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
   done

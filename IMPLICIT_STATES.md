@@ -1566,21 +1566,46 @@ See EV-041 and the paired declaration and disposition controls.
 
 Field extent owns the boundary decision. A quoted capture value closes at
 its first matching quote, and any remainder but blanks refuses the row.
-Rank a canonical separator only outside a whole quoted capture value.
-Refuse it when the superseded region already states `property`, `coverage`,
+A single-quoted name that holds an apostrophe has a second reading with a
+stray quote. It holds no semicolon and field name, so both readings have
+the same fields.
+Every canonical separator after a legacy boundary is a candidate, and its
+command reading decides whether it is live. Inside a whole quoted capture
+value it is name text while that name holds nothing runnable before it. A
+comment or an open quote ends that reading. A candidate outside a capture
+name needs the whole tail to read as a command.
+Refuse a live one when the superseded region already states `property`, `coverage`,
 `capture` or `expected`. Evidence rows read extent from the same owner. A
-saved status needs an ordinary scalar. No documented Bash variable and no
-`LC_*` name carries it, and `IFS` splits its own bare expansion. A display
-is positive: a closed set of read-only filters, or a runner with one fixed
-relative script file and listed options. Until `--`, a bare `-` or a literal
+saved status needs a lower-case name, the namespace POSIX leaves to
+applications, other than `auto_resume` and `histchars`. No upper-case name
+carries it but `IFS` in a quoted expansion, which Bash reads and never
+writes. A saved status cannot see the recorder stop, so behind it a
+display reads all of its input: `cat` alone or `tail` with a positive
+count, behind no wrapper but `env` or `command`. A display is positive and every part of its stage is read: a
+closed set of read-only filters, or a runner with one fixed relative
+script file of ordinary names and listed options, named plainly or from
+`/bin` or `/usr/bin`, with listed wrapper options only. Its assignments
+are listed presentation settings with plain values or, before a filter,
+`env` operands with plain values that name no variable.
+A wrapper option table is closed, so each option has a decision. Until
+`--`, a bare `-` or a literal
 assignment, an `env` operand that begins with an expansion may be an option.
 `sudo` resumes options after an assignment. An option-shaped word is never
 the wrapped program. Enforced in the generator and its phase and run-root
 projections. The display set is closed. The producer side stays open: its
 wrapper and launcher vocabularies are finite, an unknown launcher or inline
 interpreter code is not classified, and such programs need separate
-inspection. See the boundary, carrier, display, env and domain rows in
-tests/phase-validation.test.sh.
+inspection. A shell producer names its script as one relative path inside
+the tree with no wrapper option that moves the directory. Not decided by
+the declaration and left to runtime inspection: which binary a bare name
+resolves to through `PATH`, assignments before the producer, and a
+recorder that fails for a reason of its own under a saved status. The
+free-text row is the open representation behind the repeated extent and
+display findings. Structured fields are an owner decision and are not
+taken here. See the boundary, carrier, display, env, domain and legacy
+rows in tests/phase-validation.test.sh and the relations in
+tests/record-syntax-properties.py, which add one component at a time to
+an admitted row and enumerate the wrapper option table.
 
 A descriptor before tee requires a real word boundary. An escaped blank
 belongs to the prior word and cannot separate its argument from an IO
@@ -2903,10 +2928,21 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
-The phase validator applies the same logical anchor before DONE. DONE also
-requires the declared spelling to resolve to that place. A link at the
-capture, on the way to it or behind a parent segment is an aliased read.
-Hard links are not detected. A `time -o` file is not a `tee` recording, and redirect order around
+The phase validator applies the same logical anchor before DONE to every
+declared capture, with or without a coverage field, and to evidence rows.
+One owner in the generator names the capture, its anchor and its boundary
+class. A run under `runs/` is another run under a flat legacy root too.
+Canonical selection refuses a run root spelled with a parent segment
+where it owns the ancestry walk. Elsewhere that spelling is normalised
+and does not make a contained capture foreign. This second half has no
+executed witness on the qualified platform. DONE
+also requires the declared spelling to resolve to that place. A link at
+the capture, on the way to it or behind a parent segment is an aliased
+read. So is a capture file with a second hard link, checked when DONE
+looks at the file. A linked phase file is refused, not skipped. A change
+of the file between that look and a later reader is not excluded outside
+the disposition read set. `check-closure-surface.sh` reads the captures
+its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around
 a here-string or substitution does not change the role. Open: DONE admits
 a lexical `..` or `.` alias inside the selected run that the disposition
 read set refuses; DONE existence does not require the `evidence/`

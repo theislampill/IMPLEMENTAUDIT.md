@@ -318,15 +318,27 @@ for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
 done
 
 # Evidence rows take field extent from the same owner as command rows. A
-# quoted capture keeps its separators. An undecided quote is refused.
-for variant in closed undecided; do
-  make_coverage_phase "$tmp/extent.md"
+# quoted capture keeps its separators and names the file without its quotes.
+# An undecided quote, a field label behind an inner apostrophe and an empty
+# name are refused.
+for variant in closed undecided label empty foreign sibling; do
+  extent="$tmp/extent.md"
+  # The run boundary needs a run: place the phase inside one.
+  case "$variant" in foreign|sibling) extent="$tmp/.IMPLEMENTAUDIT/runs/example/phases/extent.md"; mkdir -p "${extent%/*}";; esac
+  make_coverage_phase "$extent"
   value='"evidence/build; coverage: b.log"'
-  [ "$variant" = closed ] || value='"evidence/build; coverage: b.log" extra'
-  sed -i "s@^- Build command output.*@- claim: 2 of 2 widget checks observed; evidence: widget list; coverage: full; capture: $value; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/extent.md"
-  if bash "$phase_validator" "$tmp/extent.md" >"$out" 2>&1; then
+  [ "$variant" != undecided ] || value='"evidence/build; coverage: b.log" extra'
+  [ "$variant" != label ] || value="'evidence/owner's; coverage: b.log'"
+  [ "$variant" != empty ] || value='""'
+  [ "$variant" != foreign ] || value='"../other.log"'
+  [ "$variant" != sibling ] || value='../other/evidence/build.log'
+  sed -i "s@^- Build command output.*@- claim: 2 of 2 widget checks observed; evidence: widget list; coverage: full; capture: $value; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$extent"
+  if bash "$phase_validator" "$extent" >"$out" 2>&1; then
     if [ "$variant" = closed ]; then ok; else not_ok "undecided quoted capture accepted in an evidence row"; fi
-  elif [ "$variant" = undecided ] && grep -Fq 'ambiguous command metadata boundary' "$out"; then ok
+  elif [ "$variant" = empty ] && grep -Fq 'a concrete `capture:`' "$out"; then ok
+  elif [ "$variant" = foreign ] && grep -Fq 'unsupported external read dependency: foreign repository capture' "$out"; then ok
+  elif [ "$variant" = sibling ] && grep -Fq 'unsupported external read dependency: foreign run capture' "$out"; then ok
+  elif { [ "$variant" = undecided ] || [ "$variant" = label ]; } && grep -Fq 'ambiguous command metadata boundary' "$out"; then ok
   else not_ok "wrong evidence-row extent result: $(head -c 300 "$out")"; fi
 done
 

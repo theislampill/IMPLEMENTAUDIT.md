@@ -1124,7 +1124,7 @@ for cls in ('reversible-local','irreversible-external'):
              ('check'+out, '; coverage: full; capture: evidence/build.log \u2014 property: structural; scope: app; expected: exit 0', boundary),
              ('check'+out+' - omission: none', full, ''),
              ('echo a - scope: x'+out, full, '')]
-    for name,bare,quoted in [('rc',True,True),('STATUS',True,True),('EXIT_CODE',True,True),('IFS',False,True),
+    for name,bare,quoted in [('rc',True,True),('status',True,True),('exit_code',True,True),('STATUS',False,False),('EXIT_CODE',False,False),('IFS',False,True),
                              ('HISTCMD',False,False),('LINENO',False,False),('SECONDS',False,False),('RANDOM',False,False),
                              ('UID',False,False),('BASH_SUBSHELL',False,False),('BASH_ARGV0',False,False),('_',False,False)]:
         for form,ok in (('$'+name,bare),('${'+name+'}',bare),('"$'+name+'"',quoted),('"${'+name+'}"',quoted)):
@@ -1146,10 +1146,12 @@ for cls in ('reversible-local','irreversible-external'):
                       '- '+cmd+tag,not reason))
         if reason:
             reasons[key] = reason
-# Positive domain. A quoted capture closes at its first matching quote or the
-# row is refused. A display is a closed filter or a runner with one fixed
-# script file. A wrapper never resolves an option as the program. Each row
-# names its exact diagnostic. Labels come from the examination of 062dc0d8.
+# Positive domain. A quoted capture closes at its first matching quote and
+# holds no field label, or the row is refused. A display is a listed filter
+# named plainly or from a system directory, with no other stage component.
+# Nothing programmable runs after the recorder. A wrapper never resolves an
+# option as the program. Each row names its exact diagnostic. Labels come
+# from the examinations of 062dc0d8 and d518b977.
 for cls in ('reversible-local','irreversible-external'):
     out = ' > evidence/build.log 2>&1'
     piped = 'check 2>&1 | tee evidence/build.log'
@@ -1158,6 +1160,7 @@ for cls in ('reversible-local','irreversible-external'):
     authority = 'preserve producer exit authority'
     plain = 'full capture requires simple downstream display stages: '
     code = 'full capture requires simple downstream display stages without inline code'
+    stops = 'a display that may stop reading requires pipefail to preserve recorder completion'
     producer = 'full capture requires a verification producer'
     local = cls == 'reversible-local'
     lead = ' — property: structural; scope: app; expected: exit 0; '
@@ -1197,29 +1200,96 @@ for cls in ('reversible-local','irreversible-external'):
             ('check > ../../../../.IMPLEMENTAUDIT-other/build.log 2>&1',
              full.replace('capture: evidence/build.log', 'capture: ../../../../.IMPLEMENTAUDIT-other/build.log'),
              'unsupported external read dependency: foreign repository capture')]
-    for name in ('BASH_COMPAT', 'BASH_XTRACEFD', 'HISTFILESIZE', 'POSIXLY_CORRECT', 'LC_ALL', 'LC_IDENTIFICATION', 'PATH', 'HOME', 'REPLY', 'TMOUT'):
+    for name in ('BASH_COMPAT', 'BASH_XTRACEFD', 'HISTFILESIZE', 'POSIXLY_CORRECT', 'LC_ALL', 'LC_IDENTIFICATION', 'PATH', 'HOME', 'REPLY', 'TMOUT',
+                 'RC', 'EXIT_CODE', '_rc', 'BASH_MONOSECONDS', 'auto_resume', 'histchars'):
         rows.append((piped+'; '+name+'=${PIPESTATUS[0]}; exit "$'+name+'"', full, authority))
+    for name in ('rc', 'status', 'exit_code', 'IFS'):
+        rows.append((piped+'; '+name+'=${PIPESTATUS[0]}; exit "$'+name+'"', full, ''))
+    rows.append((piped+'; IFS=${PIPESTATUS[0]}; exit $IFS', full, authority))
+    # A saved producer status cannot see the recorder stop early.
+    for stage,ok in (('cat',True), ('tail -1',True), ('/usr/bin/tail -n 5',True), ('cat | tail -3',True), ('head -1',False), ('grep -q ok',False),
+                     ('grep -m1 ok',False), ('cat notes.txt',False), ('wc -l',False), ('tail -f',False), ('tail -n +2',False), ('cat | head -1',False),
+                     # A wrapper that may decline to start its program stops the display too.
+                     ('env -i cat',True), ('command -p tail -2',True), ('sudo -n cat',False), ('time -p tail -2',False),
+                     ('command /usr/bin/time -f-o cat',False), ('env -- /bin/cat evidence/other.log',False), ('env CI=yes cat',True)):
+        rows.append((piped+' | '+stage+'; exit ${PIPESTATUS[0]}', full, '' if ok else stops))
+        rows.append((piped+' | '+stage+'; rc=${PIPESTATUS[0]}; exit "$rc"', full, '' if ok else stops))
     for stage in ('python3 -B scripts/filter.py', 'py -3 scripts/filter.py', 'python3 -I -u filter.py --strict', 'sed -n -f scripts/trim.sed',
                   'sed --file=scripts/trim.sed', 'awk -F, -f scripts/columns.awk', 'gawk -f scripts/columns.awk -v n=1', 'sh scripts/filter.sh',
-                  'bash -eu scripts/filter.sh', 'deno run scripts/show.ts', 'cut -c1-80', 'wc -l', 'tr a b', 'env -i python3 filter.py', "cat '-c'"):
+                  'bash -eu scripts/filter.sh', 'deno run scripts/show.ts', 'cut -c1-80', 'wc -l', 'tr a b', "cat '-c'", 'head -1', 'grep -c ok',
+                  '/bin/cat', '/usr/bin/tail -1', 'cat notes.txt', 'env cat', 'env -- head -1', 'env python3 filter.py',
+                  '/usr/bin/python3 scripts/filter.py', 'env -i python3 filter.py', 'env -i cat', 'env -u PATH cat', 'sudo -n cat',
+                  'command -p cat', 'time -p cat', 'Rscript tools/show.R',
+                  # A listed presentation setting keeps the display. So does an `env` operand with a plain value that names no variable, before a filter.
+                  'LC_ALL=C cat', 'env CI=yes python3 scripts/filter.py', "env CI=yes cat '-c'", 'env CI=1 python3 filter.py', 'TZ=UTC NO_COLOR=1 tail -5',
+                  'sudo TERM=dumb cat', 'env CI-BUILD=1 cat', "env 'a b=foo' grep -c ok"):
         rows.append((pre+stage, full, ''))
     for stage in ('python3 /dev/stdin', 'python3 /dev/fd/0', 'python3 /proc/self/fd/0', 'python3 ../../../dev/stdin', 'python3 ~/filter.py',
                   'python3 filter', 'python3 -X dev scripts/filter.py', 'python3 -B -c pass', 'awk -f /dev/stdin', 'sed -f /dev/stdin',
                   'sed -i -f scripts/trim.sed', 'awk -f a.awk -f b.awk', 'awk -f scripts/columns.awk input.txt', "deno eval 'console.log(1)'",
-                  'deno repl', 'deno run -', 'deno run -A scripts/show.ts', "bun eval 'console.log(1)'", 'bun x cowsay', 'node inspect'):
+                  'deno repl', 'deno run -', 'deno run -A scripts/show.ts', "bun eval 'console.log(1)'", 'bun x cowsay', 'node inspect',
+                  # A script is one file inside the tree, never a scheme.
+                  "deno run 'data:text/javascript,console.log(1)'", 'deno run file:///dev/stdin', 'deno run https://example.invalid/x.ts',
+                  'deno run jsr:@std/x/mod.ts', 'php php://stdin', 'node node:fs', 'python3 C:/tools/filter.py'):
         rows.append((pre+stage, full, code))
+    # Every component of a display stage is read. An assignment, a wrapper
+    # option outside the listed ones, a moved directory or another spelling
+    # is refused.
     for stage in ('pythonize -c x', 'sedate x', 'sort', 'sort -o evidence/extra.log', 'jq .', 'dd of=evidence/extra.log', 'tsx -e 1',
-                  'pythonw -c 1', './scripts/filter.sh', 'sh /dev/stdin', 'less', 'uniq evidence/in evidence/out'):
+                  'pythonw -c 1', './scripts/filter.sh', 'less', 'uniq evidence/in evidence/out',
+                  'env -C /dev python3 fd/0', 'sudo -D /dev python3 fd/0', 'env --chdir=/dev awk -f fd/0', 'env AWKPATH=/dev gawk -f fd/0',
+                  'PERL5OPT=-Mevil perl scripts/filter.pl', 'NODE_OPTIONS=--require=./x.js node tools/show.js', 'env FOO=1 python3 filter.py',
+                  'env CI-BUILD=1 python3 filter.py', "env 'BASH_FUNC_x%%=() { id; }' bash scripts/filter.sh", "env 'BASH_FUNC_echo%%=() { id; }' egrep -c ok", 'env CI-BUILD=/tmp/x cat', "CI='a b' cat", 'TZ=:/etc/x cat', 'LC_ALL=/tmp/x cat', 'TERM=a/../b tail -1', 'LD_PRELOAD=/tmp/x.so cat', 'env =x=y cat',
+                  'PATH=/tmp/evil cat', 'env PATH=/tmp/evil cat', 'FOO=1 cat', 'env -i A=1 cat', 'env -- A=1 cat', 'sudo A=1 cat',
+                  'sudo -E cat', 'sudo --chdir=/dev cat', 'env -C/dev cat', 'time -v cat',
+                  './cat', 'scripts/cat', '/tmp/cat', '/usr/local/bin/cat', '"cat"', 'cat > evidence/extra.log', 'cat < notes.txt',
+                  'BASH_ENV=/dev/stdin bash scripts/filter.sh', './python3 scripts/filter.py', '/tmp/python3 scripts/filter.py',
+                  'scripts/sh scripts/filter.sh'):
         rows.append((pre+stage, full, plain))
+    # A shell that reads a device, another path or under a moved directory is opaque to the local class.
+    for stage in ('sh /dev/stdin', 'bash /dev/fd/0', 'sh /proc/self/fd/0', 'sh ../x.sh', 'sh ~/x.sh', 'sh /tmp/x.sh', 'env -C /dev sh fd/0',
+                  'sudo -D /dev bash fd/0'):
+        rows.append((pre+stage, full, external if local else plain))
+        rows.append((stage+' < payload.sh'+out, full, external if local else ''))
+    for stage in ('sh scripts/build.sh', 'bash -eu ./scripts/build.sh', 'env CI=1 sh scripts/build.sh', 'env -i sh scripts/build.sh',
+                  'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh'):
+        rows.append((stage+out, full, ''))
     # The local class first refuses a keyword or launcher that hides its program.
     for stage in ("stdbuf -oL sed -n '1,5p'", "nice sed -n '1,5p'", "busybox sed -n '1,5p'", "stdbuf -oL python3 -c 'print(1)'",
                   'nice tee evidence/extra.log', 'source /dev/stdin', "sh -c 'cat'", 'bash -c cat scripts/filter.sh',
-                  "sudo CI=1 -n sh -c 'git push origin main'", 'coproc git push origin main'):
+                  "sudo CI=1 -n sh -c 'git push origin main'", 'coproc git push origin main',
+                  # An option the wrapper table does not hold leaves the program unresolved.
+                  'command -v cat', 'sudo -i cat', 'env -S cat'):
         rows.append((pre+stage, full, external if local else plain))
     for index,(cmd,tag,reason) in enumerate(rows):
         key = f'domain-{cls}-{index}'
         cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
                       '- '+cmd+tag,not reason))
+        if reason:
+            reasons[key] = reason
+    # The same rules hold in a bank with no coverage field. A capture quote
+    # never absorbs a later field, and every declared capture meets the run
+    # boundary at phase time, covered or not.
+    tags = ' \u2014 property: structural; scope: app; expected: exit 0; '
+    for index,(row,reason) in enumerate((
+            ("check > evidence/build.log 2>&1"+tags+"capture: 'evidence/build.log'x && git push origin main; coverage: full; claim: owners'", boundary),
+            ("check > evidence/build.log 2>&1"+tags+"capture: 'evidence/a; coverage: full; claim: it's'", boundary),
+            ("check > evidence/build.log 2>&1"+tags+"capture: 'evidence/owner's; expected: 5'", boundary),
+            ("check > evidence/build.log 2>&1"+tags+"capture: 'evidence/owner's;log'", ''),
+            ("check > evidence/build.log 2>&1"+tags+"capture: 'evidence/build.log'", ''),
+            ('check > "evidence/owner\x27s.log" 2>&1'+tags+"capture: 'evidence/owner's.log'", ''),
+            ("check > ../other.log 2>&1"+tags+"capture: ../other.log", 'unsupported external read dependency: foreign repository capture'),
+            ("check > /etc/passwd 2>&1"+tags+"capture: /etc/passwd", 'unsupported external read dependency: foreign repository capture'),
+            ("check > x 2>&1"+tags+"capture: '../other/evidence/build.log'", 'unsupported external read dependency: foreign run capture'),
+            ("check > x 2>&1"+tags+"capture: .IMPLEMENTAUDIT/runs/other/evidence/build.log", 'unsupported external read dependency: foreign run capture'),
+            # After a legacy boundary no quote hides a command behind a canonical separator.
+            ("check - property: structural; scope: app; expected: exit 0; claim: 'a; capture: \"b' && git push origin main"+tags+"claim: 5\"", boundary),
+            ("check - property: structural; scope: app; expected: exit 0; capture: 'b's && git push origin main \u2014 claim: x'", boundary),
+            ("check - claim: \"row; capture: 'x\" && git push origin main \u2014 property: structural; scope: app; expected: all owners'", boundary),
+            ('check > "evidence/owner\x27s \u2014 scope: log" 2>&1 - property: structural; scope: app; expected: exit 0; capture: '
+             "'evidence/owner's \u2014 scope: log'", ''))):
+        key = f'legacy-{cls}-{index}'
+        cases.append((key,base.replace('change_class: reversible-local','change_class: '+cls),'- '+row,not reason))
         if reason:
             reasons[key] = reason
 for index,marker in enumerate(('-', '- ', '-\t')):
@@ -1278,8 +1348,9 @@ fi
 rm -rf "$authority_run"
 
 # Relations of the pure command-row grammar: field order, quoted extent,
-# superseded contracts, the closed display set, wrapper operands and status
-# carriers. They compare the grammar with itself and hold no expected rows.
+# superseded contracts, the closed display set, each added stage component,
+# wrapper operands, status carriers and the capture anchor. They compare the
+# grammar with itself and hold no expected rows.
 if "${py_cmd[@]}" -B tests/record-syntax-properties.py >/dev/null; then
   pass=$((pass + 1))
 else
