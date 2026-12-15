@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 190067
-_INITIALIZATION_VALIDATOR_SHA256 = 'ddbcc1dffc5e3cf853d359222f987e796549213234ba6fd7858e8de6a5c696cc'
+_INITIALIZATION_VALIDATOR_BYTES = 191119
+_INITIALIZATION_VALIDATOR_SHA256 = '89a1975c501b408e7751f4cf45f1c68f7ed603252ae292d39d653aa7fc0252b2'
 
 
 def _initialization_context(controller, run):
@@ -6118,7 +6118,7 @@ def _validate_initialized_content(context, population):
         raise RotationError('initialized STATE does not bind the real run and source baseline')
     if value('Status') not in {'open', 'READY_TO_DISPATCH', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
         raise RotationError('initialization requires a truthful nonterminal initial state')
-    phase = value('Phase')
+    phase = phase_value(value('Phase'))
     if not re.fullmatch(r'[1-9][0-9]*', phase):
         raise RotationError('initialization requires the actual initial phase')
     if phase not in _phase_members(row['path'] for row in population['files']):

@@ -232,6 +232,19 @@ if output="$(bash "$helper" "$legacy_ready_root" 2>&1)" ||
   exit 1
 fi
 
+# Legacy placement does not remove an active phase obligation.
+active_legacy="$tmp/n07-legacy-active"
+cp -R fixtures/run-root/no-sentinel-legacy/root "$active_legacy"
+sed -i 's/^| Status | open |/| Phase | 7 |\n| Status | IN_PHASE |/' "$active_legacy/STATE.md"
+if output="$(bash "$helper" "$active_legacy" 2>&1)" ||
+   ! grep -Fq 'active phase specification is missing' <<<"$output"; then
+  printf 'run-root-validation.test: active legacy selection lacks a specification\n%s\n' "$output" >&2
+  exit 1
+fi
+mkdir -p "$active_legacy/phases"
+printf '# Phase 7\nStatus: open\n' > "$active_legacy/phases/phase-7.md"
+bash "$helper" "$active_legacy"
+
 # Row identity must be bound before a later legacy row can affect readiness.
 legacy_identity_root="$tmp/n07-legacy-row-identity"
 cp -R fixtures/run-root-example "$legacy_identity_root"

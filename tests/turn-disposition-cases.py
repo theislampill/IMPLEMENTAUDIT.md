@@ -428,6 +428,24 @@ def main():
              hide_andon_in_history, contains='Andon handoff lacks exact blocked log/evidence')
         case('r37-andon-handoff-superseded-blocker', 'AUDITED_HANDOFF', False,
              supersede_blocked_andon, contains='Andon handoff lacks exact blocked log/evidence')
+        def mixed_phase_history(root, packet, *, handoff, ordinal):
+            if handoff:
+                supersede_blocked_andon(root, packet)
+                occurrence = 'occ-17'
+            else:
+                andon_rows(root, packet, [('o17','evidence-mismatch','open (rerun pending)'),
+                                          ('o17','evidence-mismatch','resolved')])
+                occurrence = 'o17'
+            state = root/'STATE.md'
+            prefix = f'| {ordinal} | {occurrence} | '
+            assert state.read_text().count(prefix+'1 |') == 1
+            replace(state, prefix+'1 |', prefix+'\u00a0\x601\x60\u00a0 |')
+        for ordinal in (1, 2):
+            case(f'r37-bank-mixed-blocker-{ordinal}', 'AUDITED_HANDOFF', False,
+                 lambda r,p: mixed_phase_history(r,p,handoff=True,ordinal=ordinal),
+                 contains='Andon handoff lacks exact blocked log/evidence', expected_exit=1)
+            case(f'r37-bank-mixed-resolution-{ordinal}', 'TERMINAL_CLOSURE', True,
+                 lambda r,p: mixed_phase_history(r,p,handoff=False,ordinal=ordinal))
         case('full-state-template-positive', 'TERMINAL_CLOSURE', True, full_state)
         case('full-state-pending-continuity', 'TERMINAL_CLOSURE', False,
             lambda r,p: (full_state(r,p),replace(r/'STATE.md','## CONTINUITY_DECISION\n\nStatus: none','## CONTINUITY_DECISION\n\nStatus: pending')) and None)

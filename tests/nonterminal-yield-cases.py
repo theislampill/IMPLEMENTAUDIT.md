@@ -1314,6 +1314,25 @@ def main():
                         assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
                     assert inventory(selected) == before
         print("PASS numeric selector and live heading contrasts (56 observations)")
+        for index, (values, legacy, rec, reason) in enumerate((
+                (intake | {"Phase":"\u00a0\x60intake\x60\u00a0"}, False, "", ""),
+                (intake | {"Phase":"\u00a0\x60 \x60\u00a0"}, False, "", "missing concrete Phase"),
+                (intake | {"Phase":"\u2003pending\u2003"}, False, "", "missing concrete Phase"),
+                (interruption, False, log.replace("i17", "2"), ""),
+                (interruption, True, log.replace("i17", "2"), "exact durable log row"))):
+            selected = write_case(parent / f"scope-{index}", values, legacy_andon=legacy,
+                                  phase=bool(rec), suffix=rec)
+            before = inventory(selected)
+            for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                        capture_output=True, timeout=30)
+                assert result.returncode == int(bool(reason)), (index, mode, result)
+                if reason:
+                    assert reason in result.stderr and not result.stdout.strip(), (index, mode, result)
+                elif mode[0] == "--turn-disposition":
+                    assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                assert inventory(selected) == before
+        print("PASS phase presence and Andon layout contrasts (10 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)

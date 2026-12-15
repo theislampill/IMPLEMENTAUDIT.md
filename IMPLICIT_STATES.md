@@ -1462,6 +1462,16 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+Interpret the phase operand before testing presence, binding initialization
+or grouping the latest occurrence for readiness, handoff and closure. The
+selected Andon header fixes the interruption row layout. A decorated
+resolution supersedes its own matching blocker only. Preserve exact Occ,
+class, evidence and outcome. Sectionless legacy inspection does not excuse
+a missing active specification. See validate-run-root.sh phase_records,
+claim-run-rotation.py and the mixed-history, legacy-active and intake
+controls in tests/{turn-disposition-cases.py,run-root-validation.test.sh,
+nonterminal-yield-cases.py}.
+
 Use scripts/record-syntax.py for both operands of phase selection.
 Whitespace and surrounding backticks in record values do not rename
 physical files or change occurrence IDs. An unsupported numeric selector

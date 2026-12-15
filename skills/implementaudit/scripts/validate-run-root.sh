@@ -1078,13 +1078,45 @@ def protocol_claim(line):
     return match[1] if match else None
 # END generated record syntax
 
-def record_rows(lines,title="## Current phase",padding=" \t\x60"):
-    active=False
+def phase_records(lines):
+    # Each physical owner supplies its own live lines. Bind the layout
+    # before projecting either phase operand. Never infer Occ from width.
+    section=""
+    width=None
     for line in lines:
         if line.startswith(("## ", "##\t")):
-            active=line[3:].strip().casefold()==title[3:].casefold()
-        elif active and line.lstrip().startswith("|"):
+            section=line[3:].strip().casefold()
+            width=None
+        elif section in ("","current phase","andon log") and line.lstrip().startswith("|"):
+            line=line.lstrip()
+            cells=line.split("|")
+            if section=="andon log" and len(cells)>2:
+                if cells[1].strip()=="#":
+                    width=8 if cells[2].strip().casefold()=="occ" else 7
+                elif width and cells[1].strip().isdigit():
+                    phase_column=3 if width==8 else 2
+                    if len(cells)>phase_column:
+                        cells[phase_column]=phase_value(cells[phase_column])
+            elif len(cells)==4 and cells[1].strip(" \t\x60")=="Phase":
+                cells[2]=phase_value(cells[2])
+            line="|".join(cells)
+        yield section,width,line
+
+def record_rows(lines,title="## Current phase",padding=" \t\x60",*,preamble=False):
+    target=title[3:].casefold()
+    if preamble and not any(section==target for section,_,_ in phase_records(lines)):
+        target=""
+    for section,width,line in phase_records(lines):
+        if section==target and line.startswith("|"):
             yield record_cells(line,padding)
+
+def andon_entries(lines):
+    for section,width,line in phase_records(lines):
+        if section!="andon log" or not line.startswith("|"):
+            continue
+        cells=record_cells(line,None)
+        if cells and cells[0].isdigit() and width and len(cells)==width and not line.rsplit("|",1)[1].strip():
+            yield cells
 
 PY
 }
@@ -1350,7 +1382,7 @@ def run(command,allowed=(0,)):
 
 def fields(text,section=None):
     if section:
-        blocks=re.findall(r'(?ms)^##[ \t]+'+re.escape(section)+r'[ \t]*\n(.*?)(?=^##[ \t]|\Z)',text)
+        blocks=re.findall(r'(?ims)^##[ \t]+'+re.escape(section)+r'[ \t]*\n(.*?)(?=^##[ \t]|\Z)',text)
         if len(blocks)!=1: refuse('expected one '+section+' section')
         text=blocks[0]
     result={}
@@ -1379,6 +1411,7 @@ def needed(mapping,key):
     return value
 
 def current_andon_rows(state):
+    state="\n".join(line for _,_,line in phase_records(state.splitlines()))
     sections=[body for title,_,body in
               (part.partition('\n') for part in re.split(r'(?m)^##[ \t]+',state)[1:])
               if title.strip().lower()=='andon log']
@@ -1455,7 +1488,7 @@ try:
         state_path=pair/'native-STATE.md' if selected.returncode==0 else root/'STATE.md'
         roadmap_path=pair/'native-ROADMAP.md' if selected.returncode==0 else root/'ROADMAP.md'
         state="\n".join(live_lines(safe_read(state_path)[0].decode("utf-8")));roadmap=safe_read(roadmap_path)[0].decode('utf-8')
-        current=fields(state,'Current phase')
+        current=fields("\n".join(line for _,_,line in phase_records(state.splitlines())),'Current phase')
         def live_text(raw):
             return "\n".join(live_lines(raw.decode()))
         documents=[state]+[live_text(safe_read(p)[0]) for p in (closure,packet,response) if p]
@@ -2337,8 +2370,10 @@ root=Path(os.path.abspath(root))
 active_number = None
 if sys.argv[3]=="full" and Path(sys.argv[6]).is_file():
     current = {}
-    for cells in record_rows(Path(sys.argv[6]).read_text(encoding="utf-8").splitlines()):
+    for cells in record_rows(Path(sys.argv[6]).read_text(encoding="utf-8").splitlines(),preamble=True):
         if len(cells)==2 and cells[0] in ("Phase", "Status"):
+            if cells[0] in current:
+                raise ValueError("duplicate Current phase field: "+cells[0])
             current[cells[0]] = cells[1]
     try:
         selected_number = phase_selector(phase_value(current.get("Phase","")))
@@ -2853,24 +2888,7 @@ lines=list(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8")))
 # Normalize only the two operands of the phase applicability test.
 # The structural owner still checks exact status, table shape, class,
 # occurrence and resolution. Other consumers retain the original lines.
-readiness=[]
-section=""
-index=None
-for line in lines:
-    if re.match(r"^##[ \t]",line):
-        section=line[3:].strip().casefold()
-        index=None
-    elif line.lstrip().startswith("|"):
-        cells=line.split("|")
-        if section=="current phase" and len(cells)==4 and cells[1].strip(" \t\x60")=="Phase":
-            cells[2]=phase_value(cells[2])
-        elif section=="andon log" and len(cells)>3:
-            if cells[1].strip()=="#":
-                index=3 if cells[2].strip().casefold()=="occ" else 2
-            elif index and cells[1].strip().isdigit():
-                cells[index]=phase_value(cells[index])
-        line="|".join(cells)
-    readiness.append(line)
+readiness=[line for _,_,line in phase_records(lines)]
 import os
 Path(os.environ["READINESS_SNAPSHOT"]).write_bytes("\n".join(readiness).encode())
 sys.stdout.buffer.write("\n".join(lines).encode())
@@ -3139,7 +3157,7 @@ def die(message):
 identity_re = re.compile(
     r"model-identity: requested_model: ([^|\s][^|]*) \| actual_model: ([^|\s][^|]*) \| "
     r"evidence: (self-report|host-event:[^|\s][^|]*) \| claims: (bound|IDENTITY_UNBOUND)")
-transport = [(row[-2],row[-4]) for row in record_rows(lines,"## Andon log",None)
+transport = [(row[-2],row[-4]) for row in andon_entries(lines)
              if len(row) in (7,8) and row[-5]=="transport-infrastructure"]
 def matching(rows, label):
     return [line for line in rows if re.match(r'^\s*'+label+r'\s*:',line,re.I)]
@@ -3423,7 +3441,7 @@ action('Next action')
 if any(protocol_claim(line) for line in lines):
     refuse("terminal or handoff claim cannot use the yield predicate")
 
-phase = phase_value(fields['Phase'])
+phase = required('Phase')
 try:
     numbered = phase_selector(phase)
 except ValueError as error:
@@ -3487,12 +3505,12 @@ elif status == 'INTERRUPTED':
     source = required('Stop source')
     point = required('Interruption point')
     log_id = required('Interruption log')
-    matching = [row for row in record_rows(lines,"## Andon log",None) if row and row[0]==log_id]
+    matching = [row for row in andon_entries(lines) if row[0]==log_id]
     def exact_phrase(value, text):
         return re.search(r'(?<![A-Za-z0-9_.:@+/-])' + re.escape(value)
                          + r'(?![A-Za-z0-9_.:@+/-])', text) is not None
     row = matching[0] if len(matching) == 1 else []
-    # Preserve both existing Andon shapes (with and without Occ).
+    # Only rows matching the selected header can reach this point.
     phase_index, text_index = (2, 4) if len(row) == 8 else (1, 3)
     try:
         interruption_number = phase_selector(phase_value(row[phase_index])) if len(row) in (7, 8) else None
