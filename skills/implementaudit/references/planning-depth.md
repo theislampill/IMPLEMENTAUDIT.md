@@ -224,15 +224,25 @@ script unknown and fail local admission like `sh -c`. Each shell family
 has its own command line. The options `-e`, `-u`, `-x`, `-eu`,
 `--noprofile` and `--norc`, spelled so, are read past only for a POSIX
 shell (`sh`, `bash`, `dash`, `zsh`, `ksh`), and `--noprofile` for `pwsh`;
-under PowerShell `-e` takes encoded code. These shells hand later words to
-the script as data. Windows PowerShell (`powershell`) joins all its
-operands into one command text. Its first operand must be a path with a
-directory; with a backslash it must end in `.ps1`, because such a word may
-name a module command; and each later word must be plain (letters, digits
-and `_ . / \ = : -`), because any other word may be code there. A row is read
-with POSIX quoting, so a word with backslashes is quoted. `cmd` reads
-standard input unless `/c` is given, so it is never a local script run.
-The `-File` and `/c` forms are not read and fail local admission.
+under PowerShell `-e` takes encoded code. A named script still requires independent review of its arguments and
+effects. Windows PowerShell (`powershell`) joins its operands into command
+text. For local classification use a relative path with a directory,
+beginning with an ASCII letter, underscore or a dot not followed by a
+digit. Write `./` before a numeric or `@`-leading directory to mark a path
+rather than an expression. A backslash path must end in `.ps1` ignoring
+case because an unqualified spelling may select a module command.
+Forward slashes permit ordinary extensions such as `.cmd` or no extension.
+File lookup is host-dependent. Absolute and parent paths, internal dot
+components and drive-relative executables do not establish a local script.
+Each later word must be nonempty and contain only ASCII letters, digits
+or `_ . / \ = : -`. These are permitted spellings, not a promise of
+argument fidelity. PowerShell can consume `--`, split `-x:1` or bind common
+parameters. A row uses POSIX quoting, so quote a word with backslashes.
+Do not paste that spelling into `cmd.exe` and assume equivalent quoting.
+Git Bash can also translate path arguments. `cmd` reads standard input
+unless `/c` is given. The local rule admits neither form, nor the
+PowerShell `-File` form. Check the actual host, selected file, arguments,
+effects and runtime authorization separately.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.

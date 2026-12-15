@@ -727,7 +727,10 @@ def capture_name(value):
 def capture_repository(root):
     # The selected run's repository, from the last run marker in its path.
     # A flat legacy root ends at the marker itself.
-    return (root.as_posix() + "/").rpartition("/.IMPLEMENTAUDIT/")[0]
+    for bank in (root, *root.parents):
+        if os.path.normcase(bank.name) == os.path.normcase(".IMPLEMENTAUDIT"):
+            return bank.parent.as_posix()
+    return ""
 
 def capture_location(name, root):
     # Logical anchor only. Containment, existence, link handling and
@@ -736,8 +739,12 @@ def capture_location(name, root):
     spelled = name.replace("\\", "/") if os.sep == "\\" else name
     repo = capture_repository(root)
     base = root
-    if (repo and not os.path.isabs(name) and re.search(r"(?:^|/)\.IMPLEMENTAUDIT/", spelled)
-            and not spelled.startswith(("<run-root>/", "evidence/", "./evidence/"))):
+    parts = spelled.split("/")
+    marker = os.path.normcase(".IMPLEMENTAUDIT")
+    if (repo and not os.path.isabs(name)
+            and any(os.path.normcase(part) == marker for part in parts[:-1])
+            and not name.startswith("<run-root>/")
+            and not os.path.normcase(spelled).startswith((os.path.normcase("evidence/"), os.path.normcase("./evidence/")))):
         base = Path(repo)
     target = os.path.join(base, local)
     return base, local, target, os.path.normcase(os.path.abspath(target))

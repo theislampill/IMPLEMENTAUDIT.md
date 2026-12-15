@@ -2952,18 +2952,47 @@ the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
 hard-linked phase file (including broken/file symlinks and live/broken NTFS junctions at `$run_root/phases`, at ROADMAP-named `phases/phase-N.md` before `.is_file()`, or at any entry under `phases/`, entered via `[ -d ] || [ -L ] || [ -e ] || [ -n "${WINDIR:-}" ]` and checked via `is_rep(phases_dir)` before ROADMAP checks) are refused at DONE, and ordinary `validate-phase.sh`
-symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A phase path with no `.IMPLEMENTAUDIT` run shape takes the parent of its nearest directory named exactly `phases` as the run root, so a directory named `phases` above a run whose own directory has that exact name does not widen capture containment beyond the root that DONE checks. The root is inferred from the path alone. A run kept below the canonical `phases` directory takes the canonical root, and a phase file below a directory named `phases` that is not its run's own takes that directory's parent, so each admits a capture beside the run that lies inside the outer root, another repository's tree included. Outside the canonical shape a `phases` directory nested below the run's own takes the inner one, so an absolute capture in the run's own evidence is refused there. A phase file with no ancestor named exactly `phases` takes its grandparent, and its directories are checked for a link only where the path holds a parent segment. The link walk runs from the phase file to the outermost ancestor named exactly `phases` and refuses a linked directory on that stretch, so a linked ancestor so named refuses an unaliased run. Open: where the file system ignores case, a linked `Phases` directory in a canonical run is admitted at phase time, because the walk compares the name exactly. A change
+checks phase links and file hard-link count before reading. After the alias walk,
+the closest bank with both STATE.md and ROADMAP.md beside it owns
+the logical capture root. The marker contents confer no authority.
+Without such a pair, the nearest `phases` directory supplies the draft
+root, even within another run's bank. Components use the host's `normcase` semantics, including
+`.IMPLEMENTAUDIT` and `runs`. Windows `Phases` therefore participates in
+the walk. The authority path additionally checks the phase, parent and
+run for reparse points. This closes the known V77 branch where a junction
+could produce an authority projection although DONE refused the bank.
+See tests/phase-validation.test.sh and tests/run-root-validation.test.sh.
+The projection still confers no runtime authority by itself.
+
+The link walk reaches the nearest canonical flat or named phase bank or,
+without one, the outermost matching ancestor. A linked ancestor named
+`phases` can therefore refuse an unaliased noncanonical run. With no bank
+the grandparent supplies the draft root, and directory components are
+checked for links when the supplied spelling contains a parent segment.
+For relative spellings that walk starts at the working directory. A loose
+file below a directory named `phases` can inherit an outer root even when
+no run is intended. DONE scans only under its supplied root's bank.
+A nested run and its enclosing run are different subjects.
+Supplying the outer root to DONE does not select the inner run. Use the selected run's
+own bank. These distinctions do not establish physical equivalence for
+secondary or micro readers. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures
 its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around
-a here-string or substitution does not change the role of a redirect; a
-`tee` whose own input is a here-string is no recorder. The role is decided
+a here-string or substitution does not change the role of a redirect; a `tee` in an opaque stage (a here-string, here-document or command
+substitution) supplies no recognized tee file. Empty stages are not
+executables. An invalid row may also fail earlier during token or field
+recognition. None of these structural decisions verifies shell execution. The role is decided
 stage by stage: a redirect with no word clears its own stage, and a line the
 shell would reject for such a redirect in another stage keeps the role of its
 well-formed stages, while an unclosed quote refuses the whole row. Process
 substitution is not read: `(` and `)` end a stage, so `>(` or `<(` after a
 recorder leaves that stage a redirect with no word, and the words inside are
-read as stages of their own. Open: DONE admits
+read as stages of their own. An apparent recorder inside those parentheses
+or after a closing parenthesis can therefore be selected even though the
+shell assigns a different role. This is a limitation of the historical
+declaration model, never evidence of a complete current recording.
+Open: DONE admits
 a lexical `..` or `.` alias inside the selected run that the disposition
 read set refuses; DONE existence does not require the `evidence/`
 directory unless an output line is expected.

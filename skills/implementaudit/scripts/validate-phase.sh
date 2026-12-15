@@ -700,7 +700,10 @@ def capture_name(value):
 def capture_repository(root):
     # The selected run's repository, from the last run marker in its path.
     # A flat legacy root ends at the marker itself.
-    return (root.as_posix() + "/").rpartition("/.IMPLEMENTAUDIT/")[0]
+    for bank in (root, *root.parents):
+        if os.path.normcase(bank.name) == os.path.normcase(".IMPLEMENTAUDIT"):
+            return bank.parent.as_posix()
+    return ""
 
 def capture_location(name, root):
     # Logical anchor only. Containment, existence, link handling and
@@ -709,8 +712,12 @@ def capture_location(name, root):
     spelled = name.replace("\\", "/") if os.sep == "\\" else name
     repo = capture_repository(root)
     base = root
-    if (repo and not os.path.isabs(name) and re.search(r"(?:^|/)\.IMPLEMENTAUDIT/", spelled)
-            and not spelled.startswith(("<run-root>/", "evidence/", "./evidence/"))):
+    parts = spelled.split("/")
+    marker = os.path.normcase(".IMPLEMENTAUDIT")
+    if (repo and not os.path.isabs(name)
+            and any(os.path.normcase(part) == marker for part in parts[:-1])
+            and not name.startswith("<run-root>/")
+            and not os.path.normcase(spelled).startswith((os.path.normcase("evidence/"), os.path.normcase("./evidence/")))):
         base = Path(repo)
     target = os.path.join(base, local)
     return base, local, target, os.path.normcase(os.path.abspath(target))
@@ -1036,7 +1043,9 @@ except ValueError: die('run root is outside supplied repository')
 if phase != run/'phases'/f'phase-{phase_no}.md': die('phase path does not equal the run-root phase path')
 for p in (phase, phase.parent, run):
  try:
-  if stat.S_ISLNK(os.lstat(p).st_mode): die(f'custody path is a symlink: {p}')
+  info = os.lstat(p)
+  if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_file_attributes', 0) & 0x400:
+   die(f'custody path is a symlink or reparse point: {p}')
  except OSError: die(f'custody path missing: {p}')
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
 raw=phase.read_bytes()
@@ -1201,22 +1210,39 @@ def _is_reparse(p):
         return False
 
 def _phase_run_root_and_anchor(abs_p):
-    parts = abs_p.parts
-    for idx in range(len(parts) - 1, -1, -1):
-        if parts[idx] == ".IMPLEMENTAUDIT":
-            if idx + 1 < len(parts) and parts[idx + 1] == "phases":
-                anchor = Path(*parts[: idx + 2])
-                return anchor.parent, anchor
-            if idx + 3 < len(parts) and parts[idx + 1] == "runs" and parts[idx + 3] == "phases":
-                anchor = Path(*parts[: idx + 4])
-                return anchor.parent, anchor
+    # Compare components with the same host semantics as the authority
+    # path. Keep the spelling for physical reads. A nearer phase bank can
+    # narrow the logical root but never shorten the outer alias walk.
+    banks = [p for p in abs_p.parents if os.path.normcase(p.name) == "phases"]
+    if not banks:
+        return abs_p.parent.parent, None
+    nearest = banks[0]
+    walk = banks[-1]
+    for bank in banks:
+        parent = bank.parent
+        if (os.path.normcase(parent.name) == os.path.normcase(".IMPLEMENTAUDIT")
+                or (os.path.normcase(parent.parent.name) == "runs" and
+                    os.path.normcase(parent.parent.parent.name) == os.path.normcase(".IMPLEMENTAUDIT"))):
+            walk = bank
             break
-    # No canonical shape. The nearest `phases` owns the run, so no directory
-    # above it widens containment. The link walk still runs to the outermost.
-    named = [p for p in abs_p.parents if p.name == "phases"]
-    if named:
-        return named[0].parent, named[-1]
-    return abs_p.parent.parent, None
+    return nearest.parent, walk
+
+def _run_after_walk(abs_p, fallback, walk):
+    # A directory named phases inside a selected run may itself be a
+    # plain grouping directory. Prefer the closest actual run boundary
+    # within the walk. Never adopt a sibling or read a marker's payload.
+    if walk is None:
+        return fallback
+    for bank in abs_p.parents:
+        if os.path.normcase(bank.name) != "phases":
+            continue
+        candidate = bank.parent
+        if (os.path.lexists(candidate / "STATE.md") and
+                os.path.lexists(candidate / "ROADMAP.md")):
+            return candidate
+        if bank == walk:
+            break
+    return fallback
 
 raw_arg = sys.argv[1]
 phase_path = Path(raw_arg)
@@ -1236,6 +1262,7 @@ if phases_anchor is not None:
         if cur == phases_anchor:
             break
         cur = cur.parent
+    run_root_anchor = _run_after_walk(abs_phase_path, run_root_anchor, phases_anchor)
     real_root = os.path.realpath(str(run_root_anchor))
     logical_phase = os.path.join(real_root, os.path.relpath(str(abs_phase_path), str(run_root_anchor)))
     if real_raw != os.path.normcase(logical_phase):
@@ -1419,6 +1446,10 @@ def check_commands():
         if stage.tool is None:
             return True
         tool = stage.tool
+        # A drive-relative executable has an implicit per-drive directory.
+        # It is neither a classified bare name nor a fixed directory path.
+        if re.match(r"^[a-z]:", tool):
+            return True
         words = list(reversed(stage.args))
         if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):
             # A named script inside the tree remains supported. Inline code,
@@ -1431,14 +1462,15 @@ def check_commands():
                 words.pop()
             moved = any(wrapper in _MOVES_DIRECTORY and _MOVES_DIRECTORY[wrapper].match(option)
                         for wrapper, option, _, _ in stage.options)
-            # Windows PowerShell joins all its operands into one command
-            # text. The first must be a path with a directory; with a
-            # backslash and no `.ps1` it may name a module command. A later
-            # word is data for the script only while it is a plain word;
-            # any other word may be code there. `cmd` reads standard input
-            # unless `/c` is given, and that form is not read.
+            # Windows PowerShell joins its operands into command text.
+            # Require an unambiguous command start, not a numeric expression
+            # or splat. Explicit ./ disambiguates a digit-leading directory.
+            # A backslash can name a module command. Later words have a
+            # bounded alphabet, not a guarantee of verbatim argv delivery.
+            # cmd without /c reads stdin and /c is outside this grammar.
             inline = tool == "cmd" or (tool == "powershell" and (
                 not words or "/" not in words[-1].replace("\\", "/")
+                or not re.match(r"(?:[A-Za-z_]|[.](?![0-9]))", words[-1])
                 or ("\\" in words[-1] and not words[-1].lower().endswith(".ps1"))
                 or not all(re.fullmatch(r"[A-Za-z0-9_./\\=:-]+", word) for word in words[:-1])))
             return (not words or unresolved(words[-1]) or moved or inline or
@@ -1483,7 +1515,7 @@ def check_commands():
     items = []
     covered = []
     tagged = []
-    root = _phase_run_root_and_anchor(Path(os.path.abspath(sys.argv[1])))[0]
+    root = run_root_anchor
     def contained(capture, item):
         # The same logical anchor that DONE uses. Physical checks stay there.
         outside = capture_foreign(capture, root) if usable(capture) else None

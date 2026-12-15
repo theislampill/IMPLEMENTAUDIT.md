@@ -569,16 +569,11 @@ done
 # R0024 phase-derived destructive authority. The authority projection is a
 # deterministic receipt from the validated phase, not caller-selected paths.
 # ------------------------------------------------------------------
+# The validated projection is repository-relative. Own its entire fixture
+# namespace under the per-run EXIT trap, including interrupted attempts.
+repo_root="$tmp/authority-repo"
 authority_run="$repo_root/.IMPLEMENTAUDIT/runs/authority-Ab3Kx9"
 authority_phase="$authority_run/phases/phase-2.md"
-# The alias controls build fixtures beside the run. One left by an earlier run in
-# this checkout would stand where a link is made, so they go before and after.
-remove_alias_fixtures() {
-  for name in outside-phase.md standalone-outside-link.md f4-symdir ext-phases-f4 ext-via-f01 unanch-f01 unanch-ext sib-o01 phases .IMPLEMENTAUDIT; do
-    rm -rf "$repo_root/.IMPLEMENTAUDIT/runs/$name"
-  done
-}
-remove_alias_fixtures
 mkdir -p "$(dirname "$authority_phase")"
 cp fixtures/phase-validation/valid-full-spec.md "$authority_phase"
 printf 'claim_id=0123456789abcdef0123456789abcdef\n' > "$authority_run/.claimed"
@@ -941,7 +936,7 @@ cases = [
      "- producer --label 'note - property: fake' > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0",
      True),
 ]
-validator = str(repo_root / 'skills/implementaudit/scripts/validate-phase.sh')
+validator = str(Path.cwd() / 'skills/implementaudit/scripts/validate-phase.sh')
 boundary = 'ambiguous command metadata boundary'
 quote = 'unresolved command quoting before evidence tags'
 external = 'reversible-local cannot authorize external mutation commands'
@@ -1292,6 +1287,21 @@ for cls in ('reversible-local','irreversible-external'):
                   # An option the wrapper table does not hold leaves the program unresolved.
                   'command -v cat', 'sudo -i cat', 'env -S cat'):
         rows.append((pre+stage, full, external if local else plain))
+    # A slash is also division. An explicit relative prefix makes an
+    # otherwise ambiguous numeric or splatted first component a path.
+    for stage in ('powershell 1/1', 'powershell .5/2', 'powershell 1+1/2',
+                  'powershell 1/1 -eq 1', 'powershell 1/1.ps1', 'powershell @x/y',
+                  'powershell scripts/build.ps1 ""', 'powershell scripts/./build.ps1',
+                  r"powershell 'scripts\build.cmd'",
+                  "powershell scripts/build.ps1 'prefix suffix'",
+                  "powershell scripts/build.ps1 release 'data;more'",
+                  'C:powershell.exe 1/1', 'C:cmd.exe /c echo', 'C:git status'):
+        rows.append((stage+out, full, external if local else ''))
+    for stage in ('powershell ./1/1.ps1', 'powershell ./.5/x.ps1', 'powershell ./@x/y',
+                  "powershell 'scripts\\Build.PS1'", 'powershell scripts/build.cmd',
+                  'powershell tools/run.bat release', 'powershell scripts/build.ps1 out/report_1.txt',
+                  'powershell scripts/build.ps1 -- -x', 'powershell scripts/build.ps1 -WhatIf'):
+        rows.append((stage+out, full, ''))
     for index,(cmd,tag,reason) in enumerate(rows):
         key = f'domain-{cls}-{index}'
         cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
@@ -1359,6 +1369,52 @@ for name, tpl, row, want_ok in cases:
                 failures.append(f"{name} [{mode}]: missing {reason!r}: {proc.stderr!r}")
         if not want_ok and mode == 'mutation-authority' and proc.stdout.strip():
             failures.append(f"{name} [mutation-authority]: emitted stdout on refusal")
+# Keep grants tied to a real phase bank even when directory names
+# compare case-insensitively. The layout is wholly inside the fixture.
+import sys
+if sys.platform == 'win32':
+    import _winapi
+    import os
+    bank = dest.parent
+    real = bank.with_name('held-bank')
+    dest.write_bytes(base_cov.encode())
+    bank.rename(real)
+    try:
+        _winapi.CreateJunction(str(real), str(bank))
+        try:
+            assert bank.lstat().st_file_attributes & 0x400
+            for spelling in ('phases','Phases'):
+                path = bank.parent/spelling/dest.name
+                for args,reason in (([str(path)],'aliased phase'),
+                                    (['--mutation-authority',str(path),'--phase','2','--step','1',
+                                      '--repo-root',str(repo_root),'--run-root',str(run_root)],
+                                     'mutation authority requires an ordinary valid phase')):
+                    check = subprocess.run(['bash',validator,*args],text=True,capture_output=True,timeout=20)
+                    assert check.returncode==1 and not check.stdout and reason in check.stderr,check
+        finally:
+            os.rmdir(bank)
+    finally:
+        real.rename(bank)
+for outer in (run_root, saved.parent/'.IMPLEMENTAUDIT'):
+    inner = outer/'phases/inner'
+    path = inner/'phases/phase-2.md'
+    path.parent.mkdir(parents=True)
+    for owner in (outer,inner):
+        for marker in ('STATE.md','ROADMAP.md'):
+            (owner/marker).touch(exist_ok=True)
+    for file,want in ((inner/'evidence/inside.log',0),(outer/'beside.log',1)):
+        name = file.as_posix()
+        row = '- check > '+name+' 2>&1 — property: structural; scope: app; coverage: full; capture: '+name+'; expected: exit 0'
+        path.write_bytes(base_cov.replace(old_row,row,1).encode())
+        check = subprocess.run(['bash',validator,str(path)],text=True,capture_output=True,timeout=20)
+        assert check.returncode==want and (not want or 'foreign' in check.stderr),check
+    for marker in ('STATE.md','ROADMAP.md'):
+        (inner/marker).unlink()
+    evidence = (outer/'evidence/outer.log').as_posix()
+    row = '- check > '+evidence+' 2>&1 — property: structural; scope: app; coverage: full; capture: '+evidence+'; expected: exit 0'
+    path.write_bytes(base_cov.replace(old_row,row,1).encode())
+    check = subprocess.run(['bash',validator,str(path)],text=True,capture_output=True,timeout=20)
+    assert check.returncode==0,check
 # The selected run is the same run however the phase path is spelled.
 dest.write_bytes(base_cov.replace(old_row, '- check > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0', 1).encode())
 alias = str(dest.parent / '..' / dest.parent.name / dest.name)
@@ -1389,6 +1445,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     sym_phase = None
     print('phase-validation.test: NOTE symlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
 if sym_phase is not None:
@@ -1417,6 +1475,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     symdir_link = None
     print('phase-validation.test: NOTE symlink-phases-directory control not run: this platform creates no link here', file=sys.stderr)
 if symdir_link is not None:
@@ -1434,6 +1494,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     hlink_phase = None
     print('phase-validation.test: NOTE hardlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
 if hlink_phase is not None:
@@ -1456,6 +1518,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     via_in_phases = via_in_run = None
     print('phase-validation.test: NOTE symlink-dotdot control not run: this platform creates no link here', file=sys.stderr)
 if via_in_phases is not None:
@@ -1475,6 +1539,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     shadow_link = None
     print('phase-validation.test: NOTE phases-shadow control not run: this platform creates no link here', file=sys.stderr)
 if shadow_link is not None:
@@ -1488,6 +1554,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     outside_link = None
     print('phase-validation.test: NOTE outside-link control not run: this platform creates no link here', file=sys.stderr)
 if outside_link is not None:
@@ -1520,6 +1588,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     unanch_via = None
     print('phase-validation.test: NOTE unanchored-via-dotdot control not run: this platform creates no link here', file=sys.stderr)
 if unanch_via is not None:
@@ -1570,6 +1640,8 @@ try:
 except FileExistsError:
     raise
 except OSError:
+    if sys.platform.startswith("linux"):
+        raise
     sib_link = None
     print('phase-validation.test: NOTE sibling-prefix control not run: this platform creates no link here', file=sys.stderr)
 if sib_link is not None:
@@ -1587,8 +1659,6 @@ else
   printf 'phase-validation.test: o441 command-metadata boundary checks failed\n' >&2
   fail=$((fail + 1))
 fi
-rm -rf "$authority_run"
-remove_alias_fixtures
 
 # Relations of the pure command-row grammar: field order, quoted extent,
 # superseded contracts, the closed display set, each added stage component,

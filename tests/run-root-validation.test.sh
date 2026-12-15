@@ -520,12 +520,14 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
     fi
     rm "$root/evidence/mandatory.log"; rmdir "$root/evidence"
     ln -s "$outside" "$root/evidence"
+    [ -L "$root/evidence" ] || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
       printf 'linked capture directory admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$root/evidence"; mkdir "$root/evidence"
     # A parent segment behind a link leaves the run while its spelling stays inside.
     mkdir "$outside/sub"; ln -s "$outside/sub" "$root/evidence/via"
+    [ -L "$root/evidence/via" ] || exit 1
     sed -i 's@evidence/mandatory.log@evidence/via/../mandatory.log@g' "$spec"
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
       printf 'parent segment behind a link admitted\n%s\n' "$output" >&2; exit 1
@@ -535,16 +537,19 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
     # A linked phase file, linked phases/ directory, or linked phases/ subdir is refused, not skipped.
     cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
     mv "$spec" "$outside/phase-1.md"; ln -s "$outside/phase-1.md" "$spec"
+    [ -L "$spec" ] || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'linked phase file admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$spec"; mv "$outside/phase-1.md" "$spec"
     mv "$root/phases" "$outside/phases"; ln -s "$outside/phases" "$root/phases"
+    [ -L "$root/phases" ] || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'linked phases directory admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$root/phases"; mv "$outside/phases" "$root/phases"
     mkdir "$outside/subphases"; ln -s "$outside/subphases" "$root/phases/sub"
+    [ -L "$root/phases/sub" ] || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'linked phases subdirectory admitted\n%s\n' "$output" >&2; exit 1
     fi
@@ -555,12 +560,14 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
   fi
   # A second name for the capture file is an alias as well.
   if ln "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null; then
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$outside/mandatory.log" "$root/evidence/mandatory.log"
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
       printf 'hard-linked capture admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$root/evidence/mandatory.log"
     cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
     ln "$spec" "$outside/phase-hardlink.md"
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$spec" "$outside/phase-hardlink.md"
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'hard-linked phase file admitted\n%s\n' "$output" >&2; exit 1
     fi
@@ -1683,7 +1690,8 @@ if bash "$helper" --claim-only "$claim_root" --repo-root "$alias_claim_repo" >/d
 fi
 mkdir -p "$tmp/claim-alias-target"
 if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null && [ -L "$tmp/claim-alias-component" ]; then
-  if bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" >/dev/null 2>&1; then
+  if output=$(bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" 2>&1) ||
+     [[ $output != *"lexical dot alias"* ]]; then
     printf 'run-root-validation.test: symlink-component dotdot alias must fail before normalisation\n' >&2; exit 1
   fi
 else
@@ -1697,7 +1705,8 @@ if bash "$helper" --claim-only "$copied_repo/copied-root" --repo-root "$copied_r
   printf 'run-root-validation.test: copied claim must fail strict custody\n' >&2; exit 1
 fi
 if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null && [ -L "$tmp/claim-only-link" ]; then
-  if bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" >/dev/null 2>&1; then
+  if output=$(bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" 2>&1) ||
+     [[ $output != *"custody path is symlink/reparse"* ]]; then
     printf 'run-root-validation.test: symlinked claim root must fail strict custody\n' >&2; exit 1
   fi
 else
@@ -1712,6 +1721,7 @@ fi
 import pathlib, shutil, subprocess, tempfile
 
 validator = "skills/implementaudit/scripts/validate-run-root.sh"
+import sys
 with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
     td = pathlib.Path(td)
     ext_file = td / "outside.txt"
@@ -1730,7 +1740,9 @@ with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
         link = run / "phases/sub"
         try:
             link.symlink_to(target)
-        except OSError:
+        except OSError as error:
+            if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+                raise
             print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
             continue
         p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
@@ -1744,7 +1756,9 @@ with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
         link = run / "phases"
         try:
             link.symlink_to(target)
-        except OSError:
+        except OSError as error:
+            if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+                raise
             print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
             continue
         p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
@@ -1764,7 +1778,9 @@ with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
     (r_bp1 / "phases/phase-1.md").unlink()
     try:
         (r_bp1 / "phases/phase-1.md").symlink_to(td / "no-such-phase.md")
-    except OSError:
+    except OSError as error:
+        if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+            raise
         print("NOTE V74 broken-phase-1 control skipped: symlinks unavailable")
     else:
         pb = subprocess.run(["bash", validator, str(r_bp1)], capture_output=True, text=True)
