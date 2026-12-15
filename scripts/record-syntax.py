@@ -56,15 +56,18 @@ def phase_header(cells):
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
-    return next(iter(cells), "")
+    token = next(iter(cells), "")
+    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
+        raise ValueError("unsupported phase identity")
+    return token
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
-        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
-        if match:
-            return match[1]
+        match = re.fullmatch(r"phase-(.+)\.md", components[1])
+        if match and match[1].isdigit():
+            return phase_number([match[1]])
     return None
 """
 

@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 184418
-_INITIALIZATION_VALIDATOR_SHA256 = '6040a7dd917c1b61767e458a0e48364cce7dac04221aac6c8a5667e42d13eb46'
+_INITIALIZATION_VALIDATOR_BYTES = 186474
+_INITIALIZATION_VALIDATOR_SHA256 = 'd086df894c9af7b514f06880210e7a410cc77fc350e0e948f3040c8dd9739c51'
 
 
 def _initialization_context(controller, run):
@@ -5960,15 +5960,18 @@ def phase_header(cells):
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
-    return next(iter(cells), "")
+    token = next(iter(cells), "")
+    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
+        raise ValueError("unsupported phase identity")
+    return token
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
-        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
-        if match:
-            return match[1]
+        match = re.fullmatch(r"phase-(.+)\.md", components[1])
+        if match and match[1].isdigit():
+            return phase_number([match[1]])
     return None
 
 
@@ -6049,7 +6052,10 @@ def _require_live_epoch(state, epoch, boundary, head, tree):
 def _phase_members(paths):
     members = {}
     for path in paths:
-        number = phase_member(path)
+        try:
+            number = phase_member(path)
+        except ValueError as error:
+            raise RotationError(str(error)) from error
         if number is not None:
             if number in members:
                 raise RotationError('ambiguous retained phase identity')

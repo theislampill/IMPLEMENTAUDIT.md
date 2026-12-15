@@ -2939,6 +2939,14 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
+Numeric phase identity is a positive ASCII decimal without leading zeroes.
+A numeric identifier outside that domain refuses before binding a phase
+population. Keep other tables separate. The retained capture mapper
+preserves the original suffix, verifies the directory role of each component
+before interpreting a parent segment and never leaves the copy. A typed
+file map cannot attest an otherwise empty directory. Unavailable traversal
+does not establish evidence. See run-root and continuity contrasts.
+
 Both supported ROADMAP layouts identify the phase by their first cell.
 `Phase | Objective` and `# | Phase` do not give a later issue column
 authority to redirect phase selection. The mutation reader also retains

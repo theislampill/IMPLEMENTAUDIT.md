@@ -65,15 +65,18 @@ def phase_header(cells):
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
-    return next(iter(cells), "")
+    token = next(iter(cells), "")
+    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
+        raise ValueError("unsupported phase identity")
+    return token
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
-        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
-        if match:
-            return match[1]
+        match = re.fullmatch(r"phase-(.+)\.md", components[1])
+        if match and match[1].isdigit():
+            return phase_number([match[1]])
     return None
 
 
@@ -2331,6 +2334,49 @@ if roadmap.is_file():
 if sys.argv[3]!="full" or not bank_present:sys.exit(0)
 captures=set()
 real_root=os.path.realpath(root)
+def retained_member(target):
+    # Logical containment has already been checked. Rebase the spelling,
+    # not just its normalized key. Never follow the original path or let a
+    # parent component lead out of the held tree, even transiently.
+    def parts(path):
+        value = os.fspath(path)
+        if os.altsep:
+            value = value.replace(os.altsep, os.sep)
+        drive, tail = os.path.splitdrive(value)
+        if not tail.startswith(os.sep):
+            raise ValueError("retained capture requires an absolute anchor")
+        return os.path.normcase(drive), tail.split(os.sep)
+    drive, raw = parts(target)
+    expected, prefix = parts(logical_root)
+    if drive != expected:
+        raise ValueError("retained capture drive differs")
+    cursor = 0
+    for name in prefix:
+        if not name:
+            continue
+        while cursor < len(raw) and raw[cursor] in ("", "."):
+            cursor += 1
+        if cursor == len(raw) or os.path.normcase(raw[cursor]) != os.path.normcase(name):
+            raise ValueError("retained capture traverses outside its held root")
+        cursor += 1
+    suffix = raw[cursor:]
+    if not suffix or suffix[-1] in ("", ".", ".."):
+        raise ValueError("retained capture spelling requires a directory")
+    held = root
+    for component in suffix[:-1]:
+        if component in ("", "."):
+            continue
+        if component == "..":
+            if held == root:
+                raise ValueError("retained capture traverses outside its held root")
+            held = held.parent
+        else:
+            held = held / component
+            if not held.is_relative_to(root) or is_rep(held) or not held.is_dir():
+                raise ValueError("retained capture requires a traversable directory")
+    # Keep the physical spelling through the final file and alias checks.
+    return str(root) + os.sep + os.sep.join(suffix)
+
 def walk_error(exc):
     raise ValueError("cannot enumerate phase bank: "+str(exc)) from exc
 found_phases=set()
@@ -2344,6 +2390,7 @@ for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False,onerror=walk_e
         name=os.path.normcase(fn)
         if name.startswith("phase-") and name.endswith(".md"):
             entry=pdir/fn
+            if name[6:-3].isdigit():phase_number([name[6:-3]])
             if entry in found_phases:raise ValueError("ambiguous phase identity")
             found_phases.add(entry)
 if not required.issubset(found_phases):
@@ -2363,8 +2410,7 @@ for phase in sorted(found_phases):
             if sys.argv[5]:
                 # Only the logical membership check sees the original root.
                 # Never follow the original target to acquire snapshot data.
-                member=Path(os.path.abspath(target)).relative_to(logical_root)
-                target=str(root/member)
+                target=retained_member(target)
             # Logical containment is decided above. The declared spelling must
             # also resolve to that place: a link at the file, on the way to it
             # or behind a parent segment would read elsewhere.

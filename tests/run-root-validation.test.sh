@@ -422,6 +422,35 @@ case "$(uname -s)" in
     ;;
 esac
 
+# The retained copy must preserve every required directory, not only
+# the normalized final member. No bytes may be borrowed from the original.
+(
+  copy="$tmp/retained-shape"
+  origin="$tmp/logical/.IMPLEMENTAUDIT/runs/example"
+  cp -R "$tmp/good" "$copy"
+  mkdir -p "$copy/evidence/real" "$origin/evidence"
+  printf 'measured\n' > "$copy/evidence/line.log"
+  printf 'stale\n' > "$origin/evidence/line.log"
+  for name in evidence/line.log evidence/real/../line.log "$origin/evidence/line.log" .IMPLEMENTAUDIT/runs/example/evidence/line.log; do
+    write_capture_phase "$copy/phases/phase-1.md" done "$name"
+    bash "$helper" --retained-run "$origin" "$copy"
+  done
+  for name in evidence/line.log/ evidence/line.log/. evidence/absent/../line.log evidence/line.log/../line.log; do
+    write_capture_phase "$copy/phases/phase-1.md" done "$name"
+    rc=0
+    output=$(bash "$helper" --retained-run "$origin" "$copy" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'retained capture'* ]] || { echo "$output" >&2; exit 1; }
+  done
+  write_capture_phase "$copy/phases/phase-1.md" done evidence/line.log
+  sed -i 's/expected: exit 0$/expected: output line measured/' "$copy/phases/phase-1.md"
+  bash "$helper" --retained-run "$origin" "$copy"
+  printf 'measured\n' > "$origin/evidence/line.log"
+  printf 'stale\n' > "$copy/evidence/line.log"
+  rc=0
+  output=$(bash "$helper" --retained-run "$origin" "$copy" 2>&1) || rc=$?
+  [[ $rc == 1 && $output == *'lacks its expected output line'* ]]
+)
+
 # Evidence subdirectories do not redirect lookup to repository metadata.
 (
   root="$tmp/local-path"

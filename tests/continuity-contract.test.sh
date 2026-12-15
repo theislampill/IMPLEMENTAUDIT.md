@@ -289,13 +289,23 @@ initialize_controller_fixture() {
 # never repaired and retried. Record the full reference set on each side.
 for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
     decorated-first decorated-last decorated-fenced only-decoration unresolved \
-    road-indent punctuated-action bracketed-action own-capture sibling-capture absolute-capture trailing-issue; do
+    road-indent punctuated-action bracketed-action own-capture sibling-capture absolute-capture trailing-issue extra-2 extra-02 extra-0 extra-01; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [[ $variant == *-capture ]]; then
+  if [[ $variant == extra-* ]]; then
+    n=${variant#extra-}
+    sed -i "/^| 1 | Receive/a | $n | Additional open phase | none | open |" "$init_repo/$rel/ROADMAP.md"
+    grep -Fq "| $n | Additional open phase" "$init_repo/$rel/ROADMAP.md" || fail "phase fixture"
+    if [[ $n == 2 ]]; then
+      sed 's/Phase 1/Phase 2/g' "$init_repo/$rel/phases/phase-1.md" > "$init_repo/$rel/phases/phase-2.md"
+    else
+      printf 'invalid phase\n' > "$init_repo/$rel/phases/phase-$n.md"
+      reason='unsupported phase identity'
+    fi
+  elif [[ $variant == *-capture ]]; then
     "${py_cmd[@]}" - "$init_repo" "$rel" "$variant" <<'PY'
 from pathlib import Path
 import sys
@@ -370,7 +380,7 @@ PY
   rc=0
   result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
   after="$(git -C "$init_repo" show-ref)"
-  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent || $variant == trailing-issue || $variant == own-capture || $variant == absolute-capture ]]; then
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent || $variant == trailing-issue || $variant == own-capture || $variant == absolute-capture || $variant == extra-2 ]]; then
     [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
   else
     [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
