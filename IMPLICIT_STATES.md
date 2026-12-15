@@ -1462,6 +1462,18 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+Use scripts/record-syntax.py for both operands of phase selection.
+Whitespace and surrounding backticks in record values do not rename
+physical files or change occurrence IDs. An unsupported numeric selector
+cannot establish a different phase. Interruption evidence must agree on
+numbered membership. An IN_PHASE record in full validation needs a live
+matching specification, including in a retained view. A failed phase read
+cannot supply synthetic empty content for secondary diagnostics. Numeric
+CLI arguments select indices independently of the retained spelling rules.
+See tests/nonterminal-yield-cases.py and tests/run-root-validation.test.sh
+for direct, composed and readiness controls. Physical custody, authorization
+and actual execution remain separate checks.
+
 The controller must resolve one live action after label and value
 normalization. Decoration cannot hide a competing field or supply an
 action. New legacy receipts must agree with the selected action before

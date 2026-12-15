@@ -1290,6 +1290,11 @@ def main():
                 ("\u0662", "", "unsupported phase identity"),
                 ("1", "\nPhase: 02\n", "unsupported phase identity"),
                 ("1", "\nPhase: 2\n", "phase identity differs"),
+                ("1", "\nPhase:\u00a02\n", "phase identity differs"),
+                ("1", "\nphase : \x602\x60\n", "phase identity differs"),
+                ("1", "\n# Phase\u200302\n", "unsupported phase identity"),
+                ("\u00a01\u2003", "\nPhase:\u00a01\n", ""),
+                ("1", "\n~~~\nPhase:\u00a02\n~~~\n", ""),
                 ("1", "\n~~~\nPhase: 02\n~~~\n", ""))):
             for legacy in (True,False):
                 rec = log.replace("| 1 | i17 |", "| 1 |") if legacy else log
@@ -1308,7 +1313,7 @@ def main():
                     elif mode[0] == "--turn-disposition":
                         assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
                     assert inventory(selected) == before
-        print("PASS numeric selector and live heading contrasts (36 observations)")
+        print("PASS numeric selector and live heading contrasts (56 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)

@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 187701
-_INITIALIZATION_VALIDATOR_SHA256 = '4b4d0a2ed6f78c37a8436b47c8ea669ebc0d3f92ddd410248441022d6678f12b'
+_INITIALIZATION_VALIDATOR_BYTES = 190067
+_INITIALIZATION_VALIDATOR_SHA256 = 'ddbcc1dffc5e3cf853d359222f987e796549213234ba6fd7858e8de6a5c696cc'
 
 
 def _initialization_context(controller, run):
@@ -5957,6 +5957,11 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_value(value):
+    # Record padding is not part of a phase number. Never apply this
+    # interpretation to a physical filename, Status or occurrence ID.
+    return re.sub(r"^[\s\x60]+|[\s\x60]+$", "", value)
+
 def phase_selector(token):
     # Classify the whole selector before filtering for numbered work.
     # Non-numeric prephase names are not mandatory file references.
@@ -5969,7 +5974,7 @@ def phase_selector(token):
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
-    token = next(iter(cells), "")
+    token = phase_value(next(iter(cells), ""))
     phase_selector(token)
     return token
 
@@ -5978,10 +5983,13 @@ def phase_identity(lines, number, required=True):
     # headings and labels must agree even when one valid label is present.
     seen = False
     for line in lines:
-        match = re.match(r"^[ \t]*(?:Phase:[ \t]*|# Phase[ \t]+)(\S+)", line)
+        match = re.match(r"^\s*(?:Phase\s*:\s*|#\s+Phase\s+)(.*)$", line, re.I)
         if not match:
             continue
-        token = match[1].strip("\x60")
+        label = phase_value(match[1])
+        if not label:
+            continue
+        token = phase_value(label.split(None, 1)[0])
         value = phase_selector(token)
         if value is not None:
             if value != number:

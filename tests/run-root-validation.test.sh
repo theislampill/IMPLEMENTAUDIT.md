@@ -252,6 +252,19 @@ if output="$(bash "$helper" "$legacy_duplicate_root" 2>&1)" ||
   printf 'run-root-validation.test: unique legacy rows must preserve the unresolved current phase\n%s\n' "$output" >&2
   exit 1
 fi
+# The occurrence and Current phase are separate operands. Decoration
+# must neither clear a current failure nor block an unrelated phase.
+scope_root="$tmp/n07-scope"
+cp -R "$legacy_duplicate_root" "$scope_root"
+sed -i 's/^| Phase | 1 |/| Phase | `2` |/' "$scope_root/STATE.md"
+bash "$helper" "$scope_root"
+sed -i 's/^| 1 | 1 | failed-criterion |/| 1 | `2` | failed-criterion |/' "$scope_root/STATE.md"
+if output="$(bash "$helper" "$scope_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: quoted current failure must still block\n%s\n' "$output" >&2
+  exit 1
+fi
+
 for row_id in 0 01 foreign; do
   invalid_row_root="$tmp/n07-invalid-andon-id-$row_id"
   cp -R "$legacy_identity_root" "$invalid_row_root"

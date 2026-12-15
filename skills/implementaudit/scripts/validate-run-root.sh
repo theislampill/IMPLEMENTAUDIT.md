@@ -62,6 +62,11 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_value(value):
+    # Record padding is not part of a phase number. Never apply this
+    # interpretation to a physical filename, Status or occurrence ID.
+    return re.sub(r"^[\s\x60]+|[\s\x60]+$", "", value)
+
 def phase_selector(token):
     # Classify the whole selector before filtering for numbered work.
     # Non-numeric prephase names are not mandatory file references.
@@ -74,7 +79,7 @@ def phase_selector(token):
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
-    token = next(iter(cells), "")
+    token = phase_value(next(iter(cells), ""))
     phase_selector(token)
     return token
 
@@ -83,10 +88,13 @@ def phase_identity(lines, number, required=True):
     # headings and labels must agree even when one valid label is present.
     seen = False
     for line in lines:
-        match = re.match(r"^[ \t]*(?:Phase:[ \t]*|# Phase[ \t]+)(\S+)", line)
+        match = re.match(r"^\s*(?:Phase\s*:\s*|#\s+Phase\s+)(.*)$", line, re.I)
         if not match:
             continue
-        token = match[1].strip("\x60")
+        label = phase_value(match[1])
+        if not label:
+            continue
+        token = phase_value(label.split(None, 1)[0])
         value = phase_selector(token)
         if value is not None:
             if value != number:
@@ -1629,7 +1637,7 @@ try:
                         label=re.sub(r"^\[[xX]\]\s*","",item).strip()+":"
                         if item.startswith("[ ]") or verdict.lower()!="pass" or not criterion(label[:-1]) or not detail.startswith(label) or not filled(detail[len(label):].strip()):
                             refuse("phase has unverified required criterion")
-            cursor=current.get("Phase","")
+            cursor=phase_value(current.get("Phase",""))
             last=max(numbers,key=int)
             if cursor not in numbers and (cursor!=str(int(last)+1) or numbers[last]=="deferred" or (root/"phases"/("phase-"+cursor+".md")).exists()):
                 refuse("undeclared current phase")
@@ -2326,11 +2334,20 @@ check_done_phase_captures() {
   { phase_parser; cat <<'PY'
 root,roadmap=map(Path,sys.argv[1:3])
 root=Path(os.path.abspath(root))
+active_number = None
 if sys.argv[3]=="full" and Path(sys.argv[6]).is_file():
+    current = {}
     for cells in record_rows(Path(sys.argv[6]).read_text(encoding="utf-8").splitlines()):
-        if len(cells)==2 and cells[0]=="Phase":
-            try:phase_selector(cells[1])
-            except ValueError as exc:raise ValueError("undeclared current phase: "+str(exc)) from exc
+        if len(cells)==2 and cells[0] in ("Phase", "Status"):
+            current[cells[0]] = cells[1]
+    try:
+        selected_number = phase_selector(phase_value(current.get("Phase","")))
+    except ValueError as exc:
+        raise ValueError("undeclared current phase: "+str(exc)) from exc
+    if current.get("Status") == "IN_PHASE":
+        if not selected_number:
+            raise ValueError("active phase must identify its specification")
+        active_number = selected_number
 logical_root=Path(sys.argv[5]) if sys.argv[5] else root
 if not logical_root.is_absolute() or ".." in logical_root.parts:
     raise ValueError("invalid retained run identity")
@@ -2359,6 +2376,13 @@ if roadmap.is_file():
             if not pfile.is_file():raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
         if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
         fallback[n]=family(row.get("Status","").lower())
+if active_number:
+    active_path = phases_dir / ("phase-"+active_number+".md")
+    if is_rep(active_path):
+        raise ValueError("unsupported external read dependency: aliased phase")
+    if not active_path.is_file():
+        raise ValueError("active phase specification is missing")
+    required.add(active_path)
 if sys.argv[3]!="full" or not bank_present:sys.exit(0)
 captures=set()
 real_root=os.path.realpath(root)
@@ -2432,7 +2456,7 @@ for phase in sorted(found_phases):
     if phase.lstat().st_nlink!=1:raise ValueError("unsupported external read dependency: aliased phase")
     text="\n".join(live_lines(phase.read_text(encoding="utf-8")))
     selected=phase_selector(phase.stem[6:])
-    if selected and not phase_identity(text.splitlines(), selected, required=False):
+    if selected and not phase_identity(text.splitlines(), selected, required=bool(active_number and phase==active_path)):
         raise ValueError("phase identity differs")
     state=family(phase_status(text)) or fallback.get(phase.stem[6:])
     if state!="done":continue
@@ -2721,8 +2745,10 @@ try:
                 path=record_root/rel
                 if str(path.absolute()) not in records:read(path,textual=False)
         for cells in record_rows(lines):
-            if len(cells)==2 and cells[0]=='Phase' and phase_selector(cells[1]):
-                read(root/'phases'/('phase-'+cells[1]+'.md'))
+            if len(cells)==2 and cells[0]=='Phase':
+                selected=phase_selector(phase_value(cells[1]))
+                if selected:
+                    read(root/'phases'/('phase-'+selected+'.md'))
         if (root/'.claimed').is_file():
             siblings=sorted(str(p) for p in root.parent.iterdir()
                             if not p.name.startswith('.') and p.is_dir() and p!=root)
@@ -2823,9 +2849,33 @@ fi
 live_state="$validation_snapshots/live"
 if [ -f "$state" ]; then
     { live_record_syntax; cat <<'PY'
-sys.stdout.buffer.write("\n".join(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8"))).encode())
+lines=list(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8")))
+# Normalize only the two operands of the phase applicability test.
+# The structural owner still checks exact status, table shape, class,
+# occurrence and resolution. Other consumers retain the original lines.
+readiness=[]
+section=""
+index=None
+for line in lines:
+    if re.match(r"^##[ \t]",line):
+        section=line[3:].strip().casefold()
+        index=None
+    elif line.lstrip().startswith("|"):
+        cells=line.split("|")
+        if section=="current phase" and len(cells)==4 and cells[1].strip(" \t\x60")=="Phase":
+            cells[2]=phase_value(cells[2])
+        elif section=="andon log" and len(cells)>3:
+            if cells[1].strip()=="#":
+                index=3 if cells[2].strip().casefold()=="occ" else 2
+            elif index and cells[1].strip().isdigit():
+                cells[index]=phase_value(cells[index])
+        line="|".join(cells)
+    readiness.append(line)
+import os
+Path(os.environ["READINESS_SNAPSHOT"]).write_bytes("\n".join(readiness).encode())
+sys.stdout.buffer.write("\n".join(lines).encode())
 PY
-    } | "${python_cmd[@]}" -B - "$state" > "$live_state" || exit 1
+    } | READINESS_SNAPSHOT="$validation_snapshots/readiness" "${python_cmd[@]}" -B - "$state" > "$live_state" || exit 1
 fi
 root_done=no
 state_flags=""
@@ -2934,12 +2984,12 @@ if [ -f "$state" ]; then
         for (key in unresolved) {
           phase = occurrence_phase[key]
           if (!unresolved[key]) continue
-          if (ready_phase ~ /^[1-9][0-9]*$/ && phase ~ /^[1-9][0-9]*$/ && phase != ready_phase) continue
+          if (ready_phase ~ /^[1-9][0-9]*$/ && phase ~ /^[1-9][0-9]*$/ && ("p" phase) != ("p" ready_phase)) continue
           print "current Andon occurrence prevents dispatch from READY_TO_DISPATCH"
           break
         }
     }
-  ' "$live_state")"; then
+  ' "$validation_snapshots/readiness")"; then
     err "could not read STATE.md Current phase and Andon records"
   elif [ "$readiness_error" = UNDISPATCHED ]; then
     state_flags=UNDISPATCHED
@@ -3373,7 +3423,7 @@ action('Next action')
 if any(protocol_claim(line) for line in lines):
     refuse("terminal or handoff claim cannot use the yield predicate")
 
-phase = fields['Phase']
+phase = phase_value(fields['Phase'])
 try:
     numbered = phase_selector(phase)
 except ValueError as error:
@@ -3444,9 +3494,13 @@ elif status == 'INTERRUPTED':
     row = matching[0] if len(matching) == 1 else []
     # Preserve both existing Andon shapes (with and without Occ).
     phase_index, text_index = (2, 4) if len(row) == 8 else (1, 3)
+    try:
+        interruption_number = phase_selector(phase_value(row[phase_index])) if len(row) in (7, 8) else None
+    except ValueError as error:
+        refuse(str(error))
     if (len(row) not in {7, 8} or not exact_phrase(source, row[text_index])
             or not exact_phrase(point, row[text_index])
-            or (numbered and row[phase_index] != phase)):
+            or interruption_number != numbered):
         refuse("owner stop/interruption point lacks its exact durable log row")
 else:
     required('Pending decision')
