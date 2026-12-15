@@ -1282,6 +1282,33 @@ def main():
                             + background_read_set_controls(parent) + successor_review_controls(parent)
                             + owner_timeout_controls(parent) + windows_containment_controls(parent)
                             + interlock_containment_controls(parent))
+        # Hold the specification and the log fixed while varying only the
+        # selector. Cover the direct reader and its disposition consumer.
+        for index, (selector, edit, reason) in enumerate((
+                ("1", "", ""), ("\x601\x60", "", ""), ("0", "", "unsupported phase identity"),
+                ("01", "", "unsupported phase identity"), ("\x6002\x60", "", "unsupported phase identity"),
+                ("\u0662", "", "unsupported phase identity"),
+                ("1", "\nPhase: 02\n", "unsupported phase identity"),
+                ("1", "\nPhase: 2\n", "phase identity differs"),
+                ("1", "\n~~~\nPhase: 02\n~~~\n", ""))):
+            for legacy in (True,False):
+                rec = log.replace("| 1 | i17 |", "| 1 |") if legacy else log
+                selected = write_case(parent / f"identity-{index}-{legacy}",
+                                      interruption | {"Phase": selector}, legacy_andon=legacy, suffix=rec)
+                phase_path = selected/'phases/phase-1.md'
+                if edit:
+                    phase_path.write_text(phase_path.read_text()+edit)
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (index,mode,result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), (index,mode,result)
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS numeric selector and live heading contrasts (36 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)

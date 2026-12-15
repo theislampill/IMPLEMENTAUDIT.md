@@ -2939,6 +2939,17 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
+Selected STATE, interrupted-yield read sets and final predicates must
+distinguish unsupported numeric phase identities from genuine textual
+prephase states before deciding whether to require a specification or
+match an interruption row. Numbered activation and typed observation
+require a corresponding live `# Phase N` or `Phase: N`. An additional
+conflicting numeric identity cannot be masked by one matching heading.
+Fenced examples remain inert. Structural DONE also checks an explicit
+numeric identity when present, preserving minimal historical records
+without a heading. See tests/nonterminal-yield-cases.py and
+tests/continuity-contract.test.sh.
+
 Numeric phase identity is a positive ASCII decimal without leading zeroes.
 A numeric identifier outside that domain refuses before binding a phase
 population. Keep other tables separate. The retained capture mapper

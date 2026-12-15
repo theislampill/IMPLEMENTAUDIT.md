@@ -62,21 +62,45 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_selector(token):
+    # Classify the whole selector before filtering for numbered work.
+    # Non-numeric prephase names are not mandatory file references.
+    if re.fullmatch(r"[1-9][0-9]*", token):
+        return token
+    if token.isnumeric() or re.fullmatch(r"[+-]?\d+(?:\.\d+)?", token):
+        raise ValueError("unsupported phase identity")
+    return None
+
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
     token = next(iter(cells), "")
-    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
-        raise ValueError("unsupported phase identity")
+    phase_selector(token)
     return token
+
+def phase_identity(lines, number, required=True):
+    # Consume only live lines selected by this physical reader. Numeric
+    # headings and labels must agree even when one valid label is present.
+    seen = False
+    for line in lines:
+        match = re.match(r"^[ \t]*(?:Phase:[ \t]*|# Phase[ \t]+)(\S+)", line)
+        if not match:
+            continue
+        token = match[1].strip("\x60")
+        value = phase_selector(token)
+        if value is not None:
+            if value != number:
+                return False
+            seen = True
+    return seen or not required
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
         match = re.fullmatch(r"phase-(.+)\.md", components[1])
-        if match and match[1].isdigit():
-            return phase_number([match[1]])
+        if match:
+            return phase_selector(match[1])
     return None
 
 
@@ -1456,8 +1480,7 @@ try:
         def checked_phase(number):
             phase=contained('phases/phase-'+number+'.md')
             phase_text=live_phase(phase)
-            ids=re.findall(r"(?m)^(?:Phase:[ \t]*|# Phase[ \t]+)(\d+)(?=\s|$)",phase_text)
-            if set(ids)!={number}:refuse("phase identity differs")
+            if not phase_identity(phase_text.splitlines(),number):refuse("phase identity differs")
             if budget_field(live_fields(phase_text.splitlines()),refuse) not in (None,'none'):
                 refuse('unsupported active rehearsal dependency')
             run(['bash',str(owner/'validate-phase.sh'),str(phase),'--observe'])
@@ -2303,6 +2326,11 @@ check_done_phase_captures() {
   { phase_parser; cat <<'PY'
 root,roadmap=map(Path,sys.argv[1:3])
 root=Path(os.path.abspath(root))
+if sys.argv[3]=="full" and Path(sys.argv[6]).is_file():
+    for cells in record_rows(Path(sys.argv[6]).read_text(encoding="utf-8").splitlines()):
+        if len(cells)==2 and cells[0]=="Phase":
+            try:phase_selector(cells[1])
+            except ValueError as exc:raise ValueError("undeclared current phase: "+str(exc)) from exc
 logical_root=Path(sys.argv[5]) if sys.argv[5] else root
 if not logical_root.is_absolute() or ".." in logical_root.parts:
     raise ValueError("invalid retained run identity")
@@ -2390,7 +2418,7 @@ for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False,onerror=walk_e
         name=os.path.normcase(fn)
         if name.startswith("phase-") and name.endswith(".md"):
             entry=pdir/fn
-            if name[6:-3].isdigit():phase_number([name[6:-3]])
+            phase_selector(name[6:-3])
             if entry in found_phases:raise ValueError("ambiguous phase identity")
             found_phases.add(entry)
 if not required.issubset(found_phases):
@@ -2403,6 +2431,9 @@ for phase in sorted(found_phases):
     if not phase.is_file():raise ValueError("observed phase is not a regular file")
     if phase.lstat().st_nlink!=1:raise ValueError("unsupported external read dependency: aliased phase")
     text="\n".join(live_lines(phase.read_text(encoding="utf-8")))
+    selected=phase_selector(phase.stem[6:])
+    if selected and not phase_identity(text.splitlines(), selected, required=False):
+        raise ValueError("phase identity differs")
     state=family(phase_status(text)) or fallback.get(phase.stem[6:])
     if state!="done":continue
     for capture,target,literal in phase_captures(text,logical_root,captures):
@@ -2424,7 +2455,7 @@ for phase in sorted(found_phases):
                 if "\0" in value:raise ValueError("invalid phase evidence")
                 sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" "$retained_identity" > "$validation_snapshots/captures" ||
+  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" "$retained_identity" "$live_state" > "$validation_snapshots/captures" ||
     { err "invalid phase evidence"; return; }
   while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
         IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
@@ -2690,7 +2721,7 @@ try:
                 path=record_root/rel
                 if str(path.absolute()) not in records:read(path,textual=False)
         for cells in record_rows(lines):
-            if len(cells)==2 and cells[0]=='Phase' and re.fullmatch(r'[1-9][0-9]*',cells[1]):
+            if len(cells)==2 and cells[0]=='Phase' and phase_selector(cells[1]):
                 read(root/'phases'/('phase-'+cells[1]+'.md'))
         if (root/'.claimed').is_file():
             siblings=sorted(str(p) for p in root.parent.iterdir()
@@ -3343,15 +3374,20 @@ if any(protocol_claim(line) for line in lines):
     refuse("terminal or handoff claim cannot use the yield predicate")
 
 phase = fields['Phase']
-if re.fullmatch(r'[1-9][0-9]*', phase):
+try:
+    numbered = phase_selector(phase)
+except ValueError as error:
+    refuse(str(error))
+if numbered:
     phase_path = root / 'phases' / ('phase-' + phase + '.md')
     if not phase_path.parent.is_dir() or phase_path.parent.is_symlink():
         refuse("current phase directory is absent or aliased")
     phase_lines = read_regular(phase_path)
-    phase_ids = {match.group(1) for line in phase_lines
-                 if (match := re.match(r'^(?:Phase:\s*|# Phase\s+)([1-9][0-9]*)(?:\s|$)', line))}
-    if phase_ids != {phase}:
-        refuse("current phase specification identity differs")
+    try:
+        if not phase_identity(phase_lines, numbered):
+            refuse("current phase specification identity differs")
+    except ValueError as error:
+        refuse(str(error))
 elif status == 'IN_PHASE':
     refuse("active phase must identify its specification")
 
@@ -3378,7 +3414,7 @@ elif status == 'PAUSED':
             if 'IMPLEMENTAUDIT_PAUSE' in lines:
                 refuse("out-of-phase user pause cannot fabricate an in-phase pause record")
         else:
-            if not re.fullmatch(r'[1-9][0-9]*', phase):
+            if not numbered:
                 refuse("in-progress user pause requires a numbered phase")
             if lines.count('IMPLEMENTAUDIT_PAUSE') != 1:
                 refuse("user interruption requires its existing pause record")
@@ -3410,7 +3446,7 @@ elif status == 'INTERRUPTED':
     phase_index, text_index = (2, 4) if len(row) == 8 else (1, 3)
     if (len(row) not in {7, 8} or not exact_phrase(source, row[text_index])
             or not exact_phrase(point, row[text_index])
-            or (re.fullmatch(r'[1-9][0-9]*', phase) and row[phase_index] != phase)):
+            or (numbered and row[phase_index] != phase)):
         refuse("owner stop/interruption point lacks its exact durable log row")
 else:
     required('Pending decision')

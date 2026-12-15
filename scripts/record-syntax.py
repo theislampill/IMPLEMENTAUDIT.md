@@ -53,21 +53,45 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_selector(token):
+    # Classify the whole selector before filtering for numbered work.
+    # Non-numeric prephase names are not mandatory file references.
+    if re.fullmatch(r"[1-9][0-9]*", token):
+        return token
+    if token.isnumeric() or re.fullmatch(r"[+-]?\d+(?:\.\d+)?", token):
+        raise ValueError("unsupported phase identity")
+    return None
+
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
     token = next(iter(cells), "")
-    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
-        raise ValueError("unsupported phase identity")
+    phase_selector(token)
     return token
+
+def phase_identity(lines, number, required=True):
+    # Consume only live lines selected by this physical reader. Numeric
+    # headings and labels must agree even when one valid label is present.
+    seen = False
+    for line in lines:
+        match = re.match(r"^[ \t]*(?:Phase:[ \t]*|# Phase[ \t]+)(\S+)", line)
+        if not match:
+            continue
+        token = match[1].strip("\x60")
+        value = phase_selector(token)
+        if value is not None:
+            if value != number:
+                return False
+            seen = True
+    return seen or not required
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
         match = re.fullmatch(r"phase-(.+)\.md", components[1])
-        if match and match[1].isdigit():
-            return phase_number([match[1]])
+        if match:
+            return phase_selector(match[1])
     return None
 """
 

@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+LIVE_PHASE_PROFILE = 'dg18-live-phase-v1'
 PHYSICAL_MEMBER_PROFILE = 'dg18-physical-member-v1'
 RETAINED_IDENTITY_PROFILE = 'dg18-retained-identity-v1'
 BANK_DISCOVERY_PROFILE = 'dg18-bank-discovery-v1'
@@ -1982,7 +1983,7 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_MEMBER81_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG18_LIVE82_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
                              dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
@@ -2105,6 +2106,12 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(hashlib.sha256(historical_v80.Q.LOADED_COMPILER).hexdigest(),
                              "1b063297e298094fcea26971462aa903234e0b3661eada535563d11e57380e49")
             self.assertNotEqual(historical_v80.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v81 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_MEMBER81_SOURCE_REVISION).load()
+            self.assertEqual(historical_v81.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(hashlib.sha256(historical_v81.Q.LOADED_COMPILER).hexdigest(),
+                             "3d78f9f2310c87ab53a28661849324e640e7aac0b416bfbaee8194af92563c14")
+            self.assertNotEqual(historical_v81.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v73 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_APOSTROPHE_SOURCE_REVISION).load()
             self.assertEqual(historical_v73.B.SPEC["programs"], selected.B.SPEC["programs"])
@@ -2162,7 +2169,7 @@ class CompositeSourceCases(unittest.TestCase):
                 with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
                     with self.assertRaises(ValueError) as refusal:
                         live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
-                            source_revision=live_loader.R5_DG18_MEMBER81_SOURCE_REVISION)
+                            source_revision=live_loader.R5_DG18_LIVE82_SOURCE_REVISION)
                     self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
@@ -3021,7 +3028,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            LIVE_PHASE_PROFILE, PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -3133,6 +3140,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        live_phase = retained_profiles.pop(LIVE_PHASE_PROFILE)
+        self.assertIn(live_phase, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(live_phase))
         physical_member = retained_profiles.pop(PHYSICAL_MEMBER_PROFILE)
         self.assertIn(physical_member, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(physical_member))
@@ -3377,7 +3387,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[PHYSICAL_MEMBER_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[LIVE_PHASE_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -4280,7 +4290,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "d086df894c9af7b514f06880210e7a410cc77fc350e0e948f3040c8dd9739c51"
+        expected = "4b4d0a2ed6f78c37a8436b47c8ea669ebc0d3f92ddd410248441022d6678f12b"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},

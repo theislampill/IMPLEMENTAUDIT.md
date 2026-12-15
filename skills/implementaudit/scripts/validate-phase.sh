@@ -53,21 +53,45 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_selector(token):
+    # Classify the whole selector before filtering for numbered work.
+    # Non-numeric prephase names are not mandatory file references.
+    if re.fullmatch(r"[1-9][0-9]*", token):
+        return token
+    if token.isnumeric() or re.fullmatch(r"[+-]?\d+(?:\.\d+)?", token):
+        raise ValueError("unsupported phase identity")
+    return None
+
 def phase_number(cells):
     # Both supported header shapes put the identity first. A later #
     # column is ordinary metadata, never a second identity selector.
     token = next(iter(cells), "")
-    if token.isdigit() and not re.fullmatch(r"[1-9][0-9]*", token):
-        raise ValueError("unsupported phase identity")
+    phase_selector(token)
     return token
+
+def phase_identity(lines, number, required=True):
+    # Consume only live lines selected by this physical reader. Numeric
+    # headings and labels must agree even when one valid label is present.
+    seen = False
+    for line in lines:
+        match = re.match(r"^[ \t]*(?:Phase:[ \t]*|# Phase[ \t]+)(\S+)", line)
+        if not match:
+            continue
+        token = match[1].strip("\x60")
+        value = phase_selector(token)
+        if value is not None:
+            if value != number:
+                return False
+            seen = True
+    return seen or not required
 
 def phase_member(relative):
     # Preserve the actual spelling for reads and digest binding.
     components = [os.path.normcase(part) for part in relative.split("/")]
     if len(components) == 2 and components[0] == "phases":
         match = re.fullmatch(r"phase-(.+)\.md", components[1])
-        if match and match[1].isdigit():
-            return phase_number([match[1]])
+        if match:
+            return phase_selector(match[1])
     return None
 
 
@@ -1075,6 +1099,9 @@ def one(name,source=text):
  return rows[0].partition(':')[2].strip()
 pm=re.match(r'([1-9][0-9]*)(?=\s|$)',one('Phase'))
 if not pm or int(pm[1])!=phase_no:die('Phase header does not equal requested phase')
+try:
+ if not phase_identity(text.splitlines(),str(phase_no)):die('phase identity differs')
+except ValueError as error:die(str(error))
 if one('Run root')!=run_rel: die('Run root field does not equal supplied run root')
 baseline=one('Baseline ref'); owner=one('Owner/source')
 try: claim=(run/'.claimed').read_text(encoding='utf-8').splitlines()
@@ -1831,6 +1858,13 @@ for check in (check_units, check_commands, check_steps):
     except SystemExit as exc:
         if exc.code:
             failed = True
+if not failed and sys.argv[2]:
+    try:
+        selected = phase_member(abs_phase_path.relative_to(abs_phase_path.parent.parent).as_posix())
+        if not selected or not phase_identity(lines, selected):
+            die("retained phase identity differs")
+    except ValueError as error:
+        die(str(error))
 budget = budget_field(live_fields(lines), die)
 # Export the decision with this observation. Do not rediscover its trigger
 # through a second, narrower shell expression or read the file again here.
