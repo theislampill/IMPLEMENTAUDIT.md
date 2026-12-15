@@ -55,6 +55,25 @@ def live_lines(text, boundaries=False):
         yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
 
 
+def andon_cells(line):
+    # A decision row must have two complete borders. Keep every interior
+    # column, including empty cells. Data never selects its own layout.
+    row = line.strip()
+    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+        return None
+    return [cell.strip() for cell in row[1:-1].split("|")]
+
+def andon_header(cells):
+    if not cells or cells[0]!="#":
+        return None
+    names=tuple(cell.lower() for cell in cells)
+    modern=("#","occ","phase","class","abnormality")
+    tail=("countermeasure","rerun evidence","outcome")
+    if names in (modern, modern+tail, ("#",)+modern[2:]+tail):
+        return names
+    return None
+
+
 def record_cells(line, padding=" \t\x60"):
     return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
 
@@ -1085,14 +1104,15 @@ def phase_records(lines):
     width=None
     for line in lines:
         if line.startswith(("## ", "##\t")):
-            section=line[3:].strip().casefold()
+            section=line[3:].strip(" \t").lower()
             width=None
         elif section in ("","current phase","andon log") and line.lstrip().startswith("|"):
             line=line.lstrip()
             cells=line.split("|")
             if section=="andon log" and len(cells)>2:
                 if cells[1].strip()=="#":
-                    width=8 if cells[2].strip().casefold()=="occ" else 7
+                    layout=andon_header(andon_cells(line))
+                    width=len(layout) if layout and len(layout) in (7,8) else None
                 elif width and cells[1].strip().isdigit():
                     phase_column=3 if width==8 else 2
                     if len(cells)>phase_column:
@@ -1114,8 +1134,8 @@ def andon_entries(lines):
     for section,width,line in phase_records(lines):
         if section!="andon log" or not line.startswith("|"):
             continue
-        cells=record_cells(line,None)
-        if cells and cells[0].isdigit() and width and len(cells)==width and not line.rsplit("|",1)[1].strip():
+        cells=andon_cells(line)
+        if cells and cells[0].isdigit() and width and len(cells)==width:
             yield cells
 
 PY
@@ -1411,6 +1431,11 @@ def needed(mapping,key):
     return value
 
 def current_andon_rows(state):
+    for section,width,line in phase_records(state.splitlines()):
+        if section=="andon log" and line.startswith("|"):
+            cells=andon_cells(line)
+            if not cells or (cells[0].isdigit() and len(cells)!=width):
+                refuse("malformed Andon record row")
     state="\n".join(line for _,_,line in phase_records(state.splitlines()))
     sections=[body for title,_,body in
               (part.partition('\n') for part in re.split(r'(?m)^##[ \t]+',state)[1:])
@@ -2175,8 +2200,14 @@ fi
 
 check_recurrence_decision() {
   local ledger="$1" findings
-  findings="$(awk -F'|' '
+  # UTF-8 horizontal space characters, independent of the host Awk locale.
+  # Preserve the Python-free direct ledger path and physical line numbers.
+  findings="$(LC_ALL=C awk -F'|' '
     function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
+    function unindent(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      return v
+    }
     function owner_source(v) {
       if (v !~ /owner\/source[ \t]*=/) return ""
       sub(/^.*owner\/source[ \t]*=[ \t]*/, "", v)
@@ -2187,7 +2218,7 @@ check_recurrence_decision() {
     }
     {
       sub(/\r$/, "")
-      mark=trim($0)
+      mark=trim(unindent($0))
       if (fence!="") {
         if (index(mark,fence)==1 && mark~/^(````*|~~~~*)$/) fence=""
         next
@@ -2205,10 +2236,10 @@ check_recurrence_decision() {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
     mark~/^##[ \t]/ {in_andon=tolower(trim(substr(mark,4)))=="andon log";new_format=0;next}
-    in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
+    in_andon && tolower(mark) ~ /^\|[ \t]*#[ \t]*\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
-    in_andon && new_format && /^[ \t]*\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
+    in_andon && new_format && mark~/^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
       occ=trim($3); cls=trim($5)
       if (occ == "" || cls == "") next
       key=cls SUBSEP occ
@@ -2729,7 +2760,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='20b09f908dac79d57ca685db206b0f8f93973cf580f556bad0f6b36e914e092d':
+            if records[str(path.absolute())][1]!='a24b4c83640f8a52c931bc5463841852f8897b8d6f35073e2afae4f11fd15a4c':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -2959,6 +2990,7 @@ if [ -f "$state" ]; then
       }
       if (row_id !~ /^[0-9]+$/) next
       if (andon_headers != 1) bad_table = 1
+      if (NF != (with_occurrence ? 10 : 9) || trim($NF) != "") malformed_andon=1
       phase = trim($(with_occurrence ? 4 : 3))
       occurrence = trim($3)
       class = trim($5)
@@ -2966,7 +2998,7 @@ if [ -f "$state" ]; then
       if (with_occurrence && class != "" && class !~ /^[A-Za-z-]+$/) bad_class = bad_class " " row_id
       key = with_occurrence ? "occ" SUBSEP occurrence SUBSEP phase SUBSEP class : "legacy" SUBSEP row_id
       occurrence_phase[key] = phase
-      unresolved[key] = trim($(with_occurrence ? 9 : 8)) != "resolved" || NF != (with_occurrence ? 10 : 9)
+      unresolved[key] = trim($(with_occurrence ? 9 : 8)) != "resolved"
     }
     END {
       if (andon_sections == 1 && andon_headers == 1 && duplicate_andon_header != "") {
@@ -2983,6 +3015,10 @@ if [ -f "$state" ]; then
       }
       if (missing_occ != "") print "STATE.md Andon log rows missing an Occ occurrence id:" missing_occ
       if (bad_class != "") print "STATE.md Andon log rows with a non-single-token Class:" bad_class
+      if (malformed_andon) {
+        print "malformed Andon record row: expected exact durable log row"
+        exit
+      }
       if (mode != "full" || missing_occ != "" || bad_class != "") exit
       status = fields["current","Status"]
       ready_phase = fields["current","Phase"]

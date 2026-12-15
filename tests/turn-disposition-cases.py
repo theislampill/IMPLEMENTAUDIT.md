@@ -446,6 +446,11 @@ def main():
                  contains='Andon handoff lacks exact blocked log/evidence', expected_exit=1)
             case(f'r37-bank-mixed-resolution-{ordinal}', 'TERMINAL_CLOSURE', True,
                  lambda r,p: mixed_phase_history(r,p,handoff=False,ordinal=ordinal))
+        def malformed_resolution(root, record):
+            mixed_phase_history(root, record, handoff=False, ordinal=2)
+            replace(root/'STATE.md', '| resolved |\n', '| resolved | open (rerun pending)\n')
+        case('r37-bank-incomplete-resolution', 'TERMINAL_CLOSURE', False, malformed_resolution,
+             contains='malformed Andon record row', expected_exit=1)
         case('full-state-template-positive', 'TERMINAL_CLOSURE', True, full_state)
         case('full-state-pending-continuity', 'TERMINAL_CLOSURE', False,
             lambda r,p: (full_state(r,p),replace(r/'STATE.md','## CONTINUITY_DECISION\n\nStatus: none','## CONTINUITY_DECISION\n\nStatus: pending')) and None)

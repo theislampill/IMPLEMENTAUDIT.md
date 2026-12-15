@@ -5,6 +5,11 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Direct ledger, micro and full validation count live horizontally indented
+occurrences, including Unicode spaces. Keep fences and physical decision
+order. Only an anchored header establishes the occurrence columns.
+See check_recurrence_decision and tests/run-root-validation.test.sh.
+
 The lesson owner counts indented live records and binds the decision
 to the reason within that record. An unrelated earlier reason cannot
 resolve a blank decision. See tests/lesson-lift-contract.test.sh.
@@ -1461,6 +1466,14 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Check Andon data width and final border before phase exemption, transport
+binding, supersession or handoff. A row containing Occ and Class as ordinary
+data cannot assign columns to its successors. Preserve the compact review
+table and both full layouts. The preamble and section readers use the same
+ASCII heading padding. See scripts/record-syntax.py, the repository cold
+review checker, validate-run-root.sh and the canonical layout twins in
+tests/nonterminal-yield-cases.py. No physical evidence is shared.
 
 Interpret the phase operand before testing presence, binding initialization
 or grouping the latest occurrence for readiness, handoff and closure. The

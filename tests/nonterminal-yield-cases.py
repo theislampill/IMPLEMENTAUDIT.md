@@ -209,6 +209,7 @@ def successor_review_controls(parent, *, selected=None):
         ('dropped-finding', 1, 'replacement packet did not carry'),
         ('unaltered-deterministic', 1, 'materially unaltered packet'),
         ('foreign-occurrence', 1, 'predecessor_occurrence must resolve'),
+        ('data-is-not-header', 1, 'predecessor_occurrence must resolve'),
         ('invalid-finding', 1, 'exact finding-record'),
     ]
     for name, code, reason in stable:
@@ -222,7 +223,11 @@ def successor_review_controls(parent, *, selected=None):
             previous = hashlib.sha256(current.read_bytes()).hexdigest(); current.write_bytes(prior.read_bytes())
             record.write_text(record.read_text().replace(previous, hashlib.sha256(current.read_bytes()).hexdigest()).replace('packet_alteration: scope-narrowed+evidence-by-reference', 'packet_alteration: none'))
             if name == 'transient-unchanged': record.write_text(record.read_text().replace('content-deterministic', 'transient'))
-        elif name == 'foreign-occurrence':
+        elif name in ('foreign-occurrence','data-is-not-header'):
+            if name == 'data-is-not-header':
+                state = root/'STATE.md'
+                state.write_text(state.read_text().replace('Hold affected review | checkpoint C1', 'Occ | Class') +
+                                 '\n| 2 | o3 | 1 | regression | separate failure | o2 | transport-infrastructure | resolved |\n')
             record.write_text(record.read_text().replace('predecessor_occurrence: o1', 'predecessor_occurrence: o2'))
         elif name == 'invalid-finding':
             path = root/'review-inputs/findings.md'; path.write_text(path.read_text().replace('status: provisional', 'status: resolved'))
@@ -1333,6 +1338,33 @@ def main():
                     assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
                 assert inventory(selected) == before
         print("PASS phase presence and Andon layout contrasts (10 observations)")
+        # Keep the inherited parser controls above. These governing twins
+        # bind a canonical class, separator and data row to each header.
+        for legacy in (True, False):
+            for number, suffix, reason in (("1", "", ""), ("2", "", "exact durable log row"),
+                                           ("1", " extra", "malformed Andon record row")):
+                event = log.replace("i17 | 1 | input-contract", f"o17 | {number} | failed-criterion")
+                if legacy:
+                    event = event.replace("| o17 |", "|")
+                selected = write_case(parent / f"layout-{legacy}-{number}-{bool(suffix)}", interruption,
+                                      legacy_andon=legacy, suffix=event.rstrip()+suffix+"\n")
+                if legacy:
+                    state = selected/'STATE.md'
+                    state.write_text(state.read_text().replace("|"+"---|"*8, "|"+"---|"*7))
+                width = 7 if legacy else 8
+                lines = (selected/'STATE.md').read_text().splitlines()[-3:]
+                assert all(line.count("|") == width+1 for line in lines) and "failed-criterion" in lines[-1]
+                before = inventory(selected)
+                for mode in (["--nonterminal-yield"], ["--turn-disposition","NONTERMINAL_YIELD"]):
+                    result = subprocess.run(["bash", str(HELPER), *mode, str(selected)], text=True,
+                                            capture_output=True, timeout=30)
+                    assert result.returncode == int(bool(reason)), (legacy, number, mode, result)
+                    if reason:
+                        assert reason in result.stderr and not result.stdout.strip(), result
+                    elif mode[0] == "--turn-disposition":
+                        assert json.loads(result.stdout)["record_disposition"] == "NONTERMINAL_YIELD"
+                    assert inventory(selected) == before
+        print("PASS canonical Andon layout twins (12 observations)")
         for index, (name, want, changes, kwargs, suffix) in enumerate(cases):
             root = write_case(parent / str(index), changes, suffix=suffix, **kwargs)
             before = inventory(root)

@@ -106,6 +106,25 @@ def iter_declarations(lines, blocks=None, boundaries=False):
 def live_lines(text, boundaries=False):
     for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
         yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def andon_cells(line):
+    # A decision row must have two complete borders. Keep every interior
+    # column, including empty cells. Data never selects its own layout.
+    row = line.strip()
+    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+        return None
+    return [cell.strip() for cell in row[1:-1].split("|")]
+
+def andon_header(cells):
+    if not cells or cells[0]!="#":
+        return None
+    names=tuple(cell.lower() for cell in cells)
+    modern=("#","occ","phase","class","abnormality")
+    tail=("countermeasure","rerun evidence","outcome")
+    if names in (modern, modern+tail, ("#",)+modern[2:]+tail):
+        return names
+    return None
 # END generated record syntax
 
 def contract_lines(source):
@@ -185,27 +204,29 @@ if andon_source.is_file() and not andon_source.is_symlink():
             if re.match(r"^[ \t]*##[ \t]", line):
                 break
             section.append(line.lstrip())
-    for index, line in enumerate(section):
+    header = None
+    for line in section:
         if not line.startswith("|"):
             continue
-        header = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if "Occ" not in header or "Class" not in header:
+        cells = andon_cells(line)
+        if not cells:
+            die("Andon row does not match its Occ/Class header")
+        if all(re.fullmatch(r":?-+:?", cell) for cell in cells):
             continue
-        occ_index = header.index("Occ")
-        class_index = header.index("Class")
-        for row_line in section[index + 1:]:
-            if not row_line.startswith("|"):
-                continue
-            cells = [cell.strip() for cell in row_line.strip().strip("|").split("|")]
-            if not cells or all(re.fullmatch(r":?-+:?", cell) for cell in cells):
-                continue
-            if max(occ_index, class_index) >= len(cells):
-                die("Andon row does not match its Occ/Class header")
-            occurrence = cells[occ_index]
-            klass = cells[class_index]
-            if not re.fullmatch(r"o[1-9][0-9]*", occurrence):
-                continue
-            andon_occurrences.setdefault(occurrence, set()).add(klass)
+        if cells[0] == "#":
+            if header is not None:
+                die("ambiguous Andon table header")
+            header = andon_header(cells)
+            if header is None:
+                die("unsupported Andon table header")
+            continue
+        if header is None or len(cells) != len(header) or not re.fullmatch(r"[1-9][0-9]*", cells[0]):
+            die("Andon row does not match its Occ/Class header")
+        if "occ" in header:
+            occurrence = cells[header.index("occ")]
+            klass = cells[header.index("class")]
+            if re.fullmatch(r"o[1-9][0-9]*", occurrence):
+                andon_occurrences.setdefault(occurrence, set()).add(klass)
 
 
 def packet_contract(scope_path):

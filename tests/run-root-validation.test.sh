@@ -1208,6 +1208,11 @@ if output=$(bash "$helper" --ledger "$tmp/indented.md" 2>&1) || [[ $output != *"
   echo "indented occurrence was lost" >&2
   exit 1
 fi
+sed $'s/^| 3 /\xc2\xa0| 3 /' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/unicode-row.md"
+if output=$(bash "$helper" --ledger "$tmp/unicode-row.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "Unicode-indented occurrence was lost" >&2
+  exit 1
+fi
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \

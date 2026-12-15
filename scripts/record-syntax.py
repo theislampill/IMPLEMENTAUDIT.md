@@ -9,12 +9,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/implementaudit/scripts"
 TARGETS = {
-    SKILL / "validate-run-root.sh": ("declarations", "tables", "actions", "phase_fields", "command_rows", "claims"),
+    SKILL / "validate-run-root.sh": ("declarations", "andon", "tables", "actions", "phase_fields", "command_rows", "claims"),
     SKILL / "claim-run-rotation.py": ("declarations", "tables", "actions"),
     SKILL / "validate-phase.sh": ("declarations", "tables", "phase_fields", "command_rows"),
     SKILL / "check-closure-surface.sh": ("declarations",),
     SKILL / "check-authorization-binding.sh": ("declarations", "phase_fields"),
-    ROOT / "scripts/check-cold-review-contract.sh": ("declarations",),
+    ROOT / "scripts/check-cold-review-contract.sh": ("declarations", "andon"),
     ROOT / "scripts/check-marker-order.sh": ("declarations", "claims"),
 }
 
@@ -43,6 +43,26 @@ def iter_declarations(lines, blocks=None, boundaries=False):
 def live_lines(text, boundaries=False):
     for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
         yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+"""
+
+andon = r"""
+def andon_cells(line):
+    # A decision row must have two complete borders. Keep every interior
+    # column, including empty cells. Data never selects its own layout.
+    row = line.strip()
+    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+        return None
+    return [cell.strip() for cell in row[1:-1].split("|")]
+
+def andon_header(cells):
+    if not cells or cells[0]!="#":
+        return None
+    names=tuple(cell.lower() for cell in cells)
+    modern=("#","occ","phase","class","abnormality")
+    tail=("countermeasure","rerun evidence","outcome")
+    if names in (modern, modern+tail, ("#",)+modern[2:]+tail):
+        return names
+    return None
 """
 
 tables = r"""
