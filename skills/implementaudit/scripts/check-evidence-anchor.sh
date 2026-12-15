@@ -188,6 +188,8 @@ if (len(parts) != 6 or parts[0:2] != (".IMPLEMENTAUDIT", "runs")
     fail("launch intent is outside the governed run topology")
 run = repo.joinpath(*parts[:3])
 chain = parts[4]
+if chain.startswith(".") or re.search(r"@[a-f0-9]{40}\Z",chain):
+    fail("reserved background chain ID")
 cursor = repo
 for part in parts:
     cursor /= part
@@ -558,6 +560,7 @@ PY
     fi
     printf '%s' "$tree" | grep -qE '^[0-9a-f]{40}$' \
       || fail "--tree must be a full 40-hex SHA"
+    case "$artifact" in -*) artifact="./$artifact" ;; esac
     [ -f "$artifact" ] || fail "artifact not found: $artifact"
     # Every anchor-shaped token must be EXACTLY 40 hex — the same format
     # rule --row enforces. Without this, `Anchor: <sha><extra-hex>` was
@@ -883,6 +886,54 @@ if not sha_re.fullmatch(now):
     fail("--now must be a full 40-hex SHA")
 
 planned_paths = planned_path_population()
+
+def retired(folder):
+    def regular(path):
+        return not path.is_symlink() and path.is_file() and path.stat().st_nlink==1
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if folder.is_symlink() or not all(map(regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    for line in status.read_text(encoding="utf-8").splitlines():
+        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
+        if token:
+            if terminal:return False
+            if token[1]!="running":terminal=token[1]
+        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
+        if code:exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    # Use the window reader's physical boundaries. Each entry must carry
+    # its own closed state and endpoint. No receipt or verdict is inferred.
+    windows=[]
+    inside=False
+    for line in intent.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("verification_window:"):
+            if line!="verification_window:" or inside or windows:return False
+            inside=True
+            continue
+        if inside and line and not line[0].isspace():
+            if not windows:return False
+            inside=False
+        if not inside:continue
+        if re.match(r"^\s*-\s*surfaces:",line):
+            windows.append({})
+        elif line.lstrip().startswith("-"):return False
+        field=re.match(r"^\s*(state|closed_at):\s*(.*?)\s*$",line)
+        if field:
+            if not windows or field[1] in windows[-1]:return False
+            windows[-1][field[1]]=field[2].strip("'\x60\"")
+    return (not inside or bool(windows)) and all(
+        w.get("state")=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+
+folder=intent_path.absolute().parent
+if folder.parent.name=="background":
+    if folder.name.startswith("."):
+        if not retired(folder):fail("live dot-prefixed background chain")
+        print("check-evidence-anchor: retired background data; no verification credit")
+        raise SystemExit(0)
+    if re.search(r"@[a-f0-9]{40}\Z",folder.name):fail("reserved background chain ID")
 
 text = intent_path.read_text(encoding="utf-8")
 windows = []

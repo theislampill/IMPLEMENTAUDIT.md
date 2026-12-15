@@ -49,6 +49,21 @@ can change repair history. Normalize lexical dot components without
 inferring filesystem equivalence. See tests/lesson-lift-contract.test.sh,
 tests/run-root-validation.test.sh and tests/turn-disposition-cases.py.
 
+The lesson owner rejects non-ASCII horizontal spacing inside a selected
+record before classifying its fields. It preserves literal targets. The
+portable reader also checks standalone live destination lines, including
+one immediately after a completed reason. A mechanical destination is an
+external dependency, never a local success. A direct active exercise needs
+a literal invocation followed by exit=N, exit N or exit: N for positive
+decimal N without leading zeros. A terminal --expected-exit=K option
+requires the exit=N form. See check-lesson-lift.sh and the lesson controls.
+
+Closure binding selection uses the same live lines as mutation-return,
+deferral-resolution and resolved-history receiving. A byte scan can only
+exclude impossible keys. If selection needs structured interpretation,
+a failed or missing result withholds closure. See check-closure-surface.sh
+and tests/closure-surface-contract.test.sh.
+
 The generated live-record filter in scripts/record-syntax.py normalizes
 horizontal indentation for table rows and fences only. A Unicode-prefixed
 heading is ordinary text. Incomplete repairs cannot replace the previous
@@ -1527,8 +1542,16 @@ A compact full anchor has the same attribution rule as a spaced anchor.
 Prefer an exact observed ID. Chain-relative artifacts preserve their
 leading ID even without a background prefix. See poll-budget controls.
 
-Resolve an exact observed chain ID first. Separate whole-cell code
-presentation and the evidence anchor before path interpretation.
+Resolve an exact observed chain ID after normalizing relative spelling
+and before removing an evidence anchor. At first admission refuse a
+leading dot or an @ suffix of exactly 40 lowercase hexadecimal digits.
+An uppercase or mixed-case ID remains literal when present. Otherwise
+an anchor may qualify its base. Dot-prefixed data with a launch intent
+must not escape membership checks while live. Retirement requires a
+completion marker, consistent recorded exit and terminal state, and
+closed windows with complete endpoints. Retirement grants no verification
+credit. See check-evidence-anchor.sh, validate-run-root.sh and the
+verification-window and nonterminal-yield controls.
 Unresolved explicit syntax, parent and rooted aliases cannot be bare
 evidence. See anchored poll-budget checks in tests/run-root-validation.test.sh.
 This does not verify a commit or grant permission to act.

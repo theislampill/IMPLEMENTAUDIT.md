@@ -73,8 +73,6 @@ live_record() {
         }
         print ""
       } else {
-        if(policy=="lesson")
-          gsub(/\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", raw)
         print raw
       }
     }
@@ -90,31 +88,13 @@ live_record() {
 }
 # END generated live-record filter
 content="$(live_record "$file" lesson)" || fail "lesson input read failed"
-flat="${content//$'\n'/ }"
-mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
-
-# 1. Forbidden closure claim: prevention is future evidence. Worded
-# variants count too — "the recurrence has been prevented" and "prevents
-# recurrence" are the same claim in disguise (Fable review of PR #29);
-# intent forms ("meant/intended to prevent", "without preventing") are
-# not claims and stay legal.
-if mentions 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
-  fail "closure claims recurrence prevented — prevention is future evidence, not a closure-time claim"
-fi
-
-# One canonical record: two Lesson-lift records in one closure are
-# competing records, which the contract forbids (Fable review of PR #29).
-# The qualifying scan ignores `No-lift:` disposition lines: the one-off
-# disposition describing itself ("no recurrence expected") must not
-# trigger the ceremony the disposition exists to avoid (Fable review of
-# PR #29).
-if grep -Eqi '^[[:space:]]*no-lift:.*\b(easy|cheap|trivial) to redo by hand' <<<"$content"; then
-  fail "no-lift reason is insufficient — record a substantive reason"
-fi
-
 # Determine field ownership once. A field after a wrapped semicolon
 # belongs to this record only if it uses the same recognized vocabulary.
-policy="$(awk -v portable="$portable" '
+# Keep recorded values and target names literal. A separate structural
+# view preserves existing checks on surrounding prose. Pass complete UTF-8
+# alternatives without changing the caller's character classes.
+horizontal=$'\302\240|\341\232\200|\342\200\200|\342\200\201|\342\200\202|\342\200\203|\342\200\204|\342\200\205|\342\200\206|\342\200\207|\342\200\210|\342\200\211|\342\200\212|\342\200\257|\342\201\237|\343\200\200'
+policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
   function trim(s) {gsub(/^[ \t]+|[ \t]+$/,"",s);return s}
   function label(s, key) {
     s=tolower(trim(s))
@@ -127,6 +107,15 @@ policy="$(awk -v portable="$portable" '
   function reject(msg) {print "ERROR " msg;exit}
   # The exercise is a recorded literal invocation, never a shell program.
   # Keep argument text distinct from a separate final observed exit.
+  function route(text) {
+    text=tolower(trim(text))
+    gsub(/[ \t]+/," ",text)
+    sub(/\.$/,"",text)
+    return text=="no-lift" ? "no lift" : text
+  }
+  function external(text) {
+    return text~/^(checker|deterministic[ -]test|checker or deterministic test|checker-or-deterministic-test)$/
+  }
   function invocation(text, word, quote, endquote, count, token) {
     while(length(text)) {
       quote=substr(text,1,1)
@@ -146,6 +135,7 @@ policy="$(awk -v portable="$portable" '
       if(!count && (word!~/^[a-z0-9_.\/\\][a-z0-9_.\/\\:+ -]*$/ || word!~/[a-z0-9]/))return 0
       # Interpret results and placeholders on whole dequoted words too.
       # An option such as --expected-exit=0 is still argument data.
+      if(word~/^--expected-exit([=: \t]|$)/)return 0
       token=trim(word)
       if(!count && (token!=word || (word~/[ \t]/ && word!~/[\/\\]/) ||
          (word~/:/ && word!~/^[a-z]:[\/\\][^:]+$/)))return 0
@@ -157,26 +147,44 @@ policy="$(awk -v portable="$portable" '
     return count>0
   }
   {
+    # A structural view discovers even a disguised header. Never use
+    # substituted bytes for the selected record or its physical target.
+    view=$0
+    unusual=gsub(horizontal, " ", view)
     raw=trim($0)
-    line=tolower(raw)
-    if(line!~/^no-lift:/) scan=scan " " raw
+    line=tolower(trim(view))
+    if(line!~/^no-lift:/) scan=scan " " trim(view)
     if(line~/^lesson-lift:/) {
       n++; active=1; sub(/^[^:]*:/,"",raw)
-    } else if(line~/^(#|$|no-lift:|audit_|implementaudit_)/ ||
-              (previous~/;$/ && !label(raw))) active=0
-    if(active) {record=record " " raw; previous=trim(raw)}
+    } else if(line~/^(#|$|no-lift:|audit_|implementaudit_|[-*+][ \t]+destination[ \t]*:)/ ||
+              (previous!="" && previous!~/;$/ && line~/^destination[ \t]*:/) ||
+              (previous~/;$/ && !label(view))) active=0
+    if(active) {
+      if(unusual) invalid_space=1
+      record=record " " raw; previous=trim(raw)
+    } else if(sub(/^([-*+][ \t]+)?destination[ \t]*:/,"",line) && external(route(line))) fragment=1
   }
   END {
+    if(invalid_space) reject("non-ASCII horizontal whitespace in Lesson-lift record")
+    if(!n && portable=="yes" && fragment) {print "FRAGMENT";exit}
     if(n>1) reject("found " n " Lesson-lift records — one qualifying lesson produces exactly ONE canonical record")
     if(!n) {
       if(tolower(scan)~/qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request/)
         reject("qualifying lesson closed without a Lesson-lift routing record")
       exit
     }
+    bad="checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
     count=split(record,fields,/;/)
     for(i=1;i<=count;i++) {
       key=label(fields[i])
       if(!key) continue
+      # Semicolons delimit fields even inside a quoted word. A broken
+      # exercise cannot introduce a second decision through its tail.
+      if(key=="red exercise") {
+        segment=fields[i]
+        gsub(/"[^"]*"|\047[^\047]*\047/,"",segment)
+        if(segment~/["\047]/) reject(bad)
+      }
       if(seen[key]++) {
         if(key=="reason" || key=="decision") reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
         reject("competing Lesson-lift field: " key)
@@ -190,14 +198,12 @@ policy="$(awk -v portable="$portable" '
       reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
     if(decision=="no-lift" && reason~/(^|[^[:alnum:]_])(easy|cheap|trivial)[ \t]+to[ \t]+redo[ \t]+by[ \t]+hand([^[:alnum:]_]|$)/)
       reject("no-lift reason is insufficient — record a substantive reason")
-    destination=tolower(value["destination"])
-    gsub(/[ \t]+/," ",destination)
-    sub(/\.$/,"",destination)
-    if(destination=="no-lift") destination="no lift"
+    destination=route(value["destination"])
     if(!seen["destination"] && decision=="no-lift") destination="no lift"
-    mechanical=(destination~/^(checker|deterministic[ -]test|checker or deterministic test|checker-or-deterministic-test)$/)
+    mechanical=external(destination)
     if((decision=="no-lift")!=(destination=="no lift"))
       reject("inconsistent lesson decision and destination")
+    if(portable=="yes" && fragment) {print "FRAGMENT";exit}
     if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
     if(!mechanical) {
       if(destination!~/^(no lift|current run only|project docs|project agents\.md\/claude\.md|project agents\.md|project claude\.md|template|reusable skill or command|implementaudit product issue|owner-authorized cross-project continuity)$/)
@@ -228,18 +234,45 @@ policy="$(awk -v portable="$portable" '
       reject("unverified mechanical citation")
     if(active_claim=="yes") {
       if(!value["target"]) reject("checker destination claims active but names no target file")
-      exercise=tolower(value["red exercise"])
-      # One terminal observed result after a concrete exercise. A status
-      # embedded in a command, expectation or comment cannot supply it.
-      bad="checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
-      if(!match(exercise,/[ \t]+exit[ =:]+[1-9][0-9]*$/) || RSTART<=1) reject(bad)
+      exercise=value["red exercise"]
+      # Match the result on original bytes, before folding invocation words.
+      if(!match(exercise,/[ \t]+exit(=| |: )[1-9][0-9]*$/) || RSTART<=1) reject(bad)
+      result=substr(exercise,RSTART)
       command=trim(substr(exercise,1,RSTART-1))
-      if(!invocation(command)) reject(bad)
+      if(sub(/[ \t]+--expected-exit=[0-9]+$/,"",command) && result!~/^ exit=/) reject(bad)
+      if(!invocation(tolower(command))) reject(bad)
       print "TARGET " value["target"]
     }
   }
 ' <<<"$content")" || fail "record scan failed"
 case "$policy" in
+  "ERROR non-ASCII horizontal whitespace in Lesson-lift record") fail "${policy#ERROR }" ;;
+esac
+screened="$(awk -v horizontal="$horizontal" '{gsub(horizontal," "); print}' <<<"$content")" || fail "record scan failed"
+flat="${screened//$'\n'/ }"
+mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
+
+# 1. Forbidden closure claim: prevention is future evidence. Worded
+# variants count too — "the recurrence has been prevented" and "prevents
+# recurrence" are the same claim in disguise (Fable review of PR #29);
+# intent forms ("meant/intended to prevent", "without preventing") are
+# not claims and stay legal.
+if mentions 'recurrence[ _-]?prevented|prevented recurrence|will not recur|cannot recur|recurrence[^.]{0,60}\b(prevented|averted)\b|\bprevents\b[^.]{0,40}\brecurrence'; then
+  fail "closure claims recurrence prevented — prevention is future evidence, not a closure-time claim"
+fi
+
+# One canonical record: two Lesson-lift records in one closure are
+# competing records, which the contract forbids (Fable review of PR #29).
+# The qualifying scan ignores `No-lift:` disposition lines: the one-off
+# disposition describing itself ("no recurrence expected") must not
+# trigger the ceremony the disposition exists to avoid (Fable review of
+# PR #29).
+if grep -Eqi '^[[:space:]]*no-lift:.*\b(easy|cheap|trivial) to redo by hand' <<<"$screened"; then
+  fail "no-lift reason is insufficient — record a substantive reason"
+fi
+
+case "$policy" in
+  FRAGMENT) echo EXTERNAL; exit 3 ;;
   EXTERNAL) exit 3 ;;
   "ERROR "*) fail "${policy#ERROR }" ;;
   "TARGET "*) target="${policy#TARGET }"

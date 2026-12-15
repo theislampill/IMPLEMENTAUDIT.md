@@ -1717,9 +1717,8 @@ try:
                     if not match:refuse('unsupported deliverable declaration; requires one literal path per bullet')
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
             if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk',text,re.I):refuse('unsupported external lesson-lift dependency')
-            external_fragment=re.search(r'destination[ \t]*:\s*(?:checker|deterministic\s+test)',text,re.I)
             lesson=run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--portable','--repo-root',repo,'--state-file',str(state_path)],allowed=(0,3))
-            if lesson.returncode==3 or external_fragment:refuse('unsupported external lesson-lift dependency')
+            if lesson.returncode==3:refuse('unsupported external lesson-lift dependency')
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
@@ -2233,8 +2232,6 @@ live_record() {
         }
         print ""
       } else {
-        if(policy=="lesson")
-          gsub(/\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", raw)
         print raw
       }
     }
@@ -2378,10 +2375,18 @@ check_background_chains() {
   local content_only=() observed_chains=() overruns=()
   # Temporary copy pathnames must not masquerade as an owned process selector.
   [ "$nonterminal_yield" != yes ] || content_only=(-h)
-  for chain in "$root"/background/*; do
-    [ -d "$chain" ] || continue; id="$(basename "$chain")"
+  local hidden
+  for chain in "$root"/background/* "$root"/background/.[!.]* "$root"/background/..?*; do
+    [ -d "$chain" ] || continue; id="${chain##*/}"
+    hidden=no
+    if [[ $id == .* ]]; then
+      hidden=yes
+      if [ ! -e "$chain/launch-intent.md" ] && [ ! -L "$chain/launch-intent.md" ]; then continue; fi
+    elif [[ $id =~ @[0123456789abcdef]{40}$ ]]; then
+      err "background/$id reserved background chain ID"; continue
+    fi
     source_chain="$chain"
-    observed_chains+=("${source_chain##*/}")
+    [ "$hidden" = yes ] || observed_chains+=("$id")
     if [ "$nonterminal_yield" = yes ]; then
       # Read the original owner's grammar from safe copies. Rechecks below bind
       # the original paths; a later FIFO swap cannot block the shell consumers.
@@ -2394,6 +2399,59 @@ check_background_chains() {
     fi
     intent="$chain/launch-intent.md"; status="$chain/chain-status.txt"
     [ -f "$intent" ] || { err "background/$id missing launch-intent.md"; continue; }
+    if [ "$hidden" = yes ]; then
+      if [ "$nonterminal_yield" = yes ]; then
+        yield_track_dependency --background-presence "$source_chain/chain.done" "$chain/chain.done" &&
+          yield_track_dependency --background-status "$source_chain/chain-status.txt" "$status" ||
+          { err "yield read-set hidden chain capture failed"; continue; }
+      fi
+      "${python_cmd[@]}" - "$chain" <<'PYRETIRED' || err "background/$id live dot-prefixed background chain"
+import re,sys
+from pathlib import Path
+def retired(folder):
+    def regular(path):
+        return not path.is_symlink() and path.is_file() and path.stat().st_nlink==1
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if folder.is_symlink() or not all(map(regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    for line in status.read_text(encoding="utf-8").splitlines():
+        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
+        if token:
+            if terminal:return False
+            if token[1]!="running":terminal=token[1]
+        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
+        if code:exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    # Use the window reader's physical boundaries. Each entry must carry
+    # its own closed state and endpoint. No receipt or verdict is inferred.
+    windows=[]
+    inside=False
+    for line in intent.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("verification_window:"):
+            if line!="verification_window:" or inside or windows:return False
+            inside=True
+            continue
+        if inside and line and not line[0].isspace():
+            if not windows:return False
+            inside=False
+        if not inside:continue
+        if re.match(r"^\s*-\s*surfaces:",line):
+            windows.append({})
+        elif line.lstrip().startswith("-"):return False
+        field=re.match(r"^\s*(state|closed_at):\s*(.*?)\s*$",line)
+        if field:
+            if not windows or field[1] in windows[-1]:return False
+            windows[-1][field[1]]=field[2].strip("'\x60\"")
+    return (not inside or bool(windows)) and all(
+        w.get("state")=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+
+raise SystemExit(0 if retired(Path(sys.argv[1])) else 1)
+PYRETIRED
+      continue
+    fi
     if intent_has_closed_window "$intent"; then
       if [ "$nonterminal_yield" = yes ]; then
         yield_track_dependency --background-presence "$source_chain/chain.done" "$chain/chain.done" \
@@ -2468,7 +2526,15 @@ def reference_chain(value,scope=False):
     wrapped=False
     while value:
         if value in known:return value
-        if value.startswith("background/") and value[11:] in known:return value[11:]
+        if not value.startswith(("/", "\\")) and not re.match("[A-Za-z]:",value):
+            # A backslash can be literal in a POSIX directory name.
+            # Remove only relative path presentation before checking the
+            # complete observed ID. Interpret separators in artifact paths
+            # and an optional evidence anchor only after that lookup.
+            for path in (value,value.replace("\\","/")):
+                relative=[p for p in path.split("/") if p not in ("",".")]
+                if relative[:1]==["background"]:relative=relative[1:]
+                if len(relative)==1 and relative[0] in known:return relative[0]
         anchor=re.fullmatch(r"(.+?)\s*@[a-fA-F0-9]{40}", value)
         if anchor and not scope and not anchored:
             anchored=True
@@ -2816,11 +2882,12 @@ def background_namespace(path):
     if not os.path.lexists(path):records[key]=None;return
     info=background_directory(path);chains=[]
     for child in sorted(path.iterdir()):
-        if child.name.startswith('.'):continue
         entry=child.lstat()
         if stat.S_ISLNK(entry.st_mode) or getattr(entry,'st_file_attributes',0)&0x400:
             raise ValueError('aliased yield read-set background chain')
-        if stat.S_ISDIR(entry.st_mode):chains.append([str(child),entry.st_dev,entry.st_ino])
+        if stat.S_ISDIR(entry.st_mode):
+            if child.name.startswith('.') and not os.path.lexists(child/'launch-intent.md'):continue
+            chains.append([str(child),entry.st_dev,entry.st_ino])
     records[key]=[[info.st_dev,info.st_ino],chains]
 def background_scan(path,snapshot=None):
     info=background_directory(path);children=sorted(path.iterdir())
