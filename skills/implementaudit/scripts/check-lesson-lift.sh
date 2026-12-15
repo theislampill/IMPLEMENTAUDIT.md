@@ -72,7 +72,11 @@ live_record() {
           printf "%s%s", (j==1 ? "" : "|"), cell
         }
         print ""
-      } else print raw
+      } else {
+        if(policy=="lesson")
+          gsub(/\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", raw)
+        print raw
+      }
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining
@@ -82,7 +86,7 @@ live_record() {
       if(!count) emit("")
       for(i=1;i<=count;i++) emit(parts[i])
     }
-  ' "$1"
+  ' < "$1"
 }
 # END generated live-record filter
 content="$(live_record "$file" lesson)" || fail "lesson input read failed"
@@ -121,6 +125,31 @@ policy="$(awk -v portable="$portable" '
     return key=="active" ? "mechanically active" : key
   }
   function reject(msg) {print "ERROR " msg;exit}
+  # The exercise is a recorded literal invocation, never a shell program.
+  # Keep argument text distinct from a separate final observed exit.
+  function invocation(text, word, quote, head, count, rest) {
+    while(length(text)) {
+      quote=substr(text,1,1)
+      if(quote=="\"" || quote=="\047") {
+        text=substr(text,2)
+        endquote=index(text,quote)
+        if(!endquote)return 0
+        word=substr(text,1,endquote-1)
+        text=substr(text,endquote+1)
+        if(text!="" && text!~/^[ \t]/)return 0
+      } else {
+        if(!match(text,/^[a-z0-9_.\/\\:+@%=-]+/))return 0
+        word=substr(text,1,RLENGTH)
+        text=substr(text,RLENGTH+1)
+        if(text!="" && text!~/^[ \t]/)return 0
+      }
+      if(!count && (word!~/^[a-z0-9_.\/\\][a-z0-9_.\/\\:+ -]*$/ || word!~/[a-z0-9]/))return 0
+      if(word~/^(exit([=:].*)?|expected|expected:|expect|expectation|pending|unverified|unknown|todo|tbd|none|n\/a)$/)return 0
+      count++
+      text=trim(text)
+    }
+    return count>0
+  }
   {
     raw=trim($0)
     line=tolower(raw)
@@ -156,10 +185,23 @@ policy="$(awk -v portable="$portable" '
     if(decision=="no-lift" && reason~/(^|[^[:alnum:]_])(easy|cheap|trivial)[ \t]+to[ \t]+redo[ \t]+by[ \t]+hand([^[:alnum:]_]|$)/)
       reject("no-lift reason is insufficient — record a substantive reason")
     destination=tolower(value["destination"])
-    if(destination!~/^(checker|deterministic test)([ \t]|$)/) exit
+    gsub(/[ \t]+/," ",destination)
+    sub(/\.$/,"",destination)
+    if(destination=="no-lift") destination="no lift"
+    if(!seen["destination"] && decision=="no-lift") destination="no lift"
+    mechanical=(destination~/^(checker|deterministic[ -]test|checker or deterministic test|checker-or-deterministic-test)$/)
+    if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
+    if((decision=="no-lift")!=(destination=="no lift"))
+      reject("inconsistent lesson decision and destination")
+    if(!mechanical) {
+      if(destination!~/^(no lift|current run only|project docs|project agents\.md\/claude\.md|project agents\.md|project claude\.md|template|reusable skill or command|implementaudit product issue|owner-authorized cross-project continuity)$/)
+        reject("missing or unknown lesson destination")
+      if(seen["target"] || seen["red exercise"] || tolower(value["mechanically active"])=="yes" || tolower(value["enforcement state"])=="active")
+        reject("inconsistent lesson decision and destination")
+      exit
+    }
     # Only this owner interprets selected fields. The portable consumer
     # must decline an external input before any target or host-note read.
-    if(portable=="yes") {print "EXTERNAL";exit}
     state=tolower(value["enforcement state"])
     active_claim=tolower(value["mechanically active"])
     citation=tolower(value["cited as countermeasure"])
@@ -186,9 +228,7 @@ policy="$(awk -v portable="$portable" '
       bad="checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
       if(!match(exercise,/[ \t]+exit[ =:]+[1-9][0-9]*$/) || RSTART<=1) reject(bad)
       command=trim(substr(exercise,1,RSTART-1))
-      if(command!~/[[:alnum:]]/ || command~/(^|[^[:alnum:]_])exit[ =:]+[0-9]/ ||
-         command~/(^|[ \t])(expected|expect|expectation|pending|unverified|unknown|todo|tbd|none|n\/a)([ \t:]|$)/)
-        reject(bad)
+      if(!invocation(command)) reject(bad)
       print "TARGET " value["target"]
     }
   }

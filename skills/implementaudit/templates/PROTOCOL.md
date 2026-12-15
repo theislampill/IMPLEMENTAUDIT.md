@@ -482,6 +482,13 @@ A mechanical destination is unavailable to a closure lift record unless
 observed-pass activation and concrete executed-check evidence already exist.
 Never pair a mechanical destination with `unverified`; choose a truthfully
 supported nonmechanical destination or leave closure blocked.
+Use `red exercise: <literal invocation> exit=<positive integer>` in
+the selected mechanical record. A literal invocation names an executable
+or check, then optionally whitespace-separated literal arguments. Quote
+whole arguments for spaces. Comments, control operators, placeholders
+and expected results cannot supply an observed result. The final result
+also accepts `exit 1` and `exit: 1` spelling. The record checker never
+runs the invocation. Preserve the underlying observed exercise evidence.
 Closure may claim only items 5–7; **closure must never claim "recurrence
 prevented"** — prevention is future evidence (the next recurrence window
 or a #9-style evaluation).

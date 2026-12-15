@@ -119,7 +119,8 @@ lesson_refusal 'claimed-vs-active mismatch' "${live/target: tests\/andon-class-c
 lesson_refusal 'requires written encoding' "${live/encoding written: yes/encoding written: no}"
 lesson_refusal 'requires written encoding' "${live/installed current: n\/a/installed current: no}"
 lesson_refusal 'unverified mechanical destination' "${live/encoding written: yes/encoding written: unverified (pending)}"
-for label in 'unverified' 'expected' 'bash sample (exit=0) expected'; do
+for label in 'unverified' 'expected' 'bash sample (exit=0) expected' '<unverified>' '(pending)' '#TODO' \
+             'bash tests/andon-class-contract.test.sh #' 'bash tests/andon-class-contract.test.sh ||'; do
   lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$label exit=1}"
 done
 for result in 'expected-exit=1 exit=0' 'exit=1 exit=0' 'exit=0 (expected exit=1)' 'exit=0'; do
@@ -140,6 +141,15 @@ for variant in first last; do
   done
 done
 
+cp "$fx/quirk-missing-discriminator-FAIL.md" "$tmp/selected=STATE.md"
+if (cd "$tmp" && bash "$repo_root/$scorer" "$repo_root/$fx/reasoned-nolift-PASS.md" --state-file selected=STATE.md </dev/null) > "$tmp/selected.log" 2>&1 ||
+   ! grep -Fq "second distinct occurrence" "$tmp/selected.log"; then
+  fail "selected filename was interpreted as an assignment"
+fi
+adv_pass "literal command option" "${live/ exit=1/ --expected-exit=0 exit=1}"
+lesson_refusal 'lesson decision and destination' 'Lesson-lift: decision: lift; reason = shared; destination: no lift.'
+lesson_refusal 'lesson decision and destination' 'Lesson-lift: decision: no-lift; reason = local; destination: checker.'
+lesson_refusal 'missing or unknown lesson destination' 'Lesson-lift: decision: lift; reason = shared;'
 # Two Lesson-lift records in one closure are competing records.
 adv_fail "duplicate competing records" \
 'IMPLEMENTAUDIT_PHASE_VERIFY

@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The selected path is input redirection, not an Awk assignment or option.
+Direct and portable lesson receiving normalize destination spacing before
+routing. Keep the historical compact no-lift decision with a reason.
+Require a recognized destination for lift and a literal invocation before
+the recorded exercise result. See templates/PROTOCOL.md and the lesson
+and disposition controls.
+
 Select the supplied STATE independently of flag position. Active
 mechanical records affirm written encoding and an applicable current
 installation or explicit nonapplicability. The historical unenforced
@@ -1503,6 +1510,10 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+A compact full anchor has the same attribution rule as a spaced anchor.
+Prefer an exact observed ID. Chain-relative artifacts preserve their
+leading ID even without a background prefix. See poll-budget controls.
 
 Resolve an exact observed chain ID first. Separate whole-cell code
 presentation and the evidence anchor before path interpretation.

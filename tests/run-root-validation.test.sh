@@ -1387,7 +1387,7 @@ report: terminal | outcome=succeeded' '' pass
 cp -R "$tmp/poll-budget-green/background/chain-a" "$tmp/poll-budget-red/background/chain-b"
 anchor="$(git rev-parse HEAD)"
 for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt \
-                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" /chain-a; do
+                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" "background/chain-a@$anchor" "chain-b@$anchor" chain-b/chain-status.txt /chain-a; do
   cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
   sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | record | $reference | resolved |" "$tmp/poll-budget-red/STATE.md"
   if [[ $reference == *chain-b* || $reference == /chain-a ]]; then

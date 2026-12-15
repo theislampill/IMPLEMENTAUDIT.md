@@ -1131,7 +1131,11 @@ live_record() {
           printf "%s%s", (j==1 ? "" : "|"), cell
         }
         print ""
-      } else print raw
+      } else {
+        if(policy=="lesson")
+          gsub(/\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", raw)
+        print raw
+      }
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining
@@ -1141,7 +1145,7 @@ live_record() {
       if(!count) emit("")
       for(i=1;i<=count;i++) emit(parts[i])
     }
-  ' "$1"
+  ' < "$1"
 }
 """
 

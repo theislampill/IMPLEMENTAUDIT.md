@@ -420,7 +420,8 @@ def main():
             if not present:
                 lesson = lesson.replace('target: tests/andon-class-contract.test.sh', 'target: tests/absent-tool.sh')
             record.write_text(record.read_text()+'\n'+lesson)
-        for idx,dest in enumerate(('destination : checker','destination\t: checker','destination: deterministic\ntest')):
+        for idx,dest in enumerate(('destination : checker','destination\t: checker','destination: deterministic\ntest',
+                                    'destination: deterministic\ttest','destination: deterministic  test')):
             for present in (True,False):
                 case(f'r7-portable-destination-{idx}-{present}', 'TERMINAL_CLOSURE', False,
                      lambda r,p: checker_case(r,p,dest,present),

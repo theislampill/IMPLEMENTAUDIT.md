@@ -2231,7 +2231,11 @@ live_record() {
           printf "%s%s", (j==1 ? "" : "|"), cell
         }
         print ""
-      } else print raw
+      } else {
+        if(policy=="lesson")
+          gsub(/\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200/, " ", raw)
+        print raw
+      }
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining
@@ -2241,7 +2245,7 @@ live_record() {
       if(!count) emit("")
       for(i=1;i<=count;i++) emit(parts[i])
     }
-  ' "$1"
+  ' < "$1"
 }
 # END generated live-record filter
 
@@ -2463,7 +2467,8 @@ def reference_chain(value,scope=False):
     wrapped=False
     while value:
         if value in known:return value
-        anchor=re.fullmatch(r"(.+?)\s+@[a-fA-F0-9]{40}", value)
+        if value.startswith("background/") and value[11:] in known:return value[11:]
+        anchor=re.fullmatch(r"(.+?)\s*@[a-fA-F0-9]{40}", value)
         if anchor and not scope and not anchored:
             anchored=True
             value=anchor[1].strip()
@@ -2472,7 +2477,7 @@ def reference_chain(value,scope=False):
             value=value[1:-1].strip()
         else:break
     if value in known:return value
-    if not value or "\x60" in value or re.search(r"(?:^|\s)@",value):return ""
+    if not value or "\x60" in value:return ""
     # Refuse rooted, drive-qualified and parent references before
     # collapsing unambiguous relative separators and dot components.
     if value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
@@ -2481,8 +2486,12 @@ def reference_chain(value,scope=False):
     if parts[0]=="background":
         if len(parts)<2 or scope and len(parts)!=2:return ""
         return parts[1]
-    if len(parts)==1 and parts[0] in known:return parts[0]
-    if scope or "background" in parts:return ""
+    if parts[0] in known:
+        if scope and len(parts)!=1:return ""
+        return parts[0]
+    if (scope or "background" in parts or "@" in value or
+            parts[-1] in ("chain-status.txt","chain.done","launch-intent.md","process-started.json")):
+        return ""
     return None
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
     if cells[-5]!="hung-command":continue
