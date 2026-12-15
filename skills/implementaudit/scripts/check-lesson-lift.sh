@@ -127,7 +127,7 @@ policy="$(awk -v portable="$portable" '
   function reject(msg) {print "ERROR " msg;exit}
   # The exercise is a recorded literal invocation, never a shell program.
   # Keep argument text distinct from a separate final observed exit.
-  function invocation(text, word, quote, head, count, rest) {
+  function invocation(text, word, quote, endquote, count, token) {
     while(length(text)) {
       quote=substr(text,1,1)
       if(quote=="\"" || quote=="\047") {
@@ -144,7 +144,13 @@ policy="$(awk -v portable="$portable" '
         if(text!="" && text!~/^[ \t]/)return 0
       }
       if(!count && (word!~/^[a-z0-9_.\/\\][a-z0-9_.\/\\:+ -]*$/ || word!~/[a-z0-9]/))return 0
-      if(word~/^(exit([=:].*)?|expected|expected:|expect|expectation|pending|unverified|unknown|todo|tbd|none|n\/a)$/)return 0
+      # Interpret results and placeholders on whole dequoted words too.
+      # An option such as --expected-exit=0 is still argument data.
+      token=trim(word)
+      if(!count && (token!=word || (word~/[ \t]/ && word!~/[\/\\]/) ||
+         (word~/:/ && word!~/^[a-z]:[\/\\][^:]+$/)))return 0
+      if(token~/^(expected|expect|expectation|pending|unverified|unknown|todo|tbd|none|n\/a)([ \t:]|$)/ ||
+         token~/^exit([=: \t]|$)/ || token~/(^|[ \t(])exit[ =:\t]+[0-9]/)return 0
       count++
       text=trim(text)
     }
@@ -190,9 +196,9 @@ policy="$(awk -v portable="$portable" '
     if(destination=="no-lift") destination="no lift"
     if(!seen["destination"] && decision=="no-lift") destination="no lift"
     mechanical=(destination~/^(checker|deterministic[ -]test|checker or deterministic test|checker-or-deterministic-test)$/)
-    if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
     if((decision=="no-lift")!=(destination=="no lift"))
       reject("inconsistent lesson decision and destination")
+    if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
     if(!mechanical) {
       if(destination!~/^(no lift|current run only|project docs|project agents\.md\/claude\.md|project agents\.md|project claude\.md|template|reusable skill or command|implementaudit product issue|owner-authorized cross-project continuity)$/)
         reject("missing or unknown lesson destination")
@@ -350,7 +356,7 @@ if [ "$quirk_threshold" -eq 2 ]; then
                 $4~/^first-seen-run:[[:space:]]*[^[:space:]]/) count++
           }
           END { print count + 0 }
-        ' "$host_notes")"
+        ' < "$host_notes")"
       fi
       [ "$note_count" -eq 1 ] \
         || fail "environment-quirk signature '$signature' must have exactly one host-note row (found $note_count)"

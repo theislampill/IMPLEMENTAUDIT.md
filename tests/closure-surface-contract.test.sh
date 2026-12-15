@@ -936,6 +936,9 @@ expect_fail_diag 'fixtures/claim-boundaries/negative-proposed-block-omitted-anch
 
 # --- Fable review of PR #31: adversarial regressions -----------------------
 tmp="$(mktemp -d)"
+printf 'claim: a | surface: source | status: verified | evidence-surface: source\n' > "$tmp/selected=closure.md"
+(cd "$tmp" && bash "$repo_root/$scorer" selected=closure.md </dev/null >/dev/null) ||
+  fail "literal record file not consumed"
 {
   printf '~~~~example\n'
   cat "$fx/residual-repeat-b.md"

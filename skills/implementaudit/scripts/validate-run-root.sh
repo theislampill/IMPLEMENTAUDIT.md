@@ -1716,9 +1716,10 @@ try:
                     match=re.fullmatch(r'- `([^`]+)`',line)
                     if not match:refuse('unsupported deliverable declaration; requires one literal path per bullet')
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
-            if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
+            if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk',text,re.I):refuse('unsupported external lesson-lift dependency')
+            external_fragment=re.search(r'destination[ \t]*:\s*(?:checker|deterministic\s+test)',text,re.I)
             lesson=run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--portable','--repo-root',repo,'--state-file',str(state_path)],allowed=(0,3))
-            if lesson.returncode==3:refuse('unsupported external lesson-lift dependency')
+            if lesson.returncode==3 or external_fragment:refuse('unsupported external lesson-lift dependency')
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
@@ -2351,10 +2352,10 @@ intent_has_open_window() {
     /^[^[:space:]]/ { in_window = ($0 ~ /^verification_window:/); next }
     in_window && /^[[:space:]]*state:[[:space:]]*open[[:space:]]*$/ { found = 1 }
     END { exit !found }
-  ' "$1"
+  ' < "$1"
 }
 intent_has_closed_window() {
-  grep -Eq '^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$' "$1"
+  grep -Eq '^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$' -- "$1"
 }
 intent_has_invalid_closed_anchor() {
   awk '
@@ -2369,7 +2370,7 @@ intent_has_invalid_closed_anchor() {
       if (length(closed_at) != 40 || closed_at !~ /^[0-9a-f]+$/) bad = 1
     }
     END { exit !bad }
-  ' "$1"
+  ' < "$1"
 }
 check_background_chains() {
   local root="$1" state="$2" chain source_chain id intent status budget signal expected timeout mode cadence why es ts polls line pid boot created rc
@@ -2408,7 +2409,7 @@ check_background_chains() {
        intent_has_open_window "$intent"; then
       err "background/$id verification window remains open at run-root closure"
     fi
-    if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' "$intent"; then
+    if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' -- "$intent"; then
       warn "background/$id legacy launch intent; #81 checks skipped"; continue
     fi
     budget="$(intent_value "$intent" poll_budget)"; signal="$(intent_value "$intent" terminal_signal)"
@@ -2432,20 +2433,20 @@ check_background_chains() {
       yield_track_dependency --background-scan "$source_chain" "$chain" \
         || { err "yield read-set background scan capture failed"; continue; }
     fi
-    polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
+    polls="$(grep -c '^probe:' -- "$status" 2>/dev/null || :)"
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ]; then
       overruns+=("${source_chain##*/}" "$budget")
     fi
-    if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
-    elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' "$status"; then err "background/$id terminal-only narrated item"; fi
-    awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' "$status" || err "background/$id wait lacks checkpoint"
-    grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" "$chain" 2>/dev/null && err "background/$id broad kill authority"
-    if grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' "$chain" 2>/dev/null | grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then err "background/$id broad Get-Process"; fi
+    if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' -- "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
+    elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' -- "$status"; then err "background/$id terminal-only narrated item"; fi
+    awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' < "$status" || err "background/$id wait lacks checkpoint"
+    grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" -- "$chain" 2>/dev/null && err "background/$id broad kill authority"
+    if grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" 2>/dev/null | grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then err "background/$id broad Get-Process"; fi
     while IFS= read -r line; do
       pid="$(sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' <<<"$line")"; boot="$(sed -n 's/.*host_boot_id=\([^ |]*\).*/\1/p' <<<"$line")"; created="$(sed -n 's/.*process_creation_time=\([^ |]*\).*/\1/p' <<<"$line")"
       if [ -z "$pid" ] || [ -z "$boot" ] || [ -z "$created" ] || [ ! -f "$chain/process-started.json" ]; then err "background/$id kill lacks process-started.json identity"; continue; fi
       if process_identity_matches "$chain/process-started.json" "$id" "$pid" "$boot" "$created"; then :; else rc=$?; [ "$rc" -eq 2 ] && err "background/$id python required for kill ledger" || err "background/$id kill identity not ledger-owned"; fi
-    done < <(grep '^kill:' "$status" 2>/dev/null || :)
+    done < <(grep '^kill:' -- "$status" 2>/dev/null || :)
   done
   if (( ${#overruns[@]} )); then
     # One unambiguous budget may use historical bare evidence. Distinct
@@ -2477,21 +2478,25 @@ def reference_chain(value,scope=False):
             value=value[1:-1].strip()
         else:break
     if value in known:return value
-    if not value or "\x60" in value:return ""
-    # Refuse rooted, drive-qualified and parent references before
-    # collapsing unambiguous relative separators and dot components.
-    if value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
+    # Complete lexical validation precedes every attribution return.
+    # Foreign references embedded in prose or presentation are not bare.
+    if not value or "\x60" in value or value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
     parts=[p for p in value.replace("\\","/").split("/") if p not in ("",".")]
     if not parts or ".." in parts:return ""
-    if parts[0]=="background":
-        if len(parts)<2 or scope and len(parts)!=2:return ""
-        return parts[1]
-    if parts[0] in known:
-        if scope and len(parts)!=1:return ""
-        return parts[0]
-    if (scope or "background" in parts or "@" in value or
-            parts[-1] in ("chain-status.txt","chain.done","launch-intent.md","process-started.json")):
-        return ""
+    index=int(parts[0]=="background")
+    if index==len(parts):return ""
+    named=parts[index]
+    if named in known:
+        suffix=parts[index+1:]
+        if scope and suffix:return ""
+        if any(p.casefold()=="background" or not re.fullmatch(r"[\w.+-]+",p) for p in suffix):return ""
+        return named
+    if index or scope:return ""
+    # Only ordinary unambiguous historical evidence may discharge a
+    # single overrun. Preserve unrelated evidence paths and bare logs.
+    if any(not re.fullmatch(r"[\w.+-]+",p) or p.casefold()=="background" for p in parts):return ""
+    if any(p.casefold() in {k.casefold() for k in known} for p in parts):return ""
+    if parts[-1] in ("chain-status.txt","chain.done","launch-intent.md","process-started.json"):return ""
     return None
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
     if cells[-5]!="hung-command":continue
@@ -3022,7 +3027,7 @@ if [ "$mode" = micro ] && [ ! -f "$claim" ]; then
   err "micro root is missing .claimed metadata"
 fi
 if [ -f "$claim" ]; then
-  claim_mode="$(awk -F= '$1 == "mode" { print substr($0, index($0, "=") + 1); exit }' "$claim")"
+  claim_mode="$(awk -F= '$1 == "mode" { print substr($0, index($0, "=") + 1); exit }' < "$claim")"
   case "$claim_mode" in
     full|micro) : ;;
     *) err ".claimed has invalid mode '$claim_mode' (expected full or micro)" ;;
@@ -3033,7 +3038,7 @@ if [ -f "$claim" ]; then
     err ".claimed records mode=full; --micro cannot narrow a full claim"
   fi
 
-  claimed_templates="$(awk -F= '$1 == "templates" { print substr($0, index($0, "=") + 1); exit }' "$claim")"
+  claimed_templates="$(awk -F= '$1 == "templates" { print substr($0, index($0, "=") + 1); exit }' < "$claim")"
   for f in $claimed_templates; do
     yield_track_dependency --presence "$run_root/$f" || err "yield read-set claimed-artifact capture failed"
     [ -f "$run_root/$f" ] || err "claimed $f is missing — sentinel/artifact drift"
@@ -3171,7 +3176,7 @@ if [ -f "$state" ]; then
           break
         }
     }
-  ' "$validation_snapshots/readiness")"; then
+  ' < "$validation_snapshots/readiness")"; then
     err "could not read STATE.md Current phase and Andon records"
   elif [ "$readiness_error" = UNDISPATCHED ]; then
     state_flags=UNDISPATCHED
@@ -3216,7 +3221,7 @@ if [ -f "$state" ]; then
   check_recurrence_decision "$live_state"
 
   if [ "$mode" = micro ]; then
-    terminal_line="$(awk 'NF { last=$0 } END { print last }' "$live_state")"
+    terminal_line="$(awk 'NF { last=$0 } END { print last }' < "$live_state")"
     case "$terminal_line" in
       AUDIT_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF) : ;;
       IMPLEMENTAUDIT_RUN_COMPLETE)
@@ -3295,7 +3300,7 @@ if [ -f "$claim" ]; then
       else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
     }
     END {if(!found)exit 1}
-  ' "$sibling_state"; then
+  ' < "$sibling_state"; then
       err "newly claimed root has undispositioned sibling: $(basename "$sibling")"
     fi
   done
@@ -3305,7 +3310,7 @@ fi
 # valid. New rows use the sibling-harness vocabulary exactly once; a requested
 # versus actual mismatch is transport, never an independent/bound executor.
 # #86 receives the same canonical identity rows for cold attestations.
-if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' "$state"; then
+if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' -- "$state"; then
   {
     if ! cold_error="$({ live_record_syntax; cat <<'PY'
 import subprocess
@@ -3549,7 +3554,7 @@ if [ -f "$state" ]; then
         bad("epoch row(s) with invalid boundary provenance",e)
       }
       if (failed) exit 1
-    }' "$live_state" || err "state evidence validation failed"
+    }' < "$live_state" || err "state evidence validation failed"
 fi
 
 check_background_chains "$run_root" "$validation_snapshots/readiness"

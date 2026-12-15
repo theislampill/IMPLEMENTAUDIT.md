@@ -123,6 +123,9 @@ for label in 'unverified' 'expected' 'bash sample (exit=0) expected' '<unverifie
              'bash tests/andon-class-contract.test.sh #' 'bash tests/andon-class-contract.test.sh ||'; do
   lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$label exit=1}"
 done
+for invalid in 'pending: failure' 'unverified:' 'expected:fail' '"pending review"' '"exit 0"' 'bash test "exit 0"'; do
+  lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$invalid exit=1}"
+done
 for result in 'expected-exit=1 exit=0' 'exit=1 exit=0' 'exit=0 (expected exit=1)' 'exit=0'; do
   lesson_refusal 'without a recorded red exercise' "${live/exit=1/$result}"
 done

@@ -499,9 +499,9 @@ live_record() {
       if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
     } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
     else print
-  }' "$1"
+  }'
 }
-live="$(live_record "$file")" || fail "cannot read closure records"
+live="$(live_record < "$file")" || fail "cannot read closure records"
 
 # #78 blocker rows are prospective and coexist with legacy claim-only records.
 # Scope and still-runnable work are always explicit. A negative-capability
@@ -1253,7 +1253,7 @@ PY
     esac
     blob="$start_anchor:$budget_path"
     [[ $(git cat-file -t "$blob") == blob ]] || fail "stochasticity_budget_path must identify a tracked file at AUDIT_START_ANCHOR"
-    declaration=$(git cat-file blob "$blob" | live_record -) || fail "cannot read budget declaration"
+    declaration=$(git cat-file blob "$blob" | live_record) || fail "cannot read budget declaration"
     declared=$(live="$declaration" exact_value stochasticity_budget) && [[ $declared == "$budget" ]] || fail "stochasticity budget is not present in its tracked start-anchor declaration"
   fi
   if [[ $terminal_qualification == QUALIFIED ]]; then
@@ -3170,7 +3170,7 @@ kill_input="$(awk '
     print
   }
   END {printf "%s",pending}
-' "$file")" || fail "cannot read process selection"
+' < "$file")" || fail "cannot read process selection"
 if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" <<<"$kill_input"; then
   fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity"
 fi
@@ -3186,7 +3186,7 @@ fi
 
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
-  plan_rows="$(live_record "$plan")" || fail "cannot read superseded plan: $plan"
+  plan_rows="$(live_record < "$plan")" || fail "cannot read superseded plan: $plan"
   [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
     || fail "superseded plan lacks SUPERSEDED_BY path and reason: $plan"
   bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' <<<"$plan_rows" \
@@ -3200,7 +3200,7 @@ if [ -n "$steer_dir" ]; then
   [ -d "$steer_dir" ] || fail "steer directory not found: $steer_dir"
   undeclared=0
   while IFS= read -r -d '' steer; do
-    steer_rows="$(live_record "$steer")" || fail "cannot read steer: $steer"
+    steer_rows="$(live_record < "$steer")" || fail "cannot read steer: $steer"
     if ! grep -Eqi '^supersedes:[[:space:]]+[^[:space:]]' <<<"$steer_rows"; then
       undeclared=$((undeclared + 1))
     fi

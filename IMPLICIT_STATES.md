@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Read selected status, host notes, claims, siblings, closure and
+authorization inputs by redirection. The tracked budget comparison
+receives its Git blob through an explicit pipeline. Reject placeholder
+labels and conflicting result tokens after dequoting each exercise word.
+Validate decision and destination consistency before declining a portable
+external dependency. See lesson, authorization, closure and run-root suites.
+
 The selected path is input redirection, not an Awk assignment or option.
 Direct and portable lesson receiving normalize destination spacing before
 routing. Keep the historical compact no-lift decision with a reason.
@@ -1510,6 +1517,11 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Check the remaining path and anchor grammar before attributing a chain.
+Only an unambiguous unformatted log or unrelated evidence path is eligible
+for the historical bare exception. Preserve observed IDs before interpreting
+presentation. See tests/run-root-validation.test.sh for conflicting references.
 
 A compact full anchor has the same attribution rule as a spaced anchor.
 Prefer an exact observed ID. Chain-relative artifacts preserve their

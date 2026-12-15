@@ -92,6 +92,11 @@ fi
 # EVALUATE to AUTHORITY DRIFT (everything is unbound) — not die early on the
 # absent `binds:` lookup under `set -euo pipefail`.
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+printf 'push authorized: yes\n' > "$tmp/selected=STATE.md"
+if output=$(cd "$tmp" && bash "$repo_root/$scorer" --state selected=STATE.md </dev/null 2>&1) ||
+   [[ $output != *"missing grant source"* ]]; then
+  fail "selected STATE was not read"
+fi
 printf 'action: commit-only\n' > "$tmp/auth-nobinds.txt"
 printf 'param.diff_scope: eval-only\n' > "$tmp/inv-x.txt"
 out="$(bash "$scorer" --auth "$tmp/auth-nobinds.txt" --invocation "$tmp/inv-x.txt" 2>&1 || true)"

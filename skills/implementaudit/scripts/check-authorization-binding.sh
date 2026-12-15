@@ -308,7 +308,7 @@ live_record() {
         if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
       } else if(match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
       else print
-    }' "$1"
+    }' < "$1"
 }
 if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE read failed"; fi
 

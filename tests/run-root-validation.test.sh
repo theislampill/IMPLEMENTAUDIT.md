@@ -1387,10 +1387,10 @@ report: terminal | outcome=succeeded' '' pass
 cp -R "$tmp/poll-budget-green/background/chain-a" "$tmp/poll-budget-red/background/chain-b"
 anchor="$(git rev-parse HEAD)"
 for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt \
-                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" "background/chain-a@$anchor" "chain-b@$anchor" chain-b/chain-status.txt /chain-a; do
+                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" "background/chain-a@$anchor" "chain-b@$anchor" chain-b/chain-status.txt '"background/chain-b"' 'chain-a/background/chain-b' 'background/chain-a/chain-status.txt@bad' /chain-a; do
   cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
   sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | record | $reference | resolved |" "$tmp/poll-budget-red/STATE.md"
-  if [[ $reference == *chain-b* || $reference == /chain-a ]]; then
+  if [[ $reference == *chain-b* || $reference == *@bad || $reference == /chain-a ]]; then
     if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
       echo "foreign chain evidence accepted" >&2
       exit 1
@@ -1399,6 +1399,15 @@ for reference in log chain-a background/chain-a background/chain-a/chain-status.
     bash "$helper" "$tmp/poll-budget-red"
   fi
 done
+
+# An assignment-shaped relative root is a path, not an Awk operand.
+cp -R "$tmp/poll-budget-green" "$tmp/run=1"
+printf 'wait: blocking | signal=chain.done\n' >> "$tmp/run=1/background/chain-a/chain-status.txt"
+if output=$(cd "$tmp" && bash "$repo_root/$helper" run=1 </dev/null 2>&1) ||
+   [[ $output != *"wait lacks checkpoint"* ]]; then
+  echo "selected status stream was not checked" >&2
+  exit 1
+fi
 
 inline_intent="$(printf '%s\n' "$new_intent" | sed 's/launch_mode: detached/launch_mode: inline/')"
 bg_case transport-ceiling-inline "$inline_intent" 'running' '' fail
