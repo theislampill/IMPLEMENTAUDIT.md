@@ -1302,6 +1302,13 @@ for cls in ('reversible-local','irreversible-external'):
                   'powershell tools/run.bat release', 'powershell scripts/build.ps1 out/report_1.txt',
                   'powershell scripts/build.ps1 -- -x', 'powershell scripts/build.ps1 -WhatIf'):
         rows.append((stage+out, full, ''))
+    for stage in ('C:tools/git.exe status', r"'D:tools\git.exe' status",
+                  'env C:tools/git status', 'C:tools/env.exe git status',
+                  'C:tools/powershell.exe scripts/build.ps1', 'time C:dir/command git status'):
+        rows.append((stage+out,full,external if local else ''))
+    for stage in ('tools/git.exe status','env tools/git status',
+                  'C:/tools/git.exe status',r"'D:\tools\git.exe' status"):
+        rows.append((stage+out,full,''))
     for index,(cmd,tag,reason) in enumerate(rows):
         key = f'domain-{cls}-{index}'
         cases.append((key,base_cov.replace('change_class: reversible-local','change_class: '+cls),
@@ -1409,6 +1416,15 @@ for outer in (run_root, saved.parent/'.IMPLEMENTAUDIT'):
         check = subprocess.run(['bash',validator,str(path)],text=True,capture_output=True,timeout=20)
         assert check.returncode==want and (not want or 'foreign' in check.stderr),check
     for marker in ('STATE.md','ROADMAP.md'):
+        (inner/marker).unlink()
+    # A claim or a single planning marker cannot widen an inner run.
+    for marker in ('.claimed', 'STATE.md', 'ROADMAP.md'):
+        (inner/marker).touch()
+        probe_name = (outer/'beside.log').as_posix()
+        row = '- check > '+probe_name+' 2>&1 — property: structural; scope: app; expected: exit 0; capture: '+probe_name
+        path.write_bytes(base.replace(old_row,row,1).encode())
+        check = subprocess.run(['bash',validator,str(path)],text=True,capture_output=True,timeout=20)
+        assert check.returncode==1 and 'foreign' in check.stderr,check
         (inner/marker).unlink()
     evidence = (outer/'evidence/outer.log').as_posix()
     row = '- check > '+evidence+' 2>&1 — property: structural; scope: app; coverage: full; capture: '+evidence+'; expected: exit 0'

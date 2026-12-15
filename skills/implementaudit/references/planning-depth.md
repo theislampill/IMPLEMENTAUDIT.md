@@ -234,6 +234,9 @@ case because an unqualified spelling may select a module command.
 Forward slashes permit ordinary extensions such as `.cmd` or no extension.
 File lookup is host-dependent. Absolute and parent paths, internal dot
 components and drive-relative executables do not establish a local script.
+This includes drive-relative wrapper paths such as `C:tools/env.exe`.
+A drive-rooted program path such as `C:/tools/git.exe` has a different
+meaning. Its action still needs normal classification and authorization.
 Each later word must be nonempty and contain only ASCII letters, digits
 or `_ . / \ = : -`. These are permitted spellings, not a promise of
 argument fidelity. PowerShell can consume `--`, split `-x:1` or bind common

@@ -1237,8 +1237,10 @@ def _run_after_walk(abs_p, fallback, walk):
         if os.path.normcase(bank.name) != "phases":
             continue
         candidate = bank.parent
-        if (os.path.lexists(candidate / "STATE.md") and
-                os.path.lexists(candidate / "ROADMAP.md")):
+        # Any run marker prevents ascent. In particular a legacy projection
+        # can have a claim and roadmap without STATE. This narrows the
+        # boundary only, never granting authority from marker presence.
+        if any(os.path.lexists(candidate / n) for n in (".claimed", "ROADMAP.md", "STATE.md")):
             return candidate
         if bank == walk:
             break
@@ -1448,7 +1450,8 @@ def check_commands():
         tool = stage.tool
         # A drive-relative executable has an implicit per-drive directory.
         # It is neither a classified bare name nor a fixed directory path.
-        if re.match(r"^[a-z]:", tool):
+        if any(exe and re.match(r"^[A-Za-z]:(?![/\\])", exe)
+               for exe in (*stage.wrappers, stage.executable)):
             return True
         words = list(reversed(stage.args))
         if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):

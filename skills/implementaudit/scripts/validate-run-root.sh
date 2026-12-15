@@ -2292,36 +2292,51 @@ def is_rep(p):
     if p.is_symlink():return True
     try:return bool(getattr(p.lstat(),"st_file_attributes",0)&0x400)
     except OSError:return False
-if not os.path.lexists(phases_dir):sys.exit(0)
 if is_rep(phases_dir):raise ValueError("unsupported external read dependency: aliased phase")
+# Absence does not waive a declared phase. Only a pristine, unfilled
+# planning template may stand alone before dispatch.
+bank_present=os.path.lexists(phases_dir)
+if bank_present and not phases_dir.is_dir():
+    raise ValueError("phase bank is not a directory")
+required=set()
 if roadmap.is_file():
     for row in phase_rows(roadmap.read_text(encoding="utf-8")):
         n=row.get("#",row.get("Phase",""))
         if n.isdigit():
-            pfile=root/"phases"/("phase-"+n+".md")
+            if not bank_present and sys.argv[4]=="undispatched":
+                continue
+            pfile=phases_dir/("phase-"+n+".md")
+            required.add(pfile)
             if is_rep(pfile):raise ValueError("unsupported external read dependency: aliased phase")
             if not pfile.is_file():raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
         if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
         fallback[n]=family(row.get("Status","").lower())
-if sys.argv[3]!="full":sys.exit(0)
+if sys.argv[3]!="full" or not bank_present:sys.exit(0)
 captures=set()
 real_root=os.path.realpath(root)
-found_phases=[]
-for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False):
+def walk_error(exc):
+    raise ValueError("cannot enumerate phase bank: "+str(exc)) from exc
+found_phases=set()
+for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False,onerror=walk_error):
     dirs.sort();files.sort()
     pdir=Path(parent_dir)
     for d in dirs:
         if is_rep(pdir/d):raise ValueError("unsupported external read dependency: aliased phase")
     for fn in files:
         if is_rep(pdir/fn):raise ValueError("unsupported external read dependency: aliased phase")
-        if fn.startswith("phase-") and fn.endswith(".md"):
-            found_phases.append(pdir/fn)
+        name=os.path.normcase(fn)
+        if name.startswith("phase-") and name.endswith(".md"):
+            entry=pdir/fn
+            if entry in found_phases:raise ValueError("ambiguous phase identity")
+            found_phases.add(entry)
+if not required.issubset(found_phases):
+    raise ValueError("declared phase not observed during phase walk")
 for phase in sorted(found_phases):
     if is_rep(phase):raise ValueError("unsupported external read dependency: aliased phase")
     logical_phase=os.path.join(real_root,os.path.relpath(os.path.abspath(phase),root))
     if os.path.normcase(os.path.realpath(phase))!=os.path.normcase(logical_phase):
         raise ValueError("unsupported external read dependency: aliased phase")
-    if not phase.is_file():continue
+    if not phase.is_file():raise ValueError("observed phase is not a regular file")
     if phase.lstat().st_nlink!=1:raise ValueError("unsupported external read dependency: aliased phase")
     text="\n".join(live_lines(phase.read_text(encoding="utf-8")))
     state=family(phase_status(text)) or fallback.get(phase.stem[6:])
@@ -2341,7 +2356,7 @@ for phase in sorted(found_phases):
                 if "\0" in value:raise ValueError("invalid phase evidence")
                 sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" > "$validation_snapshots/captures" ||
+  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" > "$validation_snapshots/captures" ||
     { err "invalid phase evidence"; return; }
   while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
         IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
@@ -2848,7 +2863,12 @@ else
   done
 fi
 
-if [ -d "$run_root/phases" ] || [ -L "$run_root/phases" ] || [ -e "$run_root/phases" ] || [ -n "${WINDIR:-}" ]; then
+bank_state=required
+if [ "$mode" = full ] && [ "$root_done" != yes ] && [ ! -e "$run_root/phases" ] &&
+   cmp -s "$roadmap" "$template_dir/ROADMAP.md"; then
+  bank_state=undispatched
+fi
+if [ "$mode" = full ] || [ -d "$run_root/phases" ] || [ -L "$run_root/phases" ] || [ -e "$run_root/phases" ] || [ -n "${WINDIR:-}" ]; then
   check_done_phase_captures
 fi
 

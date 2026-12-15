@@ -124,6 +124,26 @@ grep -oE '^\| *[0-9]+ *\|' "$tmp/good/ROADMAP.md" | grep -oE '[0-9]+' | sort -un
 done
 bash "$helper" "$tmp/good"
 
+# A declared phase cannot disappear by removing its entire bank.
+cp -R fixtures/run-root-example "$tmp/no-bank"
+mv "$tmp/no-bank/phases" "$tmp/absent-bank"
+if output=$(bash "$helper" "$tmp/no-bank" 2>&1) || [[ $output != *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]; then
+  printf 'run-root-validation.test: missing bank lost a declared phase\n' >&2; exit 1
+fi
+sed -i '/^| 1 |/d' "$tmp/no-bank/ROADMAP.md"
+bash "$helper" "$tmp/no-bank"
+mkdir "$tmp/good/phases/unreadable"
+if [[ $(uname -s) == Linux && $EUID != 0 ]]; then
+  chmod 000 "$tmp/good/phases/unreadable"
+  rc=0
+  output=$(bash "$helper" "$tmp/good" 2>&1) || rc=$?
+  chmod 700 "$tmp/good/phases/unreadable"
+  if [[ $rc != 1 || $output != *'cannot enumerate phase bank'* ]]; then
+    printf 'run-root-validation.test: incomplete phase walk was not diagnosed\n' >&2; exit 1
+  fi
+fi
+rmdir "$tmp/good/phases/unreadable"
+
 # N07. A visible unresolved occurrence on the current phase blocks readiness.
 case_root="$tmp/n07-ready-andon"
 cp -R fixtures/run-root-example "$case_root"
@@ -356,6 +376,27 @@ bash "$helper" "$tmp/smoke-b-result"
   done
 )
 
+# A phase that satisfies the indexed filename must also have its DONE
+# evidence checked through the physical directory entry on Windows.
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    (
+      root="$tmp/case-equivalent"
+      cp -R "$tmp/good" "$root"
+      mkdir -p "$root/evidence"
+      rm "$root/phases/phase-1.md"
+      write_capture_phase "$root/phases/Phase-1.MD" done 'evidence/bank.log'
+      sed -i 's/expected: exit 0$/expected: output line measured/' "$root/phases/Phase-1.MD"
+      printf 'stale\n' > "$root/evidence/bank.log"
+      rc=0
+      output=$(bash "$helper" "$root" 2>&1) || rc=$?
+      [[ $rc == 1 && $output == *'lacks its expected output line'* ]]
+      printf 'measured\n' > "$root/evidence/bank.log"
+      bash "$helper" "$root"
+    )
+    ;;
+esac
+
 # Evidence subdirectories do not redirect lookup to repository metadata.
 (
   root="$tmp/local-path"
@@ -560,14 +601,14 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
   fi
   # A second name for the capture file is an alias as well.
   if ln "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null; then
-    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$outside/mandatory.log" "$root/evidence/mandatory.log"
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$outside/mandatory.log" "$root/evidence/mandatory.log" || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
       printf 'hard-linked capture admitted\n%s\n' "$output" >&2; exit 1
     fi
     rm "$root/evidence/mandatory.log"
     cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
     ln "$spec" "$outside/phase-hardlink.md"
-    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$spec" "$outside/phase-hardlink.md"
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$spec" "$outside/phase-hardlink.md" || exit 1
     if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
       printf 'hard-linked phase file admitted\n%s\n' "$output" >&2; exit 1
     fi

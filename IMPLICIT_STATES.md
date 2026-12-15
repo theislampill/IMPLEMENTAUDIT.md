@@ -2939,6 +2939,18 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
+The full root reader requires every numeric ROADMAP phase to resolve and
+to be observed in the phase walk. A missing bank cannot dispense with a
+declared phase. A nonterminal planning template, still exactly the shipped
+ROADMAP and without a bank, is undispatched. Discovery compares filename
+components using the host's path rules and fails on enumeration errors.
+The Windows wrong-line contrast and missing-bank controls live in
+tests/run-root-validation.test.sh. This is a structural observation,
+not a guarantee against later changes. In local command classification,
+inspect the decoded executable and all wrapper paths before using their
+basenames. A drive-relative component still depends on the drive's
+working directory even when it includes subdirectories.
+
 The phase validator applies the same logical anchor before DONE to every
 declared capture, with or without a coverage field, and to evidence rows.
 One owner in the generator names the capture, its anchor and its boundary
@@ -2953,9 +2965,10 @@ read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
 hard-linked phase file (including broken/file symlinks and live/broken NTFS junctions at `$run_root/phases`, at ROADMAP-named `phases/phase-N.md` before `.is_file()`, or at any entry under `phases/`, entered via `[ -d ] || [ -L ] || [ -e ] || [ -n "${WINDIR:-}" ]` and checked via `is_rep(phases_dir)` before ROADMAP checks) are refused at DONE, and ordinary `validate-phase.sh`
 checks phase links and file hard-link count before reading. After the alias walk,
-the closest bank with both STATE.md and ROADMAP.md beside it owns
-the logical capture root. The marker contents confer no authority.
-Without such a pair, the nearest `phases` directory supplies the draft
+the closest bank beside any of `.claimed`, STATE.md or ROADMAP.md
+bounds the logical capture root. Incomplete planning must never select
+a wider bank. The marker contents confer no authority.
+Without any such marker, the nearest `phases` directory supplies the draft
 root, even within another run's bank. Components use the host's `normcase` semantics, including
 `.IMPLEMENTAUDIT` and `runs`. Windows `Phases` therefore participates in
 the walk. The authority path additionally checks the phase, parent and
