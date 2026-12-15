@@ -571,6 +571,14 @@ done
 # ------------------------------------------------------------------
 authority_run="$repo_root/.IMPLEMENTAUDIT/runs/authority-Ab3Kx9"
 authority_phase="$authority_run/phases/phase-2.md"
+# The alias controls build fixtures beside the run. One left by an earlier run in
+# this checkout would stand where a link is made, so they go before and after.
+remove_alias_fixtures() {
+  for name in outside-phase.md standalone-outside-link.md f4-symdir ext-phases-f4 ext-via-f01 unanch-f01 unanch-ext sib-o01 phases .IMPLEMENTAUDIT; do
+    rm -rf "$repo_root/.IMPLEMENTAUDIT/runs/$name"
+  done
+}
+remove_alias_fixtures
 mkdir -p "$(dirname "$authority_phase")"
 cp fixtures/phase-validation/valid-full-spec.md "$authority_phase"
 printf 'claim_id=0123456789abcdef0123456789abcdef\n' > "$authority_run/.claimed"
@@ -1259,18 +1267,21 @@ for cls in ('reversible-local','irreversible-external'):
                   'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh', 'powershell scripts/build.ps1', 'pwsh build.ps1',
                   # `pwsh` runs a file by default and hands it the later words as data.
                   "pwsh scripts/build.ps1 '; git push origin main'", 'pwsh --noprofile build.ps1',
-                  "bash scripts/build.sh '; git push origin main'", "powershell 'scripts\\build.ps1'", 'powershell ./Build.PS1'):
+                  "bash scripts/build.sh '; git push origin main'", "powershell 'scripts\\build.ps1'", 'powershell ./Build.PS1',
+                  # Windows PowerShell hands plain later words to the script, and a path with forward slashes names a file.
+                  'powershell scripts/build.ps1 release', 'powershell scripts/build.ps1 -Configuration Release', 'powershell scripts/build',
+                  "powershell 'scripts\\build.ps1' -x:1 a=b", "powershell scripts/build.ps1 -Out 'bin\\Release'"):
         rows.append((stage+out, full, ''))
     # Windows PowerShell runs a bare first word as a command. It names no file.
     for stage in ('powershell git push origin main', 'powershell.exe git push origin main', 'powershell build.ps1', 'POWERSHELL npm publish',
-                  # It joins every operand into that command, so a word after a script path is code too.
+                  # It joins every operand into that command, so a later word that is not plain may be code too.
                   "powershell scripts/build.ps1 '; git push origin main'", "powershell 1/1 '; git push origin main'",
-                  'powershell scripts/build.ps1 release',
+                  "powershell scripts/build.ps1 release '; git push origin main'", "powershell scripts/build.ps1 '(git push)' release",
                   # A POSIX option is not PowerShell's: `-e` takes encoded code there.
                   'powershell -e ZwBpAHQAIABwAHUAcwBoACAAIwA/ACAA', 'pwsh -e ZwBpAHQAIABwAHUAcwBoACAA', 'pwsh -eu build.ps1',
                   'powershell --noprofile scripts/build.ps1', 'cmd -e build.bat',
-                  # A word with a backslash may name a module command, and a path with no `.ps1` is not held to be a script.
-                  "powershell 'PowerShellGet\\Update-Module'", 'powershell scripts/build',
+                  # A word with a backslash may name a module command unless it ends in `.ps1`.
+                  "powershell 'PowerShellGet\\Update-Module'", "powershell 'scripts\\build' release",
                   # `cmd` reads standard input unless `/c` is given, and never runs the file it is handed.
                   'cmd build.bat', 'cmd scripts/build.bat'):
         rows.append((stage+out, full, external if local else ''))
@@ -1375,6 +1386,8 @@ alias_twins.append(('symlink-phase-ordinary, hardlink-phase-ordinary, symlink-do
 sym_phase = run_root / 'phases/phase-sym.md'
 try:
     sym_phase.symlink_to(sym_target)
+except FileExistsError:
+    raise
 except OSError:
     sym_phase = None
     print('phase-validation.test: NOTE symlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
@@ -1401,6 +1414,8 @@ ext_phases.mkdir(exist_ok=True)
 symdir_link = symdir_run / 'phases'
 try:
     symdir_link.symlink_to(ext_phases)
+except FileExistsError:
+    raise
 except OSError:
     symdir_link = None
     print('phase-validation.test: NOTE symlink-phases-directory control not run: this platform creates no link here', file=sys.stderr)
@@ -1416,6 +1431,8 @@ if symdir_link is not None:
 hlink_phase = run_root / 'phases/phase-hlink.md'
 try:
     hlink_phase.hardlink_to(sym_target)
+except FileExistsError:
+    raise
 except OSError:
     hlink_phase = None
     print('phase-validation.test: NOTE hardlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
@@ -1436,6 +1453,8 @@ via_in_run = run_root / 'via'
 try:
     via_in_phases.symlink_to(ext_via / 'sub')
     via_in_run.symlink_to(ext_via / 'sub')
+except FileExistsError:
+    raise
 except OSError:
     via_in_phases = via_in_run = None
     print('phase-validation.test: NOTE symlink-dotdot control not run: this platform creates no link here', file=sys.stderr)
@@ -1453,6 +1472,8 @@ shadow_run = run_root.parent / '.IMPLEMENTAUDIT/runs/f01-shadow'
 shadow_link = shadow_run / 'phases'
 try:
     shadow_link.symlink_to(ext_via)
+except FileExistsError:
+    raise
 except OSError:
     shadow_link = None
     print('phase-validation.test: NOTE phases-shadow control not run: this platform creates no link here', file=sys.stderr)
@@ -1464,6 +1485,8 @@ if shadow_link is not None:
 outside_link = run_root.parent / 'standalone-outside-link.md'
 try:
     outside_link.symlink_to(sym_target)
+except FileExistsError:
+    raise
 except OSError:
     outside_link = None
     print('phase-validation.test: NOTE outside-link control not run: this platform creates no link here', file=sys.stderr)
@@ -1494,6 +1517,8 @@ unanch_ext = run_root.parent / 'unanch-ext'
 unanch_via = unanch_dir / 'via'
 try:
     unanch_via.symlink_to(unanch_ext / 'sub')
+except FileExistsError:
+    raise
 except OSError:
     unanch_via = None
     print('phase-validation.test: NOTE unanchored-via-dotdot control not run: this platform creates no link here', file=sys.stderr)
@@ -1542,6 +1567,8 @@ if proc.returncode != 0:
 sib_link = sib_base / 'r10'
 try:
     sib_link.symlink_to(sib_base / 'r10-real')
+except FileExistsError:
+    raise
 except OSError:
     sib_link = None
     print('phase-validation.test: NOTE sibling-prefix control not run: this platform creates no link here', file=sys.stderr)
@@ -1561,6 +1588,7 @@ else
   fail=$((fail + 1))
 fi
 rm -rf "$authority_run"
+remove_alias_fixtures
 
 # Relations of the pure command-row grammar: field order, quoted extent,
 # superseded contracts, the closed display set, each added stage component,

@@ -222,14 +222,17 @@ inside the tree. A device, an absolute, home or parent path, and a wrapper
 option that moves the directory (`env -C`, `sudo -D`, `--chdir`) leave the
 script unknown and fail local admission like `sh -c`. Each shell family
 has its own command line. The options `-e`, `-u`, `-x`, `-eu`,
-`--noprofile` and `--norc` are read past only for a POSIX shell, and
-`--noprofile` for `pwsh`; under PowerShell `-e` takes encoded code.
-Windows PowerShell (`powershell`) joins all its operands into one command
-text, and a word with a backslash may name a module command there, so only
-one lone path with a directory to a `.ps1` file is a script run. A script
-with arguments runs under `pwsh`, which hands them to the file. `cmd`
-reads standard input unless `/c` is given, so it is never a local script
-run. The `-File` and `/c` forms are not read and fail local admission.
+`--noprofile` and `--norc`, spelled so, are read past only for a POSIX
+shell (`sh`, `bash`, `dash`, `zsh`, `ksh`), and `--noprofile` for `pwsh`;
+under PowerShell `-e` takes encoded code. These shells hand later words to
+the script as data. Windows PowerShell (`powershell`) joins all its
+operands into one command text. Its first operand must be a path with a
+directory; with a backslash it must end in `.ps1`, because such a word may
+name a module command; and each later word must be plain (letters, digits
+and `_ . / \ = : -`), because any other word may be code there. A row is read
+with POSIX quoting, so a word with backslashes is quoted. `cmd` reads
+standard input unless `/c` is given, so it is never a local script run.
+The `-File` and `/c` forms are not read and fail local admission.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.

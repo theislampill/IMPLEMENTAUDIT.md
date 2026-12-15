@@ -1682,7 +1682,7 @@ if bash "$helper" --claim-only "$claim_root" --repo-root "$alias_claim_repo" >/d
   printf 'run-root-validation.test: lexical dot repo-root alias must fail\n' >&2; exit 1
 fi
 mkdir -p "$tmp/claim-alias-target"
-if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null; then
+if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null && [ -L "$tmp/claim-alias-component" ]; then
   if bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" >/dev/null 2>&1; then
     printf 'run-root-validation.test: symlink-component dotdot alias must fail before normalisation\n' >&2; exit 1
   fi
@@ -1696,7 +1696,7 @@ cp -a "$claim_root" "$copied_repo/copied-root"
 if bash "$helper" --claim-only "$copied_repo/copied-root" --repo-root "$copied_repo" >/dev/null 2>&1; then
   printf 'run-root-validation.test: copied claim must fail strict custody\n' >&2; exit 1
 fi
-if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null; then
+if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null && [ -L "$tmp/claim-only-link" ]; then
   if bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" >/dev/null 2>&1; then
     printf 'run-root-validation.test: symlinked claim root must fail strict custody\n' >&2; exit 1
   fi

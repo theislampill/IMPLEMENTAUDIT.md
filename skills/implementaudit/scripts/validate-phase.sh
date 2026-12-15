@@ -1432,12 +1432,15 @@ def check_commands():
             moved = any(wrapper in _MOVES_DIRECTORY and _MOVES_DIRECTORY[wrapper].match(option)
                         for wrapper, option, _, _ in stage.options)
             # Windows PowerShell joins all its operands into one command
-            # text, and a word with a backslash may name a module command.
-            # Only one lone path with a directory to a `.ps1` file runs a
-            # script and nothing else. `cmd` reads standard input unless
-            # `/c` is given, and that form is not read.
+            # text. The first must be a path with a directory; with a
+            # backslash and no `.ps1` it may name a module command. A later
+            # word is data for the script only while it is a plain word;
+            # any other word may be code there. `cmd` reads standard input
+            # unless `/c` is given, and that form is not read.
             inline = tool == "cmd" or (tool == "powershell" and (
-                len(words) != 1 or "/" not in words[-1].replace("\\", "/") or not words[-1].lower().endswith(".ps1")))
+                not words or "/" not in words[-1].replace("\\", "/")
+                or ("\\" in words[-1] and not words[-1].lower().endswith(".ps1"))
+                or not all(re.fullmatch(r"[A-Za-z0-9_./\\=:-]+", word) for word in words[:-1])))
             return (not words or unresolved(words[-1]) or moved or inline or
                     not _SCRIPT_FILE.fullmatch(words[-1].replace("\\", "/")))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
