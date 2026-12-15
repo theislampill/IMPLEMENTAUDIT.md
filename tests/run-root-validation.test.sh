@@ -1385,10 +1385,12 @@ report: terminal | outcome=succeeded' '' pass
 # An exact reference to a chain at its threshold is not bare evidence
 # for the single overrun. Keep a genuine historical bare reference valid.
 cp -R "$tmp/poll-budget-green/background/chain-a" "$tmp/poll-budget-red/background/chain-b"
-for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt; do
+anchor="$(git rev-parse HEAD)"
+for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt \
+                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" /chain-a; do
   cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
   sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | record | $reference | resolved |" "$tmp/poll-budget-red/STATE.md"
-  if [[ $reference == *chain-b* ]]; then
+  if [[ $reference == *chain-b* || $reference == /chain-a ]]; then
     if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
       echo "foreign chain evidence accepted" >&2
       exit 1

@@ -2455,17 +2455,35 @@ args=iter(sys.argv[population_end:])
 chains=list(zip(args,args))
 entries={}
 def reference_chain(value,scope=False):
-    # Interpret explicit relative references lexically. The attribution
-    # decision does not read the referenced file or resolve an alias.
+    # Return an actual identity, None for historical bare evidence,
+    # or the empty string for invalid or ambiguous attribution.
     if value in known:return value
+    if not value:return ""
+    anchored=False
+    wrapped=False
+    while value:
+        if value in known:return value
+        anchor=re.fullmatch(r"(.+?)\s+@[a-fA-F0-9]{40}", value)
+        if anchor and not scope and not anchored:
+            anchored=True
+            value=anchor[1].strip()
+        elif value.startswith("\x60") and value.endswith("\x60") and not wrapped:
+            wrapped=True
+            value=value[1:-1].strip()
+        else:break
+    if value in known:return value
+    if not value or "\x60" in value or re.search(r"(?:^|\s)@",value):return ""
+    # Refuse rooted, drive-qualified and parent references before
+    # collapsing unambiguous relative separators and dot components.
+    if value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
     parts=[p for p in value.replace("\\","/").split("/") if p not in ("",".")]
-    if "background" in parts:
-        if (value.startswith(("/","\\")) or parts[0]!="background" or
-                len(parts)<2 or ".." in parts or scope and len(parts)!=2):
-            return ""
+    if not parts or ".." in parts:return ""
+    if parts[0]=="background":
+        if len(parts)<2 or scope and len(parts)!=2:return ""
         return parts[1]
     if len(parts)==1 and parts[0] in known:return parts[0]
-    return "" if scope else None
+    if scope or "background" in parts:return ""
+    return None
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
     if cells[-5]!="hung-command":continue
     body=" ".join(cells[-4].lower().split())

@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Select the supplied STATE independently of flag position. Active
+mechanical records affirm written encoding and an applicable current
+installation or explicit nonapplicability. The historical unenforced
+exception requires an explicit negative citation. A placeholder or
+expectation does not identify an observed exercise. See the portable
+ordering and activation controls in tests/lesson-lift-contract.test.sh.
+
 Portable scoring declines mechanical lesson inputs before any target or
 local-note lookup. Direct scoring preserves uncited ADOPTED_UNENFORCED
 records. Active claims require a regular nonempty target and one final
@@ -1496,6 +1503,12 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Resolve an exact observed chain ID first. Separate whole-cell code
+presentation and the evidence anchor before path interpretation.
+Unresolved explicit syntax, parent and rooted aliases cannot be bare
+evidence. See anchored poll-budget checks in tests/run-root-validation.test.sh.
+This does not verify a commit or grant permission to act.
 
 A relative background evidence path names its chain in the component
 immediately after background. A descendant file is not a different ID.

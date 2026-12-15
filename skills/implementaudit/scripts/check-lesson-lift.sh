@@ -9,15 +9,28 @@ repo_root="."
 state_file="$file"
 portable=no
 shift
+seen_root=no
+seen_state=no
 while [ "$#" -gt 0 ]; do
-  [ "$#" -ge 2 ] && [ -n "$2" ] || fail "missing value for $1"
   case "$1" in
-    --portable) portable=yes; shift ;;
-    --repo-root) repo_root="$2" ;;
-    --state-file) state_file="$2" ;;
+    --portable)
+      [ "$portable" = no ] || fail "duplicate option: $1"
+      portable=yes
+      shift
+      ;;
+    --repo-root|--state-file)
+      [ "$#" -ge 2 ] && [ -n "$2" ] && [[ $2 != --* ]] || fail "missing value for $1"
+      if [ "$1" = --repo-root ]; then
+        [ "$seen_root" = no ] || fail "duplicate option: $1"
+        repo_root="$2"; seen_root=yes
+      else
+        [ "$seen_state" = no ] || fail "duplicate option: $1"
+        state_file="$2"; seen_state=yes
+      fi
+      shift 2
+      ;;
     *) fail "unknown option: $1" ;;
   esac
-  shift 2
 done
 [ -f "$state_file" ] || fail "state file not found: $state_file"
 
@@ -150,22 +163,32 @@ policy="$(awk -v portable="$portable" '
     state=tolower(value["enforcement state"])
     active_claim=tolower(value["mechanically active"])
     citation=tolower(value["cited as countermeasure"])
-    if(active_claim=="unverified" || state=="unverified" ||
-       tolower(value["encoding written"])=="unverified" ||
-       tolower(value["installed current"])=="unverified")
+    written=tolower(value["encoding written"])
+    installed=tolower(value["installed current"])
+    if(active_claim~/^unverified/ || state~/^unverified/ ||
+       written~/^unverified/ || installed~/^unverified/)
       reject("unverified mechanical destination")
-    if((state=="adopted_unenforced" || active_claim=="no") && citation~/^yes/)
-      reject("ADOPTED_UNENFORCED remediation cited as a countermeasure")
-    if(state=="adopted_unenforced" && active_claim=="no" && citation!~/^yes/) exit
+    if(state=="adopted_unenforced" && active_claim=="no") {
+      if(citation!="no") reject("ADOPTED_UNENFORCED requires explicit uncited disposition")
+      exit
+    }
     if(active_claim!="yes" || state!="active")
       reject("checker destination claims active without enforcement state ACTIVE")
+    if(written!="yes" || (installed!="yes" && installed!="n/a"))
+      reject("active checker requires written encoding and current or inapplicable installation")
+    if(citation!="" && citation!="no" && citation!="yes")
+      reject("unverified mechanical citation")
     if(active_claim=="yes") {
       if(!value["target"]) reject("checker destination claims active but names no target file")
       exercise=tolower(value["red exercise"])
-      # Match exactly one final status field. Never run the exercise.
-      if(!match(exercise,/[ \t]+exit[ =:]+[1-9][0-9]*$/) ||
-         RSTART<=1 || substr(exercise,1,RSTART-1)~/(^|[ \t])exit[ =:]+[0-9]/)
-        reject("checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)")
+      # One terminal observed result after a concrete exercise. A status
+      # embedded in a command, expectation or comment cannot supply it.
+      bad="checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
+      if(!match(exercise,/[ \t]+exit[ =:]+[1-9][0-9]*$/) || RSTART<=1) reject(bad)
+      command=trim(substr(exercise,1,RSTART-1))
+      if(command!~/[[:alnum:]]/ || command~/(^|[^[:alnum:]_])exit[ =:]+[0-9]/ ||
+         command~/(^|[ \t])(expected|expect|expectation|pending|unverified|unknown|todo|tbd|none|n\/a)([ \t:]|$)/)
+        reject(bad)
       print "TARGET " value["target"]
     }
   }

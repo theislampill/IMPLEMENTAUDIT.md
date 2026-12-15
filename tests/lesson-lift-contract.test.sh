@@ -116,8 +116,28 @@ done
 
 lesson_refusal 'unverified mechanical destination' "${live/mechanically active: yes/mechanically active: unverified}"
 lesson_refusal 'claimed-vs-active mismatch' "${live/target: tests\/andon-class-contract.test.sh/target: tests}"
+lesson_refusal 'requires written encoding' "${live/encoding written: yes/encoding written: no}"
+lesson_refusal 'requires written encoding' "${live/installed current: n\/a/installed current: no}"
+lesson_refusal 'unverified mechanical destination' "${live/encoding written: yes/encoding written: unverified (pending)}"
+for label in 'unverified' 'expected' 'bash sample (exit=0) expected'; do
+  lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$label exit=1}"
+done
 for result in 'expected-exit=1 exit=0' 'exit=1 exit=0' 'exit=0 (expected exit=1)' 'exit=0'; do
   lesson_refusal 'without a recorded red exercise' "${live/exit=1/$result}"
+done
+
+for variant in first last; do
+  for fixture in quirk-first-occurrence-PASS.md quirk-missing-discriminator-FAIL.md; do
+    args=(--state-file "$fx/$fixture" --repo-root "$repo_root")
+    if [[ $variant == first ]]; then args=(--portable "${args[@]}"); else args+=(--portable); fi
+    rc=0
+    output=$(bash "$scorer" "$fx/reasoned-nolift-PASS.md" "${args[@]}" 2>&1) || rc=$?
+    if [[ $fixture == *FAIL* ]]; then
+      [[ $rc == 1 && $output == *"second distinct occurrence"* ]] || fail "portable flag lost selected state"
+    else
+      [[ $rc == 0 ]] || fail "portable flag refused selected state"
+    fi
+  done
 done
 
 # Two Lesson-lift records in one closure are competing records.
