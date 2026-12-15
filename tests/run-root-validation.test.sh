@@ -959,6 +959,8 @@ fi
     if output=$(bash "$helper" --micro "$root" 2>&1) || [[ $output != *"undeclared extra payload"* ]]; then
       printf 'linked payload admitted in a micro root\n%s\n' "$output" >&2; exit 1
     fi
+  else
+    printf 'run-root-validation.test: NOTE micro-root link controls not run: this platform creates no symbolic link here\n' >&2
   fi
 ) || {
   printf 'run-root-validation.test: a link in a micro root must be refused\n' >&2
@@ -1684,6 +1686,8 @@ if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null; the
   if bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" >/dev/null 2>&1; then
     printf 'run-root-validation.test: symlink-component dotdot alias must fail before normalisation\n' >&2; exit 1
   fi
+else
+  printf 'run-root-validation.test: NOTE claim symlink-component control not run: this platform creates no symbolic link here\n' >&2
 fi
 copied_repo="$tmp/claim-only-copied"
 mkdir -p "$copied_repo"
@@ -1696,6 +1700,8 @@ if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null; then
   if bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" >/dev/null 2>&1; then
     printf 'run-root-validation.test: symlinked claim root must fail strict custody\n' >&2; exit 1
   fi
+else
+  printf 'run-root-validation.test: NOTE claim-root link control not run: this platform creates no symbolic link here\n' >&2
 fi
 
 "${py_cmd[@]}" tests/nonterminal-yield-cases.py

@@ -2952,11 +2952,15 @@ the capture, on the way to it or behind a parent segment is an aliased
 read. So is a capture file with a second hard link, checked when DONE
 looks at the file. A linked phase file, a linked `phases/` directory or subdirectory, and a
 hard-linked phase file (including broken/file symlinks and live/broken NTFS junctions at `$run_root/phases`, at ROADMAP-named `phases/phase-N.md` before `.is_file()`, or at any entry under `phases/`, entered via `[ -d ] || [ -L ] || [ -e ] || [ -n "${WINDIR:-}" ]` and checked via `is_rep(phases_dir)` before ROADMAP checks) are refused at DONE, and ordinary `validate-phase.sh`
-symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A phase path with no `.IMPLEMENTAUDIT` run shape takes the parent of its nearest `phases` directory as the run root, so a directory named `phases` above the run never widens capture containment beyond the root that DONE checks. A change
+symmetrically refuses symlink/junction/hardlink phase aliases (including symlink+`..` traversal and `phases/phases/` shadowing via `realpath` correspondence against the selected run's `phases/` anchor) and resolves nested `phases/` against the run root. A phase path with no `.IMPLEMENTAUDIT` run shape takes the parent of its nearest directory named exactly `phases` as the run root, so a directory named `phases` above a run whose own directory has that exact name does not widen capture containment beyond the root that DONE checks. The root is inferred from the path alone: a run kept below the canonical `phases` directory, a phase file outside any `phases` directory and a differently cased `Phases` on a case-insensitive file system still take the outer directory, a `phases` directory nested below the run's own takes the inner one, and the link walk runs to the outermost, so a linked ancestor named `phases` refuses an unaliased run. A change
 of the file between that look and a later reader is not excluded outside
 the disposition read set. `check-closure-surface.sh` reads the captures
 its closure rows name and does not apply this boundary. A `time -o` file is not a `tee` recording, and redirect order around
-a here-string or substitution does not change the role. Open: DONE admits
+a here-string or substitution does not change the role. The role is decided
+stage by stage: a redirect with no word clears its own stage, and a line the
+shell would reject for an error in another stage keeps the role of its
+well-formed stages. Process substitution is not read, so `>(` or `<(` after
+a recorder leaves that stage a redirect with no word. Open: DONE admits
 a lexical `..` or `.` alias inside the selected run that the disposition
 read set refuses; DONE existence does not require the `evidence/`
 directory unless an output line is expected.

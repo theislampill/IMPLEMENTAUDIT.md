@@ -1423,13 +1423,21 @@ def check_commands():
         if tool in ("sh", "bash", "dash", "zsh", "ksh", "pwsh", "powershell", "cmd"):
             # A named script inside the tree remains supported. Inline code,
             # a device, any other path and a moved directory are opaque.
-            while words and words[-1] in ("-e", "-u", "-x", "-eu", "--noprofile", "--norc"):
+            # Each family has its own command line. A POSIX option belongs
+            # to a POSIX shell: PowerShell reads `-e` as encoded code.
+            posix = tool in ("sh", "bash", "dash", "zsh", "ksh")
+            flags = ("-e", "-u", "-x", "-eu", "--noprofile", "--norc") if posix else ("--noprofile",) if tool == "pwsh" else ()
+            while words and words[-1] in flags:
                 words.pop()
             moved = any(wrapper in _MOVES_DIRECTORY and _MOVES_DIRECTORY[wrapper].match(option)
                         for wrapper, option, _, _ in stage.options)
-            # Windows PowerShell reads a bare first word as a command to
-            # run, never as a file. Only a word with a directory names a script.
-            inline = tool == "powershell" and bool(words) and "/" not in words[-1].replace("\\", "/")
+            # Windows PowerShell joins all its operands into one command
+            # text, and a word with a backslash may name a module command.
+            # Only one lone path with a directory to a `.ps1` file runs a
+            # script and nothing else. `cmd` reads standard input unless
+            # `/c` is given, and that form is not read.
+            inline = tool == "cmd" or (tool == "powershell" and (
+                len(words) != 1 or "/" not in words[-1].replace("\\", "/") or not words[-1].lower().endswith(".ps1")))
             return (not words or unresolved(words[-1]) or moved or inline or
                     not _SCRIPT_FILE.fullmatch(words[-1].replace("\\", "/")))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",

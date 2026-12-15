@@ -1256,10 +1256,23 @@ for cls in ('reversible-local','irreversible-external'):
         rows.append((pre+stage, full, external if local else plain))
         rows.append((stage+' < payload.sh'+out, full, external if local else ''))
     for stage in ('sh scripts/build.sh', 'bash -eu ./scripts/build.sh', 'env CI=1 sh scripts/build.sh', 'env -i sh scripts/build.sh',
-                  'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh', 'powershell scripts/build.ps1', 'pwsh build.ps1'):
+                  'sudo -E sh scripts/build.sh', 'time -p sh scripts/build.sh', 'powershell scripts/build.ps1', 'pwsh build.ps1',
+                  # `pwsh` runs a file by default and hands it the later words as data.
+                  "pwsh scripts/build.ps1 '; git push origin main'", 'pwsh --noprofile build.ps1',
+                  "bash scripts/build.sh '; git push origin main'", "powershell 'scripts\\build.ps1'", 'powershell ./Build.PS1'):
         rows.append((stage+out, full, ''))
     # Windows PowerShell runs a bare first word as a command. It names no file.
-    for stage in ('powershell git push origin main', 'powershell.exe git push origin main', 'powershell build.ps1', 'POWERSHELL npm publish'):
+    for stage in ('powershell git push origin main', 'powershell.exe git push origin main', 'powershell build.ps1', 'POWERSHELL npm publish',
+                  # It joins every operand into that command, so a word after a script path is code too.
+                  "powershell scripts/build.ps1 '; git push origin main'", "powershell 1/1 '; git push origin main'",
+                  'powershell scripts/build.ps1 release',
+                  # A POSIX option is not PowerShell's: `-e` takes encoded code there.
+                  'powershell -e ZwBpAHQAIABwAHUAcwBoACAAIwA/ACAA', 'pwsh -e ZwBpAHQAIABwAHUAcwBoACAA', 'pwsh -eu build.ps1',
+                  'powershell --noprofile scripts/build.ps1', 'cmd -e build.bat',
+                  # A word with a backslash may name a module command, and a path with no `.ps1` is not held to be a script.
+                  "powershell 'PowerShellGet\\Update-Module'", 'powershell scripts/build',
+                  # `cmd` reads standard input unless `/c` is given, and never runs the file it is handed.
+                  'cmd build.bat', 'cmd scripts/build.bat'):
         rows.append((stage+out, full, external if local else ''))
     # The local class first refuses a keyword or launcher that hides its program.
     for stage in ("stdbuf -oL sed -n '1,5p'", "nice sed -n '1,5p'", "busybox sed -n '1,5p'", "stdbuf -oL python3 -c 'print(1)'",
@@ -1364,6 +1377,7 @@ try:
     sym_phase.symlink_to(sym_target)
 except OSError:
     sym_phase = None
+    print('phase-validation.test: NOTE symlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
 if sym_phase is not None:
     proc = subprocess.run(['bash', validator, str(sym_phase)], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1389,6 +1403,7 @@ try:
     symdir_link.symlink_to(ext_phases)
 except OSError:
     symdir_link = None
+    print('phase-validation.test: NOTE symlink-phases-directory control not run: this platform creates no link here', file=sys.stderr)
 if symdir_link is not None:
     proc = subprocess.run(['bash', validator, str(symdir_link / 'phase-1.md')], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1403,6 +1418,7 @@ try:
     hlink_phase.hardlink_to(sym_target)
 except OSError:
     hlink_phase = None
+    print('phase-validation.test: NOTE hardlink-phase-ordinary control not run: this platform creates no link here', file=sys.stderr)
 if hlink_phase is not None:
     proc = subprocess.run(['bash', validator, str(hlink_phase)], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1422,6 +1438,7 @@ try:
     via_in_run.symlink_to(ext_via / 'sub')
 except OSError:
     via_in_phases = via_in_run = None
+    print('phase-validation.test: NOTE symlink-dotdot control not run: this platform creates no link here', file=sys.stderr)
 if via_in_phases is not None:
     proc = subprocess.run(['bash', validator, str(run_root / 'phases/via/../phase-1.md')], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1438,6 +1455,7 @@ try:
     shadow_link.symlink_to(ext_via)
 except OSError:
     shadow_link = None
+    print('phase-validation.test: NOTE phases-shadow control not run: this platform creates no link here', file=sys.stderr)
 if shadow_link is not None:
     proc = subprocess.run(['bash', validator, str(shadow_link / 'phases/phase-1.md')], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1448,6 +1466,7 @@ try:
     outside_link.symlink_to(sym_target)
 except OSError:
     outside_link = None
+    print('phase-validation.test: NOTE outside-link control not run: this platform creates no link here', file=sys.stderr)
 if outside_link is not None:
     proc = subprocess.run(['bash', validator, str(outside_link)], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1469,12 +1488,15 @@ unanch_dir = run_root.parent / 'unanch-f01'
 unanch_dir.mkdir(exist_ok=True)
 unanch_ext = run_root.parent / 'unanch-ext'
 (unanch_ext / 'sub').mkdir(parents=True, exist_ok=True)
+# No body is valid at this place, which lies beside the runs, so this control has no twin.
+# It is decided by the named alias diagnostic, which is raised before the body is read.
 (unanch_ext / 'real.md').write_bytes(base_cov.replace(old_row, nested_row, 1).encode())
 unanch_via = unanch_dir / 'via'
 try:
     unanch_via.symlink_to(unanch_ext / 'sub')
 except OSError:
     unanch_via = None
+    print('phase-validation.test: NOTE unanchored-via-dotdot control not run: this platform creates no link here', file=sys.stderr)
 if unanch_via is not None:
     proc = subprocess.run(['bash', validator, str(unanch_dir / 'via/../real.md')], text=True, capture_output=True, timeout=20)
     if proc.returncode == 0 or 'aliased phase' not in proc.stderr:
@@ -1522,6 +1544,7 @@ try:
     sib_link.symlink_to(sib_base / 'r10-real')
 except OSError:
     sib_link = None
+    print('phase-validation.test: NOTE sibling-prefix control not run: this platform creates no link here', file=sys.stderr)
 if sib_link is not None:
     proc = subprocess.run(['bash', validator, str(sib_base / 'r10/../r1/phases/phase-1.md')], text=True, capture_output=True, timeout=20)
     if proc.returncode != 0:

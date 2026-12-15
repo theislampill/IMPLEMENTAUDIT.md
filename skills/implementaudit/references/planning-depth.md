@@ -220,9 +220,16 @@ reclassify. Ordinary named scripts still require separate inspection.
 A shell runs a named script only as one relative path of ordinary names
 inside the tree. A device, an absolute, home or parent path, and a wrapper
 option that moves the directory (`env -C`, `sudo -D`, `--chdir`) leave the
-script unknown and fail local admission like `sh -c`. Windows PowerShell
-(`powershell`) runs a bare first word as a command, so there only a path
-with a directory names a script.
+script unknown and fail local admission like `sh -c`. Each shell family
+has its own command line. The options `-e`, `-u`, `-x`, `-eu`,
+`--noprofile` and `--norc` are read past only for a POSIX shell, and
+`--noprofile` for `pwsh`; under PowerShell `-e` takes encoded code.
+Windows PowerShell (`powershell`) joins all its operands into one command
+text, and a word with a backslash may name a module command there, so only
+one lone path with a directory to a `.ps1` file is a script run. A script
+with arguments runs under `pwsh`, which hands them to the file. `cmd`
+reads standard input unless `/c` is given, so it is never a local script
+run. The `-File` and `/c` forms are not read and fail local admission.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.
