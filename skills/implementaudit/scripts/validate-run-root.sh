@@ -2198,16 +2198,33 @@ PY
   exit 0
 fi
 
-check_recurrence_decision() {
-  local ledger="$1" findings
-  # UTF-8 horizontal space characters, independent of the host Awk locale.
-  # Preserve the Python-free direct ledger path and physical line numbers.
-  findings="$(LC_ALL=C awk -F'|' '
-    function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
-    function unindent(v) {
+# BEGIN generated live-record filter
+live_record() {
+  LC_ALL=C awk '
+    function unpad(v) {
       sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
+    {
+      sub(/\r$/, "")
+      line=unpad($0)
+      if (fence!="") {
+        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
+        print ""; next
+      }
+      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
+      if (line~/^\|/) print line
+      else print
+    }
+  ' "$1"
+}
+# END generated live-record filter
+
+check_recurrence_decision() {
+  local ledger="$1" findings
+  findings="$(live_record "$ledger" | LC_ALL=C awk -F'|' '
+    function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
     function owner_source(v) {
       if (v !~ /owner\/source[ \t]*=/) return ""
       sub(/^.*owner\/source[ \t]*=[ \t]*/, "", v)
@@ -2216,15 +2233,7 @@ check_recurrence_decision() {
       while (v ~ /^\.\//) sub(/^\.\//, "", v)
       return v
     }
-    {
-      sub(/\r$/, "")
-      mark=trim(unindent($0))
-      if (fence!="") {
-        if (index(mark,fence)==1 && mark~/^(````*|~~~~*)$/) fence=""
-        next
-      }
-      if (match(mark,/^(````*|~~~~*)/)) {fence=substr(mark,1,RLENGTH);next}
-    }
+    { mark=trim($0) }
     /^Mechanism-replacement decision:/ {
       if ($0 ~ /^Mechanism-replacement decision:[ \t]*(replace-mechanism|continue|escalate-to-convergence-mode)[ \t]*\([^()]*[[:alnum:]][^()]*\)[ \t]*$/) {
         valid_decision[NR]=1
@@ -2240,6 +2249,7 @@ check_recurrence_decision() {
       new_format=1; next
     }
     in_andon && new_format && mark~/^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
+      if (NF!=10 || $NF!="") {invalid_row=1;next}
       occ=trim($3); cls=trim($5)
       if (occ == "" || cls == "") next
       key=cls SUBSEP occ
@@ -2265,9 +2275,10 @@ check_recurrence_decision() {
         }
         if (!found) missing=missing " " cls
       }
+      if (invalid_row) print "malformed Andon record row in recurrence ledger"
       if (invalid!="") print "invalid Mechanism-replacement decision: line(s)" invalid " (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
       if (missing!="") print "Andon class(es)" missing " reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
-    }' "$ledger")" || { err "Andon ledger read failed"; return; }
+    }')" || { err "Andon ledger read failed"; return; }
   [ -z "$findings" ] || err "$findings"
 }
 
@@ -2377,7 +2388,20 @@ check_background_chains() {
     fi
     polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! awk -F'|' -v n="$budget" '/^##[ \t]/{log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/} log_section && NF>=9 && /^[ \t]*\|/ && ($(NF-5) ~ /^[ \t]*hung-command[ \t]*$/)&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
+       { [ ! -f "$state" ] || ! LC_ALL=C awk -F'|' -v n="$budget" '
+           /^##[ \t]/ {log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/; next}
+           log_section && (NF==9 || NF==10) && /^\|[ \t]*[1-9][0-9]*[ \t]*\|/ &&
+             $(NF-5) ~ /^[ \t]*hung-command[ \t]*$/ {
+             # A budget cited only in an evidence path or another field
+             # does not identify this blocker. Accept the bare record too.
+             body=tolower($(NF-4))
+             gsub(/^[ \t]+|[ \t]+$/, "", body)
+             sub(/^blocker:[ \t]*/, "", body)
+             gsub(/[ \t]+/, " ", body)
+             if (body=="supervision-overrun (poll_budget " n " exceeded)") f=1
+           }
+           END {exit !f}
+         ' "$state"; }; then
       err "background/$id poll_budget exceeded without matching hung-command Andon"
     fi
     if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
@@ -3424,7 +3448,7 @@ if [ -f "$state" ]; then
     }' "$live_state" || err "state evidence validation failed"
 fi
 
-check_background_chains "$run_root" "$live_state"
+check_background_chains "$run_root" "$validation_snapshots/readiness"
 
 # R0037's additive record predicate shares the selected canonical pair and the
 # ordinary structural checks above. It neither binds a host session nor grants

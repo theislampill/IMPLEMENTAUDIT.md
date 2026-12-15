@@ -1213,6 +1213,11 @@ if output=$(bash "$helper" --ledger "$tmp/unicode-row.md" 2>&1) || [[ $output !=
   echo "Unicode-indented occurrence was lost" >&2
   exit 1
 fi
+sed $'/^| 3 /i \xc2\xa0## Notes' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/pseudo-heading.md"
+if output=$(bash "$helper" --ledger "$tmp/pseudo-heading.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "Unicode row padding must not introduce a section" >&2
+  exit 1
+fi
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \
@@ -1339,6 +1344,18 @@ if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_
   echo "illustrative supervision citation was not discriminated" >&2
   exit 1
 fi
+
+for prefix in '' $'\xc2\xa0' $'\xe2\x80\x83'; do
+  cp "$tmp/poll-budget-red/STATE.md" "$tmp/budget-state"
+  sed -i "/^## Occurrence resolution and residuals/i ${prefix}| 1 | o1 | 1 | hung-command | Blocker: supervision-overrun (poll_budget 3 exceeded) | record | log | resolved |" "$tmp/poll-budget-red/STATE.md"
+  bash "$helper" "$tmp/poll-budget-red"
+  sed -i 's/3 exceeded) | record | log |/4 exceeded) | record | poll_budget 3 exceeded |/' "$tmp/poll-budget-red/STATE.md"
+  if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
+    echo "unrelated evidence must not supply a different budget" >&2
+    exit 1
+  fi
+  cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
+done
 
 bg_case poll-budget-green "$new_intent" 'probe: 1 | command: check-chain | result: running
 probe: 2 | command: check-chain | result: running

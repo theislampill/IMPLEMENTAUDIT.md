@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The generated live-record filter in scripts/record-syntax.py normalizes
+horizontal indentation for table rows and fences only. A Unicode-prefixed
+heading is ordinary text. Incomplete repairs cannot replace the previous
+owner. Recurrence and lesson checks retain separate physical reads and
+thresholds. See tests/run-root-validation.test.sh and the padded transport
+repeat in tests/turn-disposition-cases.py.
+
 Direct ledger, micro and full validation count live horizontally indented
 occurrences, including Unicode spaces. Keep fences and physical decision
 order. Only an anchored header establishes the occurrence columns.
@@ -1466,6 +1473,12 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Poll supervision uses the selected live table. The hung-command class
+and overrun blocker with the actual budget must belong to the same row.
+Evidence and countermeasure cells cannot supply the budget. Preserve
+both legacy and modern layouts. See the poll-budget contrasts in
+tests/run-root-validation.test.sh.
 
 Check Andon data width and final border before phase exemption, transport
 binding, supersession or handoff. A row containing Occ and Class as ordinary

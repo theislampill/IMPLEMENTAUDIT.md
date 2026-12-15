@@ -1097,6 +1097,31 @@ START = "# BEGIN generated record syntax (scripts/record-syntax.py)"
 END = "# END generated record syntax"
 
 
+# The standalone ledger and lesson owner must work without Python.
+# Normalize row indentation, never the bytes of a decision or field.
+shell_filter = r"""
+live_record() {
+  LC_ALL=C awk '
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      return v
+    }
+    {
+      sub(/\r$/, "")
+      line=unpad($0)
+      if (fence!="") {
+        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
+        print ""; next
+      }
+      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
+      if (line~/^\|/) print line
+      else print
+    }
+  ' "$1"
+}
+"""
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
@@ -1112,6 +1137,19 @@ def main():
         if current != expected:
             if args.write:
                 path.write_bytes((before + START + expected + END + after).encode())
+            else:
+                stale.append(str(path.relative_to(ROOT)))
+    for name in ("check-lesson-lift.sh", "validate-run-root.sh"):
+        path = SKILL / name
+        content = path.read_bytes().decode("utf-8")
+        start, end = "# BEGIN generated live-record filter", "# END generated live-record filter"
+        if content.count(start) != 1 or content.count(end) != 1:
+            raise SystemExit(f"missing or duplicate live-record projection in {path}")
+        before, current = content.split(start)
+        current, after = current.split(end)
+        if current != shell_filter:
+            if args.write:
+                path.write_bytes((before + start + shell_filter + end + after).encode())
             else:
                 stale.append(str(path.relative_to(ROOT)))
     if stale:

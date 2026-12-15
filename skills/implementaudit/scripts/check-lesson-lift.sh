@@ -25,20 +25,28 @@ case "$quirk_threshold" in
   *) fail "IMPLEMENTAUDIT_QUIRK_THRESHOLD must be 0 or 2" ;;
 esac
 
+# BEGIN generated live-record filter
 live_record() {
-  awk '
+  LC_ALL=C awk '
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      return v
+    }
     {
-      line=$0
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", line)
+      sub(/\r$/, "")
+      line=unpad($0)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
-        next
+        print ""; next
       }
       if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
+      if (line~/^\|/) print line
+      else print
     }
-    {print}
   ' "$1"
 }
+# END generated live-record filter
 content="$(live_record "$file")" || fail "lesson input read failed"
 flat="${content//$'\n'/ }"
 mentions() { grep -qiE "$1" <<<"$flat" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }; }
@@ -138,11 +146,14 @@ if [ "$quirk_threshold" -eq 2 ]; then
   declare -A quirk_discriminator=()
   declare -A quirk_decision=()
 
-  quirk_rows="$(live_record "$state_file" | awk '
-    {line=$0; gsub(/^[[:space:]]+|[[:space:]]+$/,"",line)}
-    line~/^##[[:space:]]/ {in_andon=tolower(line)~/^##[[:space:]]+andon log$/;next}
-    in_andon && /^[[:space:]]*\|/ {
-      gsub(/[[:space:]]*\|[[:space:]]*/, "|", line)
+  quirk_rows="$(live_record "$state_file" | LC_ALL=C awk -F"|" '
+    {line=$0; gsub(/^[ \t]+|[ \t]+$/,"",line)}
+    line~/^##[ \t]/ {in_andon=tolower(line)~/^##[ \t]+andon log$/;modern=0;next}
+    in_andon && /^\|/ {
+      gsub(/[ \t]*\|[ \t]*/, "|", line)
+      if (tolower(line) ~ /^\|#\|occ\|phase\|class\|/) {modern=1;next}
+      if (!modern || line !~ /^\|[0-9]+\|/) next
+      if (NF!=10 || $NF!="") exit 1
       print line
     }
   ')" || fail "cannot read STATE occurrence rows"

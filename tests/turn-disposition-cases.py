@@ -371,6 +371,11 @@ def main():
         ):
             case('r7-closure-state-' + name, 'TERMINAL_CLOSURE', True,
                 lambda r,p,options=options: quirk_rows(r,p,**options))
+        def padded_repeat(root, record):
+            quirk_rows(root, record)
+            replace(root/'STATE.md', '| 2 | q2 |', '\u00a0| 2 | q2 |')
+        case('r7-closure-padded-repeat', 'TERMINAL_CLOSURE', False, padded_repeat,
+             contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
         def quirk_heading(root,record,heading):
             quirk_rows(root,record)
             replace(root/'STATE.md','## Andon log',heading)
