@@ -7,10 +7,12 @@ file="${1:-}"
 [ -f "$file" ] || fail "record file not found: ${file:-<none>}"
 repo_root="."
 state_file="$file"
+portable=no
 shift
 while [ "$#" -gt 0 ]; do
   [ "$#" -ge 2 ] && [ -n "$2" ] || fail "missing value for $1"
   case "$1" in
+    --portable) portable=yes; shift ;;
     --repo-root) repo_root="$2" ;;
     --state-file) state_file="$2" ;;
     *) fail "unknown option: $1" ;;
@@ -47,7 +49,15 @@ live_record() {
       }
       if (policy!="lesson" && line~/^\|/) {
         n=split(line,cells,/\|/)
-        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        for(j=1;j<=n;j++) {
+          cell=unpad(cells[j])
+          # Only the modern repair evidence field treats code padding as
+          # presentation. Never reinterpret a path, outcome or owner tag.
+          if(policy=="repairs" && n==10 && j==8) {
+            while(sub(/^`+/, "", cell) || sub(/`+$/, "", cell)) cell=unpad(cell)
+          }
+          printf "%s%s", (j==1 ? "" : "|"), cell
+        }
         print ""
       } else print raw
     }
@@ -87,7 +97,7 @@ fi
 
 # Determine field ownership once. A field after a wrapped semicolon
 # belongs to this record only if it uses the same recognized vocabulary.
-policy="$(awk '
+policy="$(awk -v portable="$portable" '
   function trim(s) {gsub(/^[ \t]+|[ \t]+$/,"",s);return s}
   function label(s, key) {
     s=tolower(trim(s))
@@ -134,23 +144,37 @@ policy="$(awk '
       reject("no-lift reason is insufficient — record a substantive reason")
     destination=tolower(value["destination"])
     if(destination!~/^(checker|deterministic test)([ \t]|$)/) exit
+    # Only this owner interprets selected fields. The portable consumer
+    # must decline an external input before any target or host-note read.
+    if(portable=="yes") {print "EXTERNAL";exit}
     state=tolower(value["enforcement state"])
     active_claim=tolower(value["mechanically active"])
-    if((state=="adopted_unenforced" || active_claim=="no") && tolower(value["cited as countermeasure"])~/^yes/)
+    citation=tolower(value["cited as countermeasure"])
+    if(active_claim=="unverified" || state=="unverified" ||
+       tolower(value["encoding written"])=="unverified" ||
+       tolower(value["installed current"])=="unverified")
+      reject("unverified mechanical destination")
+    if((state=="adopted_unenforced" || active_claim=="no") && citation~/^yes/)
       reject("ADOPTED_UNENFORCED remediation cited as a countermeasure")
-    if(active_claim~/^yes/) {
-      if(state!="active") reject("checker destination claims active without enforcement state ACTIVE")
+    if(state=="adopted_unenforced" && active_claim=="no" && citation!~/^yes/) exit
+    if(active_claim!="yes" || state!="active")
+      reject("checker destination claims active without enforcement state ACTIVE")
+    if(active_claim=="yes") {
       if(!value["target"]) reject("checker destination claims active but names no target file")
-      if(tolower(value["red exercise"])!~/.+exit[ =:]+[1-9][0-9]*([^0-9]|$)/)
+      exercise=tolower(value["red exercise"])
+      # Match exactly one final status field. Never run the exercise.
+      if(!match(exercise,/[ \t]+exit[ =:]+[1-9][0-9]*$/) ||
+         RSTART<=1 || substr(exercise,1,RSTART-1)~/(^|[ \t])exit[ =:]+[0-9]/)
         reject("checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)")
       print "TARGET " value["target"]
     }
   }
 ' <<<"$content")" || fail "record scan failed"
 case "$policy" in
+  EXTERNAL) exit 3 ;;
   "ERROR "*) fail "${policy#ERROR }" ;;
   "TARGET "*) target="${policy#TARGET }"
-    [ -s "$repo_root/$target" ] || fail "claimed-vs-active mismatch: destination is a checker/test claimed active, but target '$target' is missing/empty" ;;
+    [ -f "$repo_root/$target" ] && [ -s "$repo_root/$target" ] || fail "claimed-vs-active mismatch: destination is a checker/test claimed active, but target '$target' is missing/empty" ;;
 esac
 
 # Repeated host/tool failures reuse the existing transport-infrastructure
@@ -247,6 +271,7 @@ if [ "$quirk_threshold" -eq 2 ]; then
     decision="${quirk_decision[$repeat_key]:-}"
     [ -n "$decision" ] || fail "environment-quirk signature '$signature' reached 2 distinct occurrences without Workaround: or Not memoized:"
     if [ "$decision" = Workaround ]; then
+      [ "$portable" != yes ] || exit 3
       shared_root="$repo_root"
       if common_dir="$(git -C "$repo_root" rev-parse --git-common-dir 2>/dev/null)"; then
         shared_root="$(unset CDPATH; cd -- "$repo_root" && cd -- "$(dirname -- "$common_dir")" && pwd -P)"

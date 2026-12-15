@@ -114,6 +114,12 @@ for policy in "$live" "$wrapped"; do
 ${policy/target: tests\/andon-class-contract.test.sh/target: tests\/does-not-exist-xyz.test.sh}"
 done
 
+lesson_refusal 'unverified mechanical destination' "${live/mechanically active: yes/mechanically active: unverified}"
+lesson_refusal 'claimed-vs-active mismatch' "${live/target: tests\/andon-class-contract.test.sh/target: tests}"
+for result in 'expected-exit=1 exit=0' 'exit=1 exit=0' 'exit=0 (expected exit=1)' 'exit=0'; do
+  lesson_refusal 'without a recorded red exercise' "${live/exit=1/$result}"
+done
+
 # Two Lesson-lift records in one closure are competing records.
 adv_fail "duplicate competing records" \
 'IMPLEMENTAUDIT_PHASE_VERIFY

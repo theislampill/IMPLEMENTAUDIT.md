@@ -1228,6 +1228,7 @@ done
 for update in 'pending; prior-owner/source=eval/third.py | - | open (rerun pending)' \
               'repair; owner/source=eval/third.py | | ' \
               'repair; owner/source=eval//shared.py | checked | resolved' \
+              $'repair; owner/source=eval/third.py | `\xc2\xa0` | resolved' \
               $'repair; owner/source=eval/third.py | \xc2\xa0 | resolved' \
               'repair; owner/source=eval/./shared.py | checked | resolved'; do
   sed "/^| 3 |/a | 4 | o3 | direct | regression | note | $update |" \
@@ -1384,10 +1385,10 @@ report: terminal | outcome=succeeded' '' pass
 # An exact reference to a chain at its threshold is not bare evidence
 # for the single overrun. Keep a genuine historical bare reference valid.
 cp -R "$tmp/poll-budget-green/background/chain-a" "$tmp/poll-budget-red/background/chain-b"
-for reference in log chain-a background/chain-a chain-b background/chain-b; do
+for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt; do
   cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
   sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | record | $reference | resolved |" "$tmp/poll-budget-red/STATE.md"
-  if [[ $reference == *chain-b ]]; then
+  if [[ $reference == *chain-b* ]]; then
     if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
       echo "foreign chain evidence accepted" >&2
       exit 1

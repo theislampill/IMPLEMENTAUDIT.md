@@ -411,6 +411,20 @@ def main():
                 contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition', expected_exit=3)
         case('r37-yield-open-andon', 'NONTERMINAL_YIELD', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)')]))
+        # Portable admission cannot depend on the presence of the checker.
+        def checker_case(root, record, destination, present):
+            body = (ROOT/'fixtures/lesson-lift/checker-active-ok-PASS.md').read_text()
+            lesson = 'Lesson-lift:' + body.split('Lesson-lift:')[1].split('AUDIT_COMPLETE')[0]
+            assert lesson.count('destination: checker\nor deterministic test;') == 1
+            lesson = lesson.replace('destination: checker\nor deterministic test;', destination+';')
+            if not present:
+                lesson = lesson.replace('target: tests/andon-class-contract.test.sh', 'target: tests/absent-tool.sh')
+            record.write_text(record.read_text()+'\n'+lesson)
+        for idx,dest in enumerate(('destination : checker','destination\t: checker','destination: deterministic\ntest')):
+            for present in (True,False):
+                case(f'r7-portable-destination-{idx}-{present}', 'TERMINAL_CLOSURE', False,
+                     lambda r,p: checker_case(r,p,dest,present),
+                     contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition',expected_exit=3)
         def separated_andon(root, record, prefix, outcome='open (rerun pending)'):
             andon_rows(root, record, [('o17','evidence-mismatch',outcome)])
             state = root / 'STATE.md'

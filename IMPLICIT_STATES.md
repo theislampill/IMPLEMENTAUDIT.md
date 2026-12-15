@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Portable scoring declines mechanical lesson inputs before any target or
+local-note lookup. Direct scoring preserves uncited ADOPTED_UNENFORCED
+records. Active claims require a regular nonempty target and one final
+nonzero result token. A recorded exercise is not an execution receipt.
+Code delimiters do not make blank rerun evidence substantive. See
+tests/lesson-lift-contract.test.sh and tests/turn-disposition-cases.py.
+
 Use one selected lesson record for field recognition, order-independent
 reason quality and mechanical target, state and red-exercise checks.
 Unrelated text cannot supply those fields. Eligibility trims horizontal
@@ -1489,6 +1496,11 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+A relative background evidence path names its chain in the component
+immediately after background. A descendant file is not a different ID.
+Preserve actual chain IDs and reject contradictory or ambiguous path
+attribution before considering bare evidence. See the poll-budget tests.
 
 Interpret explicit evidence against all observed chain IDs before
 matching overruns. A chain at threshold or a foreign background path

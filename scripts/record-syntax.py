@@ -1121,7 +1121,15 @@ live_record() {
       }
       if (policy!="lesson" && line~/^\|/) {
         n=split(line,cells,/\|/)
-        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        for(j=1;j<=n;j++) {
+          cell=unpad(cells[j])
+          # Only the modern repair evidence field treats code padding as
+          # presentation. Never reinterpret a path, outcome or owner tag.
+          if(policy=="repairs" && n==10 && j==8) {
+            while(sub(/^`+/, "", cell) || sub(/`+$/, "", cell)) cell=unpad(cell)
+          }
+          printf "%s%s", (j==1 ? "" : "|"), cell
+        }
         print ""
       } else print raw
     }

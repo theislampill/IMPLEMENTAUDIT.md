@@ -1717,7 +1717,8 @@ try:
                     if not match:refuse('unsupported deliverable declaration; requires one literal path per bullet')
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
             if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
-            run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--repo-root',repo,'--state-file',str(state_path)])
+            lesson=run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--portable','--repo-root',repo,'--state-file',str(state_path)],allowed=(0,3))
+            if lesson.returncode==3:refuse('unsupported external lesson-lift dependency')
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
@@ -2220,7 +2221,15 @@ live_record() {
       }
       if (policy!="lesson" && line~/^\|/) {
         n=split(line,cells,/\|/)
-        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        for(j=1;j<=n;j++) {
+          cell=unpad(cells[j])
+          # Only the modern repair evidence field treats code padding as
+          # presentation. Never reinterpret a path, outcome or owner tag.
+          if(policy=="repairs" && n==10 && j==8) {
+            while(sub(/^`+/, "", cell) || sub(/`+$/, "", cell)) cell=unpad(cell)
+          }
+          printf "%s%s", (j==1 ? "" : "|"), cell
+        }
         print ""
       } else print raw
     }
@@ -2238,7 +2247,7 @@ live_record() {
 
 check_recurrence_decision() {
   local ledger="$1" findings
-  findings="$(live_record "$ledger" | LC_ALL=C awk -F'|' '
+  findings="$(live_record "$ledger" repairs | LC_ALL=C awk -F'|' '
     function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
     function owner_source(v, rest, path, n) {
       # A prior-owner/source annotation is not a repair field. Never let
@@ -2259,7 +2268,6 @@ check_recurrence_decision() {
       return path
     }
     function repair_complete(evidence,outcome) {
-      gsub(/^`+|`+$/, "", evidence)
       if(tolower(trim(evidence))~/^(-|none|pending|todo|tbd|unknown|n\/a|not applicable)?$/) return 0
       return outcome=="resolved" || outcome=="open (rerun pending)" ||
         outcome=="blocked (handoff condition)" ||
@@ -2445,9 +2453,19 @@ population_end=3+int(sys.argv[2])
 known=set(sys.argv[3:population_end])
 args=iter(sys.argv[population_end:])
 chains=list(zip(args,args))
-def chain_name(value):
-    return value.removeprefix("background/")
 entries={}
+def reference_chain(value,scope=False):
+    # Interpret explicit relative references lexically. The attribution
+    # decision does not read the referenced file or resolve an alias.
+    if value in known:return value
+    parts=[p for p in value.replace("\\","/").split("/") if p not in ("",".")]
+    if "background" in parts:
+        if (value.startswith(("/","\\")) or parts[0]!="background" or
+                len(parts)<2 or ".." in parts or scope and len(parts)!=2):
+            return ""
+        return parts[1]
+    if len(parts)==1 and parts[0] in known:return parts[0]
+    return "" if scope else None
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
     if cells[-5]!="hung-command":continue
     body=" ".join(cells[-4].lower().split())
@@ -2457,12 +2475,11 @@ for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitli
     if len(tags)>1:continue
     # Older rows can use the exact chain ID as the entire evidence
     # reference. Substrings and unscoped repeated budgets never bind it.
-    scope=chain_name(tags[0].strip()) if tags else None
-    reference=cells[-2]
-    if reference in known or reference.startswith("background/"):
-        name=chain_name(reference)
-        if name not in known or scope is not None and scope!=name:continue
-        scope=name
+    scope=reference_chain(tags[0].strip(),True) if tags else None
+    reference=reference_chain(cells[-2])
+    if reference is not None:
+        if reference not in known or scope is not None and scope!=reference:continue
+        scope=reference
     if scope is not None and scope not in known:continue
     entries.setdefault(match[1],set()).add(scope)
 for chain,budget in chains:
