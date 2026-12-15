@@ -1,0 +1,77 @@
+{
+  "status": "PARTIAL",
+  "scope": "R2_STDOUT_FORMAT_AND_MOCKED_CONTROL_FLOW",
+  "native_execution": "NOT_PERFORMED",
+  "cases": [
+    {
+      "case": "launcher_stdout",
+      "scope": "MOCKED_WRAPPER_NO_NATIVE_OR_SOCKET",
+      "json_line": {
+        "case": "registration",
+        "wrapper_returncode": 0,
+        "wrapper_stdout": "{\"mock_supervisor\":true}\n"
+      },
+      "flushes": 1,
+      "wrapper_waited": true
+    },
+    {
+      "case": "supervisor_normal",
+      "scope": "MOCKED_EXACT_CHILD_NO_NATIVE_OR_SOCKET",
+      "json_line": {
+        "case": "stalled-stream",
+        "native_returncode": 0,
+        "supervisor_deadline_reached": false,
+        "terminal_result_count": 1,
+        "exact_child_waited": true
+      },
+      "flushes": 1,
+      "wait_deadlines": [
+        4
+      ],
+      "signals": [],
+      "record_after_final_wait": true
+    },
+    {
+      "case": "supervisor_term",
+      "scope": "MOCKED_EXACT_CHILD_NO_NATIVE_OR_SOCKET",
+      "json_line": {
+        "case": "stalled-stream",
+        "native_returncode": 143,
+        "supervisor_deadline_reached": true,
+        "terminal_result_count": 0,
+        "exact_child_waited": true
+      },
+      "flushes": 1,
+      "wait_deadlines": [
+        4,
+        5
+      ],
+      "signals": [
+        "SIGTERM"
+      ],
+      "record_after_final_wait": true
+    },
+    {
+      "case": "supervisor_kill",
+      "scope": "MOCKED_EXACT_CHILD_NO_NATIVE_OR_SOCKET",
+      "json_line": {
+        "case": "stalled-stream",
+        "native_returncode": -9,
+        "supervisor_deadline_reached": true,
+        "terminal_result_count": 0,
+        "exact_child_waited": true
+      },
+      "flushes": 1,
+      "wait_deadlines": [
+        4,
+        5,
+        3
+      ],
+      "signals": [
+        "SIGTERM",
+        "SIGKILL"
+      ],
+      "record_after_final_wait": true
+    }
+  ]
+}

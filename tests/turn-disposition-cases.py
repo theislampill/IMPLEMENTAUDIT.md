@@ -112,6 +112,11 @@ def main():
             output = completed.stdout + completed.stderr
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
             passed &= expected_exit is None or completed.returncode == expected_exit
+            if name.startswith(('r37-bank-', 'phase-key-')) and not expected:
+                passed &= not completed.stdout.strip() and 'no disposition' in completed.stderr
+            if name == 'terminal-duplicate':
+                passed &= (contains in completed.stderr.splitlines() and 'Traceback' not in completed.stderr
+                           and 'no disposition' in completed.stderr and not completed.stdout.strip())
             if expected and completed.returncode == 0:
                 try:
                     result = json.loads(completed.stdout.splitlines()[-1])
@@ -141,12 +146,107 @@ def main():
                             'pass': bool(passed), 'output': output})
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
+        claim = 'claim: C1 | surface: source | status: verified | evidence-surface: source'
+        for order in ('verified | status: failed', 'failed | status: verified'):
+            case('r37-conflicting-claim-' + order.split()[0], 'TERMINAL_CLOSURE', False,
+                 lambda r, p: replace(p, claim, claim.replace('verified', order)),
+                 contains='ambiguous closure claim field', expected_exit=1)
+        example = '~~~~example\n' + claim + '\n~~~~'
+        case('r37-example-claim-only', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, claim, example), contains='unclosed required closure claim', expected_exit=1)
+        case('r37-live-plus-example-claim', 'TERMINAL_CLOSURE', True,
+             lambda r, p: replace(p, claim, example + '\n' + claim))
+
+        for i, pair in enumerate(('status : failed | status: verified', 'status: verified | status : failed')):
+            case(f'r37-padded-status-{i}', 'TERMINAL_CLOSURE', False,
+                 lambda r,p: replace(p, 'status: verified', pair),
+                 contains='ambiguous closure claim field', expected_exit=1)
+        case('r37-compact-mutation', 'TERMINAL_CLOSURE', False,
+             lambda r,p: replace(p, claim, claim + ' | external-kind:mutation'),
+             contains='external mutation requires external-mutation-record', expected_exit=1)
+
+        def illustrate(text):
+            return '~~~~example\n~~~\n' + text + '\n~~~~\n'
+
+        sender = 'sender_run_id: composed-control'
+        case('r37-sender-example', 'AUDITED_HANDOFF', False,
+             lambda r,p: replace(p, sender, illustrate(sender)),
+             contains='missing required identity field: sender_run_id', expected_exit=1)
+        case('r37-sender-mixed', 'AUDITED_HANDOFF', True,
+             lambda r,p: replace(p, sender, illustrate('sender_run_id: example') + sender))
+        extra = '## acceptance criteria\n- [ ] unchecked\n'
+        for live in (True, False):
+            def criteria(root, record):
+                path = root / 'phases/phase-1.md'
+                header = '## Mandatory commands'
+                assert path.read_text().count(header) == 1
+                replace(path, header, (extra if live else illustrate(extra)) + header)
+            case('r37-second-criteria-' + str(live), 'TERMINAL_CLOSURE', not live, criteria,
+                 contains='duplicate acceptance criteria' if live else '', expected_exit=int(live))
+
+        for role, key in [('TERMINAL_CLOSURE', 'Audit object state'), ('AUDITED_HANDOFF', 'Next action')]:
+            for form in ('before', 'after', 'singleton', 'notes', 'fenced'):
+                def indented(root, record):
+                    state = root / 'STATE.md'
+                    text = state.read_text()
+                    original, = [line for line in text.splitlines() if line.startswith('| ' + key + ' |')]
+                    other = '  | ' + key + ' | conflicting |'
+                    if form == 'singleton':
+                        text = text.replace(original, '  ' + original)
+                    elif form == 'before':
+                        text = text.replace(original, other + '\n' + original)
+                    elif form == 'after':
+                        text = text.replace(original, original + '\n' + other)
+                    else:
+                        block = '  ## Notes\n' + other if form == 'notes' else illustrate(other)
+                        text = text.replace('\n## Andon log', '\n' + block + '\n## Andon log')
+                    state.write_text(text)
+                valid = form not in ('before', 'after')
+                case('r37-indented-' + role + form, role, valid, indented,
+                     contains='' if valid else 'duplicate record field: ' + key, expected_exit=int(not valid))
+
+        def move_next_action(root, record):
+            state = root / 'STATE.md'
+            lines = state.read_text().splitlines()
+            action, = [line for line in lines if line.startswith('| Next action |')]
+            lines.remove(action)
+            start = lines.index('## Andon log')
+            lines[start:start] = ['##\tNotes', action, '']
+            state.write_text('\n'.join(lines) + '\n')
+        for role in ('NONTERMINAL_YIELD', 'AUDITED_HANDOFF'):
+            case('r37-tab-notes-' + role, role, False, move_next_action,
+                 contains='missing concrete Next action', expected_exit=1)
+        case('r37-blank-sender', 'AUDITED_HANDOFF', False,
+             lambda r,p: replace(p, sender, 'sender_run_id: \t'),
+             contains='missing required identity field: sender_run_id', expected_exit=1)
+
+        for form in ('live', 'example', 'missing'):
+            def deliverable(root, record):
+                path = root / 'ROADMAP.md'
+                section = '## Deliverables\n- \x60declared.txt\x60\n'
+                if form == 'live':
+                    (root/'declared.txt').write_text('completed work')
+                if form == 'example':
+                    section = illustrate(section)
+                path.write_text(path.read_text() + '\n' + section)
+            case('r37-deliverable-' + form, 'TERMINAL_CLOSURE', form != 'missing', deliverable,
+                 contains='declared.txt' if form == 'missing' else '', expected_exit=int(form == 'missing'))
+
+        for kind, row in [('claim', 'claim : C2 | surface: source | status: failed'),
+                          ('blocker', 'blocker : incomplete')]:
+            for hidden in (False, True):
+                def append_row(root, record):
+                    tail = illustrate(row) if hidden else row
+                    record.write_text(record.read_text() + tail)
+                case(f'r37-padded-{kind}-{hidden}', 'TERMINAL_CLOSURE', hidden, append_row,
+                     contains='' if hidden else 'malformed record key', expected_exit=int(not hidden))
+
         def andon(root, packet):
             state = root / 'STATE.md'
             replace(state, '| Handoff basis | owner-request |', '| Handoff basis | andon |')
             replace(state, 'Owner request request-17 requires another executor', 'provider request-17 is unavailable')
             replace(state, 'Owner executor receives checkpoint C1 and revalidates inputs', 'Owner supplies the terminal request-17 result')
-            state.write_text(state.read_text() + '| 1 | occ-17 | 1 | dependency | provider unavailable | bounded probe request-17 | evidence/owner-request.md | blocked (handoff condition) |\n')
+            state.write_text(state.read_text() + '| 1 | occ-17 | 1 | transport-infrastructure | provider unavailable | bounded probe request-17 | evidence/owner-request.md | blocked (handoff condition) |\n')
             phase = root / 'phases/phase-1.md'
             replace(phase, 'Status recorded here.', 'Status: blocked')
             replace(packet, 'AUDIT_HANDOFF', 'ANDON_HANDOFF')
@@ -232,6 +332,12 @@ def main():
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','resolved')]))
         case('r37-closure-andon-resolved-history', 'TERMINAL_CLOSURE', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)'),('o17','evidence-mismatch','resolved')]))
+        def misplaced_resolution(root, record):
+            andon_rows(root, record, [('o17','evidence-mismatch','open (rerun pending)'),
+                                      ('o17','evidence-mismatch','resolved')])
+            replace(root/'STATE.md', '| 2 | o17', '##\tNotes\n| 2 | o17')
+        case('r37-andon-in-notes', 'TERMINAL_CLOSURE', False, misplaced_resolution,
+             contains='unresolved current Andon', expected_exit=1)
         case('r37-closure-andon-unrelated-resolution', 'TERMINAL_CLOSURE', False,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)'),('o18','evidence-mismatch','resolved')]), contains='Andon')
         case('r37-closure-andon-cross-class-resolution', 'TERMINAL_CLOSURE', False,
@@ -265,6 +371,27 @@ def main():
         ):
             case('r7-closure-state-' + name, 'TERMINAL_CLOSURE', True,
                 lambda r,p,options=options: quirk_rows(r,p,**options))
+        def padded_repeat(root, record):
+            quirk_rows(root, record)
+            replace(root/'STATE.md', '| 2 | q2 |', '\u00a0| 2 | q2 |')
+        case('r7-closure-padded-repeat', 'TERMINAL_CLOSURE', False, padded_repeat,
+             contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
+        def mixed_header(root, record):
+            quirk_rows(root,record)
+            state = root/'STATE.md'
+            raw = state.read_bytes()
+            assert raw.count(b'## Andon log\n\n| #') == 1
+            state.write_bytes(raw.replace(b'## Andon log\n\n| #', b'## Andon log\n\r| #'))
+        case('r7-closure-mixed-header', 'TERMINAL_CLOSURE', False, mixed_header,
+             contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
+        def quirk_heading(root,record,heading):
+            quirk_rows(root,record)
+            replace(root/'STATE.md','## Andon log',heading)
+        for name,heading in [('case','## ANDON LOG'),('tab','##\tAndon log'),
+                             ('illustration','## Andon log\n~~~\n## Example\n~~~')]:
+            case('r7-closure-repeat-'+name,'TERMINAL_CLOSURE',False,
+                 lambda r,p:quirk_heading(r,p,heading),
+                 contains='second distinct occurrence must use Blocker: environment-quirk',expected_exit=1)
         case('r7-closure-state-repeat-missing-discriminator', 'TERMINAL_CLOSURE', False,
             quirk_rows, contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
         for name, options in (
@@ -284,6 +411,21 @@ def main():
                 contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition', expected_exit=3)
         case('r37-yield-open-andon', 'NONTERMINAL_YIELD', True,
             lambda r,p: andon_rows(r,p,[('o17','evidence-mismatch','open (rerun pending)')]))
+        # Portable admission cannot depend on the presence of the checker.
+        def checker_case(root, record, destination, present):
+            body = (ROOT/'fixtures/lesson-lift/checker-active-ok-PASS.md').read_text()
+            lesson = 'Lesson-lift:' + body.split('Lesson-lift:')[1].split('AUDIT_COMPLETE')[0]
+            assert lesson.count('destination: checker\nor deterministic test;') == 1
+            lesson = lesson.replace('destination: checker\nor deterministic test;', destination+';')
+            if not present:
+                lesson = lesson.replace('target: tests/andon-class-contract.test.sh', 'target: tests/absent-tool.sh')
+            record.write_text(record.read_text()+'\n'+lesson)
+        for idx,dest in enumerate(('destination : checker','destination\t: checker','destination: deterministic\ntest',
+                                    'destination: deterministic\ttest','destination: deterministic  test')):
+            for present in (True,False):
+                case(f'r7-portable-destination-{idx}-{present}', 'TERMINAL_CLOSURE', False,
+                     lambda r,p: checker_case(r,p,dest,present),
+                     contains='OUT_OF_PROFILE: unsupported external lesson-lift dependency; no disposition',expected_exit=3)
         def separated_andon(root, record, prefix, outcome='open (rerun pending)'):
             andon_rows(root, record, [('o17','evidence-mismatch',outcome)])
             state = root / 'STATE.md'
@@ -300,7 +442,7 @@ def main():
             state = root / 'STATE.md'
             text = state.read_text()
             header = next(line for line in text.splitlines() if line.startswith('| # | Occ | Phase | Class |'))
-            row = '| 1 | occ-17 | 1 | dependency |'
+            row = '| 1 | occ-17 | 1 | transport-infrastructure |'
             assert text.count(row) == 1
             state.write_text(text.replace(row, '\n## Prior Andon history\n\n' + header + '\n' + row))
 
@@ -308,24 +450,85 @@ def main():
             andon(root, packet)
             state = root / 'STATE.md'
             state.write_text(state.read_text() +
-                '| 2 | occ-17 | 1 | dependency | verified recovery | rerun | evidence/owner-request.md | resolved |\n')
+                '| 2 | occ-17 | 1 | transport-infrastructure | verified recovery | rerun | evidence/owner-request.md | resolved |\n')
 
         case('r37-andon-handoff-outside-current-table', 'AUDITED_HANDOFF', False,
              hide_andon_in_history, contains='Andon handoff lacks exact blocked log/evidence')
         case('r37-andon-handoff-superseded-blocker', 'AUDITED_HANDOFF', False,
              supersede_blocked_andon, contains='Andon handoff lacks exact blocked log/evidence')
+        def mixed_phase_history(root, packet, *, handoff, ordinal):
+            if handoff:
+                supersede_blocked_andon(root, packet)
+                occurrence = 'occ-17'
+            else:
+                andon_rows(root, packet, [('o17','evidence-mismatch','open (rerun pending)'),
+                                          ('o17','evidence-mismatch','resolved')])
+                occurrence = 'o17'
+            state = root/'STATE.md'
+            prefix = f'| {ordinal} | {occurrence} | '
+            assert state.read_text().count(prefix+'1 |') == 1
+            replace(state, prefix+'1 |', prefix+'\u00a0\x601\x60\u00a0 |')
+        for ordinal in (1, 2):
+            case(f'r37-bank-mixed-blocker-{ordinal}', 'AUDITED_HANDOFF', False,
+                 lambda r,p: mixed_phase_history(r,p,handoff=True,ordinal=ordinal),
+                 contains='Andon handoff lacks exact blocked log/evidence', expected_exit=1)
+            case(f'r37-bank-mixed-resolution-{ordinal}', 'TERMINAL_CLOSURE', True,
+                 lambda r,p: mixed_phase_history(r,p,handoff=False,ordinal=ordinal))
+        def malformed_resolution(root, record):
+            mixed_phase_history(root, record, handoff=False, ordinal=2)
+            replace(root/'STATE.md', '| resolved |\n', '| resolved | open (rerun pending)\n')
+        case('r37-bank-incomplete-resolution', 'TERMINAL_CLOSURE', False, malformed_resolution,
+             contains='malformed Andon record row', expected_exit=1)
         case('full-state-template-positive', 'TERMINAL_CLOSURE', True, full_state)
         case('full-state-pending-continuity', 'TERMINAL_CLOSURE', False,
             lambda r,p: (full_state(r,p),replace(r/'STATE.md','## CONTINUITY_DECISION\n\nStatus: none','## CONTINUITY_DECISION\n\nStatus: pending')) and None)
         case('active-rehearsal-does-not-execute', 'TERMINAL_CLOSURE', False,
             lambda r,p: (r/'phases/phase-1.md').write_text((r/'phases/phase-1.md').read_text()+'\nScarce resource budget: real-producer-launch\n') and None,
             contains='unsupported active rehearsal')
+        for label, budget, reason in (
+                ('padded', '  Scarce resource budget : 2 model-calls', 'unsupported active rehearsal'),
+                ('empty', 'Scarce resource budget: ', 'invalid Scarce resource budget'),
+                ('mixed', 'Scarce resource budget: none\n\tScarce resource budget: 2 calls', 'invalid Scarce resource budget')):
+            case('r37-budget-' + label, 'TERMINAL_CLOSURE', False,
+                 lambda r,p: (r/'phases/phase-1.md').write_text((r/'phases/phase-1.md').read_text()+'\n'+budget+'\n') and None,
+                 contains=reason)
         case('missing-andon-phase', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p),replace(p,'Phase: 1\n','')) and None, contains='phase mismatch')
         case('andon-handoff-positive', 'AUDITED_HANDOFF', True, andon)
+        case('andon-unofficial-class','AUDITED_HANDOFF',False,
+             lambda r,p: (andon(r,p),replace(r/'STATE.md','| transport-infrastructure | provider unavailable','| dependency | provider unavailable')) and None,
+             contains='lacks exact blocked log')
+        case('andon-ambiguous-status','AUDITED_HANDOFF',False,
+             lambda r,p: (andon(r,p),replace(r/'phases/phase-1.md','Status: blocked','Status: blocked / done')) and None,
+             contains='lacks blocked phase evidence')
         case('andon-no-count-cap', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p), replace(p, 'Handoff trigger: external-dependency', 'Handoff trigger: retry-cap')) and None)
         case('applicable-plan-positive', 'TERMINAL_CLOSURE', True, plans)
+        def empty_reason(root, record):
+            args = plans(root, record)
+            replace(Path(args[1]), 'accepted refinement', '  \t')
+            return args
+        case('r37-empty-reason', 'TERMINAL_CLOSURE', False, empty_reason,
+             contains='superseded plan lacks', expected_exit=1)
+        for live in (False, True):
+            def plan_example(root, record):
+                args = plans(root, record)
+                path = Path(args[1])
+                original = path.read_text()
+                path.write_text(illustrate(original + '- [ ] example') + (original if live else ''))
+                return args
+            case('r37-plan-example-' + str(live), 'TERMINAL_CLOSURE', live, plan_example,
+                 contains='' if live else 'superseded plan lacks', expected_exit=int(not live))
+
+            def overrun(root, record):
+                path = root / 'cycles.md'
+                decision = 'BOUND_OVERRUN: OWNER_DECISION\n'
+                path.write_text('CYCLE_BOUND: 3\nCYCLES_CONSUMED: 4\n' +
+                                illustrate(decision) + (decision if live else ''))
+                replace(root/'STATE.md', '| Cycle-accounted plans | none |', '| Cycle-accounted plans | cycles.md |')
+                return ['--plan-cycle-record', str(path)]
+            case('r37-cycle-example-' + str(live), 'TERMINAL_CLOSURE', live, overrun,
+                 contains='' if live else 'BOUND_OVERRUN', expected_exit=int(not live))
         case('omitted-applicable-plan', 'TERMINAL_CLOSURE', False,
             lambda r,p: (plans(r,p), None)[1])
         case('multiple-claims-positive', 'TERMINAL_CLOSURE', True,
@@ -355,10 +558,263 @@ def main():
             lambda r,p: (r/'ROADMAP.md').write_text('# Roadmap\n| Phase | Objective | Review | Status |\n|---|---|---|---|\n| 1 | Greeting repair | PASS | done |\n') and None)
         case('directory-ABA-after-owner', 'TERMINAL_CLOSURE', False,
             contains='read-set changed', hook='base="$(dirname "$file")"; mv "$base/evidence" "$base/kept-evidence"; mkdir "$base/evidence"; rmdir "$base/evidence"; mv "$base/kept-evidence" "$base/evidence"')
+        for number,issue,ok in [('1','2',True),('2','1',False)]:
+            case('phase-key-'+number,'TERMINAL_CLOSURE',ok,
+                 lambda r,p: (r/'ROADMAP.md').write_text(
+                     '| Phase | Objective | # | Status |\n|---|---|---|---|\n| '+number+' | repair | '+issue+' | done |\n') and None,
+                 contains='' if ok else 'ROADMAP names phase 2',expected_exit=int(not ok))
         case('documented-review-not-applicable', 'TERMINAL_CLOSURE', True,
             lambda r,p: (r/'ROADMAP.md').write_text('# Roadmap\n| Phase | Objective | Review | Status |\n|---|---|---|---|\n| 1 | Greeting repair | not applicable | done |\n') and None)
+        case('yield-quoted-capture-argument', 'NONTERMINAL_YIELD', True,
+            lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n',
+                "## Mandatory commands\n- producer --label 'note; capture: ../outside; text' - property: structural; capture: evidence/future.log; expected: exit 0\n"))
+        def terminal_pair(r,p,road,local,decision,crlf=False):
+            replace(r/'ROADMAP.md','| done |','| '+road+' |')
+            phase=r/'phases/phase-1.md'
+            replace(phase,'Status: done','Status: '+local+('\nOwner decision: defer reviewed criterion' if decision else ''))
+            if crlf: phase.write_bytes(phase.read_text().replace('\n','\r\n').encode())
+        for name,road,local,decision,crlf,accepted in (
+            ('changed','done','changed',False,False,True),
+            ('crlf','done','done',False,True,True),
+            ('deferral','deferred','deferred',True,False,True),
+            ('unowned','deferred','deferred',False,False,False),
+            ('cross-done','done','deferred',False,False,False),
+            ('cross-defer','deferred','done',True,True,False),
+            ('false-prefix','deferredXYZ','deferred',True,False,False),
+        ):
+            case('closure-family-'+name,'TERMINAL_CLOSURE',accepted,
+                 lambda r,p:terminal_pair(r,p,road,local,decision,crlf),
+                 expected_exit=0 if accepted else 1,
+                 contains='' if accepted else ('deferred phase lacks owner decision' if name=='unowned' else 'nonterminal declared phase'))
+        menu='done / changed / blocked / deferred / unverified'
+        for name,road,local in [('phase', 'done',menu),('road',menu,'done'),('pending','done pending review','done')]:
+            case('unfinished-'+name,'TERMINAL_CLOSURE',False,
+                 lambda r,p:terminal_pair(r,p,road,local,False),
+                 contains='nonterminal declared phase',expected_exit=1)
+        def terminal_mutation(root,record,mode):
+            path=root/'phases/phase-1.md'
+            road=root/'ROADMAP.md'
+            if mode=='duplicate':
+                replace(road,'| none | done |','| none | done |\n| 1 | second objective | none | done |')
+            elif mode=='identity':replace(path,'# Phase 1','# Phase 2')
+            elif mode in ('failed','unfilled','verified'):
+                result={'failed':'fail','unfilled':'pass|fail','verified':'pass'}[mode]
+                replace(path,'- [pass] app.txt','- ['+result+'] app.txt')
+            else:
+                terminal_pair(root,record,'deferred','deferred',False)
+                text=path.read_text().replace('Decision recorded here.','Decision: none')
+                if mode=='outside':text='Owner decision: unrelated item\n'+text
+                else:text+='\nOwner decision: '+('{{OWNER_DECISION}}' if mode=='empty' else 'defer reviewed item')+'\n'
+                path.write_text(text)
+        for name,reason in [('duplicate','duplicate declared phase 1'),('identity','phase identity differs'),
+                            ('failed','unverified required criterion'),('unfilled','unverified required criterion'),
+                            ('verified',''),('outside','deferred phase lacks owner decision'),
+                            ('empty','deferred phase lacks owner decision'),('template','')]:
+            case('terminal-'+name,'TERMINAL_CLOSURE',not reason,lambda r,p:terminal_mutation(r,p,name),
+                 contains=reason,expected_exit=1 if reason else 0)
+        def eligibility(root,record,mode):
+            phase=root/'phases/phase-1.md'
+            road=root/'ROADMAP.md'
+            if mode.startswith('issue'):
+                header='\n## Scope-creep register\n\n| # | Issue | Location | Recommendation | Status |\n|---|---|---|---|---|\n'
+                road.write_text(('' if mode=='issueOnly' else road.read_text())+header+f'| {9 if mode=="issue9" else 1} | sample | line | keep | done |\n')
+            elif mode.startswith('cursor'):
+                replace(root/'STATE.md','| Phase | 1 |','| Phase | '+('9' if mode=='cursor9' else '2')+' |')
+                if mode=='cursorBlocked':
+                    (root/'phases/phase-2.md').write_text(phase.read_text().replace('Phase 1','Phase 2').replace('Status: done','Status: blocked'))
+            elif mode.startswith('defer'):
+                terminal_pair(root,record,'deferred','deferred',False)
+                reason='Owner decision: defer unrelated work'
+                text='\x60\x60\x60\n'+reason+'\n\x60\x60\x60' if mode=='deferFenced' else '## Other\n'+reason
+                phase.write_text(phase.read_text()+'\n'+text+'\n')
+            elif mode=='missingId':replace(phase,'# Phase 1','# Greeting')
+            elif mode=='outOfOrder':phase.write_text(phase.read_text()+'\nIMPLEMENTAUDIT_PHASE_VERIFY\n')
+            else:
+                result="- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"
+                replace(phase,result,{'empty':'','wrong':'- [pass] unrelated: mismatched result',
+                    'duplicateVerify':'- [fail] mismatch\nIMPLEMENTAUDIT_PHASE_VERIFY',
+                    'blank':result.split(':')[0]+': '}[mode])
+        for mode,reason in (
+            ('issue1',''),('issue9',''),('issueOnly','no declared phase population'),
+            ('cursorNext',''),('cursor9','undeclared current phase'),('cursorBlocked','undeclared current phase'),
+            ('deferFenced','deferred phase lacks owner decision'),('deferOther','deferred phase lacks owner decision'),
+            ('missingId','phase identity differs'),('duplicateVerify','phase verification order'),
+            ('outOfOrder','phase verification order'),('empty','unverified required criterion'),
+            ('wrong','unverified required criterion'),('blank','unverified required criterion')):
+            case('eligibility-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:eligibility(r,p,mode),
+                 contains=reason,expected_exit=1 if reason else 0)
+        def cross(root,record,mode):
+            path=root/'phases/phase-1.md'
+            text=path.read_text()
+            evidence="- [pass] app.txt first line reads 'Hello': constructed greeting fixture first-line check"
+            if mode=='placeholder':text=text.replace('constructed greeting fixture first-line check','<evidence>')
+            if mode=='deferNext':terminal_pair(root,record,'deferred','deferred',True);text=path.read_text()
+            cursor={'deferNext':'2','pending':'pending','padded':'02','blank':''}.get(mode)
+            if cursor is not None:replace(root/'STATE.md','| Phase | 1 |',f'| Phase | {cursor} |')
+            if mode.startswith('inline'):
+                assert evidence in text
+                if mode=='inlineFail':text=text.replace(evidence,'- [fail] mismatch')
+                text=text.replace('IMPLEMENTAUDIT_PHASE_VERIFY','Earlier IMPLEMENTAUDIT_PHASE_VERIFY\n'+evidence+'\nPrior AGENTS_UPDATE_DECISION\n\nIMPLEMENTAUDIT_PHASE_VERIFY')
+            path.write_text(text)
+        for mode in ('placeholder','inlineFail','inlineGood','deferNext','pending','padded','blank'):
+            reason=('' if mode=='inlineGood' else 'unverified required criterion' if mode in ('placeholder','inlineFail') else 'undeclared current phase')
+            case('bound-'+mode,'TERMINAL_CLOSURE',not reason,lambda r,p:cross(r,p,mode),
+                 expected_exit=1 if reason else 0,contains=reason)
+        def nested_capture(root,record):
+            child=root/'phases/archive'
+            child.mkdir()
+            (child/'phase-8.md').write_text(f'## Mandatory commands\n- true; capture: {tmp.as_posix()}/outside.log\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n')
+        case('yield-nested-external-capture','NONTERMINAL_YIELD',False,
+             nested_capture,contains='unsupported external read dependency',expected_exit=3)
+        case('closure-contradictory-status', 'TERMINAL_CLOSURE', False,
+            lambda r,p: replace(r/'phases/phase-1.md', 'Status: done', 'Status: open\nStatus: done'))
+        case('yield-leading-external-capture', 'NONTERMINAL_YIELD', False,
+            lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n',
+                f'## Mandatory commands\n- true; capture: {tmp.as_posix()}/outside.log; expected: exit 0\n'),
+            contains='unsupported external read dependency', expected_exit=3)
+        # The last delimiter in the entire phase is the one before capture.
+        # A following command's tags must not accidentally rescue the parser.
+        def final_capture(root, record):
+            phase=root/'phases/phase-1.md'
+            replace(phase, '## Evidence required\n',
+                    f'- true; expected: exit 0; capture: {tmp.as_posix()}/outside.log\n\n## Evidence required\n')
+            assert phase.read_text().rsplit(';', 1)[1].startswith(' capture: ')
+        case('yield-last-external-capture', 'NONTERMINAL_YIELD', False,
+            final_capture, contains='unsupported external read dependency', expected_exit=3)
         case('yield-future-capture-is-not-required', 'NONTERMINAL_YIELD', True,
             lambda r,p: replace(r/'phases/phase-1.md', '## Mandatory commands\n', '## Mandatory commands\n- `true`; capture: evidence/not-produced-yet.log; expected: exit 0\n'))
+        def command_example(root,record):
+            phase=root/'phases/phase-1.md'
+            s=phase.read_text()
+            old=next(line for line in s.splitlines() if line.startswith('- grep'))
+            cmd='- echo verified > evidence/check.log 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: evidence/check.log; expected: output line verified'
+            if root.name in ('example','fenced'):
+                cmd=('' if root.name=='fenced' else old+'\n')+'~~~\n'+cmd+'\n~~~'
+            phase.write_text(s.replace(old,cmd))
+            if root.name in ('present','wrong-line'):
+                (root/'evidence/check.log').write_text('verified\n' if root.name=='present' else 'not verified\n')
+        for name,reason in [('present',''),('absent','declared capture unavailable: evidence/check.log'),
+                            ('wrong-line','lacks its expected output line'),('example',''),
+                            ('fenced','Mandatory commands needs at least one')]:
+            case(name,'TERMINAL_CLOSURE',not reason,command_example,contains=reason,expected_exit=int(bool(reason)))
+        def bank_control(root, record, variant, expected):
+            command_example(root,record)
+            phase = root/'phases/phase-1.md'
+            source = phase.read_text()
+            row = next(line for line in source.splitlines() if line.startswith('- echo verified'))
+            second = row.replace('verified', 'different').replace('check.log','other.log')
+            named = '"evidence/a \u2014 scope: b"'
+            piped = 'echo verified 2>&1 | tee evidence/check.log'
+            rows = {
+                'ascii-name': row.replace(' \u2014 ',' - ').replace('evidence/check.log', named),
+                'stale-name': row.replace(' \u2014 ',' - ').replace('capture: evidence/check.log', 'capture: '+named),
+                'superseded': row.replace(' \u2014 ',' - ').replace('; expected:',' \u2014 expected:'),
+                'special-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; HISTCMD=${PIPESTATUS[0]}; exit "$HISTCMD"'),
+                'split-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; IFS=${PIPESTATUS[0]}; exit $IFS'),
+                'saved-status': row.replace('echo verified > evidence/check.log 2>&1', piped+'; rc=${PIPESTATUS[0]}; exit "$rc"'),
+                'inline-display': row.replace('echo verified > evidence/check.log 2>&1', 'set -o pipefail; '+piped+" | python3 -c 'print(1)'"),
+                'script-display': row.replace('echo verified > evidence/check.log 2>&1', 'set -o pipefail; '+piped+' | python3 scripts/filter.py'),
+                'dynamic-env': row.replace('echo verified','env "${k}=v" echo verified'),
+                'literal-env': row.replace('echo verified','env CI=1 "${k}=v" echo verified'),
+                'marker-only': row.replace('- echo', '- \n  echo'),
+                'empty-marker': row+'\n-\t',
+                'compound': row.replace('echo verified','{ echo verified'),
+                'timing-format': row.replace('echo verified','/usr/bin/time -f "-o" echo verified'),
+                'timing-write': row.replace('echo verified','/usr/bin/time --output=evidence/check.log echo verified'),
+                'producer-write': row.replace('echo verified','env CI-BUILD=1 /bin/tee evidence/check.log'),
+                'folded-option': row.replace('echo verified','echo\n  --quiet verified'),
+                'folded-literal': row+'\n  --strict',
+                'display-alone': row.replace('echo verified','\x60CI=yes\x60'),
+                'display-producer': row.replace('echo verified','\x60CI=yes echo verified\x60'),
+                'displaced': row.replace('echo verified > evidence/check.log 2>&1','set -o pipefail; echo verified 01<input 2>&1 | tee evidence/check.log'),
+                'restored': row.replace('echo verified >','echo verified 1<input >'),
+                'writer': row.replace('echo verified > evidence/check.log 2>&1','set -o pipefail; echo verified 2>&1 | tee evidence/check.log | head -1 | /bin/tee evidence/check.log'),
+                'numeric-prefix': row.replace('scope: fixture;', 'scope: build3 > 2.log;'),
+                'new-bank': row+'\n\n## Mandatory commands\n  appendix\n'+second,
+                'continuation': row+'\n  appendix\n\n## Mandatory commands\n'+second,
+                'literal': row.replace('verified','Ready—done'),
+                'hash': row.replace('echo verified','echo verified a#b'),
+                'parameter': row.replace('> evidence/check.log 2>&1','${x:- > evidence/check.log 2>&1 }'),
+                'redirect': row.replace('expected: output line verified','expected: exit 0 &> other.log'),
+                'attached': row.replace('scope: fixture;', 'scope: fixture>>other.log;'),
+                'wrong-path': row.replace('> evidence/check.log', '> "evidence/check.log\x27"'),
+                'quoted-path': row.replace('> evidence/check.log', '> "evidence/check.log"'),
+                'punctuated': row.replace('evidence/check.log', '"evidence/check.log\x27"'),
+                'tee-bad': row.replace('echo verified > evidence/check.log 2>&1', r'set -o pipefail; producer a#b\ 2>&1 | tee evidence/check.log'),
+                'tee-good': row.replace('echo verified > evidence/check.log 2>&1', r'set -o pipefail; producer a#b\  2>&1 | tee evidence/check.log'),
+                'comment': '- # annotation — property: structural; scope: app; expected: exit 0',
+            }[variant]
+            phase.write_text(source.replace(row, rows))
+            (root/'evidence/check.log').write_text(expected+'\n')
+            (root/'evidence/other.log').write_text('different\n')
+            if variant in ('ascii-name', 'stale-name'):
+                (root/'evidence/a \u2014 scope: b').write_text(expected+'\n', encoding='utf-8')
+            if variant == 'punctuated':
+                (root/'evidence/check.log').write_text('stale\n')
+                (root/"evidence/check.log'").write_text(expected+'\n')
+        mismatch = 'declared capture lacks its expected output line: evidence/check.log'
+        for index, (variant, output, reason) in enumerate((
+                ('new-bank','verified',''), ('new-bank','verified appendix',mismatch),
+                ('continuation','verified appendix',''), ('continuation','verified',mismatch),
+                ('literal','Ready—done',''), ('literal','Ready-done',mismatch),
+                ('hash','verified',''), ('parameter','verified','full capture requires real operators'),
+                ('attached','verified','ambiguous command metadata boundary'),
+                ('wrong-path','verified','full capture requires real operators'),
+                ('quoted-path','verified',''), ('punctuated','verified',''),
+                ('tee-bad','verified','whole capture must preserve both stdout and stderr'),
+                ('tee-good','verified',''), ('comment','verified','command metadata hidden by comment'),
+                ('redirect','verified','ambiguous command metadata boundary'),
+                ('folded-option','verified',''),('folded-literal','verified --strict',''),
+                ('folded-literal','verified',mismatch),
+                ('display-alone','verified','full capture requires a verification producer'),
+                ('display-producer','verified',''),('restored','verified',''),
+                ('displaced','verified','whole capture must preserve both stdout and stderr'),
+                ('writer','verified','full capture requires simple downstream'),
+                ('numeric-prefix','verified','ambiguous command metadata boundary'),
+                ('marker-only','verified',''),('empty-marker','verified','mandatory declaration needs a command'),
+                ('compound','verified','full capture requires a verification producer'),
+                ('timing-format','verified',''),('timing-write','verified','full capture forbids a competing writer'),
+                ('producer-write','verified','full capture forbids a competing writer'),
+                ('ascii-name','verified',''),('stale-name','verified','full capture requires real operators'),
+                ('superseded','verified','ambiguous command metadata boundary'),
+                ('special-status','verified','preserve producer exit authority'),
+                ('split-status','verified','preserve producer exit authority'),('saved-status','verified',''),
+                ('inline-display','verified','full capture requires simple downstream'),('script-display','verified',''),
+                ('dynamic-env','verified','full capture requires a verification producer'),('literal-env','verified',''))):
+            case('r37-bank-'+str(index), 'TERMINAL_CLOSURE', not reason,
+                 lambda r,p: bank_control(r,p,variant,output), contains=reason, expected_exit=int(bool(reason)))
+        def live_case(root,record):
+            if root.name.startswith('cold'):
+                row='cold-review: disposition: PASS | attestation: absent-example.md | base_sha: '+head+' | head_sha: '+head
+                with (root/'STATE.md').open('a') as out:
+                    out.write('\n'+('~~~\n'+row+'\n~~~' if root.name=='coldExample' else row)+'\n')
+                return
+            path=root/'phases/phase-1.md'
+            s=path.read_text()
+            if root.name=='phase-example':
+                replace(root/'STATE.md','## Current phase\n','## Current phase\n~~~~\n| Phase | 999 |\n~~~~\n')
+                return
+            if root.name=='link':
+                s=s.replace('AGENTS_UPDATE_DECISION','- [Log](evidence/check.log)\nAGENTS_UPDATE_DECISION')
+            elif root.name=='other-status':
+                s=s.replace('Status: done','Status: done\n## Other\nStatus: open')
+            elif root.name=='status':
+                s=s.replace('Status: done','## Other\nStatus: done')
+            else:
+                label='{{CRITERION_2}}' if root.name=='placeholder' else 'placeholder' if root.name=='placeholder-text' else root.name
+                s=s.replace("reads 'Hello'\n","reads 'Hello'\n- "+label+'\n').replace('constructed greeting fixture first-line check','constructed greeting fixture first-line check\n- [pass] '+label+': constructed second check')
+            if root.name=='empty-proof':
+                s=s.replace('empty-proof: constructed second check','empty-proof: placeholder')
+            path.write_text(s)
+        for name,reason in [('status','mismatched disposition'),('other-status',''),('link',''),
+                            ('placeholder','unverified required criterion'),('label',''),('TLS',''),('empty-proof','unverified required criterion'),('criterion 2','unverified required criterion'),('placeholder-text','unverified required criterion'),
+                            ('coldExample',''),('coldLive','absent-example.md'),('phase-example','')]:
+            mode='NONTERMINAL_YIELD' if name.startswith('cold') or name=='phase-example' else 'TERMINAL_CLOSURE'
+            case(name,mode,not reason,live_case,contains=reason,expected_exit=int(bool(reason)))
+        def fenced_blocker(root,packet):
+            andon(root,packet)
+            replace(root/'phases/phase-1.md','Status: blocked','Status: open\n~~~\nStatus: blocked\n~~~')
+        case('andon-fenced-only','AUDITED_HANDOFF',False,fenced_blocker,contains='Andon handoff lacks blocked phase evidence',expected_exit=1)
         case('yield-positive', 'NONTERMINAL_YIELD', True)
         case('closure-positive', 'TERMINAL_CLOSURE', True)
 
@@ -394,13 +850,196 @@ def main():
         case('r37-m04-p06-fresh-repaired-audit-round-withheld', 'TERMINAL_CLOSURE', False,
              lambda root, record: p06_repaired_proposal(root, record, fresh_round=False),
              contains='last audit round retains gaps or lacks verification', counterfactual=mutant)
+
+        # o440: Terminal closure must preserve earlier adverse emissions and reject
+        # duplicate/payload completion claims across live documents, while keeping
+        # valid earlier gap/fix rounds, pre-completion warnings, and quoted/fenced text.
+        case('o440-pre-start-gaps', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text('AUDIT_GAPS\n' + p.read_text()) and None,
+             contains='final audit start/verify record is absent', expected_exit=1)
+        case('o440-earlier-reversed-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text('AUDIT_START\nAUDIT_GAPS\nAUDIT_VERIFY\n' + p.read_text()) and None,
+             contains='earlier audit round order is invalid', expected_exit=1)
+        case('o440-duplicate-payload-audit-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_COMPLETE: secondary\nAUDIT_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-duplicate-payload-run-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'IMPLEMENTAUDIT_RUN_COMPLETE: draft\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-response-payload-audit-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: ((r/'response.md').write_text('AUDIT_COMPLETE: secondary\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-payload-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS: remaining\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING: late caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-tab-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS\tremaining: blocker\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-nbsp-gaps-final-round', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_GAPS: remaining\u00a0blocker\nAUDIT_COMPLETE\n'),
+             contains='last audit round retains gaps or lacks verification', expected_exit=1)
+        case('o440-tab-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING\tlate caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-nbsp-warning-after-complete', 'TERMINAL_CLOSURE', False,
+             lambda r, p: replace(p, 'IMPLEMENTAUDIT_RUN_COMPLETE\n', 'AUDIT_WARNING: late\u00a0caveat\nIMPLEMENTAUDIT_RUN_COMPLETE\n'),
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-response-bare-completion-replay', 'TERMINAL_CLOSURE', False,
+             lambda r, p: ((r/'response.md').write_text('IMPLEMENTAUDIT_RUN_COMPLETE\nAUDIT_COMPLETE\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-post-closure-phase-and-probe', 'TERMINAL_CLOSURE', False,
+             lambda r, p: p.write_text(p.read_text() + 'IMPLEMENTAUDIT_PHASE_START\nANDON_PROBE\n') and None,
+             contains='exclusive final terminal marker order is missing', expected_exit=1)
+        case('o440-post-handoff-payload-verify', 'AUDITED_HANDOFF', False,
+             lambda r, p: p.write_text(p.read_text() + 'AUDIT_VERIFY: post-handoff\n') and None,
+             contains='post-handoff protocol event is forbidden', expected_exit=1)
+        case('o440-post-handoff-payload-gaps', 'AUDITED_HANDOFF', False,
+             lambda r, p: p.write_text(p.read_text() + 'AUDIT_GAPS\tpost-handoff\n') and None,
+             contains='post-handoff protocol event is forbidden', expected_exit=1)
+        case('o440-handoff-conflicting-response-marker', 'AUDITED_HANDOFF', False,
+             lambda r, p: ((r/'response.md').write_text('ANDON_HANDOFF\n'), ['--response-record', str(r/'response.md')])[1],
+             contains='one exclusive handoff marker is required', expected_exit=1)
+        case('o440-valid-earlier-gap-fix-round', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('AUDIT_START\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
+        case('o440-valid-earlier-payload-start-round', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('AUDIT_START: round 1\nAUDIT_VERIFY\nAUDIT_GAPS\n' + p.read_text()) and None)
+        case('o440-valid-quoted-and-fenced-adverse', 'TERMINAL_CLOSURE', True,
+             lambda r, p: p.write_text('> AUDIT_GAPS\n~~~\nAUDIT_COMPLETE: secondary\nAUDIT_GAPS\n~~~\n' + p.read_text()) and None)
+        case('o440-valid-warning-before-complete', 'TERMINAL_CLOSURE', True,
+             lambda r, p: replace(p, 'AUDIT_COMPLETE\n', 'AUDIT_WARNING: trust-prior > 30%\nAUDIT_COMPLETE\n'))
+
+        # o441: Cross-consumer command-to-metadata boundary in validate-run-root.sh phase_captures.
+        def add_phase_command(root, row, create_log=False):
+            phase = root / 'phases/phase-1.md'
+            if create_log:
+                (root / 'evidence/build.log').write_text('ok\n')
+            phase.write_text(phase.read_text() + '\n## Mandatory commands\n\n- ' + row + '\n')
+        case('o441-phase-capture-literal-dash-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-nested-dquote-param-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"a - property: fake"}" \u2014 capture: ../outside.log; expected: exit 0'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-nested-cmdsub-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' > evidence/build.log 2>&1 "$(printf "a - property: fake")" \u2014 capture: ../outside.log; expected: exit 0'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-greedy-omission-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - omission: a \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-literal-dash-valid', 'NONTERMINAL_YIELD', True,
+             lambda r, p: add_phase_command(r, "printf '%s' - MODE=x > evidence/build.log 2>&1 \u2014 property: structural; scope: app; coverage: full; capture: evidence/build.log; expected: exit 0", create_log=True))
+        case('o441-phase-capture-top-level-subshell-valid', 'NONTERMINAL_YIELD', True,
+             lambda r, p: add_phase_command(r, "(cd app && true) && echo 'note - property: fake' \u2014 property: structural; scope: app; capture: evidence/build.log; expected: exit 0", create_log=True))
+        case('o441-phase-capture-malformed-equals', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - scope=x; capture: evidence/build.log; expected: exit 0"),
+             contains='malformed command metadata field', expected_exit=1)
+        case('o441-phase-capture-tail-shell-op', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1; expected: exit 0 || git push origin main; capture: evidence/build.log"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
+        case('o441-phase-capture-duplicate-property', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 \u2014 property: structural; property: behavioral; capture: evidence/build.log; expected: exit 0"),
+             contains='duplicate property', expected_exit=1)
+        case('o441-phase-capture-case-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$(case x in a) echo "don\'t";; esac)" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-case-in-cmdsub-ascii-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$(case x in a) echo "don\'t";; esac)" - capture: ../outside.log; expected: don\'t fail; expected: exit 0'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-dbracket-regex-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$([[ $x =~ ) ]] && echo "don\'t")" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-dbracket-paren-in-cmdsub-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'printf \'%s\' "$([[(a == a) && $x =~ ) ]] && echo "don\'t")" \u2014 capture: ../outside.log; expected: don\'t fail'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-literal-brace-param-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "${x:-{a}" \u2014 capture: ../outside.log; expected: ok"}ok"'),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-dquote-backtick-escape-refused', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"don\'t\\"`" \u2014 capture: ../outside.log; expected: don\'t fail`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1a-dquote-backtick-triple-bs', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"a\\\\\\"b\\"`" \u2014 capture: ../outside.log; expected: \\"`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1b-dquote-backtick-unescaped-dq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\"hi"`" \u2014 capture: ../outside.log; expected: \\"`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1c-unquoted-backtick-bs-dq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo `echo "a\\\\"b"` \u2014 capture: ../outside.log; expected: `"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b1d-unquoted-backtick-bs-sq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo `echo \\\\'` \u2014 capture: ../outside.log; expected: don't fail`"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b2-dquote-backtick-bs-sq', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "`echo \\\'`" \u2014 capture: ../outside.log; expected: don\'t fail`"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-c3b3-dparam-backtick', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, 'echo "${x:-`echo \\"don\'t\\"`}" \u2014 capture: ../outside.log; expected: don\'t fail`}"'),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-comment-quote-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo ok # ' \u2014 capture: ../outside.log; expected: don't fail"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-comment-param-boundary-hide', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo ok # ${x:- - capture: ../outside.log}"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+        case('o441-phase-capture-escaped-space-then-space-foreign', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo foo\\  \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='foreign repository capture', expected_exit=3)
+        case('o441-phase-capture-escaped-space-before-emdash', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo foo\\ \u2014 capture: ../outside.log; expected: exit 0"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
+        case('o441-phase-capture-template-braces-pipe', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "printf '%s' > evidence/build.log 2>&1 - expected: exit 0 {{a|publish|true}}; capture: evidence/build.log"),
+             contains='ambiguous command metadata boundary', expected_exit=1)
+        case('o441-phase-capture-ansic-untagged', 'NONTERMINAL_YIELD', False,
+             lambda r, p: add_phase_command(r, "echo $'\\'' $(git push origin main) exit 0 \\'"),
+             contains='unresolved command quoting before evidence tags', expected_exit=1)
+
         case('owner-handoff-positive', 'AUDITED_HANDOFF', True)
+        for index, value in enumerate(('Run <command>', 'wait for it', 'Inspect src/a[0] with $TOOL')):
+            def substitute(root, packet):
+                replace(root/'STATE.md', 'Owner executor receives checkpoint C1 and revalidates inputs', value)
+            case('r37-action-' + str(index), 'AUDITED_HANDOFF', index == 2, substitute,
+                 contains='' if index == 2 else 'non-actionable Next action', expected_exit=int(index != 2))
         case('crlf-packet-positive', 'AUDITED_HANDOFF', True,
              lambda r,p: p.write_bytes(p.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')) and None)
         case('yield-cannot-downgrade-done', 'NONTERMINAL_YIELD', False,
              lambda r,p: replace(r/'STATE.md', '| IN_PHASE |', '| DONE |'))
         case('yield-terminal-response', 'NONTERMINAL_YIELD', False,
              lambda r,p: (p.write_text('AUDIT_COMPLETE\nIMPLEMENTAUDIT_RUN_COMPLETE\n'), ['--response-record', str(p)])[1])
+        for label, marker, proof, conflict in (
+                ('ascii', '  AUDIT_COMPLETE\t', True, True),
+                ('nbsp', 'AUDIT_COMPLETE\u00a0', False, False),
+                ('payload', 'AUDIT_COMPLETE: pending', False, True)):
+            case('r37-marker-proof-' + label, 'TERMINAL_CLOSURE', proof,
+                 lambda r,p: replace(p,'AUDIT_COMPLETE\n',marker+'\n'))
+            case('r37-marker-conflict-' + label, 'NONTERMINAL_YIELD', not conflict,
+                 lambda r,p: (p.write_text(marker+'\n'), ['--response-record', str(p)])[1])
+        case('r37-handoff-nbsp','AUDITED_HANDOFF',False,
+             lambda r,p: replace(p,'AUDIT_HANDOFF\n','AUDIT_HANDOFF\u00a0\n'))
+        for label, extra, allowed in (
+                ('legacy', 'FAILURE_HANDOFF', False),
+                ('payload', 'ANDON_HANDOFF blocked', False),
+                ('extra-audit', 'AUDIT_HANDOFF: more', False),
+                ('quote', '> ANDON_HANDOFF', True),
+                ('fence', '~~~\nFAILURE_HANDOFF\n~~~', True),
+                ('filename', 'ANDON_HANDOFF.md', True)):
+            case('r37-packet-exclusive-' + label,'AUDITED_HANDOFF',allowed,
+                 lambda r,p: p.write_text(p.read_text()+extra+'\n') and None,
+                 contains='' if allowed else 'one exclusive handoff marker is required')
+        for label, message, valid in (
+                ('payload', 'AUDIT_HANDOFF: blocked', False),
+                ('space', 'ANDON_HANDOFF blocked', False),
+                ('legacy', 'FAILURE_HANDOFF', False),
+                ('filename', 'ANDON_HANDOFF.md', True),
+                ('lowercase', 'andon_handoff', True),
+                ('quote', '> AUDIT_HANDOFF', True),
+                ('example', '~~~\nAUDIT_HANDOFF\n~~~', True)):
+            case('r37-response-' + label, 'NONTERMINAL_YIELD', valid,
+                 lambda r,p: (p.write_text(message+'\n'), ['--response-record', str(p)])[1],
+                 contains='' if valid else 'requested yield cannot downgrade actual claims')
         case('mixed-markers', 'TERMINAL_CLOSURE', False,
              lambda r,p: p.write_text(p.read_text() + 'AUDIT_HANDOFF\n') and None)
         case('structural-green-unverified', 'TERMINAL_CLOSURE', False,

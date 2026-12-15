@@ -1,0 +1,478 @@
+{
+  "schema": "dg18.recovery-r2-independent-receiving.v1",
+  "at_utc": "2026-12-04T03:29:55.004774+00:00",
+  "reviewer": "/root/harness_capability",
+  "scope": "seven frozen record-only files; current source successor not reviewed",
+  "receipt": "refs/implementaudit/continuity-receipts/dg18-pro-recovery/G0002@1141ca7d1d19df05ef06a91016349d81090c89dd",
+  "r1_manifest_sha256": "43b3ede0819c75e7d8e01f6c337d87115dbd3723eebe37f5ec1efaab8f4bac6a",
+  "r2_manifest_sha256": "333166d6ac084a9ea3197696945accf02afc97d39975a122aa6b517c3accb640",
+  "checks": [
+    {
+      "check": "R1 manifest digest",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 manifest digest",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 exactly seven paths",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/README.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/RECOVERY-CHECKPOINT.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/PUBLIC-RECORD-LOCATIONS.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/R8-SCOPE-REVIEW.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 member docs/integration/dg18-harness-qualification-20261203/evidence/r8-scope-review-publication-index.json",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 exactly seven paths",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/burndown.json",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/README.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/RECOVERY-CHECKPOINT.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/PUBLIC-RECORD-LOCATIONS.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/R8-SCOPE-REVIEW.md",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 member docs/integration/dg18-harness-qualification-20261203/evidence/r8-scope-review-publication-index.json",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 to R2 only derivative index changed",
+      "pass": true,
+      "details": [
+        "docs/integration/dg18-harness-qualification-20261203/evidence/r8-scope-review-publication-index.json"
+      ]
+    },
+    {
+      "check": "Seven frozen records match current live paths",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Seven paths confined to record directory",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "DG18-B10 42 unique rows",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "DG18-B10 22 closed 20 open",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "All 41 prior rows byte-value-equivalent",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Only added CP08",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "CP08 open with no claimed result",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "All historical events preserved",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "DG18-B10 equation 19+1+0-0=20",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R0",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R1",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R2",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R3",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R4",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R6",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R7",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R8",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation R9",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "event equation DG18-B10",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R8 original exact C5 digest",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R8 current exact digest",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Exactly one old sentence and no other byte delta",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Old sentence at actual line49",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Original sentence hash matches",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R2 old phrase absent from derivative JSON",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "R1 adverse refusal retained",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "No native rerun or authority in derivative",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Public claim checker unchanged from C5",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Public claim checker known digest",
+      "pass": true,
+      "details": null
+    },
+    {
+      "check": "Root supplied terminal success output",
+      "pass": true,
+      "details": {
+        "execution": "Root reported exit0 managed14542; independent reviewer reads output, no new full gate run",
+        "sha256": "c2f4404506f908c605db03dbac9adc967d355701e53be9b2764099991223c921"
+      }
+    },
+    {
+      "check": "All explicit relative Markdown links resolve in composed publication",
+      "pass": true,
+      "details": {
+        "count": 40,
+        "missing": []
+      }
+    }
+  ],
+  "passed": 51,
+  "failed": 0,
+  "links": [
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "target": "RECOVERY-CHECKPOINT.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+      "target": "PUBLIC-RECORD-LOCATIONS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "RECOVERY-CHECKPOINT.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PUBLIC-RECORD-LOCATIONS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "R8-SCOPE-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "HOSTED-CI-RECEIVING.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "CP07-SOURCE-ADMISSION-DIAGNOSIS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "remaining-gate-map/MAP.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "TASK-ENVIRONMENT-RECOVERY.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PRINCIPAL-ENTRY-INDEPENDENT-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "evidence/cp06-public-red-format-repair.json",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PRINCIPAL-START-HERE.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "R8-SCOPE-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "harness-permission-controls/README.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PERMISSION-CONTROLS-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PERMISSION-PUBLICATION-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "CARRYOVER-DISPOSITION.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "CARRYOVER-INDEPENDENT-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "CP04-CUSTODY-DIAGNOSIS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "candidate-bindings-c4.json",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "DG18-BURNDOWN.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "burndown.json",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "ENGINEERING-RECEIVING.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "DG18-REQUIREMENT-EVIDENCE-MAP.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "DG18-NATIVE-QUALIFICATION-KIT.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "candidate-bindings.json",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PACKAGE-HARNESS-RECEIVING.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "FINAL-ARTIFACT-INDEPENDENT-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "FINAL-KIT-RECEIVING.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "HARNESS-CAPABILITY.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "HARNESS-SUPPLEMENT.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "harness-controls/README.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "PRODUCER-FINDINGS.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "ROTATION-EVIDENCE.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "SOURCE-REVIEW.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "SOURCE-REVIEW-R1.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "COLD-RECEIVING-FIRST-ACCOUNT-R1.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "COLD-RECEIVING-REVIEW-R1.md",
+      "exists_in_packet_or_C5": true
+    },
+    {
+      "from": "docs/integration/dg18-harness-qualification-20261203/README.md",
+      "target": "HARNESS-KIT-REVIEW-R2.md",
+      "exists_in_packet_or_C5": true
+    }
+  ]
+}

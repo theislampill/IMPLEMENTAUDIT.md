@@ -536,7 +536,9 @@ class WiringCases(unittest.TestCase):
 class CurrentCompositeInputCases(SourceFixture):
     def setUp(self):
         super().setUp()
-        (self.source / self.h.REGISTRY).write_bytes((ROOT / self.h.REGISTRY).read_bytes())
+        # The scan-repaired profile is historical: it selects the retained pre-0.4.1 registry.
+        (self.source / self.h.REGISTRY).write_bytes(
+            (ROOT / "test-support/v041-predecessor" / self.h.REGISTRY).read_bytes())
 
     def snapshot(self):
         objects = {}
@@ -590,7 +592,9 @@ class CurrentCompositeSourceCases(unittest.TestCase):
         helper = load("custody_current_finite", "scripts/qualify-work-graph-finite-leaf.py")
         qualifier = load("custody_current_qualifier", "scripts/qualify-work-graph-verifier.py")
         profile = helper.SCAN_REPAIRED_CUSTODY_APPEND_PROFILE
-        registry = (ROOT / "scripts/verify-package.sh").read_bytes()
+        registry = (ROOT / "test-support/v041-predecessor/scripts/verify-package.sh").read_bytes()
+        with self.assertRaisesRegex(ValueError, "registry"):
+            helper.select_node(qualifier.WG, (ROOT / "scripts/verify-package.sh").read_bytes(), {}, profile=profile)
         graph, scope, node = helper.select_node(qualifier.WG, registry, {}, profile=profile)
         self.assertEqual((len(graph["nodes"]), graph["nodes"].index(node)), (119, 107))
         self.assertEqual((scope["original_index"], scope["original_node"]),

@@ -26,3 +26,10 @@ docs/research/implementaudit/memory-and-discovery/v1/APPLICATION.md whitespace=-
 docs/research/implementaudit/memory-and-discovery/v1/proposals/01-R0029-Coordinated-Receiving.md whitespace=-blank-at-eof
 docs/research/implementaudit/memory-and-discovery/v1/proposals/02-R0020-Discovery-Receiving.md whitespace=-blank-at-eof
 docs/research/implementaudit/memory-and-discovery/v1/proposals/03-R0022-Developmental-Amendment.md whitespace=-blank-at-eof
+
+# These received Windows blobs have source-bound CRLF line endings.
+fixtures/canonical-state-rotation/native_compatibility_start_test.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+fixtures/canonical-state-rotation/native_job_owner_driver.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+fixtures/canonical-state-rotation/native_job_owner_test.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/native-job-owner.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+scripts/native-owner-join.py whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

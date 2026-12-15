@@ -1,7 +1,8 @@
 <div class="page-eyebrow">First run</div>
       <h1>Installation</h1>
       <p class="lead">The normal release/install unit is one atomic dual-host plugin package.<br>Package shape, staged copy, native host loading, and audit correctness remain separate evidence.</p>
-      <p>The published <code>v0.4.0.0</code> URLs below were independently downloaded and matched to the frozen release identities. The runtime version is <code>0.4.0</code>. <code>IMPLEMENTAUDIT.plugin.zip</code> is the canonical generated projection; <code>IMPLEMENTAUDIT.skill</code> is a generated, checksummed standalone compatibility projection. Public asset integrity and isolated copy/install readback do not prove native host loading, marketplace state or provenance.</p>
+      <p>The published <code>v0.4.0.0</code> URLs below were independently downloaded and matched to the frozen release identities. Their runtime version is <code>0.4.0</code>. <code>IMPLEMENTAUDIT.plugin.zip</code> is the canonical generated projection; <code>IMPLEMENTAUDIT.skill</code> is a generated, checksummed standalone compatibility projection. Public asset integrity and isolated copy/install readback do not prove native host loading, marketplace state or provenance.</p>
+      <p>Which version: published <code>v0.4.0.0</code> commands install runtime <code>0.4.0</code>. Commands that install a local <code>dist/</code> build from current source use <code>--version 0.4.1</code>, the unpublished <code>v0.4.1.0</code> candidate runtime.</p>
 
       <h2 id="skills-cli">Skills CLI path</h2>
       <p>The repository is discoverable through the open <a href="https://skills.sh/theislampill/IMPLEMENTAUDIT.md">skills CLI directory</a>. Install from the current repository source with:</p>
@@ -21,7 +22,7 @@
 <span class="k-cyan">  --checksum dist/CHECKSUMS.txt \</span>
 <span class="k-cyan">  --host codex \</span>
 <span class="k-cyan">  --host-root "&lt;isolated-host-root&gt;" \</span>
-<span class="k-cyan">  --version 0.4.0</span></pre>
+<span class="k-cyan">  --version 0.4.1</span></pre>
       </div>
       <p>Repeat with <code>--host claude</code> for the separate staged Claude projection check. Passing either route does not establish native discovery, invocation, marketplace behavior, publication, or public-download identity.</p>
 
@@ -68,7 +69,7 @@
 <span class="k-cyan">  --asset dist/IMPLEMENTAUDIT.skill \</span>
 <span class="k-cyan">  --checksum dist/CHECKSUMS.txt \</span>
 <span class="k-cyan">  --codex-home "$HOME/.codex" \</span>
-<span class="k-cyan">  --version 0.4.0</span></pre>
+<span class="k-cyan">  --version 0.4.1</span></pre>
       </div>
 
       <h2 id="first">First run after install</h2>

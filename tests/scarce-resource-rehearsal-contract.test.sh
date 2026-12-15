@@ -431,6 +431,18 @@ if [ "$probe_only" -eq 1 ]; then
   exit 0
 fi
 
+# An observation must never launch a rehearsal, even before checking
+# whether the requested mutation has a corresponding grant.
+phase_owner=skills/implementaudit/scripts/validate-phase.sh
+must_fail observe-only run_production_rehearsal bash "$phase_owner" --mutation-authority \
+  "$tmp/phase-consumer.md" --phase 1 --step 1 --repo-root "$repo_root" --run-root "$tmp"
+test ! -e "$tmp/consumer-terminal.json" || fail "projection executed the rehearsal"
+for item in phase-consumer.md receipt-consumer.json launch-consumer.json; do
+  sed 's/consumer-terminal.json/source-terminal.json/g;s/receipt-consumer.json/source-receipt.json/g;s/launch-consumer.json/source-launch.json/g' "$tmp/$item" > "$tmp/source-${item/-consumer/}"
+done
+printf '\n~~~~\nScarce resource budget: 2 model-calls\n~~~\nRehearsal receipt: example\n~~~~\n' >> "$tmp/source-phase.md"
+must_pass live-source run_production_rehearsal bash "$phase_owner" "$tmp/source-phase.md"
+test -s "$tmp/source-terminal.json" || fail "source consumer did not publish its terminal"
 # F1: a failed malformed-argv rehearsal cannot authorize launch; the fixture
 # independently proves that neither a launch record nor a metered call occurred.
 must_fail F1 rehearse "$tmp/phase-budget.md" "$tmp/receipt-f1-fail.json" "$tmp/launch-f1-zero.json"
@@ -450,7 +462,35 @@ must_pass F4 bash "$checker" --phase "$tmp/phase-none.md"
 
 # F5: interposed stubbing is a scope gap and every extra component must be
 # named by the phase's residual-risk statement.
-must_fail F5-missing-residual rehearse "$tmp/phase-gap-missing.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json"
+sed '/^Residual risk:/d' "$tmp/phase-gap.md" > "$tmp/phase-gap-missing.md"
+if IMPLEMENTAUDIT_TEST_SCOPE_GAP=1 run_production_rehearsal rehearse "$tmp/phase-gap-missing.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json" >"$tmp/missing" 2>&1; then
+  fail "missing risk supplied a live disclosure"
+fi
+grep -Fq 'residual risk omits' "$tmp/missing"
+test ! -e "$tmp/rehearsal-gap-terminal.json"
+
+cp "$tmp/phase-gap-missing.md" "$tmp/illustrative-risk.md"
+printf '\n~~~\nResidual risk: terminal-writer is interposed\n~~~\n' >> "$tmp/illustrative-risk.md"
+if IMPLEMENTAUDIT_TEST_SCOPE_GAP=1 run_production_rehearsal rehearse "$tmp/illustrative-risk.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json" >"$tmp/risk" 2>&1; then
+  fail "illustrative risk supplied a live disclosure"
+fi
+grep -Fq 'residual risk omits' "$tmp/risk"
+test ! -e "$tmp/rehearsal-gap-terminal.json"
+
+sed 's/^Residual risk: terminal-writer /Residual risk: terminal-writer-v2 /' "$tmp/phase-gap.md" > "$tmp/near.md"
+if IMPLEMENTAUDIT_TEST_SCOPE_GAP=1 run_production_rehearsal rehearse "$tmp/near.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json" >"$tmp/near" 2>&1; then
+  fail "distinct component received credit"
+fi
+grep -Fq 'residual risk omits' "$tmp/near"
+test ! -e "$tmp/rehearsal-gap-terminal.json"
+
+sed 's/^Residual risk: .*/Residual risk: Interposed terminal-writer.v2/' "$tmp/phase-gap.md" > "$tmp/dotted.md"
+if IMPLEMENTAUDIT_TEST_SCOPE_GAP=1 run_production_rehearsal rehearse "$tmp/dotted.md" "$tmp/receipt-gap.json" "$tmp/launch-gap.json" >"$tmp/dotted" 2>&1; then
+  fail "dotted component alias received credit"
+fi
+grep -Fq 'residual risk omits' "$tmp/dotted"
+test ! -e "$tmp/rehearsal-gap-terminal.json"
+sed -i 's/^Residual risk: .*/Residual risk: Interposed terminal-writer./' "$tmp/phase-gap.md"
 
 # F9: a self-consistent receipt and launch declaration cannot establish a
 # rehearsal while the declared production wrapper and bounded producer stub

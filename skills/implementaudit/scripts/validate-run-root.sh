@@ -10,16 +10,1276 @@ err() {
 warn() { printf 'validate-run-root: WARNING: %s\n' "$*" >&2; }
 has_non_whitespace() { LC_ALL=C grep -q '[^[:space:]]' "$1" 2>/dev/null; }
 
+require_python() {
+  if command -v python >/dev/null 2>&1; then python_cmd=(python)
+  elif command -v python3 >/dev/null 2>&1; then python_cmd=(python3)
+  elif command -v py >/dev/null 2>&1; then python_cmd=(py -3)
+  else printf 'validate-run-root: Python required for %s\n' "$1" >&2; exit 2; fi
+}
+
+# Every caller takes its own fresh read. The descriptor checks and byte
+# limits are shared, never a prior observation or authorization.
+live_record_syntax() {
+  cat <<'PY'
+import re,sys
+from pathlib import Path, PurePosixPath
+cold_row = re.compile(
+    r"^cold-review: disposition: (PASS|GAP-REVISE|BLOCKED|OWNER DECISION) "
+    r"\| attestation: ([A-Za-z0-9._/-]+) "
+    r"\| base_sha: ([0-9a-f]{40}) \| head_sha: ([0-9a-f]{40})$"
+)
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def andon_cells(line):
+    # A decision row must have two complete borders. Keep every interior
+    # column, including empty cells. Data never selects its own layout.
+    row = line.strip()
+    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+        return None
+    return [cell.strip() for cell in row[1:-1].split("|")]
+
+def andon_header(cells):
+    if not cells or cells[0]!="#":
+        return None
+    names=tuple(cell.lower() for cell in cells)
+    modern=("#","occ","phase","class","abnormality")
+    tail=("countermeasure","rerun evidence","outcome")
+    if names in (modern, modern+tail, ("#",)+modern[2:]+tail):
+        return names
+    return None
+
+
+def record_cells(line, padding=" \t\x60"):
+    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+
+def phase_header(cells):
+    names = [cell.casefold() for cell in cells]
+    return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+
+def phase_value(value):
+    # Record padding is not part of a phase number. Never apply this
+    # interpretation to a physical filename, Status or occurrence ID.
+    return re.sub(r"^[\s\x60]+|[\s\x60]+$", "", value)
+
+def phase_selector(token):
+    # Classify the whole selector before filtering for numbered work.
+    # Non-numeric prephase names are not mandatory file references.
+    if re.fullmatch(r"[1-9][0-9]*", token):
+        return token
+    if token.isnumeric() or re.fullmatch(r"[+-]?\d+(?:\.\d+)?", token):
+        raise ValueError("unsupported phase identity")
+    return None
+
+def phase_number(cells):
+    # Both supported header shapes put the identity first. A later #
+    # column is ordinary metadata, never a second identity selector.
+    token = phase_value(next(iter(cells), ""))
+    phase_selector(token)
+    return token
+
+def phase_identity(lines, number, required=True):
+    # Consume only live lines selected by this physical reader. Numeric
+    # headings and labels must agree even when one valid label is present.
+    seen = False
+    for line in lines:
+        match = re.match(r"^\s*(?:Phase\s*:\s*|#\s+Phase\s+)(.*)$", line, re.I)
+        if not match:
+            continue
+        label = phase_value(match[1])
+        if not label:
+            continue
+        token = phase_value(label.split(None, 1)[0])
+        value = phase_selector(token)
+        if value is not None:
+            if value != number:
+                return False
+            seen = True
+    return seen or not required
+
+def phase_member(relative):
+    # Preserve the actual spelling for reads and digest binding.
+    components = [os.path.normcase(part) for part in relative.split("/")]
+    if len(components) == 2 and components[0] == "phases":
+        match = re.fullmatch(r"phase-(.+)\.md", components[1])
+        if match:
+            return phase_selector(match[1])
+    return None
+
+
+placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
+def check_action(value, key, refuse):
+    value = value.lower()
+    if re.sub(r"\s+", " ", value.strip(" \t<>[]{}().,;:!?\x60")) in placeholders:
+        refuse("missing concrete "+key)
+    # Record concreteness is not a closed English verb grammar or proof of
+    # semantic sufficiency. Reject unresolved templates and bare continuations.
+    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
+    words = re.findall(r'[a-z0-9]+', value)
+    # Recognized placeholders remain unresolved inside paths or with suffixes.
+    # Indexed expressions, parameterized tests and shell variables stay literal.
+    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
+    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
+    if (re.search(template, value)
+            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
+        refuse("non-actionable " + key)
+
+
+def live_fields(lines):
+    result = {}
+    for line in lines:
+        key, sep, value = line.partition(":")
+        if sep:
+            result.setdefault(key.strip(" \t").casefold(), []).append(value.strip(" \t"))
+    return result
+
+def budget_field(fields, refuse):
+    values = fields.get("scarce resource budget", [])
+    if len(values) > 1 or values == [""]:
+        refuse("invalid Scarce resource budget")
+    return values[0] if values else None
+
+
+COMMAND_METADATA_TAGS = (
+    r"property|scope|expected|claim|coverage|capture|range|omission|acceptance"
+    r"|population[_\s-]+definition|population[_\s-]+size|examined[_\s-]+count"
+    r"|enumeration[_\s-]+source|paraphrase[_\s-]+control|inversion[_\s-]+control"
+    r"|forbidden[_\s-]+instruction[_\s-]+phrases"
+)
+COMMAND_METADATA_NAMES = {
+    "property", "scope", "expected", "claim", "coverage", "capture", "range",
+    "omission", "acceptance", "population_definition", "population_size",
+    "examined_count", "enumeration_source", "paraphrase_control",
+    "inversion_control", "forbidden_instruction_phrases",
+}
+COMMAND_METADATA_BOUNDARY = re.compile(
+    r"\s+(?P<delim>[\u2014-])\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])"
+    r"|(?P<semi>;)\s*(?=(?:property|coverage|capture|expected)\s*[:=])",
+    re.I,
+)
+_COMMAND_EM_BOUNDARY = re.compile(
+    r"\s+(?P<delim>\u2014)\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+_COMMAND_TAIL_DASH_BOUNDARY = re.compile(
+    r"\s+[\u2014-]\s+(?=(?:" + COMMAND_METADATA_TAGS + r")\s*[:=])",
+    re.I,
+)
+_COMMAND_TAIL_TEMPLATE_ENUMS = {
+    "property": "{{structural|behavioral|provenance}}",
+    "coverage": "{{full|partial}}",
+    "acceptance": "{{free-text|non-textual}}",
+}
+_QUOTED_CAPTURE = re.compile(r"\s*capture:\s*(['\"\x60])", re.I)
+_CAPTURE_CLOSE = {"'": re.compile(r"(?<!\w)'|'(?!\w)"), '"': re.compile('"'), "\x60": re.compile("\x60")}
+_HIDDEN_FIELD = re.compile(r";\s*(?:" + COMMAND_METADATA_TAGS + r")\s*[:=]", re.I)
+_FIELD_END = re.compile(r"\s*(?=;|$)")
+_BOUNDARY_ERROR = "ambiguous command metadata boundary"
+_EVIDENCE_TAG = re.compile(r"(?:property|coverage|capture|expected)\s*[:=]", re.I)
+_QUOTE_ERROR = "unresolved command quoting before evidence tags"
+variable = "\x00"
+_ASSIGN = re.compile(r"[A-Za-z_]\w*(?:\[[a-zA-Z0-9_ +*/%-]+\])?\+?=")
+_IO = re.compile(r"&>>?|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:<<<|<<-?|[<>]&|>>|<>|>\||>|<)")
+_CONTROL = re.compile(r"&&|\|\||\|&|[&;|()]")
+_PARAM = re.compile(r"\$(?:[a-zA-Z_]\w*|[0-9*@#?$!-]|\{[^}'\x60\"$\\\u2014]+\}|\([a-zA-Z0-9_./:-]+\))")
+_SCALAR = re.compile(r"\$(?:[a-zA-Z_]\w*|[0-9*#?$!-]|\{(?:[a-zA-Z_]\w*|[0-9]+|\*)(?::?[-+=?][^{}]*)?\})")
+
+class Lexeme(str):
+    # Value is never used to infer kind. Keep exact spelling and half-open
+    # source offsets even for empty strings, mixed quoting and fd prefixes.
+    def __new__(cls, source, start, end, kind, value=None):
+        raw = source[start:end]
+        token = super().__new__(cls, raw if value is None else value)
+        token.start, token.end, token.raw, token.kind = start, end, raw, kind
+        token.unstable = token.substitution = token.assignment = False
+        return token
+
+def _segments(tail):
+    # The one owner of field extent. A quoted capture value is one file
+    # name and its text is data. It closes at its first matching quote; an
+    # apostrophe inside a word is data too. Only blanks may separate the
+    # closing quote from the field end. A name that holds an apostrophe
+    # has a second reading in which a quote is stray. It then holds no
+    # separator followed by a field label, so both readings have the same
+    # fields. Anything else leaves the extent undecided: quoted is None.
+    cursor = 0
+    while cursor < len(tail):
+        opened = _QUOTED_CAPTURE.match(tail, cursor)
+        close = opened and _CAPTURE_CLOSE[opened[1]].search(tail, opened.end())
+        ended = close and _FIELD_END.match(tail, close.end())
+        if (ended and opened[1] in tail[opened.end():close.start()]
+                and (_HIDDEN_FIELD.search(tail, opened.end(), close.start())
+                     or re.search(r"[&|<>]|\$\(", tail[opened.end():close.start()]))):
+            ended = None
+        end = ended.end() if ended else tail.find(";", cursor)
+        if end == -1:
+            end = len(tail)
+        yield cursor, end, bool(ended) if ended or not opened else None
+        cursor = end + 1
+
+# Classified shells/keywords/launchers (complementing `options`, `_SHELL`, `_INTERPRETER`)
+# and external action/goal words that must never pair with an apostrophe-exposed unquoted `—`.
+_APOSTROPHE_CLASSIFIED_PRODUCERS = frozenset(
+    "pwsh powershell cmd publish deploy release eval exec xargs nohup timeout builtin "
+    "source . if then else while until for case coproc nice ionice stdbuf setsid "
+    "chrt taskset flock doas busybox".split()
+)
+_APOSTROPHE_ACTION_WORDS = frozenset(
+    "publish deploy release upload push apply send-email delete destroy merge tag install".split()
+)
+_TAG_STAGE = re.compile(r"(?:" + COMMAND_METADATA_TAGS + r")\s*:", re.I)
+# Text that the command reading could run, expand or redirect.
+_RUNS = re.compile(r"[;|&()<>$\x60\\#*?\[{]")
+def _canonical(item, start):
+    # Every canonical separator in a legacy tail is a candidate. Its
+    # command reading decides whether it is live, by shell quoting. The
+    # field extent of this provisional tail does not: a quote in an
+    # earlier value can open a capture there and hide the separator.
+    # Each candidate maps to the opening quote of the decided quoted
+    # capture name that holds it, if one does.
+    tail, found = item[start:], {}
+    for left, right, quoted in _segments(tail):
+        name = start + _QUOTED_CAPTURE.match(tail, left).end() - 1 if quoted else None
+        for candidate in _COMMAND_EM_BOUNDARY.finditer(tail, left, right):
+            found[start + candidate.start("delim")] = name
+    return found
+
+def _tokens(item, refuse):
+    # The first live ASCII or semicolon boundary owns the row unless a
+    # canonical separator after it is live in the command reading.
+    parts, fallback, canonical, superseded, fallback_declares = [], None, None, False, False
+    names, opened_names, named = (), set(), False
+    i, n = 0, len(item)
+    if any(ord(c) < 32 and c != "\t" for c in item):
+        refuse(_QUOTE_ERROR)
+    if item.startswith("\x60"):
+        stop = item.find("\x60", 1)
+        if (stop < 2 or not item[1:stop].strip() or not re.fullmatch(r"[\w./:=+@% -]+", item[1:stop])
+                or item[stop+1:stop+2] not in ("", " ", "\t", ";")):
+            refuse(_QUOTE_ERROR)
+        # Blank just the two display delimiters in the lexical view.
+        # Every token still indexes the original row at the same offsets.
+        item = " " + item[1:stop] + " " + item[stop+1:]
+    while i < n:
+        if named and i > max(canonical):
+            # Every candidate was text of a capture name and none is left.
+            # The first boundary owns the row. Its tail is field text.
+            return fallback
+        boundary = COMMAND_METADATA_BOUNDARY.match(item, i)
+        if boundary:
+            declares = bool(_EVIDENCE_TAG.match(item, boundary.end()))
+            if fallback is None:
+                canonical = boundary["delim"] != "\u2014" and _canonical(item, boundary.end())
+                if not canonical:
+                    return parts, i, boundary.end()
+                fallback, superseded, fallback_declares = (parts[:], i, boundary.end()), declares, declares
+                names = set(canonical.values()) - {None}
+                named = None not in canonical.values()
+            elif boundary.start("delim") in canonical:
+                name = canonical[boundary.start("delim")]
+                tail_parts = parts[len(fallback[0]):]
+                ran_before = any(
+                    (t.kind == "stop" and t.raw != ";") or t.kind == "io" or t.substitution
+                    for t in tail_parts
+                )
+                has_semi = any(t.kind == "stop" and t.raw == ";" for t in tail_parts)
+                same_stage_split = (
+                    name is not None
+                    and not has_semi
+                    and sum(1 for t in tail_parts if t.kind == "word" and t.end > name) > 1
+                )
+                untagged_tail_stage = False
+                if name is not None and has_semi:
+                    stages_after, cur = [], []
+                    for t in tail_parts:
+                        if t.kind == "stop" and t.raw == ";":
+                            stages_after.append(cur)
+                            cur = []
+                        else:
+                            cur.append(t)
+                    stages_after.append(cur)
+                    for st in stages_after[1:]:
+                        if not st or not _TAG_STAGE.match(item, st[0].start):
+                            untagged_tail_stage = True
+                            break
+                classified_producer = False
+                if name is not None and fallback[0]:
+                    for tok in fallback[0]:
+                        if tok.kind == "word" and not tok.assignment:
+                            if tok.unstable or tok.substitution or variable in tok:
+                                classified_producer = True
+                                break
+                            base_exe = re.sub(r"\.exe$", "", tok.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].lower())
+                            base_exe = {"mvnw": "mvn", "gradlew": "gradle", "gmake": "make"}.get(base_exe, base_exe)
+                            if (base_exe in options or base_exe in _APOSTROPHE_CLASSIFIED_PRODUCERS
+                                    or _INTERPRETER.fullmatch(base_exe) or base_exe in _SHELL):
+                                classified_producer = True
+                                break
+                action_in_tail = (
+                    name is not None
+                    and any(
+                        t.kind == "word" and (
+                            t.lower() in _APOSTROPHE_ACTION_WORDS
+                            or t.lower().split(":")[-1] in _APOSTROPHE_ACTION_WORDS
+                        )
+                        for t in tail_parts
+                    )
+                )
+                if (name is None or name not in opened_names or ran_before
+                        or same_stage_split or not fallback_declares
+                        or untagged_tail_stage or classified_producer or action_in_tail
+                        or _RUNS.search(item, name + 1, i)):
+                    # Superseded text is command text. A row cannot both state
+                    # an evidence contract there and replace it after the
+                    # separator. A capture name is such a statement, and its
+                    # opening quote must keep that same role in command lexing.
+                    if superseded or name is not None:
+                        refuse(_BOUNDARY_ERROR)
+                    return parts, i, boundary.end()
+                # The separator is text of a quoted capture name whose opening
+                # quote opened in command lexing, with nothing runnable before it.
+            else:
+                superseded |= declares
+        if item[i] in " \t":
+            while i < n and item[i] in " \t":
+                i += 1
+            continue
+        if item[i] == "#":
+            if named:
+                # The command reading ends here, so no later separator is live.
+                return fallback
+            hidden = COMMAND_METADATA_BOUNDARY.search(item, i)
+            comment = item[i:hidden.start() if hidden else n]
+            # A hidden boundary can interrupt a parameter. Consume complete
+            # expansions with the word grammar, without promoting any of
+            # the comment to live syntax (including an apparent status).
+            for pos, char in enumerate(comment):
+                if char in "'\"\x60\\" or (char == "$" and comment[pos+1:pos+2] in ("{", "(")
+                                           and not _PARAM.match(comment, pos)):
+                    refuse(_QUOTE_ERROR)
+            if hidden:
+                if re.search(r"(?:^|;)\s*coverage\s*:", item[hidden.end():], re.I):
+                    refuse("full capture requires direct redirection or the first tee without competing redirections")
+                refuse("command metadata hidden by comment")
+            if not parts:
+                refuse("comment cannot supply a mandatory command")
+            break
+        op = None if item.startswith("<run-root>/", i) else _IO.match(item, i)
+        control = None if op else _CONTROL.match(item, i)
+        if op or control:
+            end = (op or control).end()
+            parts.append(Lexeme(item, i, end, "io" if op else "stop"))
+            i = end
+            continue
+        start, literal, quote = i, [], ""
+        unstable = substitution = False
+        assignment = _ASSIGN.match(item, i)
+        if assignment:
+            literal.append(assignment[0])
+            i = assignment.end()
+        while i < n:
+            c = item[i]
+            if not quote and i == start and item.startswith("<run-root>/", i):
+                literal.append("<run-root>/")
+                i += len("<run-root>/")
+                continue
+            if not quote and c in " \t;|&()<>":
+                break
+            i += 1
+            if quote == c:
+                quote = ""
+            elif quote == "'":
+                literal.append(c)
+            elif c == "\\":
+                if i == n:
+                    refuse(_QUOTE_ERROR)
+                if quote and item[i] not in '\\$"\x60':
+                    literal.append(c)
+                if not quote and (sep := COMMAND_METADATA_BOUNDARY.match(item, i)) and sep.start("delim") == i+1:
+                    refuse(_BOUNDARY_ERROR)
+                literal.append(item[i])
+                i += 1
+            elif not quote and c in "'\"":
+                quote = c
+                if i - 1 in names:
+                    opened_names.add(i - 1)
+            elif c == "\x60" and not quote and i - 1 in names:
+                quote = c
+                opened_names.add(i - 1)
+            elif c == "\x60":
+                refuse(_QUOTE_ERROR)
+            elif c == "$":
+                param = _PARAM.match(item, i-1)
+                if param:
+                    substitution |= param[0].startswith("$(")
+                    unstable |= not quote or not _SCALAR.fullmatch(param[0])
+                    literal.append(variable)
+                    i = param.end()
+                elif item[i:i+1] in ("{", "(", "[") or not quote and item[i:i+1] in ("'", '"'):
+                    refuse(_QUOTE_ERROR)
+                else:
+                    literal.append(c)
+            else:
+                unstable |= not quote and (c in "*?{[" or c == "~" and i == start+1)
+                literal.append(c)
+        if quote:
+            if named:
+                # The command reading cannot end at any separator that
+                # follows an open quote, so none of them is live.
+                return fallback
+            refuse(_QUOTE_ERROR)
+        word = Lexeme(item, start, i, "word", "".join(literal))
+        word.assignment = bool(assignment)
+        word.unstable, word.substitution = unstable, substitution
+        parts.append(word)
+    return fallback or (parts, n, n)
+
+# Text consists of literal runs, path placeholders, quoted literal spans
+# and numeric comparisons. Only exact template alternatives may contain
+# bare pipes. Parentheses in explanatory text are ordinary punctuation.
+_TEXT_ATOM = re.compile(
+    r'(?P<comparison>(?<!\S)[+-]?[0-9]+(?:\.[0-9]+)?[ \t]+[<>]=?[ \t]+[+-]?[0-9]+(?:\.[0-9]+)?(?!\S))|<run-root>/|'
+    r'"(?:[^"$\\]|\\.|\$(?!\())*"|(?<!\w)\'[^\']*\'|\'[^\'<>&|$]*\'|\\[^<>&|$]|[^\s<>&|$\'"\\]+|[ \t]+|\$(?!\()|[\'"]|\\$')
+def _metadata(tail, refuse, receiving):
+    fields = {}
+    # A whole quoted path may contain literal separators. Do not let
+    # punctuation in prose (e.g. an apostrophe) swallow a later field.
+    for cursor, end, quoted in _segments(tail):
+        segment = tail[cursor:end]
+        if quoted is None or not quoted and _COMMAND_TAIL_DASH_BOUNDARY.search(segment):
+            refuse(_BOUNDARY_ERROR)
+        segment = segment.strip()
+        if not segment:
+            refuse("ambiguous command metadata segment")
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)", segment)
+        if not m:
+            refuse("ambiguous command metadata segment")
+        name, sep, value = m.groups()
+        key = re.sub(r"[-\s]+", "_", name.casefold())
+        if key not in COMMAND_METADATA_NAMES:
+            refuse("ambiguous command metadata field: " + name)
+        if not quoted and value != _COMMAND_TAIL_TEMPLATE_ENUMS.get(key):
+            pos = 0
+            while pos < len(value):
+                token = _TEXT_ATOM.match(value, pos)
+                if not token or key == "capture" and token.lastgroup == "comparison":
+                    refuse(_BOUNDARY_ERROR)
+                pos = token.end()
+        if sep != ":" or m.start(2) != len(name) or name.casefold() != key:
+            refuse("malformed command metadata field" if receiving else
+                   f"malformed evidence field `{name}{sep}`; use `{key}: <value>`")
+        if key in fields:
+            refuse("duplicate " + key if receiving else
+                   f"duplicate evidence field `{key}:` in row: {tail}")
+        fields[key] = value
+    # Whole-tail POSIX quote parity check: an unmatched quote in an earlier
+    # segment cannot flip quoting so that a shell operator or command
+    # substitution in a later segment looks quoted per-field while unquoted
+    # across the metadata tail.
+    q = None
+    for cursor, end, quoted in _segments(tail):
+        seg = tail[cursor:end]
+        m = re.fullmatch(r"([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)", seg.strip())
+        key = re.sub(r"[-\s]+", "_", m[1].casefold())
+        val = m[3]
+        if not quoted and val == _COMMAND_TAIL_TEMPLATE_ENUMS.get(key):
+            continue
+        pos = 0
+        while pos < len(val):
+            if q is None:
+                c_match = _TEXT_ATOM.match(val, pos)
+                if c_match and c_match.lastgroup == "comparison":
+                    pos = c_match.end()
+                    continue
+                if val.startswith("<run-root>/", pos):
+                    pos += 11
+                    continue
+                ch = val[pos]
+                if ch == "\\":
+                    if pos + 1 < len(val) and val[pos + 1] in "<>&|$":
+                        refuse(_BOUNDARY_ERROR)
+                    pos += 2 if pos + 1 < len(val) else 1
+                elif ch in "'\"":
+                    q = ch
+                    pos += 1
+                elif ch in "<>&|" or val.startswith("$(", pos):
+                    refuse(_BOUNDARY_ERROR)
+                else:
+                    pos += 1
+            elif q == "'":
+                if val[pos] == "'":
+                    q = None
+                pos += 1
+            else:
+                ch = val[pos]
+                if ch == "\\":
+                    pos += 2 if pos + 1 < len(val) else 1
+                elif ch == '"':
+                    q = None
+                    pos += 1
+                elif val.startswith("$(", pos):
+                    refuse(_BOUNDARY_ERROR)
+                else:
+                    pos += 1
+    return fields
+
+# Options before the executable or action. Preserve case in option names.
+options = {
+    "env": ("- -i --ignore-environment", "-u --unset -C --chdir"),
+    "time": ("-p -a -v --verbose --append --portability", "-f --format -o --output"),
+    "command": ("-p", ""),
+    "sudo": ("-n -E -H -S -k -b --non-interactive --preserve-env", "-g --group -u --user -h --host -C -D --chdir -p --prompt"),
+    "git": ("-p -P --paginate --no-pager --bare --no-optional-locks --no-replace-objects", "-C -c --git-dir --work-tree --namespace --config-env"),
+    "docker": ("-D --debug --tls --tlsverify", "--context -c --config -H --host -l --log-level"),
+    "kubectl": ("--insecure-skip-tls-verify", "-n --namespace --context --cluster --kubeconfig --user --server -s --as --as-group --request-timeout"),
+    "gh": ("", "-R --repo --hostname"),
+    "terraform": ("", "-chdir"),
+    "npm": ("-s --silent -g --global --workspaces", "--prefix --workspace -w --registry --userconfig"),
+    "pnpm": ("-r --recursive -s --silent", "-C --dir --filter --registry"),
+    "yarn": ("--silent --offline", "--cwd --registry"),
+    "cargo": ("-q --quiet -v --verbose --locked --frozen --offline", "--config --color"),
+    "poetry": ("-q --quiet -v --verbose --no-interaction", "-C --directory -P --project"),
+    "twine": ("", ""),
+}
+
+# These build drivers accept multiple targets. Options with arguments
+# must not hide a later goal or promote a directory to a goal.
+build = {
+    "make": ("-s --silent -k --keep-going -n --dry-run -j --jobs", "-C --directory -f --file"),
+    "mvn": ("-B --batch-mode -q --quiet -o --offline -U", "-f --file -P -D -pl -s"),
+    "gradle": ("--no-daemon --offline -q --quiet", "-p --project-dir -P -D"),
+}
+options.update(build)
+actions = {"publish", "deploy", "release"}
+
+def unresolved(selector):
+    return selector is None or bool(selector and (selector.unstable or variable in selector))
+
+def verb(tool, words, build_state=None, invocation=None):
+    flags, values = (s.split() for s in options[tool])
+    terminated = False
+    while True:
+        while not terminated and words and words[-1].startswith("-") and (
+                build_state is None or build_state["options"]):
+            opt = words.pop()
+            if opt.unstable:
+                return None
+            if opt == "--" or tool == "env" and opt == "-":
+                # The bare env dash is its last option, like `--`.
+                terminated = True
+                if invocation is not None:
+                    invocation.options.append((tool, opt, None, None))
+                if build_state is not None:
+                    build_state["options"] = False
+                break
+            key, operand, value = opt, None, None
+            if opt in flags or tool == "make" and re.fullmatch(r"-j[0-9]+", opt):
+                pass
+            elif opt in values:
+                if not words:
+                    return None
+                value = operand = words.pop()
+                if operand.unstable:
+                    return None
+            else:
+                for key in values:
+                    if opt.startswith(key + "=") and len(key) > 2:
+                        value = opt[len(key)+1:]
+                        break
+                    if len(key) == 2 and opt.startswith(key) and opt[2:].replace(variable, ""):
+                        value = opt[2:]
+                        break
+                else:
+                    return None
+                operand = opt
+            if invocation is not None:
+                invocation.options.append((tool, opt, operand, value))
+                if tool == "time" and key in ("-o", "--output"):
+                    invocation.writers.append((tool, operand, value))
+        if tool not in ("env", "sudo", "time"):
+            return words.pop() if words else ""
+        bound = False
+        while words:
+            arg = words[-1]
+            if tool == "time":
+                if not (arg.assignment or arg.raw == "!"):
+                    break
+            elif tool == "env":
+                # env interprets name=value after quote removal. Neither
+                # punctuation nor an indexed spelling denotes an executable.
+                if "=" not in arg:
+                    break
+                # A leading expansion can still spell an option while
+                # options remain possible. Its role is then unresolved.
+                if not terminated and arg.startswith(variable):
+                    return None
+            elif not re.match(r"[A-Za-z_]\w*\+?=", arg):
+                break
+            if tool != "time" and arg.unstable:
+                return None
+            invocation.prefixes.append((tool, words.pop()))
+            bound = True
+            # sudo resumes option parsing after each assignment.
+            terminated |= tool != "sudo"
+            if tool == "time" and arg.raw == "!":
+                invocation.negated = True
+        if not (bound and not terminated and words and words[-1].startswith("-")):
+            break
+    return words.pop() if words else ""
+
+class Invocation:
+    # A command position is a role, independent of spelling, quoting or
+    # display. Bind each operand exactly once before selecting the tool.
+    def __init__(self, parts):
+        self.parts = parts
+        self.redirects, argv = [], []
+        self.prefixes, self.options, self.wrappers, self.writers = [], [], [], []
+        self.negated = self.compound = False
+        self.tool, self.executable, self.args = None, None, ()
+        pending, opaque = None, False
+        for t in parts:
+            # Bind every redirect before an opaque word decides the tool.
+            opaque |= t.substitution or t.kind == "io" and "<<" in t
+            if pending is not None:
+                if t.kind != "word":
+                    # A redirect with no word opens no file. Nothing before
+                    # it in the stage counts as a recording.
+                    self.redirects = []
+                    return
+                self.redirects.append((pending, t))
+                pending = None
+            elif t.kind == "io":
+                pending = t
+            elif t.kind == "word":
+                argv.append(t)
+            else:
+                return
+        if pending is not None:
+            self.redirects = []
+        if pending is not None or opaque:
+            return
+        argv.reverse()
+        while argv and (argv[-1].assignment or argv[-1].raw in ("!", "{", "}")):
+            prefix = argv.pop()
+            self.prefixes.append(("shell", prefix))
+            self.negated |= prefix.raw == "!"
+            self.compound |= prefix.raw in ("{", "}")
+        if not argv:
+            self.tool = ""
+            return
+        exe = argv.pop()
+        while exe and not unresolved(exe):
+            tool = re.sub(r"\.exe$", "", exe.replace("\\", "/").rsplit("/", 1)[-1].lower())
+            if tool not in ("env", "sudo", "time", "command"):
+                self.tool, self.executable, self.args = tool, exe, tuple(reversed(argv))
+                if tool == "tee":
+                    # tee without file operands may simply copy stdin.
+                    parsing = True
+                    for arg in self.args:
+                        if parsing and arg == "--":
+                            parsing = False
+                        elif not (parsing and arg in ("-a", "-i", "--append", "--ignore-interrupts")):
+                            self.writers.append((tool, arg, arg))
+                return
+            self.wrappers.append(exe)
+            exe = verb(tool, argv, invocation=self)
+            # An option-shaped word after the operands is never a program.
+            if exe is not None and exe.startswith("-"):
+                exe = None
+
+    def stream_bindings(self, pipe, fail):
+        # Start with the pipeline connection, then apply redirects in
+        # lexical order. Duplication snapshots a destination, not an alias.
+        fd = {"1": "pipe" if pipe else "stdout", "2": "stderr"}
+        for t, operand in self.redirects:
+            if re.fullmatch(r"(?:[0-9]+|\{[a-zA-Z_]\w*\})?<", t):
+                fd[t[:-1].lstrip("0") or "0"] = "input"
+            elif t in (">", "1>"):
+                fd["1"] = "capture"
+            elif t == "&>":
+                fd["1"] = fd["2"] = "capture"
+            elif t == "2>&" and operand.raw == "1":
+                fd["2"] = fd["1"]
+            else:
+                fail("full capture requires direct redirection or the first tee without competing redirections")
+        return fd["1"], fd["2"]
+
+
+# A saved status needs a name Bash never maintains. Every variable Bash
+# documents is upper case except `auto_resume` and `histchars`, so a
+# carrier is a lower-case name other than those two.
+_CARRIER = re.compile(r"(?!(?:auto_resume|histchars)$)[a-z][a-z0-9_]*")
+# Redirections whose word Bash opens as an output file. A descriptor
+# duplication, an input and a read-write open never record a producer.
+_FILE_OUTPUT = re.compile(r"&>>?|>&|(?:[0-9]+|\{[a-zA-Z_]\w*\})?(?:>>|>\||>)")
+# A display has two positive modes. One is a filter from this closed set
+# that can only read. The other is a program runner with one fixed script
+# file: an interpreter or shell names it first, a stream language by `-f`.
+# Either is named plainly or from a system directory, and so is the
+# recorder. Every other component of the stage is read. An enumerated
+# wrapper may stand before the program with options from the table below,
+# which change no directory, program text or output file. An assignment
+# and every other option are refused.
+_FILTER = frozenset("cat cut egrep fgrep fold grep head nl rev tac tail tr wc".split())
+_INTERPRETER = re.compile(r"(?:python|pypy|perl|ruby|php|lua|luajit|tclsh|node|nodejs|deno|bun|rscript|julia|groovy|osascript|py)[0-9.]*")
+_SHELL = frozenset(("sh", "bash", "dash", "zsh", "ksh"))
+_STREAM_LANGUAGE = re.compile(r"[gmn]?awk|g?sed")
+# Options that carry no program text, module, file or command.
+_PYTHON_FLAGS = frozenset("-B -E -I -O -OO -P -S -b -bb -q -s -u".split())
+_SHELL_FLAGS = frozenset(("-e", "-u", "-x", "-eu"))
+_SED_FLAGS = frozenset("-E -n -r -s -u -z --posix --quiet --silent".split())
+# Display wrapper options and their required operand rules. Every tuple element
+# of `stage.options` `(tool, option, operand, value)` is validated explicitly.
+_DISPLAY_FLAGS = {
+    "env": frozenset(("-", "--", "-i", "--ignore-environment")),
+    "sudo": frozenset(("--", "-n", "--non-interactive")),
+    "command": frozenset(("--", "-p")),
+    "time": frozenset(("--", "-p", "--portability")),
+}
+_DISPLAY_VALUE_OPTS = {
+    "env": (("-u", "--unset"), re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*")),
+    "sudo": (("-g", "--group", "-u", "--user"), re.compile(r"[A-Za-z0-9_.][A-Za-z0-9_.-]*|#[0-9]+")),
+    "command": ((), None),
+    "time": (("-f", "--format"), re.compile(r".+")),
+}
+_PLAIN_WRAPPER = re.compile(r"(?:(?:/usr)?/bin/)?(?:env|sudo|time)")
+# Wrappers guaranteed to start their program when named cleanly. `command` is a
+# shell builtin (bare only); `sudo` can decline and `time` can be missing.
+_DRAIN_WRAPPERS = frozenset(("env", "/bin/env", "/usr/bin/env", "command"))
+_DRAIN_CAT = frozenset(("cat", "/bin/cat", "/usr/bin/cat"))
+_DRAIN_TAIL = frozenset(("tail", "/bin/tail", "/usr/bin/tail"))
+_DRAIN_TAIL_MAX = 2147483647
+# An assignment a display may carry has a plain value: a name, never a
+# path from the root or through a parent and never program text. Its
+# name is a setting that only tells a program how to present output.
+# Before a filter `env` may also take a name that is no variable name.
+_PLAIN = r"(?:[A-Za-z0-9_@+,-][A-Za-z0-9_.@+,-]*(?:/[A-Za-z0-9_+-]+)*)?"
+_PRESENTATION = re.compile(r"(?:CI|COLUMNS|LANG|LC_[A-Z]+|LINES|NO_COLOR|TERM|TZ)=" + _PLAIN)
+_VARIABLE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*=")
+_OPERAND = re.compile(r"[^=]+=" + _PLAIN)
+# A wrapper option that moves the directory a script path is read from.
+_MOVES_DIRECTORY = {"env": re.compile(r"-C|--chdir"), "sudo": re.compile(r"-D|--chdir")}
+_PLAIN_PROGRAM = re.compile(r"(?:(?:/usr)?/bin/)?([A-Za-z0-9_.+-]+)")
+_PLAIN_TEE = re.compile(r"(?:(?:/usr)?/bin/)?tee")
+# A script file inside the tree: a relative path of ordinary names.
+_SCRIPT_FILE = re.compile(r"(?:\./)?(?:(?!\.\.?/)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*/)*(?!\.\.?$)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*")
+
+def capture_name(value):
+    # The declared file name without its one pair of outer quotes.
+    return value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0] else value
+
+def capture_repository(root):
+    # The selected run's repository, from the last run marker in its path.
+    # A flat legacy root ends at the marker itself.
+    for bank in (root, *root.parents):
+        if os.path.normcase(bank.name) == os.path.normcase(".IMPLEMENTAUDIT"):
+            return bank.parent.as_posix()
+    return ""
+
+def capture_location(name, root):
+    # Logical anchor only. Containment, existence, link handling and
+    # snapshot identity still belong to the physical evidence owner.
+    local = name.removeprefix("<run-root>/")
+    spelled = name.replace("\\", "/") if os.sep == "\\" else name
+    repo = capture_repository(root)
+    base = root
+    parts = spelled.split("/")
+    marker = os.path.normcase(".IMPLEMENTAUDIT")
+    if (repo and not os.path.isabs(name)
+            and any(os.path.normcase(part) == marker for part in parts[:-1])
+            and not name.startswith("<run-root>/")
+            and not os.path.normcase(spelled).startswith((os.path.normcase("evidence/"), os.path.normcase("./evidence/")))):
+        base = Path(repo)
+    target = os.path.join(base, local)
+    return base, local, target, os.path.normcase(os.path.abspath(target))
+
+def capture_foreign(name, root):
+    # Which boundary a capture outside the selected run crosses, if any.
+    # Another run is foreign even when a flat root lexically contains it.
+    key = Path(capture_location(name, root)[3])
+    inside = key.is_relative_to(root)
+    repo = capture_repository(root)
+    runs = Path(repo) / ".IMPLEMENTAUDIT" / "runs"
+    if repo and key.is_relative_to(runs) and len(key.relative_to(runs).parts) > 1:
+        run = runs / key.relative_to(runs).parts[0]
+        return None if inside and Path(root).is_relative_to(run) else "run"
+    return None if inside else "repository"
+
+class Declaration:
+    def __init__(self, item, refuse, receiving=False):
+        self.source = item
+        parts, stop, tail = _tokens(item, refuse)
+        self.command, self.parts = item[:stop], tuple(parts)
+        starts = [-1]+[i for i, part in enumerate(parts) if part.kind == "stop"]+[len(parts)]
+        self.stages = tuple(Invocation(self.parts[left+1:right])
+                            for left, right in zip(starts, starts[1:]) if left+1 < right)
+        self.at = {stage.parts[0].start: stage for stage in self.stages}
+        if not parts:
+            refuse("mandatory declaration needs a command")
+        self.fields = _metadata(item[tail:], refuse, receiving)
+        self.capture = capture_name(self.fields.get("capture", ""))
+
+    def location(self, root):
+        return capture_location(self.capture, root)
+
+    def foreign(self, root):
+        return capture_foreign(self.capture, root)
+
+    def legacy_reference(self, operand):
+        # A historical unresolved variable never establishes a file read.
+        if variable not in operand or operand.raw not in (self.capture, '"'+self.capture+'"'):
+            return False
+        return bool(re.fullmatch(r"\$(?:[A-Za-z_]\w*|\{[A-Za-z_]\w*\})/[\w./+-]+", self.capture))
+
+    def historical(self):
+        # Outside the full grammar, only a word that a live output redirect
+        # or tee names as its file can be an unresolved historical recorder.
+        for stage in self.stages:
+            named = [operand for redirect, operand in stage.redirects if _FILE_OUTPUT.fullmatch(redirect)]
+            if stage.tool == "tee":
+                named += [operand for writer, operand, _ in stage.writers if writer == "tee"]
+            if any(map(self.legacy_reference, named)):
+                return True
+        return False
+
+    def whole(self, refuse, legacy=False):
+        def fail(reason):
+            refuse(reason + ": " + self.source)
+        def op(t, value):
+            return t.kind != "word" and t.raw == value
+        def fixed(t):
+            return t.kind == "word" and not t.unstable and variable not in t
+        def joined(seq):
+            return len(seq) >= 2 and op(seq[0], "2>&") and seq[1].raw == "1"
+        def saves(t):
+            if legacy and t.kind == "word" and self.legacy_reference(t):
+                return True
+            return fixed(t) and t == self.capture
+        def expansion(t, value):
+            return t.raw in (value, '"' + value + '"')
+        def script(name):
+            # One file inside the tree, by a relative path of ordinary
+            # names. A scheme, a device, an option and a bare word such
+            # as `eval` are not one.
+            return bool(_SCRIPT_FILE.fullmatch(name)) and bool(re.search(r"/|\.\w+$", name))
+        def runner(stage):
+            # Program text belongs in one fixed script file, not in the row.
+            tool, args = stage.tool, list(reversed(stage.args))
+            if _STREAM_LANGUAGE.fullmatch(tool):
+                files, awk = [], tool.endswith("awk")
+                while args:
+                    arg = args.pop()
+                    if arg in ("-f", "--file") and args and fixed(args[-1]):
+                        files.append(str(args.pop()))
+                    elif arg.startswith("--file=") and fixed(arg):
+                        files.append(arg[7:])
+                    elif awk and arg in ("-F", "-v") and args and fixed(args[-1]) and (arg == "-F" or re.match(r"[A-Za-z_]\w*=", args[-1])):
+                        args.pop()
+                    elif not (fixed(arg) and (re.fullmatch(r"-F.+", arg) if awk else arg in _SED_FLAGS)):
+                        return False
+                return len(files) == 1 and script(files[0])
+            flags = _SHELL_FLAGS if tool in _SHELL else _PYTHON_FLAGS if tool.startswith("py") else ()
+            while args and fixed(args[-1]) and (args[-1] in flags or tool == "py" and re.fullmatch(r"-[0-9][0-9.]*", args[-1])):
+                args.pop()
+            if tool in ("deno", "bun") and args and args[-1] == "run" and fixed(args[-1]):
+                args.pop()
+            return bool(args) and fixed(args[-1]) and script(args[-1])
+        def inert(owner, word, runs):
+            # A listed presentation setting with a plain value. Before a
+            # filter, also an `env` operand with a plain value whose name
+            # is no variable name. No loader reads such a name, and a
+            # plain value cannot define a shell function.
+            if variable in word or word.unstable or word.substitution:
+                return False
+            return bool(_PRESENTATION.fullmatch(word) or owner == "env" and not runs and _OPERAND.fullmatch(word) and not _VARIABLE.match(word))
+        def wrapper_ok(wrapper):
+            return fixed(wrapper) and (wrapper.raw == "command" or bool(_PLAIN_WRAPPER.fullmatch(wrapper.raw)))
+        def option_ok(tool, option, operand, value):
+            if option in _DISPLAY_FLAGS[tool] and operand is None and value is None:
+                return True
+            names, pattern = _DISPLAY_VALUE_OPTS[tool]
+            if not names or operand is None or value is None or not fixed(operand):
+                return False
+            matched = (option in names
+                       or any(len(k) == 2 and option.startswith(k) for k in names)
+                       or any(len(k) > 2 and option.startswith(k + "=") for k in names))
+            return matched and bool(pattern.fullmatch(value))
+        def display(stage, words):
+            # Read every component of the invocation: wrappers, wrapper options
+            # and their operands/values, prefixes, executable spelling, args,
+            # redirects, writers, negation and compound syntax.
+            if stage is None or not stage.tool:
+                fail("full capture requires simple downstream display stages")
+            if stage.compound:
+                fail("full capture requires simple downstream display stages outside compound syntax")
+            if stage.writers:
+                fail("full capture requires simple downstream display stages without a competing writer")
+            runs = stage.tool in _SHELL or _INTERPRETER.fullmatch(stage.tool) or _STREAM_LANGUAGE.fullmatch(stage.tool)
+            if runs and stage.tool not in _SHELL and not runner(stage):
+                fail("full capture requires simple downstream display stages without inline code")
+            at = next((i for i, t in enumerate(words) if t is stage.executable), None)
+            named = at is not None and _PLAIN_PROGRAM.fullmatch(stage.executable.raw)
+            program_case = bool(named and (named[1] == "Rscript" if stage.tool == "rscript" else named[1] == stage.tool))
+            if (not program_case or stage.redirects or stage.negated
+                    or not all(wrapper_ok(wrapper) for wrapper in stage.wrappers)
+                    or not all(inert(owner, word, runs) for owner, word in stage.prefixes)
+                    or any(t.kind != "word" for t in words)
+                    or not all(option_ok(tool, option, operand, value) for tool, option, operand, value in stage.options)
+                    or not (runner(stage) if runs else stage.tool in _FILTER)):
+                fail("full capture requires simple downstream display stages")
+            return stage, [] if runs else words[at:]
+        def drains(stage, words):
+            # Reads all of its input whatever arrives: `cat` alone, or `tail`
+            # with a bounded positive line count, behind plain `env` or builtin
+            # `command` only (`command` is a shell builtin and cannot follow an
+            # external wrapper such as `env`). Every wrapper and option operand
+            # is already validated by `display`.
+            if not words or not all(wrapper.raw in _DRAIN_WRAPPERS for wrapper in stage.wrappers):
+                return False
+            seen_external = False
+            for wrapper in stage.wrappers:
+                if wrapper.raw == "command":
+                    if seen_external:
+                        return False
+                else:
+                    seen_external = True
+            exe = stage.executable.raw
+            if exe in _DRAIN_CAT:
+                return not stage.args
+            if exe in _DRAIN_TAIL and stage.args and all(fixed(a) and a.raw == a for a in stage.args):
+                m = re.fullmatch(r"-(?:n ?)?([1-9][0-9]{0,9})", " ".join(a.raw for a in stage.args))
+                return bool(m) and 1 <= int(m[1]) <= _DRAIN_TAIL_MAX
+            return False
+        def producer(first, cut, pipe):
+            if first is None or first.kind == "stop" or first.start not in self.at:
+                fail("full capture requires a verification producer")
+            stage = self.at[first.start]
+            if stage.compound:
+                fail("full capture requires a verification producer outside compound syntax")
+            if stage.writers:
+                fail("full capture forbids a competing writer")
+            if stage.negated:
+                fail("negation inverts the producer exit authority")
+            if (not stage.tool or stage.executable.start >= cut or
+                    stage.executable.raw in ("if", "then", "else", "while", "until", "for", "case", "function", "[[", "coproc")
+                    or stage.tool == "set" and "pipefail" in stage.args):
+                fail("full capture requires a verification producer")
+            if stage.tool in ("tail", "head", "select-object"):
+                fail("mandatory command captures only a tail/head window instead of whole output")
+            destination = "pipe" if pipe else "capture"
+            if stage.stream_bindings(pipe, fail) != (destination, destination):
+                fail(streams)
+            for redirect, operand in stage.redirects:
+                if redirect.start < cut and not redirect.endswith("<"):
+                    fail("full capture requires direct redirection or the first tee without competing redirections")
+
+        p = self.parts
+        if any(t.raw == "*" and op(n, ">") and t.end == n.start for t, n in zip(p, p[1:])):
+            fail("PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows")
+        setup = (len(p) >= 4 and p[0].raw == "set" and re.fullmatch("-[eu]*o", p[1].raw)
+                 and p[2].raw == "pipefail" and op(p[3], ";"))
+        if setup:
+            p = p[4:]
+        pipes = [i for i, t in enumerate(p) if op(t, "|")]
+        status = False
+        if pipes and len(p) >= 3 and op(p[-3], ";") and p[-2].raw == "exit":
+            code = "${PIPESTATUS[0]}"
+            if expansion(p[-1], code):
+                p, status = p[:-3], True
+            elif len(p) >= 5 and op(p[-5], ";") and p[-4].assignment:
+                name, _, value = p[-4].raw.partition("=")
+                quoted = ('"$'+name+'"', '"${'+name+'}"')
+                # Bash reads `IFS` and never writes it, so it carries a
+                # status that a quoted expansion keeps whole.
+                if (value in (code, '"'+code+'"') and (_CARRIER.fullmatch(name) and p[-1].raw in ("$"+name, "${"+name+"}", *quoted)
+                                                         or name == "IFS" and p[-1].raw in quoted)):
+                    p, status = p[:-5], True
+        if pipes and not (setup or status):
+            i = pipes[0]+1
+            if i < len(p) and p[i].kind == "word" and p[i].lower() in ("head", "tail", "select-object"):
+                fail("whole capture must write the declared file before the truncating stage")
+            fail("preserve producer exit authority with pipefail before the first pipe or immediate PIPESTATUS[0]")
+        if any(t.kind == "stop" and t not in ("|", "(", ")") for t in p):
+            fail("full capture permits one verification producer")
+        if any(t.substitution for t in p):
+            fail("full capture requires a verification producer outside command substitution")
+        missing = "full capture requires real operators; coverage: full requires whole capture; add whole-output capture redirection to the declared file"
+        streams = "whole capture must preserve both stdout and stderr in the declared file"
+        if pipes:
+            k = pipes[0]
+            stages = [p[a+1:b] for a, b in zip(pipes, pipes[1:]+[len(p)])]
+            recorder = stages[0]
+            recording = self.at.get(recorder[0].start) if recorder else None
+            if (not recording or recording.tool != "tee" or
+                    not _PLAIN_TEE.fullmatch(recording.executable.raw) or
+                    recording.executable is not recorder[0]):
+                if any(s and s[0].lower() in ("head", "tail", "select-object") for s in stages):
+                    fail("whole capture must write the declared file before the truncating stage")
+                fail(missing)
+            if len(recorder) != 2 or not saves(recorder[1]) or recorder[1].startswith("-"):
+                fail(missing)
+            if k < 2 or not joined(p[k-2:k]):
+                fail(streams)
+            shown = [display(self.at.get(words[0].start) if words else None, words) for words in stages[1:]]
+            if status and not all(drains(stage, words) for stage, words in shown):
+                # A display that stops reading ends the recorder early, and
+                # a saved producer status cannot see that even if pipefail was set earlier.
+                prefix = "saved status overrides pipefail; " if setup else ""
+                fail(prefix + "a display that may stop reading requires pipefail to preserve recorder completion")
+            producer(p[0], p[k-2].start, True)
+            return recorder[1]
+        else:
+            for i, t in enumerate(p[:-1]):
+                if t.kind == "io" and t in (">", "1>", "&>") and saves(p[i+1]):
+                    end = i + 2
+                    if t != "&>":
+                        if not joined(p[end:]):
+                            fail(streams)
+                        end += 2
+                    producer(p[0], t.start, False)
+                    if any(t.kind == "stop" or t.kind == "io" and not t.endswith("<") for t in p[end:]):
+                        fail("full capture requires direct redirection or the first tee without competing redirections")
+                    return p[i+1]
+            fail(missing)
+
+def mandatory_commands(lines):
+    # A new section owns no continuation until it supplies a bullet.
+    active = False
+    current = None
+    for line in lines:
+        text = line.strip()
+        heading = re.match(r"^##\s+", text)
+        if heading or text == "---":
+            if current is not None:
+                yield current
+            current = None
+            active = bool(heading and re.match(r"^##\s+Mandatory commands\b", text, re.I))
+        elif active and re.match(r"^-(?:[ \t]|$)", text):
+            if current is not None:
+                yield current
+            current = text[1:].strip()
+        elif active and current is not None and text and line[:1].isspace():
+            current += (" " if current else "") + text
+    if current is not None:
+        yield current
+
+
+
+def protocol_claim(line):
+    # Negative evidence only. Never confer completion from a payload.
+    match = re.fullmatch(
+        r"((?:AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE)"
+        r"(?:[ :][^\x00-\x08\x0a-\x1f\xa0]*)?", line.strip(" \t"))
+    return match[1] if match else None
+# END generated record syntax
+
+def phase_records(lines):
+    # Each physical owner supplies its own live lines. Bind the layout
+    # before projecting either phase operand. Never infer Occ from width.
+    section=""
+    width=None
+    for line in lines:
+        if line.startswith(("## ", "##\t")):
+            section=line[3:].strip(" \t").lower()
+            width=None
+        elif section in ("","current phase","andon log") and line.lstrip().startswith("|"):
+            line=line.lstrip()
+            cells=line.split("|")
+            if section=="andon log" and len(cells)>2:
+                if cells[1].strip()=="#":
+                    layout=andon_header(andon_cells(line))
+                    width=len(layout) if layout and len(layout) in (7,8) else None
+                elif width and cells[1].strip().isdigit():
+                    phase_column=3 if width==8 else 2
+                    if len(cells)>phase_column:
+                        cells[phase_column]=phase_value(cells[phase_column])
+            elif len(cells)==4 and cells[1].strip(" \t\x60")=="Phase":
+                cells[2]=phase_value(cells[2])
+            line="|".join(cells)
+        yield section,width,line
+
+def record_rows(lines,title="## Current phase",padding=" \t\x60",*,preamble=False):
+    target=title[3:].casefold()
+    if preamble and not any(section==target for section,_,_ in phase_records(lines)):
+        target=""
+    for section,width,line in phase_records(lines):
+        if section==target and line.startswith("|"):
+            yield record_cells(line,padding)
+
+def andon_entries(lines):
+    for section,width,line in phase_records(lines):
+        if section!="andon log" or not line.startswith("|"):
+            continue
+        cells=andon_cells(line)
+        if cells and cells[0].isdigit() and width and len(cells)==width:
+            yield cells
+
+PY
+}
+record_reader() {
+  cat <<'PY'
+import hashlib,os,stat
+from contextlib import nullcontext
+def read_member(path,textual=True,snapshot=None):
+    path=path.absolute()
+    for node in (path,*path.parents):
+        info=node.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
+            raise ValueError('aliased yield read-set member')
+    info=path.lstat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or (textual and info.st_size>1_000_000):
+        raise ValueError('unsafe yield read-set member')
+    signature=lambda x:[x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns]
+    if snapshot is not None:snapshot.parent.mkdir(parents=True,exist_ok=True)
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    with os.fdopen(fd,'rb') as handle, (snapshot.open('wb') if snapshot is not None else nullcontext()) as copied:
+        opened=os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            raise ValueError('nonregular yield read-set member after open')
+        digest=hashlib.sha256()
+        if textual:
+            data=handle.read(1_000_001);digest.update(data)
+            if copied is not None:copied.write(data)
+        else:
+            # A consumed capture is fingerprinted as bytes. Its native owner
+            # decides content applicability; no text encoding or log-size cap.
+            data=None
+            while True:
+                chunk=handle.read(65536)
+                if not chunk:break
+                digest.update(chunk)
+                if copied is not None:copied.write(chunk)
+        closed=os.fstat(handle.fileno())
+    if (textual and len(data)>1_000_000) or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
+        raise ValueError('yield read-set changed during capture')
+    return data,(tuple(signature(closed)),digest.hexdigest())
+PY
+}
+
+# Both disposition and DONE consume logical phase rows from the same
+# pinned validator. The standalone continuity transport has no phase helper.
+phase_parser() {
+  live_record_syntax
+  cat <<'PY'
+import os,shlex
+
+def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`',phases=False):
+    header=None
+    for line in text.splitlines():
+        line=line.lstrip(" \t")
+        if not line.startswith('|'):
+            if line.startswith(('## ', '##\t')) or not header or not decision:
+                header=None
+            continue
+        cells=record_cells(line,cell_padding)
+        if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
+        if header is None:
+            if phases:cells=[c.title() for c in cells]
+            if phases and not phase_header(cells):continue
+            # Require unique decision keys without changing explanatory tables.
+            names=set(cells)
+            decision=any(set(columns)<=names for columns in decision_columns)
+            if (phases or unique_headers or decision) and len(cells)!=len(names):raise ValueError('duplicate record table header')
+            header=cells;continue
+        if len(cells)!=len(header):raise ValueError('malformed record table')
+        yield dict(zip(header,cells))
+
+
+def phase_rows(text):
+    return table_rows("\n".join(live_lines(text)),phases=True)
+
+def done_block(text):
+    parts=re.split(r"(?m)^IMPLEMENTAUDIT_PHASE_DONE[ \t]*\r?$",text)
+    if len(parts)>2:raise ValueError("ambiguous phase status")
+    return re.split(r"(?m)^#+\s|^---\s*$",parts[-1])[0] if len(parts)>1 else ""
+
+def phase_status(text):
+    values=re.findall(r"(?m)^Status:[ \t]*(.*)$",done_block(text))
+    if len(values)>1:
+        raise ValueError("ambiguous phase status")
+    return values[0].strip().lower() if values else ""
+
+def family(status):
+    if re.match(r"^(done|changed|verified|pass|focused pass|complete|completed|closed)( |$)|^complete;",status):
+        return "done"
+    if re.match(r"^deferred\b",status):
+        return "deferred"
+    if status in "open ready ready_to_dispatch in_phase paused blocked interrupted pending dispatchable finding_closure_pending audit_handoff handoff unverified".split() or re.match(r"in[ _]progress( |$)",status):
+        return "open"
+
+def live_review(text):
+    for line in live_lines(text):
+        if re.match(r"^\s*(successor-review|lane-status)\s*:",line,re.I):
+            if not re.fullmatch(r"lane-status:\s*executed\s*",line):return True
+    return False
+
+def phase_captures(source,root,seen=None):
+    rows=mandatory_commands(source.splitlines())
+    if seen is None:seen=set()
+    def bad_command_row(message):
+        raise ValueError(message)
+    for row in rows:
+        declaration = Declaration(row, bad_command_row, receiving=True)
+        fields, capture = declaration.fields, declaration.capture
+        if fields.get("coverage","").casefold() == "full" and not capture:
+            raise ValueError("full capture requires a nonempty literal target")
+        match=re.fullmatch(r"output\s+line(?:\s+(.*))?",fields.get("expected",""),re.I)
+        if match and not (match[1] and capture):
+            raise ValueError("expected output line requires capture and literal")
+        if capture:
+            base, local, target, key = declaration.location(root)
+            outside = declaration.foreign(root)
+            if target and outside:
+                # A repository-relative spelling may only name the selected run.
+                raise ValueError("unsupported external read dependency: foreign "+outside+" capture")
+            if key in seen:
+                raise ValueError("duplicate capture")
+            seen.add(key)
+            if match and (not local.startswith("evidence/") or
+                          any(x in ("",".","..") for x in re.split(r"[/\\]",local))):
+                raise ValueError("expected output requires canonical run-local evidence")
+            # Classify the bound recorder operand before the exemption,
+            # with or without a coverage field. A literal file stays observed.
+            if fields.get("coverage","").casefold() == "full":
+                operand = declaration.whole(bad_command_row, legacy=not match)
+                if not match and declaration.legacy_reference(operand):
+                    target = None
+            elif not match and declaration.historical():
+                target = None
+            yield capture,target,match[1] if match else ""
+PY
+}
+
 # Portable record-owner composition. No host, authority or lifecycle control.
 if [ "${1:-}" = "--turn-disposition" ]; then
   shift
-  if command -v python >/dev/null 2>&1; then disposition_py=(python -B)
-  elif command -v python3 >/dev/null 2>&1; then disposition_py=(python3 -B)
-  elif command -v py >/dev/null 2>&1; then disposition_py=(py -3 -B)
-  else printf 'validate-run-root: Python required for disposition records\n' >&2; exit 2; fi
-  "${disposition_py[@]}" - "${BASH_SOURCE[0]}" "$@" <<'PYDISPOSITION'
-import argparse,concurrent.futures,hashlib,json,os,re,shutil,signal,stat,subprocess,sys,tempfile,threading,time
-from pathlib import Path
+  require_python "disposition records"
+  { record_reader; phase_parser; cat <<'PYDISPOSITION'
+import argparse,concurrent.futures,json,shutil,signal,subprocess,tempfile,threading,time
 
 def refuse(message):
     raise ValueError(message)
@@ -27,23 +1287,7 @@ class OwnerTimeout(Exception):
     # Owner timeout says nothing about the record or its profile.
     pass
 def safe_read(path):
-    path=Path(os.path.abspath(path))
-    for node in (path,*path.parents):
-        info=node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
-            refuse('aliased read-set member: '+str(path))
-    info=path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or info.st_size>1_000_000:
-        refuse('nonregular or oversized read-set member: '+str(path))
-    signature=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
-    with os.fdopen(fd,'rb') as handle:
-        opened=os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode): refuse('nonregular opened read-set member')
-        data=handle.read(1_000_001);closed=os.fstat(handle.fileno())
-    if len(data)>1_000_000 or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
-        refuse('read-set member changed during capture: '+str(path))
-    return data,(signature(closed),hashlib.sha256(data).hexdigest())
+    return read_member(Path(os.path.abspath(path)))
 def inventory(directory):
     if not stat.S_ISDIR(Path(directory).lstat().st_mode):refuse('non-directory read-set root')
     entries={};total=0
@@ -158,12 +1402,12 @@ def run(command,allowed=(0,)):
 
 def fields(text,section=None):
     if section:
-        blocks=re.findall(r'(?ms)^## '+re.escape(section)+r'\s*\n(.*?)(?=^## |\Z)',text)
+        blocks=re.findall(r'(?ims)^##[ \t]+'+re.escape(section)+r'[ \t]*\n(.*?)(?=^##[ \t]|\Z)',text)
         if len(blocks)!=1: refuse('expected one '+section+' section')
         text=blocks[0]
     result={}
     for line in text.splitlines():
-        cells=[x.strip(' \t`') for x in line.split('|')[1:-1]] if line.startswith('|') else []
+        cells=[x.strip(' \t`') for x in line.split('|')[1:-1]] if line.lstrip().startswith('|') else []
         match=re.match(r'^(?:- )?([^:]+):\s*(.*)$',line)
         if len(cells)==2 and cells[0] not in {'Field','Input'} and not cells[0].startswith('---'):
             key,value=cells
@@ -175,31 +1419,27 @@ def fields(text,section=None):
 
 def concrete(value):
     return bool(value and len(value.strip())>3 and value.lower() not in {'none','unknown','pending','todo','tbd','continue','wait'})
+def filled(value):
+    return concrete(value) and criterion(value)
+
+def criterion(label):
+    return bool(label and "{{" not in label and not re.fullmatch(r"<[^>]*>|tbd|todo|n/a|none|unknown|pending|placeholder|criterion [0-9]+|work bullet|command [0-9]+|evidence [0-9]+|why one sentence|one.?line.?task",label,re.I))
+
 def needed(mapping,key):
     value=mapping.get(key,'')
     if not concrete(value): refuse('missing concrete '+key)
     return value
 
-def table_rows(text, *, unique_headers=False, decision_columns=(), cell_padding=' \t`'):
-    header=None
-    for line in text.splitlines():
-        if not line.startswith('|'): header=None;continue
-        cells=[c.strip(cell_padding) for c in line.split('|')[1:-1]]
-        if cells and all(re.fullmatch(r':?-+:?',c) for c in cells):continue
-        if header is None:
-            # Require unique decision keys without changing explanatory tables.
-            names=set(cells)
-            decision=any(set(columns)<=names for columns in decision_columns)
-            if (unique_headers or decision) and len(cells)!=len(names):refuse('duplicate record table header')
-            header=cells;continue
-        if len(cells)!=len(header):refuse('malformed record table')
-        yield dict(zip(header,cells))
-
-
 def current_andon_rows(state):
+    for section,width,line in phase_records(state.splitlines()):
+        if section=="andon log" and line.startswith("|"):
+            cells=andon_cells(line)
+            if not cells or (cells[0].isdigit() and len(cells)!=width):
+                refuse("malformed Andon record row")
+    state="\n".join(line for _,_,line in phase_records(state.splitlines()))
     sections=[body for title,_,body in
-              (part.partition('\n') for part in re.split(r'(?m)^## ',state)[1:])
-              if title.strip().lower()=='andon log']
+              (part.partition('\n') for part in re.split(r'(?m)^##[ \t]+',state)[1:])
+              if title.strip(" \t").lower()=='andon log']
     if len(sections)!=1:refuse('expected one current Andon log')
     # Match normal readiness: keep pipe rows across blank and prose lines.
     table='\n'.join(line.lstrip() for line in sections[0].splitlines() if line.lstrip().startswith('|'))
@@ -272,13 +1512,16 @@ try:
         selected=run(reader,allowed=(0,3))
         state_path=pair/'native-STATE.md' if selected.returncode==0 else root/'STATE.md'
         roadmap_path=pair/'native-ROADMAP.md' if selected.returncode==0 else root/'ROADMAP.md'
-        state=safe_read(state_path)[0].decode('utf-8');roadmap=safe_read(roadmap_path)[0].decode('utf-8')
-        current=fields(state,'Current phase')
-        documents=[state]+[safe_read(p)[0].decode('utf-8') for p in (closure,packet,response) if p]
-        markers=lambda text:re.findall(r'(?m)^\s*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)\s*$',text)
-        claims=[m for text in documents for m in markers(text)]
+        state="\n".join(live_lines(safe_read(state_path)[0].decode("utf-8")));roadmap=safe_read(roadmap_path)[0].decode('utf-8')
+        current=fields("\n".join(line for _,_,line in phase_records(state.splitlines())),'Current phase')
+        def live_text(raw):
+            return "\n".join(live_lines(raw.decode()))
+        documents=[state]+[live_text(safe_read(p)[0]) for p in (closure,packet,response) if p]
+        # Positive proof is deliberately narrower than conflict detection.
+        markers=lambda text:re.findall(r'(?m)^[ \t]*(AUDIT_START|AUDIT_VERIFY|AUDIT_GAPS|AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF)[ \t]*$',text)
+        claims=[protocol_claim(line) for text in documents for line in text.splitlines()]
         terminal=any(m in claims for m in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE')) or current.get('Status')=='DONE' or current.get('Audit object state','').startswith('terminal')
-        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF'))
+        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))
         if terminal and handoff:refuse('conflicting terminal and handoff claims')
         if args.disposition=='NONTERMINAL_YIELD' and (terminal or handoff):refuse('requested yield cannot downgrade actual claims')
         if args.disposition=='TERMINAL_CLOSURE' and (not terminal or handoff):refuse('closure claim mismatch')
@@ -292,19 +1535,28 @@ try:
             for path in root.glob('*'):
                 if path.suffix.lower()=='.md' and ('steer' in path.name.lower() or 'advisory' in path.name.lower()):contained(path)
         direct_records=[safe_read(p)[0].decode('utf-8') for p in record_root.glob('*.md')]
-        if any(re.search(r'(?m)^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)',text) for text in direct_records):
+        if any(map(live_review,direct_records)):
             if args.disposition!='NONTERMINAL_YIELD':refuse('unsupported repository-only review dependency')
             review_owner=owner.parents[2]/'scripts/check-cold-review-contract.sh'  # source repo checker; absent from installed skill by design
             try:review_owner_before=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
             except (OSError,ValueError) as exc:refuse('unsupported repository review owner: '+str(exc))
             if ahead and review_first!=[review_owner_before]:refuse('unsupported repository review owner changed during disposition validation')
-        for phase in (root/'phases').glob('phase-*.md'):
+        def live_phase(phase):
+            return "\n".join(live_lines(safe_read(phase)[0].decode()))
+        def checked_phase(number):
+            phase=contained('phases/phase-'+number+'.md')
+            phase_text=live_phase(phase)
+            if not phase_identity(phase_text.splitlines(),number):refuse("phase identity differs")
+            if budget_field(live_fields(phase_text.splitlines()),refuse) not in (None,'none'):
+                refuse('unsupported active rehearsal dependency')
+            run(['bash',str(owner/'validate-phase.sh'),str(phase),'--observe'])
+            return phase_text
+        for phase in (root/'phases').rglob('phase-*.md'):
             # Check dependencies here; their owner decides DONE captures.
             contained(phase)
-            phase_text=safe_read(phase)[0].decode('utf-8')
-            for raw in re.findall(r';\s*capture:\s*([^;]+);',phase_text):
-                raw=raw.strip().strip('`')
-                contained(raw.replace('<run-root>/',str(root)+'/'),optional=True)
+            phase_text=live_phase(phase)
+            for raw,target,_ in phase_captures(phase_text,root):
+                contained(target or raw,optional=True)
         if args.disposition!='NONTERMINAL_YIELD':
             repo=run(['git','rev-parse','--show-toplevel']).stdout.strip()
             git_identity=lambda:tuple(run(command).stdout for command in (['git','-C',repo,'rev-parse','HEAD'],['git','-C',repo,'rev-parse','--abbrev-ref','HEAD'],['git','-C',repo,'status','--porcelain']))
@@ -312,14 +1564,44 @@ try:
         structural=ahead.result() if ahead else run(['bash',str(helper),str(root)])
         if structural.returncode==3:refuse('unsupported yield read-set profile: '+structural.stderr.strip())
         if closure:
-            text=safe_read(closure)[0].decode('utf-8');data=fields(text)
+            text=live_text(safe_read(closure)[0]);data=fields(text)
             if closure.parent!=root:refuse('closure record must be a run-root sibling of deferrals.jsonl')
             if current.get('Status')!='DONE' or current.get('Audit object state')!='terminal verified closure':refuse('closure requires DONE and terminal verified closure')
-            sequence=markers(text)
-            if sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1:refuse('exclusive final terminal marker order is missing')
-            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence.index('AUDIT_VERIFY')<sequence.index('AUDIT_START'):refuse('final audit start/verify record is absent')
+            audit_order={'AUDIT_START':0,'AUDIT_START:payload':0,'AUDIT_VERIFY':1,'AUDIT_VERIFY:payload':1,'AUDIT_GAPS':2,'AUDIT_COMPLETE':3,'IMPLEMENTAUDIT_RUN_COMPLETE':4}
+            post_terminal_markers={'IMPLEMENTAUDIT_PHASE_START','IMPLEMENTAUDIT_PHASE_VERIFY','AGENTS_UPDATE_DECISION','IMPLEMENTAUDIT_PHASE_DONE','IMPLEMENTAUDIT_PAUSE','ANDON_PROBE','ANDON_ESCALATE','ANDON_HANDOFF','AUDIT_WARNING','CONTINUITY_DECISION','IMPLEMENTAUDIT_CONTINUITY_SAVED'}
+            closure_claims=[c for line in text.splitlines() if (c:=protocol_claim(line))]
+            non_closure_docs=[state]+[live_text(safe_read(p)[0]) for p in (packet,response) if p]
+            # Keep bare positive proof for the final round while matching
+            # check-marker-order.sh [ :\t] delimiter semantics on round/post-terminal events.
+            sequence=[];seen_complete=False;post_complete_adverse=False
+            for line in text.splitlines():
+                stripped=line.strip(' \t')
+                if not stripped:continue
+                head_tok=re.split(r'[ :\t]',stripped,maxsplit=1)[0]
+                if stripped in ('AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE','AUDIT_HANDOFF','ANDON_HANDOFF'):
+                    sequence.append(stripped)
+                    if stripped=='AUDIT_COMPLETE':seen_complete=True
+                elif head_tok=='AUDIT_START':
+                    sequence.append('AUDIT_START:payload')
+                elif head_tok=='AUDIT_GAPS':
+                    sequence.append('AUDIT_GAPS')
+                elif head_tok=='AUDIT_VERIFY':
+                    sequence.append('AUDIT_VERIFY:payload')
+                elif seen_complete and head_tok in post_terminal_markers:
+                    post_complete_adverse=True
+            if (post_complete_adverse or sequence[-2:]!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE'] or sequence.count('AUDIT_COMPLETE')!=1 or sequence.count('IMPLEMENTAUDIT_RUN_COMPLETE')!=1
+                    or closure_claims!=['AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']
+                    or any(protocol_claim(line) in ('AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE') for doc in non_closure_docs for line in doc.splitlines())):
+                refuse('exclusive final terminal marker order is missing')
+            if 'AUDIT_START' not in sequence or 'AUDIT_VERIFY' not in sequence or sequence[0] not in ('AUDIT_START','AUDIT_START:payload'):refuse('final audit start/verify record is absent')
             last_start=max(i for i,m in enumerate(sequence) if m=='AUDIT_START')
             if sequence[last_start:]!=['AUDIT_START','AUDIT_VERIFY','AUDIT_COMPLETE','IMPLEMENTAUDIT_RUN_COMPLETE']:refuse('last audit round retains gaps or lacks verification')
+            rank=-1
+            for marker in sequence[:last_start]:
+                if marker in ('AUDIT_START','AUDIT_START:payload'):rank=0;continue
+                next_rank=audit_order.get(marker,-1)
+                if next_rank<rank:refuse('earlier audit round order is invalid')
+                rank=next_rank
             for key in ('AUDIT_START_ANCHOR','AUDIT_VERIFY_ANCHOR','REANCHOR_DISPOSITION','REANCHOR_EVIDENCE','equivalent_config_attempts','stochasticity_budget','terminal_qualification'):
                 if not data.get(key):refuse('required final audit identity missing: '+key)
             if data['terminal_qualification']!='QUALIFIED':refuse('final candidate is not QUALIFIED')
@@ -329,7 +1611,21 @@ try:
             from fractions import Fraction
             if numerator!=fresh or fresh+prior<=0 or abs(Fraction(coverage[0][3])-Fraction(fresh,fresh+prior))>Fraction(1,10000):refuse('coverage arithmetic does not match its nonzero population')
             claim_rows=[line for line in text.splitlines() if line.startswith('claim:')]
-            if not claim_rows or any(not re.search(r'\|\s*status:\s*(verified|not-applicable)(?:\s*\||\s*$)',line) for line in claim_rows):refuse('unclosed required closure claim')
+            if not claim_rows:refuse('unclosed required closure claim')
+            for row in claim_rows:
+                values={}
+                for part in row.split("|"):
+                    key,sep,value=part.strip().partition(":")
+                    if sep and key.strip().lower() in ("claim","surface","status","evidence-surface","coverage","capture","evidence"):
+                        if key!=key.strip().lower() or key in values:refuse("ambiguous closure claim field")
+                        values[key]=value.strip()
+                if values.get("status") not in ("verified","not-applicable"):refuse('unclosed required closure claim')
+                if values.get("coverage")=="full":
+                    for name in ("capture","evidence"):
+                        value=values.get(name,"")
+                        if not value or "://" in value:continue
+                        if value.startswith("\x60") and value.endswith("\x60"):value=value[1:-1]
+                        contained(value,optional=name=="evidence")
             # Dynamic publication retrieval needs its own authorized receiver.
             if re.search(r'(?m)^publication-identity:|^claim:.*\|\s*surface:\s*publication\b',text):refuse('unsupported dynamic publication dependency')
             for rel in re.findall(r'(?:evidence-file|record-file|readback-file):\s*([^|\n]+)',text):contained(rel.strip())
@@ -353,7 +1649,7 @@ try:
                         for key in ('authority_file','evidence_file'):
                             if not isinstance(assignment.get(key),str):refuse('missing mutation disposition dependency')
                             contained(assignment[key])
-            inventory_sections=re.findall(r'(?ms)^(?:## Final closure checker inputs|Final closure checker inputs:)\s*\n(.*?)(?=^## |\Z)',state)
+            inventory_sections=re.findall(r'(?ms)^(?:##[ \t]+Final closure checker inputs|Final closure checker inputs:)[ \t]*\n(.*?)(?=^##[ \t]|\Z)',state)
             if len(inventory_sections)!=1:refuse('expected one Final closure checker inputs inventory')
             inventory_fields=fields(inventory_sections[0])
             for key,provided in (('Superseded plans',plans),('Cycle-accounted plans',cycles)):
@@ -365,57 +1661,94 @@ try:
             declared=[] if raw=='none' else [contained(p.strip(' `')) for p in raw.split(',')]
             if sorted(map(str,evidence))!=sorted(map(str,declared)) or len(set(evidence))!=len(evidence):refuse('applicable closure evidence inventory differs from supplied inputs')
             if inventory_fields.get('Steer directory') not in {str(root),'<run-root>'}:refuse('closure steer inventory does not select this run root')
-            phases=[row for row in table_rows(roadmap, decision_columns=(('Status','Phase'),('Status','#'))) if 'Status' in row and ('Phase' in row or '#' in row)]
+            phases=list(phase_rows(roadmap))
             if not phases:refuse('no declared phase population')
+            numbers={}
             for row in phases:
                 review=row.get('Review')
                 if review is not None and review not in {'PASS','not applicable','not-applicable'} and not re.fullmatch(r'not[- ]applicable: .+',review):refuse('nonterminal declared phase review')
-                number=row.get('#',row.get('Phase',''))
+                number=phase_number(row.values())
                 if not re.fullmatch(r'[1-9][0-9]*',number):refuse('unsupported phase identity')
-                phase=contained('phases/phase-'+number+'.md');phase_text=safe_read(phase)[0].decode('utf-8')
-                if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
-                run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                deferred=row['Status'].lower().startswith('deferred')
-                if row['Status'].lower() not in {'done','verified','pass','complete','completed','closed'} and not deferred:refuse('nonterminal declared phase')
-                tail=phase_text.split('IMPLEMENTAUDIT_PHASE_DONE')[-1]
-                if not re.search(r'(?m)^Status:\s*(done|verified|pass|complete|completed|closed|deferred)\b',tail,re.I):refuse('phase lacks terminal DONE evidence')
-                if deferred:
-                    if not concrete(fields(phase_text).get('Owner decision')):refuse('deferred phase lacks owner decision')
-                elif re.search(r'(?m)^\s*- \[ \]',phase_text):refuse('phase has unverified required criterion')
+                if number in numbers:refuse("duplicate terminal phase")
+                numbers[number]=row.get("Status","").lower()
+                phase_text=checked_phase(number)
+                status=numbers[number]
+                completed={"done","changed","verified","pass","complete","completed","closed"}
+                local=phase_status(phase_text)
+                if status=="deferred" and local==status:
+                    decision=fields(done_block(phase_text)).get("Owner decision")
+                    if not filled(decision):refuse("deferred phase lacks owner decision")
+                elif status not in completed or local not in completed:
+                    refuse("nonterminal declared phase or mismatched disposition")
+                else:
+                    parts=re.split(r"(?m)^(IMPLEMENTAUDIT_PHASE_(?:START|VERIFY|DONE)|AGENTS_UPDATE_DECISION|CONTINUITY_DECISION)[ \t]*$",phase_text)
+                    if parts[1::2]!="IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE".split():
+                        refuse("phase verification order")
+                    results=parts[4]
+                    criteria=re.split(r"(?im)^[ \t]*##[ \t]+Acceptance criteria\b.*$",parts[2])
+                    if len(criteria)!=2:refuse("missing or duplicate acceptance criteria")
+                    section=re.split(r"(?m)^[ \t]*(?:##[ \t]+|---[ \t]*$)",criteria[1])[0]
+                    items=re.findall(r"(?m)^\s*-\s+(.+)$",section)
+                    verdicts=re.findall(r"(?im)^[ \t]*-[ \t]*\[([^]\n]+)\](?!\()[ \t]*(.*)$",results)
+                    if not items or len(items)!=len(verdicts):refuse("phase has unverified required criterion")
+                    for item,(verdict,detail) in zip(items,verdicts):
+                        label=re.sub(r"^\[[xX]\]\s*","",item).strip()+":"
+                        if item.startswith("[ ]") or verdict.lower()!="pass" or not criterion(label[:-1]) or not detail.startswith(label) or not filled(detail[len(label):].strip()):
+                            refuse("phase has unverified required criterion")
+            cursor=phase_value(current.get("Phase",""))
+            last=max(numbers,key=int)
+            if cursor not in numbers and (cursor!=str(int(last)+1) or numbers[last]=="deferred" or (root/"phases"/("phase-"+cursor+".md")).exists()):
+                refuse("undeclared current phase")
             for verdict in re.findall(r'(?m)^cold-review: disposition: ([^|]+)',state):
                 if verdict.strip()!='PASS':refuse('nonterminal current cold-review disposition')
             for section,allowed in (('AGENTS_UPDATE_DECISION',{'updated','not warranted','OWNER DECISION'}),('CONTINUITY_DECISION',{'none','updated','deferred','OWNER DECISION'})):
-                if re.search(r'(?m)^## '+section+r'\s*$',state) and fields(state,section).get('Status') not in allowed:refuse('nonterminal '+section)
+                if re.search(r'(?m)^##[ \t]+'+section+r'\s*$',state) and fields(state,section).get('Status') not in allowed:refuse('nonterminal '+section)
             if any(row['outcome']!='resolved' for row in current_andon_rows(state)):
                 refuse('unresolved current Andon outcome prevents terminal closure')
             for row in table_rows(state, decision_columns=(('Finding','Status'),('Consequential',),('Disposition',))):
                 if 'Finding' in row and 'Status' in row and row['Status'].lower() not in {'closed','done','verified','resolved','not-applicable','deferred'}:refuse('nonterminal in-scope ledger item')
                 if row.get('Consequential','').lower()=='yes' and row.get('Disposition') in {'pending','unresolved',''}:refuse('unresolved consequential residual')
                 if row.get('Disposition') in {'deferred','transferred','owner-assigned','risk-accepted'} and not concrete(row.get('Owner / policy ref')):refuse('residual lacks owner/policy disposition')
-            deliverables=re.findall(r'(?ms)^## Deliverables\s*\n(.*?)(?=^## |\Z)',roadmap)
+            deliverables=re.findall(r'(?ms)^##[ \t]+Deliverables[ \t]*\n(.*?)(?=^##[ \t]+|\Z)',"\n".join(live_lines(roadmap)))
             for block in deliverables:
                 for line in block.splitlines():
                     if not line.strip():continue
                     match=re.fullmatch(r'- `([^`]+)`',line)
                     if not match:refuse('unsupported deliverable declaration; requires one literal path per bullet')
                     if not safe_read(contained(match[1]))[0].strip():refuse('empty declared deliverable')
-            if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk|destination:\s*(?:checker|deterministic test)',text,re.I):refuse('unsupported external lesson-lift dependency')
-            run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--repo-root',repo,'--state-file',str(state_path)])
+            if re.search(r'environment-quirk',state,re.I) or re.search(r'environment-quirk',text,re.I):refuse('unsupported external lesson-lift dependency')
+            lesson=run(['bash',str(owner/'check-lesson-lift.sh'),str(closure),'--portable','--repo-root',repo,'--state-file',str(state_path)],allowed=(0,3))
+            if lesson.returncode==3:refuse('unsupported external lesson-lift dependency')
             command=['bash',str(owner/'check-closure-surface.sh'),str(closure),'--steer-dir',str(root),'--state-file',str(state_path)]
             for flag,paths in (('--superseded-plan',plans),('--plan-cycle-record',cycles),('--closure-evidence',evidence)):
                 for path in paths:command.extend([flag,str(path)])
             run(command)
         if packet:
-            text=safe_read(packet)[0].decode('utf-8');data=fields(text)
+            packet_raw=safe_read(packet)[0];text=live_text(packet_raw);data=fields(text)
             if current.get('Status')!='BLOCKED' or current.get('Audit object state')!='open':refuse('handoff requires BLOCKED/open state')
             for key in ('Blocker','Owner/source','Next action','Re-entry condition'):needed(current,key)
+            check_action(current['Next action'], 'Next action', refuse)
             evidence=contained(needed(current,'Handoff evidence'))
             if not safe_read(evidence)[0].strip():refuse('empty handoff evidence')
             if not re.fullmatch(r'[0-9a-f]{64}',data.get('packet_content_hash','')):refuse('handoff requires exact SHA-256 packet content hash')
-            body=''.join(line for line in text.splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
+            body=''.join(line for line in packet_raw.decode().splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
             if hashlib.sha256(body.encode('utf-8')).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
             packet_markers=markers(text)
-            if len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}:refuse('one exclusive handoff marker is required')
+            packet_claims=[claim for line in text.splitlines() if (claim:=protocol_claim(line))]
+            non_packet_docs=[state]+[live_text(safe_read(p)[0]) for p in (closure,response) if p]
+            if (len(packet_markers)!=1 or packet_markers[0] not in {'AUDIT_HANDOFF','ANDON_HANDOFF'}
+                    or packet_claims!=packet_markers
+                    or any(protocol_claim(line) in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF') for doc in non_packet_docs for line in doc.splitlines())):
+                refuse('one exclusive handoff marker is required')
+            handoff_post_markers={'AUDIT_START','AUDIT_VERIFY','AUDIT_GAPS','AUDIT_WARNING','IMPLEMENTAUDIT_PHASE_START','IMPLEMENTAUDIT_PHASE_VERIFY','AGENTS_UPDATE_DECISION','IMPLEMENTAUDIT_PHASE_DONE','IMPLEMENTAUDIT_PAUSE','ANDON_PROBE','ANDON_ESCALATE','CONTINUITY_DECISION','IMPLEMENTAUDIT_CONTINUITY_SAVED'}
+            seen_handoff=False
+            for line in text.splitlines():
+                stripped=line.strip(' \t')
+                if not stripped:continue
+                if stripped==packet_markers[0]:
+                    seen_handoff=True;continue
+                if seen_handoff and re.split(r'[ :\t]',stripped,maxsplit=1)[0] in handoff_post_markers:
+                    refuse('post-handoff protocol event is forbidden')
             if current.get('Handoff basis')=='owner-request':
                 if packet_markers[0]!='AUDIT_HANDOFF':refuse('owner-request handoff is AUDIT_HANDOFF')
             elif current.get('Handoff basis')=='andon':
@@ -423,11 +1756,9 @@ try:
                 if data.get('Handoff trigger') not in {'owner-decision','unsafe-scope','missing-authorization','external-dependency','irreproducibility','missing-tool-or-access','no-bounded-countermeasure'}:refuse('not an existing Andon handoff condition')
                 if not re.fullmatch(r'[1-9][0-9]*',data.get('Phase','')) or data.get('Phase')!=current.get('Phase'):refuse('Andon handoff phase mismatch')
                 if data['Remaining blocker']!=current['Blocker'] or data['Next owner action']!=current['Next action']:refuse('Andon handoff record differs from current blocker/action')
-                phase=contained('phases/phase-'+data['Phase']+'.md')
-                if any(value.strip() not in {'','none'} for value in re.findall(r'(?m)^Scarce resource budget:(.*)$',safe_read(phase)[0].decode('utf-8'))):refuse('unsupported active rehearsal dependency')
-                run(['bash',str(owner/'validate-phase.sh'),str(phase)])
-                if not re.search(r'IMPLEMENTAUDIT_PHASE_DONE[\s\S]*^Status:\s*blocked\b',safe_read(phase)[0].decode(),re.M):refuse('Andon handoff lacks blocked phase evidence')
+                if phase_status(checked_phase(data["Phase"]))!="blocked":refuse('Andon handoff lacks blocked phase evidence')
                 if not any(row['phase']==data['Phase'] and row['outcome']=='blocked (handoff condition)'
+                           and row['class'] in "failed-criterion regression hung-command substituted-command owner-unclear generated-artifact-mismatch stale-sidecar policy-conflict impossible-criterion evidence-mismatch transport-infrastructure misplacement false-closure".split()
                            and row['rerun evidence']==current['Handoff evidence'] for row in current_andon_rows(state)):
                     refuse('Andon handoff lacks exact blocked log/evidence')
             else:refuse('handoff basis must be owner-request or andon')
@@ -453,6 +1784,7 @@ finally:
             try:stop()
             except OSError:pass
 PYDISPOSITION
+  } | "${python_cmd[@]}" -B - "${BASH_SOURCE[0]}" "$@"
   exit $?
 fi
 
@@ -460,11 +1792,8 @@ if [ "${1:-}" = "--claim-only" ] || [ "${1:-}" = "--claim-custody-only" ]; then
   claim_scope="$1"
   run_arg="${2:-}"; [ "${3:-}" = "--repo-root" ] && repo_arg="${4:-}" || repo_arg=""
   [ -n "$run_arg" ] && [ -n "$repo_arg" ] && [ "$#" -eq 4 ] || { printf 'usage: validate-run-root.sh --claim-only <run-root> --repo-root <repo-root>\n' >&2; exit 2; }
-  if command -v python >/dev/null 2>&1; then claim_py=(python)
-  elif command -v python3 >/dev/null 2>&1; then claim_py=(python3)
-  elif command -v py >/dev/null 2>&1; then claim_py=(py -3)
-  else printf 'validate-run-root: Python is required for strict claim validation\n' >&2; exit 2; fi
-  exec "${claim_py[@]}" -I -B - "$run_arg" "$repo_arg" "$claim_scope" <<'PY'
+  require_python "strict claim validation"
+  exec "${python_cmd[@]}" -I -B - "$run_arg" "$repo_arg" "$claim_scope" <<'PY'
 import datetime,os,re,stat,subprocess,sys
 from pathlib import Path
 run_arg,repo_arg,claim_scope=sys.argv[1:]
@@ -530,20 +1859,8 @@ PY
   exit $?
 fi
 
-graph_python=()
 case "${1:-}" in
-  --graph-freshness|--graph-scope|--graph-parent)
-    if command -v python >/dev/null 2>&1; then
-      graph_python=(python)
-    elif command -v python3 >/dev/null 2>&1; then
-      graph_python=(python3)
-    elif command -v py >/dev/null 2>&1; then
-      graph_python=(py -3)
-    else
-      printf 'validate-run-root: python, python3, or py -3 is required for graph checks\n' >&2
-      exit 2
-    fi
-    ;;
+  --graph-freshness|--graph-scope|--graph-parent) require_python "graph checks" ;;
 esac
 
 if [ "${1:-}" = "--graph-scope" ] || [ "${1:-}" = "--graph-parent" ]; then
@@ -555,7 +1872,7 @@ if [ "${1:-}" = "--graph-scope" ] || [ "${1:-}" = "--graph-parent" ]; then
     exit 2
   fi
   shift
-  "${graph_python[@]}" - "$graph_mode" "$@" <<'PY'
+  "${python_cmd[@]}" - "$graph_mode" "$@" <<'PY'
 import fnmatch, hashlib, json, os, re, subprocess, sys
 from pathlib import Path, PurePosixPath
 
@@ -841,7 +2158,7 @@ if [ "${1:-}" = "--graph-freshness" ]; then
     exit 2
   }
 
-  built_at_commit="$("${graph_python[@]}" - "$graph_path" <<'PY'
+  built_at_commit="$("${python_cmd[@]}" - "$graph_path" <<'PY'
 import json
 import sys
 
@@ -882,42 +2199,111 @@ PY
   exit 0
 fi
 
-check_recurrence_decision() {
-  local ledger="$1" findings invalid_lines missing_classes
-  findings="$(awk -F'|' '
-    function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
-    function owner_source(v) {
-      if (v !~ /owner\/source[ \t]*=/) return ""
-      sub(/^.*owner\/source[ \t]*=[ \t]*/, "", v)
-      sub(/[ \t;,)]+.*$/, "", v)
-      gsub(/\\/, "/", v)
-      while (v ~ /^\.\//) sub(/^\.\//, "", v)
+# BEGIN generated live-record filter
+live_record() {
+  LC_ALL=C awk -v policy="${2:-lines}" '
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
+    function emit(raw, line, cells, n, j) {
+      line=unpad(raw)
+      if (fence!="") {
+        if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
+        if(policy!="lesson") print ""
+        return
+      }
+      if(match(line,/^(````*|~~~~*)/)) {
+        fence=substr(line,1,RLENGTH)
+        if(policy!="lesson") print ""
+        return
+      }
+      if (policy!="lesson" && line~/^\|/) {
+        n=split(line,cells,/\|/)
+        for(j=1;j<=n;j++) {
+          cell=unpad(cells[j])
+          # Only the modern repair evidence field treats code padding as
+          # presentation. Never reinterpret a path, outcome or owner tag.
+          if(policy=="repairs" && n==10 && j==8) {
+            while(sub(/^`+/, "", cell) || sub(/`+$/, "", cell)) cell=unpad(cell)
+          }
+          printf "%s%s", (j==1 ? "" : "|"), cell
+        }
+        print ""
+      } else {
+        print raw
+      }
+    }
+    {
+      # LF delimits Awk input. Consume CRLF once and split the remaining
+      # physical boundaries exactly as the UTF-8 splitlines readers do.
+      sub(/\r$/, "")
+      count=split($0, parts, /\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(!count) emit("")
+      for(i=1;i<=count;i++) emit(parts[i])
+    }
+  ' < "$1"
+}
+# END generated live-record filter
+
+check_recurrence_decision() {
+  local ledger="$1" findings
+  findings="$(live_record "$ledger" repairs | LC_ALL=C awk -F'|' '
+    function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
+    function owner_source(v, rest, path, n) {
+      # A prior-owner/source annotation is not a repair field. Never let
+      # an ambiguous path replace the last applicable owner.
+      while(match(v,/(^|[ \t;(,])owner\/source[ \t]*=[ \t]*/)) {
+        v=substr(v,RSTART+RLENGTH)
+        path=v
+        sub(/[ \t;,)]+.*$/, "", path)
+        if (++n>1 || path=="") {invalid_owner=1;return ""}
+      }
+      if (!n) return ""
+      gsub(/\\/, "/", path)
+      # Collapse internal empty components while retaining a UNC prefix.
+      while (match(path,/[^/]\/\/+/))
+        path=substr(path,1,RSTART) "/" substr(path,RSTART+RLENGTH)
+      while (sub(/^\.\//, "", path) || sub(/\/\.\//,"/",path)) {}
+      if(path=="" || path=="." || path=="-" || path~/(^|\/)\.\.(\/|$)/) {invalid_owner=1;return ""}
+      return path
+    }
+    function repair_complete(evidence,outcome) {
+      if(tolower(trim(evidence))~/^(-|none|pending|todo|tbd|unknown|n\/a|not applicable)?$/) return 0
+      return outcome=="resolved" || outcome=="open (rerun pending)" ||
+        outcome=="blocked (handoff condition)" ||
+        outcome~/^escalated \(cites #[1-9][0-9]*(, #[1-9][0-9]*)*\)$/
+    }
+    { mark=trim($0) }
     /^Mechanism-replacement decision:/ {
       if ($0 ~ /^Mechanism-replacement decision:[ \t]*(replace-mechanism|continue|escalate-to-convergence-mode)[ \t]*\([^()]*[[:alnum:]][^()]*\)[ \t]*$/) {
         valid_decision[NR]=1
       } else {
-        print "invalid\t" NR
+        invalid=invalid " " NR
       }
     }
     /^[ \t]*AUDIT_COMPLETE[ \t]*$/ {
       if (audit_complete_line == 0) audit_complete_line=NR
     }
-    /^## [Aa][Nn][Dd][Oo][Nn] [Ll][Oo][Gg][[:space:]]*$/ { in_andon=1; new_format=0; next }
-    in_andon && /^## / { in_andon=0; new_format=0 }
-    in_andon && tolower($0) ~ /\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
+    mark~/^##[ \t]/ {in_andon=tolower(trim(substr(mark,4)))=="andon log";new_format=0;next}
+    in_andon && tolower(mark) ~ /^\|[ \t]*#[ \t]*\|[ \t]*occ[ \t]*\|[ \t]*phase[ \t]*\|[ \t]*class[ \t]*\|/ {
       new_format=1; next
     }
-    in_andon && new_format && /^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
+    in_andon && new_format && mark~/^\|[[:space:]]*[0-9]+[[:space:]]*\|/ {
+      if (NF!=10 || $NF!="") {invalid_row=1;next}
       occ=trim($3); cls=trim($5)
       if (occ == "" || cls == "") next
       key=cls SUBSEP occ
       if (!(key in seen)) {
         seen[key]=1
         count[cls]++
+        last_line[cls]=NR
+      }
+      owner=owner_source($7)
+      if (owner!="" && repair_complete(trim($8),trim($9))) {
         previous_owner[cls]=last_owner[cls]
-        last_owner[cls]=owner_source($7)
+        last_owner[cls]=owner
         last_line[cls]=NR
       }
     }
@@ -929,18 +2315,14 @@ check_recurrence_decision() {
           if ((line + 0) > last_line[cls] &&
               (audit_complete_line == 0 || (line + 0) < audit_complete_line)) found=1
         }
-        if (!found) print "missing\t" cls
+        if (!found) missing=missing " " cls
       }
-    }' "$ledger")"
-
-  invalid_lines="$(printf '%s\n' "$findings" | awk -F'\t' '$1 == "invalid" { print $2 }' | tr '\n' ' ')"
-  if [ -n "$invalid_lines" ]; then
-    err "invalid Mechanism-replacement decision: line(s) $invalid_lines (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
-  fi
-  missing_classes="$(printf '%s\n' "$findings" | awk -F'\t' '$1 == "missing" { print $2 }' | tr '\n' ' ')"
-  if [ -n "$missing_classes" ]; then
-    err "Andon class(es) $missing_classes reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
-  fi
+      if (invalid_owner) print "ambiguous Andon repair owner/source"
+      if (invalid_row) print "malformed Andon record row in recurrence ledger"
+      if (invalid!="") print "invalid Mechanism-replacement decision: line(s)" invalid " (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
+      if (missing!="") print "Andon class(es)" missing " reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
+    }')" || { err "Andon ledger read failed"; return; }
+  [ -z "$findings" ] || err "$findings"
 }
 
 intent_value() { sed -n "s/^$2:[[:space:]]*//p" "$1" | head -n1; }
@@ -950,12 +2332,7 @@ duration_seconds() {
   printf '%s\n' "$((BASH_REMATCH[1] * m))"
 }
 process_identity_matches() {
-  local py
-  if command -v python >/dev/null 2>&1; then py=(python)
-  elif command -v python3 >/dev/null 2>&1; then py=(python3)
-  elif command -v py >/dev/null 2>&1; then py=(py -3)
-  else return 2; fi
-  "${py[@]}" - "$@" <<'PY'
+  "${python_cmd[@]}" - "$@" <<'PY'
 import json,sys
 p,l,i,b,c=sys.argv[1:]
 try:
@@ -972,10 +2349,10 @@ intent_has_open_window() {
     /^[^[:space:]]/ { in_window = ($0 ~ /^verification_window:/); next }
     in_window && /^[[:space:]]*state:[[:space:]]*open[[:space:]]*$/ { found = 1 }
     END { exit !found }
-  ' "$1"
+  ' < "$1"
 }
 intent_has_closed_window() {
-  grep -Eq '^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$' "$1"
+  grep -Eq '^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$' -- "$1"
 }
 intent_has_invalid_closed_anchor() {
   awk '
@@ -990,17 +2367,26 @@ intent_has_invalid_closed_anchor() {
       if (length(closed_at) != 40 || closed_at !~ /^[0-9a-f]+$/) bad = 1
     }
     END { exit !bad }
-  ' "$1"
+  ' < "$1"
 }
 check_background_chains() {
   local root="$1" state="$2" chain source_chain id intent status budget signal expected timeout mode cadence why es ts polls line pid boot created rc
   [ -d "$root/background" ] || return
-  local content_only=()
+  local content_only=() observed_chains=() overruns=()
   # Temporary copy pathnames must not masquerade as an owned process selector.
   [ "$nonterminal_yield" != yes ] || content_only=(-h)
-  for chain in "$root"/background/*; do
-    [ -d "$chain" ] || continue; id="$(basename "$chain")"
+  local hidden
+  for chain in "$root"/background/* "$root"/background/.[!.]* "$root"/background/..?*; do
+    [ -d "$chain" ] || continue; id="${chain##*/}"
+    hidden=no
+    if [[ $id == .* ]]; then
+      hidden=yes
+      if [ ! -e "$chain/launch-intent.md" ] && [ ! -L "$chain/launch-intent.md" ]; then continue; fi
+    elif [[ $id =~ @[0123456789abcdef]{40}$ ]]; then
+      err "background/$id reserved background chain ID"; continue
+    fi
     source_chain="$chain"
+    [ "$hidden" = yes ] || observed_chains+=("$id")
     if [ "$nonterminal_yield" = yes ]; then
       # Read the original owner's grammar from safe copies. Rechecks below bind
       # the original paths; a later FIFO swap cannot block the shell consumers.
@@ -1013,6 +2399,59 @@ check_background_chains() {
     fi
     intent="$chain/launch-intent.md"; status="$chain/chain-status.txt"
     [ -f "$intent" ] || { err "background/$id missing launch-intent.md"; continue; }
+    if [ "$hidden" = yes ]; then
+      if [ "$nonterminal_yield" = yes ]; then
+        yield_track_dependency --background-presence "$source_chain/chain.done" "$chain/chain.done" &&
+          yield_track_dependency --background-status "$source_chain/chain-status.txt" "$status" ||
+          { err "yield read-set hidden chain capture failed"; continue; }
+      fi
+      "${python_cmd[@]}" - "$chain" <<'PYRETIRED' || err "background/$id live dot-prefixed background chain"
+import re,sys
+from pathlib import Path
+def retired(folder):
+    def regular(path):
+        return not path.is_symlink() and path.is_file() and path.stat().st_nlink==1
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if folder.is_symlink() or not all(map(regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    for line in status.read_text(encoding="utf-8").splitlines():
+        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
+        if token:
+            if terminal:return False
+            if token[1]!="running":terminal=token[1]
+        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
+        if code:exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    # Use the window reader's physical boundaries. Each entry must carry
+    # its own closed state and endpoint. No receipt or verdict is inferred.
+    windows=[]
+    inside=False
+    for line in intent.read_text(encoding="utf-8").splitlines():
+        if line.strip().startswith("verification_window:"):
+            if line!="verification_window:" or inside or windows:return False
+            inside=True
+            continue
+        if inside and line and not line[0].isspace():
+            if not windows:return False
+            inside=False
+        if not inside:continue
+        if re.match(r"^\s*-\s*surfaces:",line):
+            windows.append({})
+        elif line.lstrip().startswith("-"):return False
+        field=re.match(r"^\s*(state|closed_at):\s*(.*?)\s*$",line)
+        if field:
+            if not windows or field[1] in windows[-1]:return False
+            windows[-1][field[1]]=field[2].strip("'\x60\"")
+    return (not inside or bool(windows)) and all(
+        w.get("state")=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+
+raise SystemExit(0 if retired(Path(sys.argv[1])) else 1)
+PYRETIRED
+      continue
+    fi
     if intent_has_closed_window "$intent"; then
       if [ "$nonterminal_yield" = yes ]; then
         yield_track_dependency --background-presence "$source_chain/chain.done" "$chain/chain.done" \
@@ -1024,12 +2463,11 @@ check_background_chains() {
         err "background/$id closed verification window lacks a full-SHA closed_at"
       fi
     fi
-    if [ -f "$state" ] &&
-       grep -Eq '^\|[[:space:]]*Status[[:space:]]*\|[[:space:]]*DONE[[:space:]]*\|' "$state" &&
+    if [ "$root_done" = yes ] &&
        intent_has_open_window "$intent"; then
       err "background/$id verification window remains open at run-root closure"
     fi
-    if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' "$intent"; then
+    if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' -- "$intent"; then
       warn "background/$id legacy launch intent; #81 checks skipped"; continue
     fi
     budget="$(intent_value "$intent" poll_budget)"; signal="$(intent_value "$intent" terminal_signal)"
@@ -1053,116 +2491,264 @@ check_background_chains() {
       yield_track_dependency --background-scan "$source_chain" "$chain" \
         || { err "yield read-set background scan capture failed"; continue; }
     fi
-    polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
-    if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! awk -v n="$budget" 'index(tolower($0),"hung-command")&&index(tolower($0),"supervision-overrun")&&index(tolower($0),"poll_budget " n " exceeded"){f=1} END{exit !f}' "$state"; }; then
-      err "background/$id poll_budget exceeded without matching hung-command Andon"
+    polls="$(grep -c '^probe:' -- "$status" 2>/dev/null || :)"
+    if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ]; then
+      overruns+=("${source_chain##*/}" "$budget")
     fi
-    if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
-    elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' "$status"; then err "background/$id terminal-only narrated item"; fi
-    awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' "$status" || err "background/$id wait lacks checkpoint"
-    grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" "$chain" 2>/dev/null && err "background/$id broad kill authority"
-    if grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' "$chain" 2>/dev/null | grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then err "background/$id broad Get-Process"; fi
+    if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' -- "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
+    elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' -- "$status"; then err "background/$id terminal-only narrated item"; fi
+    awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' < "$status" || err "background/$id wait lacks checkpoint"
+    grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" -- "$chain" 2>/dev/null && err "background/$id broad kill authority"
+    if grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" 2>/dev/null | grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then err "background/$id broad Get-Process"; fi
     while IFS= read -r line; do
       pid="$(sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' <<<"$line")"; boot="$(sed -n 's/.*host_boot_id=\([^ |]*\).*/\1/p' <<<"$line")"; created="$(sed -n 's/.*process_creation_time=\([^ |]*\).*/\1/p' <<<"$line")"
       if [ -z "$pid" ] || [ -z "$boot" ] || [ -z "$created" ] || [ ! -f "$chain/process-started.json" ]; then err "background/$id kill lacks process-started.json identity"; continue; fi
       if process_identity_matches "$chain/process-started.json" "$id" "$pid" "$boot" "$created"; then :; else rc=$?; [ "$rc" -eq 2 ] && err "background/$id python required for kill ledger" || err "background/$id kill identity not ledger-owned"; fi
-    done < <(grep '^kill:' "$status" 2>/dev/null || :)
+    done < <(grep '^kill:' -- "$status" 2>/dev/null || :)
   done
-}
-
-is_terminal_phase_status() {
-  case "$1" in
-    done|done\ *|verified|verified\ *|pass|pass\ *|'focused pass'|'focused pass '*|complete|complete\ *|complete\;*|completed|completed\ *|closed|closed\ *) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-
-is_nonterminal_phase_status() {
-  case "$1" in
-    open|ready|ready_to_dispatch|in_phase|in\ progress|in\ progress\ *|in_progress|in_progress\ *|paused|blocked|interrupted|pending|dispatchable|finding_closure_pending|audit_handoff|handoff) return 0 ;;
-    *) return 1 ;;
-  esac
+  if (( ${#overruns[@]} )); then
+    # One unambiguous budget may use historical bare evidence. Distinct
+    # overruns at the same budget need attributable chain records.
+    if ! { live_record_syntax; cat <<'PY'
+# Attribution is determined over observed chains, not only the subset
+# exceeding its budget. A named non-overrun cannot become bare evidence.
+population_end=3+int(sys.argv[2])
+known=set(sys.argv[3:population_end])
+args=iter(sys.argv[population_end:])
+chains=list(zip(args,args))
+entries={}
+def reference_chain(value,scope=False):
+    # Return an actual identity, None for historical bare evidence,
+    # or the empty string for invalid or ambiguous attribution.
+    if value in known:return value
+    if not value:return ""
+    anchored=False
+    wrapped=False
+    while value:
+        if value in known:return value
+        if not value.startswith(("/", "\\")) and not re.match("[A-Za-z]:",value):
+            # A backslash can be literal in a POSIX directory name.
+            # Remove only relative path presentation before checking the
+            # complete observed ID. Interpret separators in artifact paths
+            # and an optional evidence anchor only after that lookup.
+            for path in (value,value.replace("\\","/")):
+                relative=[p for p in path.split("/") if p not in ("",".")]
+                if relative[:1]==["background"]:relative=relative[1:]
+                if len(relative)==1 and relative[0] in known:return relative[0]
+        anchor=re.fullmatch(r"(.+?)\s*@[a-fA-F0-9]{40}", value)
+        if anchor and not scope and not anchored:
+            anchored=True
+            value=anchor[1].strip()
+        elif value.startswith("\x60") and value.endswith("\x60") and not wrapped:
+            wrapped=True
+            value=value[1:-1].strip()
+        else:break
+    if value in known:return value
+    # Complete lexical validation precedes every attribution return.
+    # Foreign references embedded in prose or presentation are not bare.
+    if not value or "\x60" in value or value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
+    parts=[p for p in value.replace("\\","/").split("/") if p not in ("",".")]
+    if not parts or ".." in parts:return ""
+    index=int(parts[0]=="background")
+    if index==len(parts):return ""
+    named=parts[index]
+    if named in known:
+        suffix=parts[index+1:]
+        if scope and suffix:return ""
+        if any(p.casefold()=="background" or not re.fullmatch(r"[\w.+-]+",p) for p in suffix):return ""
+        return named
+    if index or scope:return ""
+    # Only ordinary unambiguous historical evidence may discharge a
+    # single overrun. Preserve unrelated evidence paths and bare logs.
+    if any(not re.fullmatch(r"[\w.+-]+",p) or p.casefold()=="background" for p in parts):return ""
+    if any(p.casefold() in {k.casefold() for k in known} for p in parts):return ""
+    if parts[-1] in ("chain-status.txt","chain.done","launch-intent.md","process-started.json"):return ""
+    return None
+for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
+    if cells[-5]!="hung-command":continue
+    body=" ".join(cells[-4].lower().split())
+    match=re.fullmatch(r"(?:blocker: *)?supervision-overrun \(poll_budget ([1-9][0-9]*) exceeded\)",body)
+    if not match:continue
+    tags=re.findall(r"(?:^|;)\s*blocked_scope\s*[:=]\s*([^;]*)",cells[-3],re.I)
+    if len(tags)>1:continue
+    # Older rows can use the exact chain ID as the entire evidence
+    # reference. Substrings and unscoped repeated budgets never bind it.
+    scope=reference_chain(tags[0].strip(),True) if tags else None
+    reference=reference_chain(cells[-2])
+    if reference is not None:
+        if reference not in known or scope is not None and scope!=reference:continue
+        scope=reference
+    if scope is not None and scope not in known:continue
+    entries.setdefault(match[1],set()).add(scope)
+for chain,budget in chains:
+    evidence=entries.get(budget,set())
+    if chain in evidence:continue
+    if None in evidence and sum(b==budget for _,b in chains)==1:continue
+    raise SystemExit(1)
+PY
+    } | "${python_cmd[@]}" -B - "$state" "${#observed_chains[@]}" "${observed_chains[@]}" "${overruns[@]}"; then
+      err "background poll_budget exceeded without matching hung-command Andon"
+    fi
+  fi
 }
 
 check_done_phase_captures() {
-  local phase="$1" status phase_n row capture target repo_prefix expected_line snapshot
-  local capture_field=';[[:space:]]*capture:[[:space:]]*([^;]*);'
-  local line_field=';[[:space:]]*expected:[[:space:]]*output[[:space:]]+line([[:space:]]+([^;]*))?(;|$)'
-  status="$(awk '
-    /^IMPLEMENTAUDIT_PHASE_DONE[[:space:]]*$/ { done=1; next }
-    done && /^Status:[[:space:]]*/ {
-      sub(/^Status:[[:space:]]*/, ""); print tolower($0); exit
-    }
-  ' "$phase")"
-  if is_terminal_phase_status "$status"; then
-    :
-  elif is_nonterminal_phase_status "$status"; then
-    return 0
-  elif [ -f "$roadmap" ]; then
-    phase_n="$(basename "$phase" | sed -n 's/^phase-\([0-9][0-9]*\)\.md$/\1/p')"
-    status="$(awk -F'|' -v n="$phase_n" '
-      function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
-      /^\|/ {
-        if (!phase_table) {
-          first=tolower(trim($2)); second=tolower(trim($3)); status_col=0
-          if (first == "phase" || (first == "#" && second == "phase")) {
-            for (i=2; i<NF; i++) if (tolower(trim($i)) == "status") status_col=i
-            if (status_col) phase_table=1
-          }
-          next
-        }
-        if (trim($2) == n) { print tolower(trim($status_col)); exit }
-        next
-      }
-      phase_table && NF && $0 !~ /^[ \t]*$/ { phase_table=0 }
-    ' "$roadmap")"
-    is_terminal_phase_status "$status" || return 0
-  else
-    return 0
-  fi
-  repo_prefix=""
-  case "$run_root" in
-    */.IMPLEMENTAUDIT/*) repo_prefix="${run_root%%/.IMPLEMENTAUDIT/*}" ;;
-    .IMPLEMENTAUDIT/*) repo_prefix="." ;;
-  esac
-  while IFS= read -r row; do
-    expected_line=""
-    if [[ "$row" =~ $line_field ]]; then
-      expected_line="${BASH_REMATCH[2]:-}"
-      if [ -z "${expected_line//[[:space:]]/}" ]; then
-        err "DONE phase $(basename "$phase") declares an empty expected output line"; continue
-      fi
-    fi
-    if ! [[ "$row" =~ $capture_field ]]; then
-      [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
-      continue
-    fi
-    capture="${BASH_REMATCH[1]}"
-    capture="${capture#\`}"; capture="${capture%\`}"
-    case "$capture" in
-      '<run-root>') target="$run_root" ;;
-      '<run-root>/'*) target="$run_root/${capture#<run-root>/}" ;;
-      /*|[A-Za-z]:*) target="$capture" ;;
-      "$run_root"/*) target="$capture" ;;
-      *.IMPLEMENTAUDIT/*)
-        capture=".IMPLEMENTAUDIT/${capture#*.IMPLEMENTAUDIT/}"
-        target="${repo_prefix:+$repo_prefix/}$capture"
-        ;;
-      evidence/*) target="$run_root/$capture" ;;
-      ./evidence/*) target="$run_root/${capture#./}" ;;
-      *)
-        [ -z "$expected_line" ] || err "DONE phase $(basename "$phase") expected output requires a declared capture path"
-        continue ;;
-    esac
+  local phase capture target expected_line snapshot
+  { phase_parser; cat <<'PY'
+root,roadmap=map(Path,sys.argv[1:3])
+root=Path(os.path.abspath(root))
+active_number = None
+if sys.argv[3]=="full" and Path(sys.argv[6]).is_file():
+    current = {}
+    for cells in record_rows(Path(sys.argv[6]).read_text(encoding="utf-8").splitlines(),preamble=True):
+        if len(cells)==2 and cells[0] in ("Phase", "Status"):
+            if cells[0] in current:
+                raise ValueError("duplicate Current phase field: "+cells[0])
+            current[cells[0]] = cells[1]
+    try:
+        selected_number = phase_selector(phase_value(current.get("Phase","")))
+    except ValueError as exc:
+        raise ValueError("undeclared current phase: "+str(exc)) from exc
+    if current.get("Status") == "IN_PHASE":
+        if not selected_number:
+            raise ValueError("active phase must identify its specification")
+        active_number = selected_number
+logical_root=Path(sys.argv[5]) if sys.argv[5] else root
+if not logical_root.is_absolute() or ".." in logical_root.parts:
+    raise ValueError("invalid retained run identity")
+fallback={}
+phases_dir=root/"phases"
+def is_rep(p):
+    if p.is_symlink():return True
+    try:return bool(getattr(p.lstat(),"st_file_attributes",0)&0x400)
+    except OSError:return False
+if is_rep(phases_dir):raise ValueError("unsupported external read dependency: aliased phase")
+# Absence does not waive a declared phase. Only a pristine, unfilled
+# planning template may stand alone before dispatch.
+bank_present=os.path.lexists(phases_dir)
+if bank_present and not phases_dir.is_dir():
+    raise ValueError("phase bank is not a directory")
+required=set()
+if roadmap.is_file():
+    for row in phase_rows(roadmap.read_text(encoding="utf-8")):
+        n=phase_number(row.values())
+        if n.isdigit():
+            if not bank_present and sys.argv[4]=="undispatched":
+                continue
+            pfile=phases_dir/("phase-"+n+".md")
+            required.add(pfile)
+            if is_rep(pfile):raise ValueError("unsupported external read dependency: aliased phase")
+            if not pfile.is_file():raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
+        if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
+        fallback[n]=family(row.get("Status","").lower())
+if active_number:
+    active_path = phases_dir / ("phase-"+active_number+".md")
+    if is_rep(active_path):
+        raise ValueError("unsupported external read dependency: aliased phase")
+    if not active_path.is_file():
+        raise ValueError("active phase specification is missing")
+    required.add(active_path)
+if sys.argv[3]!="full" or not bank_present:sys.exit(0)
+captures=set()
+real_root=os.path.realpath(root)
+def retained_member(target):
+    # Logical containment has already been checked. Rebase the spelling,
+    # not just its normalized key. Never follow the original path or let a
+    # parent component lead out of the held tree, even transiently.
+    def parts(path):
+        value = os.fspath(path)
+        if os.altsep:
+            value = value.replace(os.altsep, os.sep)
+        drive, tail = os.path.splitdrive(value)
+        if not tail.startswith(os.sep):
+            raise ValueError("retained capture requires an absolute anchor")
+        return os.path.normcase(drive), tail.split(os.sep)
+    drive, raw = parts(target)
+    expected, prefix = parts(logical_root)
+    if drive != expected:
+        raise ValueError("retained capture drive differs")
+    cursor = 0
+    for name in prefix:
+        if not name:
+            continue
+        while cursor < len(raw) and raw[cursor] in ("", "."):
+            cursor += 1
+        if cursor == len(raw) or os.path.normcase(raw[cursor]) != os.path.normcase(name):
+            raise ValueError("retained capture traverses outside its held root")
+        cursor += 1
+    suffix = raw[cursor:]
+    if not suffix or suffix[-1] in ("", ".", ".."):
+        raise ValueError("retained capture spelling requires a directory")
+    held = root
+    for component in suffix[:-1]:
+        if component in ("", "."):
+            continue
+        if component == "..":
+            if held == root:
+                raise ValueError("retained capture traverses outside its held root")
+            held = held.parent
+        else:
+            held = held / component
+            if not held.is_relative_to(root) or is_rep(held) or not held.is_dir():
+                raise ValueError("retained capture requires a traversable directory")
+    # Keep the physical spelling through the final file and alias checks.
+    return str(root) + os.sep + os.sep.join(suffix)
+
+def walk_error(exc):
+    raise ValueError("cannot enumerate phase bank: "+str(exc)) from exc
+found_phases=set()
+for parent_dir,dirs,files in os.walk(phases_dir,followlinks=False,onerror=walk_error):
+    dirs.sort();files.sort()
+    pdir=Path(parent_dir)
+    for d in dirs:
+        if is_rep(pdir/d):raise ValueError("unsupported external read dependency: aliased phase")
+    for fn in files:
+        if is_rep(pdir/fn):raise ValueError("unsupported external read dependency: aliased phase")
+        name=os.path.normcase(fn)
+        if name.startswith("phase-") and name.endswith(".md"):
+            entry=pdir/fn
+            phase_selector(name[6:-3])
+            if entry in found_phases:raise ValueError("ambiguous phase identity")
+            found_phases.add(entry)
+if not required.issubset(found_phases):
+    raise ValueError("declared phase not observed during phase walk")
+for phase in sorted(found_phases):
+    if is_rep(phase):raise ValueError("unsupported external read dependency: aliased phase")
+    logical_phase=os.path.join(real_root,os.path.relpath(os.path.abspath(phase),root))
+    if os.path.normcase(os.path.realpath(phase))!=os.path.normcase(logical_phase):
+        raise ValueError("unsupported external read dependency: aliased phase")
+    if not phase.is_file():raise ValueError("observed phase is not a regular file")
+    if phase.lstat().st_nlink!=1:raise ValueError("unsupported external read dependency: aliased phase")
+    text="\n".join(live_lines(phase.read_text(encoding="utf-8")))
+    selected=phase_selector(phase.stem[6:])
+    if selected and not phase_identity(text.splitlines(), selected, required=bool(active_number and phase==active_path)):
+        raise ValueError("phase identity differs")
+    state=family(phase_status(text)) or fallback.get(phase.stem[6:])
+    if state!="done":continue
+    for capture,target,literal in phase_captures(text,logical_root,captures):
+        if target:
+            if sys.argv[5]:
+                # Only the logical membership check sees the original root.
+                # Never follow the original target to acquire snapshot data.
+                target=retained_member(target)
+            # Logical containment is decided above. The declared spelling must
+            # also resolve to that place: a link at the file, on the way to it
+            # or behind a parent segment would read elsewhere.
+            logical=os.path.join(os.path.realpath(root),os.path.relpath(os.path.abspath(target),root))
+            if os.path.normcase(os.path.realpath(target))!=os.path.normcase(logical):
+                raise ValueError("unsupported external read dependency: aliased capture")
+            # A second name for the same file is an alias as well.
+            if os.path.isfile(target) and os.lstat(target).st_nlink!=1:
+                raise ValueError("unsupported external read dependency: aliased capture")
+            for value in (phase.name,capture,target,literal):
+                if "\0" in value:raise ValueError("invalid phase evidence")
+                sys.stdout.buffer.write(value.encode()+b"\0")
+PY
+  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" "$retained_identity" "$live_state" > "$validation_snapshots/captures" ||
+    { err "invalid phase evidence"; return; }
+  while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
+        IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
     if [ -n "$expected_line" ]; then
-      case "$capture" in
-        '<run-root>/evidence/'*|evidence/*) ;;
-        *) err "DONE phase $(basename "$phase") expected output requires a run-local evidence capture"; continue ;;
-      esac
-      case "/$capture/" in
-        */../*|*/./*|*//*) err "DONE phase $(basename "$phase") expected output capture path is not canonical"; continue ;;
-      esac
       snapshot="$validation_snapshots/phase-output-line"
       if [ "$nonterminal_yield" = yes ]; then
         yield_track_dependency --capture "$target" "$snapshot" || { err "yield read-set DONE capture failed: $capture"; continue; }
@@ -1182,10 +2768,16 @@ check_done_phase_captures() {
     elif ! has_non_whitespace "$target"; then
       err "DONE phase $(basename "$phase") declared capture is blank: $capture"
     fi
-  done < <(sed -n '/^## Mandatory commands/,/^## /p' "$phase")
+  done < "$validation_snapshots/captures"
 }
 
 mode=full
+retained_identity=
+if [ "${1:-}" = --retained-run ]; then
+  [ "$#" = 3 ] && [ -n "$2" ] && [[ $3 != -* ]] || exit 2
+  retained_identity="$2"
+  shift 2
+fi
 nonterminal_yield=no
 if [ "${1:-}" = "--micro" ]; then
   mode=micro
@@ -1233,16 +2825,10 @@ canonical_snapshots=()
 reader="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/read-canonical-pair.py"
 validation_snapshots="$(mktemp -d)" || exit 1
 trap 'wait 2>/dev/null; rm -rf "$validation_snapshots"' EXIT
-reader_py=()
+require_python "canonical selection"
 canonical_selection() {
   local selected_root="$1" output="$2"
-  if [ "${#reader_py[@]}" -eq 0 ]; then
-    if command -v python >/dev/null 2>&1; then reader_py=(python -B)
-    elif command -v python3 >/dev/null 2>&1; then reader_py=(python3 -B)
-    elif command -v py >/dev/null 2>&1; then reader_py=(py -3 -B)
-    else printf 'validate-run-root: Python is required for canonical selection\n' >&2; return 1; fi
-  fi
-  PYTHONDONTWRITEBYTECODE=1 "${reader_py[@]}" "$reader" --run-root "$selected_root" --output "$output" --native-guards
+  PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" -B "$reader" --run-root "$selected_root" --output "$output" --native-guards
 }
 mkdir "$validation_snapshots/pair" || exit 1
 canonical_selection "$run_root" "$validation_snapshots/pair"
@@ -1264,48 +2850,16 @@ esac
 # not controller/host currentness. Legacy records otherwise have no final pair
 # token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
-  "${reader_py[@]}" - "$state" "$roadmap" "$run_root" "$@" <<'PYIDENTITY'
-import hashlib,json,os,re,stat,sys
-from contextlib import nullcontext
-from pathlib import Path,PurePosixPath
+  { record_reader; live_record_syntax; cat <<'PYIDENTITY'
+import json
 state,roadmap,root=map(Path,sys.argv[1:4])
 operation=sys.argv[4:]
 records={}
 class Unsupported(ValueError): pass
 def read(path,textual=True,snapshot=None):
-    path=path.absolute()
-    for node in (path,*path.parents):
-        info=node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info,'st_file_attributes',0)&0x400:
-            raise ValueError('aliased yield read-set member')
-    info=path.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink!=1 or (textual and info.st_size>1_000_000):
-        raise ValueError('unsafe yield read-set member')
-    signature=lambda x:[x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns]
-    if snapshot is not None:snapshot.parent.mkdir(parents=True,exist_ok=True)
-    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
-    with os.fdopen(fd,'rb') as handle, (snapshot.open('wb') if snapshot is not None else nullcontext()) as copied:
-        opened=os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            raise ValueError('nonregular yield read-set member after open')
-        digest=hashlib.sha256()
-        if textual:
-            data=handle.read(1_000_001);digest.update(data)
-            if copied is not None:copied.write(data)
-        else:
-            # A consumed capture is fingerprinted as bytes. Its native owner
-            # decides content applicability; no text encoding or log-size cap.
-            data=None
-            while True:
-                chunk=handle.read(65536)
-                if not chunk:break
-                digest.update(chunk)
-                if copied is not None:copied.write(chunk)
-        closed=os.fstat(handle.fileno())
-    if (textual and len(data)>1_000_000) or not signature(info)==signature(opened)==signature(closed)==signature(path.lstat()):
-        raise ValueError('yield read-set changed during capture')
-    records[str(path)]=[signature(closed),digest.hexdigest()]
-    return data.decode('utf-8') if textual else ''
+    data,identity=read_member(path,textual,snapshot)
+    records[str(path.absolute())]=identity
+    return data.decode("utf-8") if textual else ""
 def optional(path):
     if not os.path.lexists(path):
         records[str(path.absolute())]=None
@@ -1328,11 +2882,12 @@ def background_namespace(path):
     if not os.path.lexists(path):records[key]=None;return
     info=background_directory(path);chains=[]
     for child in sorted(path.iterdir()):
-        if child.name.startswith('.'):continue
         entry=child.lstat()
         if stat.S_ISLNK(entry.st_mode) or getattr(entry,'st_file_attributes',0)&0x400:
             raise ValueError('aliased yield read-set background chain')
-        if stat.S_ISDIR(entry.st_mode):chains.append([str(child),entry.st_dev,entry.st_ino])
+        if stat.S_ISDIR(entry.st_mode):
+            if child.name.startswith('.') and not os.path.lexists(child/'launch-intent.md'):continue
+            chains.append([str(child),entry.st_dev,entry.st_ino])
     records[key]=[[info.st_dev,info.st_ino],chains]
 def background_scan(path,snapshot=None):
     info=background_directory(path);children=sorted(path.iterdir())
@@ -1363,10 +2918,7 @@ def successor_review(path,snapshot=None,*,capture=False):
     for source in direct:
         text=read(source,snapshot=snapshot/source.name if snapshot is not None and capture else None)
         expected[source.name]=records[str(source.absolute())][1]
-        fenced=False
-        for line in text.splitlines():
-            if line.startswith('```'):fenced=not fenced;continue
-            if fenced:continue
+        for line in live_lines(text):
             if line.startswith('successor-review:'):
                 file_fields={'predecessor_packet_scope_file','packet_scope_file'}
                 finding_fields={'provisional_findings_carried'}
@@ -1408,7 +2960,7 @@ try:
             try:read(path,snapshot=snapshot)
             except (OSError,ValueError) as exc:
                 raise Unsupported('repository successor review owner unavailable: '+str(exc))
-            if records[str(path.absolute())][1]!='9f762b1e602154bd37d561b3564ad58720934467f26a760a8cffec29727e55d1':
+            if records[str(path.absolute())][1]!='a24b4c83640f8a52c931bc5463841852f8897b8d6f35073e2afae4f11fd15a4c':
                 raise Unsupported('repository successor review owner bytes are not qualified')
         elif kind in {'--successor-review','--successor-review-current'}:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
@@ -1450,14 +3002,19 @@ try:
         for path in members(record_root,'*.md'):
             read(path)
         # Match the late Current phase parser, including backtick normalization.
-        lines=text.splitlines()
-        if lines.count('## Current phase')==1:
-            for line in lines[lines.index('## Current phase')+1:]:
-                if line.startswith('## '):break
-                if line.startswith('|'):
-                    cells=[cell.strip(' \t`') for cell in line.split('|')[1:-1]]
-                    if len(cells)==2 and cells[0]=='Phase' and re.fullmatch(r'[1-9][0-9]*',cells[1]):
-                        read(root/'phases'/('phase-'+cells[1]+'.md'))
+        lines=list(live_lines(text))
+        for line in lines:
+            match=cold_row.fullmatch(line)
+            if match:
+                rel=PurePosixPath(match[2])
+                if rel.is_absolute() or ".." in rel.parts:raise ValueError("unsafe cold-review attestation")
+                path=record_root/rel
+                if str(path.absolute()) not in records:read(path,textual=False)
+        for cells in record_rows(lines):
+            if len(cells)==2 and cells[0]=='Phase':
+                selected=phase_selector(phase_value(cells[1]))
+                if selected:
+                    read(root/'phases'/('phase-'+selected+'.md'))
         if (root/'.claimed').is_file():
             siblings=sorted(str(p) for p in root.parent.iterdir()
                             if not p.name.startswith('.') and p.is_dir() and p!=root)
@@ -1471,6 +3028,7 @@ except (OSError,ValueError) as exc:
     sys.stderr.write('validate-run-root: yield read-set unavailable: '+str(exc)+'\n')
     raise SystemExit(1)
 PYIDENTITY
+  } | "${python_cmd[@]}" -B - "$state" "$roadmap" "$run_root" "$@"
 }
 yield_initial_identity=""
 yield_dependency_modes=(); yield_dependency_paths=(); yield_dependency_identities=(); yield_dependency_snapshots=()
@@ -1536,7 +3094,7 @@ if [ "$mode" = micro ] && [ ! -f "$claim" ]; then
   err "micro root is missing .claimed metadata"
 fi
 if [ -f "$claim" ]; then
-  claim_mode="$(awk -F= '$1 == "mode" { print substr($0, index($0, "=") + 1); exit }' "$claim")"
+  claim_mode="$(awk -F= '$1 == "mode" { print substr($0, index($0, "=") + 1); exit }' < "$claim")"
   case "$claim_mode" in
     full|micro) : ;;
     *) err ".claimed has invalid mode '$claim_mode' (expected full or micro)" ;;
@@ -1547,69 +3105,58 @@ if [ -f "$claim" ]; then
     err ".claimed records mode=full; --micro cannot narrow a full claim"
   fi
 
-  claimed_templates="$(awk -F= '$1 == "templates" { print substr($0, index($0, "=") + 1); exit }' "$claim")"
+  claimed_templates="$(awk -F= '$1 == "templates" { print substr($0, index($0, "=") + 1); exit }' < "$claim")"
   for f in $claimed_templates; do
     yield_track_dependency --presence "$run_root/$f" || err "yield read-set claimed-artifact capture failed"
     [ -f "$run_root/$f" ] || err "claimed $f is missing — sentinel/artifact drift"
   done
 fi
 
-if [ "$mode" = micro ]; then
-  [ -f "$state" ] || err "missing required artifact: STATE.md"
-else
-  root_done=no
-  if grep -Eq '^\|[[:space:]]*Status[[:space:]]*\|[[:space:]]*DONE[[:space:]]*\|' \
-    "$state" 2>/dev/null; then
-    root_done=yes
-  fi
-  template_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
-  for f in STATE.md PROTOCOL.md; do
-    artifact_path="$run_root/$f"; [ "$f" != STATE.md ] || artifact_path="$state"
-    if [ ! -f "$artifact_path" ]; then err "missing required artifact: $f"
-    elif ! has_non_whitespace "$artifact_path"; then err "required artifact is blank: $f"; fi
-  done
-  for f in ROADMAP.md THINKING.md sidecars.md tools.md context.md; do
-    artifact_path="$run_root/$f"; [ "$f" != ROADMAP.md ] || artifact_path="$roadmap"
-    artifact_status="$(awk -F'|' -v artifact="<run-root>/$f" '
-      function trim(v) { gsub(/^[ \t`]+|[ \t`]+$/, "", v); return v }
-      trim($2) == artifact { print tolower(trim($3)); exit }
-    ' "$state" 2>/dev/null)"
-    if [ ! -f "$artifact_path" ]; then err "missing planning artifact: $f (required for dispatched phase runs)"
-    elif ! has_non_whitespace "$artifact_path"; then err "planning artifact is blank: $f"; fi
-    if [ "$root_done" = yes ] && [ "$artifact_status" = complete ] &&
-       [ -f "$artifact_path" ] &&
-       cmp -s "$artifact_path" "$template_dir/$f"; then
-      err "planning artifact remains an unfilled template at DONE: $f"
-    fi
-  done
+live_state="$validation_snapshots/live"
+if [ -f "$state" ]; then
+    { live_record_syntax; cat <<'PY'
+lines=list(live_lines(Path(sys.argv[1]).read_text(encoding="utf-8")))
+# Normalize only the two operands of the phase applicability test.
+# The structural owner still checks exact status, table shape, class,
+# occurrence and resolution. Other consumers retain the original lines.
+readiness=[line for _,_,line in phase_records(lines)]
+import os
+Path(os.environ["READINESS_SNAPSHOT"]).write_bytes("\n".join(readiness).encode())
+sys.stdout.buffer.write("\n".join(lines).encode())
+PY
+    } | READINESS_SNAPSHOT="$validation_snapshots/readiness" "${python_cmd[@]}" -B - "$state" > "$live_state" || exit 1
 fi
-
-if [ "$mode" = full ] && [ -d "$run_root/phases" ]; then
-  while IFS= read -r phase; do check_done_phase_captures "$phase"; done \
-    < <(find "$run_root/phases" -type f -name 'phase-*.md' -print | sort)
-fi
-
+root_done=no
+state_flags=""
 if [ -f "$state" ]; then
   # Use one selected Andon table for both structural checks and readiness.
   legacy=0
   if [ "$selection_rc" -eq 3 ] && [ ! -e "$claim" ] && [ ! -L "$claim" ]; then legacy=1; fi
-  if ! readiness_error="$(awk -F'|' -v legacy="$legacy" -v mode="$mode" '
+  if ! readiness_error="$(
+    LC_ALL=C awk -F'|' -v legacy="$legacy" -v mode="$mode" '
     function trim(value) {
       sub(/^[[:space:]]+/, "", value)
       sub(/[[:space:]]+$/, "", value)
       return value
     }
-    /^## / {
+    /^##[ \t]/ {
       section = tolower(trim(substr($0, 4)))
       if (section == "current phase") sections++
       if (section == "andon log") andon_sections++
       next
     }
     trim($1) != "" || NF < 2 { next }
+    {
+      field=$2
+      gsub(/^[[:space:]\x60]+|[[:space:]\x60]+$/, "", field)
+      if (section=="runtime artifacts" || section=="") {
+        value=$3
+        gsub(/^[[:space:]\x60]+|[[:space:]\x60]+$/, "", value)
+        if (tolower(value)=="complete" && field~/^<run-root>\/[A-Za-z]+\.md$/) artifacts=artifacts " " field
+      }
+    }
     section == "current phase" || (legacy && section == "") {
       table = section == "" ? "legacy" : "current"
-      field = $2
-      gsub(/^[[:space:]`]+|[[:space:]`]+$/, "", field)
       if (field == "Phase" || field == "Status") {
         seen[table,field]++
         if (NF != 4 || trim($4) != "") malformed[table] = 1
@@ -1643,6 +3190,7 @@ if [ -f "$state" ]; then
       }
       if (row_id !~ /^[0-9]+$/) next
       if (andon_headers != 1) bad_table = 1
+      if (NF != (with_occurrence ? 10 : 9) || trim($NF) != "") malformed_andon=1
       phase = trim($(with_occurrence ? 4 : 3))
       occurrence = trim($3)
       class = trim($5)
@@ -1650,7 +3198,7 @@ if [ -f "$state" ]; then
       if (with_occurrence && class != "" && class !~ /^[A-Za-z-]+$/) bad_class = bad_class " " row_id
       key = with_occurrence ? "occ" SUBSEP occurrence SUBSEP phase SUBSEP class : "legacy" SUBSEP row_id
       occurrence_phase[key] = phase
-      unresolved[key] = trim($(with_occurrence ? 9 : 8)) != "resolved" || NF != (with_occurrence ? 10 : 9)
+      unresolved[key] = trim($(with_occurrence ? 9 : 8)) != "resolved"
     }
     END {
       if (andon_sections == 1 && andon_headers == 1 && duplicate_andon_header != "") {
@@ -1667,6 +3215,10 @@ if [ -f "$state" ]; then
       }
       if (missing_occ != "") print "STATE.md Andon log rows missing an Occ occurrence id:" missing_occ
       if (bad_class != "") print "STATE.md Andon log rows with a non-single-token Class:" bad_class
+      if (malformed_andon) {
+        print "malformed Andon record row: expected exact durable log row"
+        exit
+      }
       if (mode != "full" || missing_occ != "" || bad_class != "") exit
       status = fields["current","Status"]
       ready_phase = fields["current","Phase"]
@@ -1680,49 +3232,95 @@ if [ -f "$state" ]; then
       }
       if (status !~ /^(open|READY_TO_DISPATCH|IN_PHASE|PAUSED|BLOCKED|INTERRUPTED|DONE)$/)
         print "STATE.md Status is not a contract token: " status
+      else if (status=="DONE") print "DONE" artifacts
+      else if (status=="open" && sections==1 && ready_phase=="") print "UNDISPATCHED"
       else if (status == "READY_TO_DISPATCH")
         for (key in unresolved) {
           phase = occurrence_phase[key]
           if (!unresolved[key]) continue
-          if (ready_phase ~ /^[1-9][0-9]*$/ && phase ~ /^[1-9][0-9]*$/ && phase != ready_phase) continue
+          if (ready_phase ~ /^[1-9][0-9]*$/ && phase ~ /^[1-9][0-9]*$/ && ("p" phase) != ("p" ready_phase)) continue
           print "current Andon occurrence prevents dispatch from READY_TO_DISPATCH"
           break
         }
     }
-  ' "$state")"; then
+  ' < "$validation_snapshots/readiness")"; then
     err "could not read STATE.md Current phase and Andon records"
+  elif [ "$readiness_error" = UNDISPATCHED ]; then
+    state_flags=UNDISPATCHED
+  elif [[ $readiness_error == DONE* ]]; then
+    root_done=yes
+    state_flags="$readiness_error"
   elif [ -n "$readiness_error" ]; then
     err "$readiness_error"
   fi
-  check_recurrence_decision "$state"
+fi
+if [ "$mode" = micro ]; then
+  [ -f "$state" ] || err "missing required artifact: STATE.md"
+else
+  template_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../templates" && pwd)"
+  for f in STATE.md PROTOCOL.md; do
+    artifact_path="$run_root/$f"; [ "$f" != STATE.md ] || artifact_path="$state"
+    if [ ! -f "$artifact_path" ]; then err "missing required artifact: $f"
+    elif ! has_non_whitespace "$artifact_path"; then err "required artifact is blank: $f"; fi
+  done
+  for f in ROADMAP.md THINKING.md sidecars.md tools.md context.md; do
+    artifact_path="$run_root/$f"; [ "$f" != ROADMAP.md ] || artifact_path="$roadmap"
+    if [ ! -f "$artifact_path" ]; then err "missing planning artifact: $f (required for dispatched phase runs)"
+    elif ! has_non_whitespace "$artifact_path"; then err "planning artifact is blank: $f"; fi
+    if [ "$root_done" = yes ] && [[ $state_flags == *"<run-root>/$f"* ]] &&
+       [ -f "$artifact_path" ] &&
+       cmp -s "$artifact_path" "$template_dir/$f"; then
+      err "planning artifact remains an unfilled template at DONE: $f"
+    fi
+  done
+fi
+
+bank_state=required
+if [ "$mode" = full ] && [ "$state_flags" = UNDISPATCHED ] && [ ! -e "$run_root/phases" ] &&
+   cmp -s "$roadmap" "$template_dir/ROADMAP.md"; then
+  bank_state=undispatched
+fi
+if [ "$mode" = full ] || [ -d "$run_root/phases" ] || [ -L "$run_root/phases" ] || [ -e "$run_root/phases" ] || [ -n "${WINDIR:-}" ]; then
+  check_done_phase_captures
+fi
+
+if [ -f "$state" ]; then
+  check_recurrence_decision "$live_state"
 
   if [ "$mode" = micro ]; then
-    terminal_line="$(awk 'NF { last=$0 } END { print last }' "$state")"
+    terminal_line="$(awk 'NF { last=$0 } END { print last }' < "$live_state")"
     case "$terminal_line" in
       AUDIT_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF) : ;;
       IMPLEMENTAUDIT_RUN_COMPLETE)
-        grep -qx 'AUDIT_COMPLETE' "$state" || err "STATE.md ends with IMPLEMENTAUDIT_RUN_COMPLETE but has no preceding AUDIT_COMPLETE"
+        grep -qx 'AUDIT_COMPLETE' "$live_state" || err "STATE.md ends with IMPLEMENTAUDIT_RUN_COMPLETE but has no preceding AUDIT_COMPLETE"
         ;;
       *) err "micro STATE.md final nonblank line is not a terminal marker (AUDIT_COMPLETE / IMPLEMENTAUDIT_RUN_COMPLETE / AUDIT_HANDOFF / ANDON_HANDOFF)" ;;
     esac
 
-    if find "$run_root/phases" -type f -name 'phase-*.md' -print -quit 2>/dev/null | grep -q .; then
+    # A link is an entry of the root as much as a file is.
+    if find "$run_root/phases" \( -type f -o -type l \) -name 'phase-*.md' -print -quit 2>/dev/null | grep -q .; then
       err "micro root contains phase specs; phased dispatch requires a full run root"
     fi
-    if [ -f "$roadmap" ] && grep -Eq '^\|[[:space:]]*[0-9]+[[:space:]]*\|' "$roadmap"; then
-      err "micro root contains a ROADMAP phase table; phased dispatch requires a full run root"
+    if [ -f "$roadmap" ]; then
+      { live_record_syntax; cat <<'PY'
+for line in live_lines(Path(sys.argv[1]).read_text(encoding="utf-8")):
+    print(line)
+PY
+      } | "${python_cmd[@]}" -B - "$roadmap" > "$validation_snapshots/micro-roadmap" || exit 1
+      if grep -Eq '^[[:space:]]*\|[[:space:]]*[0-9]+[[:space:]]*\|' "$validation_snapshots/micro-roadmap"; then
+        err "micro root contains a ROADMAP phase table; phased dispatch requires a full run root"
+      fi
     fi
-    if grep -R -E -q '^(Stage 6\.i|Stage 6\.2|Independent cold-review disposition|Review disposition):' "$run_root" \
-      --exclude='.claimed' 2>/dev/null; then
+    if grep -Eq '^[[:space:]]*(Stage 6\.i|Stage 6\.2|Independent cold-review disposition|Review disposition):' "$live_state"; then
       err "micro root contains a Stage 6.i (legacy 6.2) disposition; executor-facing review requires a full run root"
     fi
-    extra_micro_files="$(cd "$run_root" && find . -type f \
+    extra_micro_files="$(cd "$run_root" && find . \( -type f -o -type l \) \
       ! -path './.claimed' ! -path './STATE.md' ! -path './deferrals.jsonl' \
       -print 2>/dev/null || true)"
     if [ -n "$extra_micro_files" ]; then
       err "micro root contains undeclared extra payload: $(printf '%s' "$extra_micro_files" | tr '\n' ' ')"
     fi
-    if grep -Eqi '(second-order|higher-order) retrospective.*(reduced|waived|fewer) obligations' "$state"; then
+    if grep -Eqi '(second-order|higher-order) retrospective.*(reduced|waived|fewer) obligations' "$live_state"; then
       err "retrospective meta-tier cannot reduce governed-run obligations"
     fi
   fi
@@ -1758,141 +3356,72 @@ if [ -f "$claim" ]; then
     esac
     [ "$sibling_result" != state ] || { err "yield read-set sibling STATE capture failed"; continue; }
     sibling_track --capture "$sibling_state" "$sibling_snapshot.state"
-    if [ ! -f "$sibling_state" ] || ! grep -Eq \
-      '^(AUDIT_COMPLETE|IMPLEMENTAUDIT_RUN_COMPLETE|AUDIT_HANDOFF|ANDON_HANDOFF|COMPLETE|HANDOFF|SUPERSEDED_BY:[[:space:]].+|PARALLEL:[[:space:]].+)$' \
-      "$sibling_state"; then
+    if [ ! -f "$sibling_state" ] || ! awk '
+    {
+      sub(/\r$/, "")
+      s=$0
+      gsub(/^[ \t]+|[ \t]+$/, "", s)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+      } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
+    }
+    END {if(!found)exit 1}
+  ' < "$sibling_state"; then
       err "newly claimed root has undispositioned sibling: $(basename "$sibling")"
     fi
   done
 fi
 
-if [ -f "$state" ] && grep -qi '^## Occurrence resolution and residuals' "$state"; then
-  occ_res="$(awk '/^## Occurrence resolution and residuals/{f=1;next} f&&/^Occurrence resolution:/{sub(/^Occurrence resolution:[ \t]*/,"");print;exit}' "$state")"
-  case "$occ_res" in
-    not-applicable|unresolved|partially-resolved|resolved) : ;;
-    *) err "STATE.md Occurrence resolution '$occ_res' is not a contract token (not-applicable / unresolved / partially-resolved / resolved)" ;;
-  esac
-  bad_disp="$(awk -F'|' '
-    /^## Occurrence resolution and residuals/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      d=$4; gsub(/^[ \t]+|[ \t]+$/, "", d)
-      r=$2; gsub(/^[ \t]+|[ \t]+$/, "", r)
-      if (r == "Residual" || r ~ /^-+$/ || r == "") next
-      if (d !~ /^(unresolved|deferred|transferred|owner-assigned|risk-accepted|validated-resolved|SUPERSEDED_BY_CONCURRENT_MUTATION)$/) print r
-    }' "$state")"
-  if [ -n "$bad_disp" ]; then
-    err "STATE.md residual row(s) with invalid disposition: $(printf '%s' "$bad_disp" | tr '\n' ' ') (allowed: unresolved / deferred / transferred / owner-assigned / risk-accepted / validated-resolved / SUPERSEDED_BY_CONCURRENT_MUTATION)"
-  fi
-  no_ref="$(awk -F'|' '
-    /^## Occurrence resolution and residuals/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      d=$4; gsub(/^[ \t]+|[ \t]+$/, "", d)
-      o=$5; gsub(/^[ \t]+|[ \t]+$/, "", o)
-      r=$2; gsub(/^[ \t]+|[ \t]+$/, "", r)
-      if (r == "Residual" || r ~ /^-+$/ || r == "") next
-      if ((d == "transferred" || d == "risk-accepted") &&
-          (o == "" || o ~ /^-+$/)) print r
-    }' "$state")"
-  if [ -n "$no_ref" ]; then
-    err "STATE.md residual row(s) with transferred/risk-accepted but no owner/policy ref: $(printf '%s' "$no_ref" | tr '\n' ' ') (transferred names the receiving owner; risk-accepted cites the policy)"
-  fi
-fi
-
 # #87 execution identity is prospective. Legacy roots without a row remain
 # valid. New rows use the sibling-harness vocabulary exactly once; a requested
 # versus actual mismatch is transport, never an independent/bound executor.
-if [ -f "$state" ] && grep -qi '^[[:space:]]*model-identity:' "$state"; then
-  identity_total="$(grep -Eic '^[[:space:]]*model-identity:' "$state")"
-  identity_valid="$(grep -Ec '^model-identity: requested_model: [^|[:space:]][^|]* \| actual_model: [^|[:space:]][^|]* \| evidence: (self-report|host-event:[^|[:space:]][^|]*) \| claims: (bound|IDENTITY_UNBOUND)$' "$state" || true)"
-  [ "$identity_total" -eq "$identity_valid" ] \
-    || err "STATE.md model-identity row must use exact requested_model / actual_model / evidence / claims grammar"
-  has_transport="$(awk -F'|' '
-    /^## Andon log/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      c=$5; gsub(/^[ \t]+|[ \t]+$/, "", c)
-      if (c == "transport-infrastructure") found=1
-    }
-    END { print found ? "yes" : "no" }
-  ' "$state")"
-  while IFS= read -r identity_line; do
-    [ -n "$identity_line" ] || continue
-    requested="$(printf '%s\n' "$identity_line" | sed -E 's/^model-identity: requested_model: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    actual="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| actual_model: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    identity_evidence="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| evidence: ([^|]+) \|.*/\1/; s/[[:space:]]+$//')"
-    claims="$(printf '%s\n' "$identity_line" | sed -E 's/.*\| claims: ([^|]+)$/\1/; s/[[:space:]]+$//')"
-    if [ "$requested" = "$actual" ]; then
-      [ "$claims" = bound ] \
-        || err "STATE.md equal requested_model/actual_model must keep claims bound"
-    else
-      [ "$claims" = IDENTITY_UNBOUND ] \
-        || err "STATE.md model substitution must mark claims IDENTITY_UNBOUND"
-      [ "$has_transport" = yes ] \
-        || err "STATE.md model substitution requires a transport-infrastructure Andon row"
-      event_bound="$(awk -F'|' -v token="$identity_evidence" '
-        /^## Andon log/ { f=1; next }
-        f && /^## / { f=0 }
-        f && /^\|/ {
-          c=$5; gsub(/^[ \t]+|[ \t]+$/, "", c)
-          e=$8; gsub(/^[ \t]+|[ \t]+$/, "", e)
-          if (c == "transport-infrastructure" && e == token) found=1
-        }
-        END { print found ? "yes" : "no" }
-      ' "$state")"
-      [ "$event_bound" = yes ] \
-        || err "STATE.md model substitution evidence must bind the transport-infrastructure Andon evidence cell"
-    fi
-  done < <(grep -E '^model-identity:' "$state" || true)
-fi
-
-# #86 cold-review provenance is prospective. Legacy roots without a row stay
-# valid. Once declared, every disposition resolves a contained attestation;
-# an authoring-context report is retained as self-critique but cannot satisfy
-# the independent cold-review gate.
-if [ -f "$state" ] && grep -qi '^[[:space:]]*cold-review[[:space:]]*:' "$state"; then
-  cold_py=()
-  if command -v python >/dev/null 2>&1; then cold_py=(python)
-  elif command -v python3 >/dev/null 2>&1; then cold_py=(python3)
-  elif command -v py >/dev/null 2>&1; then cold_py=(py -3)
-  else
-    err "python, python3, or py -3 is required for cold-review attestation validation"
-  fi
-  if [ "${#cold_py[@]}" -gt 0 ]; then
-    if [ "$nonterminal_yield" = yes ]; then
-      while IFS= read -r attestation; do
-        yield_track_dependency --capture "$canonical_record_root/$attestation" || err "yield read-set cold-review capture failed"
-      done < <(sed -nE 's/^cold-review:.*\| attestation: ([A-Za-z0-9._/-]+) \|.*/\1/p' "$state")
-    fi
-    cold_error=""
-    if ! cold_error="$("${cold_py[@]}" - "$run_root" "$state" "$canonical_record_root" <<'PY'
-import pathlib
-import re
+# #86 receives the same canonical identity rows for cold attestations.
+if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' -- "$state"; then
+  {
+    if ! cold_error="$({ live_record_syntax; cat <<'PY'
 import subprocess
-import sys
-
-repository_run = pathlib.Path(sys.argv[1]).resolve()
-root = pathlib.Path(sys.argv[3]).resolve()
-state = pathlib.Path(sys.argv[2])
-lines = state.read_text(encoding="utf-8").splitlines()
-
+repository_run,state,root=map(Path,sys.argv[1:])
+root=root.resolve()
+lines=list(live_lines(state.read_text(encoding="utf-8")))
 
 def die(message):
     print(message)
     raise SystemExit(1)
 
 
-near = [line for line in lines if re.match(r"^\s*cold-review\s*:", line, re.I)]
-exact = [line for line in lines if line.startswith("cold-review:")]
-if len(near) != len(exact):
+identity_re = re.compile(
+    r"model-identity: requested_model: ([^|\s][^|]*) \| actual_model: ([^|\s][^|]*) \| "
+    r"evidence: (self-report|host-event:[^|\s][^|]*) \| claims: (bound|IDENTITY_UNBOUND)")
+transport = [(row[-2],row[-4]) for row in andon_entries(lines)
+             if len(row) in (7,8) and row[-5]=="transport-infrastructure"]
+def matching(rows, label):
+    return [line for line in rows if re.match(r'^\s*'+label+r'\s*:',line,re.I)]
+
+identities = []
+for line in matching(lines,"model-identity"):
+    parsed = identity_re.fullmatch(line)
+    if not parsed:
+        die("STATE.md model-identity row must use exact requested_model / actual_model / evidence / claims grammar")
+    requested, actual, evidence, claims = (v.strip() for v in parsed.groups())
+    if requested == actual:
+        if claims != "bound":
+            die("STATE.md equal requested_model/actual_model must keep claims bound")
+    else:
+        if claims != "IDENTITY_UNBOUND":
+            die("STATE.md model substitution must mark claims IDENTITY_UNBOUND")
+        if not transport:
+            die("STATE.md model substitution requires a transport-infrastructure Andon row")
+        incident = f"model substitution: {requested} -> {actual}"
+        if not any(token == evidence and (token != "self-report" or why == incident)
+                   for token, why in transport):
+            die("STATE.md model substitution evidence must bind the transport-infrastructure Andon evidence cell")
+    identities.append((requested, actual, claims))
+
+exact = matching(lines, "cold-review")
+if any(not line.startswith("cold-review:") for line in exact):
     die("STATE.md cold-review rows must use exact lowercase column-zero grammar")
 
-row_re = re.compile(
-    r"^cold-review: disposition: (PASS|GAP-REVISE|BLOCKED|OWNER DECISION) "
-    r"\| attestation: ([A-Za-z0-9._/-]+) "
-    r"\| base_sha: ([0-9a-f]{40}) \| head_sha: ([0-9a-f]{40})$"
-)
 keys = (
     "reviewer_identity", "requested_model", "actual_model",
     "authoring_context_reuse", "other_reviewer_output_seen",
@@ -1900,81 +3429,50 @@ keys = (
 )
 
 for line in exact:
-    match = row_re.fullmatch(line)
+    match = cold_row.fullmatch(line)
     if not match:
         die("STATE.md cold-review row must use exact disposition and attestation grammar")
-    disposition = match.group(1)
-    rel = match.group(2)
-    declared_base = match.group(3)
-    declared_head = match.group(4)
-    pure = pathlib.PurePosixPath(rel)
+    disposition, rel, declared_base, declared_head = match.groups()
+    pure = PurePosixPath(rel)
     if pure.is_absolute() or ".." in pure.parts or "." in pure.parts or ":" in rel or "\\" in rel:
         die("cold-review attestation path must be safe and run-root-relative")
-    artifact_path = root / pathlib.Path(*pure.parts)
+    artifact_path = root / pure
     artifact = artifact_path.resolve()
-    try:
-        artifact.relative_to(root)
-    except ValueError:
+    if not artifact.is_relative_to(root):
         die("cold-review attestation escapes the run root")
     if not artifact_path.is_file() or artifact_path.is_symlink():
         die("cold-review attestation must resolve to a regular non-symlink file")
-    report = artifact.read_text(encoding="utf-8").splitlines()
+    report = list(live_lines(artifact.read_text(encoding="utf-8")))
     if report.count("Reviewer attestation:") != 1:
         die("cold-review artifact requires exactly one Reviewer attestation header")
-    header_index = report.index("Reviewer attestation:")
-    block = report[header_index + 1:header_index + 1 + len(keys)]
-    if len(block) != len(keys):
-        die("cold-review artifact has an incomplete Reviewer attestation block")
+    start = report.index("Reviewer attestation:")+1
     values = {}
-    for index, key in enumerate(keys):
-        key_near = [item for item in report if re.match(rf"^\s*-\s*{re.escape(key)}\s*:", item, re.I)]
-        key_exact = [item for item in report if item.startswith(f"- {key}:")]
-        if len(key_near) != 1 or len(key_exact) != 1:
+    for index, key in enumerate(keys,start):
+        found = matching(report, r"-\s*"+key)
+        if len(found)!=1 or not found[0].startswith("- "+key+":"):
             die(f"cold-review attestation requires exactly one exact {key} field")
-        if block[index] != key_exact[0]:
+        if index>=len(report) or report[index]!=found[0]:
             die("cold-review attestation fields must form one exact ordered header block")
-        value = block[index].split(":", 1)[1].strip()
-        if not value:
+        values[key] = found[0].partition(":")[2].strip()
+        if not values[key]:
             die(f"cold-review attestation {key} is empty")
-        values[key] = value
-    if values["authoring_context_reuse"] not in {"yes", "no"}:
-        die("cold-review authoring_context_reuse must be yes or no")
-    if values["other_reviewer_output_seen"] not in {"yes", "no"}:
-        die("cold-review other_reviewer_output_seen must be yes or no")
+    for key in ("authoring_context_reuse", "other_reviewer_output_seen"):
+        if values[key] not in {"yes", "no"}:
+            die(f"cold-review {key} must be yes or no")
     if values["authoring_context_reuse"] == "yes":
         die("authoring-context reuse labels self-critique and cannot discharge cold review")
-    for key in ("base_sha", "head_sha"):
-        if not re.fullmatch(r"[0-9a-f]{40}", values[key]):
-            die(f"cold-review {key} must be full lowercase 40-hex")
+    # The exact STATE row already requires full lowercase commit IDs.
     if values["base_sha"] != declared_base or values["head_sha"] != declared_head:
         die("cold-review attestation base/head must match the STATE review identity")
 
-    report_state_near = [item for item in report if re.match(r"^\s*Report state\s*:", item, re.I)]
-    report_state_exact = [item for item in report if item == "Report state: FINAL"]
-    if len(report_state_near) != 1 or len(report_state_exact) != 1:
+    if matching(report,"Report state") != ["Report state: FINAL"]:
         die("cold-review artifact requires exactly one Report state: FINAL")
 
-    identity_re = re.compile(
-        r"^model-identity: requested_model: ([^|\s][^|]*) \| "
-        r"actual_model: ([^|\s][^|]*) \| evidence: "
-        r"(?:self-report|host-event:[^|\s][^|]*) \| "
-        r"claims: (bound|IDENTITY_UNBOUND)$"
-    )
-    identities = []
-    for state_line in lines:
-        identity_match = identity_re.fullmatch(state_line)
-        if identity_match:
-            identities.append(tuple(item.strip() for item in identity_match.groups()))
-    matching_identity = [
-        item for item in identities
-        if item[0] == values["requested_model"] and item[1] == values["actual_model"]
-    ]
-    if len(matching_identity) != 1:
+    matches = [claims for requested,actual,claims in identities
+               if requested==values["requested_model"] and actual==values["actual_model"]]
+    if len(matches)!=1:
         die("cold-review attestation model pair must match one canonical STATE model-identity row")
-    expected_claims = "bound" if values["requested_model"] == values["actual_model"] else "IDENTITY_UNBOUND"
-    if matching_identity[0][2] != expected_claims:
-        die("cold-review attestation model pair conflicts with STATE identity claims")
-    if disposition == "PASS" and expected_claims != "bound":
+    if disposition=="PASS" and matches[0]!="bound":
         die("cold-review PASS requires bound requested_model and actual_model identity")
 
     allowed = {"PASS", "GAP-REVISE", "BLOCKED", "OWNER DECISION"}
@@ -1982,27 +3480,17 @@ for line in exact:
     terminal = [item for item in report if item in allowed]
     if len(terminal) != 1 or not nonempty or nonempty[-1] != disposition:
         die("cold-review artifact requires one exact final disposition matching STATE")
-    for prefix in ("Verdict:", "Disposition:", "cold-review-disposition:"):
-        near_rows = [item for item in report if re.match(rf"^\s*{re.escape(prefix[:-1])}\s*:", item, re.I)]
-        exact_rows = [item for item in report if item.startswith(prefix)]
-        if len(near_rows) != len(exact_rows):
-            die(f"cold-review artifact {prefix[:-1]} rows require exact grammar")
-        for item in exact_rows:
-            value = item.split(":", 1)[1].strip()
-            if value not in allowed or value != disposition:
+    for item in report:
+        match = re.match(r"^\s*(Verdict|Disposition|cold-review-disposition)\s*:", item, re.I)
+        if match:
+            if not item.startswith(("Verdict:", "Disposition:", "cold-review-disposition:")):
+                die(f"cold-review artifact {match[1]} rows require exact grammar")
+            if item.partition(":")[2].strip()!=disposition:
                 die("cold-review artifact contains a contradictory disposition")
 
     def git(*args):
-        return subprocess.run(
-            ["git", "-C", str(repository_run), *args],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            check=False,
-        )
-
-    repo = git("rev-parse", "--show-toplevel")
-    if repo.returncode != 0:
+        return subprocess.run(["git","-C",str(repository_run),*args],capture_output=True,text=True)
+    if git("rev-parse","--show-toplevel").returncode:
         die("cold-review identity requires a containing Git repository")
     for key, sha in (("base_sha", declared_base), ("head_sha", declared_head)):
         resolved = git("cat-file", "-t", sha)
@@ -2014,11 +3502,11 @@ for line in exact:
     if ancestry.returncode != 0:
         die("cold-review base_sha must be an ancestor of head_sha")
 PY
-)"; then
+    } | "${python_cmd[@]}" - "$run_root" "$state" "$canonical_record_root")"; then
       [ -n "$cold_error" ] || cold_error="cold-review attestation validation failed"
       err "$cold_error"
     fi
-  fi
+  }
 fi
 
 # The repository-side #86 successor/non-verdict parser is mandatory whenever a
@@ -2027,8 +3515,15 @@ fi
 # retain their own custody and must not activate the current root's parser.
 # Installed consumers without the repo checker still fail closed for an actual
 # direct live row instead of silently treating the contract as optional.
-if grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VERDICT)' \
-  "$canonical_record_root"/*.md 2>/dev/null; then
+review_required="$(
+  { phase_parser; cat <<'PY'
+required=any(live_review(p.read_text(encoding="utf-8"))
+             for p in Path(sys.argv[1]).glob("*.md") if p.is_file() and not p.is_symlink())
+sys.stdout.write("1" if required else "0")
+PY
+  } | "${python_cmd[@]}" -B - "$canonical_record_root"
+)" || err "cannot receive direct review records"
+if [ "$review_required" = 1 ]; then
   validator_repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." 2>/dev/null && pwd || true)"
   live_cold_checker="$validator_repo_root/scripts/check-cold-review-contract.sh" # source repo checker; absent from installed skill by design
   if [ -z "$validator_repo_root" ] || [ ! -f "$live_cold_checker" ] || [ -L "$live_cold_checker" ]; then
@@ -2038,118 +3533,105 @@ if grep -E -q '^(successor-review:|lane-status: status: REVIEWER_RUNTIME_NON_VER
     fi
     err "live successor/non-verdict rows require the repository cold-review checker"
   else
-    cold_checker_args=(--run-root "$canonical_record_root")
-    if [ "$nonterminal_yield" = yes ]; then
-      if review_snapshot="$(mktemp -d "$validation_snapshots/review.XXXXXXXX")" &&
-         yield_track_dependency --successor-owner "$live_cold_checker" "$review_snapshot/check-cold-review-contract.sh" &&
-         yield_track_dependency --successor-owner "$review_snapshot/check-cold-review-contract.sh" &&
-         yield_track_dependency --successor-review "$canonical_record_root" "$review_snapshot/records"; then
-        live_cold_checker="$review_snapshot/check-cold-review-contract.sh"
-        cold_checker_args=(--repo-root "$validator_repo_root" --run-root "$review_snapshot/records")
-      else
-        capture_rc=$?; [ "$capture_rc" -ne 3 ] || exit 3
-        err "yield read-set successor review capture failed"
-        live_cold_checker=""
+    review_snapshot="$validation_snapshots/review"
+    qualified="$review_snapshot/check-cold-review-contract.sh"
+    cold_records="$canonical_record_root"
+    verify_review_owner() {
+      mkdir "$review_snapshot" || return 1
+      if [ "$nonterminal_yield" != yes ]; then
+        yield_read_identity --successor-owner "$live_cold_checker" "$qualified" >/dev/null
+        return $?
       fi
-    fi
-    if [ -n "$live_cold_checker" ] && ! bash "$live_cold_checker" "${cold_checker_args[@]}" >/dev/null; then
-      err "live successor/non-verdict contract failed"
+      cold_records="$review_snapshot/records"
+      yield_track_dependency --successor-owner "$live_cold_checker" "$qualified" &&
+        yield_track_dependency --successor-owner "$qualified" &&
+        yield_track_dependency --successor-review "$canonical_record_root" "$cold_records"
+    }
+    if verify_review_owner; then
+      bash "$qualified" --repo-root "$validator_repo_root" --run-root "$cold_records" >/dev/null ||
+        err "live successor/non-verdict contract failed"
+    else
+      capture_rc=$?
+      if [ "$nonterminal_yield" = yes ] && [ "$capture_rc" = 3 ]; then exit 3; fi
+      err "successor review capture failed"
     fi
   fi
 fi
 
-if [ -f "$state" ] && grep -qi '^## Context epochs and instruction applicability' "$state"; then
-  current_epoch="$(sed -n 's/^Current epoch: //p' "$state")"
-  if ! printf '%s\n' "$current_epoch" | grep -Eq '^(e[1-9][0-9]*|G[0-9A-F]{4})$' \
-      || [ "$current_epoch" = G0000 ]; then
-    err "STATE.md Current epoch must be a positive legacy eNN identity or canonical G plus uppercase HEX4"
-  fi
-  bad_epoch_id="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|/ {
-      e=$2; gsub(/^[ \t]+|[ \t]+$/, "", e)
-      if (e ~ /^[eGg]/ &&
-          (e !~ /^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || e == "G0000")) print e
-    }' "$state")"
-  if [ -n "$bad_epoch_id" ]; then
-    err "STATE.md epoch row(s) use malformed durable generation identities: $(printf '%s' "$bad_epoch_id" | tr '\n' ' ')"
-  fi
-  native_rotation_epoch=""
-  [ "$selection_rc" -ne 0 ] || native_rotation_epoch="$current_epoch"
-  bad_prov="$(awk -F'|' -v native_epoch="$native_rotation_epoch" '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*(e[1-9][0-9]*|G[0-9A-F]{4})[[:space:]]*\|/ {
-      p=$3; gsub(/^[ \t]+|[ \t]+$/, "", p)
-      e=$2; gsub(/^[ \t]+|[ \t]+$/, "", e)
-      note=$7; gsub(/^[ \t]+|[ \t]+$/, "", note)
-      bound_rotation=(native_epoch != "" && p == "canonical-state-rotation" &&
-                      (e != native_epoch || note == "native pointer JOIN"))
-      bound_correction=(native_epoch != "" && p == "erroneous-invalidation-correction" &&
-                        e == native_epoch && note == "native pointer JOIN")
-      if (p !~ /^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/ && !bound_rotation && !bound_correction) print e
-    }' "$state")"
-  if [ -n "$bad_prov" ]; then
-    err "STATE.md epoch row(s) with invalid boundary provenance: $(printf '%s' "$bad_prov" | tr '\n' ' ') (allowed: host-reported-compaction / new-session / handoff-resume / manual-resume / inferred-context-gap; never fabricate a compaction)"
-  fi
-  bad_instr="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*i[0-9]+[[:space:]]*\|/ {
-      k=$4; gsub(/^[ \t]+|[ \t]+$/, "", k)
-      s=$8; gsub(/^[ \t]+|[ \t]+$/, "", s)
-      n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n)
-      okk = (k ~ /^(one-shot-action|standing-constraint|standing-authorization|persistent-objective|query-or-information-request)$/)
-      oks = (s ~ /^(active|satisfied|superseded|revoked|expired|ambiguous)$/)
-      if (!okk || !oks) print n
-    }' "$state")"
-  if [ -n "$bad_instr" ]; then
-    err "STATE.md instruction row(s) with invalid kind/status token: $(printf '%s' "$bad_instr" | tr '\n' ' ') (kind: one-shot-action / standing-constraint / standing-authorization / persistent-objective / query-or-information-request; status: active / satisfied / superseded / revoked / expired / ambiguous)"
-  fi
-  no_ev="$(awk -F'|' '
-    /^## Context epochs and instruction applicability/ { f=1; next }
-    f && /^## / { f=0 }
-    f && /^\|[[:space:]]*i[0-9]+[[:space:]]*\|/ {
-      s=$8; gsub(/^[ \t]+|[ \t]+$/, "", s)
-      ev=$9; gsub(/^[ \t]+|[ \t]+$/, "", ev)
-      n=$2; gsub(/^[ \t]+|[ \t]+$/, "", n)
-      if (s ~ /^(satisfied|superseded|revoked|expired)$/ &&
-          (ev == "" || ev ~ /^-+$/)) print n
-    }' "$state")"
-  if [ -n "$no_ev" ]; then
-    err "STATE.md instruction row(s) with terminal status but no status evidence: $(printf '%s' "$no_ev" | tr '\n' ' ') (satisfied/superseded/revoked/expired require evidence — a bare terminal claim is the replay hazard #35 forbids)"
-  fi
-fi
-
+# Check the selected epoch, instructions, residuals and anchor lengths in one
+# structural observation. Claim still owns progress intent and receipt.
 if [ -f "$state" ]; then
-  short_anchors="$(grep -oE '@[0-9a-f]{7,}' "$state" 2>/dev/null \
-    | grep -vE '^@[0-9a-f]{40}$' || true)"
-  if [ -n "$short_anchors" ]; then
-    err "STATE.md evidence anchor(s) not full 40-hex SHAs: $(printf '%s' "$short_anchors" | tr '\n' ' ')"
-  fi
+  awk -F'|' -v native="$selection_rc" '
+    BEGIN {id_count=0}
+    function trim(v) {gsub(/^[ \t]+|[ \t]+$/, "", v);return v}
+    function bad(msg,id) {print "validate-run-root: STATE.md " msg ": " id > "/dev/stderr";failed=1}
+    {
+      line=$0
+      while (match(line,/@[0-9a-f]{7,}/)) {
+        if (RLENGTH!=41) bad("evidence anchor(s) not full 40-hex SHAs",substr(line,RSTART,RLENGTH))
+        line=substr(line,RSTART+RLENGTH)
+      }
+    }
+    /^Current epoch: / {epoch=substr($0,16);epochs++}
+    /^##[ \t]/ {
+      active=tolower($0)~/^##[ \t]+context epochs and instruction applicability/
+      residual=tolower($0)~/^##[ \t]+occurrence resolution and residuals/
+      if (active) required=1
+      if (residual) check_resolution=1
+      next
+    }
+    residual && /^Occurrence resolution:/ {
+      if (++resolutions>1 || $0!~/^Occurrence resolution:[ \t]*(not-applicable|unresolved|partially-resolved|resolved)$/)
+        bad("invalid Occurrence resolution",$0)
+    }
+    residual && /^[ \t]*\|/ {
+      r=trim($2); d=trim($4)
+      if (r=="Residual" || r~/^-*$/) next
+      if (d!~/^(unresolved|deferred|transferred|owner-assigned|risk-accepted|validated-resolved|SUPERSEDED_BY_CONCURRENT_MUTATION)$/)
+        bad("residual row(s) with invalid disposition",r)
+      if (d~/^(transferred|risk-accepted)$/ && trim($5)~/^-*$/)
+        bad("residual row(s) with transferred/risk-accepted but no owner/policy ref",r)
+    }
+    active && /^[ \t]*\|/ {
+      id=trim($2)
+      if (id~/^[eGg]/) {
+        if (id!~/^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || id=="G0000") bad("malformed durable generation identities",id)
+        else {owner[id_count]=trim($3);note[id_count]=trim($7);ids[id_count++]=id}
+      }
+      if (id~/^i[0-9]+$/) {
+        k=trim($4);s=trim($8)
+        if (k!~/^(one-shot-action|standing-constraint|standing-authorization|persistent-objective|query-or-information-request)$/ ||
+            s!~/^(active|satisfied|superseded|revoked|expired|ambiguous)$/) bad("instruction row(s) with invalid kind/status token",id)
+        if (s~/^(satisfied|superseded|revoked|expired)$/ && trim($9)~/^-*$/)
+          bad("instruction row(s) with terminal status but no status evidence",id)
+      }
+    }
+    END {
+      if (check_resolution && !resolutions) bad("missing Occurrence resolution","STATE.md")
+      if (required && (epochs!=1 || epoch!~/^(e[1-9][0-9]*|G[0-9A-F]{4})$/ || epoch=="G0000"))
+        bad("Current epoch must be a positive legacy eNN identity or canonical G plus uppercase HEX4",epoch)
+      for (i=0;i<id_count;i++) {
+        e=ids[i];p=owner[i]
+        if (p~/^(host-reported-compaction|new-session|handoff-resume|manual-resume|inferred-context-gap)$/)continue
+        if (p=="ordinary-progress" && e~/^G/ && e!="G0001")continue
+        if (native==0) {
+          if (p=="canonical-state-rotation" && (e!=epoch || note[i]=="native pointer JOIN"))continue
+          if (p=="erroneous-invalidation-correction" && e==epoch && note[i]=="native pointer JOIN")continue
+        }
+        bad("epoch row(s) with invalid boundary provenance",e)
+      }
+      if (failed) exit 1
+    }' < "$live_state" || err "state evidence validation failed"
 fi
 
-if [ -f "$roadmap" ] && [ -d "$run_root/phases" ]; then
-  while IFS= read -r n; do
-    [ -f "$run_root/phases/phase-$n.md" ] || err "ROADMAP names phase $n but phases/phase-$n.md is missing"
-  done < <(grep -oE '^\| *[0-9]+ *\|' "$roadmap" 2>/dev/null | grep -oE '[0-9]+' | sort -un)
-fi
-
-check_background_chains "$run_root" "$state"
+check_background_chains "$run_root" "$validation_snapshots/readiness"
 
 # R0037's additive record predicate shares the selected canonical pair and the
 # ordinary structural checks above. It neither binds a host session nor grants
 # Stop, currentness, effect, handoff or closure authority. Native callers must
 # establish their authentic binding/currentness through the existing owners.
 if [ "$nonterminal_yield" = yes ] && [ "$err_count" -eq 0 ]; then
-  if ! "${reader_py[@]}" - "$state" "$run_root" <<'PY'
-import os
-from pathlib import Path
-import re
-import stat
-import sys
-
+  if ! { record_reader; live_record_syntax; cat <<'PY'
 state, root = map(Path, sys.argv[1:])
 
 def refuse(reason):
@@ -2157,36 +3639,15 @@ def refuse(reason):
 
 def read_regular(path):
     try:
-        before = path.lstat()
-        if (not stat.S_ISREG(before.st_mode) or before.st_nlink != 1
-                or getattr(before, 'st_file_attributes', 0) & 0x400
-                or before.st_size > 1_000_000):
-            refuse("unsafe or oversized record: " + path.name)
-        fd = os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0))
-        with os.fdopen(fd, 'rb') as stream:
-            opened = os.fstat(stream.fileno())
-            if not stat.S_ISREG(opened.st_mode):
-                refuse("nonregular record after open: " + path.name)
-            data = stream.read(1_000_001)
-            after = os.fstat(stream.fileno())
-        signature = lambda value: (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
-        if (len(data) > 1_000_000 or signature(before) != signature(opened)
-                or signature(opened) != signature(after) or signature(after) != signature(path.lstat())):
-            refuse("record changed while read: " + path.name)
-        return data.decode('utf-8', 'strict').splitlines()
-    except (OSError, UnicodeError) as exc:
+        return live_lines(read_member(path)[0].decode("utf-8"))
+    except (OSError, ValueError) as exc:
         refuse("unreadable record: " + str(exc))
 
-lines = read_regular(state)
-if lines.count('## Current phase') != 1:
+lines = list(read_regular(state))
+if sum(bool(re.fullmatch(r'##[ \t]+Current phase[ \t]*',line,re.I)) for line in lines) != 1:
     refuse("exactly one Current phase section is required")
 fields = {}
-for line in lines[lines.index('## Current phase') + 1:]:
-    if line.startswith('## '):
-        break
-    if not line.startswith('|'):
-        continue
-    cells = [cell.strip(' \t`') for cell in line.split('|')[1:-1]]
+for cells in record_rows(lines):
     if len(cells) != 2:
         refuse("malformed Current phase row")
     key, value = cells
@@ -2196,7 +3657,6 @@ for line in lines[lines.index('## Current phase') + 1:]:
         refuse("duplicate Current phase field: " + key)
     fields[key] = value
 
-placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
 def required(key):
     value = fields.get(key, '')
     if value.strip(' <>[]').lower() in placeholders or not value.strip():
@@ -2204,18 +3664,7 @@ def required(key):
     return value
 
 def action(key):
-    value = required(key).lower()
-    # Record concreteness is not a closed English verb grammar or proof of
-    # semantic sufficiency. Reject unresolved templates and bare continuations.
-    ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
-    words = re.findall(r'[a-z0-9]+', value)
-    # Recognized placeholders remain unresolved inside paths or with suffixes.
-    # Indexed expressions, parameterized tests and shell variables stay literal.
-    token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
-    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
-    if (re.search(template, value)
-            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
-        refuse("non-actionable " + key)
+    check_action(required(key), key, refuse)
 
 status = required('Status')
 if status not in {'open', 'READY_TO_DISPATCH', 'IN_PHASE', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
@@ -2225,20 +3674,25 @@ if required('Audit object state') != 'open':
 for key in ('Phase', 'Last check', 'Owner/source', 'Authorization state', 'Re-entry condition'):
     required(key)
 action('Next action')
-if any(line.strip() in {'AUDIT_COMPLETE', 'IMPLEMENTAUDIT_RUN_COMPLETE', 'AUDIT_HANDOFF', 'ANDON_HANDOFF'} for line in lines):
+if any(protocol_claim(line) for line in lines):
     refuse("terminal or handoff claim cannot use the yield predicate")
 
-phase = fields['Phase']
-if re.fullmatch(r'[1-9][0-9]*', phase):
+phase = required('Phase')
+try:
+    numbered = phase_selector(phase)
+except ValueError as error:
+    refuse(str(error))
+if numbered:
     phase_path = root / 'phases' / ('phase-' + phase + '.md')
     if not phase_path.parent.is_dir() or phase_path.parent.is_symlink():
         refuse("current phase directory is absent or aliased")
     phase_lines = read_regular(phase_path)
-    phase_ids = {match.group(1) for line in phase_lines
-                 if (match := re.match(r'^(?:Phase:\s*|# Phase\s+)([1-9][0-9]*)(?:\s|$)', line))}
-    if phase_ids != {phase}:
-        refuse("current phase specification identity differs")
-elif status not in {'open', 'READY_TO_DISPATCH', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
+    try:
+        if not phase_identity(phase_lines, numbered):
+            refuse("current phase specification identity differs")
+    except ValueError as error:
+        refuse(str(error))
+elif status == 'IN_PHASE':
     refuse("active phase must identify its specification")
 
 if status == 'IN_PHASE':
@@ -2264,7 +3718,7 @@ elif status == 'PAUSED':
             if 'IMPLEMENTAUDIT_PAUSE' in lines:
                 refuse("out-of-phase user pause cannot fabricate an in-phase pause record")
         else:
-            if not re.fullmatch(r'[1-9][0-9]*', phase):
+            if not numbered:
                 refuse("in-progress user pause requires a numbered phase")
             if lines.count('IMPLEMENTAUDIT_PAUSE') != 1:
                 refuse("user interruption requires its existing pause record")
@@ -2287,30 +3741,27 @@ elif status == 'INTERRUPTED':
     source = required('Stop source')
     point = required('Interruption point')
     log_id = required('Interruption log')
-    in_log, matching = False, []
-    for line in lines:
-        if line.startswith('## '):
-            in_log = line == '## Andon log'
-        elif in_log and line.startswith('|'):
-            cells = [cell.strip() for cell in line.split('|')[1:-1]]
-            if cells and cells[0] == log_id:
-                matching.append(cells)
+    matching = [row for row in andon_entries(lines) if row[0]==log_id]
     def exact_phrase(value, text):
         return re.search(r'(?<![A-Za-z0-9_.:@+/-])' + re.escape(value)
                          + r'(?![A-Za-z0-9_.:@+/-])', text) is not None
     row = matching[0] if len(matching) == 1 else []
-    # Preserve both existing Andon shapes (with and without Occ).
+    # Only rows matching the selected header can reach this point.
     phase_index, text_index = (2, 4) if len(row) == 8 else (1, 3)
+    try:
+        interruption_number = phase_selector(phase_value(row[phase_index])) if len(row) in (7, 8) else None
+    except ValueError as error:
+        refuse(str(error))
     if (len(row) not in {7, 8} or not exact_phrase(source, row[text_index])
             or not exact_phrase(point, row[text_index])
-            or (re.fullmatch(r'[1-9][0-9]*', phase) and row[phase_index] != phase)):
+            or interruption_number != numbered):
         refuse("owner stop/interruption point lacks its exact durable log row")
 else:
     required('Pending decision')
 
 sys.stdout.write('validate-run-root: nonterminal yield record ok (source-only; host enforcement unavailable)\n')
 PY
-  then
+  } | "${python_cmd[@]}" -B - "$state" "$run_root"; then
     err "nonterminal-yield predicate failed"
   fi
 fi
@@ -2324,7 +3775,7 @@ fi
 
 if [ "$err_count" -eq 0 ]; then
   for i in "${!canonical_roots[@]}"; do
-    PYTHONDONTWRITEBYTECODE=1 "${reader_py[@]}" "$reader" --run-root "${canonical_roots[$i]}" \
+    PYTHONDONTWRITEBYTECODE=1 "${python_cmd[@]}" -B "$reader" --run-root "${canonical_roots[$i]}" \
       --output "${canonical_snapshots[$i]}" --native-guards --verify-current \
       || err "canonical inputs changed before native validation completed"
   done
@@ -2363,5 +3814,9 @@ fi
 if [ "$err_count" -gt 0 ]; then
   printf 'validate-run-root: %d error(s)\n' "$err_count" >&2
   exit 1
+fi
+if [ -n "$retained_identity" ]; then
+  printf 'validate-run-root: retained observation ok\n'
+  exit 0
 fi
 printf 'validate-run-root: ok\n'

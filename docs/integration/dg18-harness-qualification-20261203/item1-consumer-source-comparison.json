@@ -1,0 +1,79 @@
+[
+  {
+    "path": "skills/implementaudit/scripts/rotate-canonical-state.py",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "446ae99a5c34adcf7b2a6729658c7f74488bc84d",
+    "historical_bytes": 129959,
+    "historical_sha256": "86a9a2a8501aea60f1e333c421e25b19d4e9758a121296fedfa881185de0a5fd",
+    "current_blob_oid": "9958403d7efc35aea6aa4811cefd26f7ddc2bd8e",
+    "current_bytes": 127141,
+    "current_sha256": "008d63f41e647c85fa0b2d7ce3d8ceb02e5d4a587dd5a6213969446fb62a9a08",
+    "unchanged": false
+  },
+  {
+    "path": "skills/implementaudit/scripts/canonical_rotation_inputs.py",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "f027992d84097e8e58552e3467c5fe4c8e88a7a1",
+    "historical_bytes": 27916,
+    "historical_sha256": "dc95d31e4a1fabb922013fe4b1da051ba5ec6194f12a5ca0eb02a6eef1637d76",
+    "current_blob_oid": "658c6d754bf07bff55dc6c47641946340eda4a25",
+    "current_bytes": 27931,
+    "current_sha256": "33c9ae520aa7c9695a03a6849e8eb8a919449f2c6af36ac0bf757eb901ba91e3",
+    "unchanged": false
+  },
+  {
+    "path": "skills/implementaudit/scripts/claim-run-rotation.py",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "fa5ef58452a42d66fed061b608a9d33398bd42f3",
+    "historical_bytes": 291693,
+    "historical_sha256": "9eebc5d5e57b47b0e4b4a2a846de1c0b55407713e14008a6de4d01e7a8c5e19e",
+    "current_blob_oid": "d1a0ad0cb4436f084bcf7fc6b4e98f5aab182c44",
+    "current_bytes": 292295,
+    "current_sha256": "71e4655f3cf3dc9485c737f6a4ddc120b3596c10bb49b91e957b064b6d2d451c",
+    "unchanged": false
+  },
+  {
+    "path": "skills/implementaudit/scripts/claim-run.sh",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "f4bad9cebba48f59c6dbd8b55db2e7fbfebd791a",
+    "historical_bytes": 32290,
+    "historical_sha256": "d8cff91ec4ba64a6cec43922f359c40c96539d1e1d2544f796814d0441c12b71",
+    "current_blob_oid": "92466728c9b03e426612ce7a375999e2d58719a1",
+    "current_bytes": 32290,
+    "current_sha256": "19e789f945adfabe84eb4799b27dac25610dfaaa931103d4e8479bf8922dc0e0",
+    "unchanged": false
+  },
+  {
+    "path": "skills/implementaudit/SKILL.md",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "50887995b25898d75b4716517dc0b97602688e57",
+    "historical_bytes": 21259,
+    "historical_sha256": "a6b0e2801147508766572c7dc44599da1e8a804967bc4a0a0fb8427ac21600ef",
+    "current_blob_oid": "42747a00a2384008adc4d3099e16a40049a39ad5",
+    "current_bytes": 21251,
+    "current_sha256": "194dee2611b2f9fcc51048f4ecd6c69d74cb73a8fd22ff05fa8c91b0a47df5bf",
+    "unchanged": false
+  },
+  {
+    "path": ".claude-plugin/plugin.json",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e",
+    "historical_bytes": 217,
+    "historical_sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+    "current_blob_oid": "eaba4967a9aa156ff7974ded28f4a3b30086459e",
+    "current_bytes": 217,
+    "current_sha256": "858a0c4751581c08964d52bcd47bd04cc805e91abf672a6711a58acda34aaf70",
+    "unchanged": true
+  },
+  {
+    "path": ".codex-plugin/plugin.json",
+    "historical_commit": "7b555d70f0cb6a65c6308a3a8930278c4887b1ab",
+    "historical_blob_oid": "9fd013d64a9519020a4f5e195dacec6a23125769",
+    "historical_bytes": 922,
+    "historical_sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+    "current_blob_oid": "9fd013d64a9519020a4f5e195dacec6a23125769",
+    "current_bytes": 922,
+    "current_sha256": "4c527c0d567d74bd6d61294e6ce81db8c7cd8b674141d40ff069d4e3d82d664d",
+    "unchanged": true
+  }
+]

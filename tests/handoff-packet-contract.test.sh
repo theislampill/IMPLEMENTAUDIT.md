@@ -140,6 +140,20 @@ EOF
     tail -n +2 "$tmp/bound.body"; } > "$tmp/bound.pkt"
   bash "$scorer" "$tmp/bound.pkt" --repo-root "$repo_root" >/dev/null 2>&1 \
     || fail "correctly sha256-bound packet must pass"
+  # The final hash has no LF. The preceding CRLF and example are hashed.
+  { cat "$tmp/bound.body"; printf '~~~~example\n~~~\nsender_run_id: demo\n~~~~\n'; } |
+    sed 's/$/\r/' > "$tmp/mixed.pkt"
+  printf 'packet_content_hash: %s' "$(sha256sum "$tmp/mixed.pkt" | cut -d' ' -f1)" >> "$tmp/mixed.pkt"
+  bash "$scorer" "$tmp/mixed.pkt" --repo-root "$repo_root" >/dev/null \
+    || fail "live sender with hashed illustration and unterminated hash rejected"
+  sed 's/demo/modified/' "$tmp/mixed.pkt" > "$tmp/changed-example.pkt"
+  if out=$(bash "$scorer" "$tmp/changed-example.pkt" 2>&1) || [[ $out != *"content hash mismatch"* ]]; then
+    fail "example bytes escaped hash binding: $out"
+  fi
+  sed 's/sender_run_id: demo/packet_content_hash: hidden/' "$tmp/mixed.pkt" > "$tmp/hidden.pkt"
+  if out=$(bash "$scorer" "$tmp/hidden.pkt" 2>&1) || [[ $out != *"hidden content hash"* ]]; then
+    fail "hidden hash field not refused: $out"
+  fi
   sed 's/residual risk R1/residual risk R1 AND R2/' "$tmp/bound.pkt" \
     > "$tmp/tampered.pkt"
   if bash "$scorer" "$tmp/tampered.pkt" --repo-root "$repo_root" >/dev/null 2>&1; then
@@ -720,6 +734,8 @@ git -C "$observation_repo" status --porcelain > "$tmp/observation-failed.status"
 observation_case clean unverifiable "$observation_repo" claimed_clean
 observation_packet empty '' '' no
 observation_case empty empty "$observation_repo" ''
+observation_packet empty-yes '' '' yes
+observation_case empty-yes empty "$observation_repo" ''
 
 # A missing owned fixture path makes actual Git acquisition fail, without
 # depending on ancestor discovery, an artificial sentinel, or a fake Git tool.

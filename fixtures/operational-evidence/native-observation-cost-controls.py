@@ -525,21 +525,20 @@ class CombinedContinuitySourceControls(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(adapter_raw).hexdigest(), graph._NATIVE_CONTINUITY_TRANSPORT_SHA256)
                 (materialized/'scripts/work-graph-continuity-transport.py').write_bytes(adapter_raw)
                 adapter = load(adapter_source, 'combined_original14_adapter')
+                # Receive one complete retained ORIGINAL14 context; current peers are a different profile.
+                history = load(ROOT/'tests/commission03_source_fixture.py', 'combined_original14_history')
+                retained = {Path(logical).name: value for logical, value in
+                            history.read_group(ROOT, 'original14').items()}
                 members = []
                 for name, _, _, _ in adapter.ORIGINAL14_SOURCE_PROFILE_V1:
-                    origin = (SOURCE/'source-peers/native-runtime/skills/implementaudit/scripts'
-                              if name in {'claim-run.sh', 'validate-run-root.sh', 'claim-run-rotation.py',
-                                          'rotate-canonical-state.py', 'canonical_rotation_inputs.py'}
-                              else SOURCE/'skills/implementaudit/scripts') / name
-                    # This retained ORIGINAL14 owner keeps its matching companions.
-                    if name in {'canonical_custody.py', 'read-canonical-pair.py'}:
-                        origin = ROOT/'test-support/native-preparation-history'/name
-                    raw = origin.read_bytes()
+                    raw, _mode = retained[name]
                     members.append((str(owner_root/name), raw))
                 selected = adapter._source_profile(tuple(members))
                 self.assertIn(selected, adapter.ORIGINAL14_SOURCE_PROFILES_V1)
                 for path, raw in members:
                     Path(path).write_bytes(raw)
+                    Path(path).chmod(retained[Path(path).name][1])
+                claim, validate = retained['claim-run.sh'][0], retained['validate-run-root.sh'][0]
                 (owner_root/'compile-work-graph.py').write_bytes(graph_source.read_bytes())
                 graph = load(owner_root/'compile-work-graph.py', 'combined_materialized_transport')
                 route = graph._native_continuity_host_v1()

@@ -14,10 +14,42 @@ ensure_python() {
   fi
 }
 
+record_syntax() {
+  cat <<'PY'
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
+            continue
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+# END generated record syntax
+
+PY
+}
+
 if [ "${1:-}" = --residual-routing ]; then
   shift; [ "$#" -gt 0 ] || fail "--residual-routing requires one or more STATE ledgers"
   ensure_python
-  "${py_cmd[@]}" - "$@" <<'PY'
+  { record_syntax; cat <<'PY'
 import pathlib, re, sys
 allowed = {"unresolved", "deferred", "transferred", "owner-assigned", "risk-accepted", "validated-resolved", "SUPERSEDED_BY_CONCURRENT_MUTATION"}
 seen = {}
@@ -26,7 +58,7 @@ for name in sys.argv[1:]:
     if not path.is_file():
         raise SystemExit(f"check-closure-surface: residual ledger not found: {name}")
     run = str(path.resolve())
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in live_lines(path.read_text(encoding="utf-8")):
         cells = [cell.strip() for cell in line.split("|")[1:-1]]
         if len(cells) == 5 and cells[1] == "yes" and cells[2] in allowed:
             seen.setdefault(cells[0], []).append((run, cells[3]))
@@ -38,6 +70,7 @@ for identity, rows in seen.items():
         raise SystemExit(f"check-closure-surface: repeated residual '{identity}' has no durable tracker or owner refusal")
 print("check-closure-surface: residual routing ok")
 PY
+  } | "${py_cmd[@]}" - "$@"
   exit $?
 fi
 
@@ -454,240 +487,265 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-rank() {
-  case "$1" in
-    source) echo 0;; generated-artifact) echo 1;; package) echo 2;;
-    installed-payload) echo 3;; running-local-service) echo 4;;
-    deployed-service) echo 5;; api) echo 6;; user-visible) echo 7;;
-    publication) echo 8;; *) echo -1;;
-  esac
+# Claims and blockers are live records. Operation transcripts, commit
+# blocks and raw pending-evidence checks retain their own input grammar.
+live_record() {
+  awk '
+  {
+    sub(/\r$/,"")
+    s=$0
+    gsub(/^[[:space:]]+|[[:space:]]+$/,"",s)
+    if (f!="") {
+      if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+    } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+    else print
+  }'
 }
+live="$(live_record < "$file")" || fail "cannot read closure records"
 
-field() {
-  printf '%s\n' "$1" | tr '|' '\n' | while IFS= read -r seg; do
-    k="$(printf '%s' "$seg" | sed -n 's/^[[:space:]]*\([a-z_-]*\):.*/\1/p')"
-    if [ "$k" = "$2" ]; then
-      printf '%s' "$seg" | sed "s/^[[:space:]]*$2:[[:space:]]*//; s/[[:space:]]*$//"
-      return
-    fi
-  done
-}
-
-field_count() {
-  printf '%s\n' "$1" | tr '|' '\n' | sed -n "s/^[[:space:]]*$2:[[:space:]].*/x/p" | wc -l | tr -d '[:space:]'
-}
-
-rows=0
-coverage_rows=0
-seen_ids=""
-while IFS= read -r line; do
-  case "$line" in resource-exhausted:*)
-    qid="$(field "$line" resource-exhausted)"
-    qclass="$(field "$line" class)"
-    blocker="$(field "$line" blocker)"
-    reported="$(field "$line" reported_reset)"
-    backoff="$(field "$line" backoff_probe_at)"
-    next_probe="$(field "$line" next_probe_at)"
-    capacity="$(field "$line" capacity_probe)"
-    probe_evidence="$(field "$line" probe_evidence)"
-    terminal="$(field "$line" terminal)"
-    [ -n "$qid" ] || fail "resource-exhausted row has no identity"
-    [ "$qclass" = transport-infrastructure ] \
-      || fail "resource-exhausted $qid: class must be transport-infrastructure"
-    [ "$blocker" = resource-exhausted ] \
-      || fail "resource-exhausted $qid: blocker must be resource-exhausted"
-    printf '%s' "$reported" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z ADVISORY$' \
-      || fail "resource-exhausted $qid: reported_reset must be canonical UTC and labelled ADVISORY"
-    reported_ts="${reported%% *}"
-    printf '%s' "$backoff" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$' \
-      || fail "resource-exhausted $qid: invalid backoff_probe_at"
-    expected_next="$reported_ts"
-    if [[ "$backoff" < "$expected_next" ]]; then expected_next="$backoff"; fi
-    [ "$next_probe" = "$expected_next" ] \
-      || fail "resource-exhausted $qid: next_probe_at must equal min(reported_reset, backoff_probe_at)"
-    case "$capacity" in succeeded|failed) : ;;
-      *) fail "resource-exhausted $qid: blocked/resume decision requires a completed cheap capacity probe";;
-    esac
-    [ -n "$probe_evidence" ] && [ "$probe_evidence" != none ] \
-      || fail "resource-exhausted $qid: capacity probe has no checkable evidence"
-    case "$capacity:$terminal" in
-      succeeded:resumed|failed:blocked) : ;;
-      succeeded:blocked) fail "resource-exhausted $qid: successful probe must resume before an advisory reset";;
-      failed:resumed) fail "resource-exhausted $qid: failed probe cannot justify resumption";;
-      *) fail "resource-exhausted $qid: invalid terminal '$terminal'";;
-    esac
-    continue
-    ;;
-  esac
-  if printf '%s' "$line" | grep -qiE '^[[:space:]]*claim:'; then
-    case "$line" in claim:*) : ;; *)
-      fail "malformed claim row (key must be exactly lowercase 'claim:'): ${line%%|*}";;
-    esac
-  fi
-  case "$line" in claim:*) : ;; *) continue;; esac
-  rows=$((rows + 1))
-  cid="$(field "$line" claim)"
-  case " $seen_ids " in *" $cid "*)
-    fail "duplicate Claim-ID '$cid' — each closure claim has one row";;
-  esac
-  seen_ids="$seen_ids $cid"
-  surface="$(field "$line" surface)"
-  status="$(field "$line" status)"
-  esurface="$(field "$line" 'evidence-surface')"
-  coverage="$(field "$line" coverage)"
-  range_note="$(field "$line" range)"
-  omission="$(field "$line" omission)"
-  coverage_count="$(printf '%s\n' "$line" | tr '|' '\n' | grep -Eic '^[[:space:]]*coverage[[:space:]]*[:=]' || true)"
-  if [ "$coverage_count" -gt 0 ]; then
-    [ "$coverage_count" -eq 1 ] || fail "claim $cid: duplicate coverage field"
-    printf '%s' "$line" | grep -Eq '(^|[|])[[:space:]]*coverage:' \
-      || fail "claim $cid: malformed coverage field; use coverage: full|partial"
-    coverage_rows=$((coverage_rows + 1))
-    case "$coverage" in full|partial) : ;;
-      *) fail "claim $cid: invalid coverage '$coverage' (expected full or partial)";;
-    esac
-  fi
-  if [ "$coverage" = partial ]; then
-    [ -n "$range_note" ] && [ -n "$omission" ] \
-      || fail "claim $cid: partial coverage requires range and omission"
-    [ "$status" != verified ] \
-      || fail "claim $cid: partial coverage cannot support verified closure"
-  fi
-  if [ "$coverage" = full ] \
-     && printf '%s' "$line" | grep -qi 'warning:[[:space:]]*truncated output'; then
-    fail "claim $cid: truncation marker contradicts coverage full"
-  fi
-  if [ "$coverage" = full ]; then
-    capture="$(field "$line" capture)"
-    evidence="$(field "$line" evidence)"
-    if printf '%s' "$line" | grep -Eq '(^|[|])[[:space:]]*capture:'; then
-      [ -n "$capture" ] || fail "claim $cid: empty capture locator"
-    fi
-    for key in capture evidence; do
-      count="$(printf '%s\n' "$line" | tr '|' '\n' | grep -Ec "^[[:space:]]*$key:" || true)"
-      [ "$count" -le 1 ] || fail "claim $cid: duplicate $key field"
-    done
-    if [ -n "$capture$evidence" ]; then
-      ensure_python
-      "${py_cmd[@]}" - "$file" "$capture" "$evidence" <<'PY'
-import pathlib, re, sys
-
-base = pathlib.Path(sys.argv[1]).resolve().parent
-for required, raw in ((True, sys.argv[2]), (False, sys.argv[3])):
-    if not raw:
-        continue
-    value = raw[1:-1] if raw.startswith('`') and raw.endswith('`') else raw
-    path = pathlib.Path(value)
-    if not path.is_absolute():
-        path = base / path
-    try:
-        local = '://' not in value and path.is_file()
-    except (OSError, ValueError):
-        local = False
-    try:
-        if not local:
-            if required:
-                raise ValueError('capture must name an available local regular file')
-            continue  # Legacy evidence may be prose or an external identifier.
-        with path.open('rb') as stream:
-            for line in stream:
-                if re.search(rb'warning:\s*truncated output', line, re.I):
-                    raise ValueError('truncation marker in cited capture contradicts coverage full')
-    except (OSError, ValueError) as error:
-        raise SystemExit(f'check-closure-surface: {error}')
-PY
-    fi
-  fi
-  [ "$(rank "$surface")" -ge 0 ] || fail "claim $cid: unknown required surface '$surface'"
-  case "$status" in
-    verified|failed|unverified|not-applicable) : ;;
-    *) fail "claim $cid: invalid verification status '$status'";;
-  esac
-  if [ "$status" = verified ]; then
-    [ -n "$esurface" ] || fail "claim $cid: verified with no evidence-surface — an uninspectable surface must be unverified/deferred"
-    er="$(rank "$esurface")"
-    sr="$(rank "$surface")"
-    [ "$er" -ge 0 ] || fail "claim $cid: unknown evidence-surface '$esurface'"
-    if [ "$er" -lt "$sr" ]; then
-      fail "claim $cid: layer promotion — '$surface' claim verified only by lower-layer '$esurface' evidence"
-    fi
-  fi
-done < "$file"
-
-# #89 publication identity is prospective and deterministic. A publication
-# claim is never kept verified merely because its label still resolves: the
-# evidence digest must equal a hash-bound current-digest receipt. Drift is
-# retained explicitly as SUPERSEDED.
-if grep -Eq '^claim:.*\|[[:space:]]*surface:[[:space:]]*publication([[:space:]]*\||$)|^publication-identity:' "$file"; then
+# #78 blocker rows are prospective and coexist with legacy claim-only records.
+# Scope and still-runnable work are always explicit. A negative-capability
+# assertion needs two case-normalized method identities, distinct method
+# classes, and evidence bound to every method. Repeating or merely renaming a
+# probe never manufactures confidence.
+# Validate live rows once. Hand structured reads to their existing owners.
+checks="$(awk -F"|" '
+  function bad(reason) { failed=1; print "check-closure-surface: " id reason > "/dev/stderr"; exit 1 }
+  function need(k) { if (f[k]=="" || f[k]=="none") bad("requires " k) }
+  function utc(v) {
+    gsub(/[0-9]/,"0",v)
+    return v=="0000-00-00T00:00:00Z"
+  }
+  BEGIN {
+    n=split("source generated-artifact package installed-payload running-local-service deployed-service api user-visible publication",names," ")
+    for(i=1;i<=n;i++)rank[names[i]]=i
+  }
+  tolower($0)~/^[[:space:]]*(claim|resource-exhausted|blocker)[[:space:]]*:/ {
+    id=""
+    if ($0!~/^(claim|resource-exhausted|blocker):/) bad("malformed record key: " $1)
+    for(k in f)delete f[k]
+    split($1,a,":"); kind=a[1]
+    for(i=1;i<=NF;i++) {
+      part=$i
+      sub(/^[[:space:]]+/,"",part)
+      at=index(part,":")
+      if (tolower(part)~/^coverage[[:space:]]*[:=]/ && part!~/^coverage:/) bad("malformed coverage field; use coverage: full|partial")
+      if (!at)continue
+      raw=substr(part,1,at-1)
+      k=tolower(raw)
+      sub(/[[:space:]]+$/,"",k)
+      if(k!~/^(claim|surface|status|evidence-surface|coverage|range|omission|capture|evidence|resource-exhausted|class|blocker|reported_reset|backoff_probe_at|next_probe_at|capacity_probe|probe_evidence|terminal|blocked_scope|unblocked_work|justification|negative-capability|probe_methods|falsification_attempted|next_probe_or_abandon)$/)continue
+      if(raw!=k)bad("malformed " k " field")
+      if(k in f)bad("duplicate " k " field")
+      if(kind=="blocker" && substr(part,at+1,1)!~/[[:space:]]/)bad("malformed blocker field " k)
+      f[k]=substr(part,at+1)
+      gsub(/^[[:space:]]+|[[:space:]]+$/,"",f[k])
+    }
+    if (f[kind]=="")bad(kind " row has no identity")
+    id=kind " " f[kind] ": "
+    if(kind=="resource-exhausted") {
+      if(f["class"]!="transport-infrastructure")bad("class must be transport-infrastructure")
+      if(f["blocker"]!=kind)bad("blocker must be resource-exhausted")
+      reset=substr(f["reported_reset"],1,20); backoff=f["backoff_probe_at"]
+      if(!utc(reset) || substr(f["reported_reset"],21)!=" ADVISORY")bad("reported_reset must be canonical UTC and labelled ADVISORY")
+      if(!utc(backoff))bad("invalid backoff_probe_at")
+      if(f["next_probe_at"]!=(backoff<reset?backoff:reset))bad("next_probe_at must equal min(reported_reset, backoff_probe_at)")
+      need("probe_evidence")
+      pair=f["capacity_probe"] ":" f["terminal"]
+      if(pair!="succeeded:resumed" && pair!="failed:blocked")bad("completed capacity probe must govern resumption")
+    } else if(kind=="blocker") {
+      if(f["blocked_scope"]=="" || f["unblocked_work"]=="")bad("requires blocked_scope and unblocked_work")
+      if(f["unblocked_work"]=="none")need("justification")
+      if(f["negative-capability"]=="true") {
+        need("probe_methods");need("probe_evidence");need("falsification_attempted")
+        print "probe|" f[kind] "|" f["probe_methods"] "|" f["probe_evidence"]
+      } else if(f["negative-capability"]!="" && f["negative-capability"]!="false")bad("negative-capability must be true or false")
+      if(f["terminal"]=="blocked-non-verdict")need("next_probe_or_abandon")
+    } else {
+      rows++
+      if(seen[f[kind]]++)bad("duplicate Claim-ID")
+      status=f["status"];surface=f["surface"];level=f["evidence-surface"]
+      if(!(surface in rank))bad("unknown required surface " surface)
+      if(status!~/^(verified|failed|unverified|not-applicable)$/)bad("invalid verification status " status)
+      if("coverage" in f) {
+        covered++
+        if(f["coverage"]=="partial") {
+          if(f["range"]=="" || f["omission"]=="")bad("partial coverage requires range and omission")
+          if(status=="verified")bad("partial coverage cannot support verified closure")
+        } else if(f["coverage"]=="full") {
+          if(tolower($0)~/warning:[[:space:]]*truncated output/)bad("truncation marker contradicts coverage full")
+          if("capture" in f && f["capture"]=="")bad("empty capture locator")
+          if(f["capture"]!="" || f["evidence"]!="")print "capture|" f["capture"] "|" f["evidence"]
+        } else bad("invalid coverage (expected full or partial)")
+      }
+      if(status=="verified") {
+        if(level=="")bad("verified with no evidence-surface")
+        if(!(level in rank))bad("unknown evidence-surface " level)
+        if(rank[level]<rank[surface])bad("layer promotion: lower-layer evidence")
+      }
+    }
+  }
+  END {
+    if(failed)exit 1
+    id=""
+    if(!rows)bad("no closure claim rows found")
+    if(covered && covered!=rows)bad("closure record mixes coverage-tagged and untagged claim rows")
+    print "rows|" rows
+  }
+' <<<"$live")" || exit 1
+rows="${checks##*|}"
+if [[ $checks == *$'\n'* ]]; then
   ensure_python
-  publication_error=""
-  if ! publication_error="$("${py_cmd[@]}" - "$file" <<'PY'
-import hashlib
-import json
-import os
-import re
-import signal
-import subprocess
-import sys
-import tempfile
+  "${py_cmd[@]}" -c "$(cat <<'PY'
+from pathlib import Path
+import re, sys
+base = Path(sys.argv[1]).resolve().parent
+
+def capture(value,required):
+    if not value:return
+    if value.startswith(chr(96)) and value.endswith(chr(96)):value=value[1:-1]
+    path = Path(value)
+    if not path.is_absolute():path = base / path
+    try:
+        local = "://" not in value and path.is_file()
+    except (OSError,ValueError):
+        local = False
+    if not local:
+        if required:raise ValueError("capture must name an available local regular file")
+        return  # Legacy evidence may be prose or an external identifier.
+    with path.open("rb") as stream:
+        if any(re.search(rb"warning:\s*truncated output",line,re.I) for line in stream):
+            raise ValueError("truncation marker in cited capture contradicts coverage full")
+
+def probes(names,proof):
+    methods = [v.strip().casefold() for v in names.split(",")]
+    entries = proof.split(";")
+    if len(set(methods))!=len(methods) or len(methods)<2 or "" in methods:
+        raise ValueError("requires at least two nonempty probe methods distinct after case normalization")
+    if len(entries)!=len(methods):
+        raise ValueError("probe evidence must bind exactly one entry to every method")
+    classes,values = set(),set()
+    for name,entry in zip(methods,entries):
+        m = re.fullmatch(r"([^:;=]+)::([a-z0-9][a-z0-9-]*)=>(.+)",entry.strip())
+        if not m or m[1].strip().casefold()!=name:
+            raise ValueError("probe evidence requires method::method-class=>evidence in probe_methods order")
+        classes.add(m[2])
+        values.add(m[3].strip().casefold())
+    if len(classes)!=len(methods) or len(values)!=len(methods) or values & {"","none"}:
+        raise ValueError("probe method classes and evidence must be distinct and checkable")
+
+for line in sys.stdin.buffer:
+    job,*args=line.decode("utf-8").rstrip("\r\n").split("|")
+    try:
+        if job=="probe":probes(*args[1:])
+        elif job=="capture":
+            capture(args[0],True)
+            capture(args[1],False)
+        elif job!="rows":raise ValueError("unexpected validation request")
+    except (OSError,ValueError) as exc:
+        label="blocker "+args[0]+": " if job=="probe" else ""
+        raise SystemExit(f"check-closure-surface: {label}{exc}")
+PY
+)" "$file" <<<"$checks"
+fi
+
+# Project structured declarations separately from literal operation blocks.
+closure_python() {
+  ensure_python
+  {
+    record_syntax
+    cat <<'PY'
+import hashlib, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 
-record = Path(sys.argv[1]).resolve()
-base = record.parent
-sha_re = re.compile(r"[0-9a-f]{64}")
-
-
-def die(message: str) -> None:
+def die(message):
     print(message)
     raise SystemExit(1)
+
+class DuplicateKey(ValueError):
+    pass
+
+
+class NonStandardConstant(ValueError):
+    pass
 
 
 def unique_object(pairs):
     result = {}
     for key, value in pairs:
         if key in result:
-            raise ValueError(f"duplicate:{key}")
+            raise DuplicateKey(key)
         result[key] = value
     return result
 
 
 def reject_constant(value):
-    raise ValueError(f"constant:{value}")
+    raise NonStandardConstant(value)
 
 
-def fields(line: str, first_key: str) -> dict[str, str]:
-    parts = [part.strip() for part in line.split("|")]
-    values: dict[str, str] = {}
-    for index, part in enumerate(parts):
-        if ":" not in part:
-            die(f"publication identity malformed field: {part!r}")
-        key, value = part.split(":", 1)
+path = os.path.abspath(sys.argv[1])
+original = Path(path).read_text(encoding="utf-8").splitlines()
+blocks,lines,headings = [],[],[]
+for index,line in iter_declarations(original,blocks):
+    lines.append(line)
+    if line=="## Suggested Commit Message When No Commit Authorized":headings.append(index)
+
+def parse_segments(line, prefix, label, expected_fields=None):
+    first,*parts = line.split("|")
+    identity = first[len(prefix):].strip()
+    if not identity:
+        die(f"{label} has no identity")
+    values = {}
+    for part in parts:
+        key, sep, value = part.partition(":")
         key = key.strip()
-        value = value.strip()
-        if index == 0 and key != first_key:
-            die(f"publication identity row must begin with {first_key}:")
+        if not sep:
+            die(f"{label} {identity}: malformed field '{part.strip()}'")
         if key in values:
-            die(f"publication identity duplicate field: {key}")
-        values[key] = value
-    return values
+            die(f"{label} {identity}: duplicate field '{key}'")
+        values[key] = value.strip()
+    if expected_fields is not None:
+        for key in expected_fields:
+            if key not in values:
+                die(f"{label} {identity}: missing {key}")
+        for key in values:
+            if key not in expected_fields:
+                die(f"{label} {identity}: unexpected field '{key}'")
+        if isinstance(expected_fields,list) and list(values)!=expected_fields:
+            die(f"{label} {identity}: fields must use the canonical one-line order")
+        if isinstance(expected_fields,tuple) and not all(values.values()):
+            die(f"{label} {identity}: requires nonempty fields")
+    return identity,values
 
+PY
+    cat
+  } | "${py_cmd[@]}" - "$file" "$@"
+}
+
+# #89 publication identity is prospective and deterministic. A publication
+# claim is never kept verified merely because its label still resolves: the
+# evidence digest must equal a hash-bound current-digest receipt. Drift is
+# retained explicitly as SUPERSEDED.
+if grep -Eq '^claim:.*\|[[:space:]]*surface:[[:space:]]*publication([[:space:]]*\||$)|^publication-identity:' <<<"$live"; then
+  if ! publication_error="$(closure_python <<'PY'
+import signal
+base = Path(path).resolve().parent
+sha_re = re.compile(r"[0-9a-f]{64}")
 
 claims: dict[str, dict[str, str]] = {}
 identities: dict[str, dict[str, str]] = {}
-for raw in record.read_text(encoding="utf-8").splitlines():
-    if raw.startswith("claim:"):
-        values = fields(raw, "claim")
-        if values.get("surface") == "publication":
-            claim_id = values.get("claim", "")
-            if not claim_id or claim_id in claims:
-                die("publication claim id is missing or duplicated")
-            claims[claim_id] = values
-    elif raw.startswith("publication-identity:"):
-        values = fields(raw, "publication-identity")
-        claim_id = values.get("publication-identity", "")
-        if not claim_id or claim_id in identities:
-            die("publication identity claim id is missing or duplicated")
-        identities[claim_id] = values
+for raw in lines:
+    for kind, rows in (("claim",claims), ("publication-identity",identities)):
+        if not raw.startswith(kind+":"):
+            continue
+        claim_id, values = parse_segments(raw,kind+":","publication identity")
+        if kind in values:
+            die(f"publication identity duplicate field: {kind}")
+        if kind=="claim" and values.get("surface")!="publication":
+            continue
+        if claim_id in rows:
+            die(f"duplicate publication {kind} id")
+        rows[claim_id] = {kind:claim_id,**values}
 
 if set(claims) != set(identities):
     missing = sorted(set(claims) - set(identities))
@@ -711,6 +769,12 @@ hosted_fields = (
 hosted_identity = {"publication-identity", *hosted_fields}
 for claim_id, claim in claims.items():
     identity = identities[claim_id]
+    def verify_disposition(current,kind):
+        if evidence_digest==current:
+            if identity["disposition"]!="verified":
+                die(f"claim {claim_id}: stable {kind} digest must use disposition verified")
+        elif claim.get("status")=="verified" or identity["disposition"]!="SUPERSEDED":
+            die(f"claim {claim_id}: {kind} digest drift is SUPERSEDED and cannot remain verified")
     evidence_digest = claim.get("evidence-digest", "")
     if not sha_re.fullmatch(evidence_digest):
         die(f"claim {claim_id}: publication evidence-digest must be lowercase SHA-256")
@@ -1022,13 +1086,7 @@ for claim_id, claim in claims.items():
                     f"does not match identity '{identity[identity_key]}'"
                 )
 
-        disposition = identity["disposition"]
-        status = claim.get("status", "")
-        if evidence_digest == identity["asset-digest"]:
-            if disposition != "verified":
-                die(f"claim {claim_id}: stable hosted asset digest must use disposition verified")
-        elif status == "verified" or disposition != "SUPERSEDED":
-            die(f"claim {claim_id}: hosted asset digest drift is SUPERSEDED and cannot remain verified")
+        verify_disposition(identity["asset-digest"],"hosted asset")
         continue
 
     if set(identity) != local_identity:
@@ -1052,14 +1110,7 @@ for claim_id, claim in claims.items():
         die(f"claim {claim_id}: live digest file must contain ASCII SHA-256")
     if not sha_re.fullmatch(observed) or observed != live_digest:
         die(f"claim {claim_id}: live digest field does not match the bound file")
-    disposition = identity["disposition"]
-    status = claim.get("status", "")
-    if evidence_digest == live_digest:
-        if disposition != "verified":
-            die(f"claim {claim_id}: stable publication digest must use disposition verified")
-    else:
-        if status == "verified" or disposition != "SUPERSEDED":
-            die(f"claim {claim_id}: publication digest drift is SUPERSEDED and cannot remain verified")
+    verify_disposition(live_digest,"publication")
 PY
   )"; then
     fail "$publication_error"
@@ -1069,27 +1120,25 @@ fi
 # #87 closure identity fields are prospective. Once any field is present, the
 # complete exact grammar is mandatory. Start/verify drift cannot close as
 # unchanged, and repeated equivalent draws require a declared sampling budget.
-if grep -Eqi '^[[:space:]]*(AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|REANCHOR_DISPOSITION|REANCHOR_EVIDENCE|equivalent_config_attempts|stochasticity_budget|stochasticity_budget_anchor|stochasticity_budget_path|terminal_qualification):' "$file"; then
+if grep -Eqi '^[[:space:]]*(AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|REANCHOR_DISPOSITION|REANCHOR_EVIDENCE|equivalent_config_attempts|stochasticity_budget|stochasticity_budget_anchor|stochasticity_budget_path|terminal_qualification):' <<<"$live"; then
   exact_value() {
-    local key="$1" required="${2:-yes}" near exact
-    near="$(grep -Eic "^[[:space:]]*${key}[[:space:]]*:" "$file" || true)"
-    exact="$(grep -Ec "^${key}: " "$file" || true)"
-    [ "$near" -eq "$exact" ] || fail "$key must use exact case and column-zero grammar"
-    [ "$exact" -le 1 ] || fail "$key must appear at most once"
-    if [ "$required" = yes ]; then
-      [ "$exact" -eq 1 ] || fail "$key must appear exactly once"
-    fi
-    if [ "$exact" -eq 1 ]; then sed -n "s/^${key}: //p" "$file"; fi
+    awk -v key="$1" -v optional="${2:-}" '
+      index($0,":") {
+        label=substr($0,1,index($0,":")-1)
+        gsub(/^[[:space:]]+|[[:space:]]+$/,"",label)
+        if(tolower(label)==tolower(key)) {
+          if(++n>1 || index($0,key ": ")!=1)exit 1
+          print substr($0,length(key)+3)
+        }
+      }
+      END {if(!n && !optional)exit 1}
+    ' <<<"$live" || fail "$1 requires unique exact column-zero grammar"
   }
-
   start_anchor="$(exact_value AUDIT_START_ANCHOR)"
   verify_anchor="$(exact_value AUDIT_VERIFY_ANCHOR)"
   disposition="$(exact_value REANCHOR_DISPOSITION)"
   reanchor_evidence="$(exact_value REANCHOR_EVIDENCE)"
-  printf '%s' "$start_anchor" | grep -Eq '^[0-9a-f]{40}$' \
-    || fail "AUDIT_START_ANCHOR must be a full lowercase 40-hex SHA"
-  printf '%s' "$verify_anchor" | grep -Eq '^[0-9a-f]{40}$' \
-    || fail "AUDIT_VERIFY_ANCHOR must be a full lowercase 40-hex SHA"
+  [[ $start_anchor =~ ^[0-9a-f]{40}$ && $verify_anchor =~ ^[0-9a-f]{40}$ ]] || fail "audit anchors must be full lowercase 40-hex SHAs"
   current_head="$(git rev-parse HEAD 2>/dev/null || true)"
   [ "$verify_anchor" = "$current_head" ] \
     || fail "AUDIT_VERIFY_ANCHOR must equal current HEAD"
@@ -1100,8 +1149,8 @@ if grep -Eqi '^[[:space:]]*(AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|REANCHOR_DISP
       || fail "equal closure anchors require REANCHOR_DISPOSITION: unchanged"
     [ "$reanchor_evidence" = none ] \
       || fail "unchanged closure anchors require REANCHOR_EVIDENCE: none"
-    if grep -Eqi '^[[:space:]]*reanchor-finding:' "$file" \
-      || grep -Eqi '^[[:space:]]*residual:.*\|[[:space:]]*disposition:[[:space:]]*SUPERSEDED_BY_CONCURRENT_MUTATION([[:space:]]*\||[[:space:]]*$)' "$file"; then
+    if grep -Eqi '^[[:space:]]*reanchor-finding:' <<<"$live" \
+      || grep -Eqi '^[[:space:]]*residual:.*\|[[:space:]]*disposition:[[:space:]]*SUPERSEDED_BY_CONCURRENT_MUTATION([[:space:]]*\||[[:space:]]*$)' <<<"$live"; then
       fail "unchanged closure anchors cannot carry reanchor-finding or concurrent-mutation residual rows"
     fi
   else
@@ -1109,40 +1158,10 @@ if grep -Eqi '^[[:space:]]*(AUDIT_START_ANCHOR|AUDIT_VERIFY_ANCHOR|REANCHOR_DISP
       || fail "moved closure anchor requires REANCHOR_DISPOSITION: per-finding"
     [ "$reanchor_evidence" = structured-rows ] \
       || fail "moved closure anchor requires REANCHOR_EVIDENCE: structured-rows"
-    ensure_python
-    reanchor_error=""
-    if ! reanchor_error="$("${py_cmd[@]}" - "$file" "$verify_anchor" <<'PY'
-import hashlib
-import os
+    if ! reanchor_error="$(closure_python "$verify_anchor" <<'PY'
 import pathlib
-import re
-import sys
-
-record = pathlib.Path(sys.argv[1]).resolve()
+record = Path(path).resolve()
 verify = sys.argv[2]
-lines = record.read_text(encoding="utf-8").splitlines()
-
-def die(message):
-    print(message)
-    raise SystemExit(1)
-
-def segments(line, prefix, required):
-    parts = [part.strip() for part in line.split("|")]
-    identity = parts[0][len(prefix):].strip()
-    if not identity:
-        die(f"{prefix[:-1]} row has no identity")
-    values = {}
-    for part in parts[1:]:
-        if ":" not in part:
-            die(f"{prefix[:-1]} {identity}: malformed field")
-        key, value = (item.strip() for item in part.split(":", 1))
-        if key in values or key not in required:
-            die(f"{prefix[:-1]} {identity}: duplicate or unknown field {key}")
-        values[key] = value
-    if set(values) != set(required) or any(not values[key] for key in required):
-        die(f"{prefix[:-1]} {identity}: requires exactly {', '.join(required)}")
-    return identity, values
-
 claim_ids = []
 for line in lines:
     if line.startswith("claim:"):
@@ -1157,16 +1176,16 @@ if len(near_rows) != len(exact_rows):
 found = {}
 for line in exact_rows:
     if line.startswith("reanchor-finding:"):
-        identity, values = segments(
-            line, "reanchor-finding:", ("disposition", "evidence-file", "evidence-sha256")
+        identity, values = parse_segments(
+            line, "reanchor-finding:", "reanchor-finding", ("disposition", "evidence-file", "evidence-sha256")
         )
         if values["disposition"] != "reanchored":
             die(f"reanchor-finding {identity}: disposition must be reanchored")
     else:
         if "| disposition: SUPERSEDED_BY_CONCURRENT_MUTATION" not in line:
             continue
-        identity, values = segments(
-            line, "residual:", ("consequential", "disposition", "evidence-file", "evidence-sha256")
+        identity, values = parse_segments(
+            line, "residual:", "residual", ("consequential", "disposition", "evidence-file", "evidence-sha256")
         )
         if values["consequential"] != "yes" or values["disposition"] != "SUPERSEDED_BY_CONCURRENT_MUTATION":
             die(f"residual {identity}: requires consequential yes and SUPERSEDED_BY_CONCURRENT_MUTATION")
@@ -1194,13 +1213,13 @@ for identity, values in found.items():
     digest = hashlib.sha256(data).hexdigest()
     if not re.fullmatch(r"[0-9a-f]{64}", values["evidence-sha256"]) or digest != values["evidence-sha256"]:
         die(f"finding {identity}: evidence SHA-256 mismatch")
-    text = data.decode("utf-8").splitlines()
+    text = [line for line in live_lines(data.decode("utf-8")) if re.match(r"(?i)^\s*(anchor|finding|disposition)\s*:",line)]
     required_lines = {
         f"Anchor: {verify}",
         f"Finding: {identity}",
         f"Disposition: {values['disposition']}",
     }
-    if not required_lines.issubset(set(text)):
+    if len(text) != len(required_lines) or set(text) != required_lines:
         die(f"finding {identity}: evidence artifact is not bound to finding, disposition, and VERIFY anchor")
 PY
 )"; then
@@ -1214,7 +1233,7 @@ PY
   budget="$(exact_value stochasticity_budget no)"
   budget_anchor="$(exact_value stochasticity_budget_anchor no)"
   budget_path="$(exact_value stochasticity_budget_path no)"
-  printf '%s' "$attempts" | grep -Eq '^[1-9][0-9]*/(0|[1-9][0-9]*)$' \
+  [[ $attempts =~ ^[1-9][0-9]*/(0|[1-9][0-9]*)$ ]] \
     || fail "equivalent_config_attempts must be N_total/N_passing"
   total="${attempts%%/*}"
   passing="${attempts##*/}"
@@ -1223,132 +1242,27 @@ PY
   case "$terminal_qualification" in QUALIFIED|PROVISIONAL) : ;;
     *) fail "terminal_qualification must be QUALIFIED or PROVISIONAL" ;;
   esac
-  budget_count=""
-  if [ -n "$budget" ] && [ "$budget" != none ]; then
-    printf '%s' "$budget" | grep -Eq '^[1-9][0-9]*$' \
-      || fail "stochasticity_budget must be none or a positive integer"
-    budget_count="$budget"
-    [ "$budget_anchor" = "$start_anchor" ] \
-      || fail "stochasticity_budget must be predeclared at AUDIT_START_ANCHOR"
-    [ -n "$budget_path" ] || fail "numeric stochasticity_budget requires stochasticity_budget_path"
+  if [[ -z $budget || $budget == none ]]; then
+    [[ -z $budget_anchor$budget_path ]] || fail "stochasticity_budget_anchor/path require a numeric stochasticity_budget"
+    budget=1
+  else
+    [[ $budget =~ ^[1-9][0-9]*$ ]] || fail "stochasticity_budget must be none or a positive integer"
+    [[ $budget_anchor == "$start_anchor" ]] || fail "stochasticity_budget must be predeclared at AUDIT_START_ANCHOR"
     case "$budget_path" in
-      /*|*\\*|*:*|*/|.|..|./*|../*|*/./*|*/../*)
-        fail "stochasticity_budget_path must be a safe repo-relative path"
-        ;;
+      ''|/*|*\\*|*:*|*/|.|..|./*|../*|*/./*|*/../*) fail "stochasticity_budget_path must be a safe repo-relative path";;
     esac
-    [ "$(git cat-file -t "$start_anchor:$budget_path" 2>/dev/null || true)" = blob ] \
-      || fail "stochasticity_budget_path must identify a tracked file at AUDIT_START_ANCHOR"
-    budget_declaration="$(git show "$start_anchor:$budget_path" 2>/dev/null || true)"
-    [ "$(printf '%s\n' "$budget_declaration" | grep -Ec "^stochasticity_budget: $budget$")" -eq 1 ] \
-      || fail "stochasticity budget is not present in its tracked start-anchor declaration"
-  elif [ -n "$budget_anchor" ] || [ -n "$budget_path" ]; then
-    fail "stochasticity_budget_anchor/path require a numeric stochasticity_budget"
+    blob="$start_anchor:$budget_path"
+    [[ $(git cat-file -t "$blob") == blob ]] || fail "stochasticity_budget_path must identify a tracked file at AUDIT_START_ANCHOR"
+    declaration=$(git cat-file blob "$blob" | live_record) || fail "cannot read budget declaration"
+    declared=$(live="$declaration" exact_value stochasticity_budget) && [[ $declared == "$budget" ]] || fail "stochasticity budget is not present in its tracked start-anchor declaration"
   fi
-  if [ "$terminal_qualification" = QUALIFIED ] && [ "$passing" -eq 0 ]; then
-    fail "a zero-pass equivalent configuration cannot be QUALIFIED"
-  fi
-  if [ "$total" -eq 1 ] && [ "$passing" -eq 1 ]; then
-    [ "$terminal_qualification" = QUALIFIED ] \
-      || fail "single 1/1 attempt is QUALIFIED, not PROVISIONAL"
-  elif [ "$total" -gt 1 ] && { [ -z "$budget_count" ] || [ "$total" -gt "$budget_count" ]; }; then
-    [ "$terminal_qualification" = PROVISIONAL ] \
-      || fail "repeated equivalent attempts without an adequate predeclared budget must be PROVISIONAL"
+  if [[ $terminal_qualification == QUALIFIED ]]; then
+    [ "$passing" -gt 0 ] || fail "a zero-pass equivalent configuration cannot be QUALIFIED"
+    [ "$total" -le "$budget" ] || fail "repeated equivalent attempts without an adequate predeclared budget must be PROVISIONAL"
+  elif [[ $attempts == 1/1 ]]; then
+    fail "single 1/1 attempt is QUALIFIED, not PROVISIONAL"
   fi
 fi
-
-# #78 blocker rows are prospective and coexist with legacy claim-only records.
-# Scope and still-runnable work are always explicit. A negative-capability
-# assertion needs two case-normalized method identities, distinct method
-# classes, and evidence bound to every method. Repeating or merely renaming a
-# probe never manufactures confidence.
-while IFS= read -r line; do
-  if printf '%s' "$line" | grep -qiE '^[[:space:]]*blocker:'; then
-    case "$line" in blocker:*) : ;; *)
-      fail "malformed blocker row (key must be exactly lowercase 'blocker:'): ${line%%|*}";;
-    esac
-  fi
-  case "$line" in blocker:*) : ;; *) continue;; esac
-  bid="$(field "$line" blocker)"
-  [ "$(field_count "$line" blocker)" = 1 ] && [ -n "$bid" ] \
-    || fail "blocker row requires exactly one identity"
-  for key in justification negative-capability probe_methods probe_evidence falsification_attempted terminal next_probe_or_abandon; do
-    [ "$(field_count "$line" "$key")" -le 1 ] \
-      || fail "blocker $bid: duplicate $key"
-  done
-  for key in blocked_scope unblocked_work; do
-    [ "$(field_count "$line" "$key")" = 1 ] \
-      || fail "blocker $bid: requires exactly one $key"
-    [ -n "$(field "$line" "$key")" ] \
-      || fail "blocker $bid: $key must be nonempty"
-  done
-  unblocked="$(field "$line" unblocked_work)"
-  if [ "$unblocked" = none ]; then
-    justification="$(field "$line" justification)"
-    [ "$(field_count "$line" justification)" = 1 ] \
-      && [ -n "$justification" ] && [ "$justification" != none ] \
-      || fail "blocker $bid: unblocked_work none requires justification"
-  fi
-  negative="$(field "$line" negative-capability)"
-  if [ -n "$negative" ] && [ "$negative" != true ] && [ "$negative" != false ]; then
-    fail "blocker $bid: negative-capability must be true or false"
-  fi
-  if [ "$negative" = true ]; then
-    methods="$(field "$line" probe_methods)"
-    [ "$(field_count "$line" probe_methods)" = 1 ] && [ -n "$methods" ] \
-      || fail "blocker $bid: negative capability requires probe_methods"
-    probe_evidence="$(field "$line" probe_evidence)"
-    [ "$(field_count "$line" probe_evidence)" = 1 ] && [ -n "$probe_evidence" ] \
-      || fail "blocker $bid: negative capability requires probe_evidence"
-    ensure_python
-    probe_error=""
-    if ! probe_error="$("${py_cmd[@]}" - "$methods" "$probe_evidence" <<'PY'
-import re
-import sys
-
-methods = [part.strip() for part in sys.argv[1].split(",")]
-if len(methods) < 2 or any(not part for part in methods):
-    raise SystemExit("requires at least two nonempty probe methods")
-normalized_methods = [part.casefold() for part in methods]
-if len(set(normalized_methods)) != len(normalized_methods):
-    raise SystemExit("probe methods must be distinct after case normalization")
-
-entries = [part.strip() for part in sys.argv[2].split(";")]
-if len(entries) != len(methods) or any(not part for part in entries):
-    raise SystemExit("probe evidence must bind exactly one entry to every method")
-classes = []
-evidence_values = []
-for index, entry in enumerate(entries):
-    match = re.fullmatch(r"([^:;=]+)::([a-z0-9][a-z0-9-]*)=>(.+)", entry)
-    if not match:
-        raise SystemExit("probe evidence entries require method::method-class=>evidence")
-    method, method_class, evidence = (part.strip() for part in match.groups())
-    if method.casefold() != normalized_methods[index]:
-        raise SystemExit("probe evidence method does not match probe_methods order")
-    if not evidence or evidence.casefold() == "none":
-        raise SystemExit("probe evidence must be nonempty and checkable")
-    classes.append(method_class.casefold())
-    evidence_values.append(evidence.casefold())
-if len(set(classes)) != len(classes):
-    raise SystemExit("probe method classes must be structurally distinct")
-if len(set(evidence_values)) != len(evidence_values):
-    raise SystemExit("probe evidence values must be distinct")
-PY
-)"; then
-      [ -n "$probe_error" ] || probe_error="probe evidence validation failed"
-      fail "blocker $bid: $probe_error"
-    fi
-    falsification="$(field "$line" falsification_attempted)"
-    [ "$(field_count "$line" falsification_attempted)" = 1 ] \
-      && [ -n "$falsification" ] && [ "$falsification" != none ] \
-      || fail "blocker $bid: negative capability requires falsification_attempted"
-  fi
-  if [ "$(field "$line" terminal)" = blocked-non-verdict ]; then
-    next_action="$(field "$line" next_probe_or_abandon)"
-    [ "$(field_count "$line" next_probe_or_abandon)" = 1 ] \
-      && [ -n "$next_action" ] && [ "$next_action" != none ] \
-      || fail "blocker $bid: blocked-non-verdict requires next_probe_or_abandon"
-  fi
-done < "$file"
 
 # #78 plan-cycle accounting is explicit only when a plan declares it. `none`
 # carries no implicit cap. A numeric overrun needs a recorded OWNER_DECISION.
@@ -1356,15 +1270,7 @@ if [ "${#plan_cycle_records[@]}" -gt 0 ]; then
   ensure_python
   for cycle_file in "${plan_cycle_records[@]}"; do
     [ -f "$cycle_file" ] || fail "plan cycle record not found: $cycle_file"
-    cycle_error=""
-    if ! cycle_error="$("${py_cmd[@]}" - "$cycle_file" <<'PY'
-import pathlib
-import re
-import sys
-
-path = pathlib.Path(sys.argv[1])
-lines = path.read_text(encoding="utf-8").splitlines()
-
+    if ! cycle_error="$(file="$cycle_file" closure_python <<'PY'
 def values(key):
     near = [line for line in lines if re.match(rf"^\s*{re.escape(key)}\s*:", line, re.I)]
     exact = [line.split(":", 1)[1].strip() for line in lines
@@ -1383,11 +1289,8 @@ consumed = int(consumed_text)
 if bound == "none":
     pass
 elif re.fullmatch(r"[0-9]+", bound):
-    if consumed > int(bound):
-        decisions = [line.split(":", 1)[1].strip() for line in lines
-                     if line.startswith("BOUND_OVERRUN:")]
-        if decisions != ["OWNER_DECISION"]:
-            raise SystemExit("declared cycle-bound overrun requires BOUND_OVERRUN: OWNER_DECISION")
+    if consumed > int(bound) and values("BOUND_OVERRUN") != "OWNER_DECISION":
+        raise SystemExit("declared cycle-bound overrun requires BOUND_OVERRUN: OWNER_DECISION")
 else:
     raise SystemExit("CYCLE_BOUND must be none or a nonnegative integer")
 PY
@@ -1398,86 +1301,13 @@ PY
   done
 fi
 
-[ "$rows" -gt 0 ] || fail "no closure claim rows found"
-[ "$coverage_rows" -eq 0 ] || [ "$coverage_rows" -eq "$rows" ] \
-  || fail "closure record mixes coverage-tagged and untagged claim rows"
-
 # #88 external-state schemas are prospective: only the new record prefixes,
 # explicit #88 claim fields, and schema headings enter this validator. Existing
 # claim rows and the source-to-publication rank ladder above retain their behavior.
-schema_required=0
-if grep -Eqi '^[[:space:]]*(external-mutation-record|external-authorization-grant|artifact-identity|collision-receipt|external-evidence):|external-(kind|mutation|mutation-record|authorization-grant):[[:space:]]|^## Suggested Commit Message When No Commit Authorized$' "$file"; then
-  schema_required=1
-fi
-if [ "$schema_required" -eq 1 ]; then
-  ensure_python
-  schema_error=""
-  if ! schema_error="$("${py_cmd[@]}" - "$file" "$(dirname "${BASH_SOURCE[0]}")/check-authorization-binding.sh" <<'PY'
-import ast
-import datetime as dt
-import hashlib
-import json
-import os
-import re
-import shlex
-import subprocess
-import sys
-import tempfile
-import urllib.parse
-
-
+if grep -Eqi '^[[:space:]]*(external-mutation-record|external-authorization-grant|artifact-identity|collision-receipt|external-evidence)[[:space:]]*:|external-(kind|mutation|mutation-record|authorization-grant)[[:space:]]*:|^## Suggested Commit Message When No Commit Authorized$' <<<"$live"; then
+  if ! schema_error="$(closure_python "$(dirname "${BASH_SOURCE[0]}")/check-authorization-binding.sh" <<'PY'
+import ast, datetime as dt, shlex, urllib.parse
 authorization_helper = os.path.abspath(sys.argv[2])
-path = os.path.abspath(sys.argv[1])
-with open(path, "r", encoding="utf-8") as handle:
-    lines = handle.read().splitlines()
-
-
-def die(message):
-    print(message)
-    raise SystemExit(1)
-
-
-def parse_segments(line, prefix, label, expected_fields):
-    parts = line.split("|")
-    identity = parts[0][len(prefix):].strip()
-    if not identity:
-        die(f"{label} has no identity")
-    fields = {}
-    order = []
-    for segment in parts[1:]:
-        if ":" not in segment:
-            die(f"{label} {identity}: malformed field '{segment.strip()}'")
-        raw_key, raw_value = segment.split(":", 1)
-        key = raw_key.strip()
-        value = raw_value.strip()
-        if key in fields:
-            die(f"{label} {identity}: duplicate field '{key}'")
-        fields[key] = value
-        order.append(key)
-    for key in expected_fields:
-        if key not in fields:
-            die(f"{label} {identity}: missing {key}")
-    unexpected = [key for key in order if key not in expected_fields]
-    if unexpected:
-        die(f"{label} {identity}: unexpected field '{unexpected[0]}'")
-    if order != expected_fields:
-        die(f"{label} {identity}: fields must use the canonical one-line order")
-    return identity, fields
-
-
-def loose_fields(line):
-    fields = {}
-    raw_keys = []
-    for segment in line.split("|")[1:]:
-        if ":" not in segment:
-            continue
-        raw_key, raw_value = segment.split(":", 1)
-        key = raw_key.strip()
-        raw_keys.append(key)
-        if key not in fields:
-            fields[key] = raw_value.strip()
-    return fields, raw_keys
-
 
 def token_in(command, token):
     return re.search(r"(?<![A-Za-z0-9_-])" + re.escape(token) + r"(?![A-Za-z0-9_-])", command) is not None
@@ -1503,27 +1333,6 @@ def scalar_text(value):
     if value is None:
         return "null"
     return str(value)
-
-
-class DuplicateKey(ValueError):
-    pass
-
-
-class NonStandardConstant(ValueError):
-    pass
-
-
-def unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise DuplicateKey(key)
-        result[key] = value
-    return result
-
-
-def reject_constant(value):
-    raise NonStandardConstant(value)
 
 
 DIRECT_ACTIONS = {
@@ -2079,21 +1888,6 @@ def check_python_block(code):
 def check_operation_blocks():
     if not mutation_records:
         return
-    blocks = []
-    fence = None
-    language = ""
-    content = []
-    for line in lines:
-        match = re.match(r"^\s*(`{3,}|~{3,})(.*)$", line)
-        if match and fence is None:
-            fence, language, content = match[1], match[2].strip().lower(), []
-        elif match and fence and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
-            blocks.append((language, "\n".join(content)))
-            fence = None
-        elif fence:
-            content.append(line)
-    if fence:
-        blocks.append((language, "\n".join(content)))
     for language, code in blocks:
         if language in {"python", "py", "python3"}:
             check_python_block(code)
@@ -2133,38 +1927,37 @@ def check_operation_blocks():
             index += 1
 
 
-prefix_labels = {
-    "external-mutation-record:": "external-mutation-record",
-    "external-authorization-grant:": "external-authorization-grant",
-    "artifact-identity:": "artifact-identity",
-    "collision-receipt:": "collision-receipt",
-    "external-evidence:": "external-evidence",
-}
+records = {k:[] for k in ("external-mutation-record","external-authorization-grant","artifact-identity","collision-receipt","external-evidence")}
 for line in lines:
-    stripped = line.lstrip()
-    for prefix, label in prefix_labels.items():
-        if stripped.lower().startswith(prefix.lower()) and not line.startswith(prefix):
-            die(f"malformed {label} row (key must be exactly lowercase '{prefix}')")
+    label=line.partition(":")[0].strip().lower()
+    if label in records and ":" in line:
+        if not line.startswith(label+":"):
+            die(f"malformed {label} row (key must be exactly lowercase '{label}:')")
+        records[label].append(line)
 
+def selected(kind, label, keys):
+    for line in records[kind]:
+        yield parse_segments(line,kind+":",label,keys)
 
 claims = {}
-claim_order = []
+external_keys = {"external-kind", "external-mutation", "external-mutation-record", "external-authorization-grant"}
 for line in lines:
     if not line.startswith("claim:"):
         continue
-    claim_id = line.split("|", 1)[0][len("claim:"):].strip()
-    fields, raw_keys = loose_fields(line)
+    first,*parts = line.split("|")
+    claim_id = first[6:].strip()
+    fields = {}
+    for part in parts:
+        key, sep, value = part.strip().partition(":")
+        if not sep:continue
+        key = key.strip()
+        if key.lower() in external_keys:
+            if key not in external_keys:
+                die(f"claim {claim_id}: malformed external field '{key}'")
+            if key in fields:
+                die(f"claim {claim_id}: duplicate field '{key}'")
+        fields.setdefault(key,value.strip())
     claims[claim_id] = fields
-    claim_order.append(claim_id)
-    external_keys = {"external-kind", "external-mutation", "external-mutation-record", "external-authorization-grant"}
-    external_key_variants = [key for key in raw_keys if key.lower() in external_keys]
-    for key in external_key_variants:
-        if key not in external_keys:
-            die(f"claim {claim_id}: malformed external field '{key}'")
-    for key in ("external-kind", "external-mutation", "external-mutation-record", "external-authorization-grant"):
-        if len([raw_key for raw_key in raw_keys if raw_key == key]) > 1:
-            die(f"claim {claim_id}: duplicate field '{key}'")
-
 
 mutation_fields = [
     "runner", "target-kind", "target-id", "mutation-command",
@@ -2181,12 +1974,7 @@ target_kinds = {"issue", "pr", "milestone", "label", "release", "release-asset"}
 
 grant_fields = ["record-file", "record-sha256"]
 authorization_grants = {}
-for line in lines:
-    if not line.startswith("external-authorization-grant:"):
-        continue
-    grant_id, fields = parse_segments(
-        line, "external-authorization-grant:", "external authorization grant", grant_fields
-    )
+for grant_id, fields in selected("external-authorization-grant", "external authorization grant", grant_fields):
     if grant_id in authorization_grants:
         die(f"duplicate external-authorization-grant ID '{grant_id}'")
     record_name = fields["record-file"]
@@ -2217,12 +2005,7 @@ for line in lines:
         die(f"authorization grant {grant_id}: target binding is invalid")
     authorization_grants[grant_id] = grant
 
-for line in lines:
-    if not line.startswith("external-mutation-record:"):
-        continue
-    record_id, fields = parse_segments(
-        line, "external-mutation-record:", "external mutation", mutation_fields
-    )
+for record_id, fields in selected("external-mutation-record", "external mutation", mutation_fields):
     if record_id in mutation_records:
         die(f"duplicate external-mutation-record ID '{record_id}'")
     mutation_records[record_id] = fields
@@ -2336,50 +2119,31 @@ for line in lines:
 
 
 referenced_grants = set()
-for claim_id in claim_order:
-    fields = claims[claim_id]
-    opted_in = any(key in fields for key in ("external-kind", "external-mutation", "external-mutation-record", "external-authorization-grant"))
-    if not opted_in:
+for claim_id, fields in claims.items():
+    if external_keys.isdisjoint(fields):
         continue
-    explicit_mutation = fields.get("external-mutation") == "true"
-    external_kind = fields.get("external-kind")
-    if external_kind not in {"observation", "mutation"}:
+    kind = fields.get("external-kind")
+    if kind not in {"observation", "mutation"}:
         die(f"claim {claim_id}: verified external surface requires external-kind observation or mutation")
-    if explicit_mutation and external_kind != "mutation":
-        die(f"claim {claim_id}: external-mutation true requires external-kind mutation")
-    if external_kind == "mutation":
-        record_id = fields.get("external-mutation-record", "")
-        if not record_id:
-            die(f"claim {claim_id}: external mutation requires external-mutation-record")
-        if record_id not in mutation_records:
-            die(f"claim {claim_id}: external-mutation-record '{record_id}' does not resolve exactly once")
-        grant_id = fields.get("external-authorization-grant", "")
-        if not grant_id:
-            die(f"claim {claim_id}: external mutation requires external-authorization-grant")
-        if grant_id not in authorization_grants:
-            die(f"claim {claim_id}: external-authorization-grant '{grant_id}' does not resolve exactly once")
-        referenced_grants.add(grant_id)
-        grant = authorization_grants[grant_id]
-        action, target_kind, target_id = mutation_effects[record_id]
-        if grant["action"] != action:
-            die(
-                f"authorization grant {grant_id}: action '{grant['action']}' "
-                f"does not bind mutation action '{action}'"
-            )
-        if grant["target_kind"] != target_kind:
-            die(
-                f"authorization grant {grant_id}: target_kind '{grant['target_kind']}' "
-                f"does not bind mutation target kind '{target_kind}'"
-            )
-        if grant["target_id"] != target_id:
-            die(
-                f"authorization grant {grant_id}: target_id '{grant['target_id']}' "
-                f"does not bind mutation target '{target_id}'"
-            )
+    if kind=="observation":
+        if fields.get("external-mutation")=="true":
+            die(f"claim {claim_id}: external-mutation true requires external-kind mutation")
+        continue
+    for key, candidates in (("external-mutation-record",mutation_records),("external-authorization-grant",authorization_grants)):
+        if not fields.get(key):
+            die(f"claim {claim_id}: external mutation requires {key}")
+        if fields[key] not in candidates:
+            die(f"claim {claim_id}: {key} '{fields[key]}' does not resolve exactly once")
+    grant_id = fields["external-authorization-grant"]
+    referenced_grants.add(grant_id)
+    grant = authorization_grants[grant_id]
+    action,kind,target = mutation_effects[fields["external-mutation-record"]]
+    for key,label,value in (("action","action",action),("target_kind","target kind",kind),("target_id","target",target)):
+        if grant[key]!=value:
+            die(f"authorization grant {grant_id}: {key} '{grant[key]}' does not bind mutation {label} '{value}'")
 
 # Join only after the original structural/integrity/authority diagnostics.
-for claim_id in claim_order:
-    claim = claims[claim_id]
+for claim_id, claim in claims.items():
     if claim.get("external-kind") != "mutation":
         continue
     record_id = claim["external-mutation-record"]
@@ -2408,10 +2172,7 @@ if unused_grants:
 
 artifact_fields = ["sha256"]
 artifacts = {}
-for line in lines:
-    if not line.startswith("artifact-identity:"):
-        continue
-    name, fields = parse_segments(line, "artifact-identity:", "artifact identity", artifact_fields)
+for name, fields in selected("artifact-identity", "artifact identity", artifact_fields):
     digest = fields["sha256"]
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         die(f"artifact identity '{name}': sha256 must be 64 lowercase hex")
@@ -2420,10 +2181,7 @@ for line in lines:
 
 receipt_fields = ["hashes", "reason"]
 receipts = {}
-for line in lines:
-    if not line.startswith("collision-receipt:"):
-        continue
-    name, fields = parse_segments(line, "collision-receipt:", "collision receipt", receipt_fields)
+for name, fields in selected("collision-receipt", "collision receipt", receipt_fields):
     if name in receipts:
         die(f"duplicate collision-receipt for '{name}'")
     hashes = fields["hashes"].split(",") if fields["hashes"] else []
@@ -2452,12 +2210,7 @@ external_evidence_fields = [
     "closure-bytes", "closure-mtime",
 ]
 evidence_ids = set()
-for line in lines:
-    if not line.startswith("external-evidence:"):
-        continue
-    evidence_id, fields = parse_segments(
-        line, "external-evidence:", "external evidence", external_evidence_fields
-    )
+for evidence_id, fields in selected("external-evidence", "external evidence", external_evidence_fields):
     if evidence_id in evidence_ids:
         die(f"duplicate external-evidence ID '{evidence_id}'")
     evidence_ids.add(evidence_id)
@@ -2478,7 +2231,7 @@ for line in lines:
     if closure_mtime != "none" and not valid_timestamp(closure_mtime):
         die(f"external evidence {evidence_id}: invalid closure-mtime '{closure_mtime}'")
     if fields["use"] == "terminal":
-        if fields["liveness"] == "snapshot" and fields["still-producing"] == "true":
+        if fields["still-producing"] == "true":
             die(f"external evidence {evidence_id}: still-producing snapshot cannot support terminal use")
         if closure_bytes == "none" or closure_mtime == "none":
             die(f"external evidence {evidence_id}: terminal use requires closure bytes and mtime")
@@ -2486,12 +2239,11 @@ for line in lines:
             die(f"external evidence {evidence_id}: closure re-stat does not match original bytes and mtime")
 
 
-heading = "## Suggested Commit Message When No Commit Authorized"
-heading_indexes = [index for index, line in enumerate(lines) if line == heading]
-if len(heading_indexes) > 1:
+if len(headings) > 1:
     die("proposed commit message: duplicate canonical headings")
-if heading_indexes:
-    index = heading_indexes[0] + 1
+if headings:
+    lines = original
+    index = headings[0] + 1
     while index < len(lines) and not lines[index].strip():
         index += 1
     if index >= len(lines) or not re.fullmatch(r"```[A-Za-z0-9_-]*", lines[index]):
@@ -2540,22 +2292,223 @@ fi
 # Known mutation residue constrains this same closure owner. This read-only
 # join does not establish durable completion or perform a recovery effect.
 mutation_run="${steer_dir:-$(dirname "$file")}"
-if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || grep -Eqi '^[[:space:]]*mutation-return\b' "$file"; then
+# Both closure routes select the same live residual table. Each caller
+# retains its own physical read, identity checks and final observation.
+residual_python() {
+  { record_syntax; cat <<'PY'
+import datetime as dt
+import hashlib,json,math,os,re,stat,subprocess,sys,tempfile
+from pathlib import Path
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            refuse("duplicate JSON key: " + key)
+        result[key] = value
+    return result
+
+
+def decode(raw):
+    def finite(value):
+        number = float(value)
+        if not math.isfinite(number):
+            refuse("nonfinite JSON number")
+        return number
+    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
+                      parse_float=finite,
+                      parse_constant=lambda value: refuse("nonfinite JSON"))
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def signature(info):
+    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+
+
+def no_alias(path):
+    for node in (path, *path.parents):
+        info = node.lstat()
+        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
+            refuse("aliased receiving input: " + str(path))
+
+
+def read(path, optional=False):
+    path = Path(os.path.abspath(path))
+    if optional and not os.path.lexists(path):
+        if path in snapshots and snapshots[path] is not None:
+            refuse("receiving input disappeared")
+        snapshots[path] = None
+        return None
+    no_alias(path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+        refuse("nonregular receiving input: " + str(path))
+    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
+    with os.fdopen(fd, "rb") as handle:
+        opened = os.fstat(handle.fileno())
+        if not stat.S_ISREG(opened.st_mode):
+            refuse("nonregular opened receiving input")
+        raw = handle.read()
+        after = os.fstat(handle.fileno())
+    if not signature(before) == signature(opened) == signature(after) == signature(path.lstat()):
+        refuse("receiving input changed during read")
+    value = (raw, signature(after))
+    if path in snapshots and snapshots[path] != value:
+        refuse("receiving input changed during receiving")
+    snapshots[path] = value
+    return raw
+
+
+def relative(name):
+    if not isinstance(name, str) or not name or "\\" in name or any(c in name for c in "\x00\r\n") or Path(name).is_absolute() or any(x in {"", ".", ".."} for x in name.split("/")):
+        refuse("receiving dependency requires a literal run-relative path")
+    return root / name
+
+
+def exact_file(name, expected):
+    if not isinstance(expected,str) or not re.fullmatch(r"[0-9a-f]{64}",expected):
+        refuse("receiving input requires an exact SHA-256")
+    raw=read(relative(name))
+    if digest(raw)!=expected or not raw.strip():
+        refuse("receiving dependency digest differs or evidence is empty")
+    return raw
+
+
+def run(command):
+    if os.name == "nt" and str(command[0]) == "bash":
+        command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"),
+                   *(str(value).replace("\\", "/") for value in command[1:])]
+    result = subprocess.run(list(map(str, command)), text=True, capture_output=True, timeout=10)
+    if result.returncode:
+        refuse("receiving owner refused: " + result.stdout.strip() + " " + result.stderr.strip())
+    return result.stdout
+
+
+def bind_assignment(helper,name,values):
+    if any(any(c in value for c in "\r\n\x00") for value in values.values()):
+        refuse("multiline assignment outside supported profile")
+    with tempfile.TemporaryDirectory(prefix="assignment-") as directory:
+        invocation=Path(directory)/"invocation.txt"
+        invocation.write_text("".join(f"param.{k}: {v}\n" for k,v in values.items()),encoding="utf-8")
+        # Project only live parameters from the re-observed, hash-bound grant.
+        grant=Path(directory)/"grant.txt"
+        grant.write_bytes(("\n".join(live_lines(read(relative(name)).decode()))+"\n").encode())
+        run(["bash",helper,"--auth",grant,"--invocation",invocation])
+
+
+def authority_fields(raw,action):
+    keys={"source","issued_at","grant_quote","scope","action"}
+    data={}
+    for line in live_lines(raw.decode()):
+        key,sep,value=line.partition(":")
+        key=key.casefold()
+        if key in keys:
+            if not sep or key in data or not value.strip():
+                refuse("ambiguous authority metadata")
+            data[key]=value.strip()
+    if data.keys()!=keys or data["action"]!=action:
+        refuse("missing authority metadata or wrong action")
+    date=data["issued_at"]
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",date):
+        refuse("invalid authority date")
+    try:dt.date.fromisoformat(date)
+    except ValueError:refuse("invalid authority date")
+    return data
+
+
+def declarations_for(text,kind):
+    return (line for line in live_lines(text) if re.match(r"(?i)^\s*"+kind+r"\b",line))
+
+
+def bindings(text,kind,keys):
+    seen=set()
+    rows=[]
+    for line in declarations_for(text,kind):
+        if not line.startswith(kind+":"):
+            refuse(kind+" must use its exact unindented key")
+        fields={}
+        for part in line.split("|"):
+            key,sep,value=part.strip().partition(":")
+            if not sep or key in fields or not value.strip():
+                refuse("malformed or duplicate "+kind+" field")
+            fields[key]=value.strip()
+        if fields.keys()!=keys or not re.fullmatch(r"[A-Za-z0-9._-]+",fields[kind]):
+            refuse(kind+" requires the exact binding fields")
+        if fields[kind] in seen:
+            refuse("duplicate "+kind+" identity")
+        seen.add(fields[kind])
+        rows.append(fields)
+    return rows
+
+
+def residual_table(raw, fail):
+    active=False
+    sections=0
+    header=["Residual","Consequential","Disposition","Owner / policy ref","Evidence"]
+    found=False
+    rows=[]
+    for line in live_lines(raw.decode()):
+        if re.match(r"^[ \t]*##[ \t]", line):
+            active=line.strip()[2:].strip().casefold()=="occurrence resolution and residuals"
+            sections+=active
+        elif active and line.lstrip().startswith("|"):
+            cells=[v.strip() for v in line.strip().strip("|").split("|")]
+            if cells==header:
+                if found:fail("duplicate selected STATE residual table")
+                found=True
+            elif found and not all(re.fullmatch(r":?-+:?",v) for v in cells):
+                if len(cells)!=len(header):fail("ambiguous selected STATE residual row")
+                rows.append(dict(zip(header,cells)))
+    if sections!=1:fail("expected one selected STATE residual section")
+    return rows
+PY
+    cat
+  } | "${py_cmd[@]}" - "$@"
+}
+
+# Select obligations from the same live declarations as their receivers.
+# Preserve the shell-only path for ordinary claims. This necessary
+# condition admits candidate key starts, including splitlines boundaries,
+# Unicode space and the non-ASCII i/s variants of case-insensitive keys.
+# Only declarations_for selects obligations or interprets live records.
+obligations=
+possible="$(LC_ALL=C awk '
+  {
+    n=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+    for(i=1;i<=n;i++){
+      key=tolower(parts[i])
+      sub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)*/,"",key)
+      gsub(/\304[\260\261]/,"i",key)
+      gsub(/\305\277/,"s",key)
+      if(key~/^(mutation-return|deferral-resolution|resolved-history)([^a-z0-9_]|$)/) found=1
+    }
+  }
+  END {print (found ? "yes" : "no")}
+' < "$file")" || fail "closure input read failed"
+if [ "$possible" = yes ]; then
+  ensure_python
+  obligations="$(residual_python "$file" <<'PYSELECT'
+try:
+    text = Path(sys.argv[1]).read_bytes().decode("utf-8")
+except (OSError,UnicodeError):
+    raise SystemExit(1)
+print("SELECTED", *(kind for kind in ("mutation-return","deferral-resolution","resolved-history")
+                    if any(declarations_for(text,kind))))
+PYSELECT
+)" || fail "closure input read failed"
+  case "$obligations" in SELECTED|"SELECTED "*) ;; *) fail "closure input read failed" ;; esac
+else
+  [ "$possible" = no ] || fail "closure input read failed"
+fi
+
+if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || [[ $obligations == *mutation-return* ]]; then
   ensure_python
   mutation_owner="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  if ! mutation_receiving="$("${py_cmd[@]}" - "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
-import datetime as dt
-import hashlib
-import json
-import math
-import os
-from pathlib import Path, PurePosixPath
-import re
-import stat
-import subprocess
-import sys
-import tempfile
-
+  if ! mutation_receiving="$(residual_python "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
+from pathlib import PurePosixPath
 root, closure, selected_state, owner = (Path(os.path.abspath(p)) if p else None for p in sys.argv[1:])
 snapshots = {}
 directories = {}
@@ -2576,48 +2529,6 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False).encode("utf-8")
 
 
-def digest(raw):
-    return hashlib.sha256(raw).hexdigest()
-
-
-def signature(info):
-    return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
-
-
-def no_alias(path):
-    for node in (path, *path.parents):
-        info = node.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-            refuse("aliased mutation receiving input: " + str(path))
-
-
-def read(path, optional=False):
-    path = Path(os.path.abspath(path))
-    if optional and not os.path.lexists(path):
-        if path in snapshots and snapshots[path] is not None:
-            refuse("mutation receiving input disappeared")
-        snapshots[path] = None
-        return None
-    no_alias(path)
-    before = path.lstat()
-    if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
-        refuse("nonregular mutation receiving input: " + str(path))
-    fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-    with os.fdopen(fd, "rb") as handle:
-        opened = os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            refuse("nonregular opened mutation input")
-        raw = handle.read()
-        after = os.fstat(handle.fileno())
-    if not signature(before) == signature(opened) == signature(after) == signature(path.lstat()):
-        refuse("mutation input changed during read")
-    value = (raw, signature(after))
-    if path in snapshots and snapshots[path] != value:
-        refuse("mutation input changed during receiving")
-    snapshots[path] = value
-    return raw
-
-
 def children(path, optional=False):
     if optional and not os.path.lexists(path):
         value = None
@@ -2631,19 +2542,6 @@ def children(path, optional=False):
         refuse("mutation namespace changed during receiving")
     directories[path] = value
     return [] if value is None else [path / name for name in value[1]]
-
-
-def relative(name):
-    if not isinstance(name, str) or not name or "\\" in name or any(c in name for c in "\x00\r\n") or Path(name).is_absolute() or any(x in {"", ".", ".."} for x in name.split("/")):
-        refuse("mutation dependency requires a literal run-relative path")
-    return root / name
-
-
-def exact_file(name, expected):
-    raw = read(relative(name))
-    if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected) or digest(raw) != expected or not raw.strip():
-        refuse("mutation dependency digest differs or evidence is empty")
-    return raw
 
 
 def transaction_custody(tx):
@@ -2667,36 +2565,6 @@ def transaction_custody(tx):
                 identities[name] = {"kind": "regular", "device": info.st_dev, "inode": info.st_ino,
                     "link_count": info.st_nlink, "byte_length": len(raw), "sha256": digest(raw)}
     return digest(canonical(identities))
-
-
-def unique(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            refuse("duplicate mutation JSON key: " + key)
-        result[key] = value
-    return result
-
-
-def decode(raw):
-    def finite(value):
-        number = float(value)
-        if not math.isfinite(number):
-            refuse("nonfinite mutation JSON number")
-        return number
-    return json.loads(raw.decode("utf-8"), object_pairs_hook=unique,
-                      parse_float=finite,
-                      parse_constant=lambda value: refuse("nonfinite mutation JSON"))
-
-
-def run(command):
-    if os.name == "nt" and str(command[0]) == "bash":
-        command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"),
-                   *(str(value).replace("\\", "/") for value in command[1:])]
-    result = subprocess.run(list(map(str, command)), text=True, capture_output=True, timeout=10)
-    if result.returncode:
-        refuse("mutation receiving owner refused: " + result.stdout.strip() + " " + result.stderr.strip())
-    return result.stdout
 
 
 result_keys = set("schema transaction_id claim_id phase step authority_binding_sha256 coordination_scope operation status reason_code source_path destination_path pre_identities candidate_identities post_identities planned_effect_set planned_effect_set_sha256 actual_effect_set residue".split())
@@ -2969,30 +2837,20 @@ def result_binding(record):
     omitted_unsafe_destination = record["operation"] == "move" and actual_post == [record["source_path"]] and no_effect_refusal and (record["transaction_id"] is None or replay_refusal)
     if actual_post != expected_post and not omitted_unsafe_destination:
         refuse("mutation post-target population differs")
+    if record["status"]=="NO_CHANGE":
+        identities=[row["identity"] for key in ("pre_identities","candidate_identities","post_identities") for row in record[key]]
+        if (record["transaction_id"] is not None or record["operation"]!="replace"
+                or record["reason_code"]!="NONE" or len(identities)!=3
+                or any(item["kind"]!="regular" for item in identities)
+                or len({(item["sha256"],item["byte_length"]) for item in identities})!=1):
+            refuse("inconsistent NO_CHANGE")
     return projection
 
 
 def state_residual(transaction):
     if selected_state is None:
         refuse("mutation disposition requires the already selected STATE")
-    text = read(selected_state).decode("utf-8")
-    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
-    if len(sections) != 1:
-        refuse("expected one selected STATE residual section")
-    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
-    found, rows = False, []
-    for line in sections[0].splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [v.strip() for v in line.strip().strip("|").split("|")]
-        if cells == header:
-            if found:
-                refuse("duplicate selected STATE residual table")
-            found = True
-        elif found and not all(re.fullmatch(r":?-+:?", v) for v in cells):
-            if len(cells) != len(header):
-                refuse("ambiguous selected STATE residual row")
-            rows.append(dict(zip(header, cells)))
+    rows=residual_table(read(selected_state),refuse)
     matches = [row for row in rows if row["Residual"] == transaction]
     if len(matches) != 1:
         refuse("mutation disposition requires one exact selected STATE residual")
@@ -3002,21 +2860,7 @@ def state_residual(transaction):
 try:
     population = children(root / "mutation-transactions", optional=True)
     closure_text = read(closure).decode("utf-8")
-    declarations = []
-    names = set()
-    for line in closure_text.splitlines():
-        if not re.match(r"(?i)^\s*mutation-return\b", line):
-            continue
-        fields = {}
-        for part in line.split("|"):
-            key, separator, value = part.strip().partition(":")
-            if not separator or key in fields or not value.strip():
-                refuse("malformed mutation-return declaration")
-            fields[key] = value.strip()
-        if not line.startswith("mutation-return:") or set(fields) != {"mutation-return", "evidence-file", "evidence-sha256", "exit"} or not re.fullmatch(r"[A-Za-z0-9._-]+", fields["mutation-return"]) or fields["mutation-return"] in names:
-            refuse("ambiguous mutation-return declaration")
-        names.add(fields["mutation-return"])
-        declarations.append(fields)
+    declarations=bindings(closure_text,"mutation-return",{"mutation-return","evidence-file","evidence-sha256","exit"})
     if not population and not declarations:
         raise SystemExit(0)
     repo = Path(run(["git", "-C", root, "rev-parse", "--show-toplevel"]).strip())
@@ -3125,27 +2969,14 @@ try:
         evidence = exact_file(disposition["evidence_file"], disposition["evidence_sha256"])
         proof_evidence.add(relative(disposition["evidence_file"]))
         grant = exact_file(disposition["authority_file"], disposition["authority_sha256"])
-        metadata = {}
-        for line in grant.decode("utf-8").splitlines():
-            key, separator, value = line.partition(":")
-            key = key.casefold()
-            if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
-                if not separator or key in metadata or not value.strip():
-                    refuse("mutation resolving source metadata is ambiguous")
-                metadata[key] = value.strip()
-        if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"} or metadata["action"] != "dispose-mutation-residue" or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
-            refuse("mutation resolving source metadata is incomplete")
-        dt.date.fromisoformat(metadata["issued_at"])
+        metadata=authority_fields(grant,"dispose-mutation-residue")
         residual = state_residual(transaction)
         if residual["Disposition"] != disposition["disposition"] or residual["Evidence"] != disposition["evidence_file"] or residual["Owner / policy ref"] != metadata["source"] or residual["Consequential"] not in {"yes", "no"}:
             refuse("mutation disposition differs from selected STATE owner/evidence")
         values = {"claim_id": claim["claim_id"], "transaction_id": transaction, "subject_sha256": digest(canonical(subject)),
             "disposition": disposition["disposition"], "unblock_sha256": digest(disposition["unblock"].encode("utf-8")),
             "evidence_sha256": digest(evidence)}
-        with tempfile.TemporaryDirectory(prefix="mutation-disposition-") as temporary:
-            invocation = Path(temporary) / "invocation.txt"
-            invocation.write_text("".join("param." + key + ": " + value + "\n" for key, value in values.items()), encoding="utf-8")
-            run(["bash", owner / "check-authorization-binding.sh", "--auth", relative(disposition["authority_file"]), "--invocation", invocation])
+        bind_assignment(owner/"check-authorization-binding.sh",disposition["authority_file"],values)
         # Actual entitlement and unblock meaning require independent receiving.
         # This record join never performs recovery or establishes an effect.
     if returns:
@@ -3173,7 +3004,7 @@ fi
 # #78 retains every decision and receives only an explicit, entitled resolving
 # append through the existing STATE residual and authorization owners.
 deferrals_file="$(dirname "$file")/deferrals.jsonl"
-if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidence[@]}" -gt 0 ] || grep -Eqi '^[[:space:]]*(deferral-resolution|resolved-history)\b' "$file"; then
+if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidence[@]}" -gt 0 ] || [[ $obligations == *deferral-resolution* || $obligations == *resolved-history* ]]; then
   if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ]; then
     [ -f "$deferrals_file" ] && [ ! -L "$deferrals_file" ] \
       || fail "deferrals ledger must be a regular non-symlink file: $deferrals_file"
@@ -3184,18 +3015,7 @@ if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidenc
   ensure_python
   deferral_error=""
   authority_helper="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-authorization-binding.sh"
-  if ! deferral_error="$("${py_cmd[@]}" - "$deferrals_file" "$file" "$selected_state" "$authority_helper" "${closure_evidence[@]}" <<'PY'
-import datetime as dt
-import hashlib
-import json
-import os
-from pathlib import Path
-import re
-import stat
-import subprocess
-import sys
-import tempfile
-
+  if ! deferral_error="$(residual_python "$deferrals_file" "$file" "$selected_state" "$authority_helper" "${closure_evidence[@]}" <<'PY'
 path, closure, selected_state, authority_helper, *evidence_paths = sys.argv[1:]
 root = Path(os.path.abspath(closure)).parent
 keys = ["ts", "phase", "what", "why", "owner", "unblock", "disposition"]
@@ -3210,54 +3030,9 @@ def die(message):
     raise SystemExit(1)
 
 
-def read_file(filename):
-    filename = Path(os.path.abspath(filename))
-    for part in (filename, *filename.parents):
-        info = part.lstat()
-        if stat.S_ISLNK(info.st_mode) or getattr(info, "st_file_attributes", 0) & 0x400:
-            die("aliased deferral input: " + str(filename))
-    info = filename.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-        die("nonregular deferral input: " + str(filename))
-    signature = lambda item: (item.st_dev, item.st_ino, item.st_size, item.st_mtime_ns, item.st_ctime_ns)
-    fd = os.open(filename, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
-    with os.fdopen(fd, "rb") as handle:
-        opened = os.fstat(handle.fileno())
-        if not stat.S_ISREG(opened.st_mode):
-            die("nonregular opened deferral input")
-        raw = handle.read()
-        after = os.fstat(handle.fileno())
-    if not signature(info) == signature(opened) == signature(after) == signature(filename.lstat()):
-        die("deferral input changed during read")
-    value = (raw, signature(after))
-    if filename in snapshots and snapshots[filename] != value:
-        die("deferral input changed during receiving")
-    snapshots[filename] = value
-    return raw
-
-
-def contained(name):
-    if not name or "\\" in name or "\x00" in name or Path(name).is_absolute() or any(p in {"", ".", ".."} for p in name.split("/")):
-        die("deferral dependency must be a literal run-relative path")
-    return root / name
-
-
-def bound_file(name, digest):
-    if not re.fullmatch(r"[0-9a-f]{64}", digest):
-        die("deferral input requires an exact SHA-256")
-    raw = read_file(contained(name))
-    if hashlib.sha256(raw).hexdigest() != digest or not raw.strip():
-        die("deferral input digest differs or evidence is empty: " + name)
-    return raw
-
-
-def unique_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            die(f"duplicate key '{key}'")
-        result[key] = value
-    return result
+# Every observation is fresh. Reuse the mutation reader's stronger
+# signature, with the error disposition and snapshots of this consumer.
+refuse=die
 
 
 records = {}
@@ -3266,8 +3041,7 @@ for number, raw in enumerate(ledger.split(b"\n"), 1):
     if not raw.strip():
         continue
     try:
-        row = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_object,
-                         parse_constant=lambda value: die(f"non-standard constant '{value}'"))
+        row = decode(raw)
     except (UnicodeError, json.JSONDecodeError) as error:
         die(f"row {number}: invalid UTF-8 JSON: {error}")
     if not isinstance(row, dict) or list(row) != keys:
@@ -3290,63 +3064,21 @@ for number, raw in enumerate(ledger.split(b"\n"), 1):
         die(f"row {number}: transferred disposition must name a receiving owner")
     # Physical line number plus exact payload bytes, removing only the LF.
     # A later LF appended to an unterminated final row changes no old payload.
-    records[number] = (row, hashlib.sha256(raw).hexdigest())
+    records[number] = (row, digest(raw))
 
-declarations = []
-names = set()
 wanted = {"deferral-resolution", "decision-line", "decision-sha256", "resolution-line",
           "resolution-sha256", "authority-file", "authority-sha256", "evidence-file", "evidence-sha256"}
 closure_text = Path(closure).read_bytes().decode("utf-8")
-for line in closure_text.splitlines():
-    if not re.match(r"(?i)^\s*deferral-resolution\b", line):
-        continue
-    if not line.startswith("deferral-resolution:"):
-        die("deferral-resolution must use its exact unindented key")
-    fields = {}
-    for part in line.split("|"):
-        key, separator, value = part.strip().partition(":")
-        if not separator or key in fields or not value.strip():
-            die("malformed or duplicate deferral-resolution field")
-        fields[key] = value.strip()
-    if set(fields) != wanted or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("deferral-resolution", "")):
-        die("deferral-resolution requires the exact binding fields")
-    if fields["deferral-resolution"] in names:
-        die("duplicate deferral-resolution identity")
-    names.add(fields["deferral-resolution"])
-    declarations.append(fields)
+declarations=bindings(closure_text,"deferral-resolution",wanted)
 
 def selected_residuals():
     if not selected_state:
         die("resolution requires the already selected --state-file")
-    text = read_file(selected_state).decode("utf-8")
-    sections = re.findall(r"(?ms)^## Occurrence resolution and residuals\s*\n(.*?)(?=^## |\Z)", text)
-    if len(sections) != 1:
-        die("deferral resolution requires one selected STATE residual section")
-    header = ["Residual", "Consequential", "Disposition", "Owner / policy ref", "Evidence"]
-    residuals = []
-    in_table = False
-    table_count = 0
-    for line in sections[0].splitlines():
-        if not line.startswith("|"):
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if cells == header:
-            table_count += 1
-            if table_count > 1:
-                die("duplicate STATE residual table")
-            in_table = True
-            continue
-        if in_table and all(re.fullmatch(r":?-+:?", cell) for cell in cells):
-            continue
-        if in_table:
-            if len(cells) != len(header):
-                die("ambiguous selected STATE residual row")
-            residuals.append(dict(zip(header, cells)))
-    return residuals
+    return residual_table(read(selected_state),die)
 
 residuals = selected_residuals() if declarations else []
 if declarations:
-    if read_file(path) != ledger or read_file(closure).decode("utf-8") != closure_text:
+    if read(path) != ledger or read(closure).decode("utf-8") != closure_text:
         die("deferral input changed before resolution receiving")
 
 resolved, used = set(), set()
@@ -3373,26 +3105,11 @@ for fields in declarations:
     residual = matches[0]
     if residual["Consequential"] not in {"yes", "no"} or residual["Evidence"] != fields["evidence-file"]:
         die("deferral resolution evidence differs from selected STATE")
-    evidence = bound_file(fields["evidence-file"], fields["evidence-sha256"])
-    deciding_evidence.add(contained(fields["evidence-file"]))
-    authority = bound_file(fields["authority-file"], fields["authority-sha256"])
-    metadata = {}
-    for line in authority.decode("utf-8").splitlines():
-        key, separator, value = line.partition(":")
-        key = key.casefold()
-        if key in {"source", "issued_at", "grant_quote", "scope", "action"}:
-            if not separator or key in metadata or not value.strip():
-                die("deferral authority has absent or duplicate source metadata")
-            metadata[key] = value.strip()
-    if set(metadata) != {"source", "issued_at", "grant_quote", "scope", "action"}:
-        die("deferral authority requires source/date/quote/scope/action")
-    try:
-        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", metadata["issued_at"]):
-            raise ValueError
-        dt.date.fromisoformat(metadata["issued_at"])
-    except ValueError:
-        die("deferral authority date is invalid")
-    if metadata["source"] != residual["Owner / policy ref"] or metadata["action"] != "dispose-deferral":
+    evidence = exact_file(fields["evidence-file"], fields["evidence-sha256"])
+    deciding_evidence.add(relative(fields["evidence-file"]))
+    authority = exact_file(fields["authority-file"], fields["authority-sha256"])
+    metadata=authority_fields(authority,"dispose-deferral")
+    if metadata["source"] != residual["Owner / policy ref"]:
         die("deferral authority differs from selected STATE owner/policy")
     # This receives the existing owner's assignment; it does not mint authority.
     # Actual actor/policy applicability and the evidence's meaning need receiving.
@@ -3401,65 +3118,35 @@ for fields in declarations:
         "decision_sha256": old_hash, "resolution_line": str(new_number),
         "resolution_sha256": new_hash, "disposition": new["disposition"],
         "owner": new["owner"], "unblock": new["unblock"],
-        "evidence_sha256": hashlib.sha256(evidence).hexdigest(),
+        "evidence_sha256": digest(evidence),
     }
-    if any(any(char in value for char in "\r\n\x00") for value in values.values()):
-        die("multiline deferral binding is outside the supported profile")
-    with tempfile.TemporaryDirectory(prefix="deferral-binding-") as directory:
-        invocation = Path(directory) / "invocation.txt"
-        invocation.write_text("".join(f"param.{key}: {value}\n" for key, value in values.items()), encoding="utf-8")
-        command = ["bash", authority_helper, "--auth", str(contained(fields["authority-file"])), "--invocation", str(invocation)]
-        if os.name == "nt":
-            # Same explicit Git Bash owner as the terminal composer.
-            command = [str(Path(r"C:\Program Files\Git") / "bin/bash.exe"), *(value.replace("\\", "/") for value in command[1:])]
-        result = subprocess.run(command, capture_output=True, timeout=10)
-        if result.returncode:
-            die("deferral resolving authority does not bind the actual assignment: " +
-                result.stderr.decode("utf-8", errors="replace").strip())
+    bind_assignment(authority_helper,fields["authority-file"],values)
     resolved.add(old_number)
     used.add(new_number)
 
-for number, (row, digest) in records.items():
+for number, (row, _) in records.items():
     if row["disposition"] in held and number not in resolved:
         die(f"row {number}: nonterminal disposition '{row['disposition']}' blocks closure")
 
 # Only an exact declared historical quotation is exempt. Every other byte in
 # every supplied evidence file retains the ordinary current-pending predicate.
-histories = []
-history_names = set()
 history_keys = {"resolved-history", "evidence-file", "evidence-sha256", "first-line",
                 "last-line", "resolution-file", "resolution-sha256", "residual"}
-for line in closure_text.splitlines():
-    if not re.match(r"(?i)^\s*resolved-history\b", line):
-        continue
-    if not line.startswith("resolved-history:"):
-        die("resolved-history must use its exact unindented key")
-    fields = {}
-    for part in line.split("|"):
-        key, separator, value = part.strip().partition(":")
-        if not separator or key in fields or not value.strip():
-            die("malformed or duplicate resolved-history field")
-        fields[key] = value.strip()
-    if set(fields) != history_keys or not re.fullmatch(r"[A-Za-z0-9._-]+", fields.get("resolved-history", "")):
-        die("resolved-history requires the exact binding fields")
-    if fields["resolved-history"] in history_names:
-        die("duplicate resolved-history identity")
-    history_names.add(fields["resolved-history"])
-    histories.append(fields)
+histories=bindings(closure_text,"resolved-history",history_keys)
 
-deciding_evidence.update(contained(fields["resolution-file"]) for fields in histories)
+deciding_evidence.update(relative(fields["resolution-file"]) for fields in histories)
 declared = {Path(os.path.abspath(name)) for name in evidence_paths} | deciding_evidence
 omitted = {}
-if histories and read_file(closure).decode("utf-8") != closure_text:
+if histories and read(closure).decode("utf-8") != closure_text:
     die("closure input changed before history receiving")
 for fields in histories:
-    evidence_path = contained(fields["evidence-file"])
+    evidence_path = relative(fields["evidence-file"])
     if evidence_path not in declared:
         die("resolved-history evidence is not explicitly declared")
     if fields["evidence-file"] == fields["resolution-file"]:
         die("resolved-history requires separate resolution evidence")
-    raw = bound_file(fields["evidence-file"], fields["evidence-sha256"])
-    bound_file(fields["resolution-file"], fields["resolution-sha256"])
+    raw = exact_file(fields["evidence-file"], fields["evidence-sha256"])
+    exact_file(fields["resolution-file"], fields["resolution-sha256"])
     lines = raw.split(b"\n")
     if lines[-1] == b"":
         lines.pop()
@@ -3486,23 +3173,45 @@ pending = re.compile(rb"(^|[|:\s])(Pending\.|remains pending|IN PROGRESS|TBD)([|
 for evidence_path in sorted(declared):
     # Existing ordinary declarations need no hash-bound history profile.
     # The composer independently protects its complete run-root read set.
-    raw = read_file(evidence_path) if evidence_path in omitted or evidence_path in deciding_evidence else evidence_path.read_bytes()
+    raw = read(evidence_path) if evidence_path in omitted or evidence_path in deciding_evidence else evidence_path.read_bytes()
     current = b"\n".join(line for number, line in enumerate(raw.split(b"\n"), 1)
                          if number not in omitted.get(evidence_path, ()))
     if pending.search(current):
         die("closure evidence retains a pending or in-progress marker: " + str(evidence_path))
 for filename in list(snapshots):
-    read_file(filename)
+    read(filename)
 PY
 )"; then
     [ -n "$deferral_error" ] || deferral_error="deferrals ledger validation failed without a diagnostic"
     fail "deferrals.jsonl: $deferral_error"
   fi
 fi
-if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" "$file"; then
+# Preserve operation blocks and unclosed input. Only a complete block
+# explicitly labelled example is illustrative for process selection.
+kill_input="$(awk '
+  {
+    s=$0; gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
+    if (f!="") {
+      if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
+        if (!example) print
+        f=""; pending=""
+      } else if (example) pending=pending $0 "\n"
+      else print
+      next
+    }
+    if (match(s,/^(````*|~~~~*)/)) {
+      f=substr(s,1,RLENGTH)
+      example=tolower(substr(s,RLENGTH+1))~/^[ \t]*example$/
+      if (example) {pending=$0 "\n";next}
+    }
+    print
+  }
+  END {printf "%s",pending}
+' < "$file")" || fail "cannot read process selection"
+if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" <<<"$kill_input"; then
   fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity"
 fi
-if grep -E 'Get-Process([[:space:]]|$)' "$file" |
+if grep -E 'Get-Process([[:space:]]|$)' <<<"$kill_input" |
    grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then
   fail "kill authority uses broad Get-Process enumeration without -Id"
 fi
@@ -3514,9 +3223,10 @@ fi
 
 for plan in "${superseded_plans[@]}"; do
   [ -f "$plan" ] || fail "superseded plan not found: $plan"
-  grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — .+' "$plan" \
+  plan_rows="$(live_record < "$plan")" || fail "cannot read superseded plan: $plan"
+  [[ $(grep -icE '^[[:space:]]*SUPERSEDED_BY[[:space:]]*:' <<<"$plan_rows") == 1 ]] && grep -Eq '^SUPERSEDED_BY: [^[:space:]].* — [[:space:]]*[^[:space:]]' <<<"$plan_rows" \
     || fail "superseded plan lacks SUPERSEDED_BY path and reason: $plan"
-  bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' "$plan" \
+  bad_unchecked="$(grep -nE '^[[:space:]]*-[[:space:]]+\[[[:space:]]\]' <<<"$plan_rows" \
     | grep -Ev '\|[[:space:]]*RECONCILIATION:[[:space:]]*(STALE|TODO|BLOCKED)[[:space:]]*$' \
     | head -n 1 || true)"
   [ -z "$bad_unchecked" ] \
@@ -3527,7 +3237,8 @@ if [ -n "$steer_dir" ]; then
   [ -d "$steer_dir" ] || fail "steer directory not found: $steer_dir"
   undeclared=0
   while IFS= read -r -d '' steer; do
-    if ! grep -Eqi '^supersedes:[[:space:]]+[^[:space:]]' "$steer"; then
+    steer_rows="$(live_record < "$steer")" || fail "cannot read steer: $steer"
+    if ! grep -Eqi '^supersedes:[[:space:]]+[^[:space:]]' <<<"$steer_rows"; then
       undeclared=$((undeclared + 1))
     fi
   done < <(find "$steer_dir" -maxdepth 1 -type f \( -iname '*steer*.md' -o -iname '*advisory*.md' \) -print0)

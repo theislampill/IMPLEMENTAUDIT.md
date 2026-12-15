@@ -285,6 +285,119 @@ initialize_controller_fixture() {
     --purpose 'Qualify explicit controller continuity, transfer and refusal semantics on this disposable subject' \
     --next-action "$action" "$@" >/dev/null
 }
+# Exercise actual activation on fresh disposable claims. A held claim is
+# never repaired and retried. Record the full reference set on each side.
+for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
+    decorated-first decorated-last decorated-fenced only-decoration unresolved \
+    road-indent punctuated-action bracketed-action own-capture sibling-capture absolute-capture trailing-issue extra-2 extra-02 extra-0 extra-01 id-padded id-wrong id-both id-fence id-file id-table; do
+  init_repo="$tmp/selection-$variant"
+  git init -q "$init_repo"
+  git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
+  rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
+  initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
+  if [[ $variant == id-* ]]; then
+    member="$init_repo/$rel/phases/phase-1.md"
+    reason='unsupported phase identity'
+    case "$variant" in
+      id-padded) sed -i 's/^# Phase 1 /# Phase 01 /' "$member" ;;
+      id-wrong) sed -i 's/^# Phase 1 /# Phase 2 /' "$member"; reason='phase identity differs' ;;
+      id-both) printf '\nPhase: 02\n' >> "$member" ;;
+      id-fence) printf '\n~~~\nPhase: 02\n~~~\n' >> "$member" ;;
+      id-file) cp "$member" "$init_repo/$rel/phases/phase-02.md" ;;
+      id-table) sed -i '/^| 1 | Receive/a | 02 | Additional open phase | none | open |' "$init_repo/$rel/ROADMAP.md" ;;
+    esac
+  elif [[ $variant == extra-* ]]; then
+    n=${variant#extra-}
+    sed -i "/^| 1 | Receive/a | $n | Additional open phase | none | open |" "$init_repo/$rel/ROADMAP.md"
+    grep -Fq "| $n | Additional open phase" "$init_repo/$rel/ROADMAP.md" || fail "phase fixture"
+    if [[ $n == 2 ]]; then
+      sed 's/Phase 1/Phase 2/g' "$init_repo/$rel/phases/phase-1.md" > "$init_repo/$rel/phases/phase-2.md"
+    else
+      printf 'invalid phase\n' > "$init_repo/$rel/phases/phase-$n.md"
+      reason='unsupported phase identity'
+    fi
+  elif [[ $variant == *-capture ]]; then
+    "${py_cmd[@]}" - "$init_repo" "$rel" "$variant" <<'PY'
+from pathlib import Path
+import sys
+repo,rel,case=sys.argv[1:]
+path=Path(repo)/rel/'phases/phase-1.md'
+name={'own-capture':rel+'/evidence/x.log',
+      'absolute-capture':(Path(repo).absolute()/rel/'evidence/x.log').as_posix(),
+      'sibling-capture':'.IMPLEMENTAUDIT/runs/other-Ab3Kx9/evidence/x.log'}[case]
+old='<run-root>/evidence/require-currentness.txt'
+body=path.read_text(encoding='utf-8')
+assert body.count(old)==2
+path.write_text(body.replace(old,'"'+name+'"'),encoding='utf-8')
+PY
+    reason='foreign run capture'
+  elif [[ $variant == trailing-issue ]]; then
+    sed -i 's/^| # | Phase | Depends on | Status |$/| Phase | Objective | Depends on | Status | # |/;s/^|---|---|---|---|$/|---|---|---|---|---|/;s/| none | open |$/| none | open | 2 |/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '| none | open | 2 |' "$init_repo/$rel/ROADMAP.md" || fail "missing issue control"
+  elif [[ $variant == road-indent ]]; then
+    sed -i 's/^| 1 | Receive/  | 1 | Receive/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '  | 1 | Receive' "$init_repo/$rel/ROADMAP.md" || fail "missing initial phase"
+  elif [[ $variant == decorated-* ]]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row='  | `Next action` | conflicting action |'
+    case "$variant" in
+      decorated-first) sed -i "/^| Next action |/i\\$row" "$state_path";;
+      decorated-last) sed -i "/^| Next action |/a\\$row" "$state_path";;
+      decorated-fenced) printf '\n~~~\n%s\n~~~\n' "$row" >> "$state_path";;
+    esac
+    grep -Fxq "$row" "$state_path" || fail "decorated fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [[ $variant == only-decoration || $variant == unresolved || $variant == punctuated-action || $variant == bracketed-action ]]; then
+    action='` `        ` `'
+    if [[ $variant == unresolved ]]; then action='Run <command>'; fi
+    if [[ $variant == punctuated-action ]]; then action='not applicable.'; fi
+    if [[ $variant == bracketed-action ]]; then action='[not applicable]'; fi
+    sed -i "s/^| Next action |.*/| Next action | $action |/" "$init_repo/$rel/STATE.md"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = blank-action ] || [ "$variant" = quoted-action ]; then
+    action='        '
+    if [ "$variant" = quoted-action ]; then action='inspect the constructed selection evidence'; fi
+    sed -i "s/^| Next action |.*/| Next action | \x60$action\x60 |/" "$init_repo/$rel/STATE.md"
+    grep -Fxq "| Next action | \`$action\` |" "$init_repo/$rel/STATE.md" || fail "action fixture differs"
+    reason='initialization requires the actual bounded next action'
+  elif [ "$variant" = indent-notes ]; then
+    sed -i '/^| Next action |/i\  ## Notes' "$init_repo/$rel/STATE.md"
+    grep -Fxq '  ## Notes' "$init_repo/$rel/STATE.md" || fail "indented heading fixture differs"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = tab-notes ]; then
+    sed -i '/^| Next action |/i ##\tNotes' "$init_repo/$rel/STATE.md"
+    reason='initialized STATE requires one exact Next action row'
+  elif [ "$variant" = conflicting ]; then
+    printf '\n| # | phase | Status |\n|---|---|---|\n| 1 | Receive | done |\n' >> "$init_repo/$rel/ROADMAP.md"
+    reason='initialized roadmap lacks a real nonterminal initial phase'
+  elif [ "$variant" = notes ]; then
+    state_path="$init_repo/$rel/STATE.md"
+    row="$(grep '^| Next action |' "$state_path")"
+    sed -i '/^| Next action |/d' "$state_path"
+    printf '\n## Notes\n%s\n' "$row" >> "$state_path"
+    reason='initialized STATE requires one exact Next action row'
+  else
+    roadmap_path="$init_repo/$rel/ROADMAP.md"
+    table="$(sed -n '/^| # | Phase/,/^| 1 |/p' "$roadmap_path")"
+    if [ "$variant" = table ]; then
+      sed -i '/^| # | Phase/,/^| 1 |/d' "$roadmap_path"
+    fi
+    printf '\n~~~~example\n%s\n~~~~\n' "$table" >> "$roadmap_path"
+    reason='initialized roadmap must identify exactly one declared initial phase'
+  fi
+  token="$(cd "$init_repo" && bash "$claim_helper" --inspect-controller-initialization selection --run-root "$rel" |
+    "${py_cmd[@]}" -c 'import json,sys; print(json.load(sys.stdin)["initialization_token"])')"
+  before="$(git -C "$init_repo" show-ref)"
+  rc=0
+  result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
+  after="$(git -C "$init_repo" show-ref)"
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent || $variant == trailing-issue || $variant == own-capture || $variant == absolute-capture || $variant == extra-2 || $variant == id-fence ]]; then
+    [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
+  else
+    [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"
+  fi
+done
+
 resume_repo="$tmp/resume-repo"; successor_repo="$tmp/resume-successor"
 mkdir -p "$resume_repo"
 git -C "$resume_repo" init -q
@@ -295,9 +408,14 @@ git -C "$resume_repo" add product.txt
 git -C "$resume_repo" commit -qm 'pre-merge state'
 git -C "$resume_repo" worktree add -q -b successor "$successor_repo"
 
+initial_claim_status=0
 initial_rel="$(cd "$resume_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs \
-  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>/dev/null)" \
-  || fail "initial controller claim failed"
+  bash "$claim_helper" --controller release-v0333 'long evolving run' 2>"$tmp/initial-claim.err")" \
+  || initial_claim_status=$?
+if [ "$initial_claim_status" -ne 0 ]; then
+  cat "$tmp/initial-claim.err" >&2
+  fail "initial controller claim failed (exit $initial_claim_status)"
+fi
 initial_root="$resume_repo/$initial_rel"
 initial_claim="$(sed -n 's/^claim_id=//p' "$initial_root/.claimed")"
 initialize_controller_fixture "$resume_repo" "$initial_rel" 'continue implementation in the controller worktree' --activate || fail 'initial activation failed'
@@ -355,6 +473,46 @@ if (cd "$resume_repo" && bash "$claim_helper" --resume-controller release-v0333 
 fi
 
 legacy_epoch_e2=e2
+(
+  state="$successor_root/STATE.md"
+  cp "$state" "$tmp/epoch-before"
+  row=$(grep '^| G0002 | host-reported-compaction |' "$state")
+  for case_name in illustrative duplicate conflicting earlier identical; do
+    cp "$tmp/epoch-before" "$state"
+    reason="legacy resume requires one live reconciled epoch for this source"
+    case "$case_name" in
+      illustrative)
+        sed -i '/^| G0002 |/s/| yes |/| no |/' "$state"
+        printf '\n~~~~\n%s\n~~~~\n' "$row" >> "$state" ;;
+      duplicate) sed -i '/^| G0002 |/p' "$state" ;;
+      conflicting) sed -i '/^Current epoch:/i Current epoch: G0001' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      earlier) sed -i '1i~~~\nCurrent epoch: G0001\n~~~' "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+      identical) printf '\n~~~\nCurrent epoch: G0002\n~~~\n' >> "$state"
+        reason="legacy resume requires one discoverable physical epoch" ;;
+    esac
+    before=$(git -C "$successor_repo" show-ref)
+    rc=0
+    out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+      --boundary host-reported-compaction --epoch G0002 2>&1) || rc=$?
+    [[ $rc == 1 && $out == *"$reason"* &&
+       $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong $case_name epoch outcome: $rc $out"
+  done
+  cp "$tmp/epoch-before" "$state"
+)
+(
+  cp "$successor_root/STATE.md" "$tmp/original-state"
+  sed -i 's/^Current epoch: G0002$/Current epoch: G0003/;s/^| G0002 |/| G0003 |/' "$successor_root/STATE.md"
+  printf '\n~~~~\n| Next action | superseded example only |\n~~~~\n' >> "$successor_root/STATE.md"
+  before=$(git -C "$successor_repo" show-ref)
+  rc=0
+  out=$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
+    --boundary host-reported-compaction --epoch G0003 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"legacy receipt differs from live Next action"* &&
+     $before == "$(git -C "$successor_repo" show-ref)" ]] || fail "wrong legacy action outcome: $rc $out"
+  cp "$tmp/original-state" "$successor_root/STATE.md"
+)
 receipt="$(cd "$successor_repo" && bash "$claim_helper" --resume-controller release-v0333 \
   --boundary host-reported-compaction --epoch "$legacy_epoch_e2")" \
   || fail "current successor controller did not produce a continuity receipt"

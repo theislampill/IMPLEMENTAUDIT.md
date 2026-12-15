@@ -274,7 +274,19 @@ def load_owner(store: Path, expected_owner: str | None = None) -> dict[str, Any]
 
 
 @contextlib.contextmanager
-def writer_lock(store: Path) -> Iterator[None]:
+def writer_lock(store: Path, *, deadline: float | None = None) -> Iterator[None]:
+    # Optional absolute monotonic deadline; existing callers retain their
+    # historical blocking behavior. New held-request callers use this same
+    # owner/lock rather than a second coordination family.
+    if deadline is not None and (type(deadline) not in (int, float) or not 0 < deadline < float('inf')):
+        fail('writer lock deadline is malformed')
+    def wait():
+        remaining = None if deadline is None else deadline - time.monotonic()
+        if remaining is not None and remaining <= 0:
+            fail('writer lock deadline expired')
+        time.sleep(0.05 if remaining is None else min(0.05, remaining))
+    if deadline is not None and time.monotonic() >= deadline:
+        fail('writer lock deadline expired')
     lock_path = store / ".writer.lock"
     flags = os.O_RDWR | os.O_CREAT | getattr(os, "O_BINARY", 0) | getattr(os, "O_NOFOLLOW", 0)
     try:
@@ -304,12 +316,26 @@ def writer_lock(store: Path) -> Iterator[None]:
                 except OSError as exc:
                     if exc.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
                         raise
-                    time.sleep(0.05)
+                    wait()
         else:
             import fcntl
 
-            fcntl.flock(descriptor, fcntl.LOCK_EX)
+            if deadline is None:
+                fcntl.flock(descriptor, fcntl.LOCK_EX)
+            else:
+                while True:
+                    if time.monotonic() >= deadline:
+                        fail('writer lock deadline expired')
+                    try:
+                        fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except OSError as exc:
+                        if exc.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
+                            raise
+                        wait()
             locked = True
+        if deadline is not None and time.monotonic() >= deadline:
+            fail('writer lock deadline expired')
         yield
     finally:
         try:

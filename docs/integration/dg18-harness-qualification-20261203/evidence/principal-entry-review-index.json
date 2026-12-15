@@ -1,0 +1,22 @@
+{
+  "schema": "dg18.public-review-map.v1",
+  "original_manifest_sha256": "561ceeef6294f78066dce6c7b064c5de5100d32e5de54061d2266ee2d5033611",
+  "scope": "PRINCIPAL_ENTRY_INSTRUCTION_ARTIFACT_ONLY",
+  "r0": "GAP-REVISE",
+  "r1": "PASS_AT_SHORT_ENTRY_SCOPE",
+  "native_or_final_acceptance": false,
+  "files": [
+    {
+      "file": "PRINCIPAL-ENTRY-REVIEW-R0.md",
+      "sha256": "1b2937a6e547222251e97359925450d1bf88766ad14ce022b12197b2fea8c87d",
+      "bytes": 2454,
+      "raw_equal": true
+    },
+    {
+      "file": "PRINCIPAL-ENTRY-INDEPENDENT-REVIEW.md",
+      "sha256": "52ab888ccc029fdc383df7a9dd748135939de5595752ebadd22b90ffcb5b58c2",
+      "bytes": 8257,
+      "raw_equal": true
+    }
+  ]
+}

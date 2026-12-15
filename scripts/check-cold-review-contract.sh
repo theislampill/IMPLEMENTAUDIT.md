@@ -81,16 +81,54 @@ if path.is_dir():
     )
 else:
     sources = [path]
-def contract_lines(source):
-    result = []
-    fenced = False
-    for line in source.read_text(encoding="utf-8").splitlines():
-        if line.startswith("```"):
-            fenced = not fenced
+# BEGIN generated record syntax (scripts/record-syntax.py)
+def iter_declarations(lines, blocks=None, boundaries=False):
+    fence=""
+    for index,line in enumerate(lines):
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        if fence:
+            if m and m[1].startswith(fence) and not m[2].strip():
+                if blocks is not None:
+                    blocks.append((language,"\n".join(content)))
+                fence=""
+            elif blocks is not None:
+                content.append(line)
+        elif m:
+            fence,language,content=m[1],m[2].strip().lower(),[]
+        else:
+            yield index,line
             continue
-        if not fenced:
-            result.append(line)
-    return result
+        if boundaries:
+            yield index,""
+    if fence and blocks is not None:
+        blocks.append((language,"\n".join(content)))
+
+def live_lines(text, boundaries=False):
+    for _,line in iter_declarations(text.splitlines(), boundaries=boundaries):
+        yield line.lstrip(" \t") if re.match(r"^[ \t]+##[ \t]",line) else line
+
+
+def andon_cells(line):
+    # A decision row must have two complete borders. Keep every interior
+    # column, including empty cells. Data never selects its own layout.
+    row = line.strip()
+    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+        return None
+    return [cell.strip() for cell in row[1:-1].split("|")]
+
+def andon_header(cells):
+    if not cells or cells[0]!="#":
+        return None
+    names=tuple(cell.lower() for cell in cells)
+    modern=("#","occ","phase","class","abnormality")
+    tail=("countermeasure","rerun evidence","outcome")
+    if names in (modern, modern+tail, ("#",)+modern[2:]+tail):
+        return names
+    return None
+# END generated record syntax
+
+def contract_lines(source):
+    return list(live_lines(source.read_text(encoding="utf-8")))
 
 
 source_text = {source: contract_lines(source) for source in sources}
@@ -156,43 +194,43 @@ def safe_file(rel, purpose):
 andon_occurrences = {}
 andon_source = (base / "STATE.md") if path.is_dir() else path
 if andon_source.is_file() and not andon_source.is_symlink():
-    andon_lines = andon_source.read_text(encoding="utf-8").splitlines()
-    headings = [index for index, line in enumerate(andon_lines) if line == "## Andon log"]
+    andon_lines = contract_lines(andon_source)
+    headings = [index for index, line in enumerate(andon_lines) if re.fullmatch(r"[ \t]*##[ \t]+Andon log[ \t]*",line,re.I)]
     if len(headings) > 1:
         die("canonical Andon surface requires exactly one ## Andon log section")
     section = []
     if headings:
         for line in andon_lines[headings[0] + 1:]:
-            if line.startswith("## "):
+            if re.match(r"^[ \t]*##[ \t]", line):
                 break
-            section.append(line)
-    for index, line in enumerate(section):
+            section.append(line.lstrip())
+    header = None
+    for line in section:
         if not line.startswith("|"):
             continue
-        header = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if "Occ" not in header or "Class" not in header:
+        cells = andon_cells(line)
+        if not cells:
+            die("Andon row does not match its Occ/Class header")
+        if all(re.fullmatch(r":?-+:?", cell) for cell in cells):
             continue
-        occ_index = header.index("Occ")
-        class_index = header.index("Class")
-        for row_line in section[index + 1:]:
-            if not row_line.startswith("|"):
-                break
-            cells = [cell.strip() for cell in row_line.strip().strip("|").split("|")]
-            if not cells or all(re.fullmatch(r":?-+:?", cell) for cell in cells):
-                continue
-            if max(occ_index, class_index) >= len(cells):
-                die("Andon row does not match its Occ/Class header")
-            occurrence = cells[occ_index]
-            klass = cells[class_index]
-            if not re.fullmatch(r"o[1-9][0-9]*", occurrence):
-                continue
-            if occurrence in andon_occurrences and andon_occurrences[occurrence] != klass:
-                die("Andon occurrence has conflicting classes")
-            andon_occurrences[occurrence] = klass
+        if cells[0] == "#":
+            if header is not None:
+                die("ambiguous Andon table header")
+            header = andon_header(cells)
+            if header is None:
+                die("unsupported Andon table header")
+            continue
+        if header is None or len(cells) != len(header) or not re.fullmatch(r"[1-9][0-9]*", cells[0]):
+            die("Andon row does not match its Occ/Class header")
+        if "occ" in header:
+            occurrence = cells[header.index("occ")]
+            klass = cells[header.index("class")]
+            if re.fullmatch(r"o[1-9][0-9]*", occurrence):
+                andon_occurrences.setdefault(occurrence, set()).add(klass)
 
 
 def packet_contract(scope_path):
-    scope_lines = scope_path.read_text(encoding="utf-8").splitlines()
+    scope_lines = contract_lines(scope_path)
     near = [line for line in scope_lines if re.match(r"^\s*review-packet-scope\s*:", line, re.I)]
     exact = [line for line in scope_lines if line.startswith("review-packet-scope:")]
     if len(near) != 1 or len(exact) != 1:
@@ -224,7 +262,7 @@ def resolve_finding_refs(value):
             die("provisional finding references must use safe-file.md#anchor grammar")
         finding_file = safe_file(match.group(1), "provisional finding file")
         heading = re.compile(rf"^#{{1,6}}\s+{re.escape(match.group(2))}$")
-        finding_lines = finding_file.read_text(encoding="utf-8").splitlines()
+        finding_lines = contract_lines(finding_file)
         heading_indexes = [index for index, line in enumerate(finding_lines) if heading.fullmatch(line)]
         if len(heading_indexes) != 1:
             die("provisional finding reference does not resolve to a contained heading")
@@ -290,7 +328,7 @@ for line in exact_rows("successor-review:"):
     occurrence = row["predecessor_occurrence"]
     if not re.fullmatch(r"o[1-9][0-9]*", occurrence):
         die("predecessor_occurrence must be an exact occurrence token")
-    if andon_occurrences.get(occurrence) != "transport-infrastructure":
+    if "transport-infrastructure" not in andon_occurrences.get(occurrence, ()):
         die("predecessor_occurrence must resolve to a transport-infrastructure Andon row")
     predecessor_scope_path = safe_file(
         row["predecessor_packet_scope_file"], "predecessor_packet_scope_file"
@@ -324,6 +362,9 @@ for key, group in successor_groups.items():
     determinism = {row["failure_determinism"] for row in group}
     if len(determinism) != 1:
         die("one predecessor occurrence cannot change failure_determinism")
+    for field in ("origin_detail", "provisional_findings_carried"):
+        if len({row[field] for row in group}) != 1:
+            die("one predecessor occurrence cannot change " + field)
     predecessor_packets = {
         (row["predecessor_packet_scope_file"], row["predecessor_packet_scope_sha256"])
         for row in group
@@ -385,20 +426,20 @@ for row in non_verdict:
     if row["failure_determinism"] not in {"content-deterministic", "transient"}:
         die("runtime non-verdict failure_determinism is invalid")
     occurrence = row["predecessor_occurrence"]
-    if andon_occurrences.get(occurrence) != "transport-infrastructure":
+    if "transport-infrastructure" not in andon_occurrences.get(occurrence, ()):
         die("runtime non-verdict predecessor_occurrence must resolve to its transport Andon")
     if row["provisional_findings"] == "none":
         die("runtime non-verdict must preserve provisional findings")
     resolve_finding_refs(row["provisional_findings"])
     if row["substantive_verdict_consumed"] != "no":
         die("runtime non-verdict cannot consume the substantive verdict")
-    if not any(
-        s["predecessor_occurrence"] == occurrence
-        and s["predecessor_failure_origin"] == row["predecessor_failure_origin"]
+    attempts = successor_groups.get(occurrence)
+    if not attempts or not all(
+        s["predecessor_failure_origin"] == row["predecessor_failure_origin"]
         and s["failure_determinism"] == row["failure_determinism"]
         and s["origin_detail"] == row["origin_detail"]
         and s["provisional_findings_carried"] == row["provisional_findings"]
-        for s in successors
+        for s in attempts
     ):
         die("replacement packet did not carry the provisional findings")
 PY

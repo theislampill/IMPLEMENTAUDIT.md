@@ -1,0 +1,11 @@
+{
+  "scope": "ROOT_TASK_ORCHESTRATION",
+  "result": "INTERRUPTED_BEFORE_FULL_VERDICT",
+  "exit_observed": 130,
+  "reason": "External canonical diagnostic deadline left one untracked fixture directory. The next registry launch was stopped immediately after observing non-clean status; no full gate verdict.",
+  "retained_fixture_regular_files": 84,
+  "retention_record_sha256": "8ed09290ef2d396f2dec159b05538e16ba6bc5f7c11a1cb0c722704c5e7e81b3",
+  "log_bytes": 611,
+  "log_sha256": "1d423ad03c977238c3a66b230b204cf86d33f7024f70de0dd25aef26adc555fd",
+  "guard_added": "Task driver now checks complete git status including untracked files before starting any qualification. No product source or guard changed."
+}

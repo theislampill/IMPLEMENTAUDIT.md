@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import contextvars
 import errno
 import functools
 import hashlib
@@ -104,8 +105,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
                 "projection_schema", "state_sha256", "roadmap_sha256",
                 "protected_manifest_sha256", "archive_manifest_sha256", "exact_next_action"}
 MAX_BYTES = 64 * 1024 * 1024
-_PROJECTION_MODULE_BYTES = 127297
-_PROJECTION_MODULE_SHA256 = "8ea4b99162ebaf4f1338fbb9086b4da2fd58d94dea3cac6d82d64744520de631"
+_PROJECTION_MODULE_BYTES = 179259
+_PROJECTION_MODULE_SHA256 = "9b92bb1130b420bd0fda1679bbef1565b505124776c012f15c34fd25624dc695"
 
 
 class RotationError(RuntimeError):
@@ -265,6 +266,34 @@ def git(repo, *args, input_bytes=None):
     if result.returncode:
         raise RotationError("Git operation failed: " + args[0])
     return result.stdout
+
+
+# An ephemeral exact forwarded operation, never an environment-selected grant.
+_FORWARDED_OWNER_OPERATION_V1 = contextvars.ContextVar('claim_forwarded_owner_operation_v1', default=None)
+
+
+def _check_forwarded_owner_operation_v1():
+    operation = _FORWARDED_OWNER_OPERATION_V1.get()
+    if operation is not None:
+        operation.check()
+
+
+def _with_forwarded_owner_operation_v1(function):
+    @functools.wraps(function)
+    def invoke(*args, **kwargs):
+        forwarded = kwargs.get('_owner_operation_v1')
+        if forwarded is None:
+            if _FORWARDED_OWNER_OPERATION_V1.get() is not None:
+                raise RotationError('active owner operation must be explicitly forwarded')
+            return function(*args, **kwargs)
+        helper = projection_helper()
+        with helper._owner_operation_scope_v1(forwarded) as operation:
+            token = _FORWARDED_OWNER_OPERATION_V1.set(operation)
+            try:
+                return function(*args, **kwargs)
+            finally:
+                _FORWARDED_OWNER_OPERATION_V1.reset(token)
+    return invoke
 
 
 def _scoped_git(function):
@@ -1239,11 +1268,13 @@ class _NativePublicationInputs:
 
 
 def write_blob(context, raw):
+    _check_forwarded_owner_operation_v1()
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise RotationError("authority blob is outside bounded bytes")
     oid = git(context["repo"], "hash-object", "-w", "--stdin", input_bytes=raw).decode().strip()
     if read_blob(context["repo"], oid) != raw:
         raise RotationError("written authority blob failed exact readback")
+    _check_forwarded_owner_operation_v1()
     return oid
 
 
@@ -1267,6 +1298,7 @@ def update_refs(context, updates, guards, *, observation=None):
     also fence concurrent ref writers that do not take that gate. No environment
     variable is treated as evidence of ownership or an already-held lock.
     """
+    _check_forwarded_owner_operation_v1()
     repo = context["repo"]
     if set(updates) & set(guards):
         raise RotationError("transaction contains overlapping guard and mutation refs")
@@ -1294,14 +1326,17 @@ def update_refs(context, updates, guards, *, observation=None):
             chunks.append(b"update " + ref.encode() + b"\0" + new.encode() + b"\0" + (old or ZERO).encode() + b"\0")
         chunks.extend((b"prepare\0", b"commit\0"))
         failure = None
+        _check_forwarded_owner_operation_v1()
         checkpoint = (observation.before_effect()
                       if isinstance(observation, _NativePublicationInputs) else None)
         try:
-            result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))
-            if result.returncode:
-                failure = CASFailure("Git refused the expected-old transaction")
-        except RotationError as exc:
-            failure = exc
+            _check_forwarded_owner_operation_v1()
+            try:
+                result = git_process(repo, "update-ref", "--stdin", "-z", input_bytes=b"".join(chunks))
+                if result.returncode:
+                    failure = CASFailure("Git refused the expected-old transaction")
+            except RotationError as exc:
+                failure = exc
         finally:
             if checkpoint is not None:
                 observation.after_effect(checkpoint)
@@ -1313,6 +1348,7 @@ def update_refs(context, updates, guards, *, observation=None):
             raise CASFailure("publication did not have one exact verified effect") from failure
         if observation is not None:
             observation.verify()
+        _check_forwarded_owner_operation_v1()
 
 
 # Transient synchronization owned by the EXISTING producer. Not an issuer,
@@ -3753,12 +3789,18 @@ def recover_failed_epoch(context, failed, failed_oid):
             raise RotationError("recovery did not reach pointer+receipt+marker currentness; retained allocation requires inspection") from exc
 
 
+@_with_forwarded_owner_operation_v1
 @_scoped_git
-def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False):
+def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer_encoding=None, native_input=False,
+                              archive_profile=None, successor_output_profile=None, _owner_operation_v1=None):
     if type(native_input) is not bool:
         raise RotationError("native input selection must be explicit")
     if native_input and tokenizer_encoding is None:
         raise RotationError("native input selection requires the exact offline tokenizer encoding")
+    if archive_profile is not None and archive_profile not in ('pointer-v2', 'group-v1'):
+        raise RotationError('unknown hot archive representation')
+    if successor_output_profile is not None and successor_output_profile != 'pooled-pair-v1':
+        raise RotationError('unknown successor output profile')
     with rotation_lease(context):
         predecessor_read = _NativePredecessorReadV1(context) if native_input else None
         predecessor = predecessor_read.predecessor() if predecessor_read is not None else resolve_predecessor(context)
@@ -3779,6 +3821,12 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
             generation = next_epoch(predecessor["projection_generation_id"])
             helper = projection_helper()
             token_input = {}
+            if archive_profile is not None:
+                token_input['profile'] = archive_profile
+            if successor_output_profile is not None:
+                token_input['successor_output_profile'] = successor_output_profile
+            if _owner_operation_v1 is not None:
+                token_input['_owner_operation_v1'] = _owner_operation_v1
             if tokenizer_encoding is not None:
                 # Data only: retained exact encoding bytes, never caller code or
                 # a caller-authored count/context-health envelope.
@@ -3792,6 +3840,8 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 if any(hashlib.sha256(raw).hexdigest() != predecessor[key + '_sha256']
                        for key, raw in zip(('state', 'roadmap'), source)):
                     raise RotationError("native input source differs from exact predecessor")
+                if archive_profile is not None or any(re.search(br'"protected_row_encoding"\s*:', raw) for raw in source):
+                    helper._select_archive_profile({'bodies': helper._preliminary_pair_v1(*source)}, archive_profile)
                 source_bytes = sum(map(len, source))
                 source_tokens = sum(helper.count_rotation_tokens_v1(token_input['tokenizer_bytes'], source))
                 native_subject = helper._native_subject(predecessor)
@@ -3801,8 +3851,23 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
                 native_lease = native_scope.enter_context(helper.native_inputs_module_v1().rotation_input_lease_v1(
                     native_subject, source_bytes, source_tokens))
                 token_input['native_observation'] = native_lease
-            prepared = helper.prepare_canonical_draft(context["repo"], context["run_root"],
-                        context["controller"], generation, owner_map_path, predecessor, calibration, **token_input)
+            preparation_args = (context["repo"], context["run_root"], context["controller"], generation,
+                                owner_map_path, predecessor, calibration)
+            preparation_options = token_input
+            try:
+                prepared = helper.prepare_canonical_draft(*preparation_args, **preparation_options)
+            except Exception as exc:
+                if type(exc) is not getattr(helper, '_CompletePreparationV1', None):
+                    raise
+                target = next_epoch(predecessor['continuity_epoch'])
+                if any(read_ref(context['repo'], ref) is not None for ref in
+                       (epoch_ref(context, target), publication_ref(context, target), receipt_ref(context, target))):
+                    raise RotationError('retained allocation requires its existing recovery owner') from exc
+                observation.verify()
+                guards = predecessor_guards(context, predecessor)
+                if read_refs(context['repo'], guards) != guards:
+                    raise RotationError('preparation predecessor changed before complete read') from exc
+                prepared = helper._read_complete_preparation_v1(*preparation_args, **preparation_options)
             observation.verify()
             if type(prepared) is dict and prepared.get("triggered") is False:
                 if read_refs(context['repo'], predecessor_guards(context, predecessor)) != predecessor_guards(context, predecessor):
@@ -3841,6 +3906,7 @@ def run_canonical_rotation_v1(context, owner_map_path, calibration, *, tokenizer
             except Exception as exc:
                 observation.verify()
                 try:
+                    _check_forwarded_owner_operation_v1()
                     return recover_failed_epoch(context, record, epoch_oid)
                 except Exception as recovery_exc:
                     raise RotationError(str(recovery_exc)) from exc
@@ -4022,15 +4088,39 @@ def invalidate_current_generation_v1(context, boundary, event, *, _expected_old=
     return context["invalidation_ref"] + "@" + oid
 
 
+def _model_component_v1(state, roadmap, component):
+    helper = projection_helper()
+    helper._check_memory_budget(len(state) + len(roadmap))
+    try:
+        raw = helper._hot_projection_module._v2_model_view_pair(
+            state, roadmap, component, helper._hot_projection_module.PROTECTED_EXPANSION_LIMIT)
+    except ValueError as exc:
+        raise RotationError(str(exc)) from exc
+    helper._check_memory_budget()
+    return raw
+
+
 @_scoped_git
-def read_component(context, component, expected_pointer=None):
+def read_component(context, component, expected_pointer=None, *, model_view=False):
     if component not in {"STATE", "ROADMAP"}:
         raise RotationError("canonical component must be STATE or ROADMAP")
+    if type(model_view) is not bool:
+        raise RotationError('model view selection must be explicit')
     try:
         managed(context)
     except LegacyRoute:
         if expected_pointer not in (None, "none"):
             raise RotationError("legacy reader expected-pointer mismatch")
+        if model_view:
+            before = resolve_pre_pointer_guards(context)
+            pair = [read_regular(context['run_root'] / (role + '.md')) for role in ('STATE', 'ROADMAP')]
+            if any(hashlib.sha256(raw).hexdigest() != before['predecessor'][role.lower() + '_sha256']
+                   for role, raw in zip(('STATE', 'ROADMAP'), pair)):
+                raise RotationError('typed model read differs from the exact verified pair')
+            result = _model_component_v1(*pair, component)
+            if resolve_pre_pointer_guards(context) != before:
+                raise RotationError('typed predecessor changed during model read')
+            return result
         token = owner_call(context["repo"], "--require-current-continuity", context["controller"])
         raw = read_regular(context["run_root"] / (component + ".md"))
         if owner_call(context["repo"], "--require-current-continuity", context["controller"]) != token:
@@ -4039,6 +4129,10 @@ def read_component(context, component, expected_pointer=None):
     joined = require_current_generation_join_v1(context)
     if expected_pointer is not None and expected_pointer != context["pointer_ref"] + "@" + joined["pointer_oid"]:
         raise RotationError("current pointer changed between separate reads")
+    if model_view:
+        state, roadmap = joined['state_bytes'], joined['roadmap_bytes']
+        del joined
+        return _model_component_v1(state, roadmap, component)
     return joined[component.lower() + "_bytes"]
 
 
@@ -4075,16 +4169,51 @@ def resolve_resume_generation(context):
 
 
 @_scoped_git
-def read_resume_component(context, component, pointer_token, invalidation_token):
+def read_resume_component(context, component, pointer_token, invalidation_token, *, model_view=False):
     if component not in {"STATE", "ROADMAP"}:
         raise RotationError("native resume component must be STATE or ROADMAP")
+    if type(model_view) is not bool:
+        raise RotationError('model view selection must be explicit')
     source = bound_native_resume_source(context, pointer_token, invalidation_token)
+    if model_view:
+        state, roadmap = source['joined']['state_bytes'], source['joined']['roadmap_bytes']
+        del source
+        return _model_component_v1(state, roadmap, component)
     return source["joined"][component.lower() + "_bytes"]
+
+
+def resolve_pre_pointer_guards(context):
+    """Validation-only read of a typed v2 predecessor. No generation is created."""
+    before = resolve_predecessor(context)
+    if (before['pointer_oid'] is not None or before['migration_marker_oid'] is not None
+            or before['receipt_schema'] != 'implementaudit.continuity-receipt.v2'):
+        raise RotationError('pre-pointer validation requires current root v2')
+    repo, run = context['repo'], context['run_root']
+    helper = projection_helper()
+    pair = [read_regular(run / name) for name in ('STATE.md', 'ROADMAP.md')]
+    raw, _ = helper.read_regular(run / 'owner-map.json', run, 'owner map', require_owner_write=False)
+    index = helper._json(raw, 'owner map')
+    if (type(index) is not dict or set(index) != {'schema','owner_map'}
+            or index['schema'] != 'implementaudit.rotation-owner-map.v2'):
+        raise RotationError('expected complete typed predecessor owner map')
+    artifacts, _ = helper._artifacts(repo, run, helper._preliminary_artifacts(*pair),
+                                      source_bytes=sum(map(len,pair)) + len(raw))
+    parsed = helper._parse(*pair, index['owner_map'], artifacts,
+                           expansion_limit=helper._protected_expansion_limit_v1(raw, artifacts))
+    helper._validate_predecessor_binding(parsed, before)
+    helper._verify_retained_archives(repo, parsed)
+    if any(body['transition'] is not None for body in parsed['bodies'].values()):
+        raise RotationError('pre-pointer root must not assert a transition')
+    if resolve_predecessor(context) != before:
+        raise RotationError('pre-pointer predecessor changed')
+    return dict(schema='implementaudit.pre-pointer-guard-read.v1', predecessor=before,
+                owner_map_sha256=hashlib.sha256(raw).hexdigest(),
+                artifacts={k:hashlib.sha256(v).hexdigest() for k,v in artifacts.items()})
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("require", "verify", "resume", "invalidate", "read", "read-role", "resolve",
+    parser.add_argument("command", choices=("require", "verify", "resume", "invalidate", "read", "read-role", "pre-pointer-guards", "resolve",
                                            "resolve-resume", "read-resume", "rotate", "recover",
                                            "c02-prepare", "c02-append", "c02-apply"))
     parser.add_argument("controller")
@@ -4116,8 +4245,10 @@ def main(argv=None):
         reader.add_argument("--role", required=True, choices=("STATE", "ROADMAP"))
         reader.add_argument("--expected-pointer", required=True)
         reader.add_argument("--expected-invalidation", required=True)
+        reader.add_argument("--model-view", action="store_true")
         options = reader.parse_args(args.arguments)
-        sys.stdout.buffer.write(read_resume_component(context, options.role, options.expected_pointer, options.expected_invalidation))
+        sys.stdout.buffer.write(read_resume_component(context, options.role, options.expected_pointer,
+                                                     options.expected_invalidation, model_view=options.model_view))
         return 0
     if args.command == "resolve-resume":
         if args.arguments:
@@ -4133,8 +4264,14 @@ def main(argv=None):
         reader = argparse.ArgumentParser(prog="claim-run.sh --read-canonical-state")
         reader.add_argument("--role", required=True, choices=("STATE", "ROADMAP"))
         reader.add_argument("--expected-pointer")
+        reader.add_argument("--model-view", action="store_true")
         options = reader.parse_args(args.arguments)
-        sys.stdout.buffer.write(read_component(context, options.role, options.expected_pointer))
+        sys.stdout.buffer.write(read_component(context, options.role, options.expected_pointer, model_view=options.model_view))
+        return 0
+    if args.command == "pre-pointer-guards":
+        if args.arguments:
+            raise RotationError("pre-pointer read does not accept extra arguments")
+        sys.stdout.buffer.write(canonical(resolve_pre_pointer_guards(context)) + b"\n")
         return 0
     if args.command == "resolve":
         if args.arguments:
@@ -4147,6 +4284,10 @@ def main(argv=None):
         rotation.add_argument("--tokenizer-encoding", help="exact offline cl100k_base encoding; requires tiktoken 0.13.0")
         rotation.add_argument("--native-input", action="store_true",
                               help="require the admitted existing-owner native input lease; no caller observations")
+        rotation.add_argument("--archive-profile", choices=("pointer-v2", "group-v1"),
+                              help="keyed source archive choice; compact sources require group-v1")
+        rotation.add_argument("--successor-output-profile", choices=("pooled-pair-v1",),
+                              help="explicit versioned 131072-byte combined STATE/ROADMAP successor budget")
         options = rotation.parse_args(args.arguments)
         if options.native_input and not options.tokenizer_encoding:
             rotation.error("--native-input requires --tokenizer-encoding")
@@ -4155,7 +4296,9 @@ def main(argv=None):
                        else helper.token_calibration_contract_v1() if options.tokenizer_encoding
                        else helper.calibration_contract_v1())
         result = run_canonical_rotation_v1(context, Path(options.owner_map), calibration,
-                                         tokenizer_encoding=options.tokenizer_encoding, native_input=options.native_input)
+                                         tokenizer_encoding=options.tokenizer_encoding, native_input=options.native_input,
+                                         archive_profile=options.archive_profile,
+                                         successor_output_profile=options.successor_output_profile)
         sys.stdout.buffer.write(canonical(result) + b"\n")
         return 0
     if args.command == "recover":

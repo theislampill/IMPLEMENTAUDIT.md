@@ -2,6 +2,7 @@
 private selection; input arguments alone convey no admission or lifecycle credit.
 """
 import datetime
+import contextlib
 
 import hashlib
 
@@ -25,7 +26,7 @@ MAX_DISCOVERY = 256 * 1024
 
 MAX_SELECTED = 8
 
-def require(condition, code):
+def require(condition,code):
     if not condition:
         raise ValueError(code)
 
@@ -34,13 +35,13 @@ def digest(raw):
 
 def unique(pairs):
     out = {}
-    for key, value in pairs:
-        require(key not in out, "DUPLICATE_KEY")
+    for key,value in pairs:
+        require(key not in out,"DUPLICATE_KEY")
         out[key] = value
     return out
 
 def parse(raw):
-    return json.loads(raw, object_pairs_hook=unique)
+    return json.loads(raw,object_pairs_hook=unique)
 
 def canonical_path(value):
     text = str(value)
@@ -53,63 +54,57 @@ def physical(path):
     with custody.held_file(lexical) as stream:
         info=os.fstat(stream.fileno())
         require(stat.S_ISREG(info.st_mode) and info.st_nlink==1,"SOURCE_NOT_REGULAR_OR_HARDLINK")
-        return {"path": str(lexical), "device": info.st_dev, "inode": info.st_ino}
+        return {"path": str(lexical),"device": info.st_dev,"inode": info.st_ino}
 
-def same_physical(info, expected):
-    return (info.st_dev, info.st_ino) == (expected["device"], expected["inode"])
+def same_physical(info,expected):
+    return (info.st_dev,info.st_ino) == (expected["device"],expected["inode"])
 
 def header(thread):
     path = custody.lexical_path(thread["path"])
     with custody.held_file(path) as stream:
         info = os.fstat(stream.fileno())
-        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1, "SOURCE_NOT_REGULAR_OR_HARDLINK")
-        source = {"path": str(path), "device": info.st_dev, "inode": info.st_ino}
-        # Discover only the first metadata line within the existing bounded
-        # prefix. No bytes after its LF are copied, parsed or retained. Mapping
-        # the held descriptor avoids byte-at-a-time unbuffered readline calls.
+        require(stat.S_ISREG(info.st_mode) and info.st_nlink == 1,"SOURCE_NOT_REGULAR_OR_HARDLINK")
+        source = {"path": str(path),"device": info.st_dev,"inode": info.st_ino}
         import mmap
-        length = min(info.st_size, MAX_RECORD + 1)
-        require(length > 0, "HEADER_RANGE_BOUND")
-        with mmap.mmap(stream.fileno(), length, access=mmap.ACCESS_READ) as prefix:
+        length = min(info.st_size,MAX_RECORD + 1)
+        require(length > 0,"HEADER_RANGE_BOUND")
+        with mmap.mmap(stream.fileno(),length,access=mmap.ACCESS_READ) as prefix:
             end = prefix.find(b"\n")
-            require(0 <= end < MAX_RECORD, "HEADER_RANGE_BOUND")
+            require(0 <= end < MAX_RECORD,"HEADER_RANGE_BOUND")
             raw = prefix[:end + 1]
         require(len(raw) <= MAX_RECORD and raw.endswith(b"\n") and
-                raw.find(b"\n") == len(raw) - 1, "HEADER_RANGE_BOUND")
+                raw.find(b"\n") == len(raw) - 1,"HEADER_RANGE_BOUND")
         cutoff = os.fstat(stream.fileno()).st_size
         row = parse(raw)
-        require(row.get("type") == "session_meta" and isinstance(row.get("payload"), dict), "HEADER_TYPE")
+        require(row.get("type") == "session_meta" and isinstance(row.get("payload"),dict),"HEADER_TYPE")
         payload = row["payload"]
-        fields = ("id", "session_id", "parent_thread_id", "agent_path", "cli_version", "cwd",
-                  "originator", "thread_source", "history_mode")
-        # The same held leaf and every held ancestor stay protected through
-        # parsing. held_file rechecks identity, hardlinks, reparsing and names
-        # before this provisional value can escape its closing guard.
-        return {"physical": source, "header_prefix": {"offset": 0, "bytes": len(raw),
-            "sha256": digest(raw), "ordinal": row.get("ordinal")},
+        fields = ("id","session_id","parent_thread_id","agent_path","cli_version","cwd",
+                  "originator","thread_source","history_mode")
+        return {"physical": source,"header_prefix": {"offset": 0,"bytes": len(raw),
+            "sha256": digest(raw),"ordinal": row.get("ordinal")},
             "metadata": {key: payload[key] for key in fields if key in payload},
             "cutoff_bytes": cutoff}
 
 def child_cli_version(selection):
     """A new child uses the pinned running host, not the old root header."""
     version = selection.get('native_version')
-    require(isinstance(version, str) and version.startswith('codex-cli ') and
-            len(version.split()) == 2, 'NATIVE_CHILD_VERSION_UNBOUND')
+    require(isinstance(version,str) and version.startswith('codex-cli ') and
+            len(version.split()) == 2,'NATIVE_CHILD_VERSION_UNBOUND')
     return version.removeprefix('codex-cli ')
 
 
-def validate_relation(selection, root, child, root_header, child_header):
+def validate_relation(selection,root,child,root_header,child_header):
     ROOT_ID = selection['root_thread_id']
     CLI_VERSION = selection['cli_version']
     CWD = Path(selection['cwd'])
     require(root.get("id") == root.get("sessionId") == ROOT_ID and root.get("parentThreadId") is None,
             "WRONG_ROOT_NATIVE_RELATION")
     child_id = child.get("id")
-    require(isinstance(child_id, str) and child_id and child_id != ROOT_ID and
+    require(isinstance(child_id,str) and child_id and child_id != ROOT_ID and
             child.get("sessionId") == child_id and child.get("parentThreadId") == ROOT_ID and
             child.get("source_kind") == "subAgent" and child.get("threadSource") == "subagent",
             "WRONG_CHILD_NATIVE_RELATION")
-    for native, meta, ident in ((root, root_header, ROOT_ID), (child, child_header, child_id)):
+    for native,meta,ident in ((root,root_header,ROOT_ID),(child,child_header,child_id)):
         require(native.get("cliVersion") == meta.get("cli_version") == (CLI_VERSION if ident == ROOT_ID else child_cli_version(selection)) and
                 native.get("cwd") == meta.get("cwd") == str(CWD) and
                 native.get("ephemeral") is False and native.get("historyMode") == "paginated" and
@@ -117,53 +112,53 @@ def validate_relation(selection, root, child, root_header, child_header):
                 "VERSION_QUALIFIED_HEADER_RELATION_CHANGED")
     require(child_header.get("parent_thread_id") == ROOT_ID and
             child_header.get("thread_source") == "subagent" and
-            isinstance(child_header.get("agent_path"), str) and child_header["agent_path"].startswith("/root/"),
+            isinstance(child_header.get("agent_path"),str) and child_header["agent_path"].startswith("/root/"),
             "CHILD_HEADER_PARENT_OR_TASK_CHANGED")
     return child_id
 
 def public_record(row):
-    require(isinstance(row, dict) and row.get("type") == "response_item", "PUBLIC_RECORD_REQUIRED")
+    require(isinstance(row,dict) and row.get("type") == "response_item","PUBLIC_RECORD_REQUIRED")
     p = row.get("payload")
-    require(isinstance(p, dict) and p.get("type") == "message" and p.get("role") == "assistant" and
-            p.get("phase") in ("commentary", "final_answer"), "PUBLIC_RECORD_REQUIRED")
+    require(isinstance(p,dict) and p.get("type") == "message" and p.get("role") == "assistant" and
+            p.get("phase") in ("commentary","final_answer"),"PUBLIC_RECORD_REQUIRED")
     meta = row.get("metadata")
-    require(isinstance(meta, dict) and meta.get("client_authored") is False, "HOST_RETAINED_RECORD_REQUIRED")
+    require(isinstance(meta,dict) and meta.get("client_authored") is False,"HOST_RETAINED_RECORD_REQUIRED")
     retained = meta.get("retained_source")
-    require(isinstance(retained, dict) and retained.get("complete") is True and
-            isinstance(retained.get("revision"), str) and retained["revision"].startswith("retained_"),
+    require(isinstance(retained,dict) and retained.get("complete") is True and
+            isinstance(retained.get("revision"),str) and retained["revision"].startswith("retained_"),
             "COMPLETE_RETAINED_REVISION_REQUIRED")
     ident = retained.get("id")
-    require(isinstance(ident, dict) and ident.get("message_id") == p.get("id") and
-            isinstance(p.get("id"), str) and p["id"] and ident.get("role") == "assistant" and
-            isinstance(ident.get("turn_id"), str) and ident["turn_id"], "RETAINED_IDENTITY_CHANGED")
+    require(isinstance(ident,dict) and ident.get("message_id") == p.get("id") and
+            isinstance(p.get("id"),str) and p["id"] and ident.get("role") == "assistant" and
+            isinstance(ident.get("turn_id"),str) and ident["turn_id"],"RETAINED_IDENTITY_CHANGED")
     content = p.get("content")
-    require(isinstance(content, list) and len(content) == 1 and isinstance(content[0], dict) and
-            set(content[0]) == {"type", "text", "annotations", "logprobs"} and
+    require(isinstance(content,list) and len(content) == 1 and isinstance(content[0],dict) and
+            set(content[0]) == {"type","text","annotations","logprobs"} and
             content[0]["annotations"] == [] and content[0]["logprobs"] == [] and content[0]["type"] == "output_text" and
-            isinstance(content[0]["text"], str), "PUBLIC_TEXT_SHAPE")
-    require(type(row.get("ordinal")) is int and row["ordinal"] >= 0, "SOURCE_ORDINAL_REQUIRED")
+            isinstance(content[0]["text"],str),"PUBLIC_TEXT_SHAPE")
+    require(type(row.get("ordinal")) is int and row["ordinal"] >= 0,"SOURCE_ORDINAL_REQUIRED")
     body = content[0]["text"].encode("utf-8")
-    return {"id": p["id"], "turn_id": ident["turn_id"], "revision": retained["revision"],
-            "phase": p["phase"], "body_bytes": len(body), "body_sha256": digest(body), "ordinal": row["ordinal"]}
+    return {"id": p["id"],"turn_id": ident["turn_id"],"revision": retained["revision"],
+            "phase": p["phase"],"body_bytes": len(body),"body_sha256": digest(body),"ordinal": row["ordinal"]}
 
-def read_public(path, source, locator, cutoff):
-    require(isinstance(locator, dict) and set(locator) == {"offset", "bytes", "sha256", "ordinal"}, "LOCATOR_SHAPE")
-    start, size = locator["offset"], locator["bytes"]
+def read_public(path,source,locator,cutoff):
+    require(isinstance(locator,dict) and set(locator) == {"offset","bytes","sha256","ordinal"},"LOCATOR_SHAPE")
+    start,size = locator["offset"],locator["bytes"]
     require(type(start) is int and type(size) is int and type(cutoff) is int and
-            start > 0 and 0 < size <= MAX_RECORD and start + size <= cutoff, "PUBLIC_RANGE_BOUND")
+            start > 0 and 0 < size <= MAX_RECORD and start + size <= cutoff,"PUBLIC_RANGE_BOUND")
     path = custody.lexical_path(path)
-    require(physical(path) == source, "PUBLIC_SOURCE_CHANGED")
+    require(physical(path) == source,"PUBLIC_SOURCE_CHANGED")
     with custody.held_file(path) as stream:
         opened = os.fstat(stream.fileno())
-        require(same_physical(opened, source) and opened.st_size >= cutoff, "PUBLIC_SOURCE_CHANGED")
+        require(same_physical(opened,source) and opened.st_size >= cutoff,"PUBLIC_SOURCE_CHANGED")
         stream.seek(start-1)
-        require(stream.read(1) == b"\n", "PUBLIC_RECORD_BOUNDARY")
+        require(stream.read(1) == b"\n","PUBLIC_RECORD_BOUNDARY")
         raw = stream.read(size)
-        require(len(raw) == size and raw.endswith(b"\n") and digest(raw) == locator["sha256"], "PUBLIC_BYTES_CHANGED")
-        require(same_physical(os.fstat(stream.fileno()), source), "PUBLIC_SOURCE_CHANGED")
-    require(physical(path) == source, "PUBLIC_SOURCE_CHANGED")
+        require(len(raw) == size and raw.endswith(b"\n") and digest(raw) == locator["sha256"],"PUBLIC_BYTES_CHANGED")
+        require(same_physical(os.fstat(stream.fileno()),source),"PUBLIC_SOURCE_CHANGED")
+    require(physical(path) == source,"PUBLIC_SOURCE_CHANGED")
     result = public_record(parse(raw))
-    require(result["ordinal"] == locator["ordinal"], "PUBLIC_ORDINAL_CHANGED")
+    require(result["ordinal"] == locator["ordinal"],"PUBLIC_ORDINAL_CHANGED")
     return result
 
 def discover_public(source):
@@ -175,39 +170,39 @@ def discover_public(source):
     """
     path = Path(source["physical"]["path"])
     cutoff = source["cutoff_bytes"]
-    start = max(source["header_prefix"]["bytes"], cutoff - MAX_DISCOVERY)
-    require(physical(path) == source["physical"], "DISCOVERY_SOURCE_CHANGED")
+    start = max(source["header_prefix"]["bytes"],cutoff - MAX_DISCOVERY)
+    require(physical(path) == source["physical"],"DISCOVERY_SOURCE_CHANGED")
     with custody.held_file(path) as stream:
-        require(same_physical(os.fstat(stream.fileno()), source["physical"]), "DISCOVERY_SOURCE_CHANGED")
+        require(same_physical(os.fstat(stream.fileno()),source["physical"]),"DISCOVERY_SOURCE_CHANGED")
         stream.seek(start)
         raw = stream.read(cutoff-start)
-    require(len(raw) == cutoff-start and physical(path) == source["physical"], "DISCOVERY_SOURCE_CHANGED")
+    require(len(raw) == cutoff-start and physical(path) == source["physical"],"DISCOVERY_SOURCE_CHANGED")
     offset = start
     pieces = raw.splitlines(keepends=True)
     if start > source["header_prefix"]["bytes"] and pieces:
         offset += len(pieces.pop(0))
     chosen = None
-    for index, block in enumerate(pieces):
-        require(index < 2048, "DISCOVERY_RECORD_COUNT_BOUND")
+    for index,block in enumerate(pieces):
+        require(index < 2048,"DISCOVERY_RECORD_COUNT_BOUND")
         if block.endswith(b"\n") and len(block) <= MAX_RECORD:
             row = parse(block)
-            p = row.get("payload", {}) if isinstance(row, dict) else {}
-            if row.get("type") == "response_item" and p.get("type") == "message" and p.get("role") == "assistant" and p.get("phase") in ("commentary", "final_answer"):
+            p = row.get("payload",{}) if isinstance(row,dict) else {}
+            if row.get("type") == "response_item" and p.get("type") == "message" and p.get("role") == "assistant" and p.get("phase") in ("commentary","final_answer"):
                 candidate = public_record(row)
-                chosen = {"offset": offset, "bytes": len(block), "sha256": digest(block), "ordinal": candidate["ordinal"]}
+                chosen = {"offset": offset,"bytes": len(block),"sha256": digest(block),"ordinal": candidate["ordinal"]}
         offset += len(block)
-    require(chosen is not None, "NO_PUBLIC_RECORD_IN_BOUNDED_DISCOVERY")
-    return [chosen], {"offset": start, "bytes": len(raw), "sha256": digest(raw),
-                       "cutoff_bytes": cutoff, "classification": "BOUNDED_DISCOVERY_ONLY"}
+    require(chosen is not None,"NO_PUBLIC_RECORD_IN_BOUNDED_DISCOVERY")
+    return [chosen],{"offset": start,"bytes": len(raw),"sha256": digest(raw),
+                       "cutoff_bytes": cutoff,"classification": "BOUNDED_DISCOVERY_ONLY"}
 
-def bind_public(source, native):
+def bind_public(source,native):
     require(all(source.get(key) == native.get(key) for key in
-                ("id", "turn_id", "phase", "body_bytes", "body_sha256")), "NATIVE_PUBLIC_ID_BODY_PHASE_TURN_DIFFERS")
+                ("id","turn_id","phase","body_bytes","body_sha256")),"NATIVE_PUBLIC_ID_BODY_PHASE_TURN_DIFFERS")
 
-def same_selection(expected, current):
-    require(expected == current, "SELECTED_PUBLIC_REVISION_OR_RECORD_CHANGED")
+def same_selection(expected,current):
+    require(expected == current,"SELECTED_PUBLIC_REVISION_OR_RECORD_CHANGED")
 
-def owning_host(selection, reader):
+def owning_host(selection,reader):
     HOST_PID = selection['host_process']['pid']
     HOST_START = selection['host_process']['created_utc']
     DESKTOP_PID = selection['desktop_process']['pid']
@@ -218,16 +213,16 @@ def owning_host(selection, reader):
     BINARY_SHA256 = selection['native_executable']['sha256']
     powershell = custody.trusted_system_tool('powershell.exe')
     cim = powershell.parent / 'Modules' / 'CimCmdlets' / 'CimCmdlets.psd1'
-    require(cim.is_file() and Path(os.path.realpath(cim)) == cim, 'TRUSTED_CIM_MODULE_ABSENT')
-    script = "Import-Module -Name '" + str(cim).replace("'", "''") + "' -Force -ErrorAction Stop; "
+    require(cim.is_file() and Path(os.path.realpath(cim)) == cim,'TRUSTED_CIM_MODULE_ABSENT')
+    script = "Import-Module -Name '" + str(cim).replace("'","''") + "' -Force -ErrorAction Stop; "
     script += r'''$targetPid = ''' + str(os.getpid()) + r'''; $rows = @(); $seen = @{}; for ($n=0; $n -lt 12 -and $targetPid -gt 0; $n++) { if ($seen.ContainsKey($targetPid)) { break }; $seen[$targetPid]=$true; $p=CimCmdlets\Get-CimInstance Win32_Process -Filter "ProcessId=$targetPid"; if (-not $p) { break }; $rows += [pscustomobject]@{pid=[int]$p.ProcessId; parent_pid=[int]$p.ParentProcessId; name=$p.Name; path=$p.ExecutablePath; created_utc=$p.CreationDate.ToUniversalTime().ToString('o')}; $targetPid=[int]$p.ParentProcessId }; $rows | ConvertTo-Json -Depth 3 -Compress'''
-    run = subprocess.run([str(powershell), "-NoProfile", "-Command", script], capture_output=True,
-        timeout=12, creationflags=subprocess.CREATE_NO_WINDOW)
-    require(run.returncode == 0 and len(run.stdout) <= 32768, "OWNING_HOST_READ_FAILED")
+    run = subprocess.run([str(powershell),"-NoProfile","-Command",script],capture_output=True,
+        timeout=12,creationflags=subprocess.CREATE_NO_WINDOW)
+    require(run.returncode == 0 and len(run.stdout) <= 32768,"OWNING_HOST_READ_FAILED")
     rows = parse(run.stdout)
-    require(isinstance(rows, list), "OWNING_HOST_ANCESTRY_SHAPE")
-    native = next((row for row in rows if row.get("pid") == HOST_PID), None)
-    desktop = next((row for row in rows if row.get("pid") == DESKTOP_PID), None)
+    require(isinstance(rows,list),"OWNING_HOST_ANCESTRY_SHAPE")
+    native = next((row for row in rows if row.get("pid") == HOST_PID),None)
+    desktop = next((row for row in rows if row.get("pid") == DESKTOP_PID),None)
     require(native is not None and desktop is not None and native.get("name") == "codex.exe" and
             native.get("parent_pid") == DESKTOP_PID and native.get("created_utc") == HOST_START and
             desktop.get("created_utc") == DESKTOP_START and desktop.get("name") == "ChatGPT.exe" and
@@ -326,8 +321,6 @@ def run_held_ordinary_receiver_v1(selection, source_pin):
             if key.casefold() in {'systemroot', 'windir', 'systemdrive', 'comspec', 'pathext', 'temp', 'tmp',
                                  'userprofile', 'localappdata', 'appdata', 'programfiles', 'programfiles(x86)'} }
         paths = [Path(python_pin['path']).parent]
-        # Preserve the existing native owners' fixed host-tool discovery while
-        # excluding the caller PATH and Git/Python configuration overrides.
         for key in ('ProgramFiles', 'ProgramFiles(x86)'):
             if os.environ.get(key):
                 git_root = Path(os.environ[key]) / 'Git'
@@ -614,8 +607,6 @@ def acquire_owned_stdio_public_v1(source, native_item, start_offset, cutoff, obs
             payload = row['payload']
             if row.get('type') == 'turn_context' or (row.get('type') == 'event_msg' and payload.get('type') == 'task_started'):
                 active_turn = payload.get('turn_id')
-            # Other records are classified only. Their text/summary/replacement
-            # bodies supply no public proof and never escape this function.
             if row.get('type') == 'response_item' and payload.get('type') == 'message' and payload.get('role') == 'assistant' and payload.get('id') == native_item['id']:
                 require(selected is None and active_turn == native_item['turn_id'], 'OWNED_STDIO_PUBLIC_ID_OR_ACTIVE_TURN')
                 body = observation_owner.public_message(row, phase=native_item['phase'],
@@ -648,15 +639,11 @@ def _held_owned_stdio_child_discovery_v1(selected, logical_task):
                 nonlocal entry_count,directory_count,file_count
                 require(depth<=3,'OWNED_STDIO_HEADER_DISCOVERY_DEPTH_BOUND')
                 held.enter_context(custody.held_directory(directory));directory_count+=1
-                # os.scandir and entry.stat errors propagate. Never use glob,
-                # which suppresses enumeration PermissionError on this runtime.
                 with os.scandir(directory) as entries:
                     for entry in entries:
                         entry_count+=1
                         require(entry_count<=128,'OWNED_STDIO_HEADER_DISCOVERY_ENTRY_BOUND')
                         path=directory/entry.name
-                        # Windows DirEntry.stat may report nlink=0; obtain the
-                        # actual path metadata before the held relative open.
                         info=os.lstat(path)
                         require(not stat.S_ISLNK(info.st_mode) and not getattr(info,'st_file_attributes',0)&0x400,
                             'OWNED_STDIO_DISCOVERY_ALIAS_REFUSED')
@@ -706,8 +693,6 @@ def _subject_from_owned_stdio_episode_v1(runtime, episode, native_call):
             'actual_child_identity':{'thread_id':child_id,'parent_thread_id':parent_id,'agent_path':expected_path}}
 
 
-# Live acquisition uses the existing producer, file custody and sticky kernel
-# cancellation capability. This creates no thread, store, source selection or H0.
 def validate_lifecycle_item_v1(ledger, item, completed, raw=False):
     """Pinned 0.153.4 conservative shapes; terminal transport is not success.
 
@@ -785,9 +770,11 @@ def validate_lifecycle_item_v1(ledger, item, completed, raw=False):
     if 'success' in item:need(item['success'] is None or type(item['success']) is bool)
 
 
+
+
 class OwnedStdioLiveProducerV1:
     def __init__(self, process, source_owner, claim_owner, producer_pins, *, emit,
-                 selected_thread_id=None, native_module=None):
+                 selected_thread_id=None, native_module=None, observation_profile=None):
         import types
         require(type(process) is subprocess.Popen and process.poll() is None and
                 process.stdin is not None and process.stdout is not None and
@@ -804,22 +791,38 @@ class OwnedStdioLiveProducerV1:
                 holder = claim_owner.PinnedFile(Path(pin['path']), max_bytes=512*1024)
                 self.held.append(holder)
                 source_owner._np_read_pin(pin,512*1024)
-            # Read exactly the held, verified loop bytes; normal import path
-            # search and a later hash of already executing code are not used.
             loop_raw = source_owner._np_read_pin(loop_pin,128*1024)
             module = types.ModuleType('_owned_stdio_live_loop_'+digest(loop_raw))
             module.__file__ = loop_pin['path']
             exec(compile(loop_raw,loop_pin['path'],'exec',dont_inherit=True),module.__dict__)
-            self.loop = module.OwnedStdioLoop(process,source_owner,selected_thread_id=selected_thread_id,
-                emit=emit,mode='strict',native_module=native_module)
-            self.loop._live_producer = self
-            self.loop.ledger._lifecycle_validator = validate_lifecycle_item_v1
             self.process_identity = claim_owner.native_process_identity_v1(process.pid)
             self.producer_identity = claim_owner.native_process_identity_v1(os.getpid())
             self._stdio = (process.stdin,process.stdout,process.stdin.fileno(),process.stdout.fileno())
             self._sealed = None
+            self._dg18_runtime = None
+            self._dg18_pending = None
+            self._dg18_gate = None
+            self._dg18_pre_d = None
+            profile_kwargs = {} if observation_profile is None else {'observation_profile':observation_profile}
+            custody = getattr(process, '_or_custody_v1', None)
+            if custody is None:
+                self.loop = module.OwnedStdioLoop(process,source_owner,selected_thread_id=selected_thread_id,
+                    emit=emit,mode='strict',native_module=native_module,**profile_kwargs)
+                self.loop._live_producer = self
+            else:
+                loop = module.OwnedStdioLoop(process,source_owner,selected_thread_id=selected_thread_id,
+                    emit=emit,mode='strict',native_module=native_module,start_workers=False,**profile_kwargs)
+                loop._live_producer = self
+                self.loop, self._or_custody = loop, custody
+                custody.bind_v1(self, loop)
+                loop.start_workers_v1()
+            self.loop.ledger._lifecycle_validator = validate_lifecycle_item_v1
         except BaseException:
-            for holder in reversed(self.held):holder.close()
+            failures = []
+            for holder in reversed(self.held):self._close_pin_v1(holder, failures)
+            custody = self.__dict__.get('_or_custody')
+            if custody is not None:
+                for error in failures:custody.cleanup_errors.append('pin_close:' + repr(error)[:300])
             raise
 
     def check(self):
@@ -840,8 +843,6 @@ class OwnedStdioLiveProducerV1:
         require(not self._cancelled.is_set(), 'LIVE_CAPTURE_CANCELLED_BEFORE_SIGNAL_INSTALL')
         nonce = secrets.token_hex(16)
         try:
-            # Failure/EOF before event installation is sticky. Installation and
-            # the final publication fence share the reader's state lock.
             with self.loop._state_lock:
                 self.loop.live_acquisition_facts_v1()
                 self.signal = self.claim.NativeCancellationSignalV1(nonce)
@@ -859,14 +860,12 @@ class OwnedStdioLiveProducerV1:
         selected, custody_owner, protocol, helpers, _ = runtime
         require(self._sealed is None, 'LIVE_ACQUISITION_ALREADY_SEALED')
         self.check()
-        require(self.process.args == [selected['native_executable']['path'],'app-server','--listen','stdio://'] and
+        require(self.process.args == self.source_owner.owned_stdio_launch_argv_v1(selected) and
                 self.process_identity['image'] == selected['native_executable']['path'] and
                 self.pins == {'runner':selected['capture_producer_pin'],
                     **{key:selected['producer_dependencies'][name] for key,name in
                        (('loop','owned_stdio_loop.py'),('claim','claim-run-rotation.py'),('helper','bounded_source_owner.py'),('source_owner','compaction-source-owner-codex-app.py'))}},
                 'LIVE_PRODUCER_OR_LAUNCH_DIFFERS')
-        # The loop returns only facts retained at actual send/reply, under its
-        # ingress barrier. No caller supplies a thread/read response or flag.
         facts = self.loop.live_acquisition_facts_v1()
         require(facts['thread_id'] == selected['root_thread_id'] and facts['source_path'] == selected['root_source'] and
                 facts['thread_start']['experimentalRawEvents'] is True and
@@ -897,16 +896,653 @@ class OwnedStdioLiveProducerV1:
                     self.loop.live_acquisition_facts_v1() == facts, 'LIVE_CAPTURE_INVALIDATED_DURING_SEAL')
             self.signal.check()
             self._sealed = record
+            self._dg18_runtime = runtime
         return json.loads(json.dumps(record))
+
+    def dg18_maintenance_gate_v1(self, *, deadline=None):
+        """Select CAP's mechanical hold; no caller flag can disable a held D."""
+        if deadline is not None:
+            self.loop._budget(deadline)
+        if self._sealed is None:
+            return None
+        if self.source_owner.selected_source_pin_v1() is None:
+            try:
+                current = _dg18_cso_v1(self.source_owner, 'owned_stdio_current_window_v1')(None, self._sealed)
+            except ValueError:
+                current = True
+            require(current is False and self._dg18_gate is None,
+                    'DG18_SEALED_CURRENT_CAPTURE_REQUIRES_FIXED_SELECTION')
+            return None
+        require(self._dg18_runtime is not None, 'DG18_SELECTED_MAINTENANCE_RUNTIME_ABSENT')
+        runtime = self._dg18_runtime
+        require(runtime[0] == self.source_owner._np_selection(), 'DG18_MAINTENANCE_SELECTION_CHANGED')
+        current_window = _dg18_current_window_v1(runtime[0], self.source_owner, self._sealed)
+        with self.loop._state_lock:
+            ingress = (self.loop._raw_epoch, self.loop.ledger, frozenset(self.loop.ledger._children), self.loop._inbound)
+        if self._dg18_pending is None:
+            self._dg18_pending = _load_dg18_pending_owner_v1(runtime, self, self.source_owner)
+        if not current_window:
+            profile = self._dg18_pending.read_selected_dg18_operation_profile_v1(
+                deadline=deadline, claim_owner=self.claim)
+            require(profile.get('schema') == 'implementaudit.dg18-maintenance-profile.v1' and
+                    profile.get('authority_ceiling') == 'NONE' and
+                    profile.get('status') == 'NO_DG18_MAINTENANCE_HOLD' and self._dg18_gate is None,
+                    'DG18_MAINTENANCE_HOLD_CANNOT_SELECT_HISTORICAL_PROFILE')
+            return None
+        _dg18_profile_v1(self.source_owner, runtime[0], 'maintenance')  # Health never stands in.
+        if self._dg18_gate is not None and self._dg18_gate.audit_binding is not None:
+            reader = getattr(self._dg18_pending, 'read_selected_dg18_d_audit_v1', None)
+            require(callable(reader), 'DG18_POST_ACCEPTANCE_OWNER_READER_ABSENT')
+            report = reader(deadline=deadline)
+            with self.loop._state_lock:
+                require(ingress == (self.loop._raw_epoch, self.loop.ledger,
+                        frozenset(self.loop.ledger._children), self.loop._inbound),
+                        'DG18_POST_ACCEPTANCE_INGRESS_DURING_OWNER_READ')
+                self._dg18_gate.verify_audit_v1(report)
+            return self._dg18_gate
+        held = self._dg18_pending.read_selected_dg18_maintenance_hold_v1(deadline=deadline)
+        require(held.get('schema') == 'implementaudit.dg18-maintenance-hold-binding.v1' and
+                held.get('authority_ceiling') == 'NONE', 'DG18_MAINTENANCE_OWNER_READ_SHAPE')
+        if held.get('status') == 'NO_DG18_MAINTENANCE_HOLD':
+            require(self._dg18_gate is None, 'DG18_MAINTENANCE_HOLD_DISAPPEARED')
+            if self._dg18_pre_d is not None:
+                binding = self._dg18_pending.read_selected_dg18_pre_d_lifecycle_v1(
+                    deadline=deadline, claim_owner=self.claim)
+                with self.loop._state_lock:
+                    require(ingress == (self.loop._raw_epoch, self.loop.ledger,
+                            frozenset(self.loop.ledger._children), self.loop._inbound),
+                            'DG18_PRE_D_INGRESS_DURING_OWNER_READ')
+                    self._dg18_pre_d.verify_binding_v1(binding)
+                return self._dg18_pre_d
+            profile = self._dg18_pending.read_selected_dg18_operation_profile_v1(
+                deadline=deadline, claim_owner=self.claim)
+            require(profile.get('schema') == 'implementaudit.dg18-maintenance-profile.v1' and
+                    profile.get('authority_ceiling') == 'NONE' and
+                    profile.get('status') == 'NO_DG18_MAINTENANCE_HOLD',
+                    'DG18_CANONICAL_OR_OPERATION_HOLD_PREVENTS_ABSENCE')
+            return None
+        require(held.get('status') == 'D_HELD_MECHANICAL_ONLY', 'DG18_MAINTENANCE_HOLD_UNAVAILABLE')
+        if self._dg18_gate is None:
+            with self.loop._state_lock:
+                self.loop._check()
+                require(not self.loop._inbound and ingress == (self.loop._raw_epoch, self.loop.ledger,
+                        frozenset(self.loop.ledger._children), self.loop._inbound),
+                        'DG18_MAINTENANCE_INGRESS_DURING_HOLD_BINDING')
+                self._dg18_gate = _Dg18MaintenanceSenderV1(runtime, self, self.source_owner, self._dg18_pending, held)
+                self.loop._dg18_maintenance = self._dg18_gate
+        self._dg18_gate.verify_hold_v1(held)
+        return self._dg18_gate
 
     def cancel_now(self):
         self._cancelled.set()
         if self.signal is not None and self.signal.handle:self.signal.signal()
 
+    FINISH_STDIO_SECONDS = 2.0
+
     def finish(self):
-        self.cancel_now()
-        if self.signal is not None:self.signal.close()
-        for holder in reversed(self.held):holder.close()
+        """Idempotent. Every step is attempted; the first failure (an interrupt before any ordinary error) is
+        raised after all of them ran. A successful run does exactly what it did before (C02 included)."""
+        failures = []
+        def attempt(action):
+            try:
+                action()
+            except BaseException as error:
+                failures.append(error)
+        attempt(self.cancel_now)
+        if self.signal is not None:attempt(self.signal.close)
+        for holder in reversed(self.held):self._close_pin_v1(holder, failures)
+        custody = self.__dict__.get('_or_custody')
+        if custody is not None:
+            attempt(lambda: custody.request_stop_v1('PRODUCER_FINISH'))
+            if custody.finalizer == 'LAUNCHER':
+                import time
+                attempt(lambda: custody.finalize_v1(time.monotonic() + self.FINISH_STDIO_SECONDS))
+        interrupts = [error for error in failures if not isinstance(error, Exception)]
+        if interrupts or failures:
+            raise (interrupts or failures)[0]
+
+    def _close_pin_v1(self, holder, failures):
+        """Exactly one close attempt per pin (identity-tracked). A failed or interrupted close is never retried:
+        under the R2 custody a second close refuses, and under the old one it could falsely report release. The
+        pin stays outstanding with its close error; custody is then never reported released."""
+        attempted = self.__dict__.setdefault('_pins_attempted', [])
+        if any(holder is item for item in attempted):
+            return
+        attempted.append(holder)
+        try:
+            holder.close()
+        except BaseException as error:
+            failures.append(error)
+            self.__dict__.setdefault('_pins_outstanding', []).append((holder, pin_close_error_v1(error)))
+
+    def outstanding_pins_v1(self):
+        """Report only (never closes): every pin whose single close attempt failed, with its close error."""
+        return [{'pin': str(getattr(holder, 'path', '?')), 'close_error': dict(error)}
+                for holder, error in (self.__dict__.get('_pins_outstanding') or [])]
+
+
+def custody_cleanup_unresolved_v1(error):
+    """Recognise the R2 CustodyCleanupError by duck typing (both attributes present), importing nothing."""
+    return hasattr(error, 'primary_error') and hasattr(error, 'cleanup_error')
+
+
+def pin_close_error_v1(error):
+    record = {'type': type(error).__name__, 'error': repr(error)[:300]}
+    if custody_cleanup_unresolved_v1(error):
+        record.update(cleanup_unresolved=True, primary_error=repr(error.primary_error)[:300],
+                      cleanup_error=repr(error.cleanup_error)[:300])
+    return record
+
+
+def _load_dg18_pending_owner_v1(runtime, producer, source_owner):
+    return load_dg18_pending_owner_v1(runtime, producer.claim, source_owner)
+
+
+def _dg18_cso_v1(owner, name):
+    fn = getattr(owner, name, None)
+    require(callable(fn), 'DG18_COMPATIBILITY_OWNER_ABSENT')
+    return fn
+
+
+def _dg18_profile_v1(owner, selected, purpose):
+    return _dg18_cso_v1(owner, 'owned_stdio_selected_profile_v1')(selected, purpose=purpose)
+
+
+def _dg18_current_window_v1(selected, source_owner, captured):
+    """CSO classifies (health scope, exact version/image); unknown raises, never historical False."""
+    active = _dg18_cso_v1(source_owner, 'owned_stdio_current_window_v1')(selected, captured)
+    require(type(active) is bool, 'DG18_CURRENT_WINDOW_INDETERMINATE')
+    return active
+
+
+def load_dg18_pending_owner_v1(runtime, claim_owner, source_owner):
+    """Use the existing CLAIM -> RCS -> CHP CAP pin, never a disk-selected hash."""
+    projection = claim_owner.projection_helper()
+    expected = projection._hot_projection_module.NATIVE_CHECKPOINT_WRITER_SHA256
+    require(type(expected) is str and re.fullmatch('[0-9a-f]{64}', expected), 'DG18_CAP_OWNER_PIN_ABSENT')
+    path = Path(source_owner.__file__).with_name('compaction-audit-pending.py')
+    pin = {'path': str(path), 'bytes': path.stat().st_size, 'sha256': expected}
+    pending = source_owner._np_module(pin, 'compaction-audit-pending.py', runtime[1])
+    require(all(callable(getattr(pending, name, None)) for name in (
+        'read_selected_dg18_maintenance_hold_v1', 'spend_selected_dg18_health_once_v1',
+        'read_selected_dg18_post_d_preflight_v1', 'hold_selected_dg18_health_request_v1',
+        'read_selected_dg18_operation_profile_v1')),
+        'DG18_CAP_MAINTENANCE_INTERFACE_ABSENT')
+    if runtime[0].get('dg18_maintenance_adoption') is not None:
+        require(callable(getattr(pending, 'read_selected_dg18_pre_health_operation_binding_v1', None)),
+                'DG18_CAP_PRE_HEALTH_ADOPTION_INTERFACE_ABSENT')
+    return pending
+
+
+def _require_dg18_health_effect_binding_v1(pending, runtime, held, params):
+    """The actual selected owner still reports five unproved predicates.
+
+    A mechanical spend and the existing full-scope model-turn acknowledgement
+    cannot fill them. This private boundary must be completed by that owner's
+    adopted entitlement implementation; no caller supplies a proof object or
+    a boolean bypass. Constructed tests replace only this private check.
+    """
+    if runtime[0].get('dg18_maintenance_adoption') is not None:
+        report = pending.read_selected_dg18_pre_health_operation_binding_v1(
+            effect='HEALTH_TURN', operation_id=held['operation_id'], D=held['D'],
+            selection_sha256=held['selection_sha256'], lifetime=held['lifetime'],
+            k3_pin=held['k3_pin'], current_R1=held['current_controller']['continuity_receipt'], params=params)
+        require(type(report) is dict and
+                report.get('schema') == 'implementaudit.dg18-pre-health-operation-binding.v1' and
+                report.get('status') == 'MECHANICAL_PRE_HEALTH_BINDING_GOVERNOR_PROFILE_UNADMITTED' and
+                report.get('authority_ceiling') == report.get('effect_entitlement') == 'NONE' and
+                report.get('effect_credential') is False, 'DG18_UNRECEIVED_PRE_HEALTH_OPERATION_BINDING')
+        raise ValueError('DG18_HEALTH_GOVERNOR_TRANSCRIPT_PROFILE_UNADMITTED')
+    pointer = runtime[0]['pending_owner']
+    report = pending.read_selected_dg18_post_d_preflight_v1(
+        pointer['store'], pointer['session_id'], pointer['owner_id'])
+    require(report.get('operation_id') == held['operation_id'] and
+            report.get('status') == 'BLOCKED_OWNER_OPERANDS' and report.get('effect_entitlement') == 'NONE',
+            'DG18_UNRECEIVED_EFFECT_ENTITLEMENT_OWNER_RESULT')
+    missing = report.get('missing_owner_operands')
+    require(type(missing) is list and missing and all(type(item) is str for item in missing),
+            'DG18_UNRECEIVED_EFFECT_ENTITLEMENT_OWNER_RESULT')
+    raise ValueError('DG18_HEALTH_EFFECT_ENTITLEMENT_UNPROVED:' + ','.join(missing))
+
+
+def _require_dg18_post_d_transfer_binding_v1(pending, runtime, held):
+    """Read the existing owner; OPEN alone never associates D or permits transfer."""
+    if runtime[0].get('dg18_maintenance_adoption') is not None:
+        report = pending.read_selected_dg18_pre_health_operation_binding_v1(
+            effect='INTERVAL_TRANSFER', operation_id=held['operation_id'], D=held['D'],
+            selection_sha256=held['selection_sha256'], lifetime=held['lifetime'],
+            k3_pin=held['k3_pin'], current_R1=held['current_controller']['continuity_receipt'], params=None)
+        require(type(report) is dict and
+                report.get('schema') == 'implementaudit.dg18-pre-health-operation-binding.v1' and
+                report.get('status') == 'MECHANICAL_PRE_HEALTH_BINDING_GOVERNOR_PROFILE_UNADMITTED' and
+                report.get('authority_ceiling') == report.get('effect_entitlement') == 'NONE' and
+                report.get('effect_credential') is False, 'DG18_UNRECEIVED_PRE_HEALTH_OPERATION_BINDING')
+        raise ValueError('DG18_POST_D_TRANSFER_GOVERNOR_TRANSCRIPT_PROFILE_UNADMITTED')
+    pointer = runtime[0]['pending_owner']
+    report = pending.read_selected_dg18_post_d_preflight_v1(
+        pointer['store'], pointer['session_id'], pointer['owner_id'])
+    require(report.get('operation_id') == held['operation_id'] and report.get('D') == held['D'] and
+            report.get('current_R1') == held['current_controller']['continuity_receipt'] and
+            report.get('CAP_D_assignment') == 'UNASSIGNED' and
+            report.get('current_route', {}).get('status') == 'CURRENT_REQUIRED_OPEN_OBSERVED_D_RELATION_UNPROVED' and
+            report.get('status') == 'BLOCKED_OWNER_OPERANDS' and report.get('effect_entitlement') == 'NONE',
+            'DG18_POST_D_TRANSFER_FIXED_OWNER_OPERANDS_UNAVAILABLE')
+    missing = report.get('missing_owner_operands')
+    require(type(missing) is list and missing and all(type(item) is str for item in missing),
+            'DG18_POST_D_TRANSFER_FIXED_OWNER_OPERANDS_UNAVAILABLE')
+    raise ValueError('DG18_POST_D_TRANSFER_ENTITLEMENT_UNPROVED:' + ','.join(missing))
+
+
+def _dg18_same_loaded_class_v1(value, expected):
+    """The declared factory/runtime roles load identical held bytes separately."""
+    actual = type(value)
+    if actual is expected:
+        return True
+    if actual.__name__ != expected.__name__ or set(actual.__dict__) != set(expected.__dict__):
+        return False
+    for key, wanted in expected.__dict__.items():
+        if key.startswith('__') and key != '__init__':
+            continue
+        observed = actual.__dict__[key]
+        if callable(wanted):
+            while hasattr(wanted, '__wrapped__'):
+                wanted = wanted.__wrapped__
+            while hasattr(observed, '__wrapped__'):
+                observed = observed.__wrapped__
+            if (getattr(observed, '__code__', None) != getattr(wanted, '__code__', None) or
+                    observed.__globals__.get(actual.__name__) is not actual):
+                return False
+        elif observed != wanted:
+            return False
+    return True
+
+
+def _dg18_original_producer_v1(runtime, producer, source_owner):
+    require(_dg18_same_loaded_class_v1(producer, OwnedStdioLiveProducerV1) and
+            producer.loop._live_producer is producer and producer.process is producer.loop.process and
+            producer._sealed is not None and runtime[0] == source_owner._np_selection(),
+            'DG18_ORIGINAL_SELECTED_PRODUCER_REQUIRED')
+    expected = runtime[0]['runtime_helpers']['bounded_source_owner.py']
+    require(all(producer.pins['helper'][key] == expected[key] for key in ('bytes', 'sha256')),
+            'DG18_FACTORY_AND_SELECTED_HELPER_BYTES_DIFFER')
+    producer.check()
+
+
+def enter_dg18_pre_d_lifecycle_v1(runtime, producer, source_owner, *, deadline):
+    """Install only a nonaccepting observer; no request or child is issued.
+
+    CAP derives the original W0/ARMED owner. The sole sender keeps existing
+    request semantics and rechecks that owner before each physical request.
+    Actual child entitlement/RETURN/JOIN remain their existing native owners.
+    """
+    _dg18_original_producer_v1(runtime, producer, source_owner)
+    require(source_owner.__dict__ is producer.source_owner.__dict__,
+            'DG18_PRE_D_EXECUTING_SOURCE_OWNER_CHANGED')
+    require(_dg18_current_window_v1(runtime[0], source_owner, producer._sealed),
+            'DG18_PRE_D_CURRENT_OBSERVATION_PROFILE_REQUIRED')
+    profile = _dg18_profile_v1(source_owner, runtime[0], 'maintenance')
+    loop = producer.loop
+    loop._budget(deadline)
+    require(loop._send_lock.acquire(blocking=False), 'DG18_PRE_D_SENDER_ALREADY_OCCUPIED')
+    changed = False
+    try:
+        require(producer._dg18_pre_d is None and producer._dg18_gate is None,
+                'DG18_PRE_D_INTERVAL_ALREADY_ENTERED_OR_HELD')
+        producer._dg18_runtime = runtime
+        if producer._dg18_pending is None:
+            producer._dg18_pending = _load_dg18_pending_owner_v1(runtime, producer, source_owner)
+        pending = producer._dg18_pending
+        require(callable(getattr(pending, 'read_selected_dg18_pre_d_lifecycle_v1', None)) and
+                callable(getattr(pending, 'hold_selected_dg18_pre_d_lifecycle_v1', None)),
+                'DG18_PRE_D_FIXED_OWNER_INTERFACE_ABSENT')
+        with pending.hold_selected_dg18_pre_d_lifecycle_v1(
+                deadline=deadline, claim_owner=producer.claim) as scope, loop._arm_lock:
+            with loop._state_lock:
+                loop._assert_interval_transferable()
+                require(getattr(loop.ledger, '_observation_profile', None) == profile,
+                        'DG18_PRE_D_LEDGER_OBSERVATION_PROFILE_CHANGED')
+                require(not loop.ledger._lifecycle and loop.ledger._failure is None and
+                        not loop.ledger._reservations and not loop.ledger._children and
+                        loop._dg18_maintenance is None and loop._rotation_observation_fence is None and
+                        loop._actual_read is not None and loop._actual_read[3] == loop._raw_epoch,
+                        'DG18_PRE_D_REQUIRES_ORIGINAL_UNACCEPTING_QUIET_START')
+                epoch, ledger = loop._raw_epoch, loop.ledger
+            binding = scope.read_lifecycle_v1()
+            require(binding.get('status') == 'PRE_C_ARMED', 'DG18_PRE_D_ENTRY_REQUIRES_ORIGINAL_PRE_C_W0')
+            producer.check()
+            with loop._state_lock:
+                loop._budget(min(deadline, scope.deadline))
+                loop._assert_interval_transferable()
+                require(loop._raw_epoch == epoch and loop.ledger is ledger and not ledger._children,
+                        'DG18_PRE_D_ENTRY_INGRESS_CHANGED')
+                require(getattr(ledger, '_observation_profile', None) == profile,
+                        'DG18_PRE_D_LEDGER_OBSERVATION_PROFILE_CHANGED')
+                gate = source_owner._Dg18PreDLifecycleV1(runtime, producer, source_owner, pending, binding)
+                ledger._lifecycle_validator = validate_lifecycle_item_v1
+                ledger._lifecycle = True
+                ledger._failure = 'NONACCEPTING_LIFECYCLE_INTERVAL'
+                producer._dg18_pre_d = loop._dg18_maintenance = gate
+                changed = True
+        return {'schema': 'implementaudit.dg18-pre-d-observer.v1',
+                'status': 'NONACCEPTING_LIFECYCLE_OBSERVER_INSTALLED',
+                'operation_id': binding['operation_id'], 'w0_digest': binding['w0_digest'],
+                'authority_ceiling': 'NONE', 'effect_entitlement': 'NONE',
+                'next_native_request': 'EXISTING_SEPARATELY_ENTITLED_CALLER_ONLY'}
+    except BaseException as error:
+        if changed:
+            loop._record_failure(error)
+        raise
+    finally:
+        loop._send_lock.release()
+
+
+
+
+def bind_dg18_maintenance_health_v1(runtime, producer, source_owner, params):
+    """Bind the verified health intent to the selected hold, without sending."""
+    params = __import__('copy').deepcopy(params)
+    _dg18_original_producer_v1(runtime, producer, source_owner)
+    producer._dg18_runtime = runtime
+    gate = producer.dg18_maintenance_gate_v1()
+    if gate is None:
+        return None
+    loop = producer.loop
+    require(loop._send_lock.acquire(blocking=False), 'DG18_SENDER_ALREADY_OCCUPIED')
+    try:
+        with loop._state_lock:
+            snapshot = gate.snapshot_v1()
+            require(gate.post_d_transferred and gate.phase == 'POST_D_READY' and gate.params is None and
+                    loop._actual_read is not None and loop._actual_read[3] == loop._raw_epoch,
+                    'DG18_HEALTH_REQUIRES_POST_D_INTERVAL_OR_ALREADY_SPENT')
+        _require_dg18_health_effect_binding_v1(gate.pending, runtime, gate.held, params)
+        gate.verify_hold_v1(gate.pending.read_selected_dg18_maintenance_hold_v1())
+        producer.check()
+        with loop._state_lock:
+            gate.verify_snapshot_v1(snapshot)
+            gate.params = __import__('copy').deepcopy(params)
+            gate.phase = 'BOUND'
+        return gate
+    finally:
+        loop._send_lock.release()
+
+
+class _Dg18MaintenanceSenderV1:
+    """One continuously installed sole-sender denial gate; it grants nothing.
+
+    CAP owns the durable irreversible reservation. This object owns only the
+    actual connection's ingress/child fence and exact request admission. It is
+    never serialized as an entitlement. Post-acceptance audit/release receiving
+    is explicit; it never creates an ordinary-work or unsupported-wire grant.
+    """
+    _FIXED = ('operation_id', 'selection_sha256', 'k3_pin', 'k3_digest', 'D', 'lifetime',
+              'pending_scope', 'original_binding', 'original_current_controller',
+              'current_binding', 'current_controller', 'accepted_child_thread_id')
+
+    def __init__(self, runtime, producer, source_owner, pending, held):
+        import copy
+        self.runtime, self.producer, self.source_owner, self.pending = runtime, producer, source_owner, pending
+        self.loop = producer.loop
+        self.held = copy.deepcopy(held)
+        self.ledger = self.loop.ledger
+        self.children = frozenset(self.ledger._children)
+        require(type(held['accepted_child_thread_id']) is str and held['accepted_child_thread_id'] and
+                self.children <= {held['accepted_child_thread_id']}, 'DG18_UNRECONCILED_NATIVE_CHILD')
+        self.params = None
+        self.phase = 'READBACK_ONLY' if held.get('health_spend') is not None else 'HELD'
+        self.spend = copy.deepcopy(held.get('health_spend'))
+        self.health_id = None
+        self.health_turn = None
+        self.health_reply = self.health_terminal = None
+        self.audit_binding = None
+        self.post_d_transferred = False
+        self.request_scope = None
+        self.request = self.raw = self.snapshot = None
+        self.verify_hold_v1(held)
+        self.snapshot_v1()
+
+    def verify_hold_v1(self, held):
+        selected = self.runtime[0]
+        lifetime = {key: self.producer._sealed[key] for key in
+                    ('producer_process', 'host_process', 'connection_id')} | {
+                    'producer_capture_pin': selected['producer_capture_pin']}
+        require(held.get('status') == 'D_HELD_MECHANICAL_ONLY' and held.get('authority_ceiling') == 'NONE' and
+                all(held.get(key) == self.held[key] for key in self._FIXED) and
+                held['lifetime'] == lifetime and selected == self.source_owner._np_selection() and
+                held['selection_sha256'] == self.source_owner.selected_source_pin_v1()['sha256'],
+                'DG18_MAINTENANCE_CURRENT_OWNER_OR_HELD_D_CHANGED')
+        require(held.get('health_spend') == self.spend, 'DG18_HEALTH_SPEND_CHANGED_OUTSIDE_SENDER')
+        return held
+
+    def snapshot_v1(self):
+        loop = self.loop
+        loop._check()
+        require(loop.ledger is self.ledger and frozenset(loop.ledger._children) == self.children and
+                not loop._inbound and loop._request is None and not loop.ledger._pending and
+                not loop.ledger._turns and not loop.ledger._items and loop.messages.empty(),
+                'DG18_MAINTENANCE_LIVE_INTERVAL_NOT_QUIESCENT')
+        return (loop._raw_epoch, loop._ordinal, loop.ledger._revision,
+                __import__('copy').deepcopy(loop._next_rotation))
+
+    def verify_snapshot_v1(self, snapshot):
+        require(self.snapshot_v1() == snapshot, 'DG18_MAINTENANCE_INGRESS_OR_NOMINATION_CHANGED')
+
+    def prepare_request_v1(self, request, raw):
+        method = request['method']
+        if method == 'turn/start':
+            require(self.phase == 'BOUND' and self.spend is None and request.get('params') == self.params,
+                    'DG18_HEALTH_SEND_NOT_BOUND_OR_ALREADY_SPENT')
+            self.phase = 'SPENDING'
+            self.health_id = request['id']
+        elif method == 'thread/resume':
+            require(self.post_d_transferred and self.phase == 'POST_D_NEEDS_RESUME' and
+                    request.get('params') == {'threadId': self.runtime[0]['root_thread_id'],
+                        'excludeTurns': True, 'approvalPolicy': 'never', 'sandbox': 'read-only'},
+                    'DG18_POST_D_EXACT_WARM_RESUME_REQUIRED')
+            self.phase = 'RESUME_PREPARING'
+        else:
+            require(method == 'thread/read' and self.phase in ('POST_D_NEEDS_READ', 'TERMINAL', 'OBSERVED', 'READBACK_ONLY') and
+                    request.get('params') in ({'threadId': self.runtime[0]['root_thread_id']},
+                        {'threadId': self.runtime[0]['root_thread_id'], 'includeTurns': False}),
+                    'DG18_ORDINARY_OR_CHILD_REQUEST_WITHHELD')
+            self.read_after_transfer = self.phase == 'POST_D_NEEDS_READ'
+            self.phase = 'READ_PREPARING'
+        self.snapshot = self.snapshot_v1()
+        self.request, self.raw = __import__('copy').deepcopy(request), raw
+
+    @contextlib.contextmanager
+    def hold_request_v1(self, deadline):
+        """Exclude actual HSB writers through this request's physical completion."""
+        require(self.request_scope is None, 'DG18_REQUEST_OWNER_SCOPE_ALREADY_HELD')
+        self.loop._budget(deadline)
+        with self.pending.hold_selected_dg18_health_request_v1(deadline=deadline) as scope:
+            self.request_scope = scope
+            try:
+                self.spend_before_queue_v1()
+                yield scope
+                self.verify_hold_v1(scope.read_hold_v1())
+                self.producer.check()
+            except BaseException as error:
+                self.loop._record_failure(error)
+                raise
+            finally:
+                self.request_scope = None
+
+    def spend_before_queue_v1(self):
+        """Called without the ingress lock; a failed/lost write never queues."""
+        scope = self.request_scope
+        require(scope is not None, 'DG18_REQUEST_OWNER_SCOPE_REQUIRED')
+        self.producer.check()
+        self.verify_hold_v1(scope.read_hold_v1())
+        if self.request['method'] == 'turn/start':
+            _require_dg18_health_effect_binding_v1(self.pending, self.runtime, self.held, self.params)
+            result = scope.spend_once_v1(self.raw,
+                operation_id=self.held['operation_id'], selection_sha256=self.held['selection_sha256'],
+                lifetime=self.held['lifetime'])
+            require(result.get('status') == 'FIRST_SPEND_RECORDED' and result.get('authority_ceiling') == 'NONE',
+                    'DG18_HEALTH_SPENT_READBACK_ONLY')
+            self.spend = result['health_spend']
+            request = self.spend['request']
+            require(self.spend['delivery'] == 'UNKNOWN' and request['rpc_id'] == self.health_id and
+                    request['wire_bytes'] == len(self.raw) and request['wire_sha256'] == digest(self.raw),
+                    'DG18_CAP_SPEND_DIFFERS_FROM_EXACT_WIRE')
+        self.verify_hold_v1(scope.read_hold_v1())
+        self.producer.check()
+
+    def queue_v1(self, request, raw):
+        self.verify_snapshot_v1(self.snapshot)
+        require(self.phase in ('SPENDING', 'READ_PREPARING', 'RESUME_PREPARING') and request == self.request and raw == self.raw,
+                'DG18_MAINTENANCE_QUEUED_REQUEST_CHANGED')
+        self.phase = 'QUEUED'
+
+    def begin_write_v1(self, raw):
+        loop = self.loop
+        require(self.request_scope is not None and self.phase == 'QUEUED' and raw == self.raw and loop._request == self.request and
+                loop.ledger is self.ledger and frozenset(loop.ledger._children) == self.children and
+                not loop._inbound and loop._raw_epoch == self.snapshot[0],
+                'DG18_MAINTENANCE_CHANGED_BEFORE_WIRE_WRITE')
+        self.phase = 'WRITING'
+
+    def raw_ingress_v1(self):
+        require(self.phase in ('WRITING', 'ACTIVE', 'TERMINAL'), 'DG18_RAW_INGRESS_OUTSIDE_HEALTH_INTERVAL')
+
+    def record_v1(self, message):
+        """Additional denial only; the existing ledger validates the dialect."""
+        require(self.loop.ledger is self.ledger and frozenset(self.ledger._children) == self.children,
+                'DG18_NATIVE_CHILD_OR_LEDGER_CHANGED')
+        params = message.get('params', {})
+        item = params.get('item', {}) if type(params) is dict else {}
+        require(type(item) is not dict or item.get('type') not in
+                ('contextCompaction', 'context_compaction', 'compaction', 'collabAgentToolCall'),
+                'DG18_NEW_BOUNDARY_OR_CHILD_DURING_HEALTH')
+        method = message.get('method')
+        if method in ('turn/started', 'turn/completed'):
+            turn = params['turn']['id']
+            require(self.request['method'] == 'turn/start' and params['threadId'] == self.runtime[0]['root_thread_id'] and
+                    (self.health_turn is None or self.health_turn == turn), 'DG18_HEALTH_TURN_CHANGED')
+            self.health_turn = turn
+            self.phase = 'TERMINAL' if method == 'turn/completed' else 'ACTIVE'
+            if method == 'turn/completed':
+                self.health_terminal = __import__('copy').deepcopy(message)
+        elif 'id' in message:
+            require(message['id'] == self.request['id'], 'DG18_UNOWNED_REPLY')
+            if self.request['method'] == 'turn/start':
+                turn = message['result']['turn']['id']
+                require(self.health_turn is None or self.health_turn == turn, 'DG18_HEALTH_REPLY_TURN_CHANGED')
+                self.health_turn = turn
+                self.health_reply = __import__('copy').deepcopy(message)
+                if self.phase != 'TERMINAL':
+                    self.phase = 'ACTIVE'
+            elif self.request['method'] == 'thread/resume':
+                self.phase = 'POST_D_NEEDS_READ'
+            else:
+                self.phase = 'POST_D_READY' if self.read_after_transfer else 'OBSERVED'
+
+    def verify_interval_v1(self):
+        self.producer.check()
+        self.verify_hold_v1(self.pending.read_selected_dg18_maintenance_hold_v1())
+        with self.loop._state_lock:
+            self.snapshot_v1()
+            require(self.phase == 'OBSERVED' and self.loop._actual_read is not None and
+                    self.loop._actual_read[3] == self.loop._raw_epoch,
+                    'DG18_HEALTH_CLOSING_READ_FENCE_REQUIRED')
+
+    def verify_audit_v1(self, report):
+        """Receive the selected CAP's actual R2/audit lineage; grant no effects."""
+        original = tuple(key for key in self._FIXED if key not in
+                         ('current_binding', 'current_controller', 'pending_scope'))
+        require(type(report) is dict and report.get('schema') == 'implementaudit.dg18-maintenance-hold-binding.v1' and
+                report.get('status') in ('D_AUDIT_ONLY', 'D_RELEASED_MECHANICAL_ONLY') and
+                report.get('authority_ceiling') == report.get('ordinary_effect_entitlement') == 'NONE' and
+                all(report.get(key) == self.held[key] for key in original) and
+                report.get('health_spend') == self.spend and self.spend is not None and
+                self.runtime[0] == self.source_owner._np_selection() and
+                report['selection_sha256'] == self.source_owner.selected_source_pin_v1()['sha256'],
+                'DG18_POST_ACCEPTANCE_ORIGINAL_OPERATION_CHANGED')
+        current, binding = report.get('current_controller'), report.get('current_binding')
+        require(type(current) is dict and type(binding) is dict and
+                report.get('rotation_predecessor_receipt') == self.held['current_controller']['continuity_receipt'] and
+                report.get('receipt_token') == current.get('continuity_receipt') ==
+                binding.get('applicable_continuity_receipt') and
+                report['receipt_token'] != report['rotation_predecessor_receipt'] and
+                all(binding.get(key) == self.held['current_binding'][key] for key in
+                    ('controller_id', 'claim_id', 'explicit_run_root', 'repository_identity', 'host_session_id')) and
+                all(type(report.get(key)) is str and re.fullmatch('[0-9a-f]{40}', report[key]) is not None
+                    for key in ('pointer_oid', 'epoch_oid')) and
+                all(type(report.get(key)) is str and re.fullmatch('[0-9a-f]{64}', report[key]) is not None
+                    for key in ('received_digest', 'audit_ready_digest')),
+                'DG18_POST_ACCEPTANCE_NOT_EXACT_R1_TO_RECEIVED_R2')
+        opening, route = report.get('opening'), report.get('current_route')
+        require(type(opening) is dict and type(route) is dict and
+                opening.get('schema') == 'implementaudit.r0033-current-episode-binding.v1' and
+                opening.get('opening_digest') == report.get('opening_digest') and
+                opening.get('selected_child_role') == 'audit-state' and
+                opening.get('host_and_scope', {}).get('continuity_receipt') == report['receipt_token'] and
+                route.get('decision') == 'REQUIRED' and route.get('route_state') in ('OPEN', 'RETURNED', 'SATISFIED') and
+                report.get('D_audit_scope') == [self.held['D']] and type(report.get('D_consumed')) is bool,
+                'DG18_POST_ACCEPTANCE_AUDIT_OPENING_OR_D_CHANGED')
+        pending = [item for item in self.held['pending_scope'] if not report['D_consumed'] or item != self.held['D']]
+        child = report.get('audit_child_thread_id')
+        require(report.get('pending_scope') == pending and
+                (child is None and report.get('audit_child_identity') is None or
+                 type(child) is str and bool(child) and type(report.get('audit_child_identity')) is dict and
+                 report['audit_child_identity'].get('thread_id') == child),
+                'DG18_POST_ACCEPTANCE_PENDING_OR_ACTUAL_CHILD_CHANGED')
+        released = report['status'] == 'D_RELEASED_MECHANICAL_ONLY'
+        require((not released and report.get('release_digest') is None and report.get('release') is None) or
+                (released and report['D_consumed'] and route['route_state'] == 'SATISFIED' and child is not None and
+                 type(report.get('release_digest')) is str and re.fullmatch('[0-9a-f]{64}', report['release_digest']) is not None and
+                 type(report.get('release')) is dict), 'DG18_POST_ACCEPTANCE_RELEASE_NOT_JOINED')
+        previous = self.audit_binding
+        if previous is not None:
+            require(all(report[key] == previous[key] for key in ('receipt_token', 'pointer_oid', 'epoch_oid',
+                        'received_digest', 'opening_digest', 'audit_ready_digest')) and
+                    (previous['status'] != 'D_RELEASED_MECHANICAL_ONLY' or report == previous) and
+                    (previous['audit_child_thread_id'] is None or
+                     report['audit_child_identity'] == previous['audit_child_identity']) and
+                    (not previous['D_consumed'] or report['D_consumed']),
+                    'DG18_POST_ACCEPTANCE_RETIRED_OR_REPLACED_AUDIT')
+        return report
+
+    def stop_v1(self):
+        with self.loop._state_lock:
+            self.phase = 'STOPPED'
+
+
+def receive_dg18_post_acceptance_audit_v1(runtime, producer, source_owner, *, deadline):
+    """Explicit mechanical receiving after cold acceptance; never send or release.
+
+    CAP owns the accepted D JOIN and canonical re-entry. This consumer preserves
+    the original source/connection and live ingress fence while receiving that
+    lineage. The current 0.174 observation profile has no admitted child/tool
+    transport: even a received RELEASED cell leaves ordinary RPCs denied here.
+    A later ordinary-work owner must use its own admitted transport and grant.
+    """
+    _dg18_original_producer_v1(runtime, producer, source_owner)
+    gate, loop = producer._dg18_gate, producer.loop
+    require(gate is not None and _dg18_same_loaded_class_v1(gate, _Dg18MaintenanceSenderV1) and
+            loop._dg18_maintenance is gate and gate.post_d_transferred and gate.spend is not None and
+            gate.phase in ('OBSERVED', 'D_AUDIT_ONLY', 'D_RELEASED_MECHANICAL_ONLY'),
+            'DG18_POST_ACCEPTANCE_REQUIRES_ORIGINAL_COMPLETED_SENDER')
+    reader = getattr(gate.pending, 'read_selected_dg18_d_audit_v1', None)
+    require(callable(reader), 'DG18_POST_ACCEPTANCE_OWNER_READER_ABSENT')
+    loop._budget(deadline)
+    require(loop._send_lock.acquire(blocking=False), 'DG18_SENDER_ALREADY_OCCUPIED')
+    try:
+        with loop._state_lock:
+            snapshot = gate.snapshot_v1()
+            require(not loop.ledger._reservations and loop._actual_read is not None and
+                    loop._actual_read[3] == loop._raw_epoch, 'DG18_POST_ACCEPTANCE_LIVE_READ_FENCE_REQUIRED')
+        report = reader(deadline=deadline)
+        producer.check()
+        with loop._state_lock:
+            loop._budget(deadline)
+            gate.verify_snapshot_v1(snapshot)
+            gate.verify_audit_v1(report)
+            gate.audit_binding = __import__('copy').deepcopy(report)
+            gate.phase = report['status']
+        return __import__('copy').deepcopy(report)
+    finally:
+        loop._send_lock.release()
 
 
 def validate_live_capture_v1(selected, capture, read_pin):
@@ -987,7 +1623,7 @@ def read_preopen_route_v1(runtime, executing_owner):
     return raw
 
 
-def transfer_live_interval_v1(runtime, producer, executing_owner, read_release):
+def transfer_live_interval_v1(runtime, producer, executing_owner, read_release, *, after_d=False, deadline=None):
     """Transfer actual initialization custody; no old ledger grants acceptance."""
     loop = producer.loop
     require(type(producer.process) is subprocess.Popen and loop.process is producer.process,
@@ -995,8 +1631,19 @@ def transfer_live_interval_v1(runtime, producer, executing_owner, read_release):
     producer.check()
     require(producer._sealed == executing_owner._as_capture_v1(runtime[0],runtime[1]),
             'LIVE_INITIAL_ACQUISITION_DIFFERS_FROM_SELECTION')
-    # Git/pending reads occur outside the ingress lock. The raw epoch barrier
-    # rejects any overlap before the new ledger can be made visible.
+    producer._dg18_runtime = runtime
+    require(type(after_d) is bool, 'LIVE_INTERVAL_TRANSFER_CASE_REQUIRED')
+    if after_d:
+        loop._budget(deadline)
+    gate = producer.dg18_maintenance_gate_v1(deadline=deadline)
+    if after_d:
+        require(gate is not None and read_release is None, 'DG18_POST_D_TRANSFER_REQUIRES_SELECTED_HELD_D')
+        return _transfer_dg18_interval_v1(runtime, producer, executing_owner, gate, deadline)
+    require(gate is None, 'DG18_HELD_INTERVAL_TRANSFER_REQUIRES_OWNER_TRANSITION')
+    selected_observation_profile = lambda: _dg18_profile_v1(executing_owner, runtime[0], 'health')
+    observation_profile = selected_observation_profile()
+    require(getattr(loop.ledger, '_observation_profile', None) == observation_profile,
+            'LIVE_TRANSFER_OBSERVATION_PROFILE_CHANGED')
     with loop._arm_lock:
         with loop._state_lock:
             epoch = loop._raw_epoch
@@ -1015,8 +1662,6 @@ def transfer_live_interval_v1(runtime, producer, executing_owner, read_release):
                 release['lifecycle']['join']['status'] == 'JOINED_EVIDENCE_ONLY' and
                 release['episode']['parent_identity']['thread_id'] == runtime[0]['root_thread_id'],
                 'EXISTING_C5_TERMINAL_RELEASE_REQUIRED')
-            # Retain the entire original covered/uncovered census. No row is
-            # consumed or relabeled by this transport interval transition.
             retained = {'export_digest':release['export_digest'],'pending':release['pending'],
                         'terminal_release':release['lifecycle']['source_terminal_release']}
             expected_children = {release['episode']['actual_child_identity']['thread_id']}
@@ -1030,11 +1675,13 @@ def transfer_live_interval_v1(runtime, producer, executing_owner, read_release):
             loop._assert_interval_transferable()
             require(loop._raw_epoch == epoch and loop.ledger._children == expected_children,
                     'LIVE_TRANSFER_INGRESS_OR_UNRECONCILED_CHILD')
+            require(selected_observation_profile() == observation_profile
+                    and getattr(loop.ledger, '_observation_profile', None) == observation_profile,
+                    'LIVE_TRANSFER_OBSERVATION_PROFILE_CHANGED')
             old = loop.ledger
             new = executing_owner.OwnedStdioQuiescenceV1(loop.messages,
-                selected_thread_id=runtime[0]['root_thread_id'],native_process=producer.process)
-            # These are the actual retained exchange objects from the sole
-            # sender/reader, not fabricated initialize records or booleans.
+                selected_thread_id=runtime[0]['root_thread_id'],native_process=producer.process,
+                **({} if observation_profile is None else {'observation_profile':observation_profile}))
             init = loop._actual_initialize
             require(init['sent']['method'] == 'initialize' and type(init['sent']['id']) is int and
                 type(init['reply'].get('id')) is int and init['sent']['id'] == init['reply']['id'] and
@@ -1050,14 +1697,158 @@ def transfer_live_interval_v1(runtime, producer, executing_owner, read_release):
             event = {'event':'OWNED_INTERVAL_TRANSFER','retired_intervals':len(loop._retired_intervals),
                      'after_c5':release is not None,'retained_export_digest':None if release is None else release['export_digest'],
                      'authority_ceiling':'NONE','next_required_native_request':'thread/resume'}
-        loop.emit(event)  # No fsync/journal work under the raw-ingress lock.
+        loop.emit(event)
         return retained
 
 
+def _transfer_dg18_interval_v1(runtime, producer, executing_owner, gate, deadline):
+    """One same-process mechanical transfer; the selected owner supplies entitlement."""
+    import copy
+    loop = producer.loop
+    _dg18_original_producer_v1(runtime, producer, executing_owner)
+    require(gate is producer._dg18_gate is loop._dg18_maintenance and
+            gate.producer is producer and gate.loop is loop,
+            'DG18_TRANSFER_REQUIRES_INSTALLED_ORIGINAL_GATE')
+    require(loop._send_lock.acquire(blocking=False), 'DG18_TRANSFER_SENDER_ALREADY_OCCUPIED')
+    changed = False
+    try:
+        with gate.pending.hold_selected_dg18_health_request_v1(deadline=deadline) as scope, loop._arm_lock:
+            deadline = min(deadline, scope.deadline)
+            gate.verify_hold_v1(scope.read_hold_v1())
+            with loop._state_lock:
+                loop._budget(deadline)
+                loop._assert_interval_transferable()
+                snapshot = gate.snapshot_v1()
+                require(not gate.post_d_transferred and gate.phase == 'HELD' and gate.params is None and
+                        gate.spend is None and not loop.ledger._reservations and
+                        loop.ledger._compaction_expected == 0 and
+                        (loop.ledger._failure is None or loop.ledger._lifecycle and
+                         loop.ledger._failure == 'NONACCEPTING_LIFECYCLE_INTERVAL'),
+                        'DG18_POST_D_TRANSFER_REPLAY_OR_UNFINISHED_LIFECYCLE')
+                old = loop.ledger
+                profile = getattr(old, '_observation_profile', None)
+                require(profile == _dg18_profile_v1(executing_owner, runtime[0], 'maintenance'),
+                    'DG18_POST_D_TRANSFER_OBSERVATION_PROFILE_CHANGED')
+            _require_dg18_post_d_transfer_binding_v1(gate.pending, runtime, gate.held)
+            pointer = runtime[0]['pending_owner']
+            chain = gate.pending.read_retained_native_checkpoints_v1(
+                pointer['store'], pointer['session_id'], pointer['owner_id'])
+            last = chain['records'][-1]
+            release = last['export']
+            require(chain['status'] == 'HISTORICAL_MECHANICAL_OPERANDS' and chain['authority_ceiling'] == 'NONE' and
+                    chain['pins'][-1] == gate.held['k3_pin'] and last['checkpoint_digest'] == gate.held['k3_digest'] and
+                    last['checkpoint'] == 'K3' and release['status'] == 'AVAILABLE' and
+                    release['lifecycle']['join']['status'] == 'JOINED_EVIDENCE_ONLY' and
+                    release['lifecycle']['source_terminal_release']['status'] == 'SOURCE_OWNER_VALIDATED' and
+                    release['episode']['parent_identity']['thread_id'] == runtime[0]['root_thread_id'] and
+                    release['episode']['actual_child_identity']['thread_id'] == gate.held['accepted_child_thread_id'],
+                    'DG18_POST_D_ORIGINAL_K3_C_CLOSURE_CHANGED')
+            retained = copy.deepcopy({'kind': 'DG18_POST_D_MECHANICAL_INTERVAL_TRANSFER',
+                'operation_id': gate.held['operation_id'], 'k3_pin': chain['pins'][-1],
+                'k3_digest': last['checkpoint_digest'], 'D': gate.held['D'],
+                'pending': release['pending'], 'current_pending_scope': gate.held['pending_scope'],
+                'terminal_release': release['lifecycle']['source_terminal_release'],
+                'export_digest': release['export_digest'],
+                'current_controller': gate.held['current_controller'], 'authority_ceiling': 'NONE'})
+            gate.verify_hold_v1(scope.read_hold_v1())
+            producer.check()
+            with loop._state_lock:
+                loop._budget(deadline)
+                loop._assert_interval_transferable()
+                gate.verify_snapshot_v1(snapshot)
+                require(loop.ledger is old and getattr(old, '_observation_profile', None) == profile,
+                        'DG18_POST_D_LEDGER_CHANGED_DURING_TRANSFER')
+                init = loop._actual_initialize
+                require(type(init) is dict and init['sent']['method'] == 'initialize' and
+                        type(init['sent']['id']) is int and init['sent']['id'] == init['reply'].get('id') and
+                        loop._actual_initialized == {'method': 'initialized'},
+                        'ORIGINAL_INITIALIZE_EXCHANGE_REQUIRED')
+                new = executing_owner.OwnedStdioQuiescenceV1(loop.messages,
+                    selected_thread_id=runtime[0]['root_thread_id'], native_process=producer.process,
+                    observation_profile=profile)
+                new.before_send(init['sent'])
+                new.after_record(init['reply'])
+                new.before_send(loop._actual_initialized)
+                new._lifecycle_validator = validate_lifecycle_item_v1
+                loop._retired_intervals.append((old, retained))
+                loop.source_owner = executing_owner
+                producer.source_owner = executing_owner
+                loop.ledger = new
+                loop.native_state = loop._usage_binding = loop._actual_read = loop._actual_resume = None
+                loop._transfer_stage = 'POST_D_NEEDS_RESUME'
+                gate.ledger, gate.children = new, frozenset()
+                gate.post_d_transferred, gate.phase = True, 'POST_D_NEEDS_RESUME'
+                changed = True
+            loop.emit({'event': 'OWNED_INTERVAL_TRANSFER', 'after_c5': False, 'after_d': True,
+                'retired_intervals': len(loop._retired_intervals), 'operation_id': gate.held['operation_id'],
+                'retained_export_digest': retained['export_digest'], 'authority_ceiling': 'NONE',
+                'next_required_native_request': 'thread/resume'})
+            gate.verify_hold_v1(scope.read_hold_v1())
+            producer.check()
+        return retained
+    except BaseException as error:
+        if changed:
+            loop._record_failure(error)
+        raise
+    finally:
+        loop._send_lock.release()
+
+
+def prepare_dg18_post_d_interval_v1(runtime, producer, executing_owner, *, deadline):
+    """Warm only the original held connection, then require its actual read fence."""
+    producer._dg18_runtime = runtime
+    gate = producer.dg18_maintenance_gate_v1(deadline=deadline)
+    if gate is None:
+        return None
+    loop = producer.loop
+    loop._budget(deadline)
+    retained = transfer_live_interval_v1(runtime, producer, executing_owner, None, after_d=True, deadline=deadline)
+    try:
+        resumed = loop.call('thread/resume', {'threadId': runtime[0]['root_thread_id'],
+            'excludeTurns': True, 'approvalPolicy': 'never', 'sandbox': 'read-only'}, deadline)
+        require(resumed.get('thread', {}).get('id') == runtime[0]['root_thread_id'] and
+                resumed['thread'].get('path') == runtime[0]['root_source'], 'DG18_POST_D_WARM_RESUME_CHANGED_SOURCE')
+        read = loop.call('thread/read', {'threadId': runtime[0]['root_thread_id'], 'includeTurns': False}, deadline)
+        require(read.get('thread', {}).get('id') == runtime[0]['root_thread_id'] and
+                read['thread'].get('path') == runtime[0]['root_source'], 'DG18_POST_D_WARM_READ_CHANGED_SOURCE')
+        gate.verify_hold_v1(gate.pending.read_selected_dg18_maintenance_hold_v1(deadline=deadline))
+        producer.check()
+        with loop._state_lock:
+            gate.snapshot_v1()
+            require(gate.phase == 'POST_D_READY' and loop._transfer_stage == 'POST_D_RESUMED' and
+                    loop._actual_read[3] == loop._raw_epoch, 'DG18_POST_D_CLOSING_READ_REQUIRED')
+        return retained
+    except BaseException as error:
+        loop._record_failure(error)
+        raise
+
+
+def read_dg18_health_completion_v1(runtime, producer, executing_owner):
+    """Derive exact wire/turn/terminal facts from this installed live gate only."""
+    _dg18_original_producer_v1(runtime, producer, executing_owner)
+    require(producer.source_owner.__dict__ is executing_owner.__dict__,
+            'DG18_COMPLETION_REQUIRES_ORIGINAL_SELECTED_PRODUCER')
+    gate, loop = producer._dg18_gate, producer.loop
+    require(_dg18_same_loaded_class_v1(gate, _Dg18MaintenanceSenderV1) and loop._dg18_maintenance is gate,
+            'DG18_COMPLETION_REQUIRES_INSTALLED_GATE')
+    gate.verify_interval_v1()
+    with loop._state_lock:
+        require(gate.health_reply is not None and gate.health_terminal is not None and gate.spend is not None and
+                gate.health_reply['id'] == gate.health_id and
+                gate.health_reply['result']['turn']['id'] == gate.health_turn == loop.ledger._last_completed and
+                gate.health_terminal['params']['turn']['id'] == gate.health_turn and
+                gate.spend['request']['rpc_id'] == gate.health_id,
+                'DG18_COMPLETION_ACTUAL_REPLY_OR_TERMINAL_MISMATCH')
+        return __import__('copy').deepcopy({'schema': 'implementaudit.dg18-owned-health-completion.v1',
+            'operation_id': gate.held['operation_id'], 'selection_sha256': gate.held['selection_sha256'],
+            'k3_pin': gate.held['k3_pin'], 'lifetime': gate.held['lifetime'],
+            'request': gate.spend['request'], 'thread_id': runtime[0]['root_thread_id'], 'turn_id': gate.health_turn,
+            'start_reply': gate.health_reply, 'terminal': gate.health_terminal,
+            'closing_read_sha256': loop._actual_read[1], 'closing_read_ordinal': loop._actual_read[2],
+            'raw_epoch': loop._raw_epoch, 'authority_ceiling': 'NONE'})
+
+
 def load_live_claim_v1(pin, read_pin):
-    # Initial unadmitted producer template and final materialized owner are
-    # distinct declared roles. The already frozen canonical claim companion
-    # can be held by both; no physical owner equivalence is inferred.
     import types
     require(Path(pin['path']).name == 'claim-run-rotation.py', 'LIVE_CLAIM_COMPANION_NAME')
     raw=read_pin(pin,512*1024)
@@ -1146,8 +1937,6 @@ def initial_transfer_and_open_v1(runtime, producer, owner, opening, *, execute=F
             return {'status':'EXISTING_OPEN_VERIFIED_NATIVE_CHILD_NOT_STARTED',
                     'open':opened,'episode':episode,'authority_ceiling':'NONE'}
     except BaseException as exc:
-        # CAS can already have occurred. The stopped, sticky producer cannot be
-        # replayed; ROOT must reconcile the existing owner before any successor.
         loop._record_failure(exc)
         raise
 
@@ -1248,7 +2037,6 @@ def owned_stdio_public_turn_v2(obs, context, role, pin):
             prefix_hash.update(raw)
             position += len(raw)
         after = os.fstat(stream.fileno())
-        # Recheck the entire traversed original prefix, not just the chosen row.
         stream.seek(start)
         checked = hashlib.sha256()
         remaining = end-start

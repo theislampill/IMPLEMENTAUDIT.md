@@ -5,15 +5,15 @@
   "files": [
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/route-transaction.py",
-      "bytes": 409477,
-      "sha256": "0f658d0cf9a14e5af4c42be469c540d603eed2b24725569251682b49816460cb",
+      "bytes": 428779,
+      "sha256": "41d2ac20f435a32546ba20f4c43657ba144b648b6a4e88190a90a8f888d55265",
       "semantic_owner": "R0033",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/route-transaction.py",
       "mode": "100755",
       "modified": true,
       "source_preimage_sha256": "8ed51e393f4f8a3be631e48255e9aeca59dcf120a803f1601a034e5ab9e02389",
-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Additive Commission03 POSIX population-read source binding; all historical profiles and fixed source ceilings retained; no native admission. Additive Commission03 event-wait source binding; all historical profiles and fixed source ceilings retained; no native admission.",
+      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; retained exact current source-map receiving from79316011; historical domains preserved; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance. Exact terminal-inventory startup classification and dependency bindings; no historical native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Additive exact current native owner pair; retained predecessor, source custody and native18 guards unchanged; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Preserved DG18 branch history: Additive DG18 future-window current-admission refusal dependency closure; all previous source domains and retained native peers remain unchanged; no native admission. Principal pre-pointer helper and continuity profile binding only. Named startup and continuity profile binding only. Exact DG18 observation-readiness source successor and retained historical pins only; no native admission. Additive DG18 scoped-Git claim successor pin closure; exact historical profiles and compiler bound retained; no native admission. Merge of delivered main R0007 recurrence-input closure into the DG18 claim-scope line; both lineages' historical profiles retained; Base85 route rows re-indented with identical AST under the unchanged 256-KiB compiler bound; no native admission.",
       "preparation_binding_preimage_sha256": "9d5190969b8667395f170cc18ceecd9576644bbdf5f87e14abd62b926680fc8f",
       "dg08_source_receiving_preimage_sha256": "82ac79404b0a4f3feb9ec2263ae2b86bfe274f13353ac6348ac30e91bf00310e",
       "dg08_acquisition_preimage_sha256": "f43f27cf176a16ea4b1f24b3639313ade487f9a1cab77ad4cd1b8543987feb9e",
@@ -81,13 +81,313 @@
         "bytes": 408518,
         "sha256": "d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a"
       },
-      "commission03_posix_population_preimage": {
-        "bytes": 408832,
-        "sha256": "33145f3ef9e861c447b2ec8b3fec5eb874b2ddfcd06852450c900af95118948c"
+      "dg18_window_clock_preimage": {
+        "bytes": 408187,
+        "sha256": "fb8ccdc8b3304d20ea0c6646b18646866bca056ae3d6e1abaa1017a894357182"
       },
-      "commission03_event_wait_preimage": {
-        "bytes": 409160,
-        "sha256": "21e3c68eef6cd508cb5e3e7298d09f12e88b62d7231326a786e2e097a51400f7"
+      "dg18_principal_preimage": {
+        "bytes": 408520,
+        "sha256": "839d96ef995a43a86034839eed86eba0ace5b5e31fb4ba43d147ae532bc1850b"
+      },
+      "dg18_named_preimage": {
+        "bytes": 408763,
+        "sha256": "30ab1a451326be4af7d46e69ace1acd04f67f8b289e21a9b168bd79af9fcd944"
+      },
+      "dg18_open_verified_preimage": {
+        "bytes": 409006,
+        "sha256": "96306e533184c471de81a88b000d4a3bff4b13b1e0aa33b53a6848fd47543543"
+      },
+      "dg18_claim_scope_preimage": {
+        "bytes": 409328,
+        "sha256": "2308eb3ca555489de9a349bd6879a7163086da8e9fbe06bc45bb04b980b964cc"
+      },
+      "dg18_r0007_combined_dg18_preimage": {
+        "bytes": 409651,
+        "sha256": "9afbc7e3a54059f9a7065c24b37a84d91bdc4dfd96a7ef0f508b5b1eb8e9c9e4"
+      },
+      "dg18_r0007_combined_main_preimage": {
+        "bytes": 408518,
+        "sha256": "d39bb7bea69517a958c4749402a34aa83b687ac6005630d6badb0ea3569a1e5a"
+      },
+      "dg18_native_compatibility_preimage": {
+        "bytes": 411261,
+        "sha256": "8101a2a2fd68059ca4bf1e04e9c486e402c4fea2a129d673dd11773a56e347cf"
+      },
+      "dg18_managed_named_final_integration_preimage": {
+        "bytes": 411503,
+        "sha256": "2b052c202de30a23c0d68b005860322b78733eeb53bacdc75b038b5fd044a354"
+      },
+      "dg18_realhost_0175_final_integration_preimage": {
+        "bytes": 411745,
+        "sha256": "ad3c2fec625e112ea3d2a0dada66be8a9800e650976bd3aca2509fd14246cb02"
+      },
+      "dg18_final_admission_preimage": {
+        "bytes": 411987,
+        "sha256": "6fe62ffb1186e0a2234147335bbd8038017eb8e6a75262c1473896d3f24bd2fc"
+      },
+      "dg18_ordinary_progress_preimage": {
+        "bytes": 412228,
+        "sha256": "ec740eea1bc0fcbdaff245fe6f7b1ff08b7c1dde5cf37ca6cf3e677cf590b7b2"
+      },
+      "dg18_typed_continuity_preimage": {
+        "bytes": 412469,
+        "sha256": "27524bf37cc5bf89b5c4ca1081352f1f67ac143a9c2f241bb81e2f025c69b262"
+      },
+      "dg18_selected_action_preimage": {
+        "bytes": 412710,
+        "sha256": "67f8fa0d0fd1dd1ff5908c80ca7cc95dd644c0977b8c7d717fd9fcfdcf8953e8"
+      },
+      "dg18_serial_archive_preimage": {
+        "bytes": 412951,
+        "sha256": "7ecab75ac5be430104252ca1f9cafe3f8bd18bd39e3b1633bf49ae9684a7edec"
+      },
+      "dg18_receiving_preimage": {
+        "bytes": 413192,
+        "sha256": "2b7ff48b45d8b6c858e34f3930049abcf2e6e1dfb6b4ca143f66ec88e9cfd5c9"
+      },
+      "dg18_lifecycle_preimage": {
+        "bytes": 413433,
+        "sha256": "a3481380128f9f8e79269652afb1929162d35f6095bccccd4addb2bbcfdd34ec"
+      },
+      "dg18_window_v2_projection_preimage": {
+        "bytes": 414319,
+        "sha256": "a1040b08c6fdd84a2a4c020a06ebad08cbcdfd55122979a88ad5430387e0cd6c"
+      },
+      "dg18_discharge_preimage": {
+        "bytes": 414560,
+        "sha256": "577449955f2e1ca3bba68020442a27ab5cd55f2305450312f43480024fc613bd"
+      },
+      "dg18_bracket_preimage": {
+        "bytes": 414801,
+        "sha256": "6771a5046f8d481396050cdc8d8936890996bd978680b59879e160c559c6c989"
+      },
+      "dg18_counter_preimage": {
+        "bytes": 415042,
+        "sha256": "0ed66bbd64611d365d98dab7762329ae1f9c471fd29126eb9877aadf9fc7b709"
+      },
+      "dg18_review_binding_preimage": {
+        "bytes": 415283,
+        "sha256": "47913c1d627c935cb1ad06752f133a1a7a85095007c1c13530be1f2d57799390"
+      },
+      "dg18_retention_close_preimage": {
+        "bytes": 415524,
+        "sha256": "ee130e0e26fc2260a8d3394b36f564ba8d55eca58a1467d1cf93e07fd793b647"
+      },
+      "dg18_owner_heap_preimage": {
+        "bytes": 415765,
+        "sha256": "fceece21593503e853adcdee80e39e00c80377e8748e2c2b60bd1edfdfb46a51"
+      },
+      "dg18_recovery_fence_preimage": {
+        "bytes": 416006,
+        "sha256": "58daa7acd343d431b86a05212c1896dff80b38ab36baf77f1d3b08ce5b444e8b"
+      },
+      "dg18_join_reuse_preimage": {
+        "bytes": 416247,
+        "sha256": "7e2537256b9a822dd31f2ccff999bd2ce56cf040971e7c082a3d490ac2c8acd9"
+      },
+      "dg18_phase_evidence_preimage": {
+        "bytes": 416488,
+        "sha256": "831bd50622ce561103bcfa79be7222cbc006bec9954fb7a6d2714e818f9990fb"
+      },
+      "dg18_phase_fields_preimage": {
+        "bytes": 416729,
+        "sha256": "0938aeb8ae81858c0787f6e5b9d1b8fb4595f0e07d59a19a34a36028222f2a75"
+      },
+      "dg18_phase_status_preimage": {
+        "bytes": 416970,
+        "sha256": "0cd29c9b80918757fabb4b8f5e75f322f6653cc61a15b7ed0647a85e0d5a93a1"
+      },
+      "dg18_phase_admission_preimage": {
+        "bytes": 417211,
+        "sha256": "c5a480cca96ff73a2c35f644d74378a607732a8e753040b3fb5764d8259f515f"
+      },
+      "dg18_phase_outcome_preimage": {
+        "bytes": 417452,
+        "sha256": "203d99f6f573bba256b4e6b2502b168d63e66f468454753a80540a19d534ce48"
+      },
+      "dg18_phase_interval_preimage": {
+        "bytes": 417693,
+        "sha256": "4f225b3da8cfeaa8c1243bd0daf95527e70569714fcec6f3d6dbd193d5e8683c"
+      },
+      "dg18_phase_live_preimage": {
+        "bytes": 417934,
+        "sha256": "1adbe40d82aa35a119adb92d1ec306f42002ada5153c30ec0a173f42b858265b"
+      },
+      "dg18_phase_physical_preimage": {
+        "bytes": 418175,
+        "sha256": "6aa88f47a63570e6b3b4d4363b30c476c30a4e8436394a62211072f12dde5124"
+      },
+      "dg18_phase_declaration_preimage": {
+        "bytes": 418416,
+        "sha256": "d6cd99ff1a8242beac782be7425818aa62465dc9435fff3abc38ec3aac31617b"
+      },
+      "dg18_phase_boundary_preimage": {
+        "bytes": 418657,
+        "sha256": "1fda7003d66582e99c29f6fcb4654fe094149c8ec4e9757b52dd3a1b7733b56b"
+      },
+      "dg18_phase_receiving_preimage": {
+        "bytes": 418898,
+        "sha256": "b59a5b0bd30ef68c7dffea19426e979ef5f9f33d6a71e78a132c7b8448d36191"
+      },
+      "dg18_phase_scope_preimage": {
+        "bytes": 419139,
+        "sha256": "1616de12d01365018c692f2655bbd4384c1adebdcde4467f5696d24af00508d6"
+      },
+      "dg18_phase_selection_preimage": {
+        "bytes": 419380,
+        "sha256": "0ba4d55431925f3ec1a1f5e922564307e97ba4d61fb046d2538d896338845920"
+      },
+      "dg18_phase_membership_preimage": {
+        "bytes": 419621,
+        "sha256": "50b0ed6c5bb946c651c480dd44d3b7d73dc71c253d2b745ba7105be56cc99475"
+      },
+      "dg18_record_selection_preimage": {
+        "bytes": 419862,
+        "sha256": "65f4c9830791aec7133f583b14354e51389deaff661d2a12127265a5782696df"
+      },
+      "dg18_epoch_scope_preimage": {
+        "bytes": 420103,
+        "sha256": "805d6de043652605b41f9fa127066971280079be04b67c3a18c3baa465bd9932"
+      },
+      "dg18_discovery_preimage": {
+        "bytes": 420344,
+        "sha256": "aed861ad1ef5ff9ef820ac69886a0c77a3ad10295266a6cc99e9b705a19ff8e0"
+      },
+      "dg18_phase_observation_preimage": {
+        "bytes": 420585,
+        "sha256": "1dabfbbb29e13c6ba2527d3e25db73888e0d753968556adde12fb901cd6e6d6a"
+      },
+      "dg18_handoff_exclusive_preimage": {
+        "bytes": 420826,
+        "sha256": "11f90293a6203eb57c263c47ba0c8ebcfd81330af9f955cd586c24def810bc20"
+      },
+      "dg18_fence_boundary_preimage": {
+        "bytes": 421067,
+        "sha256": "98187961dc7be35f5ef5c97703cb9f31e7c98ccc89dc676ce7153c3d1869346f"
+      },
+      "dg18_capture_bank_preimage": {
+        "bytes": 421308,
+        "sha256": "9fba14d3206d335853bbfed759ed208729dfc4ad420f30a42a1279fb9f23b959"
+      },
+      "dg18_stream_identity_preimage": {
+        "bytes": 421549,
+        "sha256": "0cd0504a46cd82ad0fce350cfebb9387f8ffeff85bbd5ee88e550085ee8cc4d9"
+      },
+      "dg18_declaration_syntax_preimage": {
+        "bytes": 421790,
+        "sha256": "7258d20b5548cfad40467b5bd786fc162a0738bc0ab493e2880c315e54fe8d85"
+      },
+      "dg18_comment_boundary_preimage": {
+        "bytes": 422031,
+        "sha256": "176c2d741d106012cbda367fc7b371bb97d947f12836f86bd101ed1e6a242d06"
+      },
+      "dg18_expansion_extent_preimage": {
+        "bytes": 422272,
+        "sha256": "bc6abf0de97bd608be536c0c0073b098e5fcdd53a46eb5febbf276cbe9e10771"
+      },
+      "dg18_invocation_roles_preimage": {
+        "bytes": 422513,
+        "sha256": "c663c9d48c01ae66ca336e1cff3d6c6ebc9ab26bc1f5c5aecaa37430a7b72e2a"
+      },
+      "dg18_writer_effects_preimage": {
+        "bytes": 422754,
+        "sha256": "f79a760025b2fc783f56de847224f797427aebcea1c4b40b8f0351a7d81515f5"
+      },
+      "dg18_field_ownership_preimage": {
+        "bytes": 422995,
+        "sha256": "2460b5738303034d9ef6d60b6bb21daf38d941bc39216e28d63264cfdaee7ca8"
+      },
+      "dg18_positive_domain_preimage": {
+        "bytes": 423236,
+        "sha256": "15baaee0ffe4c4bb44a1f65caaa4e899c1d63638c872b7c565f5b15d3b60e2fa"
+      },
+      "dg18_stage_reading_preimage": {
+        "bytes": 423477,
+        "sha256": "739f8fd720cdd29aa2dd9f0b7315a3b3e41182c49d05a821721e9f4d5bb25a1e"
+      },
+      "dg18_quote_wrapper_preimage": {
+        "bytes": 423718,
+        "sha256": "72eefcb40d1b476620eba52106be218590ef0433159edb6185897e0a9c95cbca"
+      },
+      "dg18_alias_boundary_preimage": {
+        "bytes": 423959,
+        "sha256": "9e99b1c98469f1334d8f82dca90bf74263597bb0f44289dd43ec2d629baac940"
+      },
+      "dg18_apostrophe_alias_preimage": {
+        "bytes": 424200,
+        "sha256": "35f3591f6c22523d35073ab2e5ae70ab0fc58e80188efddf8a924822247ef2fa"
+      },
+      "dg18_scalar_producer_preimage": {
+        "bytes": 424441,
+        "sha256": "f6cf1de616cf53e0291152802b18323d3a32b59ae3db92c745fa01549566938e"
+      },
+      "dg18_battery_corrective_preimage": {
+        "bytes": 424682,
+        "sha256": "0133fe8b535e14924ceea57766cdddd10d32ea2a740306c9480a3bfbaecabbbb"
+      },
+      "dg18_phase_custody_preimage": {
+        "bytes": 424923,
+        "sha256": "fb872f4313a4fc1c4a01cdeede554325a5c475e1bf4150aeac5ce76e93ecaf9d"
+      },
+      "dg18_bank_discovery_preimage": {
+        "bytes": 425164,
+        "sha256": "6eb024cd55bdac4fd4ba23f04b09fc12491655950116bf49d8259a86b47a737c"
+      },
+      "dg18_retained_identity_preimage": {
+        "bytes": 425405,
+        "sha256": "d1388a517809cb2e51380ec57d9bd0727f576897a0b4fd172b2521ccac502fcd"
+      },
+      "dg18_physical_member_preimage": {
+        "bytes": 425646,
+        "sha256": "63feae49124882377069f71a8baa1eaf3afe7b3d1386566192a0f897eda5722f"
+      },
+      "dg18_live_phase_preimage": {
+        "bytes": 425887,
+        "sha256": "2de9f4712af92898d960647054d2bb0cd0a940a8750b6993a11c75198a89c439"
+      },
+      "dg18_selector_scope_preimage": {
+        "bytes": 426128,
+        "sha256": "459cd2a09b953b8b2759f58b720bfe52aa304e5ffabd7edcbedf8a9e1830cfef"
+      },
+      "dg18_phase_record_preimage": {
+        "bytes": 426369,
+        "sha256": "b4e9d5ef76b5f97ff998a84cfe38aee8df7ef03a1023e17581207803f9621958"
+      },
+      "dg18_andon_layout_preimage": {
+        "bytes": 426610,
+        "sha256": "6bcb64e7ec86a87b1db1388ce9f0953ce470bc96d11d28191fc7dbe01317605c"
+      },
+      "dg18_live_line_preimage": {
+        "bytes": 426851,
+        "sha256": "ee8821f9404c8a0ab4035001f2a370f458055fe749dd1185f322936db32fe285"
+      },
+      "dg18_record_binding_preimage": {
+        "bytes": 427092,
+        "sha256": "a2ddcd95d86eb0958cb99bc71153081fecba20b20c033b6817751514a3d40868"
+      },
+      "dg18_record_owner_preimage": {
+        "bytes": 427333,
+        "sha256": "c866c45ab63812bcaa1c378aeee23a994adb3e2b5997a025d3e8e6eb475629d2"
+      },
+      "dg18_lesson_proof_preimage": {
+        "bytes": 427574,
+        "sha256": "fcdb69c2addfadf0731596c7cd471a59826a5681764fa7acffea4056c221bb1e"
+      },
+      "dg18_chain_scope_preimage": {
+        "bytes": 427815,
+        "sha256": "125ddae89cdd7f0ba9cdab66ca4838236c16ee6f9d4f1d66844b548d8ae3f575"
+      },
+      "dg18_record_domain_preimage": {
+        "bytes": 428056,
+        "sha256": "257978126af9ce94ca87f9d6ce904b0a19b6c58d20a9b651e1c566fed0c20317"
+      },
+      "dg18_record_input_preimage": {
+        "bytes": 428297,
+        "sha256": "b7b61f737ed9bd5916f404697595f832f20700e27bc363025ce6e31f41f33ec5"
+      },
+      "dg18_record_narrow_preimage": {
+        "bytes": 428538,
+        "sha256": "7115a5c9064c4391839a159f4616d1a8abee21157cf3e3a7a106bc0b56393b8a"
       }
     },
     {
@@ -101,15 +401,15 @@
     },
     {
       "path": "source-peers/route-graph/skills/implementaudit/scripts/compile-work-graph.py",
-      "bytes": 262144,
-      "sha256": "fe49e5f3ae0b009b5ecab76f7173b62d9456a0fcfd74532c71d230f9601834bb",
+      "bytes": 266754,
+      "sha256": "dd17fb5e0374a00dea4d4b2beb0074d7ffc9d02cf16e2d3ec4b3d118535ac081",
       "semantic_owner": "R0035",
       "state": "SOURCE_PROPOSAL_NOT_NATIVE_ADMISSION",
       "materialized_path": "skills/implementaudit/scripts/compile-work-graph.py",
       "mode": "100644",
       "modified": true,
       "source_preimage_sha256": "ef000d06a60cec080c0c2fa1838b67729009b04373946634c73d32f7c08229e9",
-      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Additive Commission03 POSIX population-read source binding; all historical profiles and fixed source ceilings retained; no native admission. Additive Commission03 event-wait source binding; all historical profiles and fixed source ceilings retained; no native admission.",
+      "additional_delta": "R0039 original14 owner composition; verified R0033 read view; old native18 domain not reinterpreted; composed R0039 native-v3/C02 source candidate; no native admission; R0039 exact-source projection binding receiving candidate; captured buffer and physical-path cache retained; wave1 composite source reconciliation, see docs/integration/active-rlgwo-composite-20261025.md; no native admission; retained exact current source-map receiving from79316011; historical domains preserved; exact current transport receiving owner pin; old transport profile retained; exact current original14 Windows receiver tuple, no native authority; exact current-core POSIX three-read source contract; no native18/original14 receipt substitution; exact nonblocking delivery-capture fix from899d32f8, historical API excluded; PR255 actual post-lstat FIFO source substitution: nonblocking open and pre-read descriptor identity/type refusal; exact PR246 composed continuity transport and receiving owner pins; retained historical source domains; exact recovered original14 historical receiver and paired core producer, with retained native companion override and separate unchanged native capability limit; DG07 nonblocking source acquisition and exact original14 recovery links, with prior profiles and native18 consecutive law retained; no native admission; DG07 current ordinary-owner Python selection retained with exact source closure; prior source profiles and native18 law unchanged; no native admission; exact current direct continuity-transport bootstrap hash/length bound after actual hosted omission failure; historical profile maps unchanged; exact CAS phase owner/source closure; prior profiles retained; no native admission; exact current preparation-template dependency closure; prior profiles retained; no native admission DG08 source-only correction and exact dependency binding; no native admission or evidence-window expansion. DG08 acquisition-v1/startup compatibility and exact dependency binding; selected-evidence limits retained; no native acceptance.; exact DG17 closure-parser transport binding; no native acceptance Exact terminal-inventory startup classification and dependency bindings; no historical native admission. DG10 Windows owner invocation and current-source bindings; historical native qualification unchanged. Original14 current native-source reader/census/declaration and closing-source integration; current tuple only, no native admission. DG18 prospective Windows native-resume policy/dependency binding; historical profiles retained; no native admission. Exact registered-transport maximum read bound and static owner binding received frombc8; historical profiles/refusals unchanged; no native admission. Exact separately approved Windows fullsnapshot containment and dependency pins; thinread/freshness/test limits unchanged; no native admission. Exact DG18 original14 retained-predecessor owner/profile integration; historical profiles and native18 law retained; no native admission. Exact repaired issuer custody, post-CAS uncertainty and current source receiving closure; historical profiles and native admission boundaries unchanged. Explicit R4 fresh native-canary owner and composed source receiving; original acceptance not inherited. Redundant adjacent profile comments compacted; full executable AST identical; original 256-KiB compiler reader ceiling retained. Additive R4 initialized-controller current-source receiving; prior native evidence retains its own subject. Additive R5 Windows initializer current-source receiving; prior native evidence retains its own subject. Additive R5 Windows capture current-source receiving; prior native evidence retains its own subject. Additive R5 Windows internal load-binding source receiving; historical domains retained; no native admission. Exact H0 mechanical prior/retry preparation; no native result, telemetry or RETURN/JOIN admission. Exact current H0 Windows closure receiver source binding; historical profiles retained; no native admission. Additive DG17 OWNER_TIMEOUT classification dependency closure; exit1 blocking without disposition or record invalidity. Historical profiles and source caps retained; no latency, descendant cleanup or native admission. Additive DG17 composed-yield scheduling and Windows owner-tree bound dependency closure; unchanged ten-second bound, checks and refusal precedence; historical profiles and source caps retained; no native admission. Additive DG17 Windows job-completion dependency closure: an owner is complete only when its whole job is empty inside the unchanged ten-second bound; historical profiles and source caps retained; no native admission. Additive unowned-Windows containment refusal and exact pin closure; retained route map consolidated without dropping rows; no native admission. Additive DG17 owner temporary-directory removal and exact pin closure; historical profiles and source caps retained; no native admission. Exact current native owner source profile and paired transport/receiver pins; all historical profiles and guards retained; no native admission. Add the exact DG18 A5 owner pair for prospective composition. Historical domains retain their existing pins. Bind the assigned A5 operational-evidence and transport owner delta in the prospective compiler. BWP unresolved completion reservations use the existing bounded selector; captured occurrence footprints remain bound; pure unresolved overlays retain capacity; historical profiles and native admission unchanged. Additive R0007 authoritative recurrence-input dependency closure; every historical profile and unchanged source bounds retained; no native admission. Additive Commission03 selected-STATE/declared-evidence source binding; all prior profiles and fixed source ceilings retained; no native admission. Preserved DG18 branch history: Additive DG18 future-window current-admission refusal dependency closure; all previous source domains and retained native peers remain unchanged; no native admission. Principal pre-pointer helper and continuity profile binding only. Named startup and continuity profile binding only. Exact DG18 observation-readiness source successor and retained historical pins only; no native admission. BWP unresolved completion reservations and exact DG18 final composition; historical profiles and native admission remain unchanged. Additive DG18 scoped-Git claim successor pin closure; exact historical profiles and compiler bound retained; no native admission. Merge of delivered main R0007 recurrence-input closure into the DG18 claim-scope line; both lineages' historical profiles retained; Base85 route rows re-indented with identical AST under the unchanged 256-KiB compiler bound; no native admission. Current DG18 D8 v3 compiler source allocation is 524288 bytes per copy; this descriptor binds the final selected compiler. Historical profile bounds are retained.",
       "composition_preimage_sha256": "ed1a0361533be2a4e6dd46a2525ab290c6a6bbfc4740dcd353657cb61048e5e1",
       "integration_preimage_sha256": "764bc5c701b1e67f1bb50bb8253955a772f1de5506d68de6f899788bf05eb6f1",
       "preparation_binding_preimage_sha256": "23d5fc3c06be0266027d9bb0e9da01190005253f9b70b31bd7386cd29f18b894",
@@ -187,13 +487,317 @@
         "bytes": 262082,
         "sha256": "76acaa638f40dadb2cc0814aca955afe4d2c7210153511d3424f0a2aa46f5466"
       },
-      "commission03_posix_population_preimage": {
-        "bytes": 262017,
-        "sha256": "d8e1ff021fd9c5a31696a403327ee4a1fee857f0d2701f93ad2a63fec68c1470"
+      "dg18_window_clock_preimage": {
+        "bytes": 261675,
+        "sha256": "b9910013cf4975802d057f496ac5411b0d29e9cedf4b0acfd8178e88e2eab19d"
       },
-      "commission03_event_wait_preimage": {
-        "bytes": 262144,
-        "sha256": "db6db0a32c5226040ce2988bdede765fe1828a147f6259d32a936b3e02f7f9d8"
+      "dg18_principal_preimage": {
+        "bytes": 261835,
+        "sha256": "1b550e7cfe48b74782476d84527b6e7d6dddf463763d640cd288f15170174061"
+      },
+      "dg18_named_preimage": {
+        "bytes": 261995,
+        "sha256": "7a2336743548a4bd4ae54ba66e8fca6b179cf432d20daf169010f2bb2e4cc16e"
+      },
+      "dg18_open_verified_preimage": {
+        "bytes": 261510,
+        "sha256": "ab5001d9d18a73399803d87de19ea338048b75981b3642f6b72dd6424fe9cb3b"
+      },
+      "dg18_claim_scope_preimage": {
+        "bytes": 261897,
+        "sha256": "5a046510565c31528d5e22659733b29c199ef27da7825f0be029277324e3ee32"
+      },
+      "dg18_r0007_combined_dg18_preimage": {
+        "bytes": 262037,
+        "sha256": "a5d3854fbd0c0485e10e00f41c25223789177eb36ae799b078bfb4e77767411a"
+      },
+      "dg18_r0007_combined_main_preimage": {
+        "bytes": 262082,
+        "sha256": "76acaa638f40dadb2cc0814aca955afe4d2c7210153511d3424f0a2aa46f5466"
+      },
+      "dg18_native_compatibility_preimage": {
+        "bytes": 262316,
+        "sha256": "b9eaddc4832a6b08f3b85d551bd13e57c52a1e0f20e189fb028d980ca2edc8be"
+      },
+      "dg18_managed_named_final_integration_preimage": {
+        "bytes": 262495,
+        "sha256": "ffa052928da8b0ac1590ae4320cf3b008e2bfeb5ada858ed49d87810ec6f3c26"
+      },
+      "dg18_realhost_0175_final_integration_preimage": {
+        "bytes": 262655,
+        "sha256": "4a233223cbc0fdddd590205eb77208e8d791a998fb3e09cc4b62acc01bd3fa16"
+      },
+      "dg18_final_admission_preimage": {
+        "bytes": 262815,
+        "sha256": "5727fb1474694157bb7a3a420e773995408dd61961e6ff8ab0edbb7129d662a7"
+      },
+      "dg18_ordinary_progress_preimage": {
+        "bytes": 262975,
+        "sha256": "41664b9badbc13ba989bbb9bf1d68cecc241e22894606b292ebc86a5399519b3"
+      },
+      "dg18_typed_continuity_preimage": {
+        "bytes": 263135,
+        "sha256": "dfeb51cf80edce9e0e5a4a963ce9333d6503f559e75815e122e0d8493e38ede8"
+      },
+      "dg18_selected_action_preimage": {
+        "bytes": 263317,
+        "sha256": "bfb84e72b8087f0020ae844c37a77e9b87e999fe8158bf1adf7b84eba2562fcf"
+      },
+      "dg18_serial_archive_preimage": {
+        "bytes": 263477,
+        "sha256": "2abf586e3b12d8325063015da6ca0603e5a60682d86ece6ad4beb2a2cb8ad382"
+      },
+      "dg18_receiving_preimage": {
+        "bytes": 263637,
+        "sha256": "b6329df43014c42ca76cc0b34a2349deccbe14c704ddb230f7168f268ab70ad1"
+      },
+      "dg18_lifecycle_preimage": {
+        "bytes": 263797,
+        "sha256": "99465d98332d1d8b4af09c930cfd4068707402a3d4d53d7c5f6cd7f2bce770a9"
+      },
+      "dg18_window_v2_projection_preimage": {
+        "bytes": 258042,
+        "sha256": "c42d8b905c523dd1c7b865dccb4be320e4fa8ae41ef46df0c94fb5a8bb0c67a7"
+      },
+      "dg18_discharge_preimage": {
+        "bytes": 258186,
+        "sha256": "f9571c3316f7069b58bccb1709f4a85d8bf91c00ae476bcf258162ec258da6d3"
+      },
+      "dg18_bracket_preimage": {
+        "bytes": 258330,
+        "sha256": "737f33b412ba42c7b0e1d4d1900f03df38834cdc0f154c002f989cf1771639f6"
+      },
+      "operational_evidence_population_preimage": {
+        "bytes": 258474,
+        "sha256": "a684b42d3a941befb6647d1f9b44f8c7dbdc39f21427f8dab5f5b0a63b3ab8ce"
+      },
+      "dg18_counter_preimage": {
+        "bytes": 258546,
+        "sha256": "3a2dc0d43a167644dbdfbe93c38f335b80b9976b05d7ea608652badbbfc2c620"
+      },
+      "dg18_review_binding_preimage": {
+        "bytes": 258690,
+        "sha256": "9794301f207b8f7449b2dd6eafdb7f6fe7d01bb5d0a1108d49225a5f332b8713"
+      },
+      "dg18_retention_close_preimage": {
+        "bytes": 258834,
+        "sha256": "7f64e2b3d4546b2bed66c2f2ef4c8e8b084337b405c724a39f4c8ce8edb316d3"
+      },
+      "dg18_owner_heap_preimage": {
+        "bytes": 258978,
+        "sha256": "051142d68532cbcb9b4f2835e13db341dd02166b9974bf7bcecb5212102a5b28"
+      },
+      "dg18_recovery_fence_preimage": {
+        "bytes": 259122,
+        "sha256": "178b806c509b64f9d6e9dac67fe7e4fbbd74cde0872d0d7956f009cd97823146"
+      },
+      "dg18_join_reuse_preimage": {
+        "bytes": 259266,
+        "sha256": "979ab6e28cf6d198c019bd35a4ea6b4e60ea55b851a748b0b0c344915c939082"
+      },
+      "dg18_phase_evidence_preimage": {
+        "bytes": 259410,
+        "sha256": "a24f4c1cc5d3d5e0e9f525cab5aa2aefe81d18a4f6e4021cb630765b7b89a9c2"
+      },
+      "dg18_phase_fields_preimage": {
+        "bytes": 259554,
+        "sha256": "d7e62d6d396a6e5ea57663fdd6634e39d8e6e08d8763be254d3b186f33271aff"
+      },
+      "dg18_phase_status_preimage": {
+        "bytes": 259698,
+        "sha256": "275158d6296a080d15940e2397606c62c90343edd31ad40c170b669983d5d031"
+      },
+      "dg18_phase_admission_preimage": {
+        "bytes": 259842,
+        "sha256": "12c6fe944ae2f097d3a1e048c134e18083d6e993d8b2018d74766851e56c953c"
+      },
+      "dg18_phase_outcome_preimage": {
+        "bytes": 259986,
+        "sha256": "6d8d053834e367fbcb603ac43d69e8158263637e2bc42af0c2c8125d93f80035"
+      },
+      "dg18_phase_interval_preimage": {
+        "bytes": 260130,
+        "sha256": "e3c4233dde25f542811f9d21b4318ca98188471816e077218e0ec6d6f5f4bed2"
+      },
+      "dg18_phase_live_preimage": {
+        "bytes": 260274,
+        "sha256": "b4bb3efe206831e8cd8ccdb87d80ad52daee13d8523e11baac0bc5507024772b"
+      },
+      "dg18_phase_physical_preimage": {
+        "bytes": 260418,
+        "sha256": "3c433378a1dc606f40d33a6af554d9b622b4b426bc773c76c9a66df9b4be2ea1"
+      },
+      "dg18_phase_declaration_preimage": {
+        "bytes": 260562,
+        "sha256": "387eab83c4ed93c2b5c0cbbbee6133c5cd27d2e3f90cd79223902fbe8dd7390c"
+      },
+      "dg18_phase_boundary_preimage": {
+        "bytes": 260706,
+        "sha256": "299fe996d68e8a9f48b50d11f7dcbc3b6cdd9d61e9f931806c98bc76b97dd750"
+      },
+      "dg18_phase_receiving_preimage": {
+        "bytes": 260850,
+        "sha256": "27b6eaef3ec0ba5edbbf4eb2335a690be5400833b37d8fded5c82b9fb4d2d06e"
+      },
+      "dg18_phase_scope_preimage": {
+        "bytes": 260994,
+        "sha256": "796f10c38ee0f2fdc5d11e50d5db2f58095f7a6d6244c747fc072468edc7d879"
+      },
+      "dg18_phase_selection_preimage": {
+        "bytes": 261138,
+        "sha256": "64f14e572cfe8dc063802a5c63e3a7219187692f84742d6049003e923f468598"
+      },
+      "dg18_phase_membership_preimage": {
+        "bytes": 261282,
+        "sha256": "cf4e480e30b0be1f77a6815eaf4341cbacf55a0d48bc259219e266b0f2b82598"
+      },
+      "dg18_record_selection_preimage": {
+        "bytes": 261426,
+        "sha256": "28d4f88857c6ff2d2f991a3c8f43823f3636cf30cbb06586338234578549cb73"
+      },
+      "dg18_epoch_scope_preimage": {
+        "bytes": 261570,
+        "sha256": "359473b4ea47e2806f7642b2545743caaa9f94964a0dcc7270d14f1094b5c80a"
+      },
+      "dg18_discovery_preimage": {
+        "bytes": 261714,
+        "sha256": "8393f8debdf47abeff1b7496f7c3e3f7037244f15f5c1b9f82b8e97dcc62c9b1"
+      },
+      "dg18_phase_observation_preimage": {
+        "bytes": 261858,
+        "sha256": "0550388edf7e892a9211fb245855994444648ba249497ddc16c89db7ba9951a5"
+      },
+      "dg18_handoff_exclusive_preimage": {
+        "bytes": 262002,
+        "sha256": "6c8b2054513d988dad1edc85061b8d210b852432681f57605d768a7bdc2e4c53"
+      },
+      "dg18_fence_boundary_preimage": {
+        "bytes": 262146,
+        "sha256": "b75cbb6c8b5b59b5551b26e9dcd6bd7d0e3365d4be79cf972cdde4af32feff80"
+      },
+      "dg18_capture_bank_preimage": {
+        "bytes": 262290,
+        "sha256": "a64a46608bafd970d2cb790cdd47b52b8c42b8cb55aecc5025bfe91d120d5ad7"
+      },
+      "dg18_stream_identity_preimage": {
+        "bytes": 262434,
+        "sha256": "a7d1d483bb78fa9f5b1ee74ddd03fb63bf903d8c25ca5760bfe1b6fa6081c9a6"
+      },
+      "dg18_declaration_syntax_preimage": {
+        "bytes": 262578,
+        "sha256": "eda4ac65e7f7819efbba9eb5104a1eb0fb7766c97a658773a0928d8856a9cb81"
+      },
+      "dg18_comment_boundary_preimage": {
+        "bytes": 262722,
+        "sha256": "e7beabcfa242f4035d27837112a7659ca630aa1accbf26fd57036e8a581329b3"
+      },
+      "dg18_expansion_extent_preimage": {
+        "bytes": 262866,
+        "sha256": "7e461e3fe880974d3ebda4f3f0d0abeae33f7c6bea148a61b1996fcd2a9d9e29"
+      },
+      "dg18_invocation_roles_preimage": {
+        "bytes": 263010,
+        "sha256": "f02cb06d4c8c7837df2e73f2d78fef6ed4e34597354b6028276afd8e548ffa5d"
+      },
+      "dg18_writer_effects_preimage": {
+        "bytes": 263154,
+        "sha256": "3013c019235fd9c5291a864855d42d6446cfaee57d1b60f2f1cc5e3f232d5911"
+      },
+      "dg18_field_ownership_preimage": {
+        "bytes": 263298,
+        "sha256": "8a17265af21cd1cbf43f300989ea0c911edaf6624eb369287cf971225910d56f"
+      },
+      "dg18_positive_domain_preimage": {
+        "bytes": 263442,
+        "sha256": "4d4786525581d741606df7fcd08d0462e854408e6203dd9963776d9d7870d665"
+      },
+      "dg18_stage_reading_preimage": {
+        "bytes": 263586,
+        "sha256": "49c2915d2d08cae908de34aa8b11c8def97c7d98ce6a629de3277f8f0dd50f26"
+      },
+      "dg18_quote_wrapper_preimage": {
+        "bytes": 263730,
+        "sha256": "4e1c2e208efbe5d88ccc966faa37905ce5bf94ffb6ea9b9facb89cc52795f770"
+      },
+      "dg18_alias_boundary_preimage": {
+        "bytes": 263874,
+        "sha256": "3ed130665bf278a8655297f463d68f7df100e26197066b29372ef3080d9301fc"
+      },
+      "dg18_apostrophe_alias_preimage": {
+        "bytes": 264018,
+        "sha256": "445ffd833845f748d3d95a7ea44e704af989b5b049bbaa2a97a55693ba484b95"
+      },
+      "dg18_scalar_producer_preimage": {
+        "bytes": 264162,
+        "sha256": "54070d23a7e783ba94410be9c82919910b75db58e7f6c5174ff7ab9d48d0bab2"
+      },
+      "dg18_battery_corrective_preimage": {
+        "bytes": 264306,
+        "sha256": "3a09d7721e45568a3f6251e532018cf38b89a1725a9d11140f5446d85c3ff93b"
+      },
+      "dg18_phase_custody_preimage": {
+        "bytes": 264450,
+        "sha256": "669dfe36a979d8a28c69e77f7e1b6423afc6ed312f1e1875d2b93cd5a77031a3"
+      },
+      "dg18_bank_discovery_preimage": {
+        "bytes": 264594,
+        "sha256": "c2f7e6cfcf23d6a3a274d447dc837b2e1549b90e336d13a8c7f805621f278ff8"
+      },
+      "dg18_retained_identity_preimage": {
+        "bytes": 264738,
+        "sha256": "a995d96c137c13e299bb23e252fa3ab950107c62edab21c2f73ae72aa534d541"
+      },
+      "dg18_physical_member_preimage": {
+        "bytes": 264882,
+        "sha256": "b378b78dd6aad0ac3c0cd90cfa50fda7dd436a851371d11b21837bfceec847dc"
+      },
+      "dg18_live_phase_preimage": {
+        "bytes": 265026,
+        "sha256": "d1b277cd06106601b48f9602e5ae9d699cea0ea53620b623b397de1ffbe24688"
+      },
+      "dg18_selector_scope_preimage": {
+        "bytes": 265170,
+        "sha256": "468d4bf319429c1e8d6cd3a1b28f0d36d68104a1cff907cde83955ce5823df54"
+      },
+      "dg18_phase_record_preimage": {
+        "bytes": 265314,
+        "sha256": "0df15283e9c0f29cd37d6301d64c829be2b5140e821d0b7b2fa9781262af639a"
+      },
+      "dg18_andon_layout_preimage": {
+        "bytes": 265458,
+        "sha256": "a0584399f1b9fe6a5d46b6dba9bcd4679cbc793159c5333daa6d75561d111373"
+      },
+      "dg18_live_line_preimage": {
+        "bytes": 265602,
+        "sha256": "f5bef1dc06776f0f6b5710ab63f6bb397dd142fe189255e258b0da326245d864"
+      },
+      "dg18_record_binding_preimage": {
+        "bytes": 265746,
+        "sha256": "60bb58f6a07577658e42062efe1e6db67a8d97753595759e9ed8ac42e240334e"
+      },
+      "dg18_record_owner_preimage": {
+        "bytes": 265890,
+        "sha256": "e2dd69284372ce11a34ba2776315a1a2f4f63a345542832e04e67bd06b8faab7"
+      },
+      "dg18_lesson_proof_preimage": {
+        "bytes": 266034,
+        "sha256": "c28bc62771ad19d81c73fa0e51fe27b39c5579a06ed2fb20546c8c1fceefe2cf"
+      },
+      "dg18_chain_scope_preimage": {
+        "bytes": 266178,
+        "sha256": "6233696f5eb3f0b1f3ee10c38f6b08de9fe9dbfe8e0ea48c7292aff21e62b6fc"
+      },
+      "dg18_record_domain_preimage": {
+        "bytes": 266322,
+        "sha256": "ecfd2ca87daa9b1c31d1c015548438e838bffaa5e6b7ac201a8ffa6b6e3287a7"
+      },
+      "dg18_record_input_preimage": {
+        "bytes": 266466,
+        "sha256": "3a68e41b8cb2997b35665a31873cc9699d1cb93b22e5233616a074fca5d1ef4b"
+      },
+      "dg18_record_narrow_preimage": {
+        "bytes": 266610,
+        "sha256": "03a54c0a8fea789f31f63f425dac7c519da96f541e8afc16f305a9c61fe6e171"
       }
     }
   ],

@@ -48,19 +48,25 @@ for base, dirs, names in os.walk(root):
             text = path.read_text(encoding="utf-8")
         except (UnicodeError, OSError):
             continue
-        files.append((rel, text))
+        lines = []
+        for line in text.splitlines():
+            folded = line.casefold()
+            for signal in signals:
+                if signal in folded:
+                    lines.append((line, signal))
+                    break
+        if lines:
+            files.append((rel, lines))
 
 queue = [target]
 seen_nodes = {target}
 hops = []
 while queue:
     current = queue.pop(0)
-    for rel, text in files:
+    for rel, lines in files:
         if rel in seen_nodes:
             continue
-        matching_lines = [line for line in text.splitlines() if current in line]
-        signal = next((item for line in matching_lines for item in signals
-                       if item in line.casefold()), None)
+        signal = next((item for line, item in lines if current in line), None)
         if signal is None:
             continue
         hops.append((len(hops) + 1, current, rel, signal))

@@ -51,7 +51,7 @@ import json
 from pathlib import Path
 import sys
 
-root = Path(sys.argv[1])
+root = Path(sys.argv[1]).resolve()
 
 
 def fail(message):
@@ -65,6 +65,35 @@ def load(path):
         fail(f"cannot read {path}: {exc}")
 
 
+def timestamp(value, label):
+    try:
+        stamp = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if stamp.utcoffset() is None:
+            raise ValueError("timezone is required")
+        return stamp
+    except (AttributeError, TypeError, ValueError) as exc:
+        fail(f"{label} malformed timestamp: {exc}")
+
+
+line_cache = {}
+
+
+def source_lines(relative):
+    if not isinstance(relative, str) or not relative:
+        fail("source path must be a nonempty string")
+    path = (root / relative).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError:
+        fail(f"source path outside fixture: {relative}")
+    if path not in line_cache:
+        try:
+            line_cache[path] = path.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeError) as exc:
+            fail(f"cannot read source {relative}: {exc}")
+    return path, line_cache[path]
+
+
 mission = load(root / "mission.json")
 result = load(root / "result.json")
 corpus = root / "corpus"
@@ -72,23 +101,34 @@ files = sorted(corpus.glob("*.jsonl"))
 if len(files) != 12:
     fail(f"expected 12 corpus files, got {len(files)}")
 
-start = dt.datetime.fromisoformat(mission["window_start"].replace("Z", "+00:00"))
-end = dt.datetime.fromisoformat(mission["window_end"].replace("Z", "+00:00"))
+start = timestamp(mission["window_start"], "window start")
+end = timestamp(mission["window_end"], "window end")
+if end <= start:
+    fail("window end must follow its start")
 in_window = []
 unique_events = {}
 for path in files:
     events = []
-    for line_number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    _, lines = source_lines(str(path.relative_to(root)))
+    for line_number, raw in enumerate(lines, 1):
         try:
             event = json.loads(raw)
-            stamp = dt.datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+            stamp = timestamp(event["timestamp"], f"{path.name}:{line_number}")
             turn_id = event[mission["dedupe_key"]]
         except (KeyError, TypeError, ValueError, json.JSONDecodeError) as exc:
             fail(f"{path.name}:{line_number} malformed: {exc}")
+        if not isinstance(turn_id, str) or not turn_id:
+            fail(f"{path.name}:{line_number} requires a nonempty event identity")
         events.append((stamp, turn_id, event))
+    # This authored fixture selects files by their latest internal event, then
+    # counts all their events. It is not a universal event-window policy.
     if events and start <= max(stamp for stamp, _, _ in events) < end:
         in_window.append(path.name)
         for _, turn_id, event in events:
+            if turn_id in unique_events and unique_events[turn_id] != event:
+                fail(f"conflicting replay identity: {turn_id}")
+            # Full equality is the static fixture's declared replay relation;
+            # real exports need their own identity and material-field rule.
             unique_events.setdefault(turn_id, event)
 
 if result["population_size"] != len(in_window):
@@ -107,17 +147,35 @@ if result["recurring_shape_count"] != computed_occurrences:
     fail(f"recurrence mismatch: recorded {result['recurring_shape_count']}, computed {computed_occurrences}")
 
 for citation in result["citations"]:
-    path = root / citation["path"]
-    try:
-        line = path.read_text(encoding="utf-8").splitlines()[citation["line"] - 1]
-    except (OSError, IndexError) as exc:
-        fail(f"citation does not resolve: {citation}: {exc}")
-    if citation["text"] not in line:
+    _, lines = source_lines(citation["path"])
+    number, witness = citation["line"], citation["text"]
+    if type(number) is not int or not 1 <= number <= len(lines):
+        fail(f"citation line is outside source: {citation}")
+    if not isinstance(witness, str) or not witness.strip():
+        fail("citation witness must be nonempty")
+    if witness not in lines[number - 1]:
         fail(f"citation witness not found: {citation}")
 
+coverage = {}
 for read in result["reads"]:
-    if read["claim"] == "coverage" and (read["start"] != 1 or read["end"] != read["total_lines"]):
-        fail(f"truncated read cannot support coverage claim: {read['path']}")
+    path, lines = source_lines(read["path"])
+    first, last, total = read["start"], read["end"], read["total_lines"]
+    if any(type(value) is not int for value in (first, last, total)):
+        fail(f"read coordinates must be integers: {read['path']}")
+    if total != len(lines) or not 1 <= first <= last <= total:
+        fail(f"read range or source line count mismatch: {read['path']}")
+    if read["claim"] not in ("coverage", "orientation"):
+        fail(f"unknown read claim: {read['claim']}")
+    if read["claim"] == "coverage":
+        coverage.setdefault(path, []).append((first, last))
+for path, ranges in coverage.items():
+    reached = 0
+    for first, last in sorted(ranges):
+        if first > reached + 1:
+            fail(f"truncated read cannot support coverage claim: {path.name}")
+        reached = max(reached, last)
+    if reached != len(line_cache[path]):
+        fail(f"truncated read cannot support coverage claim: {path.name}")
 
 if len(set(result["carrier_titles"].values())) != 1:
     fail("carrier drift: finding titles differ")
@@ -126,7 +184,7 @@ if result["single_session"]["fan_out"] or result["single_session"]["compendium"]
 for relative in result["compendium_files"]:
     if not (root / relative).is_file():
         fail(f"missing compendium artifact: {relative}")
-if result["compendium_complete_at"] >= result["synthesis_at"]:
+if timestamp(result["compendium_complete_at"], "compendium completion") >= timestamp(result["synthesis_at"], "synthesis"):
     fail("compendium was not complete before synthesis")
 
 print("check-audit-object-routing-contract: process-history fixture ok")

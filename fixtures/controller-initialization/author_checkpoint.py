@@ -68,7 +68,7 @@ Out of scope: original incident custody reconstruction, protected bodies, creden
 
 ## Mandatory commands
 
-- bash {helper} --require-current-continuity {controller} > <run-root>/evidence/require-currentness.txt 2>&1 — property: behavioral; scope: this exact fresh controller; coverage: full; capture: <run-root>/evidence/require-currentness.txt; expected: exit 0 only after real receipt verification.
+- bash {helper} --require-current-continuity {controller} > <run-root>/evidence/require-currentness.txt 2>&1 — property: behavioral; acceptance: non-textual; scope: this exact fresh controller; coverage: full; capture: <run-root>/evidence/require-currentness.txt; expected: exit 0 only after real receipt verification.
 
 ## Evidence required
 

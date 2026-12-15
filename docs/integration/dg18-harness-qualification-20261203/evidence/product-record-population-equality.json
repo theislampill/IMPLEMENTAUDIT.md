@@ -1,0 +1,102 @@
+{
+  "reporting_only": true,
+  "product_commit": "4bf69bd5a20fd514fd127a44acd023c9cff251e6",
+  "product_tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "record_commit": "3b60dc36bd6244617ea218513059472069c252a0",
+  "record_tree": "243cec0277eddd6f705474a82120c638008747ed",
+  "changed_paths": [
+    "docs/integration/dg18-harness-qualification-20261203/COLD-RECEIVING-FIRST-ACCOUNT-R1.md",
+    "docs/integration/dg18-harness-qualification-20261203/COLD-RECEIVING-REVIEW-R1.md",
+    "docs/integration/dg18-harness-qualification-20261203/DG18-BURNDOWN.md",
+    "docs/integration/dg18-harness-qualification-20261203/HARNESS-KIT-REVIEW-R2.md",
+    "docs/integration/dg18-harness-qualification-20261203/NATIVE-KIT-INDEPENDENT-REVIEW.md",
+    "docs/integration/dg18-harness-qualification-20261203/README.md",
+    "docs/integration/dg18-harness-qualification-20261203/SOURCE-REVIEW-R1.md",
+    "docs/integration/dg18-harness-qualification-20261203/burndown.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/cold-receiving-result-r1.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r2-actual-summary.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r2-controls.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r2-identity.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/harness-kit-r2-output-controls.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/publication-checkpoint-1.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/registry-r1-interruption.json",
+    "docs/integration/dg18-harness-qualification-20261203/evidence/review-checkpoint-index.json",
+    "docs/integration/dg18-harness-qualification-20261203/published-source-inventory-c1.json"
+  ],
+  "changed_paths_are_report_only": true,
+  "protected_populations": [
+    {
+      "path": "skills",
+      "entry_count": 70,
+      "git_population_sha256": "30db1dce35aca2035a235ecf32839819cbd812ae2fa333e17b6f875cac37d589",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "scripts",
+      "entry_count": 87,
+      "git_population_sha256": "84b66799cee5b3047bf2f590109083700c091a33735345b230c0070cfbd92b25",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "source-peers",
+      "entry_count": 45,
+      "git_population_sha256": "cf5600caf9b178ed1fbeb1c352f00ebad7c249a91367540abfe9f6b48615f8ad",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "fixtures",
+      "entry_count": 660,
+      "git_population_sha256": "2daa00d872b47fae02f1b7e7af7d7cc1e93e2771fd291af4ad00ab6efde7c317",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "tests",
+      "entry_count": 188,
+      "git_population_sha256": "e6172371e8ee65f2c892993383536b26b36f60e00ab405d7a062ce7887e6de80",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "package",
+      "entry_count": 6,
+      "git_population_sha256": "ff0d9054e46183dee4d73eda207606f263a6ccd4c65ddff18fac326c4d3be732",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": ".claude-plugin",
+      "entry_count": 2,
+      "git_population_sha256": "fd19c97fac7189fde207a72bb864d2ab7b7aba930158c18db789e828c427590c",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": ".codex-plugin",
+      "entry_count": 1,
+      "git_population_sha256": "feae159a2c6a8d0edbb0f4220176cc16bc20113c8428b2f131093e3d9e629b92",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "AGENTS.md",
+      "entry_count": 1,
+      "git_population_sha256": "1c5089d483d4e1cb3728fa7318236971b472dbf3ce9ec5f00f4acc20a1059866",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "IMPLICIT_STATES.md",
+      "entry_count": 1,
+      "git_population_sha256": "da16aaf9fbb67140d91427b09a5736414a0c4551d599a2d134d69e5447490e5b",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "requirements-release.txt",
+      "entry_count": 1,
+      "git_population_sha256": "ede28038f5cf2c3fcabfaa83b2e2c5322558695d03e57e0a5f1dd7181bbbfafc",
+      "byte_and_mode_identity": true
+    },
+    {
+      "path": "docs/integration/dg18-harness-qualification-20261203/harness-controls",
+      "entry_count": 5,
+      "git_population_sha256": "9535183a69b90ae376e71a62e40a5d67cddda3746aebe389e50954fe9789cf20",
+      "byte_and_mode_identity": true
+    }
+  ],
+  "claim_limit": "Product code, inputs, tests, package contract and portable kit are unchanged. Generated package inventory source metadata remains bound to product commit, not relabelled as record commit."
+}

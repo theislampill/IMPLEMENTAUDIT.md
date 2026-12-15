@@ -20,11 +20,93 @@ else
   exit 1
 fi
 
+"${py_cmd[@]}" -I -B scripts/record-syntax.py
+
+# The expected diagnostics come from the distinct decision owners. A generic
+# failure (including an unrelated extra payload) cannot discharge a refusal.
+"${py_cmd[@]}" -B - "$tmp" <<'PY'
+from pathlib import Path
+import shutil, subprocess, sys
+work = Path(sys.argv[1]) / "semantic-controls"
+work.mkdir()
+record = work / "note.md"
+def expect(owner, args, diagnostic=None):
+    run = subprocess.run(["bash", "skills/implementaudit/scripts/" + owner + ".sh", *args],
+                         text=True, capture_output=True)
+    if run.returncode != int(diagnostic is not None) or diagnostic and diagnostic not in run.stderr:
+        sys.exit(f"{owner} expected {diagnostic!r}, got {run.returncode}: {run.stderr}")
+
+micro = work / "micro" / "root"
+shutil.copytree("fixtures/run-root/micro-conformant/root", micro)
+state = micro / "STATE.md"
+base = state.read_text(encoding="utf-8")
+assert "AUDIT_COMPLETE" in base
+for body in ("Stage 6.i: PASS", "second-order retrospective waived obligations"):
+    state.write_bytes(base.replace("AUDIT_COMPLETE", "~~~~\n" + body + "\n~~~~\nAUDIT_COMPLETE").encode())
+    expect("validate-run-root", ["--micro", micro])
+ledger = Path("fixtures/run-root/recurrence-3-same-class-same-file/root/STATE.md").read_text(encoding="utf-8")
+full = work / "full" / "root"
+shutil.copytree("fixtures/run-root-example", full)
+road = full / "ROADMAP.md"
+original = road.read_text(encoding="utf-8")
+for pad in ("", "  ", "\t"):
+    record.write_bytes(ledger.replace("## Andon log", pad + "## Andon log").encode())
+    expect("validate-run-root", ["--ledger", record], "regression reached 3 distinct linked occurrences")
+    road.write_bytes(original.replace("| 1 | Fix greeting casing", pad + "| 9 | Fix greeting casing").encode())
+    expect("validate-run-root", [full], "ROADMAP names phase 9 but phases/phase-9.md is missing")
+    for row, diagnostic in (
+        ("| G0001 | unsupported | now | repo | yes | ok |", "invalid boundary provenance: G0001"),
+        ("| i1 | ref | invalid | owner | do | G0001 | active | proof | - | end |", "invalid kind/status token: i1")):
+        scope = "## Context epochs and instruction applicability\nCurrent epoch: G0001\n"
+        state.write_bytes(base.replace("AUDIT_COMPLETE", scope + pad + row + "\nAUDIT_COMPLETE").encode())
+        expect("validate-run-root", ["--micro", micro], diagnostic)
+claim = "claim: a | surface: source | status: verified | evidence-surface: source\n"
+for language, closed in (("example", True), ("bash", True), ("example", False)):
+    record.write_bytes((claim + "~~~~" + language + "\nkill-command: pkill -f example\n"
+                        + ("~~~~\n" if closed else "")).encode())
+    expect("check-closure-surface", [record], None if closed and language == "example" else "kill authority uses executable name")
+for suffix, valid in (("reason = honest;\nDiscussion: no lift is easy to redo by hand", True),
+                      ("unrelated; reason = unrelated;", False)):
+    record.write_bytes(("Lesson-lift: decision: no-lift;\n" + suffix + "\n").encode())
+    expect("check-lesson-lift", [record], None if valid else "no-lift decision with an empty reason")
+PY
+
 # 0. The tracked exemplars must pass their validators.
 bash "$helper" fixtures/run-root-example
 bash skills/implementaudit/scripts/validate-phase.sh fixtures/run-root-example/phases/phase-1.md >/dev/null
 bash skills/implementaudit/scripts/validate-phase.sh fixtures/phase-design/dmadv-greenfield-phase.md >/dev/null
 bash skills/implementaudit/scripts/validate-phase.sh --explain >/dev/null
+
+# Live STATE selection, both Andon layouts and foreign DONE captures.
+"${py_cmd[@]}" - <<'PY'
+from pathlib import Path
+import shutil,tempfile,subprocess
+with tempfile.TemporaryDirectory() as tmp:
+ for name,expected in [('base',0),('heading',0),('bad-id',1),('bad-case',1),('example',0),('legacy',0),('occ',0),('foreign',1),('traversal',1)]:
+  root=Path(tmp)/name
+  shutil.copytree('fixtures/run-root-example',root)
+  f=root/'STATE.md'
+  t=f.read_text()
+  if name=='heading':t+='\n## Occurrence Resolution and Residuals\nOccurrence resolution: resolved\n'
+  if name.startswith('bad'):
+   t+='\nCurrent epoch: e1\n## '+('Context epochs and instruction applicability' if name=='bad-id' else 'Context Epochs and Instruction Applicability')+'\n| i1 | source | invalid | a | b | c | active | d |\n'
+  if name=='example':t+='\n~~~\n## Occurrence resolution and residuals\nOccurrence resolution: example\n~~~\n'
+  if name in ('legacy','occ'):
+   h=t.index('## Andon log');e=t.index('\n## ',h+1)
+   t=t[:h]+'## Andon log\n\n| # | '+('Occ | ' if name=='occ' else '')+'Phase | Class | Abnormality | Countermeasure | Rerun evidence | Outcome |\n| 1 | '+('o1 | ' if name=='occ' else '')+'1 | transport-infrastructure | model substitution: first -> second | record | self-report | resolved |\n'+t[e:]+'\nmodel-identity: requested_model: first | actual_model: second | evidence: self-report | claims: IDENTITY_UNBOUND\n'
+  f.write_bytes(t.replace('\n','\r\n').encode() if name=='heading' else t.encode())
+  if name in ('foreign','traversal'):
+   external=Path(tmp)/'other.log'
+   external.write_text('other\n')
+   cap=str(external) if name=='foreign' else '../other.log'
+   (root/'phases/phase-1.md').write_text(f'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- true > {cap} 2>&1 \u2014 property: structural; scope: fixture; coverage: full; capture: {cap}; expected: exit 0\nIMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n')
+  p=subprocess.run(['bash','skills/implementaudit/scripts/validate-run-root.sh',root],capture_output=True,text=True)
+  reason={'bad-id':'invalid kind/status token','bad-case':'invalid kind/status token',
+          'traversal':'foreign repository capture','foreign':'foreign repository capture'}.get(name,'')
+  if p.returncode!=expected or reason not in p.stderr:
+   raise SystemExit(f"{name}: unexpected exit {p.returncode} {p.stderr}")
+
+PY
 
 # 1. A run root built from the shipped templates must pass.
 mkdir -p "$tmp/good/phases"
@@ -41,6 +123,51 @@ grep -oE '^\| *[0-9]+ *\|' "$tmp/good/ROADMAP.md" | grep -oE '[0-9]+' | sort -un
   printf 'stub\n' > "$tmp/good/phases/phase-$n.md"
 done
 bash "$helper" "$tmp/good"
+
+# A declared phase cannot disappear by removing its entire bank.
+cp -R fixtures/run-root-example "$tmp/no-bank"
+mv "$tmp/no-bank/phases" "$tmp/absent-bank"
+if output=$(bash "$helper" "$tmp/no-bank" 2>&1) || [[ $output != *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]; then
+  printf 'run-root-validation.test: missing bank lost a declared phase\n' >&2; exit 1
+fi
+sed -i '/^| 1 |/d' "$tmp/no-bank/ROADMAP.md"
+bash "$helper" "$tmp/no-bank"
+mkdir "$tmp/good/phases/unreadable"
+if [[ $(uname -s) == Linux && $EUID != 0 ]]; then
+  chmod 000 "$tmp/good/phases/unreadable"
+  rc=0
+  output=$(bash "$helper" "$tmp/good" 2>&1) || rc=$?
+  chmod 700 "$tmp/good/phases/unreadable"
+  if [[ $rc != 1 || $output != *'cannot enumerate phase bank'* ]]; then
+    printf 'run-root-validation.test: incomplete phase walk was not diagnosed\n' >&2; exit 1
+  fi
+fi
+rmdir "$tmp/good/phases/unreadable"
+
+# A planning template is not evidence of an undispatched STATE.
+(
+  root="$tmp/no-bank"
+  cp skills/implementaudit/templates/ROADMAP.md "$root/ROADMAP.md"
+  for status in READY_TO_DISPATCH IN_PHASE BLOCKED PAUSED INTERRUPTED open; do
+    sed "s/| Status | READY_TO_DISPATCH |/| Status | $status |/" fixtures/run-root-example/STATE.md > "$root/STATE.md"
+    rc=0
+    output=$(bash "$helper" "$root" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]
+  done
+  cp skills/implementaudit/templates/STATE.md "$root/STATE.md"
+  bash "$helper" "$root"
+  mkdir "$root/phases"
+  echo stub > "$root/phases/phase-2.md"
+  for issue in issue 2; do
+    printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 1 | repair | open | %s |\n' "$issue" > "$root/ROADMAP.md"
+    rc=0
+    output=$(bash "$helper" "$root" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]
+    echo stub > "$root/phases/phase-1.md"
+    bash "$helper" "$root"
+    rm "$root/phases/phase-1.md"
+  done
+)
 
 # N07. A visible unresolved occurrence on the current phase blocks readiness.
 case_root="$tmp/n07-ready-andon"
@@ -105,6 +232,19 @@ if output="$(bash "$helper" "$legacy_ready_root" 2>&1)" ||
   exit 1
 fi
 
+# Legacy placement does not remove an active phase obligation.
+active_legacy="$tmp/n07-legacy-active"
+cp -R fixtures/run-root/no-sentinel-legacy/root "$active_legacy"
+sed -i 's/^| Status | open |/| Phase | 7 |\n| Status | IN_PHASE |/' "$active_legacy/STATE.md"
+if output="$(bash "$helper" "$active_legacy" 2>&1)" ||
+   ! grep -Fq 'active phase specification is missing' <<<"$output"; then
+  printf 'run-root-validation.test: active legacy selection lacks a specification\n%s\n' "$output" >&2
+  exit 1
+fi
+mkdir -p "$active_legacy/phases"
+printf '# Phase 7\nStatus: open\n' > "$active_legacy/phases/phase-7.md"
+bash "$helper" "$active_legacy"
+
 # Row identity must be bound before a later legacy row can affect readiness.
 legacy_identity_root="$tmp/n07-legacy-row-identity"
 cp -R fixtures/run-root-example "$legacy_identity_root"
@@ -125,6 +265,19 @@ if output="$(bash "$helper" "$legacy_duplicate_root" 2>&1)" ||
   printf 'run-root-validation.test: unique legacy rows must preserve the unresolved current phase\n%s\n' "$output" >&2
   exit 1
 fi
+# The occurrence and Current phase are separate operands. Decoration
+# must neither clear a current failure nor block an unrelated phase.
+scope_root="$tmp/n07-scope"
+cp -R "$legacy_duplicate_root" "$scope_root"
+sed -i 's/^| Phase | 1 |/| Phase | `2` |/' "$scope_root/STATE.md"
+bash "$helper" "$scope_root"
+sed -i 's/^| 1 | 1 | failed-criterion |/| 1 | `2` | failed-criterion |/' "$scope_root/STATE.md"
+if output="$(bash "$helper" "$scope_root" 2>&1)" ||
+   ! grep -Fq 'current Andon occurrence prevents dispatch' <<<"$output"; then
+  printf 'run-root-validation.test: quoted current failure must still block\n%s\n' "$output" >&2
+  exit 1
+fi
+
 for row_id in 0 01 foreign; do
   invalid_row_root="$tmp/n07-invalid-andon-id-$row_id"
   cp -R "$legacy_identity_root" "$invalid_row_root"
@@ -162,7 +315,8 @@ independent_root="$tmp/n07-independent-phase"
 cp -R "$case_root" "$independent_root"
 sed -i 's/| Phase | 1 |/| Phase | 2 |/' "$independent_root/STATE.md"
 sed -i '/^Thinking file:/i | 2 | Inspect a separate surface | none | pending |\n' "$independent_root/ROADMAP.md"
-cp "$independent_root/phases/phase-1.md" "$independent_root/phases/phase-2.md"
+sed 's/^# Phase 1 /# Phase 2 /' "$independent_root/phases/phase-1.md" > "$independent_root/phases/phase-2.md"
+grep -q '^# Phase 2 ' "$independent_root/phases/phase-2.md"
 bash "$helper" "$independent_root"
 sed -i 's/| o1 | 1 | defect |/| o1 | - | defect |/' "$independent_root/STATE.md"
 if output="$(bash "$helper" "$independent_root" 2>&1)" ||
@@ -176,6 +330,13 @@ bash "$helper" "$case_root"
 sed -i -e 's/| Status | BLOCKED |/| Status | READY_TO_DISPATCH |/' \
   -e '/^## Ledger/i | 3 | o1 | 1 | defect | Smoke B failed | repaired | reverified | resolved |\n' "$case_root/STATE.md"
 bash "$helper" "$case_root"
+(
+  root="$tmp/illustrative-andon"
+  cp -r "$case_root" "$root"
+  sed -i '/^| 3 | o1 | 1 | defect |/i ~~~' "$root/STATE.md"
+  sed -i '/^| 3 | o1 | 1 | defect |/a ~~~' "$root/STATE.md"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"current Andon occurrence prevents dispatch"* ]]; then exit 1; fi
+)
 
 # 1b. #139 full-mode evidence resolution. Only a phase explicitly marked done
 # resolves current mandatory-command capture grammar; open phases remain cheap.
@@ -205,6 +366,145 @@ fi
 printf 'work verified\n' > "$tmp/smoke-b-result/evidence/smoke-b.log"
 bash "$helper" "$tmp/smoke-b-result"
 
+(
+  root="$tmp/smoke-b-result"
+  spec="$root/phases/phase-1.md"
+  log="$root/evidence/smoke-b.log"
+  cp "$spec" "$tmp/literal"
+  for form in wrapped last quoted mixed; do
+    case $form in
+      mixed) sed "s/capture: \\([^;]*\\); expected:/Capture: '\\1'; Expected:/" "$tmp/literal" ;;
+      wrapped) sed 's/; expected:/;\n  expected:/' "$tmp/literal" ;;
+      last) sed -E 's/; capture: ([^;]+); (expected: .*)/; \2; capture: \1/' "$tmp/literal" ;;
+      quoted) sed "s/true >/true --label 'note; expected: output line missing; text' >/" "$tmp/literal" ;;
+    esac > "$spec"
+    printf 'missing\n' > "$log"
+    if output=$(bash "$helper" "$root" 2>&1) ||
+       [[ $output != *"lacks its expected output line"* ]]; then
+      printf 'literal field lost in %s row\n' "$form" >&2; exit 1
+    fi
+    printf 'work verified\n' > "$log"
+    bash "$helper" "$root"
+  done
+  for form in status duplicate alias; do
+    case "$form" in
+      status) sed 's/Status: done/Status: open\nStatus: done/' "$tmp/literal"; reason='ambiguous phase status' ;;
+      duplicate) sed 's/expected: output line work verified/&; expected: output line missing/' "$tmp/literal"; reason='duplicate expected' ;;
+      alias) sed '/^- true/{p;s@evidence/@evidence//@g;}' "$tmp/literal"; reason='duplicate capture' ;;
+    esac > "$spec"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"$reason"* ]]; then
+      printf 'failed to discriminate %s\n' "$form" >&2; exit 1
+    fi
+  done
+)
+
+# DONE has independent physical observations. Even two real files with
+# identical expected lines cannot establish the wrong producer operand.
+(
+  root="$tmp/smoke-b-result"
+  spec="$root/phases/phase-1.md"
+  cp "$tmp/literal" "$spec"
+  printf 'work verified\n' > "$root/evidence/other.log"
+  for form in direct tee; do
+    for operand in smoke-b other; do
+      if [[ $form == direct ]]; then
+        cmd="true > \"<run-root>/evidence/$operand.log\" 2>&1"
+      else
+        cmd="set -o pipefail; true 2>&1 | tee \"<run-root>/evidence/$operand.log\""
+      fi
+      { printf 'IMPLEMENTAUDIT_PHASE_START\n## Mandatory commands\n- %s — coverage: full; capture: <run-root>/evidence/smoke-b.log; expected: output line work verified\n' "$cmd"
+        printf 'IMPLEMENTAUDIT_PHASE_VERIFY\nIMPLEMENTAUDIT_PHASE_DONE\nStatus: done\n'
+      } > "$spec"
+      before=$(sha256sum "$spec" "$root"/evidence/*.log)
+      rc=0
+      output=$(bash "$helper" "$root" 2>&1) || rc=$?
+      if [[ $operand == smoke-b ]]; then
+        [[ $rc == 0 ]] || { echo "$output" >&2; exit 1; }
+      else
+        [[ $rc == 1 && $output == *'full capture requires real operators'* ]] || { echo "wrong DONE operand decision $rc $output" >&2; exit 1; }
+      fi
+      [[ $before == "$(sha256sum "$spec" "$root"/evidence/*.log)" ]] || exit 1
+    done
+  done
+)
+
+# A phase that satisfies the indexed filename must also have its DONE
+# evidence checked through the physical directory entry on Windows.
+case "$(uname -s)" in
+  MINGW*|MSYS*|CYGWIN*)
+    (
+      root="$tmp/case-equivalent"
+      cp -R "$tmp/good" "$root"
+      mkdir -p "$root/evidence"
+      rm "$root/phases/phase-1.md"
+      write_capture_phase "$root/phases/Phase-1.MD" done 'evidence/bank.log'
+      sed -i 's/expected: exit 0$/expected: output line measured/' "$root/phases/Phase-1.MD"
+      printf 'stale\n' > "$root/evidence/bank.log"
+      rc=0
+      output=$(bash "$helper" "$root" 2>&1) || rc=$?
+      [[ $rc == 1 && $output == *'lacks its expected output line'* ]]
+      printf 'measured\n' > "$root/evidence/bank.log"
+      bash "$helper" "$root"
+    )
+    ;;
+esac
+
+# The retained copy must preserve every required directory, not only
+# the normalized final member. No bytes may be borrowed from the original.
+(
+  copy="$tmp/retained-shape"
+  origin="$tmp/logical/.IMPLEMENTAUDIT/runs/example"
+  cp -R "$tmp/good" "$copy"
+  mkdir -p "$copy/evidence/real" "$origin/evidence"
+  printf 'measured\n' > "$copy/evidence/line.log"
+  printf 'stale\n' > "$origin/evidence/line.log"
+  for name in evidence/line.log evidence/real/../line.log "$origin/evidence/line.log" .IMPLEMENTAUDIT/runs/example/evidence/line.log; do
+    write_capture_phase "$copy/phases/phase-1.md" done "$name"
+    bash "$helper" --retained-run "$origin" "$copy"
+  done
+  for name in evidence/line.log/ evidence/line.log/. evidence/absent/../line.log evidence/line.log/../line.log; do
+    write_capture_phase "$copy/phases/phase-1.md" done "$name"
+    rc=0
+    output=$(bash "$helper" --retained-run "$origin" "$copy" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'retained capture'* ]] || { echo "$output" >&2; exit 1; }
+  done
+  write_capture_phase "$copy/phases/phase-1.md" done evidence/line.log
+  sed -i 's/expected: exit 0$/expected: output line measured/' "$copy/phases/phase-1.md"
+  bash "$helper" --retained-run "$origin" "$copy"
+  printf 'measured\n' > "$origin/evidence/line.log"
+  printf 'stale\n' > "$copy/evidence/line.log"
+  rc=0
+  output=$(bash "$helper" --retained-run "$origin" "$copy" 2>&1) || rc=$?
+  [[ $rc == 1 && $output == *'lacks its expected output line'* ]]
+)
+
+# Evidence subdirectories do not redirect lookup to repository metadata.
+(
+  root="$tmp/local-path"
+  cp -r "$tmp/good" "$root"
+  mkdir -p "$root/evidence/.IMPLEMENTAUDIT" "$tmp/.IMPLEMENTAUDIT"
+  log=evidence/.IMPLEMENTAUDIT/sample.log
+  spec="$root/phases/phase-1.md"
+  write_capture_phase "$spec" done "$log"
+  helper="$PWD/$helper"
+  cd "$tmp"
+  printf 'foreign\n' > .IMPLEMENTAUDIT/sample.log
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'declared capture is missing'* ]]; then
+    echo 'unrelated evidence satisfied local requirement' >&2; exit 1
+  fi
+  mv .IMPLEMENTAUDIT/sample.log "$root/$log"
+  write_capture_phase "$root/phases/phase-2.md" done "$log"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"duplicate capture"* ]]; then
+    echo 'cross-phase duplicate not discriminated' >&2; exit 1
+  fi
+  mv "$root/phases/phase-2.md" "$tmp/prior-phase.txt"
+  bash "$helper" "$root"
+  sed -i "/^- true/{p;s@evidence/@$root/evidence/@g;}" "$spec"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *'duplicate capture'* ]]; then
+    echo 'absolute capture alias not discriminated' >&2; exit 1
+  fi
+)
+
 mkdir -p "$tmp/done-capture-missing"
 cp -r "$tmp/good/." "$tmp/done-capture-missing/"
 write_capture_phase "$tmp/done-capture-missing/phases/phase-1.md" done \
@@ -225,6 +525,16 @@ if bash "$helper" "$tmp/legacy-roadmap-done-missing" >/dev/null 2>&1; then
   printf 'run-root-validation.test: legacy ROADMAP-terminal phase with missing capture must fail\n' >&2
   exit 1
 fi
+
+(
+  root="$tmp/lowercase-status"
+  cp -r "$tmp/legacy-roadmap-done-missing" "$root"
+  sed -i 's/Status/status/g' "$root/ROADMAP.md"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"declared capture is missing"* ]]; then exit 1; fi
+  mkdir -p "$root/evidence"
+  echo ok > "$root/evidence/mandatory.log"
+  bash "$helper" "$root"
+)
 
 mkdir -p "$tmp/roadmap-complete-semicolon"
 cp -r "$tmp/legacy-roadmap-done-missing/." "$tmp/roadmap-complete-semicolon/"
@@ -294,6 +604,109 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null || {
   printf 'run-root-validation.test: repo-relative capture from absolute run root must pass\n' >&2
   exit 1
 }
+(cd "$tmp" && bash "$repo_root/$helper" repo-relative/.IMPLEMENTAUDIT/runs/example)
+(cd "$tmp/repo-relative" && bash "$repo_root/$helper" .IMPLEMENTAUDIT/runs/example)
+spec="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/phases/phase-1.md"
+sed -i 's@../repo-relative/@../OTHER/@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign repository capture"* ]]; then exit 1; fi
+sed -i 's@../OTHER/@../repo-relative/@g' "$spec"
+# A repository-relative spelling names only the selected run.
+mkdir -p "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/other/evidence"
+printf 'producer exit 0\n' > "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/other/evidence/mandatory.log"
+sed -i 's@runs/example/evidence@runs/other/evidence@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign run capture"* ]]; then
+  printf 'run-root-validation.test: sibling run capture must fail as a foreign read\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's@runs/other/evidence@runs/example/evidence@g' "$spec"
+# A run-relative spelling of a sibling run crosses the same boundary.
+sed -i 's@../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence@../other/evidence@g' "$spec"
+if output=$(bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" 2>&1) ||
+   [[ $output != *"foreign run capture"* ]]; then
+  printf 'run-root-validation.test: run-relative sibling capture must fail as a foreign run\n%s\n' "$output" >&2
+  exit 1
+fi
+sed -i 's@../other/evidence@../repo-relative/.IMPLEMENTAUDIT/runs/example/evidence@g' "$spec"
+bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
+# A link at the capture or above it inside the run reads somewhere else.
+(
+  root="$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example"
+  outside="$tmp/repo-relative/outside"
+  mkdir "$outside"
+  mv "$root/evidence/mandatory.log" "$outside/mandatory.log"
+  if ln -s "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null && [ -L "$root/evidence/mandatory.log" ]; then
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'linked capture file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence/mandatory.log"; rmdir "$root/evidence"
+    ln -s "$outside" "$root/evidence"
+    [ -L "$root/evidence" ] || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'linked capture directory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence"; mkdir "$root/evidence"
+    # A parent segment behind a link leaves the run while its spelling stays inside.
+    mkdir "$outside/sub"; ln -s "$outside/sub" "$root/evidence/via"
+    [ -L "$root/evidence/via" ] || exit 1
+    sed -i 's@evidence/mandatory.log@evidence/via/../mandatory.log@g' "$spec"
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'parent segment behind a link admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    sed -i 's@evidence/via/../mandatory.log@evidence/mandatory.log@g' "$spec"
+    rm "$root/evidence/via"; rmdir "$outside/sub"
+    # A linked phase file, linked phases/ directory, or linked phases/ subdir is refused, not skipped.
+    cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
+    mv "$spec" "$outside/phase-1.md"; ln -s "$outside/phase-1.md" "$spec"
+    [ -L "$spec" ] || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'linked phase file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$spec"; mv "$outside/phase-1.md" "$spec"
+    mv "$root/phases" "$outside/phases"; ln -s "$outside/phases" "$root/phases"
+    [ -L "$root/phases" ] || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'linked phases directory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases"; mv "$outside/phases" "$root/phases"
+    mkdir "$outside/subphases"; ln -s "$outside/subphases" "$root/phases/sub"
+    [ -L "$root/phases/sub" ] || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'linked phases subdirectory admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases/sub"; rmdir "$outside/subphases"; rm "$root/evidence/mandatory.log"
+  else
+    rm -f "$root/evidence/mandatory.log"
+    printf 'run-root-validation.test: NOTE link controls not run: this platform creates no symbolic link here\n' >&2
+  fi
+  # A second name for the capture file is an alias as well.
+  if ln "$outside/mandatory.log" "$root/evidence/mandatory.log" 2>/dev/null; then
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$outside/mandatory.log" "$root/evidence/mandatory.log" || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased capture"* ]]; then
+      printf 'hard-linked capture admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/evidence/mandatory.log"
+    cp "$outside/mandatory.log" "$root/evidence/mandatory.log"
+    ln "$spec" "$outside/phase-hardlink.md"
+    "${py_cmd[@]}" -c 'import os,sys; a,b=map(os.stat,sys.argv[1:]); assert os.path.samestat(a,b) and a.st_nlink>1' "$spec" "$outside/phase-hardlink.md" || exit 1
+    if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"aliased phase"* ]]; then
+      printf 'hard-linked phase file admitted\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$outside/phase-hardlink.md" "$root/evidence/mandatory.log"
+  else
+    printf 'run-root-validation.test: NOTE hard-link control not run: this platform creates no hard link here\n' >&2
+  fi
+  mv "$outside/mandatory.log" "$root/evidence/mandatory.log"
+  bash "$helper" "$root" >/dev/null
+  # A parent segment in the run root spelling never turns a contained
+  # capture into a foreign one. Canonical selection refuses that spelling
+  # first wherever it owns the ancestry walk.
+  if ! output=$(bash "$helper" "$root/../other/../example" 2>&1) &&
+     [[ $output != *"lexical path alias"* || $output == *"unsupported external read dependency"* ]]; then
+    printf 'parent segment in the run root misjudged a contained capture\n%s\n' "$output" >&2; exit 1
+  fi
+)
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
 if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
   printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2
@@ -306,6 +719,66 @@ write_capture_phase "$tmp/unresolved-variable/phases/phase-1.md" done \
   '$EVIDENCE_ROOT/legacy.log'
 bash "$helper" "$tmp/unresolved-variable" >/dev/null || {
   printf 'run-root-validation.test: unresolved legacy capture variable must remain compatible\n' >&2
+  exit 1
+}
+
+# Quote removal must not convert a literal filename into a legacy
+# variable reference. Reject missing and blank files before positive credit.
+(
+  root="$tmp/unresolved-variable"
+  path='$EVIDENCE_ROOT/legacy.log'
+  mkdir -p "$root/"'$EVIDENCE_ROOT'
+  spec="$root/phases/phase-1.md"
+  sed -i "s@true > [^ ]*@true > '$path'@" "$spec"
+  if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  printf '   \n' > "$root/$path"
+  if bash "$helper" "$root" >/dev/null 2>&1; then exit 1; fi
+  printf 'verified\n' > "$root/$path"
+  bash "$helper" "$root"
+)
+
+# The historical exemption follows the recorder role, with or without a
+# coverage field. An argument, input or descriptor copy stays literal.
+(
+  root="$tmp/historical-role"
+  path='$EVIDENCE_ROOT/legacy.log'
+  mkdir -p "$root"
+  cp -r "$tmp/good/." "$root/"
+  spec="$root/phases/phase-1.md"
+  row() {
+    printf '%s\n' IMPLEMENTAUDIT_PHASE_START '## Mandatory commands' \
+      "- $1 — property: structural; scope: fixture; capture: $path; expected: exit 0" \
+      IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_DONE 'Status: done' > "$spec"
+  }
+  for command in "check > $path 2>&1" "check >> $path 2>&1" "check &> $path" \
+                 "check <<< input > $path 2>&1" "check > $path 2>&1 <<< input" \
+                 "check >| $path 2>&1" "check 1> $path 2>&1" "check >& $path" \
+                 "set -o pipefail; check 2>&1 | tee -a \"$path\""; do
+    row "$command"
+    bash "$helper" "$root" >/dev/null || { printf 'historical recorder refused: %s\n' "$command" >&2; exit 1; }
+  done
+  # An incomplete redirect after the file proves no recorder either.
+  for command in "check $path" "check < $path" "check <& $path" "check 2>& $path" check \
+                 "check 2>&1 | time -o \"$path\" tee evidence/other.log" "check > $path >" "check > $path 2>" \
+                 "check > $path > 2>&1" "check > $path > >" "check > $path 2> >&1"; do
+    row "$command"
+    if bash "$helper" "$root" >/dev/null 2>&1; then printf 'literal lookup bypassed: %s\n' "$command" >&2; exit 1; fi
+  done
+  # Either separator leaves the evidence directory for an expected line.
+  printf '%s\n' IMPLEMENTAUDIT_PHASE_START '## Mandatory commands' \
+    '- check — property: structural; scope: fixture; capture: evidence/..\STATE.md; expected: output line verified' \
+    IMPLEMENTAUDIT_PHASE_VERIFY IMPLEMENTAUDIT_PHASE_DONE 'Status: done' > "$spec"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"canonical run-local evidence"* ]]; then
+    printf 'backslash parent segment admitted\n%s\n' "$output" >&2; exit 1
+  fi
+  mkdir -p "$root/"'$EVIDENCE_ROOT'
+  printf 'verified\n' > "$root/$path"
+  for command in "check $path" "check < $path" check; do
+    row "$command"
+    bash "$helper" "$root" >/dev/null || { printf 'literal file refused: %s\n' "$command" >&2; exit 1; }
+  done
+) || {
+  printf 'run-root-validation.test: historical recorder role must decide the unresolved exemption\n' >&2
   exit 1
 }
 
@@ -343,6 +816,7 @@ sed -i 's#| `<run-root>/tools.md` | open |#| `<run-root>/tools.md` | complete |#
 for f in ROADMAP.md THINKING.md sidecars.md context.md; do
   printf '\nfixture populated\n' >> "$tmp/template-only-done/$f"
 done
+sed -i '/^## Runtime artifacts/a ~~~\n| `<run-root>/tools.md` | open | |\n~~~' "$tmp/template-only-done/STATE.md"
 template_output="$(bash "$helper" "$tmp/template-only-done" 2>&1 || true)"
 if ! grep -Fq 'planning artifact remains an unfilled template at DONE: tools.md' \
   <<<"$template_output"; then
@@ -542,7 +1016,8 @@ p = Path(sys.argv[1])
 s = p.read_text(encoding="utf-8")
 s = s.replace("|---|---|---|---|---|---|---|---|",
               "|---|---|---|---|---|---|---|---|\n"
-              "| 87 | o87 | 1 | transport-infrastructure | model substitution | bind claims | host-event:" + os.environ["ANDON_EVENT"] + " | resolved |", 1)
+              "| 87 | o87 | 1 | transport-infrastructure | " + os.environ.get("ABNORMALITY", "model substitution") +
+              " | bind claims | " + os.environ.get("EVIDENCE_PREFIX", "host-event:") + os.environ["ANDON_EVENT"] + " | resolved |", 1)
 p.write_text(s, encoding="utf-8")
 PY
   fi
@@ -561,6 +1036,10 @@ identity_case identity_unbound \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:G0001 | claims: IDENTITY_UNBOUND' G0001 pass
 identity_case identity_unbound_wrong_event \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:missing-G0001 | claims: IDENTITY_UNBOUND' G0001 fail
+self_mismatch='model-identity: requested_model: fable | actual_model: opus | evidence: self-report | claims: IDENTITY_UNBOUND'
+EVIDENCE_PREFIX='' ABNORMALITY='formatter timed out' identity_case unrelated_self "$self_mismatch" self-report fail
+EVIDENCE_PREFIX='' ABNORMALITY='model substitution: fable -> opus' identity_case matched_self "$self_mismatch" self-report pass
+EVIDENCE_PREFIX='' ABNORMALITY='model substitution: opus -> fable' identity_case reversed_self "$self_mismatch" self-report fail
 identity_case identity_mismatch_bound \
   'model-identity: requested_model: fable | actual_model: opus | evidence: host-event:G0001 | claims: bound' G0001 fail
 identity_case identity_malformed \
@@ -588,6 +1067,31 @@ if bash "$helper" --micro "$fixture_root/micro-with-phase-specs/root" >/dev/null
   printf 'run-root-validation.test: micro root with phase specs must fail\n' >&2
   exit 1
 fi
+# A link named as a phase spec is one too, and any link is extra payload.
+# The same root with no link passes first.
+(
+  root="$tmp/micro-link/root"
+  mkdir -p "$tmp/micro-link" "$tmp/micro-link-out"
+  cp -r "$fixture_root/micro-conformant/root" "$root"
+  bash "$helper" --micro "$root" >/dev/null || { printf 'micro copy refused\n' >&2; exit 1; }
+  printf 'IMPLEMENTAUDIT_PHASE_START\n' > "$tmp/micro-link-out/phase-1.md"
+  mkdir "$root/phases"
+  if ln -s "$tmp/micro-link-out/phase-1.md" "$root/phases/phase-1.md" 2>/dev/null && [ -L "$root/phases/phase-1.md" ]; then
+    if output=$(bash "$helper" --micro "$root" 2>&1) || [[ $output != *"micro root contains phase specs"* ]]; then
+      printf 'linked phase spec admitted in a micro root\n%s\n' "$output" >&2; exit 1
+    fi
+    rm "$root/phases/phase-1.md"; rmdir "$root/phases"
+    ln -s "$tmp/micro-link-out/phase-1.md" "$root/notes.md"
+    if output=$(bash "$helper" --micro "$root" 2>&1) || [[ $output != *"undeclared extra payload"* ]]; then
+      printf 'linked payload admitted in a micro root\n%s\n' "$output" >&2; exit 1
+    fi
+  else
+    printf 'run-root-validation.test: NOTE micro-root link controls not run: this platform creates no symbolic link here\n' >&2
+  fi
+) || {
+  printf 'run-root-validation.test: a link in a micro root must be refused\n' >&2
+  exit 1
+}
 if bash "$helper" --micro "$fixture_root/micro-with-roadmap-phase-table/root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: micro root with ROADMAP phase table must fail\n' >&2
   exit 1
@@ -642,6 +1146,35 @@ bash "$helper" --micro "$fixture_root/sibling-declared-parallel/root" >/dev/null
   exit 1
 }
 
+cp -R "$fixture_root/sibling-declared-parallel" "$tmp/parallel"
+peer="$tmp/parallel/old-root/STATE.md"
+printf '~~~~sample\nPARALLEL: example only\n~~~\nAUDIT_COMPLETE\n~~~~\n' >"$peer"
+if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *"undispositioned sibling: old-root"* ]]; then
+  echo "illustrative sibling marker not discriminated: $output" >&2
+  exit 1
+fi
+printf 'PARALLEL:   \t\nSUPERSEDED_BY:   \n' >>"$peer"
+if output=$(bash "$helper" --micro "$tmp/parallel/root" 2>&1) || [[ $output != *"undispositioned sibling: old-root"* ]]; then
+  echo "blank sibling reason not discriminated: $output" >&2
+  exit 1
+fi
+printf 'PARALLEL: independent objective authorized by owner\n' >>"$peer"
+bash "$helper" --micro "$tmp/parallel/root"
+
+for reason in blank explicit; do
+  parent="$tmp/claim-$reason"
+  mkdir -p "$parent/runs/old-root"
+  cp "$peer" "$parent/runs/old-root/STATE.md"
+  if [[ $reason == blank ]]; then sed -i '$d' "$parent/runs/old-root/STATE.md"; fi
+  (cd "$parent" && IMPLEMENTAUDIT_BASE=runs bash "$repo_root/skills/implementaudit/scripts/claim-run.sh" 'parallel reason') 2>"$parent/warnings"
+  if grep -Fq 'undispositioned sibling root: runs/old-root' "$parent/warnings"; then
+    [[ $reason == blank ]] || exit 1
+  elif [[ $reason == blank ]]; then
+    echo "missing warning for blank sibling reason" >&2
+    exit 1
+  fi
+done
+
 # 7g. Transcript-only closure is not on-disk terminal evidence.
 if bash "$helper" --micro "$fixture_root/terminal-marker-transcript-only/root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: micro root without terminal marker must fail\n' >&2
@@ -658,6 +1191,53 @@ printf '%s\n' "$recurrence_output" | grep -Fq 'Mechanism-replacement decision:' 
   exit 1
 }
 
+cp -r "$fixture_root/recurrence-3-with-continue-decision/root" "$tmp/fenced-decision"
+sed -i '/^Mechanism-replacement decision:/{i ~~~
+a ~~~
+}' "$tmp/fenced-decision/STATE.md"
+if output=$(bash "$helper" --micro "$tmp/fenced-decision" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "illustrative recurrence decision was not discriminated" >&2
+  exit 1
+fi
+if output=$(bash "$helper" --ledger "$tmp/fenced-decision/STATE.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "direct ledger counted illustrative decision" >&2
+  exit 1
+fi
+sed 's/^| 3 /  | 3 /' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/indented.md"
+if output=$(bash "$helper" --ledger "$tmp/indented.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "indented occurrence was lost" >&2
+  exit 1
+fi
+sed $'s/^| 3 /\xc2\xa0| 3 /' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/unicode-row.md"
+if output=$(bash "$helper" --ledger "$tmp/unicode-row.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "Unicode-indented occurrence was lost" >&2
+  exit 1
+fi
+sed $'/^| 3 /i \xc2\xa0## Notes' "$fixture_root/recurrence-3-same-class-same-file/root/STATE.md" > "$tmp/pseudo-heading.md"
+if output=$(bash "$helper" --ledger "$tmp/pseudo-heading.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+  echo "Unicode row padding must not introduce a section" >&2
+  exit 1
+fi
+for boundary in $'\r' $'\xe2\x80\xa8'; do
+  sed "s/^| # | Occ |/${boundary}| # | Occ |/" "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/mixed-header.md"
+  if output=$(bash "$helper" --ledger "$tmp/mixed-header.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo "mixed line boundary lost the Andon header" >&2
+    exit 1
+  fi
+done
+for update in 'pending; prior-owner/source=eval/third.py | - | open (rerun pending)' \
+              'repair; owner/source=eval/third.py | | ' \
+              'repair; owner/source=eval//shared.py | checked | resolved' \
+              $'repair; owner/source=eval/third.py | `\xc2\xa0` | resolved' \
+              $'repair; owner/source=eval/third.py | \xc2\xa0 | resolved' \
+              'repair; owner/source=eval/./shared.py | checked | resolved'; do
+  sed "/^| 3 |/a | 4 | o3 | direct | regression | note | $update |" \
+    "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/repair.md"
+  if output=$(bash "$helper" --ledger "$tmp/repair.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo "status or incomplete repair erased the trigger" >&2
+    exit 1
+  fi
+done
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \
@@ -707,6 +1287,33 @@ if bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/decision-after
   exit 1
 fi
 
+sed 's/^## Andon log/##  Andon log/' "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/padded.md"
+sed '/^| 3 |/a | 4 | o2 | direct | regression | repeat | repair; owner/source=eval/third.py | checked | resolved |' \
+  "$fixture_root/recurrence-3-different-files/root/STATE.md" > "$tmp/repaired.md"
+trigger="$fixture_root/direct-ledger-substrate/trigger-no-decision.md"
+sed '/^| 3 |/i Mechanism-replacement decision: continue (only two occurrences so far)
+s/^| 3 |.*/| 3 | o3 | direct | regression | third failure | pending | - | open |/' "$trigger" > "$tmp/early.md"
+cp "$trigger" "$tmp/status.md"
+printf '\n| 4 | o3 | direct | regression | status | pending | - | open |\n' >> "$tmp/status.md"
+for ledger in "$tmp/status.md" "$tmp/early.md" "$tmp/padded.md" "$tmp/repaired.md"; do
+  if output=$(bash "$helper" --ledger "$ledger" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo 'live recurrence not discriminated' >&2
+    exit 1
+  fi
+  sed -i '/^AUDIT_COMPLETE/d' "$ledger"
+  printf '\nMechanism-replacement decision: continue (fresh answer needed)\nAUDIT_COMPLETE\n' >>"$ledger"
+  bash "$helper" --ledger "$ledger"
+done
+
+mkdir "$tmp/failed-reader"
+printf '%s\n' '#!/bin/sh' 'exit 72' > "$tmp/failed-reader/awk"
+chmod +x "$tmp/failed-reader/awk"
+if output=$(PATH="$tmp/failed-reader:$PATH" bash "$helper" --ledger "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" 2>&1) ||
+   [[ $output != *"Andon ledger read failed"* ]]; then
+  echo 'unavailable ledger reader was not discriminated' >&2
+  exit 1
+fi
+
 # 9. Background-supervision contract (#81). New declarations are enforced;
 # roots with old launch-intent records remain valid with a warning.
 bg_case() {  # name, intent, status, process-json, expectation(pass|fail)
@@ -752,10 +1359,55 @@ probe: 8 | command: check-chain | result: running
 probe: 9 | command: check-chain | result: running
 probe: 10 | command: check-chain | result: running' '' fail
 
+printf '\n~~~\nhung-command supervision-overrun (poll_budget 3 exceeded)\n~~~\n' >> "$tmp/poll-budget-red/STATE.md"
+if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded"* ]]; then
+  echo "illustrative supervision citation was not discriminated" >&2
+  exit 1
+fi
+
+for prefix in '' $'\xc2\xa0' $'\xe2\x80\x83'; do
+  cp "$tmp/poll-budget-red/STATE.md" "$tmp/budget-state"
+  sed -i "/^## Occurrence resolution and residuals/i ${prefix}| 1 | o1 | 1 | hung-command | Blocker: supervision-overrun (poll_budget 3 exceeded) | record | log | resolved |" "$tmp/poll-budget-red/STATE.md"
+  bash "$helper" "$tmp/poll-budget-red"
+  sed -i 's/3 exceeded) | record | log |/4 exceeded) | record | poll_budget 3 exceeded |/' "$tmp/poll-budget-red/STATE.md"
+  if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
+    echo "unrelated evidence must not supply a different budget" >&2
+    exit 1
+  fi
+  cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
+done
+
 bg_case poll-budget-green "$new_intent" 'probe: 1 | command: check-chain | result: running
 probe: 2 | command: check-chain | result: running
 probe: 3 | command: check-chain | result: running
 report: terminal | outcome=succeeded' '' pass
+
+# An exact reference to a chain at its threshold is not bare evidence
+# for the single overrun. Keep a genuine historical bare reference valid.
+cp -R "$tmp/poll-budget-green/background/chain-a" "$tmp/poll-budget-red/background/chain-b"
+anchor="$(git rev-parse HEAD)"
+for reference in log chain-a background/chain-a background/chain-a/chain-status.txt chain-b background/chain-b ./background/chain-b background/chain-b/chain-status.txt \
+                 '`background/chain-b`' "chain-b @$anchor" "background/chain-a @$anchor" "background/chain-a@$anchor" "chain-b@$anchor" chain-b/chain-status.txt '"background/chain-b"' 'chain-a/background/chain-b' 'background/chain-a/chain-status.txt@bad' /chain-a; do
+  cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
+  sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | record | $reference | resolved |" "$tmp/poll-budget-red/STATE.md"
+  if [[ $reference == *chain-b* || $reference == *@bad || $reference == /chain-a ]]; then
+    if output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
+      echo "foreign chain evidence accepted" >&2
+      exit 1
+    fi
+  else
+    bash "$helper" "$tmp/poll-budget-red"
+  fi
+done
+
+# An assignment-shaped relative root is a path, not an Awk operand.
+cp -R "$tmp/poll-budget-green" "$tmp/run=1"
+printf 'wait: blocking | signal=chain.done\n' >> "$tmp/run=1/background/chain-a/chain-status.txt"
+if output=$(cd "$tmp" && bash "$repo_root/$helper" run=1 </dev/null 2>&1) ||
+   [[ $output != *"wait lacks checkpoint"* ]]; then
+  echo "selected status stream was not checked" >&2
+  exit 1
+fi
 
 inline_intent="$(printf '%s\n' "$new_intent" | sed 's/launch_mode: detached/launch_mode: inline/')"
 bg_case transport-ceiling-inline "$inline_intent" 'running' '' fail
@@ -835,6 +1487,21 @@ if bash "$helper" "$window_root" >/dev/null 2>&1; then
   printf 'run-root-validation.test: terminal root with open verification window must fail\n' >&2
   exit 1
 fi
+
+sed -i '/^| Status | DONE |/a `| Status | open |`' "$window_root/STATE.md"
+if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
+  echo "inline example cancelled a live window refusal" >&2
+  exit 1
+fi
+sed -i 's/| Status | DONE |/| `Status` | DONE |/' "$window_root/STATE.md"
+if output=$(bash "$helper" "$window_root" 2>&1) || [[ $output != *"verification window remains open"* ]]; then
+  echo "quoted status escaped window receiving" >&2
+  exit 1
+fi
+sed -i 's/| `Status` | DONE |/| Status | open |/' "$window_root/STATE.md"
+printf '\n~~~\n| Status | DONE |\n~~~\n' >>"$window_root/STATE.md"
+bash "$helper" "$window_root"
+sed -i 's/| Status | open |/| Status | DONE |/' "$window_root/STATE.md"
 
 sed -i 's/state: open/state: closed/' "$window_root/background/chain-a/launch-intent.md"
 if bash "$helper" "$window_root" >/dev/null 2>&1; then
@@ -932,6 +1599,15 @@ review_case() {
   cp -r "$review_attested/." "$destination/"
   printf '%s\n' "$destination"
 }
+
+illustrated="$(review_case illustrated)"
+sed -i '/^model-identity:/i ~~~' "$illustrated/STATE.md"
+sed -i '/^model-identity:/a ~~~' "$illustrated/STATE.md"
+expect_cold_review_fail "$illustrated" "model pair must match" "illustrative model"
+illustrated="$(review_case illustrated-attestation)"
+sed -i '/^Reviewer attestation:/i ~~~' "$illustrated/reviews/cold.md"
+sed -i '/^- head_sha:/a ~~~' "$illustrated/reviews/cold.md"
+expect_cold_review_fail "$illustrated" "Reviewer attestation header" "illustrative attestation"
 
 review_self="$(review_case review-self)"
 sed -i 's/authoring_context_reuse: no/authoring_context_reuse: yes/' \
@@ -1095,6 +1771,32 @@ expect_cold_review_fail "$live_deterministic" \
   "live successor/non-verdict contract failed" \
   "live unaltered deterministic successor"
 
+# A stale adjacent repository checker must not be executed by full validation.
+(
+  mkdir -p "$tmp/mixed/skills" "$tmp/mixed/scripts"
+  cp -r skills/implementaudit "$tmp/mixed/skills/"
+  helper="$tmp/mixed/$helper"
+  cp test-support/work-graph-registry/original73-review/scripts/check-cold-review-contract.sh "$tmp/mixed/scripts/"
+  expect_cold_review_fail "$live_deterministic" "owner bytes are not qualified" "stale repository checker"
+  mv "$tmp/mixed/scripts/check-cold-review-contract.sh" "$tmp/mixed/retained.sh"
+  expect_cold_review_fail "$live_deterministic" "require the repository cold-review checker" "absent repository checker"
+  root="$(review_case installed-examples)"
+  printf '```\nsuccessor-review: example\n```\n' > "$root/.record.md"
+  bash "$helper" "$root"
+  sed -n 's/^lane-status: /lane-status:  /p' fixtures/cold-review/issue-86-runtime-non-verdict-replacement.md > "$root/.record.md"
+  expect_cold_review_fail "$root" "require the repository cold-review checker" "unpaired non-verdict"
+  for fence in '````' '~~~'; do
+    printf '%s\n```\n %s\nsuccessor-review: live\n' "$fence" "$fence" > "$root/.record.md"
+    expect_cold_review_fail "$root" "require the repository cold-review checker" "after fence"
+  done
+)
+
+(
+  root="$(review_case hidden-successor)"
+  grep '^successor-review:' "$live_deterministic/STATE.md" > "$root/.current-review.md"
+  expect_cold_review_fail "$root" "live successor/non-verdict contract failed" "hidden direct successor"
+)
+
 live_dropped_findings="$(review_case live-dropped-findings)"
 "${py_cmd[@]}" - "$live_dropped_findings/STATE.md" <<'PY'
 import sys
@@ -1175,10 +1877,13 @@ if bash "$helper" --claim-only "$claim_root" --repo-root "$alias_claim_repo" >/d
   printf 'run-root-validation.test: lexical dot repo-root alias must fail\n' >&2; exit 1
 fi
 mkdir -p "$tmp/claim-alias-target"
-if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null; then
-  if bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" >/dev/null 2>&1; then
+if ln -s "$tmp/claim-alias-target" "$tmp/claim-alias-component" 2>/dev/null && [ -L "$tmp/claim-alias-component" ]; then
+  if output=$(bash "$helper" --claim-only "$tmp/claim-alias-component/../claim-only-repo/$claim_rel" --repo-root "$claim_repo" 2>&1) ||
+     [[ $output != *"lexical dot alias"* ]]; then
     printf 'run-root-validation.test: symlink-component dotdot alias must fail before normalisation\n' >&2; exit 1
   fi
+else
+  printf 'run-root-validation.test: NOTE claim symlink-component control not run: this platform creates no symbolic link here\n' >&2
 fi
 copied_repo="$tmp/claim-only-copied"
 mkdir -p "$copied_repo"
@@ -1187,13 +1892,89 @@ cp -a "$claim_root" "$copied_repo/copied-root"
 if bash "$helper" --claim-only "$copied_repo/copied-root" --repo-root "$copied_repo" >/dev/null 2>&1; then
   printf 'run-root-validation.test: copied claim must fail strict custody\n' >&2; exit 1
 fi
-if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null; then
-  if bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" >/dev/null 2>&1; then
+if ln -s "$claim_root" "$tmp/claim-only-link" 2>/dev/null && [ -L "$tmp/claim-only-link" ]; then
+  if output=$(bash "$helper" --claim-only "$tmp/claim-only-link" --repo-root "$claim_repo" 2>&1) ||
+     [[ $output != *"custody path is symlink/reparse"* ]]; then
     printf 'run-root-validation.test: symlinked claim root must fail strict custody\n' >&2; exit 1
   fi
+else
+  printf 'run-root-validation.test: NOTE claim-root link control not run: this platform creates no symbolic link here\n' >&2
 fi
 
 "${py_cmd[@]}" tests/nonterminal-yield-cases.py
 "${py_cmd[@]}" tests/turn-disposition-cases.py
+
+# V73 F-03 & O-02 controls: valid positive run root (rc==0, valid CLI) + broken/file symlinks at phases/ and phases/sub.
+"${py_cmd[@]}" - <<'PY'
+import pathlib, shutil, subprocess, tempfile
+
+validator = "skills/implementaudit/scripts/validate-run-root.sh"
+import sys
+with tempfile.TemporaryDirectory(prefix="v73-f03-root-") as td:
+    td = pathlib.Path(td)
+    ext_file = td / "outside.txt"
+    ext_file.write_text("not a dir\n", encoding="utf-8")
+    ext_empty = td / "outside-empty"
+    ext_empty.mkdir()
+    pos_run = td / "pos/.IMPLEMENTAUDIT/runs/r1"
+    shutil.copytree("fixtures/run-root-example", pos_run)
+    p0 = subprocess.run(["bash", validator, str(pos_run)], capture_output=True, text=True)
+    if p0.returncode != 0:
+        raise SystemExit(f"V73 positive control failed: rc={p0.returncode} out={p0.stdout!r} err={p0.stderr!r}")
+    print("PASS V73 positive valid run-root control (rc=0)")
+    for kind, target in (("sub-broken-symlink", td / "no-such-target"), ("sub-file-symlink", ext_file)):
+        run = td / f"r-{kind}/.IMPLEMENTAUDIT/runs/r1"
+        shutil.copytree("fixtures/run-root-example", run)
+        link = run / "phases/sub"
+        try:
+            link.symlink_to(target)
+        except OSError as error:
+            if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+                raise
+            print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
+            continue
+        p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
+        if p.returncode == 0 or "aliased phase" not in (p.stdout + p.stderr):
+            raise SystemExit(f"V73 {kind} failed: rc={p.returncode} out={p.stdout!r} err={p.stderr!r}")
+        print(f"PASS V73 {kind} refused as aliased phase")
+    for kind, target in (("phases-broken-symlink", td / "no-such-dir"), ("phases-file-symlink", ext_file), ("phases-empty-symlink", ext_empty)):
+        run = td / f"r-{kind}/.IMPLEMENTAUDIT/runs/r1"
+        shutil.copytree("fixtures/run-root-example", run)
+        shutil.rmtree(run / "phases")
+        link = run / "phases"
+        try:
+            link.symlink_to(target)
+        except OSError as error:
+            if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+                raise
+            print(f"NOTE V73 {kind} control skipped: symlinks unavailable")
+            continue
+        p = subprocess.run(["bash", validator, str(run)], capture_output=True, text=True)
+        if p.returncode == 0 or "aliased phase" not in (p.stdout + p.stderr):
+            raise SystemExit(f"V73 {kind} failed: rc={p.returncode} out={p.stdout!r} err={p.stderr!r}")
+        print(f"PASS V73 {kind} refused as aliased phase")
+    # V74 NB-4 paired control: broken symlink at ROADMAP-named phases/phase-1.md emits aliased phase; genuinely missing emits missing.
+    r_miss = td / "r-miss-p1/.IMPLEMENTAUDIT/runs/r1"
+    shutil.copytree("fixtures/run-root-example", r_miss)
+    (r_miss / "phases/phase-1.md").unlink()
+    pm = subprocess.run(["bash", validator, str(r_miss)], capture_output=True, text=True)
+    if pm.returncode == 0 or "ROADMAP names phase 1 but phases/phase-1.md is missing" not in (pm.stdout + pm.stderr):
+        raise SystemExit(f"V74 missing phase-1.md failed: rc={pm.returncode} out={pm.stdout!r} err={pm.stderr!r}")
+    print("PASS V74 missing phase-1.md refused with ROADMAP missing diagnostic")
+    r_bp1 = td / "r-broken-p1/.IMPLEMENTAUDIT/runs/r1"
+    shutil.copytree("fixtures/run-root-example", r_bp1)
+    (r_bp1 / "phases/phase-1.md").unlink()
+    try:
+        (r_bp1 / "phases/phase-1.md").symlink_to(td / "no-such-phase.md")
+    except OSError as error:
+        if isinstance(error, FileExistsError) or sys.platform.startswith("linux"):
+            raise
+        print("NOTE V74 broken-phase-1 control skipped: symlinks unavailable")
+    else:
+        pb = subprocess.run(["bash", validator, str(r_bp1)], capture_output=True, text=True)
+        if pb.returncode == 0 or "aliased phase" not in (pb.stdout + pb.stderr):
+            raise SystemExit(f"V74 broken phase-1.md failed: rc={pb.returncode} out={pb.stdout!r} err={pb.stderr!r}")
+        print("PASS V74 broken phase-1.md symlink refused as aliased phase")
+PY
 
 printf 'run-root-validation.test: ok\n'

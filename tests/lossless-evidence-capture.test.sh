@@ -93,6 +93,122 @@ else
   not_ok "unsafe tee pipeline failure did not name producer exit authority"
 fi
 
+# Argument text cannot supply shell setup or phase evidence fields.
+make_coverage_phase "$tmp/status-base.md"
+for command in 'make -- test -C deploy' 'make -k -- test -f deploy' 'make -- build -C "$goal"' \
+  'git -C {.,push} origin main' 'make {MODE=x,deploy} test' 'make -C {.,deploy} test' 'make ${TASK:=deploy}' \
+  'git -C"${x:+}" . push' 'env "-C${dir:+}" project git push' 'git -C "${!prefix@}" status'; do
+  sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
+      -e "s/npm run build >/$command >/" "$tmp/status-base.md" > "$tmp/expanded.md"
+  if bash "$phase_validator" "$tmp/expanded.md" >"$out" 2>&1; then
+    not_ok "expanded selector accepted with full capture"
+  elif grep -q 'reversible-local cannot authorize external mutation commands' "$out"; then ok
+  else not_ok "wrong expanded selector diagnostic"; fi
+done
+for prefix in 'X+=1' 'time CI=yes' 'time -p X[0]+=1'; do
+  for verb in status push; do
+    sed -e '/^Depends on phases:/a unit_independence: independent\nchange_class: reversible-local' \
+        -e "s/npm run build >/$prefix git $verb >/" "$tmp/status-base.md" > "$tmp/prefixed.md"
+    if bash "$phase_validator" "$tmp/prefixed.md" --observe >"$out" 2>&1; then
+      if [ "$verb" = status ]; then ok; else not_ok "accepted local $prefix git push"; fi
+    elif [ "$verb" = push ] && grep -q 'reversible-local cannot authorize external mutation commands' "$out"; then
+      ok
+    else
+      not_ok "unexpected full-capture classification for $prefix git $verb"
+    fi
+  done
+done
+"${py_cmd[@]}" - "$tmp/status-base.md" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+s = p.read_text()
+before = "npm run build > evidence/build.log 2>&1"
+free = s.replace("acceptance: non-textual", "acceptance: free-text", 1)
+cases = {
+    "literal-path": s.replace(before, "producer > 'evidence/build|log' 2>&1").replace("capture: evidence/build.log", "capture: evidence/build_log"),
+    "comment-status": s.replace(before, "producer 2>&1 | tee evidence/build.log | cat # ; exit ${PIPESTATUS[0]}"),
+    "no-command": s.replace(before, "set -o pipefail; > evidence/build.log 2>&1"),
+    "no-first-stage": s.replace(before, "2>&1 | tee evidence/build.log; exit ${PIPESTATUS[0]}"),
+    "assignment-only": s.replace(before, "X=1 > evidence/build.log 2>&1"),
+    "duplicate-capture": s.replace("evidence/settings.log", "evidence/build.log"),
+    "no-array": s.replace("npm run build", "X=(one two)"),
+    "no-array-append": s.replace("npm run build", "X+=(one two)"),
+    "no-descriptor": s.replace("npm run build", "{fd}<input.txt"),
+    "no-later-bank": s + "\n## Mandatory commands\n- ONLY=1 > evidence/fake.log 2>&1 \u2014 property: structural; scope: test; expected: exit 0; coverage: full; capture: evidence/fake.log\n",
+    "no-command-word": s.replace("npm run build", "\x24{v:+}"),
+    "no-command-after": s.replace("npm run build", "X=1 \x24{v:+}"),
+    "no-expansion": s.replace("npm run build", "X=\x24{v:-a b}"),
+    "no-expansion-stdin": s.replace("npm run build", "X=\x24{v:-a b}< input.txt"),
+    "valid-expansion": s.replace("npm run build", 'X="\x24{v:-a b}" producer'),
+    "no-adjacent": s.replace("npm run build", "X=ok< input.txt"),
+    "no-spaced": s.replace("npm run build", "X=ok < input.txt"),
+    "no-offset": s.replace("npm run build", "X[0 + 0]=ok"),
+    "valid-adjacent": s.replace("npm run build", "X=ok< input.txt producer"),
+    "valid-data": s.replace("npm run build", "X='(one < two)' producer"),
+    "valid-leading": s.replace("npm run build", "< input.txt producer"),
+    "no-append": s.replace("npm run build", "X+=1"),
+    "no-index": s.replace("npm run build", "X[0]=ok"),
+    "no-stdin": s.replace("npm run build", "< input.txt"),
+    "valid-stdin": s.replace("npm run build", "producer < input.txt"),
+    "duplicate-alias": s.replace("evidence/settings.log", "evidence/./build.log"),
+    "duplicate-slash": s.replace("evidence/settings.log", "evidence//build.log"),
+    "duplicate-expected": s.replace("expected: exit 0 with no errors", "expected: output line one; expected: output line two"),
+    "argument-only": s.replace("npm run build", "producer --label 'expected: output line ok'").replace("; expected: exit 0 with no errors", ""),
+    "valid-assignment": s.replace(before, "X=1 " + before),
+    "negated": s.replace(before, "! " + before),
+    "timed-negation": s.replace(before, "time -p ! " + before),
+    "time-end-options": s.replace(before, "time -- ! " + before),
+    "negated-pipe": s.replace(before, "set -o pipefail; ! producer 2>&1 | tee evidence/build.log"),
+    "wrong-recorder": s.replace(before, "producer 2>&1 | TEE evidence/build.log; exit ${PIPESTATUS[0]}"),
+    "valid-bang": s.replace("npm run build", "producer --label '!'"),
+    "quoted-setup": s.replace(before, "producer --label 'set -o pipefail' 2>&1 | tee evidence/build.log"),
+    "wrong-case": s.replace(before, "SET -o pipefail; producer 2>&1 | tee evidence/build.log"),
+    "inert-status": s.replace(before, "producer 2>&1 | tee evidence/build.log; exit '${PIPESTATUS[0]}'"),
+    "argument-property": free.replace("npm run build", "producer --label 'property: structural'"),
+    "argument-controls": free.replace("npm run build", "producer --label 'info; paraphrase_control: a; inversion_control: b; forbidden_instruction_phrases: c;'"),
+    "duplicate-property": free.replace("property: behavioral", "property: structural; property: behavioral", 1),
+    "valid-literal": s.replace("npm run build", "producer --label 'one|two; precision > 0'"),
+    "valid-controls": free.replace("npm run build", "producer --label 'property: structural'").replace(
+        "acceptance: free-text", "acceptance: free-text; paraphrase_control: equivalent; inversion_control: opposite; forbidden_instruction_phrases: ignore", 1),
+    "dash-assign-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - MODE=x && git push origin main; property: behavioral;", 1),
+    "nested-dquote-chaining": s.replace(before + " \u2014 property: behavioral;", 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"a - scope: ok"}" && git push origin main; property: behavioral;', 1),
+    "greedy-omission-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - omission: a && git push origin main \u2014 property: behavioral;", 1),
+    "semicolon-or-chaining": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1; expected: exit 0 || git push origin main; property: behavioral;", 1),
+    "scalar-squote-cmdsub": s.replace("Depends on phases: none", "Depends on phases: none\nunit_independence: independent\nchange_class: reversible-local", 1).replace(before, "echo ${x:-'}'\"$(git push origin main)\"''} > evidence/build.log 2>&1", 1),
+    "template-braces-pipe": s.replace(before + " \u2014 property: behavioral;", "printf '%s' > evidence/build.log 2>&1 - expected: exit 0 {{a | git push origin main | echo }}; property: behavioral;", 1),
+    "nonlocal-nested-param-chaining": s.replace(before + " \u2014 property: behavioral;", 'printf \'%s\' > evidence/build.log 2>&1 "${x:-"\'"}" && git push origin main && echo "${y:-"\'"}" \u2014 property: behavioral;', 1),
+    "valid-literal-dash-assign": s.replace(before, "printf '%s' - MODE=x > evidence/build.log 2>&1", 1),
+    "valid-literal-brace-param": s.replace(before, 'echo "${prefix:-{}" > evidence/build.log 2>&1', 1),
+}
+assert all(cases[k] != s for k in ("dash-assign-chaining", "nested-dquote-chaining", "greedy-omission-chaining", "semicolon-or-chaining", "scalar-squote-cmdsub", "template-braces-pipe", "nonlocal-nested-param-chaining", "valid-literal-dash-assign", "valid-literal-brace-param"))
+for name, data in cases.items():
+    p.with_name(name + ".md").write_text(data)
+PY
+for name in no-descriptor no-later-bank no-command-word no-command-after no-expansion no-expansion-stdin valid-expansion no-adjacent no-spaced no-offset valid-adjacent valid-data no-array no-array-append valid-leading no-append no-index no-stdin valid-stdin duplicate-alias duplicate-slash duplicate-expected argument-only no-command no-first-stage assignment-only duplicate-capture valid-assignment negated timed-negation time-end-options negated-pipe wrong-recorder valid-bang literal-path comment-status quoted-setup wrong-case inert-status argument-property argument-controls duplicate-property valid-literal valid-controls dash-assign-chaining nested-dquote-chaining greedy-omission-chaining semicolon-or-chaining scalar-squote-cmdsub template-braces-pipe nonlocal-nested-param-chaining valid-literal-dash-assign valid-literal-brace-param; do
+  status=0
+  bash "$phase_validator" "$tmp/$name.md" >"$out" 2>&1 || status=$?
+  if [ "$status" -eq 0 ]; then
+    if [[ $name == valid-* ]]; then ok; else not_ok "$name accepted"; fi
+  elif [ "$status" -ne 1 ]; then not_ok "$name returned unexpected exit $status"
+  elif [[ $name == valid-* ]]; then not_ok "$name rejected"
+  else
+    case "$name" in
+      no-*|assignment-only) reason='full capture requires a verification producer' ;;
+      duplicate-capture|duplicate-alias|duplicate-slash) reason='must not share a capture file' ;;
+      duplicate-expected) reason='duplicate evidence field .*expected' ;;
+      argument-only) reason='needs expected success shape' ;;
+      negated*|time*) reason='negation inverts' ;;
+      wrong-recorder) reason='requires whole capture' ;;
+      dash-assign-chaining|greedy-omission-chaining) reason='^validate-phase: full capture permits one verification producer:' ;;
+      nested-dquote-chaining|scalar-squote-cmdsub|nonlocal-nested-param-chaining) reason='^validate-phase: unresolved command quoting before evidence tags$' ;;
+      semicolon-or-chaining|template-braces-pipe) reason='^validate-phase: ambiguous command metadata boundary$' ;;
+      *) reason='producer exit|missing .*control|duplicate evidence field|requires whole capture|full capture requires' ;;
+    esac
+    if grep -Eq "$reason" "$out"; then ok; else not_ok "unexpected refusal for $name"; fi
+  fi
+done
+
 # Redirection owned by the truncating stage is not a whole producer capture.
 f="$tmp/piped-tail-redirect-after-window.md"
 make_coverage_phase "$f"
@@ -122,6 +238,109 @@ elif grep -Fqi 'before the first pipe' "$out"; then
 else
   not_ok "late-pipefail failure did not name producer-authority ordering"
 fi
+
+make_coverage_phase "$tmp/root.md"
+sed -i 's|evidence/build.log|<run-root>/evidence/build.log|g' "$tmp/root.md"
+if bash "$phase_validator" "$tmp/root.md" >"$out" 2>&1; then ok
+else not_ok "run-root placeholder mistaken for stream redirection"; fi
+
+# Status fidelity cannot restore lines discarded before the named capture.
+for setup in pipefail immediate; do
+  for spaces in ' ' '  '; do
+    make_coverage_phase "$tmp/descriptor.md"
+    cmd="producer a#b\\${spaces}2>&1 | tee evidence/build.log"
+    if [[ $setup == pipefail ]]; then cmd="set -o pipefail; $cmd"
+    else cmd="$cmd"'; exit ${PIPESTATUS[0]}'; fi
+    "${py_cmd[@]}" - "$tmp/descriptor.md" "$cmd" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+raw = p.read_bytes()
+before = b"npm run build > evidence/build.log 2>&1"
+assert raw.count(before) == 1
+p.write_bytes(raw.replace(before, sys.argv[2].encode()))
+PY
+    rc=0
+    bash "$phase_validator" "$tmp/descriptor.md" >"$out" 2>&1 || rc=$?
+    if [[ $spaces == '  ' && $rc == 0 ]]; then ok
+    elif [[ $spaces == ' ' && $rc == 1 ]] && grep -q '^validate-phase: whole capture must preserve both stdout and stderr' "$out"; then ok
+    else not_ok "incorrect $setup descriptor separator"; fi
+  done
+done
+for cmd in 'set -o pipefail; producer 2>&1 | grep alpha > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | cat > evidence/build.log 2>&1' \
+           'set -o pipefail; producer | grep alpha 2>&1 | tee evidence/build.log' \
+           'set -o pipefail; producer 2>&1 | tee evidence/build.log < /dev/null' \
+           'producer # > evidence/build.log 2>&1' \
+           'set -o pipefail; producer x2>&1 | tee evidence/build.log' \
+           'producer " > evidence/build.log 2>&1 "' \
+           'producer > evidence/build.log 2>&1 > display.log'; do
+  make_coverage_phase "$tmp/misplaced.md"
+  "${py_cmd[@]}" - "$tmp/misplaced.md" "$cmd" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+p.write_text(p.read_text().replace("npm run build > evidence/build.log 2>&1",sys.argv[2]))
+PY
+  if bash "$phase_validator" "$tmp/misplaced.md" >"$out" 2>&1; then
+    not_ok "misplaced producer capture accepted"
+  elif grep -Eq 'full capture requires|whole capture must preserve both' "$out"; then ok
+  else not_ok "wrong misplaced-capture refusal"; fi
+done
+
+for variant in literal actual wildcard; do
+  make_coverage_phase "$tmp/option.md"
+  "${py_cmd[@]}" - "$tmp/option.md" "$variant" <<'PY'
+from pathlib import Path
+import sys
+p=Path(sys.argv[1])
+before="npm run build > evidence/build.log 2>&1"
+after=("npm run build --label=' > evidence/build.log 2>&1 '" if sys.argv[2]=="literal"
+       else "npm run build --label='one > two' > evidence/build.log 2>&1")
+s=p.read_text(encoding='utf-8')
+assert s.count(before)==1
+if sys.argv[2]=="wildcard":after=after.replace("one > two","one *> two")
+p.write_text(s.replace(before,after),encoding='utf-8')
+PY
+  if bash "$phase_validator" "$tmp/option.md" >"$out" 2>&1; then
+    if [ "$variant" != literal ]; then ok; else not_ok "literal-only capture"; fi
+  elif [ "$variant" = literal ] && grep -Fq 'requires whole capture' "$out"; then ok
+  else not_ok "wrong attached-option decision"; fi
+done
+
+for claim in '2 of 2' '3 of 3' '2/2 and 3/3'; do
+  make_coverage_phase "$tmp/count.md"
+  sed -i "s@^- Build command output.*@- claim: $claim widget checks observed; evidence: widget list; coverage: full; capture: evidence\\/build.log; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$tmp/count.md"
+  if bash "$phase_validator" "$tmp/count.md" >"$out" 2>&1; then
+    if [ "$claim" = '2 of 2' ]; then ok; else not_ok "inconsistent census accepted"; fi
+  elif [ "$claim" != '2 of 2' ] && grep -Fq 'census claim count differs' "$out"; then ok
+  else not_ok "wrong census-count result"; fi
+done
+
+# Evidence rows take field extent from the same owner as command rows. A
+# quoted capture keeps its separators and names the file without its quotes.
+# An undecided quote, a field label behind an inner apostrophe and an empty
+# name are refused.
+for variant in closed undecided label empty foreign sibling; do
+  extent="$tmp/extent.md"
+  # The run boundary needs a run: place the phase inside one.
+  case "$variant" in foreign|sibling) extent="$tmp/.IMPLEMENTAUDIT/runs/example/phases/extent.md"; mkdir -p "${extent%/*}";; esac
+  make_coverage_phase "$extent"
+  value='"evidence/build; coverage: b.log"'
+  [ "$variant" != undecided ] || value='"evidence/build; coverage: b.log" extra'
+  [ "$variant" != label ] || value="'evidence/owner's; coverage: b.log'"
+  [ "$variant" != empty ] || value='""'
+  [ "$variant" != foreign ] || value='"../other.log"'
+  [ "$variant" != sibling ] || value='../other/evidence/build.log'
+  sed -i "s@^- Build command output.*@- claim: 2 of 2 widget checks observed; evidence: widget list; coverage: full; capture: $value; population_definition: widgets; population_size: 2; examined_count: 2; enumeration_source: explicit-list(alpha,beta)@" "$extent"
+  if bash "$phase_validator" "$extent" >"$out" 2>&1; then
+    if [ "$variant" = closed ]; then ok; else not_ok "undecided quoted capture accepted in an evidence row"; fi
+  elif [ "$variant" = empty ] && grep -Fq 'a concrete `capture:`' "$out"; then ok
+  elif [ "$variant" = foreign ] && grep -Fq 'unsupported external read dependency: foreign repository capture' "$out"; then ok
+  elif [ "$variant" = sibling ] && grep -Fq 'unsupported external read dependency: foreign run capture' "$out"; then ok
+  elif { [ "$variant" = undecided ] || [ "$variant" = label ]; } && grep -Fq 'ambiguous command metadata boundary' "$out"; then ok
+  else not_ok "wrong evidence-row extent result: $(head -c 300 "$out")"; fi
+done
 
 # R1-F2: whole-file redirection with coverage: full remains valid.
 f="$tmp/F2-whole-capture.md"

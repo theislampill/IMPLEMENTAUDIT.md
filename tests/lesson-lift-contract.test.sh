@@ -79,6 +79,80 @@ adv_fail "hidden prevented-variant (prevents recurrence)" \
   "$lift_rec
 This encoding prevents recurrence of the class."
 
+adv_fail "qualifying prefix cannot stand for a decision" 'Hansei: qualifying trigger: recurrence.
+Lesson-lift: lesson observed = selection;
+~~~example
+decision: lift; reason = illustration;
+~~~
+decision: no-lift; reason = ; destination: no lift; authority: n/a.'
+adv_pass "illustration inside live record" 'Hansei: qualifying trigger: recurrence.
+Lesson-lift: decision: no-lift;
+~~~example
+reason = ;
+~~~
+reason = specific to a temporary fixture; destination: no lift; authority: n/a.'
+adv_fail "competing decisions in one record" 'Lesson-lift: decision: lift; decision: no-lift; reason = local.'
+adv_fail "missing decision" 'Lesson-lift: lesson observed = trigger; reason = specific to the input.'
+
+# Require the deciding diagnostic. A failure elsewhere in the record
+# cannot stand in for the selected reason, decision or target.
+lesson_refusal() {
+  local cause="$1" example="$2" out rc=0
+  printf '%s\n' "$example" > "$tmp/lesson-case.md"
+  out=$(bash "$scorer" "$tmp/lesson-case.md" --repo-root "$repo_root" 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"$cause"* ]] || fail "expected $cause, got $rc $out"
+}
+lesson_refusal 'insufficient' 'Lesson-lift: reason = easy to redo by hand; decision: no-lift; destination: no lift.'
+adv_pass 'decision after reason' 'Lesson-lift: reason = isolated local input; decision: no-lift; destination: no lift.'
+live="$(cat "$fx/checker-active-ok-PASS.md")"
+wrapped="${live/ACTIVE; red exercise:/ACTIVE;$'\n'red exercise:}"
+[[ $live != "$wrapped" ]] || fail "red exercise wrap did not change"
+for policy in "$live" "$wrapped"; do
+  adv_pass "selected active target" "$policy"
+  lesson_refusal 'ambiguous lift/no-lift decision' "${policy/recurrence class:/decision : no-lift; recurrence class:}"
+  lesson_refusal 'claimed-vs-active mismatch' "Prior target: tests/andon-class-contract.test.sh
+${policy/target: tests\/andon-class-contract.test.sh/target: tests\/does-not-exist-xyz.test.sh}"
+done
+
+lesson_refusal 'unverified mechanical destination' "${live/mechanically active: yes/mechanically active: unverified}"
+lesson_refusal 'claimed-vs-active mismatch' "${live/target: tests\/andon-class-contract.test.sh/target: tests}"
+lesson_refusal 'requires written encoding' "${live/encoding written: yes/encoding written: no}"
+lesson_refusal 'requires written encoding' "${live/installed current: n\/a/installed current: no}"
+lesson_refusal 'unverified mechanical destination' "${live/encoding written: yes/encoding written: unverified (pending)}"
+for label in 'unverified' 'expected' 'bash sample (exit=0) expected' '<unverified>' '(pending)' '#TODO' \
+             'bash tests/andon-class-contract.test.sh #' 'bash tests/andon-class-contract.test.sh ||'; do
+  lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$label exit=1}"
+done
+for invalid in 'pending: failure' 'unverified:' 'expected:fail' '"pending review"' '"exit 0"' 'bash test "exit 0"'; do
+  lesson_refusal 'without a recorded red exercise' "${live/bash tests\/andon-class-contract.test.sh exit=1/$invalid exit=1}"
+done
+for result in 'expected-exit=1 exit=0' 'exit=1 exit=0' 'exit=0 (expected exit=1)' 'exit=0'; do
+  lesson_refusal 'without a recorded red exercise' "${live/exit=1/$result}"
+done
+
+for variant in first last; do
+  for fixture in quirk-first-occurrence-PASS.md quirk-missing-discriminator-FAIL.md; do
+    args=(--state-file "$fx/$fixture" --repo-root "$repo_root")
+    if [[ $variant == first ]]; then args=(--portable "${args[@]}"); else args+=(--portable); fi
+    rc=0
+    output=$(bash "$scorer" "$fx/reasoned-nolift-PASS.md" "${args[@]}" 2>&1) || rc=$?
+    if [[ $fixture == *FAIL* ]]; then
+      [[ $rc == 1 && $output == *"second distinct occurrence"* ]] || fail "portable flag lost selected state"
+    else
+      [[ $rc == 0 ]] || fail "portable flag refused selected state"
+    fi
+  done
+done
+
+cp "$fx/quirk-missing-discriminator-FAIL.md" "$tmp/selected=STATE.md"
+if (cd "$tmp" && bash "$repo_root/$scorer" "$repo_root/$fx/reasoned-nolift-PASS.md" --state-file selected=STATE.md </dev/null) > "$tmp/selected.log" 2>&1 ||
+   ! grep -Fq "second distinct occurrence" "$tmp/selected.log"; then
+  fail "selected filename was interpreted as an assignment"
+fi
+adv_pass "literal command option" "${live/ exit=1/ --expected-exit=0 exit=1}"
+lesson_refusal 'lesson decision and destination' 'Lesson-lift: decision: lift; reason = shared; destination: no lift.'
+lesson_refusal 'lesson decision and destination' 'Lesson-lift: decision: no-lift; reason = local; destination: checker.'
+lesson_refusal 'missing or unknown lesson destination' 'Lesson-lift: decision: lift; reason = shared;'
 # Two Lesson-lift records in one closure are competing records.
 adv_fail "duplicate competing records" \
 'IMPLEMENTAUDIT_PHASE_VERIFY
@@ -88,6 +162,21 @@ Lesson-lift: lesson observed = a; decision: no-lift; reason = w; destination: no
 AUDIT_COMPLETE'
 
 # A no-lift decision with an EMPTY reason is a bare no.
+record='Lesson-lift: lesson observed = selection; decision: no-lift; reason = an isolated path; destination: no lift; authority: n/a.'
+empty='Lesson-lift: lesson observed = selection; decision: no-lift; reason = ; destination: no lift; authority: n/a.'
+adv_pass "padded single record" "Hansei: qualifying trigger: recurrence.
+  $record"
+adv_pass "fenced duplicate" "$record
+~~~~
+  $empty
+~~~~"
+for text in "$record"$'\n'"  $empty" "  $empty"$'\n'"$record" "reason = unrelated;"$'\n'"$empty"; do
+  printf '%s\n' "$text" > "$tmp/decision.md"
+  rc=0
+  out=$(bash "$scorer" "$tmp/decision.md" --repo-root "$repo_root" 2>&1) || rc=$?
+  if [[ $text == reason* ]]; then reason='empty reason'; else reason='ONE canonical record'; fi
+  [[ $rc == 1 && $out == *"$reason"* ]] || fail "wrong lesson refusal: $rc $out"
+done
 adv_fail "empty no-lift reason" \
 'IMPLEMENTAUDIT_PHASE_VERIFY
 Hansei: qualifying trigger: recurrence.
@@ -133,6 +222,18 @@ quirk_pass "first occurrence" quirk-first-occurrence-PASS.md
 quirk_pass "distinct signatures" quirk-two-distinct-classes-PASS.md
 quirk_pass "duplicate occurrence id" quirk-duplicate-occurrence-PASS.md
 quirk_pass "documented refusal" quirk-documented-refusal-PASS.md
+for variant in same-row same-occ; do
+  example="$tmp/contradictory-$variant.md"
+  if [ "$variant" = same-row ]; then
+    sed 's/Not memoized:/Workaround: use local parser; Not memoized:/' "$fx/quirk-documented-refusal-PASS.md" >"$example"
+  else
+    cat "$fx/quirk-documented-refusal-PASS.md" >"$example"
+    sed -n '/^| 2 |/{s/^| 2 |/| 3 |/;s/Not memoized:/Workaround:/;p;}' "$fx/quirk-documented-refusal-PASS.md" >>"$example"
+  fi
+  if output=$(bash "$scorer" "$example" --repo-root "$quirk_root" 2>&1) || [[ $output != *"conflicting memoization decisions"* ]]; then
+    fail "contradictory $variant must refuse"
+  fi
+done
 quirk_pass "outside Andon log" quirk-outside-andon-PASS.md
 quirk_fail "wrong class" quirk-wrong-class-FAIL.md \
   "environment-quirk discriminator must use Class transport-infrastructure"

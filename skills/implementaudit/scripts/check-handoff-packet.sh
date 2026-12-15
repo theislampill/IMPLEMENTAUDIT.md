@@ -22,11 +22,24 @@ set -euo pipefail
 #   receiver_live_verification
 #   (yes|no; prior/rejected may be not-applicable)
 #
+identity=(packet_id packet_version packet_content_hash sender_run_id)
+required=(implementation_identity_present frozen_denominator_present
+          acceptance_oracle_present reproduction_inputs_present
+          evaluator_schema_semantics_present authority_stop_boundaries_present
+          exact_handoff_receipt_present)
+references=(current_state_ref provenance_ref pending_effects_disposition
+            authority_capability_ref discrepancy_state receiver_live_verification)
+optional=(prior_evidence_present rejected_non_evidence_present)
+declare -A recognized=()
+for k in "${identity[@]}" "${required[@]}" "${references[@]}" "${optional[@]}" \
+         subject_repo claimed_tree claimed_branch claimed_clean owner_acceptance has_state_claims handoff_state; do
+  recognized[$k]=1
+done
+
 # Exit 0 = accept/proceed (with a one-line verification note or a
 # "nothing mechanical to verify" note). Exit 1 = contradicted or unverifiable Class-1
 # claim: a named abnormality is emitted and dependent execution BLOCKS.
 # Class-3 owner authorization is always echoed verbatim, never recomputed.
-
 fail() { printf 'check-handoff-packet: %s\n' "$*" >&2; exit 1; }
 
 unverifiable() {
@@ -69,48 +82,50 @@ capture_packet() {
 }
 capture_packet
 
+# The original grep constraint now applies to optional map lookups.
 # Optional fields may be absent; keep grep's no-match from aborting under
 # `set -euo pipefail` and skipping the checks below.
-get() { { printf '%s' "$packet_bytes" | grep -iE "^$1:" || true; } | head -n1 | sed $'s/^[^:]*: *//;s/\r$//'; }
-
 # Exclude the hash field's complete physical line without adding/removing any
 # other LF/CRLF bytes or manufacturing a newline for an unterminated last line.
-packet_hash_body() {
-  local line ending
-  while :; do
-    line=""
-    if IFS= read -r line; then ending=$'\n'; else ending=""; fi
-    [ -n "$line$ending" ] || break
-    case "${line,,}" in
-      packet_content_hash:*) : ;;
-      *) printf '%s%s' "$line" "$ending" ;;
-    esac
-    [ -n "$ending" ] || break
-  done
-}
-
+# Record the hash line boundaries in the same pass as field selection.
+# Hash all other bytes verbatim, including examples and original line endings.
 # Repeated keys are a malformed packet, never a silent first-wins: a
 # second conflicting `claimed_branch:` (or any recognized key) could
 # smuggle a contradiction past the comparison (Fable review of PR #30).
-for k in packet_id packet_version packet_content_hash sender_run_id \
-         subject_repo claimed_tree claimed_branch claimed_clean \
-         owner_acceptance has_state_claims handoff_state \
-         implementation_identity_present frozen_denominator_present \
-         acceptance_oracle_present reproduction_inputs_present \
-         evaluator_schema_semantics_present prior_evidence_present \
-         rejected_non_evidence_present authority_stop_boundaries_present \
-         exact_handoff_receipt_present current_state_ref provenance_ref \
-         pending_effects_disposition authority_capability_ref \
-         discrepancy_state receiver_live_verification; do
-  n="$({ printf '%s' "$packet_bytes" | grep -ciE "^$k:" || true; })"
-  if [ "${n:-0}" -gt 1 ]; then
-    fail "malformed packet: key '$k' appears $n times — one value per key"
+declare -A packet=()
+fence=""
+offset=0
+while IFS= read -r line; do
+  start=$offset
+  offset=$((offset + ${#line} + 1))
+  if [[ $line =~ ^[[:space:]]*(\`{3,}|~{3,})(.*)$ ]]; then
+    mark=${BASH_REMATCH[1]}
+    if [[ -z $fence ]]; then
+      fence=$mark
+    elif [[ $mark == "$fence"* && ${BASH_REMATCH[2]} != *[![:space:]]* ]]; then
+      fence=""
+    fi
+    continue
   fi
-done
+  [[ $line =~ ^[[:space:]]*([a-zA-Z_]+)[[:space:]]*:[\ ]*(.*)$ ]] || continue
+  key=${BASH_REMATCH[1],,}
+  [[ ${recognized[$key]-} ]] || continue
+  if [[ -n $fence ]]; then
+    [[ $key != packet_content_hash ]] || fail "malformed packet: hidden content hash"
+    continue
+  fi
+  [[ ${line,,} == "$key:"* ]] || fail "malformed packet: padded key $key"
+  [[ ! ${packet[$key]+x} ]] || fail "malformed packet: duplicate key $key"
+  packet[$key]="${BASH_REMATCH[2]%$'\r'}"
+  if [[ $key == packet_content_hash ]]; then
+    hash_start=$start
+    hash_end=$offset
+  fi
+done <<<"$packet_bytes"
 
 # Packet identity is required.
-for k in packet_id packet_version packet_content_hash sender_run_id; do
-  [ -n "$(get "$k")" ] || fail "packet missing required identity field: $k"
+for k in "${identity[@]}"; do
+  [[ ${packet[$k]-} == *[![:space:]]* ]] || fail "packet missing required identity field: $k"
 done
 
 # Content-hash binding: when packet_content_hash is a sha256 (64 hex), it
@@ -119,14 +134,14 @@ done
 # evident (a rewritten authorization breaks the hash). A non-sha256 token
 # cannot be verified and is said so out loud, never silently trusted
 # (Fable review of PR #30).
-phash="$(get packet_content_hash)"
+phash="${packet[packet_content_hash]-}"
 packet_hash_verified=no
 if printf '%s' "$phash" | grep -qiE '^[0-9a-f]{64}$'; then
   if command -v sha256sum >/dev/null 2>&1; then hasher="sha256sum";
   elif command -v shasum >/dev/null 2>&1; then hasher="shasum -a 256";
   else hasher=""; fi
   if [ -n "$hasher" ]; then
-    live_hash="$(printf '%s' "$packet_bytes" | packet_hash_body | $hasher | cut -d' ' -f1)"
+    live_hash="$(printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" | $hasher | cut -d' ' -f1)"
     if [ "${phash,,}" != "$live_hash" ]; then
       fail "packet content hash mismatch (claimed $phash, recomputed $live_hash) — packet identity or Class-3 content was altered after issue"
     fi
@@ -140,7 +155,7 @@ fi
 
 # Class 3 (owner/authorization) is preserved verbatim, regardless of any
 # Class-1 mismatch below.
-owner="$(get owner_acceptance)"
+owner="${packet[owner_acceptance]-}"
 [ -n "$owner" ] && printf 'check-handoff-packet: Class-3 preserved verbatim: %s\n' "$owner"
 
 # Receiver-relative READY boundary (R001F). The receiving continuation, not the
@@ -149,27 +164,22 @@ owner="$(get owner_acceptance)"
 # acceptance-state bundle is explicitly carried. Ordinary implementation-only
 # handoffs preserve the no-bundle cheap path.
 if [ "$receiver_requires_reproduction" = yes ]; then
-  handoff_state="$(get handoff_state)"
+  handoff_state="${packet[handoff_state]-}"
   [ "${handoff_state^^}" = READY ] || \
     fail "RECEIVER_INCOMPLETE: reproduction-required handoff is not terminal READY"
   missing=""
-  for k in implementation_identity_present frozen_denominator_present \
-           acceptance_oracle_present reproduction_inputs_present \
-           evaluator_schema_semantics_present authority_stop_boundaries_present \
-           exact_handoff_receipt_present; do
-    value="$(get "$k")"
+  for k in "${required[@]}"; do
+    value="${packet[$k]-}"
     [ "${value,,}" = yes ] || missing="$missing $k"
   done
-  for k in current_state_ref provenance_ref pending_effects_disposition \
-           authority_capability_ref discrepancy_state \
-           receiver_live_verification; do
-    value="$(get "$k" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+  for k in "${references[@]}"; do
+    value="$(printf '%s' "${packet[$k]-}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
     case "${value,,}" in
       ''|yes|no|true|false|present|absent|unknown) missing="$missing $k" ;;
     esac
   done
-  for k in prior_evidence_present rejected_non_evidence_present; do
-    value="$(get "$k")"
+  for k in "${optional[@]}"; do
+    value="${packet[$k]-}"
     case "${value,,}" in
       yes|not-applicable) : ;;
       *) missing="$missing $k" ;;
@@ -186,15 +196,14 @@ verify_receiver_reference() {
   [ "$receiver_requires_reproduction" = yes ] || return 0
   [ "$packet_hash_verified" = yes ] || \
     fail "RECEIVER_INCOMPLETE: reproduction requires a verified SHA-256 packet binding"
-  local claimed_commit current_ref live_commit provenance
-  claimed_commit="$(get claimed_tree)"
-  printf '%s' "$claimed_commit" | grep -qiE '^[0-9a-f]{40}$' || \
+  local current_ref live_commit provenance
+  printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$' || \
     fail "RECEIVER_INCOMPLETE: current_state_ref requires a full claimed_tree commit identity"
-  current_ref="$(get current_state_ref)"
+  current_ref="${packet[current_state_ref]-}"
   case "$current_ref" in
     git:HEAD) : ;;
     git:*)
-      [ "${current_ref,,}" = "git:${claimed_commit,,}" ] || \
+      [ "${current_ref,,}" = "git:${claimed_tree,,}" ] || \
         fail "RECEIVER_INCOMPLETE: current_state_ref must name the exact claimed commit"
       ;;
     file:*)
@@ -248,12 +257,12 @@ def verify_windows_reference(parts, wanted):
                 or not stat.S_ISREG(opened.st_mode)
                 or getattr(opened, "st_file_attributes", 0) & 0x400):
             raise ValueError("canonical custody source changed before capture")
-        raw = stream.read(39947)
+        raw = stream.read(48071)
         after = os.fstat(stream.fileno())
     if (file_identity(before) != file_identity(opened)
             or file_identity(opened) != file_identity(after)
-            or len(raw) != 39946
-            or hashlib.sha256(raw).hexdigest() != "0cab14175f5076fd063dde5f8b59f87300ca93ca05dd97c57e492ca63836da99"):
+            or len(raw) != 48070
+            or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
         raise ValueError("canonical custody source identity mismatch")
     custody = types.ModuleType("_handoff_canonical_custody")
     custody.__file__ = str(source)
@@ -335,71 +344,69 @@ PY
   esac
   live_commit="$(git -C "$repo_root" rev-parse --verify HEAD 2>/dev/null)" || \
     fail "RECEIVER_INCOMPLETE: current repository commit is unavailable"
-  [ "${claimed_commit,,}" = "$live_commit" ] || \
+  [ "${claimed_tree,,}" = "$live_commit" ] || \
     fail "RECEIVER_INCOMPLETE: current_state_ref commit is stale"
-  provenance="$(get provenance_ref)"
+  provenance="${packet[provenance_ref]-}"
   case "$provenance" in
     packet:*)
-      [ "$provenance" = "packet:$(get packet_id)" ] || \
+      [ "$provenance" = "packet:${packet[packet_id]-}" ] || \
         fail "RECEIVER_INCOMPLETE: provenance_ref names a different packet"
       ;;
   esac
   printf 'check-handoff-packet: RECEIVER_ACCEPTANCE_STATE=COMPLETE — current-state identity verified; semantic/authority acceptance remains receiver-owned\n'
 }
 
-has_claims="$(get has_state_claims)"
+claimed_repo="${packet[subject_repo]-}"
+claimed_branch="${packet[claimed_branch]-}"
+claimed_tree="${packet[claimed_tree]-}"
+claimed_clean="${packet[claimed_clean]-}"
 # A sender's denial cannot erase a populated Class-1 claim. Only a genuinely
 # empty claim population may skip the existing live comparisons below.
-if [ "${has_claims,,}" = "no" ] &&
-   [ -z "$(get subject_repo)$(get claimed_branch)$(get claimed_tree)$(get claimed_clean)" ]; then
+# The flag neither suppresses nor manufactures a mechanical claim.
+if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
   verify_receiver_reference
   printf 'check-handoff-packet: nothing mechanical to verify (no Class-1 state claims)\n'
   exit 0
 fi
 
 # Class 1: recompute continuation-critical state and compare.
-contradicted=0
 note=""
 
-claimed_repo="$(get subject_repo)"
 if [ -n "$claimed_repo" ]; then
   live_repo="$(git -C "$repo_root" rev-parse --show-toplevel 2>/dev/null)" || unverifiable subject_repo
   live_repo="$(basename "$live_repo")"
   case "$claimed_repo" in
     */"$live_repo"|"$live_repo") : ;;
-    *) contradicted=1; note="$note subject_repo(claimed=$claimed_repo live=$live_repo)";;
+    *) note+=" subject_repo(claimed=$claimed_repo live=$live_repo)";;
   esac
 fi
 
-claimed_branch="$(get claimed_branch)"
 if [ -n "$claimed_branch" ]; then
   live_branch="$(git -C "$repo_root" rev-parse --abbrev-ref HEAD 2>/dev/null)" || unverifiable claimed_branch
-  [ "$claimed_branch" = "$live_branch" ] || { contradicted=1; note="$note branch(claimed=$claimed_branch live=$live_branch)"; }
+  [ "$claimed_branch" = "$live_branch" ] || note+=" branch(claimed=$claimed_branch live=$live_branch)"
 fi
 
-claimed_tree="$(get claimed_tree)"
 if [ -n "$claimed_tree" ]; then
   # Full-SHA equality only: a prefix (even 39 chars) is never confirmed
   # tree identity — short tokens are display, not authority (#4; Fable
   # review of PR #30 found a 4-char prefix was accepted).
   if ! printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$'; then
-    contradicted=1; note="$note tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
+    note+=" tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
   else
     live_tree="$(git -C "$repo_root" rev-parse HEAD 2>/dev/null)" || unverifiable claimed_tree
     if [ "${claimed_tree,,}" != "$live_tree" ]; then
-      contradicted=1; note="$note tree(claimed=$claimed_tree live=$live_tree)"
+      note+=" tree(claimed=$claimed_tree live=$live_tree)"
     fi
   fi
 fi
 
-claimed_clean="$(get claimed_clean)"
 if [ -n "$claimed_clean" ]; then
   live_status="$(git -C "$repo_root" status --porcelain 2>/dev/null)" || unverifiable claimed_clean
   if [ -z "$live_status" ]; then live_clean=yes; else live_clean=no; fi
-  [ "${claimed_clean,,}" = "$live_clean" ] || { contradicted=1; note="$note clean(claimed=$claimed_clean live=$live_clean)"; }
+  [ "${claimed_clean,,}" = "$live_clean" ] || note+=" clean(claimed=$claimed_clean live=$live_clean)"
 fi
 
-if [ "$contradicted" -eq 1 ]; then
+if [ -n "$note" ]; then
   printf 'check-handoff-packet: CONTRADICTED Class-1 claim(s):%s\n' "$note" >&2
   printf 'check-handoff-packet: abnormality class evidence-mismatch — receiver re-derivation WINS; dependent execution BLOCKS until acknowledged (audit NOT restarted)\n' >&2
   exit 1

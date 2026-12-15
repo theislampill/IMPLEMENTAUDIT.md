@@ -49,7 +49,7 @@
       "canonical_owners": [
         {"path": "skills/implementaudit/templates/PROTOCOL.md", "tokens": ["hash-bound evidence row per claim", "reanchor-finding:", "SUPERSEDED_BY_CONCURRENT_MUTATION", "equivalent_config_attempts: N_total/N_passing", "AUDIT_START_ANCHOR", "ordinary `1/1` is `QUALIFIED`"]}
       ],
-      "consumer": {"path": "skills/implementaudit/scripts/check-closure-surface.sh", "tokens": ["AUDIT_START_ANCHOR must be a full lowercase 40-hex SHA", "equivalent_config_attempts must be N_total/N_passing", "stochasticity_budget must be predeclared"]}
+      "consumer": {"path": "skills/implementaudit/scripts/check-closure-surface.sh", "tokens": ["audit anchors must be full lowercase 40-hex SHAs", "equivalent_config_attempts must be N_total/N_passing", "stochasticity_budget must be predeclared"]}
     },
     {
       "id": "proposed-message-anchor",

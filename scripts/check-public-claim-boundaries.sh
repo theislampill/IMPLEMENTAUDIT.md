@@ -116,6 +116,9 @@ if Path("LICENSE").exists():
         item for item in unsupported_claims if "license claim" not in item[1]
     ]
 
+active_claims = [(phrase, reason, "license claim" in reason)
+                 for phrase, reason in unsupported_claims]
+license_checks = any(license_rule for _, _, license_rule in active_claims)
 failures = []
 
 # W04 source-coupled public boundaries. These anchors are independent of the
@@ -294,11 +297,9 @@ received_license_sentence = (
 ).lower()
 
 
-def mask_received_license_sentence(path, line):
+def mask_received_license_sentence(line):
     # Qualify only this exact attributed sentence on its received source path.
     # Other wording, including another claim on the same line, stays visible.
-    if not received_license_exact or path != received_rights_path:
-        return line
     return line.replace(
         received_license_attribution + received_license_sentence,
         received_license_attribution + "The pinned source-license text is included.",
@@ -427,17 +428,25 @@ for path in Path(".").rglob("*"):
                 if phrase in claim_line:
                     failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 
+    raw_lines = None
     for phrase, reason in stale_current_release_claims:
-        for line_no, line in enumerate(lowered.splitlines(), start=1):
+        if phrase not in lowered:
+            continue
+        if raw_lines is None:
+            raw_lines = lowered.splitlines()
+        for line_no, line in enumerate(raw_lines, start=1):
             if phrase in line:
                 failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 
-    for phrase, reason in unsupported_claims:
-        for line_no, claim_line in enumerate(claim_lines, start=1):
-            if "license claim" in reason:
-                if path == received_license_path and received_license_exact:
-                    continue
-                claim_line = mask_received_license_sentence(path, claim_line)
+    exempt = received_license_exact and path == received_license_path
+    license_lines = claim_lines
+    if license_checks and received_license_exact and path == received_rights_path:
+        license_lines = [mask_received_license_sentence(line) for line in claim_lines]
+    for phrase, reason, license_rule in active_claims:
+        if license_rule and exempt:
+            continue
+        lines = license_lines if license_rule else claim_lines
+        for line_no, claim_line in enumerate(lines, start=1):
             if phrase in claim_line and not any(context in claim_line for context in negative_context):
                 failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 

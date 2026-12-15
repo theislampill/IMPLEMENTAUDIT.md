@@ -1,0 +1,52 @@
+{
+  "status": "PARTIAL",
+  "commit": "288d84d3970f7196dad21ff971ba2be8db98b5f9",
+  "tree": "e56a0bad4a79aef5700285083494f158eacbea76",
+  "manifest_sha256": "cbb23e8346a0371244138bdf9801d8562df99b452db9008d2f2480fe87acd8ac",
+  "all_manifest_members_match_committed_blobs": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 5672,
+      "sha256": "ff442d17244051babce86ec5558b4b38cbca2b0f832ec599ad1ced63d1cf145a"
+    },
+    {
+      "path": "agents.json",
+      "bytes": 489,
+      "sha256": "f40fcd46ccebfee5aef85e637ec6fd97c81dd8223d651acffa04475d72711ac7"
+    },
+    {
+      "path": "capture_hook.py",
+      "bytes": 505,
+      "sha256": "1956c366c12b4c77c3e6e8ace8b27feee62a7e08f0758a50e13aee0c7a2928b7"
+    },
+    {
+      "path": "native_supervisor.py",
+      "bytes": 3844,
+      "sha256": "14b0a229a1eda945d3875bd9719899e0c2d41a17967eaba5f2710dd1a37c065b"
+    },
+    {
+      "path": "qualify.py",
+      "bytes": 13458,
+      "sha256": "308fc0683303f97801febb932ab2583ec2c4a3d0940c2b17153b22cbe8e898ac"
+    }
+  ],
+  "r1_comparison": [
+    {
+      "file": "qualify.py",
+      "normalized_stdout_pairs": 2,
+      "all_other_AST_exact": true
+    },
+    {
+      "file": "native_supervisor.py",
+      "normalized_stdout_pairs": 1,
+      "all_other_AST_exact": true
+    },
+    {
+      "file": "capture_hook.py",
+      "normalized_stdout_pairs": 0,
+      "all_other_AST_exact": true
+    }
+  ],
+  "normalization": "Only sys.stdout.write(json + newline) followed by flush mapped back to the prior flushed JSON output operation; qualifier added sys import removed for comparison; source not edited"
+}

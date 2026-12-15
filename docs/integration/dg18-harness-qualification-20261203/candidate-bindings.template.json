@@ -1,0 +1,80 @@
+{
+  "document_kind": "DG18_PRINCIPAL_PLANNING_TEMPLATE_NOT_PRODUCT_INPUT",
+  "status": "PARTIAL_DRAFT_INDEPENDENT_COLD_REVIEW_PENDING",
+  "runtime_authority": "NONE",
+  "acceptance_or_closure": "NONE",
+  "drafting_ancestry": {
+    "commit": "28fd0cdd16accef996e3d44dcbb3b07ffa2b206d",
+    "tree": "247c7c898fd017798373f571a1d1510be21334e8",
+    "is_final_candidate": false,
+    "parent_reported_cp06_integrated_patch_sha256": "76d6a5f248be9fe725398c4e6a81a1c31b80f9d58a4ad3fabb80839fc6fe38b7",
+    "parent_reported_r1_source_patch_sha256": "d77be9a3a90bd51db21044598414f96ae820301da505ebcd8b808724d7568dff",
+    "r1_delta_review_at_draft_seal": "PENDING"
+  },
+  "candidate": {
+    "status": "UNRESOLVED_ROOT_FREEZE_REQUIRED",
+    "commit": null,
+    "tree": null,
+    "source_manifest_evidence_id": null,
+    "clean_status_evidence_id": null,
+    "independent_source_review_evidence_id": null,
+    "independent_kit_review_evidence_id": null
+  },
+  "package_and_install": {
+    "status": "UNRESOLVED_EXACT_CANDIDATE_REQUIRED",
+    "asset_evidence_id": null,
+    "asset_sha256": null,
+    "checksum_evidence_id": null,
+    "inventory_evidence_id": null,
+    "isolated_install_evidence_id": null,
+    "current_consumer_evidence_id": null
+  },
+  "host_and_subject": {
+    "status": "UNRESOLVED_PRINCIPAL_INPUTS_REQUIRED",
+    "host_version_config_evidence_id": null,
+    "executable_dependency_custody_evidence_id": null,
+    "subject_identity_evidence_id": null,
+    "current_predecessor_evidence_id": null,
+    "complete_pair_owner_map_artifact_evidence_id": null,
+    "eligible_trigger_and_both_payoffs_evidence_id": null,
+    "h0_and_two_natural_occurrences_evidence_id": null,
+    "entitled_first_only_join_evidence_id": null,
+    "second_uncovered_pending_evidence_id": null
+  },
+  "optional_native_input_route": {
+    "status": "UNRESOLVED_APPLICABILITY_AND_EXISTING_OWNER_DELIVERY_REQUIRED",
+    "not_an_item1_reopening": true,
+    "source_provider_consumer_selection_evidence_id": null,
+    "live_process_pipe_custody_evidence_id": null,
+    "applicable_issuer_source_grant_evidence_id": null,
+    "correlation_cutoff_freshness_evidence_id": null,
+    "actual_observation_semantics_calibration_evidence_id": null,
+    "unpublished_r2_reconstruction_allowed": false
+  },
+  "receiving": {
+    "status": "UNRESOLVED_SAME_SUBJECT_AND_INDEPENDENT_RECEIVER_REQUIRED",
+    "actual_rotation_evidence_id": null,
+    "complete_current_join_evidence_id": null,
+    "separate_state_then_roadmap_same_pointer_evidence_id": null,
+    "independent_receiver_packet_sha256": null,
+    "sealed_derivation_before_comparison_evidence_id": null,
+    "complete_amendment_comparison_evidence_id": null,
+    "cost_storage_reconciliation_evidence_id": null
+  },
+  "c02": {
+    "status": "NOT_EXERCISED_RETAINED_NO_NATIVE_CREDIT",
+    "actual_erroneous_event_and_complete_census_evidence_id": null,
+    "independent_adjudication_entitlement_evidence_id": null,
+    "actual_append_only_publication_evidence_id": null,
+    "independent_host_readback_evidence_id": null
+  },
+  "carryover_and_decision": {
+    "status": "UNRESOLVED_EXACT_F_CENSUS_AND_SEPARATE_ENTITLED_DECISION",
+    "historical_award_records_evidence_id": null,
+    "per_criterion_f_checks_and_owner_diffs_evidence_id": null,
+    "item1_telemetry_scope_preserved": true,
+    "item3_original_scope_and_proof_limits_preserved": true,
+    "independent_final_review_evidence_id": null,
+    "separate_entitled_decision_evidence_id": null
+  }
+}
