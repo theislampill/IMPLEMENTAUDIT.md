@@ -1107,7 +1107,7 @@ live_record() {
       sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    function emit(raw, line) {
+    function emit(raw, line, cells, n, j) {
       line=unpad(raw)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
@@ -1119,8 +1119,11 @@ live_record() {
         if(policy!="lesson") print ""
         return
       }
-      if (line~/^\|/) print line
-      else print raw
+      if (policy!="lesson" && line~/^\|/) {
+        n=split(line,cells,/\|/)
+        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        print ""
+      } else print raw
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining

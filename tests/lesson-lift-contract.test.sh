@@ -94,6 +94,26 @@ reason = specific to a temporary fixture; destination: no lift; authority: n/a.'
 adv_fail "competing decisions in one record" 'Lesson-lift: decision: lift; decision: no-lift; reason = local.'
 adv_fail "missing decision" 'Lesson-lift: lesson observed = trigger; reason = specific to the input.'
 
+# Require the deciding diagnostic. A failure elsewhere in the record
+# cannot stand in for the selected reason, decision or target.
+lesson_refusal() {
+  local cause="$1" example="$2" out rc=0
+  printf '%s\n' "$example" > "$tmp/lesson-case.md"
+  out=$(bash "$scorer" "$tmp/lesson-case.md" --repo-root "$repo_root" 2>&1) || rc=$?
+  [[ $rc == 1 && $out == *"$cause"* ]] || fail "expected $cause, got $rc $out"
+}
+lesson_refusal 'insufficient' 'Lesson-lift: reason = easy to redo by hand; decision: no-lift; destination: no lift.'
+adv_pass 'decision after reason' 'Lesson-lift: reason = isolated local input; decision: no-lift; destination: no lift.'
+live="$(cat "$fx/checker-active-ok-PASS.md")"
+wrapped="${live/ACTIVE; red exercise:/ACTIVE;$'\n'red exercise:}"
+[[ $live != "$wrapped" ]] || fail "red exercise wrap did not change"
+for policy in "$live" "$wrapped"; do
+  adv_pass "selected active target" "$policy"
+  lesson_refusal 'ambiguous lift/no-lift decision' "${policy/recurrence class:/decision : no-lift; recurrence class:}"
+  lesson_refusal 'claimed-vs-active mismatch' "Prior target: tests/andon-class-contract.test.sh
+${policy/target: tests\/andon-class-contract.test.sh/target: tests\/does-not-exist-xyz.test.sh}"
+done
+
 # Two Lesson-lift records in one closure are competing records.
 adv_fail "duplicate competing records" \
 'IMPLEMENTAUDIT_PHASE_VERIFY

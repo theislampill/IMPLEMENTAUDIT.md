@@ -33,7 +33,7 @@ live_record() {
       sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    function emit(raw, line) {
+    function emit(raw, line, cells, n, j) {
       line=unpad(raw)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
@@ -45,8 +45,11 @@ live_record() {
         if(policy!="lesson") print ""
         return
       }
-      if (line~/^\|/) print line
-      else print raw
+      if (policy!="lesson" && line~/^\|/) {
+        n=split(line,cells,/\|/)
+        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        print ""
+      } else print raw
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining
@@ -78,56 +81,77 @@ fi
 # disposition describing itself ("no recurrence expected") must not
 # trigger the ceremony the disposition exists to avoid (Fable review of
 # PR #29).
-scan="$(awk '
-  {line=tolower($0); sub(/^[ \t]+/,"",line)}
-  line~/^lesson-lift:/ {n++; active=1}
-  active && line!~/^(lesson-lift:|lesson observed[ \t]*=|decision:|reason[ \t]*=|destination:|target:|authority:|encoding written:|mechanically active:|installed current:|enforcement state:|recurrence class:|cited as countermeasure:)/ && previous~/;[ \t]*$/ {active=0}
-  line~/^(#|$|no-lift:|audit_|implementaudit_)/ {active=0}
-  active {lesson=lesson $0 " ";previous=line}
-  line!~/^no-lift:/ {printf "%s ", $0}
-  END {print ""; print lesson; print n+0}
-' <<<"$content")" || fail "record scan failed"
-record_count=${scan##*$'\n'}
-scan=${scan%$'\n'*}
-lesson=${scan##*$'\n'}
-if [ "$record_count" -gt 1 ]; then
-  fail "found $record_count Lesson-lift records — one qualifying lesson produces exactly ONE canonical record"
+if grep -Eqi '^[[:space:]]*no-lift:.*\b(easy|cheap|trivial) to redo by hand' <<<"$content"; then
+  fail "no-lift reason is insufficient — record a substantive reason"
 fi
 
-if [ "$record_count" -eq 0 ] && flat="${scan%$'\n'*}" mentions 'qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request'; then
-  # A one-off no-lift disposition line is the ONLY exception, and it does
-  # not qualify. A qualifying lesson with no routing record fails.
-  fail "qualifying lesson closed without a Lesson-lift routing record"
-fi
-
-# 2. No-lift reason quality.
-if flat="$lesson" mentions '(no-lift|no lift)[^.]*\b(easy|cheap|trivial) to redo by hand' ||
-   grep -Eqi '^[[:space:]]*no-lift:.*\b(easy|cheap|trivial) to redo by hand' <<<"$content"; then
-  fail "no-lift reason 'easy/cheap to redo by hand' is insufficient — record a substantive reason"
-fi
-# A no-lift DECISION inside a Lesson-lift record requires a non-empty
-# reason — an empty `reason =` field is a bare "no" (Fable review of
-# PR #29). The one-off `No-lift:` disposition line is not a record and
-# is exempt.
-if [ "$record_count" -eq 1 ]; then
-  # Only fields in the selected record can decide its routing. The
-  # disposition of an isolated one-off stays outside this predicate.
-  awk -F';' '{
-    sub(/^[ \t]*[Ll][Ee][Ss][Ss][Oo][Nn]-[Ll][Ii][Ff][Tt]:[ \t]*/, "")
-    for(i=1;i<=NF;i++) {
-      field=tolower($i)
-      gsub(/^[ \t]+|[ \t]+$/, "", field)
-      if(field~/^decision[ \t]*:/) {
-        if(++decisions>1 || field!~/^decision[ \t]*:[ \t]*(lift|no-lift)$/) exit 1
-      }
-      if(field~/^reason[ \t]*=/) {
-        sub(/^[^=]*=/,"",field)
-        if(++reasons>1 || field!~/[[:alnum:]]/) exit 1
-      }
+# Determine field ownership once. A field after a wrapped semicolon
+# belongs to this record only if it uses the same recognized vocabulary.
+policy="$(awk '
+  function trim(s) {gsub(/^[ \t]+|[ \t]+$/,"",s);return s}
+  function label(s, key) {
+    s=tolower(trim(s))
+    if (s~/^(lesson observed|reason)[ \t]*=/) sub(/=.*/,"",s)
+    else if (s~/^(decision|destination|target|authority|encoding written|mechanically active|active|installed current|enforcement state|recurrence class|cited as countermeasure|red exercise)[ \t]*:/) sub(/:.*/,"",s)
+    else return ""
+    key=trim(s)
+    return key=="active" ? "mechanically active" : key
+  }
+  function reject(msg) {print "ERROR " msg;exit}
+  {
+    raw=trim($0)
+    line=tolower(raw)
+    if(line!~/^no-lift:/) scan=scan " " raw
+    if(line~/^lesson-lift:/) {
+      n++; active=1; sub(/^[^:]*:/,"",raw)
+    } else if(line~/^(#|$|no-lift:|audit_|implementaudit_)/ ||
+              (previous~/;$/ && !label(raw))) active=0
+    if(active) {record=record " " raw; previous=trim(raw)}
+  }
+  END {
+    if(n>1) reject("found " n " Lesson-lift records — one qualifying lesson produces exactly ONE canonical record")
+    if(!n) {
+      if(tolower(scan)~/qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request/)
+        reject("qualifying lesson closed without a Lesson-lift routing record")
+      exit
     }
-    if(!decisions || !reasons) exit 1
-  }' <<<"$lesson" || fail "missing or ambiguous lift/no-lift decision with an empty reason or competing reasons"
-fi
+    count=split(record,fields,/;/)
+    for(i=1;i<=count;i++) {
+      key=label(fields[i])
+      if(!key) continue
+      if(seen[key]++) {
+        if(key=="reason" || key=="decision") reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
+        reject("competing Lesson-lift field: " key)
+      }
+      sub(/^[^=:]*[=:]/,"",fields[i])
+      value[key]=trim(fields[i])
+    }
+    decision=tolower(value["decision"])
+    reason=tolower(value["reason"])
+    if(decision!~/^(lift|no-lift)$/ || reason!~/[[:alnum:]]/)
+      reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
+    if(decision=="no-lift" && reason~/(^|[^[:alnum:]_])(easy|cheap|trivial)[ \t]+to[ \t]+redo[ \t]+by[ \t]+hand([^[:alnum:]_]|$)/)
+      reject("no-lift reason is insufficient — record a substantive reason")
+    destination=tolower(value["destination"])
+    if(destination!~/^(checker|deterministic test)([ \t]|$)/) exit
+    state=tolower(value["enforcement state"])
+    active_claim=tolower(value["mechanically active"])
+    if((state=="adopted_unenforced" || active_claim=="no") && tolower(value["cited as countermeasure"])~/^yes/)
+      reject("ADOPTED_UNENFORCED remediation cited as a countermeasure")
+    if(active_claim~/^yes/) {
+      if(state!="active") reject("checker destination claims active without enforcement state ACTIVE")
+      if(!value["target"]) reject("checker destination claims active but names no target file")
+      if(tolower(value["red exercise"])!~/.+exit[ =:]+[1-9][0-9]*([^0-9]|$)/)
+        reject("checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)")
+      print "TARGET " value["target"]
+    }
+  }
+' <<<"$content")" || fail "record scan failed"
+case "$policy" in
+  "ERROR "*) fail "${policy#ERROR }" ;;
+  "TARGET "*) target="${policy#TARGET }"
+    [ -s "$repo_root/$target" ] || fail "claimed-vs-active mismatch: destination is a checker/test claimed active, but target '$target' is missing/empty" ;;
+esac
 
 # Repeated host/tool failures reuse the existing transport-infrastructure
 # class. At the governed second distinct occurrence, record one machine-local
@@ -244,27 +268,6 @@ if [ "$quirk_threshold" -eq 2 ]; then
         || fail "environment-quirk signature '$signature' must have exactly one host-note row (found $note_count)"
     fi
   done
-fi
-
-# 3. checker/test destination claimed active => target must be non-empty and
-# exercised red once. Until then the encoding is ADOPTED_UNENFORCED and cannot
-# be cited as a countermeasure.
-if mentions 'destination: *(checker or deterministic test|checker|deterministic test)'; then
-  if mentions 'enforcement state: *ADOPTED_UNENFORCED|mechanically active: *no'; then
-    ! mentions 'cited as countermeasure: *yes' || fail "ADOPTED_UNENFORCED remediation cited as a countermeasure"
-  fi
-  if mentions 'mechanically active: *yes|active: *yes'; then
-    mentions 'enforcement state: *ACTIVE' \
-      || fail "checker destination claims active without enforcement state ACTIVE"
-    target="$(printf '%s' "$content" | { grep -ioE 'target: *[^ ;,]+' || true; } | head -n1 | sed 's/[Tt]arget: *//')"
-    [ -n "$target" ] || fail "checker destination claims active but names no target file"
-    tpath="$repo_root/$target"
-    if [ ! -s "$tpath" ]; then
-      fail "claimed-vs-active mismatch: destination is a checker/test claimed active, but target '$target' is missing/empty"
-    fi
-    mentions 'red exercise: *[^;]+exit[ =:]+[1-9][0-9]*' \
-      || fail "checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
-  fi
 fi
 
 printf 'check-lesson-lift: ok\n'

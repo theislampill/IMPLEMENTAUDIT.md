@@ -2206,7 +2206,7 @@ live_record() {
       sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    function emit(raw, line) {
+    function emit(raw, line, cells, n, j) {
       line=unpad(raw)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
@@ -2218,8 +2218,11 @@ live_record() {
         if(policy!="lesson") print ""
         return
       }
-      if (line~/^\|/) print line
-      else print raw
+      if (policy!="lesson" && line~/^\|/) {
+        n=split(line,cells,/\|/)
+        for(j=1;j<=n;j++) printf "%s%s", (j==1 ? "" : "|"), unpad(cells[j])
+        print ""
+      } else print raw
     }
     {
       # LF delimits Awk input. Consume CRLF once and split the remaining
@@ -2248,12 +2251,16 @@ check_recurrence_decision() {
       }
       if (!n) return ""
       gsub(/\\/, "/", path)
+      # Collapse internal empty components while retaining a UNC prefix.
+      while (match(path,/[^/]\/\/+/))
+        path=substr(path,1,RSTART) "/" substr(path,RSTART+RLENGTH)
       while (sub(/^\.\//, "", path) || sub(/\/\.\//,"/",path)) {}
       if(path=="" || path=="." || path=="-" || path~/(^|\/)\.\.(\/|$)/) {invalid_owner=1;return ""}
       return path
     }
     function repair_complete(evidence,outcome) {
-      if(evidence=="" || evidence=="-") return 0
+      gsub(/^`+|`+$/, "", evidence)
+      if(tolower(trim(evidence))~/^(-|none|pending|todo|tbd|unknown|n\/a|not applicable)?$/) return 0
       return outcome=="resolved" || outcome=="open (rerun pending)" ||
         outcome=="blocked (handoff condition)" ||
         outcome~/^escalated \(cites #[1-9][0-9]*(, #[1-9][0-9]*)*\)$/
@@ -2355,12 +2362,13 @@ intent_has_invalid_closed_anchor() {
 check_background_chains() {
   local root="$1" state="$2" chain source_chain id intent status budget signal expected timeout mode cadence why es ts polls line pid boot created rc
   [ -d "$root/background" ] || return
-  local content_only=() overruns=()
+  local content_only=() observed_chains=() overruns=()
   # Temporary copy pathnames must not masquerade as an owned process selector.
   [ "$nonterminal_yield" != yes ] || content_only=(-h)
   for chain in "$root"/background/*; do
     [ -d "$chain" ] || continue; id="$(basename "$chain")"
     source_chain="$chain"
+    observed_chains+=("${source_chain##*/}")
     if [ "$nonterminal_yield" = yes ]; then
       # Read the original owner's grammar from safe copies. Rechecks below bind
       # the original paths; a later FIFO swap cannot block the shell consumers.
@@ -2431,8 +2439,14 @@ check_background_chains() {
     # One unambiguous budget may use historical bare evidence. Distinct
     # overruns at the same budget need attributable chain records.
     if ! { live_record_syntax; cat <<'PY'
-args=iter(sys.argv[2:])
+# Attribution is determined over observed chains, not only the subset
+# exceeding its budget. A named non-overrun cannot become bare evidence.
+population_end=3+int(sys.argv[2])
+known=set(sys.argv[3:population_end])
+args=iter(sys.argv[population_end:])
 chains=list(zip(args,args))
+def chain_name(value):
+    return value.removeprefix("background/")
 entries={}
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
     if cells[-5]!="hung-command":continue
@@ -2443,17 +2457,21 @@ for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitli
     if len(tags)>1:continue
     # Older rows can use the exact chain ID as the entire evidence
     # reference. Substrings and unscoped repeated budgets never bind it.
-    scope=tags[0].strip() if tags else None
-    if scope is None and any(cells[-2] in (name,"background/"+name) for name,_ in chains):
-        scope=cells[-2]
+    scope=chain_name(tags[0].strip()) if tags else None
+    reference=cells[-2]
+    if reference in known or reference.startswith("background/"):
+        name=chain_name(reference)
+        if name not in known or scope is not None and scope!=name:continue
+        scope=name
+    if scope is not None and scope not in known:continue
     entries.setdefault(match[1],set()).add(scope)
 for chain,budget in chains:
     evidence=entries.get(budget,set())
-    if chain in evidence or "background/"+chain in evidence:continue
+    if chain in evidence:continue
     if None in evidence and sum(b==budget for _,b in chains)==1:continue
     raise SystemExit(1)
 PY
-    } | "${python_cmd[@]}" -B - "$state" "${overruns[@]}"; then
+    } | "${python_cmd[@]}" -B - "$state" "${#observed_chains[@]}" "${observed_chains[@]}" "${overruns[@]}"; then
       err "background poll_budget exceeded without matching hung-command Andon"
     fi
   fi

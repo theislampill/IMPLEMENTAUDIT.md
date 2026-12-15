@@ -5,6 +5,13 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Use one selected lesson record for field recognition, order-independent
+reason quality and mechanical target, state and red-exercise checks.
+Unrelated text cannot supply those fields. Eligibility trims horizontal
+cell padding before checking repair evidence and normalizes repeated
+internal path separators. See tests/lesson-lift-contract.test.sh and
+tests/run-root-validation.test.sh. Recorded activation is not runtime proof.
+
 The shell projection follows the logical boundaries of UTF-8 splitlines,
 including mixed CR and LF. Keep physical lines for recurrence order.
 Fenced examples cannot supply or interrupt a lesson decision. A real blank
@@ -1482,6 +1489,11 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Interpret explicit evidence against all observed chain IDs before
+matching overruns. A chain at threshold or a foreign background path
+cannot supply bare evidence for a different overrun. Require agreement
+with explicit scope. See the poll-budget cases in run-root-validation.
 
 Match an overrun against the actual chain before releasing supervision
 checks. An unscoped budget can identify a single overrun only. At a shared
