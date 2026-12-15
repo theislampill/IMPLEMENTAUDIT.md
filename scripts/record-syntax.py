@@ -1101,22 +1101,34 @@ END = "# END generated record syntax"
 # Normalize row indentation, never the bytes of a decision or field.
 shell_filter = r"""
 live_record() {
-  LC_ALL=C awk '
+  LC_ALL=C awk -v policy="${2:-lines}" '
     function unpad(v) {
       sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
       sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    {
-      sub(/\r$/, "")
-      line=unpad($0)
+    function emit(raw, line) {
+      line=unpad(raw)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
-        print ""; next
+        if(policy!="lesson") print ""
+        return
       }
-      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
+      if(match(line,/^(````*|~~~~*)/)) {
+        fence=substr(line,1,RLENGTH)
+        if(policy!="lesson") print ""
+        return
+      }
       if (line~/^\|/) print line
-      else print
+      else print raw
+    }
+    {
+      # LF delimits Awk input. Consume CRLF once and split the remaining
+      # physical boundaries exactly as the UTF-8 splitlines readers do.
+      sub(/\r$/, "")
+      count=split($0, parts, /\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(!count) emit("")
+      for(i=1;i<=count;i++) emit(parts[i])
     }
   ' "$1"
 }

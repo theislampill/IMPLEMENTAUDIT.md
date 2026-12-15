@@ -1439,7 +1439,7 @@ def current_andon_rows(state):
     state="\n".join(line for _,_,line in phase_records(state.splitlines()))
     sections=[body for title,_,body in
               (part.partition('\n') for part in re.split(r'(?m)^##[ \t]+',state)[1:])
-              if title.strip().lower()=='andon log']
+              if title.strip(" \t").lower()=='andon log']
     if len(sections)!=1:refuse('expected one current Andon log')
     # Match normal readiness: keep pipe rows across blank and prose lines.
     table='\n'.join(line.lstrip() for line in sections[0].splitlines() if line.lstrip().startswith('|'))
@@ -2200,22 +2200,34 @@ fi
 
 # BEGIN generated live-record filter
 live_record() {
-  LC_ALL=C awk '
+  LC_ALL=C awk -v policy="${2:-lines}" '
     function unpad(v) {
       sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
       sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    {
-      sub(/\r$/, "")
-      line=unpad($0)
+    function emit(raw, line) {
+      line=unpad(raw)
       if (fence!="") {
         if(index(line,fence)==1 && line~/^(````*|~~~~*)$/) fence=""
-        print ""; next
+        if(policy!="lesson") print ""
+        return
       }
-      if(match(line,/^(````*|~~~~*)/)) {fence=substr(line,1,RLENGTH);print "";next}
+      if(match(line,/^(````*|~~~~*)/)) {
+        fence=substr(line,1,RLENGTH)
+        if(policy!="lesson") print ""
+        return
+      }
       if (line~/^\|/) print line
-      else print
+      else print raw
+    }
+    {
+      # LF delimits Awk input. Consume CRLF once and split the remaining
+      # physical boundaries exactly as the UTF-8 splitlines readers do.
+      sub(/\r$/, "")
+      count=split($0, parts, /\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(!count) emit("")
+      for(i=1;i<=count;i++) emit(parts[i])
     }
   ' "$1"
 }
@@ -2225,13 +2237,26 @@ check_recurrence_decision() {
   local ledger="$1" findings
   findings="$(live_record "$ledger" | LC_ALL=C awk -F'|' '
     function trim(v) { gsub(/^[ \t]+|[ \t]+$/, "", v); return v }
-    function owner_source(v) {
-      if (v !~ /owner\/source[ \t]*=/) return ""
-      sub(/^.*owner\/source[ \t]*=[ \t]*/, "", v)
-      sub(/[ \t;,)]+.*$/, "", v)
-      gsub(/\\/, "/", v)
-      while (v ~ /^\.\//) sub(/^\.\//, "", v)
-      return v
+    function owner_source(v, rest, path, n) {
+      # A prior-owner/source annotation is not a repair field. Never let
+      # an ambiguous path replace the last applicable owner.
+      while(match(v,/(^|[ \t;(,])owner\/source[ \t]*=[ \t]*/)) {
+        v=substr(v,RSTART+RLENGTH)
+        path=v
+        sub(/[ \t;,)]+.*$/, "", path)
+        if (++n>1 || path=="") {invalid_owner=1;return ""}
+      }
+      if (!n) return ""
+      gsub(/\\/, "/", path)
+      while (sub(/^\.\//, "", path) || sub(/\/\.\//,"/",path)) {}
+      if(path=="" || path=="." || path=="-" || path~/(^|\/)\.\.(\/|$)/) {invalid_owner=1;return ""}
+      return path
+    }
+    function repair_complete(evidence,outcome) {
+      if(evidence=="" || evidence=="-") return 0
+      return outcome=="resolved" || outcome=="open (rerun pending)" ||
+        outcome=="blocked (handoff condition)" ||
+        outcome~/^escalated \(cites #[1-9][0-9]*(, #[1-9][0-9]*)*\)$/
     }
     { mark=trim($0) }
     /^Mechanism-replacement decision:/ {
@@ -2259,7 +2284,7 @@ check_recurrence_decision() {
         last_line[cls]=NR
       }
       owner=owner_source($7)
-      if (owner!="") {
+      if (owner!="" && repair_complete(trim($8),trim($9))) {
         previous_owner[cls]=last_owner[cls]
         last_owner[cls]=owner
         last_line[cls]=NR
@@ -2275,6 +2300,7 @@ check_recurrence_decision() {
         }
         if (!found) missing=missing " " cls
       }
+      if (invalid_owner) print "ambiguous Andon repair owner/source"
       if (invalid_row) print "malformed Andon record row in recurrence ledger"
       if (invalid!="") print "invalid Mechanism-replacement decision: line(s)" invalid " (allowed: replace-mechanism (<what>) / continue (<justification>) / escalate-to-convergence-mode (<shared invariant>))"
       if (missing!="") print "Andon class(es)" missing " reached 3 distinct linked occurrences with the last 2 repairs on one owner/source; add a following Mechanism-replacement decision:"
@@ -2329,7 +2355,7 @@ intent_has_invalid_closed_anchor() {
 check_background_chains() {
   local root="$1" state="$2" chain source_chain id intent status budget signal expected timeout mode cadence why es ts polls line pid boot created rc
   [ -d "$root/background" ] || return
-  local content_only=()
+  local content_only=() overruns=()
   # Temporary copy pathnames must not masquerade as an owned process selector.
   [ "$nonterminal_yield" != yes ] || content_only=(-h)
   for chain in "$root"/background/*; do
@@ -2387,22 +2413,8 @@ check_background_chains() {
         || { err "yield read-set background scan capture failed"; continue; }
     fi
     polls="$(grep -c '^probe:' "$status" 2>/dev/null || :)"
-    if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ] &&
-       { [ ! -f "$state" ] || ! LC_ALL=C awk -F'|' -v n="$budget" '
-           /^##[ \t]/ {log_section=tolower($0)~/^##[ \t]+andon log[ \t]*$/; next}
-           log_section && (NF==9 || NF==10) && /^\|[ \t]*[1-9][0-9]*[ \t]*\|/ &&
-             $(NF-5) ~ /^[ \t]*hung-command[ \t]*$/ {
-             # A budget cited only in an evidence path or another field
-             # does not identify this blocker. Accept the bare record too.
-             body=tolower($(NF-4))
-             gsub(/^[ \t]+|[ \t]+$/, "", body)
-             sub(/^blocker:[ \t]*/, "", body)
-             gsub(/[ \t]+/, " ", body)
-             if (body=="supervision-overrun (poll_budget " n " exceeded)") f=1
-           }
-           END {exit !f}
-         ' "$state"; }; then
-      err "background/$id poll_budget exceeded without matching hung-command Andon"
+    if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ]; then
+      overruns+=("${source_chain##*/}" "$budget")
     fi
     if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
     elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' "$status"; then err "background/$id terminal-only narrated item"; fi
@@ -2415,6 +2427,36 @@ check_background_chains() {
       if process_identity_matches "$chain/process-started.json" "$id" "$pid" "$boot" "$created"; then :; else rc=$?; [ "$rc" -eq 2 ] && err "background/$id python required for kill ledger" || err "background/$id kill identity not ledger-owned"; fi
     done < <(grep '^kill:' "$status" 2>/dev/null || :)
   done
+  if (( ${#overruns[@]} )); then
+    # One unambiguous budget may use historical bare evidence. Distinct
+    # overruns at the same budget need attributable chain records.
+    if ! { live_record_syntax; cat <<'PY'
+args=iter(sys.argv[2:])
+chains=list(zip(args,args))
+entries={}
+for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
+    if cells[-5]!="hung-command":continue
+    body=" ".join(cells[-4].lower().split())
+    match=re.fullmatch(r"(?:blocker: *)?supervision-overrun \(poll_budget ([1-9][0-9]*) exceeded\)",body)
+    if not match:continue
+    tags=re.findall(r"(?:^|;)\s*blocked_scope\s*[:=]\s*([^;]*)",cells[-3],re.I)
+    if len(tags)>1:continue
+    # Older rows can use the exact chain ID as the entire evidence
+    # reference. Substrings and unscoped repeated budgets never bind it.
+    scope=tags[0].strip() if tags else None
+    if scope is None and any(cells[-2] in (name,"background/"+name) for name,_ in chains):
+        scope=cells[-2]
+    entries.setdefault(match[1],set()).add(scope)
+for chain,budget in chains:
+    evidence=entries.get(budget,set())
+    if chain in evidence or "background/"+chain in evidence:continue
+    if None in evidence and sum(b==budget for _,b in chains)==1:continue
+    raise SystemExit(1)
+PY
+    } | "${python_cmd[@]}" -B - "$state" "${overruns[@]}"; then
+      err "background poll_budget exceeded without matching hung-command Andon"
+    fi
+  fi
 }
 
 check_done_phase_captures() {
@@ -2957,7 +2999,7 @@ if [ -f "$state" ]; then
   legacy=0
   if [ "$selection_rc" -eq 3 ] && [ ! -e "$claim" ] && [ ! -L "$claim" ]; then legacy=1; fi
   if ! readiness_error="$(
-    awk -F'|' -v legacy="$legacy" -v mode="$mode" '
+    LC_ALL=C awk -F'|' -v legacy="$legacy" -v mode="$mode" '
     function trim(value) {
       sub(/^[[:space:]]+/, "", value)
       sub(/[[:space:]]+$/, "", value)

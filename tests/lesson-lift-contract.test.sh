@@ -79,6 +79,21 @@ adv_fail "hidden prevented-variant (prevents recurrence)" \
   "$lift_rec
 This encoding prevents recurrence of the class."
 
+adv_fail "qualifying prefix cannot stand for a decision" 'Hansei: qualifying trigger: recurrence.
+Lesson-lift: lesson observed = selection;
+~~~example
+decision: lift; reason = illustration;
+~~~
+decision: no-lift; reason = ; destination: no lift; authority: n/a.'
+adv_pass "illustration inside live record" 'Hansei: qualifying trigger: recurrence.
+Lesson-lift: decision: no-lift;
+~~~example
+reason = ;
+~~~
+reason = specific to a temporary fixture; destination: no lift; authority: n/a.'
+adv_fail "competing decisions in one record" 'Lesson-lift: decision: lift; decision: no-lift; reason = local.'
+adv_fail "missing decision" 'Lesson-lift: lesson observed = trigger; reason = specific to the input.'
+
 # Two Lesson-lift records in one closure are competing records.
 adv_fail "duplicate competing records" \
 'IMPLEMENTAUDIT_PHASE_VERIFY

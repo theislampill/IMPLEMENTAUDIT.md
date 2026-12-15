@@ -328,7 +328,11 @@ A command expected to outlive the host tool timeout is launched DETACHED with a 
 8. Wait contract. `poll_budget` caps `probe: <n> | command: <command> |
    result: <state>` records; `terminal_signal` names the done/exit artifact to
    await. Overrun records `Class: hung-command | Blocker: supervision-overrun
-   (poll_budget N exceeded)` before further supervision.
+   (poll_budget N exceeded)` before further supervision. In the
+   countermeasure, use `blocked_scope: <chain-id>` for the affected chain.
+   A bare record identifies only an unambiguous overrun at that budget.
+   When chains compete, bind each separately by scope or an exact chain
+   reference in its rerun evidence cell.
 9. Report cadence. `report_cadence: per-item | on-failure-and-terminal |
    terminal-only` defaults to `on-failure-and-terminal`; `per-item` requires a
    recorded `report_cadence_justification` naming the dependent decision.

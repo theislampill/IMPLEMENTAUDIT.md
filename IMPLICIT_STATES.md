@@ -5,6 +5,15 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The shell projection follows the logical boundaries of UTF-8 splitlines,
+including mixed CR and LF. Keep physical lines for recurrence order.
+Fenced examples cannot supply or interrupt a lesson decision. A real blank
+still ends the record. Require one decision and a reason on the selected
+record. Only an exact repair owner field with rerun evidence and an outcome
+can change repair history. Normalize lexical dot components without
+inferring filesystem equivalence. See tests/lesson-lift-contract.test.sh,
+tests/run-root-validation.test.sh and tests/turn-disposition-cases.py.
+
 The generated live-record filter in scripts/record-syntax.py normalizes
 horizontal indentation for table rows and fences only. A Unicode-prefixed
 heading is ordinary text. Incomplete repairs cannot replace the previous
@@ -1473,6 +1482,12 @@ limit. It cannot determine why an author edited packaged text.
   An unknown invocation requires provider readback before another attempt.
 
 ## DG17-ANDON-DISPATCH-READINESS
+
+Match an overrun against the actual chain before releasing supervision
+checks. An unscoped budget can identify a single overrun only. At a shared
+budget require the chain ID or background/<chain-id> in blocked_scope
+or an exact chain reference in the evidence cell. This is a record check.
+Chronology and process identity remain independent obligations.
 
 Poll supervision uses the selected live table. The hung-command class
 and overrun blocker with the actual budget must belong to the same row.

@@ -1218,6 +1218,23 @@ if output=$(bash "$helper" --ledger "$tmp/pseudo-heading.md" 2>&1) || [[ $output
   echo "Unicode row padding must not introduce a section" >&2
   exit 1
 fi
+for boundary in $'\r' $'\xe2\x80\xa8'; do
+  sed "s/^| # | Occ |/${boundary}| # | Occ |/" "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/mixed-header.md"
+  if output=$(bash "$helper" --ledger "$tmp/mixed-header.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo "mixed line boundary lost the Andon header" >&2
+    exit 1
+  fi
+done
+for update in 'pending; prior-owner/source=eval/third.py | - | open (rerun pending)' \
+              'repair; owner/source=eval/third.py | | ' \
+              'repair; owner/source=eval/./shared.py | checked | resolved'; do
+  sed "/^| 3 |/a | 4 | o3 | direct | regression | note | $update |" \
+    "$fixture_root/direct-ledger-substrate/trigger-no-decision.md" > "$tmp/repair.md"
+  if output=$(bash "$helper" --ledger "$tmp/repair.md" 2>&1) || [[ $output != *"Mechanism-replacement decision:"* ]]; then
+    echo "status or incomplete repair erased the trigger" >&2
+    exit 1
+  fi
+done
 for decision_fixture in \
   recurrence-3-with-replace-decision \
   recurrence-3-with-continue-decision \

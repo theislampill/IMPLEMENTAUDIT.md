@@ -376,6 +376,14 @@ def main():
             replace(root/'STATE.md', '| 2 | q2 |', '\u00a0| 2 | q2 |')
         case('r7-closure-padded-repeat', 'TERMINAL_CLOSURE', False, padded_repeat,
              contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
+        def mixed_header(root, record):
+            quirk_rows(root,record)
+            state = root/'STATE.md'
+            raw = state.read_bytes()
+            assert raw.count(b'## Andon log\n\n| #') == 1
+            state.write_bytes(raw.replace(b'## Andon log\n\n| #', b'## Andon log\n\r| #'))
+        case('r7-closure-mixed-header', 'TERMINAL_CLOSURE', False, mixed_header,
+             contains='second distinct occurrence must use Blocker: environment-quirk', expected_exit=1)
         def quirk_heading(root,record,heading):
             quirk_rows(root,record)
             replace(root/'STATE.md','## Andon log',heading)
