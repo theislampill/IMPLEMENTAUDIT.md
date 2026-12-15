@@ -5654,8 +5654,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 182933
-_INITIALIZATION_VALIDATOR_SHA256 = 'c6d57176f6b586588ffb2b5e8583913f75371f078999e58bab9a68aceae04256'
+_INITIALIZATION_VALIDATOR_BYTES = 184418
+_INITIALIZATION_VALIDATOR_SHA256 = '6040a7dd917c1b61767e458a0e48364cce7dac04221aac6c8a5667e42d13eb46'
 
 
 def _initialization_context(controller, run):
@@ -5747,7 +5747,7 @@ def _initialization_validation_process(context, name, arguments):
 
 def _initialization_validator(context, scope, root):
     arguments = ([scope, str(root), '--repo-root', str(context['repo'])]
-                 if scope else [str(root)])
+                 if scope else ['--retained-run', str(context['run_root']), str(root)])
     result = _initialization_validation_process(context, 'validate-run-root.sh', arguments)
     if result.returncode:
         detail = result.stderr[-4096:].decode('utf-8', 'replace')
@@ -5881,7 +5881,9 @@ def inspect_controller_initialization(controller, run):
 def _initialization_population(root):
     rows = []
     directories = []
-    for base, subdirs, names in os.walk(root, followlinks=False):
+    def unreadable(error):
+        raise RotationError('cannot enumerate initialization population') from error
+    for base, subdirs, names in os.walk(root, followlinks=False, onerror=unreadable):
         relative = Path(base).relative_to(root)
         if len(relative.parts) > 12:
             raise RotationError('initialization directory depth exceeds the bounded profile')
@@ -5954,6 +5956,20 @@ def record_cells(line, padding=" \t\x60"):
 def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
+
+def phase_number(cells):
+    # Both supported header shapes put the identity first. A later #
+    # column is ordinary metadata, never a second identity selector.
+    return next(iter(cells), "")
+
+def phase_member(relative):
+    # Preserve the actual spelling for reads and digest binding.
+    components = [os.path.normcase(part) for part in relative.split("/")]
+    if len(components) == 2 and components[0] == "phases":
+        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
+        if match:
+            return match[1]
+    return None
 
 
 placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
@@ -6030,6 +6046,27 @@ def _require_live_epoch(state, epoch, boundary, head, tree):
         raise RotationError('legacy resume requires one live reconciled epoch for this source')
 
 
+def _phase_members(paths):
+    members = {}
+    for path in paths:
+        number = phase_member(path)
+        if number is not None:
+            if number in members:
+                raise RotationError('ambiguous retained phase identity')
+            members[number] = path
+    return members
+
+
+def _validate_retained_phases(context, target, paths):
+    for path in sorted(_phase_members(paths).values()):
+        result = _initialization_validation_process(
+            context, 'validate-phase.sh', [str(target / path), '--observe', '--retained-run',
+                                            str(context['run_root'])])
+        if result.returncode:
+            raise RotationError('initialization phase validation refused: ' +
+                                result.stderr[-4096:].decode('utf-8', 'replace').strip())
+
+
 def _validate_initialized_content(context, population):
     import tempfile
     root = context['run_root']
@@ -6046,8 +6083,7 @@ def _validate_initialized_content(context, population):
     phase = value('Phase')
     if not re.fullmatch(r'[1-9][0-9]*', phase):
         raise RotationError('initialization requires the actual initial phase')
-    phase_path = 'phases/phase-' + phase + '.md'
-    if phase_path not in {row['path'] for row in population['files']}:
+    if phase not in _phase_members(row['path'] for row in population['files']):
         raise RotationError('initialization lacks its actual declared phase specification')
     phase_rows = []
     columns = None
@@ -6061,7 +6097,7 @@ def _validate_initialized_content(context, population):
         if phase_header(cells):
             columns = header
             continue
-        if columns and cells and cells[0] == phase:
+        if columns and phase_number(cells) == phase:
             if len(cells) != len(columns) or len(cells) < 3 or columns.count('Status') != 1:
                 raise RotationError('initialized roadmap phase row is malformed')
             phase_rows.append(cells)
@@ -6092,13 +6128,7 @@ def _validate_initialized_content(context, population):
             (target / row['path']).write_bytes(raw)
             (target / row['path']).chmod(row['mode'])
         _initialization_validator(context, '', target)
-        for row in population['files']:
-            if re.fullmatch(r'phases/phase-[1-9][0-9]*\.md', row['path']):
-                result = _initialization_validation_process(
-                    context, 'validate-phase.sh', [str(target / row['path']), '--observe'])
-                if result.returncode:
-                    raise RotationError('initialization phase validation refused: ' +
-                                        result.stderr[-4096:].decode('utf-8', 'replace').strip())
+        _validate_retained_phases(context, target, (row['path'] for row in population['files']))
     _initialization_validator(context, '--claim-only', root)
 
 
@@ -6643,14 +6673,9 @@ def _typed_validate_native_view(context, views, files):
                                     views['ROADMAP'] if path == 'ROADMAP.md' else raw)
         try:
             _initialization_validator(context, '', target)
+            _validate_retained_phases(context, target, files)
         except RotationError as exc:
             raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', str(exc)) from exc
-        for path in sorted(files):
-            if re.fullmatch(r'phases/phase-[1-9][0-9]*\.md', path):
-                result = _initialization_validation_process(context, 'validate-phase.sh', [str(target / path), '--observe'])
-                if result.returncode:
-                    raise TypedPublicationRefusal('NATIVE_VIEW_INVALID', result.stderr[-4096:].decode(
-                        'utf-8', 'replace').strip())
 
 
 def _typed_guards(context, obs, facts, target):

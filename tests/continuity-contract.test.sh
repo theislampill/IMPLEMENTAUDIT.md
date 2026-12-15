@@ -289,13 +289,31 @@ initialize_controller_fixture() {
 # never repaired and retried. Record the full reference set on each side.
 for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \
     decorated-first decorated-last decorated-fenced only-decoration unresolved \
-    road-indent punctuated-action bracketed-action; do
+    road-indent punctuated-action bracketed-action own-capture sibling-capture absolute-capture trailing-issue; do
   init_repo="$tmp/selection-$variant"
   git init -q "$init_repo"
   git -C "$init_repo" -c user.name=fixture -c user.email=fixture@example.invalid commit -qm seed --allow-empty
   rel="$(cd "$init_repo" && IMPLEMENTAUDIT_BASE=.IMPLEMENTAUDIT/runs bash "$claim_helper" --controller selection 'initial selection')"
   initialize_controller_fixture "$init_repo" "$rel" 'inspect the constructed selection evidence'
-  if [[ $variant == road-indent ]]; then
+  if [[ $variant == *-capture ]]; then
+    "${py_cmd[@]}" - "$init_repo" "$rel" "$variant" <<'PY'
+from pathlib import Path
+import sys
+repo,rel,case=sys.argv[1:]
+path=Path(repo)/rel/'phases/phase-1.md'
+name={'own-capture':rel+'/evidence/x.log',
+      'absolute-capture':(Path(repo).absolute()/rel/'evidence/x.log').as_posix(),
+      'sibling-capture':'.IMPLEMENTAUDIT/runs/other-Ab3Kx9/evidence/x.log'}[case]
+old='<run-root>/evidence/require-currentness.txt'
+body=path.read_text(encoding='utf-8')
+assert body.count(old)==2
+path.write_text(body.replace(old,'"'+name+'"'),encoding='utf-8')
+PY
+    reason='foreign run capture'
+  elif [[ $variant == trailing-issue ]]; then
+    sed -i 's/^| # | Phase | Depends on | Status |$/| Phase | Objective | Depends on | Status | # |/;s/^|---|---|---|---|$/|---|---|---|---|---|/;s/| none | open |$/| none | open | 2 |/' "$init_repo/$rel/ROADMAP.md"
+    grep -Fq '| none | open | 2 |' "$init_repo/$rel/ROADMAP.md" || fail "missing issue control"
+  elif [[ $variant == road-indent ]]; then
     sed -i 's/^| 1 | Receive/  | 1 | Receive/' "$init_repo/$rel/ROADMAP.md"
     grep -Fq '  | 1 | Receive' "$init_repo/$rel/ROADMAP.md" || fail "missing initial phase"
   elif [[ $variant == decorated-* ]]; then
@@ -352,7 +370,7 @@ for variant in table notes tab-notes indent-notes conflicting example blank-acti
   rc=0
   result="$(cd "$init_repo" && bash "$claim_helper" --activate-controller selection --run-root "$rel" --expected-initialization "$token" 2>&1)" || rc=$?
   after="$(git -C "$init_repo" show-ref)"
-  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent ]]; then
+  if [[ $variant == example || $variant == quoted-action || $variant == decorated-fenced || $variant == road-indent || $variant == trailing-issue || $variant == own-capture || $variant == absolute-capture ]]; then
     [[ $rc == 0 && $before != "$after" ]] || fail "live initial table alongside example refused: $result"
   else
     [[ $rc == 1 && $before == "$after" && $result == *"$reason"* ]] || fail "initial selection $variant: $result"

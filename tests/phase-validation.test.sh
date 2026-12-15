@@ -617,6 +617,9 @@ fi
 (
   spec="$authority_run/ROADMAP.md"
   cp "$spec" "$tmp/headerless.md"
+  printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 2 | repair | open | 1 |\n' > "$spec"
+  bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/issue-grant"
+  cmp "$authority_out" "$tmp/issue-grant"
   printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
   printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
   sed -i '3s/^/  /' "$spec"

@@ -144,6 +144,31 @@ if [[ $(uname -s) == Linux && $EUID != 0 ]]; then
 fi
 rmdir "$tmp/good/phases/unreadable"
 
+# A planning template is not evidence of an undispatched STATE.
+(
+  root="$tmp/no-bank"
+  cp skills/implementaudit/templates/ROADMAP.md "$root/ROADMAP.md"
+  for status in READY_TO_DISPATCH IN_PHASE BLOCKED PAUSED INTERRUPTED open; do
+    sed "s/| Status | READY_TO_DISPATCH |/| Status | $status |/" fixtures/run-root-example/STATE.md > "$root/STATE.md"
+    rc=0
+    output=$(bash "$helper" "$root" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]
+  done
+  cp skills/implementaudit/templates/STATE.md "$root/STATE.md"
+  bash "$helper" "$root"
+  mkdir "$root/phases"
+  echo stub > "$root/phases/phase-2.md"
+  for issue in issue 2; do
+    printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 1 | repair | open | %s |\n' "$issue" > "$root/ROADMAP.md"
+    rc=0
+    output=$(bash "$helper" "$root" 2>&1) || rc=$?
+    [[ $rc == 1 && $output == *'ROADMAP names phase 1 but phases/phase-1.md is missing'* ]]
+    echo stub > "$root/phases/phase-1.md"
+    bash "$helper" "$root"
+    rm "$root/phases/phase-1.md"
+  done
+)
+
 # N07. A visible unresolved occurrence on the current phase blocks readiness.
 case_root="$tmp/n07-ready-andon"
 cp -R fixtures/run-root-example "$case_root"
@@ -625,10 +650,7 @@ bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null
      [[ $output != *"lexical path alias"* || $output == *"unsupported external read dependency"* ]]; then
     printf 'parent segment in the run root misjudged a contained capture\n%s\n' "$output" >&2; exit 1
   fi
-) || {
-  printf 'run-root-validation.test: a linked capture must fail as an aliased read\n' >&2
-  exit 1
-}
+)
 rm "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example/evidence/mandatory.log"
 if bash "$helper" "$tmp/repo-relative/.IMPLEMENTAUDIT/runs/example" >/dev/null 2>&1; then
   printf 'run-root-validation.test: descriptive PASS status with missing capture must fail\n' >&2

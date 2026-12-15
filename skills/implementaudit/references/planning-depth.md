@@ -466,6 +466,12 @@ Phase validation applies the logical boundary to every declared capture,
 with or without a coverage field and in evidence rows too. A run under
 `runs/` is another run even when a flat legacy root contains it.
 
+When validating an authenticated copy, the initialization and typed-view
+owners keep the original run as the logical root for capture names. The
+structural readers check physical evidence in the retained copy only.
+Use the first column of either supported ROADMAP phase table for the
+phase number. An additional issue-number column cannot select a phase.
+
 Regardless of planning depth, execution continues phase-by-phase until terminal audit closure (`AUDIT_COMPLETE`) or an explicit audited handoff (`AUDIT_HANDOFF`). Blocked work ends in handoff, not fake completion.
 
 ## Native planner stage rule

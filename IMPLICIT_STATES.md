@@ -2939,10 +2939,16 @@ The exemption exists with or without a coverage field, and only for a word
 that a live output redirect or `tee` opens as its file. An argument, input
 or descriptor duplication keeps the literal lookup. A repository-relative
 spelling names only the selected run. A sibling run is a foreign read.
+Both supported ROADMAP layouts identify the phase by their first cell.
+`Phase | Objective` and `# | Phase` do not give a later issue column
+authority to redirect phase selection. The mutation reader also retains
+the isolated headerless number/objective form. See the generated
+`phase_number` helper and phase, root, continuity and disposition tests.
 The full root reader requires every numeric ROADMAP phase to resolve and
 to be observed in the phase walk. A missing bank cannot dispense with a
-declared phase. A nonterminal planning template, still exactly the shipped
-ROADMAP and without a bank, is undispatched. Discovery compares filename
+declared phase. Only a selected open, unnumbered current phase with the
+pristine shipped ROADMAP can use the undispatched template exception.
+Discovery compares filename
 components using the host's path rules and fails on enumeration errors.
 The Windows wrong-line contrast and missing-bank controls live in
 tests/run-root-validation.test.sh. This is a structural observation,
@@ -2950,6 +2956,19 @@ not a guarantee against later changes. In local command classification,
 inspect the decoded executable and all wrapper paths before using their
 basenames. A drive-relative component still depends on the drive's
 working directory even when it includes subdirectories.
+
+For initialization and typed receiving, `claim-run-rotation.py` retains
+the original run identity separately from the authenticated temporary
+copy. Direct numbered phase members use host filename comparison while
+keeping actual path spelling in the source population. Both copied views
+use the same phase-member check. A missing or ambiguous member, failed
+enumeration, disagreement with selected bytes or failed validator holds
+publication. Only the original owner can bind the resulting record after
+the input and reference checks. Structural `--retained-run` calls compare
+captures in original coordinates, then map admitted members into the
+copy for physical checks. They grant no currentness, digest or mutation
+authority. Discard the copy on refusal, retain the original inputs and
+inspect actual refs before retrying. See tests/continuity-contract.test.sh.
 
 The phase validator applies the same logical anchor before DONE to every
 declared capture, with or without a coverage field, and to evidence rows.

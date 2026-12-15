@@ -112,7 +112,7 @@ def main():
             output = completed.stdout + completed.stderr
             passed = (completed.returncode == 0) == expected and (not contains or contains in output)
             passed &= expected_exit is None or completed.returncode == expected_exit
-            if name.startswith('r37-bank-') and not expected:
+            if name.startswith(('r37-bank-', 'phase-key-')) and not expected:
                 passed &= not completed.stdout.strip() and 'no disposition' in completed.stderr
             if name == 'terminal-duplicate':
                 passed &= (contains in completed.stderr.splitlines() and 'Traceback' not in completed.stderr
@@ -507,6 +507,11 @@ def main():
             lambda r,p: (r/'ROADMAP.md').write_text('# Roadmap\n| Phase | Objective | Review | Status |\n|---|---|---|---|\n| 1 | Greeting repair | PASS | done |\n') and None)
         case('directory-ABA-after-owner', 'TERMINAL_CLOSURE', False,
             contains='read-set changed', hook='base="$(dirname "$file")"; mv "$base/evidence" "$base/kept-evidence"; mkdir "$base/evidence"; rmdir "$base/evidence"; mv "$base/kept-evidence" "$base/evidence"')
+        for number,issue,ok in [('1','2',True),('2','1',False)]:
+            case('phase-key-'+number,'TERMINAL_CLOSURE',ok,
+                 lambda r,p: (r/'ROADMAP.md').write_text(
+                     '| Phase | Objective | # | Status |\n|---|---|---|---|\n| '+number+' | repair | '+issue+' | done |\n') and None,
+                 contains='' if ok else 'ROADMAP names phase 2',expected_exit=int(not ok))
         case('documented-review-not-applicable', 'TERMINAL_CLOSURE', True,
             lambda r,p: (r/'ROADMAP.md').write_text('# Roadmap\n| Phase | Objective | Review | Status |\n|---|---|---|---|\n| 1 | Greeting repair | not applicable | done |\n') and None)
         case('yield-quoted-capture-argument', 'NONTERMINAL_YIELD', True,

@@ -62,6 +62,20 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_number(cells):
+    # Both supported header shapes put the identity first. A later #
+    # column is ordinary metadata, never a second identity selector.
+    return next(iter(cells), "")
+
+def phase_member(relative):
+    # Preserve the actual spelling for reads and digest binding.
+    components = [os.path.normcase(part) for part in relative.split("/")]
+    if len(components) == 2 and components[0] == "phases":
+        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
+        if match:
+            return match[1]
+    return None
+
 
 placeholders = {'', '-', 'none', 'pending', 'todo', 'tbd', 'unknown', 'n/a', 'not applicable'}
 def check_action(value, key, refuse):
@@ -1561,7 +1575,7 @@ try:
             for row in phases:
                 review=row.get('Review')
                 if review is not None and review not in {'PASS','not applicable','not-applicable'} and not re.fullmatch(r'not[- ]applicable: .+',review):refuse('nonterminal declared phase review')
-                number=row.get('#',row.get('Phase',''))
+                number=phase_number(row.values())
                 if not re.fullmatch(r'[1-9][0-9]*',number):refuse('unsupported phase identity')
                 if number in numbers:refuse("duplicate terminal phase")
                 numbers[number]=row.get("Status","").lower()
@@ -2286,6 +2300,9 @@ check_done_phase_captures() {
   { phase_parser; cat <<'PY'
 root,roadmap=map(Path,sys.argv[1:3])
 root=Path(os.path.abspath(root))
+logical_root=Path(sys.argv[5]) if sys.argv[5] else root
+if not logical_root.is_absolute() or ".." in logical_root.parts:
+    raise ValueError("invalid retained run identity")
 fallback={}
 phases_dir=root/"phases"
 def is_rep(p):
@@ -2301,7 +2318,7 @@ if bank_present and not phases_dir.is_dir():
 required=set()
 if roadmap.is_file():
     for row in phase_rows(roadmap.read_text(encoding="utf-8")):
-        n=row.get("#",row.get("Phase",""))
+        n=phase_number(row.values())
         if n.isdigit():
             if not bank_present and sys.argv[4]=="undispatched":
                 continue
@@ -2341,8 +2358,13 @@ for phase in sorted(found_phases):
     text="\n".join(live_lines(phase.read_text(encoding="utf-8")))
     state=family(phase_status(text)) or fallback.get(phase.stem[6:])
     if state!="done":continue
-    for capture,target,literal in phase_captures(text,root,captures):
+    for capture,target,literal in phase_captures(text,logical_root,captures):
         if target:
+            if sys.argv[5]:
+                # Only the logical membership check sees the original root.
+                # Never follow the original target to acquire snapshot data.
+                member=Path(os.path.abspath(target)).relative_to(logical_root)
+                target=str(root/member)
             # Logical containment is decided above. The declared spelling must
             # also resolve to that place: a link at the file, on the way to it
             # or behind a parent segment would read elsewhere.
@@ -2356,7 +2378,7 @@ for phase in sorted(found_phases):
                 if "\0" in value:raise ValueError("invalid phase evidence")
                 sys.stdout.buffer.write(value.encode()+b"\0")
 PY
-  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" > "$validation_snapshots/captures" ||
+  } | "${python_cmd[@]}" -B - "$run_root" "$roadmap" "$mode" "$bank_state" "$retained_identity" > "$validation_snapshots/captures" ||
     { err "invalid phase evidence"; return; }
   while IFS= read -r -d '' phase && IFS= read -r -d '' capture &&
         IFS= read -r -d '' target && IFS= read -r -d '' expected_line; do
@@ -2384,6 +2406,12 @@ PY
 }
 
 mode=full
+retained_identity=
+if [ "${1:-}" = --retained-run ]; then
+  [ "$#" = 3 ] && [ -n "$2" ] && [[ $3 != -* ]] || exit 2
+  retained_identity="$2"
+  shift 2
+fi
 nonterminal_yield=no
 if [ "${1:-}" = "--micro" ]; then
   mode=micro
@@ -2824,6 +2852,7 @@ if [ -f "$state" ]; then
       if (status !~ /^(open|READY_TO_DISPATCH|IN_PHASE|PAUSED|BLOCKED|INTERRUPTED|DONE)$/)
         print "STATE.md Status is not a contract token: " status
       else if (status=="DONE") print "DONE" artifacts
+      else if (status=="open" && sections==1 && ready_phase=="") print "UNDISPATCHED"
       else if (status == "READY_TO_DISPATCH")
         for (key in unresolved) {
           phase = occurrence_phase[key]
@@ -2835,6 +2864,8 @@ if [ -f "$state" ]; then
     }
   ' "$live_state")"; then
     err "could not read STATE.md Current phase and Andon records"
+  elif [ "$readiness_error" = UNDISPATCHED ]; then
+    state_flags=UNDISPATCHED
   elif [[ $readiness_error == DONE* ]]; then
     root_done=yes
     state_flags="$readiness_error"
@@ -2864,7 +2895,7 @@ else
 fi
 
 bank_state=required
-if [ "$mode" = full ] && [ "$root_done" != yes ] && [ ! -e "$run_root/phases" ] &&
+if [ "$mode" = full ] && [ "$state_flags" = UNDISPATCHED ] && [ ! -e "$run_root/phases" ] &&
    cmp -s "$roadmap" "$template_dir/ROADMAP.md"; then
   bank_state=undispatched
 fi
@@ -3393,5 +3424,9 @@ fi
 if [ "$err_count" -gt 0 ]; then
   printf 'validate-run-root: %d error(s)\n' "$err_count" >&2
   exit 1
+fi
+if [ -n "$retained_identity" ]; then
+  printf 'validate-run-root: retained observation ok\n'
+  exit 0
 fi
 printf 'validate-run-root: ok\n'

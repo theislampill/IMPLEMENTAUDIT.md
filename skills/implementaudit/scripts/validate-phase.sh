@@ -53,6 +53,20 @@ def phase_header(cells):
     names = [cell.casefold() for cell in cells]
     return names[:1] == ["phase"] or names[:2] == ["#", "phase"]
 
+def phase_number(cells):
+    # Both supported header shapes put the identity first. A later #
+    # column is ordinary metadata, never a second identity selector.
+    return next(iter(cells), "")
+
+def phase_member(relative):
+    # Preserve the actual spelling for reads and digest binding.
+    components = [os.path.normcase(part) for part in relative.split("/")]
+    if len(components) == 2 and components[0] == "phases":
+        match = re.fullmatch(r"phase-([1-9][0-9]*)\.md", components[1])
+        if match:
+            return match[1]
+    return None
+
 
 def live_fields(lines):
     result = {}
@@ -1074,7 +1088,7 @@ for line in lines:
  cells=record_cells(line)
  if not line.startswith("|"):active=False
  elif not active:active=phase_header(cells)
- elif cells[:1]==[str(phase_no)]:count+=1
+ elif phase_number(cells)==str(phase_no):count+=1
 if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
  return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
@@ -1198,7 +1212,13 @@ err() {
   errors=$((errors + 1))
 }
 
-content="$(phase_python "$phase_file" <<'PY'
+# Retained observation only. This mode cannot issue a digest or a grant.
+snapshot_identity=
+if [[ ${3:-} == --retained-run ]]; then
+  [[ $# == 4 && $2 == --observe && -n $4 ]] || fail "invalid retained observation"
+  snapshot_identity="$4"
+fi
+content="$(phase_python "$phase_file" "$snapshot_identity" <<'PY'
 import hashlib,os
 
 def _is_reparse(p):
@@ -1519,6 +1539,14 @@ def check_commands():
     covered = []
     tagged = []
     root = run_root_anchor
+    if sys.argv[2]:
+        # The retained directory supplies the bytes, not the path identity.
+        logical = Path(sys.argv[2])
+        if not logical.is_absolute() or ".." in logical.parts:
+            die("invalid retained run identity")
+        if phase_member(abs_phase_path.relative_to(abs_phase_path.parent.parent).as_posix()) is None:
+            die("retained observation requires a numbered phase")
+        root = logical
     def contained(capture, item):
         # The same logical anchor that DONE uses. Physical checks stay there.
         outside = capture_foreign(capture, root) if usable(capture) else None
@@ -1854,5 +1882,9 @@ fi
 if [[ ${2:-} == --observe && ${3:-} == --digest ]]; then
   printf '%s\n' "$observed"
 else
-  printf 'validate-phase: ok\n'
+  if [[ -n "$snapshot_identity" ]]; then
+    printf 'validate-phase: retained observation ok\n'
+  else
+    printf 'validate-phase: ok\n'
+  fi
 fi
