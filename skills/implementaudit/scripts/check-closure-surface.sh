@@ -2419,12 +2419,14 @@ def authority_fields(raw,action):
     return data
 
 
+def declarations_for(text,kind):
+    return (line for line in live_lines(text) if re.match(r"(?i)^\s*"+kind+r"\b",line))
+
+
 def bindings(text,kind,keys):
     seen=set()
     rows=[]
-    for line in live_lines(text):
-        if not re.match(r"(?i)^\s*"+kind+r"\b",line):
-            continue
+    for line in declarations_for(text,kind):
         if not line.startswith(kind+":"):
             refuse(kind+" must use its exact unindented key")
         fields={}
@@ -2467,7 +2469,42 @@ PY
   } | "${py_cmd[@]}" - "$@"
 }
 
-if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || grep -Eqi '^[[:space:]]*mutation-return\b' "$file"; then
+# Select obligations from the same live declarations as their receivers.
+# Preserve the shell-only path for ordinary claims. This necessary
+# condition admits candidate key starts, including splitlines boundaries,
+# Unicode space and the non-ASCII i/s variants of case-insensitive keys.
+# Only declarations_for selects obligations or interprets live records.
+obligations=
+possible="$(LC_ALL=C awk '
+  {
+    n=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+    for(i=1;i<=n;i++){
+      key=tolower(parts[i])
+      sub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)*/,"",key)
+      gsub(/\304[\260\261]/,"i",key)
+      gsub(/\305\277/,"s",key)
+      if(key~/^(mutation-return|deferral-resolution|resolved-history)([^a-z0-9_]|$)/) found=1
+    }
+  }
+  END {print (found ? "yes" : "no")}
+' < "$file")" || fail "closure input read failed"
+if [ "$possible" = yes ]; then
+  ensure_python
+  obligations="$(residual_python "$file" <<'PYSELECT'
+try:
+    text = Path(sys.argv[1]).read_bytes().decode("utf-8")
+except (OSError,UnicodeError):
+    raise SystemExit(1)
+print("SELECTED", *(kind for kind in ("mutation-return","deferral-resolution","resolved-history")
+                    if any(declarations_for(text,kind))))
+PYSELECT
+)" || fail "closure input read failed"
+  case "$obligations" in SELECTED|"SELECTED "*) ;; *) fail "closure input read failed" ;; esac
+else
+  [ "$possible" = no ] || fail "closure input read failed"
+fi
+
+if [ -e "$mutation_run/mutation-transactions" ] || [ -L "$mutation_run/mutation-transactions" ] || [[ $obligations == *mutation-return* ]]; then
   ensure_python
   mutation_owner="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   if ! mutation_receiving="$(residual_python "$mutation_run" "$file" "$selected_state" "$mutation_owner" <<'PYMUTATION'
@@ -2967,7 +3004,7 @@ fi
 # #78 retains every decision and receives only an explicit, entitled resolving
 # append through the existing STATE residual and authorization owners.
 deferrals_file="$(dirname "$file")/deferrals.jsonl"
-if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidence[@]}" -gt 0 ] || grep -Eqi '^[[:space:]]*(deferral-resolution|resolved-history)\b' "$file"; then
+if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ] || [ "${#closure_evidence[@]}" -gt 0 ] || [[ $obligations == *deferral-resolution* || $obligations == *resolved-history* ]]; then
   if [ -e "$deferrals_file" ] || [ -L "$deferrals_file" ]; then
     [ -f "$deferrals_file" ] && [ ! -L "$deferrals_file" ] \
       || fail "deferrals ledger must be a regular non-symlink file: $deferrals_file"

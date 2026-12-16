@@ -594,16 +594,33 @@ p.write_text(text,encoding='utf-8')
 PY
 authority_out="$tmp/authority.out"
 if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" >"$authority_out" 2>"$tmp/authority.err" \
-  && "${py_cmd[@]}" - "$authority_out" <<'PY'
-import json,re,sys
-r=json.loads(open(sys.argv[1],encoding='utf-8').read())
-want={'schema':'implementaudit.phase-mutation-authority.v1','phase':2,'step':1,
-      'run_root':'.IMPLEMENTAUDIT/runs/authority-Ab3Kx9','operation':'replace',
-      'source':'src/routes/settings.ts','destination':None,
-      'mutation_scope':{'in':['src/routes/settings.ts'],'out':['README.md']}}
-for k,v in want.items():
- if r.get(k)!=v: raise SystemExit(f'{k}: {r.get(k)!r} != {v!r}')
-if not re.fullmatch(r'[0-9a-f]{64}',r.get('authority_binding_sha256','')): raise SystemExit('binding digest')
+  && "${py_cmd[@]}" - "$authority_out" "$tmp/authority.err" <<'PY'
+import hashlib,json,sys
+from pathlib import Path
+def canonical(value):
+    return json.dumps(value,sort_keys=True,separators=(',',':')).encode()
+payload=dict(phase=2,step=1,run_root='.IMPLEMENTAUDIT/runs/authority-Ab3Kx9',
+             operation='replace',source='src/routes/settings.ts',destination=None,
+             mutation_scope={'in':['src/routes/settings.ts'],'out':['README.md']})
+binding=dict(schema='implementaudit.phase-mutation-authority-binding.v1',
+             claim_id='0123456789abcdef0123456789abcdef',owner_source='src/routes/settings.ts',
+             baseline_ref='abc123def456',**payload)
+want=dict(schema='implementaudit.phase-mutation-authority.v1',**payload,
+          authority_binding_sha256=hashlib.sha256(canonical(binding)).hexdigest())
+def unique(pairs):
+    if len(pairs)!=len(dict(pairs)):raise ValueError('duplicate grant key')
+    return dict(pairs)
+def matches(raw,err):
+    try: obj=json.loads(raw,object_pairs_hook=unique)
+    except ValueError:return False
+    return not err and raw.endswith(b'\n') and raw.count(b'\n')==1 and canonical(obj)==canonical(want)
+raw,err=map(lambda name:Path(name).read_bytes(),sys.argv[1:])
+if not matches(raw,err):raise SystemExit('unexpected grant, binding, framing or stderr')
+for altered,noise in [(raw,b'warning'),(b'{"phase":2,'+canonical(want)[1:]+b'\n',b''),
+                      (canonical(dict(want,extra=True))+b'\n',b''),
+                      (canonical(dict(want,step=True))+b'\n',b''),
+                      (canonical(dict(want,authority_binding_sha256='0'*64))+b'\n',b'')]:
+    if matches(altered,noise):raise SystemExit('accepted altered grant')
 PY
 then
   pass=$((pass + 1))

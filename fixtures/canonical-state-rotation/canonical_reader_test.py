@@ -328,8 +328,17 @@ class CanonicalReaderTests(unittest.TestCase):
         self.native_failure(lambda s: self.andon_rows(s, "| 1 | o1 | 1 | regression, transport-infrastructure | bad | fix | evidence | open |\n"), b"non-single-token Class")
 
     def test_native_recurrence_decision_guard_is_not_skipped(self):
-        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open |\n" for i in range(1, 4))
+        # Only documented outcomes establish repair history. A bare
+        # occurrence count cannot exercise the same-owner repair guard.
+        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open (rerun pending) |\n" for i in range(1, 4))
         self.native_failure(lambda s: self.andon_rows(s, rows), b"Mechanism-replacement decision")
+
+    def test_native_recurrence_records_following_decision(self):
+        rows = "".join(f"| {i} | o{i} | 1 | regression | bad | owner/source=app.txt | evidence | open (rerun pending) |\n" for i in range(1, 4))
+        rows += "\nMechanism-replacement decision: continue (fixture isolates canonical selection)\n"
+        self.make_real_generation(native=True, state_edit=lambda s: self.andon_rows(s, rows))
+        result = self.validate()
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
 
     def test_native_residual_owner_guard_is_not_skipped(self):
         def change(text):

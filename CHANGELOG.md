@@ -31,6 +31,7 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### DG18 and composed source
 
+- This release claims no qualification for the C5 input suite, the fixed provider or C5 readiness. Hosted C5 observations do not establish admission.
 - Receive the bounded DG18 canonical continuity changes, with the unprovisioned native input configuration and the CLI/headless Windows qualification scope.
 - Retain Commission03 POSIX population and event-wait source selections alongside the DG18 lifecycle source. Preserve the separate current and historical compiler identities.
 - See the [release and operating scope](docs/audits/archive/v0.4.1.0-release-report.md) for evidence boundaries, custody and recovery duties.

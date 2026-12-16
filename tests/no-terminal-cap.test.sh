@@ -20,6 +20,34 @@ Hansei may follow any strike, regression, or evidence mismatch.
 EOF
 bash scripts/check-no-terminal-cap.sh --scan-root "$tmp/good-proper-noun"
 
+# Only the two complete lines at the validator path are parser predicates.
+validator=skills/implementaudit/scripts/validate-run-root.sh
+claim_line="        handoff=any(m in claims for m in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF'))"
+packet_line="                    or any(protocol_claim(line) in ('AUDIT_HANDOFF','ANDON_HANDOFF','FAILURE_HANDOFF') for doc in non_packet_docs for line in doc.splitlines())):"
+scan_marker_case() {
+  local name="$1" path="$2" expected="$3" root output status=0
+  shift 3
+  root="$tmp/marker-$name"
+  mkdir -p "$root/${path%/*}"
+  printf '%s\n' "$@" >"$root/$path"
+  output="$(bash scripts/check-no-terminal-cap.sh --scan-root "$root" 2>&1)" || status=$?
+  if [[ $expected == ok ]]; then
+    [[ $status == 0 && $output == 'check-no-terminal-cap: ok' ]] && return 0
+  elif [[ $status == 1 && $output == "$path:$expected" ]]; then
+    return 0
+  fi
+  printf 'no-terminal-cap.test: %s returned %s with %s\n' "$name" "$status" "$output" >&2
+  exit 1
+}
+handoff_error="disallowed public-claim terminal-cap wording: 'failure_handoff'"
+scan_marker_case exact "$validator" ok "$claim_line" "$packet_line"
+scan_marker_case path skills/implementaudit/scripts/other.sh "1: $handoff_error" "$claim_line"
+scan_marker_case bare "$validator" "3: $handoff_error" "$claim_line" "$packet_line" FAILURE_HANDOFF
+scan_marker_case comment "$validator" "1: $handoff_error" "$packet_line # changed"
+scan_marker_case indent "$validator" "1: $handoff_error" " $claim_line"
+scan_marker_case escalate "$validator" "1: disallowed public-claim terminal-cap wording: 'failure_escalate'" FAILURE_ESCALATE
+scan_marker_case probe "$validator" "1: disallowed public-claim terminal-cap wording: 'failure_probe'" FAILURE_PROBE
+
 # 2. The live repo must pass the gate.
 bash scripts/check-no-terminal-cap.sh
 
