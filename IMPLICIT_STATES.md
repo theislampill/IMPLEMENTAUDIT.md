@@ -5,6 +5,20 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+The direct packet reader owns physical hash boundaries, field identity
+and fence scope. The composed handoff in validate-run-root.sh checks the
+digest and direct decision before crediting markers or Andon fields.
+Horizontal padding includes U+001F. Ambiguous logical boundaries in
+owner prose cannot supply Phase, a trigger or a mechanical declaration.
+Keep legitimate examples in the hash body. A missing Phase blocks Andon
+receiving without adding that obligation to an owner request.
+
+For closure process selection and durable authorization intake, the
+respective shell owners consume all selected records. A broad selector
+or an active grant row has the same consequence at any position.
+An incomplete evaluation blocks the decision. Correct the source and
+revalidate the entire input. Record acceptance grants no live authority.
+
 Use logical line boundaries for supervision, live claims and grants.
 A completed example block is excluded from process selection. Operations
 and unterminated examples remain consequential. The handoff reader refuses
@@ -1543,6 +1557,13 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+The background validator checks normalized intent and status alongside
+the recursive process scan. A scan error, missing expected normalized
+input or incomplete evaluation blocks the record. Reconcile the failed
+observation before relying on the result. This check neither dispatches
+a process nor establishes permission to stop one. Composed Andon handoff
+also requires its own phase, trigger, evidence and current blocker.
+
 Retain the original supervision reference and each allowed presentation
 through anchor and backtick removal. Exact observed identity is literal.
 NFC with case folding is for detecting ambiguous attribution only. Check
@@ -2813,6 +2834,13 @@ object across the existing lease. See receiving_routes_test.py for the
 effectful-recovery, protective-invalidation, peer and separate-authority cases.
 
 ## R0002-VERIFICATION-WINDOW
+
+In validate-run-root.sh, supervision normalization distinguishes a
+legacy intent, a modern intent without status and a captured status.
+An unreadable selected input is a failure. For a captured status,
+inspect all applicable reports before accepting the cadence. An early
+success report remains consequential even after many failure reports.
+Window closure and endpoint verification retain their own checks.
 
 The window_entries readers in check-evidence-anchor.sh and
 validate-run-root.sh collect complete entries over Python splitlines.

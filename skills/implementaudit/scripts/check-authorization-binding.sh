@@ -338,11 +338,16 @@ if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE rea
 # A claimed authorization supplies the full record -> STATE -> invocation
 # chain; partial carriers fail closed.
 if [ -n "$state" ] && [ -z "$auth$inv" ]; then
-  if grep -qiE '^.+ authorized:[[:space:]]*yes[[:space:]]*$' <<<"$state_rows" \
-    || { grep -E '\|[[:space:]]*standing-authorization[[:space:]]*\|' <<<"$state_rows" \
-      | grep -Eq '\|[[:space:]]*active[[:space:]]*\|'; }; then
-    fail "missing grant source for authorized STATE action"
-  fi
+  grant="$(awk '
+    tolower($0) ~ /^.+ authorized:[[:space:]]*yes[[:space:]]*$/ {required=1}
+    /[|][[:space:]]*standing-authorization[[:space:]]*[|]/ && /[|][[:space:]]*active[[:space:]]*[|]/ {required=1}
+    END {print required ? "required" : "absent"}
+  ' <<<"$state_rows")" || fail "cannot evaluate durable STATE"
+  case "$grant" in
+    required) fail "missing grant source for authorized STATE action";;
+    absent) ;;
+    *) fail "incomplete durable STATE observation";;
+  esac
   printf 'check-authorization-binding: ok — durable STATE is default deny\n'
   exit 0
 fi

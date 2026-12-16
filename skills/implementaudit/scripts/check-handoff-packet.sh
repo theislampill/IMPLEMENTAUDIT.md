@@ -89,8 +89,8 @@ packet_boundary_check() {
   LC_ALL=C awk -v fields="${!recognized[*]}" '
     BEGIN {n=split(fields,names," ");for(i=1;i<=n;i++) known[names[i]]=1}
     function unpad(v) {
-      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
-      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      sub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
     {
@@ -100,11 +100,18 @@ packet_boundary_check() {
       for(i=1;i<=count;i++) {
         text=unpad(parts[i])
         if (text~/^(```|~~~)/) exit 1
-        if(i>1 && text~/^(AUDIT|ANDON|FAILURE)_HANDOFF([ \t:]|$)/) exit 1
-        pos=index(text,":")
+        if(i>1 && text~/^((AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_(START|VERIFY|GAPS|WARNING|COMPLETE)|ANDON_(PROBE|ESCALATE)|IMPLEMENTAUDIT_(PHASE_(START|VERIFY|DONE)|PAUSE|RUN_COMPLETE|CONTINUITY_SAVED)|AGENTS_UPDATE_DECISION|CONTINUITY_DECISION)([ \t:]|$)/) exit 1
+        # A receiver field may be a plain key, bullet or two-cell row.
+        sub(/^- /,"",text)
+        if (substr(text,1,1)=="|") {
+          text=substr(text,2)
+          pos=index(text,"|")
+        } else pos=index(text,":")
         if (!pos)continue
-        key=tolower(unpad(substr(text,1,pos-1)))
-        if(i>1 && key~/^(failing criterion|probe and escalation history|handoff trigger|remaining blocker|next owner action)$/) exit 1
+        key=unpad(substr(text,1,pos-1))
+        gsub(/^[ \t`]+|[ \t`]+$/,"",key)
+        key=tolower(key)
+        if(key~/^(phase|failing criterion|probe and escalation history|handoff trigger|remaining blocker|next owner action)$/) exit 1
         if (key in known && (i>1 || key!="owner_acceptance")) exit 1
       }
     }
@@ -129,7 +136,7 @@ offset=0
 # Preserve raw packet bytes, value spelling and physical hash offsets.
 packet_fields() {
   local LC_ALL=C structural
-  local pad=$'([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
+  local pad=$'([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
   local boundary="^${pad}*(\`{3,}|~{3,})(.*)$"
   local ending="^${pad}*$"
   local field="^${pad}*([a-zA-Z_]+)${pad}*:[ ]*(.*)$"
@@ -145,6 +152,11 @@ while IFS= read -r line; do
       fence=""
     fi
     continue
+  fi
+  # Only a plain mechanical declaration has a defined physical owner.
+  if [[ -z $fence && $structural =~ ^${pad}*(-[ ]|[|])${pad}*[\`]*([A-Za-z_]+)[\`]*${pad}*[:\|] ]]; then
+    key=${BASH_REMATCH[4],,}
+    [[ ! ${recognized[$key]-} ]] || fail "malformed packet: ambiguous field presentation $key"
   fi
   [[ $structural =~ $field ]] || continue
   key=${BASH_REMATCH[2],,}

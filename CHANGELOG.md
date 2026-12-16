@@ -17,6 +17,7 @@ schema evidence proved four-component plugin manifest versions are accepted.
 
 ### Governed Execution and Continuity
 
+- Keep handoff examples and owner prose separate from mechanical claims. Check all selected supervision, process and authorization records before accepting the result.
 - Strengthen the existing L1-L5 control loops and preserve the caller's verification duties when work resumes. One isolated tokenizer serves successive fresh counts in the selected Linux discharge operation.
 - Check producer capture before filtering, census denominators, terminal producer status, each replacement review and model substitution evidence. Check closed verification windows at their retained endpoints.
 - Resolve replacement paths relative to their impact record. Treat generated-file references as inspection leads and preserve ordered pin evidence.

@@ -3211,13 +3211,17 @@ fi
 # Preserve operation blocks and unclosed input. Only a complete block
 # explicitly labelled example is illustrative for process selection.
 kill_input="$(live_record 1 < "$file")" || fail "cannot read process selection"
-if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" <<<"$kill_input"; then
-  fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity"
-fi
-if grep -E 'Get-Process([[:space:]]|$)' <<<"$kill_input" |
-   grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then
-  fail "kill authority uses broad Get-Process enumeration without -Id"
-fi
+selection="$(awk '
+  /Name[[:space:]]*=[[:space:]]*[\047"][^\047"]*\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*\/IM|Get-CimInstance[[:space:]]+Win32_Process/ {image=1}
+  /Get-Process([[:space:]]|$)/ && !/Get-Process[[:space:]]+-Id([[:space:]]|$)/ {broad=1}
+  END {print image ? "image" : broad ? "broad" : "complete"}
+' <<<"$kill_input")" || fail "cannot evaluate process selection"
+case "$selection" in
+  image) fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity";;
+  broad) fail "kill authority uses broad Get-Process enumeration without -Id";;
+  complete) ;;
+  *) fail "incomplete process selection";;
+esac
 if [ -n "$impact_set" ]; then
   checker="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/check-respec-impact-set.sh"
   bash "$checker" "$impact_set" >/dev/null \

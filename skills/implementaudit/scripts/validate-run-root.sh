@@ -1731,8 +1731,12 @@ try:
             evidence=contained(needed(current,'Handoff evidence'))
             if not safe_read(evidence)[0].strip():refuse('empty handoff evidence')
             if not re.fullmatch(r'[0-9a-f]{64}',data.get('packet_content_hash','')):refuse('handoff requires exact SHA-256 packet content hash')
-            body=''.join(line for line in packet_raw.decode().splitlines(keepends=True) if not re.match(r'^packet_content_hash:',line,re.I))
-            if hashlib.sha256(body.encode('utf-8')).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
+            # Only physical LF terminates the hash record. Preserve every
+            # other byte, including CRLF, prose and an unterminated final row.
+            body=re.sub(br'(?im)^packet_content_hash:[^\n]*(?:\n|\Z)',b'',packet_raw)
+            if hashlib.sha256(body).hexdigest()!=data['packet_content_hash']:refuse('handoff packet digest mismatch')
+            # Establish physical structure before interpreting receiver obligations.
+            run(['bash',str(owner/'check-handoff-packet.sh'),str(packet),'--repo-root',repo])
             packet_markers=markers(text)
             packet_claims=[claim for line in text.splitlines() if (claim:=protocol_claim(line))]
             non_packet_docs=[state]+[live_text(safe_read(p)[0]) for p in (closure,response) if p]
@@ -1762,7 +1766,6 @@ try:
                            and row['rerun evidence']==current['Handoff evidence'] for row in current_andon_rows(state)):
                     refuse('Andon handoff lacks exact blocked log/evidence')
             else:refuse('handoff basis must be owner-request or andon')
-            run(['bash',str(owner/'check-handoff-packet.sh'),str(packet),'--repo-root',repo])
         if selected.returncode==0:run(reader+['--verify-current'])
         if review_owner is not None:
             try:review_owner_after=safe_read(review_owner)[1] if os.path.lexists(review_owner) else None
@@ -2325,7 +2328,9 @@ check_recurrence_decision() {
   [ -z "$findings" ] || err "$findings"
 }
 
-intent_value() { sed -n "s/^$2:[[:space:]]*//p" "$1" | head -n1; }
+intent_value() {
+  awk -v key="$2:" 'index($0,key)==1 && !seen {seen=1;sub(/^[^:]*:[[:space:]]*/,"");print}' < "$1"
+}
 duration_seconds() {
   [[ "$1" =~ ^([0-9]+)([smhd]?)$ ]] || return
   case "${BASH_REMATCH[2]}" in '') m=1;; s) m=1;; m) m=60;; h) m=3600;; d) m=86400;; esac
@@ -2507,13 +2512,21 @@ PYRETIRED
        [[ " $flags " == *" open "* ]]; then
       err "background/$id verification window remains open at run-root closure"
     fi
-    if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' -- "$intent"; then
+    # Consume the captured intent and reconcile its classification.
+    if grep -E '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' -- "$intent" >/dev/null; then
+      [[ " $flags " == *" modern "* ]] || { err "background/$id inconsistent supervision intent"; continue; }
+    elif [ "$?" -eq 1 ] && [[ " $flags " != *" modern "* ]]; then
       warn "background/$id legacy launch intent; #81 checks skipped"; continue
+    else
+      err "background/$id incomplete supervision intent"; continue
     fi
-    budget="$(intent_value "$intent" poll_budget)"; signal="$(intent_value "$intent" terminal_signal)"
-    expected="$(intent_value "$intent" expected_duration)"; timeout="$(intent_value "$intent" transport_timeout)"
-    mode="$(intent_value "$intent" launch_mode)"; cadence="$(intent_value "$intent" report_cadence)"
-    why="$(intent_value "$intent" report_cadence_justification)"; [ -n "$cadence" ] || cadence=on-failure-and-terminal
+    if ! { budget="$(intent_value "$intent" poll_budget)" && signal="$(intent_value "$intent" terminal_signal)" &&
+           expected="$(intent_value "$intent" expected_duration)" && timeout="$(intent_value "$intent" transport_timeout)" &&
+           mode="$(intent_value "$intent" launch_mode)" && cadence="$(intent_value "$intent" report_cadence)" &&
+           why="$(intent_value "$intent" report_cadence_justification)"; }; then
+      err "background/$id incomplete supervision intent"; continue
+    fi
+    [ -n "$cadence" ] || cadence=on-failure-and-terminal
     [[ "$budget" =~ ^[1-9][0-9]*$ ]] || err "background/$id invalid poll_budget"
     [[ "$signal" =~ ^[^[:space:]]+$ ]] || err "background/$id invalid terminal_signal"
     case "$mode" in inline|detached);; *) err "background/$id invalid launch_mode";; esac
@@ -2522,7 +2535,8 @@ PYRETIRED
     es="$(duration_seconds "$expected" 2>/dev/null || :)"; ts="$(duration_seconds "$timeout" 2>/dev/null || :)"
     [ -n "$es" ] || err "background/$id invalid expected_duration"; [ -n "$ts" ] || err "background/$id invalid transport_timeout"
     if [ -n "$es" ] && [ -n "$ts" ] && [ "$mode" = inline ] && [ "$es" -ge "$ts" ]; then err "background/$id inline launch meets/exceeds ceiling"; fi
-    [ -f "$status" ] || continue
+    [[ " $flags " == *" status "* ]] || continue
+    [ -f "$status" ] || { err "background/$id missing normalized status"; continue; }
     if [ "$nonterminal_yield" = yes ]; then
       yield_track_dependency --background-scan "$source_chain" "$chain" \
         || { err "yield read-set background scan capture failed"; continue; }
@@ -2531,19 +2545,30 @@ PYRETIRED
     if [[ "$budget" =~ ^[1-9][0-9]*$ ]] && [ "$polls" -gt "$budget" ]; then
       overruns+=("${source_chain##*/}" "$budget")
     fi
-    if [ "$cadence" = on-failure-and-terminal ] && grep -E '^report: item=.*outcome=' -- "$status" | grep -Evq 'outcome=failure([ |]|$)'; then err "background/$id default cadence narrated success"
-    elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' -- "$status"; then err "background/$id terminal-only narrated item"; fi
+    local reports
+    # Consume every normalized report. Require a terminal result even
+    # when no report applies, independently of the evaluator exit.
+    if ! reports="$(awk '
+      /^report: item=/ {item=1; if (/outcome=/ && !/outcome=failure([ |]|$)/) narrated=1}
+      END {print narrated ? "success" : item ? "item" : "none"}
+    ' < "$status")" || [[ ! $reports =~ ^(success|item|none)$ ]]; then
+      err "background/$id incomplete report observation"
+    elif [ "$cadence" = on-failure-and-terminal ] && [ "$reports" = success ]; then err "background/$id default cadence narrated success"
+    elif [ "$cadence" = terminal-only ] && [ "$reports" != none ]; then err "background/$id terminal-only narrated item"; fi
     awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' < "$status" || err "background/$id wait lacks checkpoint"
-    grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" -- "$chain" 2>/dev/null && err "background/$id broad kill authority"
-    if ! LC_ALL=C awk '
+    if grep -R -E "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" -- "$chain" >/dev/null; then
+      err "background/$id broad kill authority"
+    elif [ "$?" -ne 1 ]; then err "background/$id incomplete process scan"; fi
+    local selection
+    if ! selection="$(
+      { grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" || [ "$?" -eq 1 ]; } |
+      LC_ALL=C awk '
       /Get-Process([[:space:]]|$)/ && !/Get-Process[[:space:]]+-Id([[:space:]]|$)/ {broad=1}
-      END {if(broad)exit 1}
-    ' < "$intent" || { [ -f "$status" ] && ! LC_ALL=C awk '
-      /Get-Process([[:space:]]|$)/ && !/Get-Process[[:space:]]+-Id([[:space:]]|$)/ {broad=1}
-      END {if(broad)exit 1}
-    ' < "$status"; } || grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" 2>/dev/null | grep -Ev 'Get-Process[[:space:]]+-Id([[:space:]]|$)' >/dev/null; then
-      err "background/$id broad Get-Process"
-    fi
+      END {print broad ? "broad" : "complete"}
+    ' "$intent" "$status" -)"; then
+      err "background/$id incomplete Get-Process evaluation"
+    elif [ "$selection" = broad ]; then err "background/$id broad Get-Process"
+    elif [ "$selection" != complete ]; then err "background/$id incomplete Get-Process result"; fi
     while IFS= read -r line; do
       pid="$(sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' <<<"$line")"; boot="$(sed -n 's/.*host_boot_id=\([^ |]*\).*/\1/p' <<<"$line")"; created="$(sed -n 's/.*process_creation_time=\([^ |]*\).*/\1/p' <<<"$line")"
       if [ -z "$pid" ] || [ -z "$boot" ] || [ -z "$created" ] || [ ! -f "$chain/process-started.json" ]; then err "background/$id kill lacks process-started.json identity"; continue; fi
@@ -2962,6 +2987,8 @@ def supervision(folder,destination,tracked):
     publish("launch-intent.md",live)
     if current is not None:publish("chain-status.txt",current)
     flags=set()
+    if modern:flags.add("modern")
+    if current is not None:flags.add("status")
     for item in windows:
         flags.add(item["state"])
         if item["state"]=="closed" and not re.fullmatch("[a-f0-9]{40}",item.get("closed_at","")):
