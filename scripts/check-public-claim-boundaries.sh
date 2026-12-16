@@ -21,6 +21,7 @@ fi
 
 "${py_cmd[@]}" <<'PY'
 import hashlib
+import os
 import re
 import sys
 from pathlib import Path
@@ -310,6 +311,8 @@ def check_proof_wording(path, text):
     posix = path.as_posix()
     if any(posix.startswith(prefix) for prefix in proof_exempt_prefixes):
         return
+    if not proof_verdict_re.search(text):
+        return
     for line_no, line in enumerate(text.splitlines(), start=1):
         if not proof_verdict_re.search(line):
             continue
@@ -371,7 +374,20 @@ for path in current_reader_paths:
             if phrase in line:
                 failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 
-for path in Path(".").rglob("*"):
+def scan_paths():
+    for root, dirs, files in os.walk(".", followlinks=False):
+        parent = Path(root)
+        dirs[:] = sorted(
+            child for child in dirs
+            if child not in blocked_dirs
+            and not (parent == Path("docs") and child == "audits")
+            and not is_frozen_research_source(parent / child / "_")
+        )
+        for name in sorted(files):
+            yield parent / name
+
+
+for path in scan_paths():
     if not path.is_file():
         continue
     if path.as_posix() == "scripts/check-public-claim-boundaries.sh":
@@ -391,13 +407,19 @@ for path in Path(".").rglob("*"):
     lowered = text.lower()
     # Reuse each exact residual line across claim classes. Large normalized
     # research files do not need the same example matching repeated per rule.
-    claim_lines = [
-        mask_scientific_examples(mask_explicit_denials(line))
-        for line in lowered.splitlines()
-    ]
+    is_portal = len(path.parts) >= 3 and path.parts[0] == "docs" and path.parts[1] == "portal"
+    need_portal = is_portal and any(p in lowered for p, _ in portal_public_phrases)
+    need_active = any(p in lowered for p, _, _ in active_claims)
+    if need_portal or need_active:
+        claim_lines = [
+            mask_scientific_examples(mask_explicit_denials(line))
+            for line in lowered.splitlines()
+        ]
 
-    if len(path.parts) >= 3 and path.parts[0] == "docs" and path.parts[1] == "portal":
+    if need_portal:
         for phrase, reason in portal_public_phrases:
+            if phrase not in lowered:
+                continue
             for line_no, line in enumerate(claim_lines, start=1):
                 # A historical criterion can be defeated without comparing
                 # products. Preserve the source wording and inspect every other
@@ -438,17 +460,20 @@ for path in Path(".").rglob("*"):
             if phrase in line:
                 failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 
-    exempt = received_license_exact and path == received_license_path
-    license_lines = claim_lines
-    if license_checks and received_license_exact and path == received_rights_path:
-        license_lines = [mask_received_license_sentence(line) for line in claim_lines]
-    for phrase, reason, license_rule in active_claims:
-        if license_rule and exempt:
-            continue
-        lines = license_lines if license_rule else claim_lines
-        for line_no, claim_line in enumerate(lines, start=1):
-            if phrase in claim_line and not any(context in claim_line for context in negative_context):
-                failures.append(f"{path}:{line_no}: {reason}: {phrase}")
+    if need_active:
+        exempt = received_license_exact and path == received_license_path
+        license_lines = claim_lines
+        if license_checks and received_license_exact and path == received_rights_path:
+            license_lines = [mask_received_license_sentence(line) for line in claim_lines]
+        for phrase, reason, license_rule in active_claims:
+            if phrase not in lowered:
+                continue
+            if license_rule and exempt:
+                continue
+            lines = license_lines if license_rule else claim_lines
+            for line_no, claim_line in enumerate(lines, start=1):
+                if phrase in claim_line and not any(context in claim_line for context in negative_context):
+                    failures.append(f"{path}:{line_no}: {reason}: {phrase}")
 
     check_proof_wording(path, text)
 

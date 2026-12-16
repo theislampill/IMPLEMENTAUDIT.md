@@ -490,16 +490,38 @@ done
 # Claims and blockers are live records. Operation transcripts, commit
 # blocks and raw pending-evidence checks retain their own input grammar.
 live_record() {
-  awk '
-  {
-    sub(/\r$/,"")
-    s=$0
-    gsub(/^[[:space:]]+|[[:space:]]+$/,"",s)
-    if (f!="") {
-      if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
-    } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
-    else print
-  }'
+  LC_ALL=C awk -v kill="${1:-0}" '
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      return v
+    }
+    function emit(raw, s) {
+      s=unpad(raw)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
+          if (kill && !example) print raw
+          f="";pending=""
+        } else if (kill && example) pending=pending raw "\n"
+        else if (kill) print raw
+        return
+      }
+      if (match(s,/^(````*|~~~~*)/)) {
+        f=substr(s,1,RLENGTH)
+        example=tolower(unpad(substr(s,RLENGTH+1)))=="example"
+        if (!kill) return
+        if (example) {pending=raw "\n";return}
+      }
+      print raw
+    }
+    {
+      sub(/\r$/,"")
+      n=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(!n)emit("")
+      for(i=1;i<=n;i++)emit(parts[i])
+    }
+    END {printf "%s",pending}
+  '
 }
 live="$(live_record < "$file")" || fail "cannot read closure records"
 
@@ -3188,26 +3210,7 @@ PY
 fi
 # Preserve operation blocks and unclosed input. Only a complete block
 # explicitly labelled example is illustrative for process selection.
-kill_input="$(awk '
-  {
-    s=$0; gsub(/^[[:space:]]+|[[:space:]]+$/, "", s)
-    if (f!="") {
-      if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
-        if (!example) print
-        f=""; pending=""
-      } else if (example) pending=pending $0 "\n"
-      else print
-      next
-    }
-    if (match(s,/^(````*|~~~~*)/)) {
-      f=substr(s,1,RLENGTH)
-      example=tolower(substr(s,RLENGTH+1))~/^[ \t]*example$/
-      if (example) {pending=$0 "\n";next}
-    }
-    print
-  }
-  END {printf "%s",pending}
-' < "$file")" || fail "cannot read process selection"
+kill_input="$(live_record 1 < "$file")" || fail "cannot read process selection"
 if grep -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" <<<"$kill_input"; then
   fail "kill authority uses executable name, image, pattern, or broad host-process enumeration instead of process-started.json identity"
 fi

@@ -299,16 +299,38 @@ done
 [ -z "$state" ] || [ -f "$state" ] || fail "STATE file not found: $state"
 
 live_record() {
-  awk '
+  LC_ALL=C awk '
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      return v
+    }
+    function emit(raw, s) {
+      s=unpad(raw)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
+          if (kill && !example) print raw
+          f="";pending=""
+        } else if (kill && example) pending=pending raw "\n"
+        else if (kill) print raw
+        return
+      }
+      if (match(s,/^(````*|~~~~*)/)) {
+        f=substr(s,1,RLENGTH)
+        example=tolower(unpad(substr(s,RLENGTH+1)))=="example"
+        if (!kill) return
+        if (example) {pending=raw "\n";return}
+      }
+      print raw
+    }
     {
       sub(/\r$/,"")
-      s=$0
-      gsub(/^[[:space:]]+|[[:space:]]+$/,"",s)
-      if (f!="") {
-        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
-      } else if(match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
-      else print
-    }' < "$1"
+      n=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(!n)emit("")
+      for(i=1;i<=n;i++)emit(parts[i])
+    }
+    END {printf "%s",pending}
+  ' < "$1"
 }
 if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE read failed"; fi
 

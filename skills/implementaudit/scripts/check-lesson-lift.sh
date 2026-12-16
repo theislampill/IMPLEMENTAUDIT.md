@@ -87,7 +87,8 @@ live_record() {
   ' < "$1"
 }
 # END generated live-record filter
-content="$(live_record "$file" lesson)" || fail "lesson input read failed"
+# Remove a file signature only before the first physical line is screened.
+content="$(LC_ALL=C awk 'NR==1 {sub(/^\357\273\277/,"")} {print}' < "$file" | live_record /dev/stdin lesson)" || fail "lesson input read failed"
 # Determine field ownership once. A field after a wrapped semicolon
 # belongs to this record only if it uses the same recognized vocabulary.
 # Keep recorded values and target names literal. A separate structural
@@ -112,6 +113,10 @@ policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
     gsub(/[ \t]+/," ",text)
     sub(/\.$/,"",text)
     return text=="no-lift" ? "no lift" : text
+  }
+  function profile(mechanical) {
+    if(portable=="yes" && fragment) {print "FRAGMENT";exit}
+    if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
   }
   function external(text) {
     return text~/^(checker|deterministic[ -]test|checker or deterministic test|checker-or-deterministic-test)$/
@@ -166,11 +171,11 @@ policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
   }
   END {
     if(invalid_space) reject("non-ASCII horizontal whitespace in Lesson-lift record")
-    if(!n && portable=="yes" && fragment) {print "FRAGMENT";exit}
     if(n>1) reject("found " n " Lesson-lift records — one qualifying lesson produces exactly ONE canonical record")
     if(!n) {
       if(tolower(scan)~/qualifying trigger:|recurrence|governing[ -]rule|repeated (manual )?workaround|high consequence|cross-project reuse|owner request/)
         reject("qualifying lesson closed without a Lesson-lift routing record")
+      profile(0)
       exit
     }
     bad="checker destination claims ACTIVE without a recorded red exercise (violating check must exit nonzero)"
@@ -203,13 +208,15 @@ policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
     mechanical=external(destination)
     if((decision=="no-lift")!=(destination=="no lift"))
       reject("inconsistent lesson decision and destination")
-    if(portable=="yes" && fragment) {print "FRAGMENT";exit}
-    if(portable=="yes" && mechanical) {print "EXTERNAL";exit}
+    if(seen["target"] && (value["target"]~/^([\/\\]|[a-zA-Z]:)/ ||
+       value["target"]~/(^|[\/\\])\.\.([\/\\]|$)/))
+      reject("lesson target must be repository-relative without parent traversal")
     if(!mechanical) {
       if(destination!~/^(no lift|current run only|project docs|project agents\.md\/claude\.md|project agents\.md|project claude\.md|template|reusable skill or command|implementaudit product issue|owner-authorized cross-project continuity)$/)
         reject("missing or unknown lesson destination")
       if(seen["target"] || seen["red exercise"] || tolower(value["mechanically active"])=="yes" || tolower(value["enforcement state"])=="active")
         reject("inconsistent lesson decision and destination")
+      profile(0)
       exit
     }
     # Only this owner interprets selected fields. The portable consumer
@@ -224,6 +231,7 @@ policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
       reject("unverified mechanical destination")
     if(state=="adopted_unenforced" && active_claim=="no") {
       if(citation!="no") reject("ADOPTED_UNENFORCED requires explicit uncited disposition")
+      profile(1)
       exit
     }
     if(active_claim!="yes" || state!="active")
@@ -241,6 +249,7 @@ policy="$(awk -v horizontal="$horizontal" -v portable="$portable" '
       command=trim(substr(exercise,1,RSTART-1))
       if(sub(/[ \t]+--expected-exit=[0-9]+$/,"",command) && result!~/^ exit=/) reject(bad)
       if(!invocation(tolower(command))) reject(bad)
+      profile(1)
       print "TARGET " value["target"]
     }
   }

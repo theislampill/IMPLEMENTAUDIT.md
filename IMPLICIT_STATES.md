@@ -5,6 +5,16 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Use logical line boundaries for supervision, live claims and grants.
+A completed example block is excluded from process selection. Operations
+and unterminated examples remain consequential. The handoff reader refuses
+extra separators that can conceal packet structure. It verifies the original
+body including illustrations and preserves the opaque-token limitations.
+See check-handoff-packet.sh, check-closure-surface.sh and
+check-authorization-binding.sh. Selected lesson contradictions and unsafe
+target paths refuse before external routing. The first physical line can
+carry a UTF-8 signature. Later literal bytes remain significant.
+
 Read selected status, host notes, claims, siblings, closure and
 authorization inputs by redirection. The tracked budget comparison
 receives its Git blob through an explicit pipeline. Reject placeholder
@@ -1533,6 +1543,15 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
+Retain the original supervision reference and each allowed presentation
+through anchor and backtick removal. Exact observed identity is literal.
+NFC with case folding is for detecting ambiguous attribution only. Check
+contiguous backslash identities and foreign components before assigning
+an overrun or accepting historical bare evidence. A collision with another
+possible owner withholds credit. See validate-run-root.sh reference_chain
+and tests/run-root-validation.test.sh. This is not a filesystem identity
+proof. Preserve the first selected supervision field when duplicates occur.
+
 Check the remaining path and anchor grammar before attributing a chain.
 Only an unambiguous unformatted log or unrelated evidence path is eligible
 for the historical bare exception. Preserve observed IDs before interpreting
@@ -2795,6 +2814,18 @@ effectful-recovery, protective-invalidation, peer and separate-authority cases.
 
 ## R0002-VERIFICATION-WINDOW
 
+The window_entries readers in check-evidence-anchor.sh and
+validate-run-root.sh collect complete entries over Python splitlines.
+Absent, malformed, prepared, open and closed are distinct. Structural
+closure checks markers and endpoints after collection. The current reader
+also verifies custody, receipts, HEAD and planned intersections. Compare
+supplied, lexical and physical background membership before scoring.
+A leading dot remains reserved under case-folded background membership.
+Retirement never proves verification. Transitions refuse parent traversal
+and may rewrite updated non-CRLF endings as LF. Ordinary full-root
+enumeration does not guarantee rejection of every directory alias.
+See tests/verification-window-contract.test.sh and the mutation interlock.
+
 The governed producer opens a prepared entry and records the declared
 population. After completion and chain.done it closes with a separate receipt.
 Closure records an endpoint even if it differs from opening. The window check
@@ -3237,3 +3268,12 @@ The portable scanner owns the acquisition profile. Inspection of a frozen
 snapshot checks bounds and the file set again but cannot confer freshness
 or authority. Preserve degraded, excluded and unreadable observations. See
 scripts/operational-evidence.py and fixtures/operational-evidence/portable-regressions.py.
+
+## NEON-CADENCE-041
+
+The private review coordinator records substantive adverse rounds via
+stage1 only. At an armed checkpoint, independent receiving must finish
+before another standing round. The state reader alone cannot prevent a
+direct count append. Reconcile the hash chain and hold on any bypass.
+The coordinator owner retains a negative-control correction for v0.4.2.
+This coordination record supplies no product or native authority.

@@ -2344,31 +2344,92 @@ ok=any(isinstance(r,dict) and keys<=r.keys() and r["lane_id"]==l and isinstance(
 raise SystemExit(not ok)
 PY
 }
-intent_has_open_window() {
-  awk '
-    /^[^[:space:]]/ { in_window = ($0 ~ /^verification_window:/); next }
-    in_window && /^[[:space:]]*state:[[:space:]]*open[[:space:]]*$/ { found = 1 }
-    END { exit !found }
-  ' < "$1"
+window_source() {
+  cat <<'PYWINDOW'
+import os,re,stat
+from pathlib import Path
+
+def window_entries(lines):
+    """Only syntax and physical positions. Each caller owns its evidence checks."""
+    result=[]
+    inside=False
+    keys={"opened_at","closed_at","chain","state","opening_identity_receipt",
+          "opening_identity_sha256","closing_identity_receipt","closing_identity_sha256"}
+    for index,raw in enumerate(lines):
+        text=(raw.splitlines() or [""])[0]
+        view=text.lstrip("\ufeff")
+        if re.match(r"""(?i)^\s*['"`]?verification[_ -]?window['"`]?\s*:""",view):
+            if text!="verification_window:" or inside or result:
+                raise ValueError("malformed or repeated verification_window header")
+            inside=True
+            continue
+        if re.match(r"^\s*-\s*surfaces\s*:",view):
+            m=re.fullmatch(r"(\s+)-\s+surfaces:\s*\[(.*)\]\s*",text)
+            if not inside or not m:raise ValueError("malformed verification_window entry")
+            surfaces=[item.strip().strip("'\"\x60") for item in m[2].split(",")]
+            if any(not s.strip() for s in surfaces):
+                raise ValueError("empty verification_window surface")
+            result.append(dict(surfaces=surfaces,lines={},indent=m[1]+"  "))
+            continue
+        if not view.strip():continue
+        if inside and not view[0].isspace():
+            if not result:raise ValueError("empty verification_window block")
+            inside=False
+        if not inside:
+            if re.match(r"^\s+(opened_at|closed_at|(?:opening|closing)_identity_(?:receipt|sha256))\s*:",view):
+                raise ValueError("orphan verification_window field")
+            continue
+        field=re.fullmatch(r"\s+([a-z0-9_]+):\s*(.*?)\s*",text)
+        if not field or field[1] not in keys or not result:
+            raise ValueError("malformed verification_window field or entry")
+        key,value=field.groups()
+        entry=result[-1]
+        if key in entry["lines"]:
+            raise ValueError(f"verification_window entry contains duplicate key: {key}")
+        if value[:1] and value[0] in "'\"\x60":
+            if len(value)<2 or value[-1]!=value[0]:raise ValueError("unpaired verification_window quote")
+            value=value[1:-1]
+        entry[key]=value
+        entry["lines"][key]=index
+    if inside and not result:raise ValueError("empty verification_window block")
+    for number,entry in enumerate(result,1):
+        if entry.get("state") not in ("prepared","open","closed"):
+            raise ValueError(f"verification_window entry {number} is incomplete or invalid")
+    return result
+
+def linked(path):
+    info=path.lstat()
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info,"st_file_attributes",0)&0x400)
+
+def window_regular(path):
+    try:
+        info=path.lstat()
+        return stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not linked(path)
+    except OSError:return False
+
+def retired(folder,source):
+    if linked(source) or linked(source.parent) or not all(
+        window_regular(source/name) for name in ("launch-intent.md","chain-status.txt","chain.done")):
+        return False
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if linked(folder) or linked(folder.parent) or not all(map(window_regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    for line in status.read_text(encoding="utf-8").splitlines():
+        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
+        if token:
+            if terminal:return False
+            if token[1]!="running":terminal=token[1]
+        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
+        if code:exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    windows=window_entries(intent.read_bytes().decode("utf-8").splitlines(keepends=True))
+    return all(w["state"]=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+PYWINDOW
 }
-intent_has_closed_window() {
-  grep -Eq '^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$' -- "$1"
-}
-intent_has_invalid_closed_anchor() {
-  awk '
-    /^[^[:space:]]/ { in_window = ($0 ~ /^verification_window:/); next }
-    in_window && /^[[:space:]]*-[[:space:]]*surfaces:/ { closed_at = ""; next }
-    in_window && /^[[:space:]]*closed_at:/ {
-      closed_at = $0
-      sub(/^[[:space:]]*closed_at:[[:space:]]*/, "", closed_at)
-      next
-    }
-    in_window && /^[[:space:]]*state:[[:space:]]*closed[[:space:]]*$/ {
-      if (length(closed_at) != 40 || closed_at !~ /^[0-9a-f]+$/) bad = 1
-    }
-    END { exit !bad }
-  ' < "$1"
-}
+
 check_background_chains() {
   local root="$1" state="$2" chain source_chain id intent status budget signal expected timeout mode cadence why es ts polls line pid boot created rc
   [ -d "$root/background" ] || return
@@ -2405,66 +2466,45 @@ check_background_chains() {
           yield_track_dependency --background-status "$source_chain/chain-status.txt" "$status" ||
           { err "yield read-set hidden chain capture failed"; continue; }
       fi
-      "${python_cmd[@]}" - "$chain" <<'PYRETIRED' || err "background/$id live dot-prefixed background chain"
-import re,sys
-from pathlib import Path
-def retired(folder):
-    def regular(path):
-        return not path.is_symlink() and path.is_file() and path.stat().st_nlink==1
-    status=folder/'chain-status.txt'
-    intent=folder/'launch-intent.md'
-    if folder.is_symlink() or not all(map(regular,(intent,status,folder/'chain.done'))):return False
-    terminal=None
-    exits=[]
-    for line in status.read_text(encoding="utf-8").splitlines():
-        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
-        if token:
-            if terminal:return False
-            if token[1]!="running":terminal=token[1]
-        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
-        if code:exits.append(code[1])
-    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
-    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
-    # Use the window reader's physical boundaries. Each entry must carry
-    # its own closed state and endpoint. No receipt or verdict is inferred.
-    windows=[]
-    inside=False
-    for line in intent.read_text(encoding="utf-8").splitlines():
-        if line.strip().startswith("verification_window:"):
-            if line!="verification_window:" or inside or windows:return False
-            inside=True
-            continue
-        if inside and line and not line[0].isspace():
-            if not windows:return False
-            inside=False
-        if not inside:continue
-        if re.match(r"^\s*-\s*surfaces:",line):
-            windows.append({})
-        elif line.lstrip().startswith("-"):return False
-        field=re.match(r"^\s*(state|closed_at):\s*(.*?)\s*$",line)
-        if field:
-            if not windows or field[1] in windows[-1]:return False
-            windows[-1][field[1]]=field[2].strip("'\x60\"")
-    return (not inside or bool(windows)) and all(
-        w.get("state")=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
-
-raise SystemExit(0 if retired(Path(sys.argv[1])) else 1)
+      if ! retirement="$({ window_source; cat <<'PYRETIRED'
+import sys
+try:
+    if retired(Path(sys.argv[1]),Path(sys.argv[2])):print("retired")
+except (OSError,ValueError) as exc:
+    print(str(exc),file=sys.stderr)
 PYRETIRED
+      } | "${python_cmd[@]}" - "$chain" "$source_chain")" || [ "$retirement" != retired ]; then
+        err "background/$id live dot-prefixed background chain"
+      fi
       continue
     fi
-    if intent_has_closed_window "$intent"; then
+    local normalized flags
+    normalized="$(mktemp -d "$validation_snapshots/supervision.XXXXXXXX")" ||
+      { err "background/$id supervision normalization allocation failed"; continue; }
+    if [ "$nonterminal_yield" = yes ]; then
+      yield_track_dependency --ordinary "$source_chain" "$normalized" ||
+        { err "yield read-set background supervision normalization failed"; continue; }
+    else
+      yield_read_identity --ordinary-direct "$source_chain" "$normalized" >/dev/null ||
+        { err "background/$id supervision normalization failed"; continue; }
+    fi
+    intent="$normalized/launch-intent.md"; status="$normalized/chain-status.txt"
+    if ! IFS= read -r flags < "$normalized/result" || [[ "$flags " != "complete "* ]] || [ ! -f "$intent" ]; then
+      err "background/$id incomplete supervision normalization"; continue
+    fi
+    if [[ " $flags " == *" closed "* ]]; then
       if [ "$nonterminal_yield" = yes ]; then
         yield_track_dependency --background-presence "$source_chain/chain.done" "$chain/chain.done" \
           || { err "yield read-set background completion capture failed"; continue; }
       fi
       [ -f "$chain/chain.done" ] \
         || err "background/$id closed verification window lacks chain.done"
-      if intent_has_invalid_closed_anchor "$intent"; then
+      if [[ " $flags " == *" invalid "* ]]; then
         err "background/$id closed verification window lacks a full-SHA closed_at"
       fi
     fi
     if [ "$root_done" = yes ] &&
-       intent_has_open_window "$intent"; then
+       [[ " $flags " == *" open "* ]]; then
       err "background/$id verification window remains open at run-root closure"
     fi
     if ! grep -Eq '^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):' -- "$intent"; then
@@ -2482,10 +2522,6 @@ PYRETIRED
     es="$(duration_seconds "$expected" 2>/dev/null || :)"; ts="$(duration_seconds "$timeout" 2>/dev/null || :)"
     [ -n "$es" ] || err "background/$id invalid expected_duration"; [ -n "$ts" ] || err "background/$id invalid transport_timeout"
     if [ -n "$es" ] && [ -n "$ts" ] && [ "$mode" = inline ] && [ "$es" -ge "$ts" ]; then err "background/$id inline launch meets/exceeds ceiling"; fi
-    if [ "$nonterminal_yield" = yes ]; then
-      yield_track_dependency --background-status "$source_chain/chain-status.txt" "$status" \
-        || { err "yield read-set background status capture failed"; continue; }
-    fi
     [ -f "$status" ] || continue
     if [ "$nonterminal_yield" = yes ]; then
       yield_track_dependency --background-scan "$source_chain" "$chain" \
@@ -2499,7 +2535,15 @@ PYRETIRED
     elif [ "$cadence" = terminal-only ] && grep -q '^report: item=' -- "$status"; then err "background/$id terminal-only narrated item"; fi
     awk '/^checkpoint:/{c=NR}/^wait: blocking/{if(!c||c>=NR)b=1}END{exit b}' < "$status" || err "background/$id wait lacks checkpoint"
     grep -R -E -q "Name[[:space:]]*=[[:space:]]*['\"][^'\"]*\\.exe|pkill[[:space:]]+-f|taskkill([.]exe)?[[:space:]].*/IM|Get-CimInstance[[:space:]]+Win32_Process" -- "$chain" 2>/dev/null && err "background/$id broad kill authority"
-    if grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" 2>/dev/null | grep -Evq 'Get-Process[[:space:]]+-Id([[:space:]]|$)'; then err "background/$id broad Get-Process"; fi
+    if ! LC_ALL=C awk '
+      /Get-Process([[:space:]]|$)/ && !/Get-Process[[:space:]]+-Id([[:space:]]|$)/ {broad=1}
+      END {if(broad)exit 1}
+    ' < "$intent" || { [ -f "$status" ] && ! LC_ALL=C awk '
+      /Get-Process([[:space:]]|$)/ && !/Get-Process[[:space:]]+-Id([[:space:]]|$)/ {broad=1}
+      END {if(broad)exit 1}
+    ' < "$status"; } || grep -R "${content_only[@]}" -E 'Get-Process([[:space:]]|$)' -- "$chain" 2>/dev/null | grep -Ev 'Get-Process[[:space:]]+-Id([[:space:]]|$)' >/dev/null; then
+      err "background/$id broad Get-Process"
+    fi
     while IFS= read -r line; do
       pid="$(sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' <<<"$line")"; boot="$(sed -n 's/.*host_boot_id=\([^ |]*\).*/\1/p' <<<"$line")"; created="$(sed -n 's/.*process_creation_time=\([^ |]*\).*/\1/p' <<<"$line")"
       if [ -z "$pid" ] || [ -z "$boot" ] || [ -z "$created" ] || [ ! -f "$chain/process-started.json" ]; then err "background/$id kill lacks process-started.json identity"; continue; fi
@@ -2517,25 +2561,59 @@ known=set(sys.argv[3:population_end])
 args=iter(sys.argv[population_end:])
 chains=list(zip(args,args))
 entries={}
+import unicodedata
+def folded_parts(value):
+    return [unicodedata.normalize("NFC",p).casefold()
+            for p in value.replace("\\","/").split("/") if p not in ("",".")]
+
+def presentations(value):
+    for spelling in (value,value.replace("\x60","")):
+        yield spelling
+        yield re.sub(r"\s+@", "@", spelling)
+
+def contains(parts,other):
+    return bool(other) and any(parts[i:i+len(other)]==other for i in range(len(parts)-len(other)+1))
+
+def collides(forms,bound=None):
+    for spelling in forms:
+        if "\\" not in spelling:continue
+        folded=folded_parts(spelling)
+        for observed in known:
+            if "\\" not in observed or observed==bound:continue
+            if bound and contains(bound.split("\\"),observed.split("\\")):continue
+            for candidate in presentations(observed):
+                if contains(folded,folded_parts(candidate)):return True
+    return False
+
 def reference_chain(value,scope=False):
-    # Return an actual identity, None for historical bare evidence,
-    # or the empty string for invalid or ambiguous attribution.
-    if value in known:return value
-    if not value:return ""
-    anchored=False
-    wrapped=False
+    # Preserve original spellings until both exact ownership and ambiguity
+    # have been decided. Folded components never grant identity.
+    forms=set()
+    def bind(name):
+        # Untransformed exact POSIX components outrank folded twins.
+        # A shorter binding must not discard a distinct normalized literal.
+        if not anchored and not wrapped and exact==name:return name
+        if anchored or wrapped:
+            aliases={unicodedata.normalize("NFC",p).casefold()
+                     for k in known if k!=name and "\\" not in k for p in presentations(k)}
+            for form in forms:
+                parts=folded_parts(form)
+                if parts[:1]==["background"]:parts=parts[1:]
+                if len(parts)==1 and parts[0] in aliases:return ""
+        return "" if collides(forms,name) else name
+    literal=[p for p in value.split("/") if p not in ("",".")]
+    if literal[:1]==["background"]:literal=literal[1:]
+    exact=literal[0] if len(literal)==1 else None
+    anchored=wrapped=False
     while value:
-        if value in known:return value
-        if not value.startswith(("/", "\\")) and not re.match("[A-Za-z]:",value):
-            # A backslash can be literal in a POSIX directory name.
-            # Remove only relative path presentation before checking the
-            # complete observed ID. Interpret separators in artifact paths
-            # and an optional evidence anchor only after that lookup.
+        forms.update(presentations(value))
+        if value in known:return bind(value)
+        if not value.startswith(("/","\\")) and not re.match("[A-Za-z]:",value):
             for path in (value,value.replace("\\","/")):
                 relative=[p for p in path.split("/") if p not in ("",".")]
                 if relative[:1]==["background"]:relative=relative[1:]
-                if len(relative)==1 and relative[0] in known:return relative[0]
-        anchor=re.fullmatch(r"(.+?)\s*@[a-fA-F0-9]{40}", value)
+                if len(relative)==1 and relative[0] in known:return bind(relative[0])
+        anchor=re.fullmatch(r"(.+?)\s*@[a-fA-F0-9]{40}",value)
         if anchor and not scope and not anchored:
             anchored=True
             value=anchor[1].strip()
@@ -2543,12 +2621,7 @@ def reference_chain(value,scope=False):
             wrapped=True
             value=value[1:-1].strip()
         else:break
-    if value in known:return value
-    # Complete lexical validation precedes every attribution return.
-    # Foreign references embedded in prose or presentation are not bare.
     if not value or "\x60" in value or value.startswith(("/","\\")) or re.match("[A-Za-z]:",value):return ""
-    # Resolve the observed POSIX component before interpreting backslashes
-    # as separators. Descendants still undergo the full suffix checks below.
     parts=[p for p in value.split("/") if p not in ("",".")]
     first=int(bool(parts) and parts[0]=="background")
     if first<len(parts) and parts[first] in known:
@@ -2556,14 +2629,6 @@ def reference_chain(value,scope=False):
         parts=parts[:first+1]+[p for p in tail.split("/") if p not in ("",".")]
     else:
         parts=[p for p in value.replace("\\","/").split("/") if p not in ("",".")]
-        # A backslash read as a separator cannot choose between observed IDs
-        # or turn a foreign literal backslash ID into historical bare evidence.
-        if "\\" in value and parts and ".." not in parts:
-            folded=[p.casefold() for p in parts[int(parts[0]=="background"):]]
-            for k in known:
-                if "\\" not in k:continue
-                kp=[p.casefold() for p in k.replace("\\","/").split("/") if p not in ("",".")]
-                if kp and any(folded[i:i+len(kp)]==kp for i in range(len(folded)-len(kp)+1)):return ""
     if not parts or ".." in parts:return ""
     index=int(parts[0]=="background")
     if index==len(parts):return ""
@@ -2572,12 +2637,11 @@ def reference_chain(value,scope=False):
         suffix=parts[index+1:]
         if scope and suffix:return ""
         if any(p.casefold()=="background" or not re.fullmatch(r"[\w.+-]+",p) for p in suffix):return ""
-        return named
-    if index or scope:return ""
-    # Only ordinary unambiguous historical evidence may discharge a
-    # single overrun. Preserve unrelated evidence paths and bare logs.
+        return bind(named)
+    if index or scope or collides(forms):return ""
     if any(not re.fullmatch(r"[\w.+-]+",p) or p.casefold()=="background" for p in parts):return ""
-    if any(p.casefold() in {k.casefold() for k in known} for p in parts):return ""
+    aliases={unicodedata.normalize("NFC",form).casefold() for k in known for form in presentations(k)}
+    if any(p in aliases for spelling in forms for p in folded_parts(spelling)):return ""
     if parts[-1] in ("chain-status.txt","chain.done","launch-intent.md","process-started.json"):return ""
     return None
 for cells in andon_entries(Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()):
@@ -2866,11 +2930,43 @@ esac
 # not controller/host currentness. Legacy records otherwise have no final pair
 # token, so a stable individual late read would miss earlier structural drift.
 yield_read_identity() {
-  { record_reader; live_record_syntax; cat <<'PYIDENTITY'
+  { record_reader; live_record_syntax; window_source; cat <<'PYIDENTITY'
 import json
 state,roadmap,root=map(Path,sys.argv[1:4])
 operation=sys.argv[4:]
 records={}
+def supervision(folder,destination,tracked):
+    # Observe each required input once per pass. The yield owner authenticates
+    # original paths and repeats the observation at its existing drift boundary.
+    def take(path):
+        if tracked:return read(path)
+        if not path.is_file():raise ValueError("nonregular supervision input")
+        with path.open("rb") as source:data=source.read(1_000_001)
+        if len(data)>1_000_000:raise ValueError("oversized supervision input")
+        return data.decode("utf-8")
+    def normalized(text):
+        if "\0" in text:raise ValueError("NUL in supervision input")
+        return "".join(line+"\n" for line in text.removeprefix("\ufeff").splitlines())
+    intent=take(folder/"launch-intent.md")
+    windows=window_entries(intent.splitlines(keepends=True))
+    live=normalized(intent)
+    modern=re.search(r"(?m)^(poll_budget|terminal_signal|expected_duration|transport_timeout|launch_mode|report_cadence):",live)
+    status=folder/"chain-status.txt"
+    current=None
+    if modern:
+        if os.path.lexists(status):current=normalized(take(status))
+        elif tracked:records[str(status.absolute())]=None
+    if destination is None:return
+    def publish(name,data):
+        with (destination/name).open("xb") as output:output.write(data.encode("utf-8"))
+    publish("launch-intent.md",live)
+    if current is not None:publish("chain-status.txt",current)
+    flags=set()
+    for item in windows:
+        flags.add(item["state"])
+        if item["state"]=="closed" and not re.fullmatch("[a-f0-9]{40}",item.get("closed_at","")):
+            flags.add("invalid")
+    publish("result"," ".join(["complete",*sorted(flags)])+"\n")
 class Unsupported(ValueError): pass
 def read(path,textual=True,snapshot=None):
     data,identity=read_member(path,textual,snapshot)
@@ -2982,6 +3078,7 @@ try:
             if snapshot is None:raise ValueError('successor snapshot destination is required')
             successor_review(path,snapshot,capture=kind=='--successor-review')
         elif kind=='--capture':read(path,textual=False,snapshot=snapshot)
+        elif kind in ('--ordinary','--ordinary-direct'):supervision(path,snapshot,kind=='--ordinary')
         elif kind=='--background-status':
             if os.path.lexists(path):read(path,textual=False,snapshot=snapshot)
             else:records[str(path.absolute())]=None
@@ -3372,18 +3469,10 @@ if [ -f "$claim" ]; then
     esac
     [ "$sibling_result" != state ] || { err "yield read-set sibling STATE capture failed"; continue; }
     sibling_track --capture "$sibling_state" "$sibling_snapshot.state"
-    if [ ! -f "$sibling_state" ] || ! awk '
-    {
-      sub(/\r$/, "")
-      s=$0
-      gsub(/^[ \t]+|[ \t]+$/, "", s)
-      if (f!="") {
-        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
-      } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
-      else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
-    }
-    END {if(!found)exit 1}
-  ' < "$sibling_state"; then
+    if [ ! -f "$sibling_state" ] || ! live_record "$sibling_state" | LC_ALL=C awk '
+      { if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1 }
+      END {if(!found)exit 1}
+    '; then
       err "newly claimed root has undispositioned sibling: $(basename "$sibling")"
     fi
   done
@@ -3393,13 +3482,15 @@ fi
 # valid. New rows use the sibling-harness vocabulary exactly once; a requested
 # versus actual mismatch is transport, never an independent/bound executor.
 # #86 receives the same canonical identity rows for cold attestations.
-if [ -f "$state" ] && grep -Eqi '^[[:space:]]*(model-identity|cold-review)[[:space:]]*:' -- "$state"; then
+if [ -f "$state" ]; then
   {
     if ! cold_error="$({ live_record_syntax; cat <<'PY'
 import subprocess
 repository_run,state,root=map(Path,sys.argv[1:])
 root=root.resolve()
 lines=list(live_lines(state.read_text(encoding="utf-8")))
+if not any(re.match(r"(?i)^\s*(model-identity|cold-review)\s*:",line) for line in lines):
+    raise SystemExit(0)
 
 def die(message):
     print(message)

@@ -28,6 +28,92 @@ set -euo pipefail
 
 fail() { printf 'check-evidence-anchor: %s\n' "$*" >&2; exit 1; }
 
+window_source() {
+  cat <<'PYWINDOW'
+import os,re,stat
+from pathlib import Path
+
+def window_entries(lines):
+    """Only syntax and physical positions. Each caller owns its evidence checks."""
+    result=[]
+    inside=False
+    keys={"opened_at","closed_at","chain","state","opening_identity_receipt",
+          "opening_identity_sha256","closing_identity_receipt","closing_identity_sha256"}
+    for index,raw in enumerate(lines):
+        text=(raw.splitlines() or [""])[0]
+        view=text.lstrip("\ufeff")
+        if re.match(r"""(?i)^\s*['"`]?verification[_ -]?window['"`]?\s*:""",view):
+            if text!="verification_window:" or inside or result:
+                raise ValueError("malformed or repeated verification_window header")
+            inside=True
+            continue
+        if re.match(r"^\s*-\s*surfaces\s*:",view):
+            m=re.fullmatch(r"(\s+)-\s+surfaces:\s*\[(.*)\]\s*",text)
+            if not inside or not m:raise ValueError("malformed verification_window entry")
+            surfaces=[item.strip().strip("'\"\x60") for item in m[2].split(",")]
+            if any(not s.strip() for s in surfaces):
+                raise ValueError("empty verification_window surface")
+            result.append(dict(surfaces=surfaces,lines={},indent=m[1]+"  "))
+            continue
+        if not view.strip():continue
+        if inside and not view[0].isspace():
+            if not result:raise ValueError("empty verification_window block")
+            inside=False
+        if not inside:
+            if re.match(r"^\s+(opened_at|closed_at|(?:opening|closing)_identity_(?:receipt|sha256))\s*:",view):
+                raise ValueError("orphan verification_window field")
+            continue
+        field=re.fullmatch(r"\s+([a-z0-9_]+):\s*(.*?)\s*",text)
+        if not field or field[1] not in keys or not result:
+            raise ValueError("malformed verification_window field or entry")
+        key,value=field.groups()
+        entry=result[-1]
+        if key in entry["lines"]:
+            raise ValueError(f"verification_window entry contains duplicate key: {key}")
+        if value[:1] and value[0] in "'\"\x60":
+            if len(value)<2 or value[-1]!=value[0]:raise ValueError("unpaired verification_window quote")
+            value=value[1:-1]
+        entry[key]=value
+        entry["lines"][key]=index
+    if inside and not result:raise ValueError("empty verification_window block")
+    for number,entry in enumerate(result,1):
+        if entry.get("state") not in ("prepared","open","closed"):
+            raise ValueError(f"verification_window entry {number} is incomplete or invalid")
+    return result
+
+def linked(path):
+    info=path.lstat()
+    return stat.S_ISLNK(info.st_mode) or bool(getattr(info,"st_file_attributes",0)&0x400)
+
+def window_regular(path):
+    try:
+        info=path.lstat()
+        return stat.S_ISREG(info.st_mode) and info.st_nlink==1 and not linked(path)
+    except OSError:return False
+
+def retired(folder,source):
+    if linked(source) or linked(source.parent) or not all(
+        window_regular(source/name) for name in ("launch-intent.md","chain-status.txt","chain.done")):
+        return False
+    status=folder/'chain-status.txt'
+    intent=folder/'launch-intent.md'
+    if linked(folder) or linked(folder.parent) or not all(map(window_regular,(intent,status,folder/'chain.done'))):return False
+    terminal=None
+    exits=[]
+    for line in status.read_text(encoding="utf-8").splitlines():
+        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
+        if token:
+            if terminal:return False
+            if token[1]!="running":terminal=token[1]
+        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
+        if code:exits.append(code[1])
+    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
+    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
+    windows=window_entries(intent.read_bytes().decode("utf-8").splitlines(keepends=True))
+    return all(w["state"]=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+PYWINDOW
+}
+
 mode="${1:-}"
 case "$mode" in
   --capture-mutation-before|--mutation-landed)
@@ -53,7 +139,7 @@ case "$mode" in
     run_validator="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/validate-run-root.sh"
     bash_exe="$BASH"
     if command -v cygpath >/dev/null 2>&1; then bash_exe="$(cygpath -w "$bash_exe")"; fi
-    "${py_cmd[@]}" - "$transition" "$intent" "$entry" "$repo" "$repo_state" "$run_validator" "$bash_exe" <<'PY'
+    { window_source; cat <<'PY'
 import hashlib
 import errno
 import fnmatch
@@ -174,6 +260,8 @@ if entry_number <= 0 or str(entry_number) != entry_raw:
     fail("--entry must be a canonical positive integer")
 
 repo = Path(os.path.abspath(repo_raw))
+if ".." in Path(intent_raw).parts:
+    fail("launch intent path does not name one background chain")
 intent = Path(os.path.abspath(intent_raw))
 head = subprocess.run(["git", "-C", os.fspath(repo), "rev-parse", "--show-toplevel"], text=True, capture_output=True, check=False)
 if head.returncode != 0 or Path(os.path.abspath(head.stdout.strip())) != repo:
@@ -201,6 +289,13 @@ for part in parts:
         fail("launch intent custody contains an alias")
 if not unique_regular(intent):
     fail("launch intent is not a unique regular file")
+# Compare strings, since Windows Path equality folds distinct spellings.
+try:
+    physical = intent.resolve(strict=True)
+    if physical.parent.name != chain or physical.parent.parent.name != "background":
+        fail("launch intent path does not name one background chain")
+except (OSError, RuntimeError):
+    fail("launch intent path does not name one background chain")
 validated = subprocess.run(
     [bash_exe, bash_path(run_validator), "--claim-only", bash_path(run), "--repo-root", bash_path(repo)],
     text=True, capture_output=True, check=False,
@@ -241,32 +336,12 @@ try:
         lines = original_bytes.decode("utf-8").splitlines(keepends=True)
     except UnicodeDecodeError:
         fail("launch intent is not UTF-8")
-    entries = []
-    active = False
-    current_entry = None
-    for index, raw in enumerate(lines):
-        text = raw.rstrip("\r\n")
-        if text == "verification_window:":
-            active = True
-            continue
-        if active and text and not text[0].isspace():
-            active = False
-            current_entry = None
-        if not active:
-            continue
-        match = re.match(r"^(\s*)-\s*surfaces:\s*\[(.*)\]\s*$", text)
-        if match:
-            surfaces = [normalize_surface(item.strip().strip("'\"`")) for item in match.group(2).split(",") if item.strip()]
-            current_entry = {"surfaces": surfaces, "lines": {}, "indent": match.group(1) + "  "}
-            entries.append(current_entry)
-            continue
-        match = re.match(r"^\s*(opened_at|closed_at|chain|state|opening_identity_receipt|opening_identity_sha256|closing_identity_receipt|closing_identity_sha256):\s*(.*?)\s*$", text)
-        if match and current_entry is not None:
-            key = match.group(1)
-            if key in current_entry["lines"]:
-                fail(f"verification_window entry contains duplicate key: {key}")
-            current_entry[key] = match.group(2).strip().strip("'\"`")
-            current_entry["lines"][key] = index
+    try:
+        entries=window_entries(lines)
+    except ValueError as exc:
+        fail(str(exc))
+    for item in entries:
+        item["surfaces"]=[normalize_surface(p) for p in item["surfaces"]]
     if entry_number > len(entries):
         fail("selected verification_window entry does not exist")
     selected = entries[entry_number - 1]
@@ -424,6 +499,7 @@ if release_error is not None or not released:
     fail(f"verification window transition {state} but governed-writer gate release failed: {release_error or 'unknown release failure'}")
 print(f"check-evidence-anchor: verification window {transition} transition committed entry={entry_number} at={now}")
 PY
+    } | "${py_cmd[@]}" - "$transition" "$intent" "$entry" "$repo" "$repo_state" "$run_validator" "$bash_exe"
     ;;
   --mutation-window)
     landed_path="${2:-}"
@@ -694,7 +770,7 @@ PY
     elif [ "$#" -ne 4 ]; then
       fail "usage: --window <launch-intent-file> --now <sha> [--planned-paths-env]"
     fi
-    [ -f "$intent" ] || fail "launch intent not found: $intent"
+    # Classify the supplied native path before any shell spelling conversion.
     if command -v python >/dev/null 2>&1; then
       py_cmd=(python)
     elif command -v python3 >/dev/null 2>&1; then
@@ -707,7 +783,7 @@ PY
     repo_state="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/repo-state.sh"
     bash_exe="$BASH"
     if command -v cygpath >/dev/null 2>&1; then bash_exe="$(cygpath -w "$bash_exe")"; fi
-    "${py_cmd[@]}" - "$intent" "$now" "$repo_state" "$bash_exe" "$planned_paths" <<'PY'
+    { window_source; cat <<'PY'
 import fnmatch
 import hashlib
 import json
@@ -887,84 +963,34 @@ if not sha_re.fullmatch(now):
 
 planned_paths = planned_path_population()
 
-def retired(folder):
-    def regular(path):
-        return not path.is_symlink() and path.is_file() and path.stat().st_nlink==1
-    status=folder/'chain-status.txt'
-    intent=folder/'launch-intent.md'
-    if folder.is_symlink() or not all(map(regular,(intent,status,folder/'chain.done'))):return False
-    terminal=None
-    exits=[]
-    for line in status.read_text(encoding="utf-8").splitlines():
-        token=re.fullmatch(r"(?:state:[ \t]*)?(running|succeeded|failed|aborted|terminal-state-unverified|contaminated|infrastructure-failed)",line.strip())
-        if token:
-            if terminal:return False
-            if token[1]!="running":terminal=token[1]
-        code=re.fullmatch(r"exit[ \t]*[=:][ \t]*([0-9]+)",line.strip())
-        if code:exits.append(code[1])
-    if terminal not in ("succeeded","failed") or len(exits)!=1:return False
-    if (terminal=="succeeded")!=bool(re.fullmatch("0+",exits[0])):return False
-    # Use the window reader's physical boundaries. Each entry must carry
-    # its own closed state and endpoint. No receipt or verdict is inferred.
-    windows=[]
-    inside=False
-    for line in intent.read_text(encoding="utf-8").splitlines():
-        if line.strip().startswith("verification_window:"):
-            if line!="verification_window:" or inside or windows:return False
-            inside=True
-            continue
-        if inside and line and not line[0].isspace():
-            if not windows:return False
-            inside=False
-        if not inside:continue
-        if re.match(r"^\s*-\s*surfaces:",line):
-            windows.append({})
-        elif line.lstrip().startswith("-"):return False
-        field=re.match(r"^\s*(state|closed_at):\s*(.*?)\s*$",line)
-        if field:
-            if not windows or field[1] in windows[-1]:return False
-            windows[-1][field[1]]=field[2].strip("'\x60\"")
-    return (not inside or bool(windows)) and all(
-        w.get("state")=="closed" and re.fullmatch("[a-f0-9]{40}",w.get("closed_at","")) for w in windows)
+def membership(path):
+    return (path.parent.parent.name.casefold()=="background",path.parent.name)
 
-folder=intent_path.absolute().parent
-if folder.parent.name=="background":
-    if folder.name.startswith("."):
-        if not retired(folder):fail("live dot-prefixed background chain")
-        print("check-evidence-anchor: retired background data; no verification credit")
-        raise SystemExit(0)
-    if re.search(r"@[a-f0-9]{40}\Z",folder.name):fail("reserved background chain ID")
-
-text = intent_path.read_text(encoding="utf-8")
-windows = []
-current = None
-in_windows = False
-for raw in text.splitlines():
-    if raw == "verification_window:":
-        in_windows = True
-        continue
-    if in_windows and raw and not raw[0].isspace():
-        in_windows = False
-        current = None
-    if not in_windows:
-        continue
-    match = re.match(r"^\s*-\s*surfaces:\s*\[(.*)\]\s*$", raw)
-    if match:
-        surfaces = [
-            normalize_surface(item.strip().strip("'\"`"))
-            for item in match.group(1).split(",")
-            if item.strip()
-        ]
-        current = {"surfaces": surfaces}
-        windows.append(current)
-        continue
-    match = re.match(
-        r"^\s*(opened_at|closed_at|chain|state|opening_identity_receipt|opening_identity_sha256|closing_identity_receipt|closing_identity_sha256):\s*(.*?)\s*$",
-        raw,
-    )
-    if match and current is not None:
-        current[match.group(1)] = match.group(2).strip().strip("'\"`")
-
+if not os.path.lexists(intent_path):
+    fail(f"launch intent not found: {sys.argv[1]}")
+if not window_regular(intent_path):
+    fail("launch intent is not a unique regular file")
+try:
+    supplied=intent_path.absolute()
+    lexical=Path(os.path.abspath(intent_path))
+    physical=intent_path.resolve(strict=True)
+    if len({membership(p) for p in (supplied,lexical,physical)})!=1 or not lexical.samefile(physical):
+        fail("launch intent path does not name one background chain")
+except (OSError,RuntimeError):
+    fail("launch intent path does not name one background chain")
+folder=supplied.parent
+try:
+    if membership(supplied)[0]:
+        if folder.name.startswith("."):
+            if not retired(folder,folder):fail("live dot-prefixed background chain")
+            print("check-evidence-anchor: retired background data; no verification credit")
+            raise SystemExit(0)
+        if re.search(r"@[a-f0-9]{40}\Z",folder.name):fail("reserved background chain ID")
+    windows=window_entries(intent_path.read_bytes().decode("utf-8").splitlines(keepends=True))
+except (OSError,ValueError) as exc:
+    fail("invalid launch intent: "+str(exc))
+for item in windows:
+    item["surfaces"]=[normalize_surface(p) for p in item["surfaces"]]
 if not windows:
     fail(f"{intent_path} contains no verification_window entries")
 
@@ -1071,6 +1097,7 @@ if open_moved:
 else:
     print("check-evidence-anchor: window anchor current or closed")
 PY
+    } | "${py_cmd[@]}" - "$intent" "$now" "$repo_state" "$bash_exe" "$planned_paths"
     ;;
   *)
     fail "usage: --row \"<text>\" | --artifact <file> --tree <sha> | --window <launch-intent-file> --now <sha> [--planned-paths-env] | --window-transition <open|close> <launch-intent-file> --entry <n> --repo-root <repo> | --mutation-window <path> --expect <spec> -- <command> [args...]"

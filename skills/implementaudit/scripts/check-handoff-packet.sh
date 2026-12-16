@@ -82,6 +82,36 @@ capture_packet() {
 }
 capture_packet
 
+# Keep the original LF/CRLF hash body. An additional logical boundary
+# cannot hide a structural field or change the scope of an illustration.
+packet_boundary_check() {
+  local IFS=" "
+  LC_ALL=C awk -v fields="${!recognized[*]}" '
+    BEGIN {n=split(fields,names," ");for(i=1;i<=n;i++) known[names[i]]=1}
+    function unpad(v) {
+      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      return v
+    }
+    {
+      sub(/\r$/,"")
+      count=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(count<2)next
+      for(i=1;i<=count;i++) {
+        text=unpad(parts[i])
+        if (text~/^(```|~~~)/) exit 1
+        if(i>1 && text~/^(AUDIT|ANDON|FAILURE)_HANDOFF([ \t:]|$)/) exit 1
+        pos=index(text,":")
+        if (!pos)continue
+        key=tolower(unpad(substr(text,1,pos-1)))
+        if(i>1 && key~/^(failing criterion|probe and escalation history|handoff trigger|remaining blocker|next owner action)$/) exit 1
+        if (key in known && (i>1 || key!="owner_acceptance")) exit 1
+      }
+    }
+  ' <<<"$packet_bytes"
+}
+packet_boundary_check || fail "malformed packet: ambiguous logical line boundary"
+
 # The original grep constraint now applies to optional map lookups.
 # Optional fields may be absent; keep grep's no-match from aborting under
 # `set -euo pipefail` and skipping the checks below.
@@ -95,20 +125,29 @@ capture_packet
 declare -A packet=()
 fence=""
 offset=0
+# Use the live-record horizontal alphabet for structural tokens only.
+# Preserve raw packet bytes, value spelling and physical hash offsets.
+packet_fields() {
+  local LC_ALL=C structural
+  local pad=$'([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
+  local boundary="^${pad}*(\`{3,}|~{3,})(.*)$"
+  local ending="^${pad}*$"
+  local field="^${pad}*([a-zA-Z_]+)${pad}*:[ ]*(.*)$"
 while IFS= read -r line; do
   start=$offset
   offset=$((offset + ${#line} + 1))
-  if [[ $line =~ ^[[:space:]]*(\`{3,}|~{3,})(.*)$ ]]; then
-    mark=${BASH_REMATCH[1]}
+  structural=${line%$'\r'}
+  if [[ $structural =~ $boundary ]]; then
+    mark=${BASH_REMATCH[2]}
     if [[ -z $fence ]]; then
       fence=$mark
-    elif [[ $mark == "$fence"* && ${BASH_REMATCH[2]} != *[![:space:]]* ]]; then
+    elif [[ $mark == "$fence"* && ${BASH_REMATCH[3]} =~ $ending ]]; then
       fence=""
     fi
     continue
   fi
-  [[ $line =~ ^[[:space:]]*([a-zA-Z_]+)[[:space:]]*:[\ ]*(.*)$ ]] || continue
-  key=${BASH_REMATCH[1],,}
+  [[ $structural =~ $field ]] || continue
+  key=${BASH_REMATCH[2],,}
   [[ ${recognized[$key]-} ]] || continue
   if [[ -n $fence ]]; then
     [[ $key != packet_content_hash ]] || fail "malformed packet: hidden content hash"
@@ -116,12 +155,14 @@ while IFS= read -r line; do
   fi
   [[ ${line,,} == "$key:"* ]] || fail "malformed packet: padded key $key"
   [[ ! ${packet[$key]+x} ]] || fail "malformed packet: duplicate key $key"
-  packet[$key]="${BASH_REMATCH[2]%$'\r'}"
+  packet[$key]="${BASH_REMATCH[4]}"
   if [[ $key == packet_content_hash ]]; then
     hash_start=$start
     hash_end=$offset
   fi
 done <<<"$packet_bytes"
+}
+packet_fields
 
 # Packet identity is required.
 for k in "${identity[@]}"; do
@@ -141,7 +182,7 @@ if printf '%s' "$phash" | grep -qiE '^[0-9a-f]{64}$'; then
   elif command -v shasum >/dev/null 2>&1; then hasher="shasum -a 256";
   else hasher=""; fi
   if [ -n "$hasher" ]; then
-    live_hash="$(printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" | $hasher | cut -d' ' -f1)"
+    live_hash="$(LC_ALL=C; printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" | $hasher | cut -d' ' -f1)"
     if [ "${phash,,}" != "$live_hash" ]; then
       fail "packet content hash mismatch (claimed $phash, recomputed $live_hash) — packet identity or Class-3 content was altered after issue"
     fi

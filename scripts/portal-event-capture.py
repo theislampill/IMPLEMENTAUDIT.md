@@ -30,8 +30,9 @@ LICENSE_PROFILE = "DOCS_PORTAL_TEST_V5"
 RELEASE_PROFILE = "DOCS_PORTAL_TEST_V6"
 QARCH_PROFILE = "DOCS_PORTAL_TEST_V7"
 IMKE_PROFILE = "DOCS_PORTAL_TEST_V8"
-CURRENT_PROFILE = "DOCS_PORTAL_TEST_V9"
-PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, CURRENT_PROFILE)
+LINEAGE_PROFILE = "DOCS_PORTAL_TEST_V9"
+CURRENT_PROFILE = "DOCS_PORTAL_TEST_V10"
+PACKED_PROFILES = (COMPOSED_PROFILE, PRIOR_PROFILE, CLAIM_PROFILE, LICENSE_PROFILE, RELEASE_PROFILE, QARCH_PROFILE, IMKE_PROFILE, LINEAGE_PROFILE, CURRENT_PROFILE)
 NODE = "COMMAND:tests/docs-portal.test.sh:0"
 SOURCES = ("scripts/build-docs-portal.py", "scripts/check-docs-portal.py",
            "tests/docs-portal.test.sh", "scripts/verify-docs-portal.sh")
@@ -82,8 +83,11 @@ SOURCE_CONTRACTS[IMKE_PROFILE] = SOURCE_CONTRACTS[QARCH_PROFILE] | {
     'tests/docs-portal.test.sh': '0ed9062b55bb9db6fa5e5cbbb3d1780bc042d6015a1263e10e1673e2a27211b4',
 }
 # V9 cross-checks lineage navigation inside the same portal invocation.
-SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
+SOURCE_CONTRACTS[LINEAGE_PROFILE] = SOURCE_CONTRACTS[IMKE_PROFILE] | {
     'tests/docs-portal.test.sh': '9da05c72cbb13558e954de90514824a2a23f4e1c99fd46ffc32b704209113cd0',
+}
+SOURCE_CONTRACTS[CURRENT_PROFILE] = SOURCE_CONTRACTS[LINEAGE_PROFILE] | {
+    'scripts/check-public-claim-boundaries.sh': '5ee3efb2ae40eda1d6e475967ef378d7457831c740dd119e159aa4818ddf0361',
 }
 
 
@@ -488,6 +492,16 @@ def observed_sources(root):
     if selected is None:
         raise CaptureError("unsupported portal source contract: " + checker)
     result = {test: test_member, checker: checker_member}
+    # V9 and V10 share both initial selectors. Bind the distinguishing
+    # member from the same observation used for complete source receiving.
+    if selected == LINEAGE_PROFILE and CURRENT_PROFILE in candidates:
+        claim = "scripts/check-public-claim-boundaries.sh"
+        _, member = read(root / claim)
+        if member["sha256"] == contracts[CURRENT_PROFILE][claim]:
+            selected = CURRENT_PROFILE
+        elif member["sha256"] != contracts[LINEAGE_PROFILE][claim]:
+            raise CaptureError("unsupported portal source contract: " + claim)
+        result[claim] = member
     for name, pin in contracts[selected].items():
         if name in result:
             continue
