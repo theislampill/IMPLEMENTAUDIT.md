@@ -21,6 +21,10 @@ Runtime copy target: `.IMPLEMENTAUDIT/runs/<task-slug>-<id>/STATE.md`
 Status values: `open` / `READY_TO_DISPATCH` / `IN_PHASE` / `PAUSED` /
 `BLOCKED` / `INTERRUPTED` / `DONE`. Use these exact tokens; do not invent
 run-state vocabulary.
+A closed run has the status `DONE` and the audit object state
+`terminal verified closure`. A pause adds the rows that
+`references/host-session-binding.md` names to this table, a handoff those that
+`templates/PROTOCOL.md` names under "handoff current STATE".
 
 ## Audit object state
 
@@ -146,6 +150,9 @@ Final closure checker inputs:
 - Closure evidence: none
 - Steer directory: `<run-root>`
 
+The Steer directory is `<run-root>`, the absolute path of the run root or its
+relative path as `claim-run.sh` prints it.
+
 Replace `none` with every applicable path and pass the same paths through the
 canonical PROTOCOL final-audit invocation. This table is an inventory, not a
 substitute for executing the checker with those arguments.
@@ -162,6 +169,9 @@ these names and are not additional fields:
 ```text
 schema: model-identity: requested_model: <model> | actual_model: <model> | evidence: self-report|host-event:<id> | claims: bound|IDENTITY_UNBOUND
 ```
+
+Write the row outside a code block. It begins with `model-identity:`, without
+`schema:`.
 
 A mismatch requires `claims: IDENTITY_UNBOUND` and an Andon row whose class is
 `transport-infrastructure`; that row's evidence cell equals the identity row's

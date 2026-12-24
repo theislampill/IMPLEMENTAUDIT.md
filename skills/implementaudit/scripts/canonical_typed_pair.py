@@ -426,7 +426,7 @@ def awk_next_action(state_raw, epoch, boundary, head, tree):
     if lines and lines[-1] == "":
         lines.pop()
     for line in lines:
-        fields = line.split("|")
+        fields = re.split(r"(?<!\\)\|", line)
         column = lambda number: fields[number - 1] if len(fields) >= number else ""
         if line.startswith("Current epoch:"):
             ce = line

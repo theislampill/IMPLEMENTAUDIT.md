@@ -1653,17 +1653,17 @@ with zipfile.ZipFile(asset) as zf:
     # Final bytes cannot select or raise their own cap.
     package_budget = json.loads(zf.read("IMPLEMENTAUDIT_PACKAGE.json"))
     declared_budget = package_budget["budgets"]["standalone_compatibility"]
-    if package_budget["budget_revision"]["revision"] != 8:
-        raise SystemExit("standalone budget is not prospective DG18 revision 8")
-    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (786432, 2000, "DG18"):
-        raise SystemExit("standalone declaration differs from the approved DG18 revision 8 budget")
+    if package_budget["budget_revision"]["revision"] != 10:
+        raise SystemExit("standalone budget is not prospective DG18 revision 10")
+    if (declared_budget["cap_bytes"], declared_budget["reserve_bytes"], declared_budget["owner"]) != (851968, 2000, "DG18"):
+        raise SystemExit("standalone declaration differs from the approved DG18 revision 10 budget")
     historical_budget = package_budget["budget_history"]["3"]["standalone_compatibility"]
     if (historical_budget["cap_bytes"], historical_budget["reserve_bytes"]) != (458752, 2000):
         raise SystemExit("historical R003A revision 3 budget changed")
     HISTORICAL_R003A_OUTER_BOUND_BYTES = historical_budget["cap_bytes"]
     # The archive declaration above must match the independent, literal
-    # revision 8 allocation before the calibration checks can consume it.
-    OWNER_OUTER_BOUND_BYTES = declared_budget["cap_bytes"]
+    # revision 10 allocation before the calibration checks can consume it.
+    OWNER_OUTER_BOUND_BYTES = 851968
     MIN_HEADROOM_BYTES = 2_000
     CALIBRATION_QUANTUM_BYTES = 65_536
     CURRENT_CALIBRATION_AUTHORITY = "owner"
@@ -1733,6 +1733,16 @@ with zipfile.ZipFile(asset) as zf:
         else:
             raise SystemExit(f"budget policy accepted {fragment}")
 
+    ninth = package_budget["budget_history"]["9"]["standalone_compatibility"]
+    if (ninth["cap_bytes"], ninth["reserve_bytes"], ninth["owner"]) != (786_432, 2_000, "DG18"):
+        raise SystemExit("historical DG18 revision 9 budget changed")
+    expect_policy_rejection(
+        "minimum headroom", (ninth["cap_bytes"], 785_368, "owner"),
+        owner_outer_bound_bytes=ninth["cap_bytes"],
+    )
+    previous = package_budget["budget_history"]["8"]["standalone_compatibility"]
+    if (previous["cap_bytes"], previous["reserve_bytes"], previous["owner"]) != (786_432, 2_000, "DG18"):
+        raise SystemExit("historical DG18 revision 8 budget changed")
     # The revision 7 failure retains its own ceiling and measured size.
     prior = package_budget["budget_history"]["7"]["standalone_compatibility"]
     if (prior["cap_bytes"], prior["reserve_bytes"], prior["owner"]) != (720_896, 2_000, "DG18"):

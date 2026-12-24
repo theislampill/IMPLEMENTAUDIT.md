@@ -79,13 +79,13 @@
     ]
   },
   "budget_revision": {
-    "revision": 8,
+    "revision": 10,
     "applicability": "prospective",
     "owner": "DG18",
-    "supersedes_revision": 7,
+    "supersedes_revision": 9,
     "owner_approval": {
-      "path": "package/budgets/dg18-v8-owner-approval.md",
-      "sha256": "d3be0c8865dd4616dc8d8e7b8c2576f528233504d1c0ec614780093f79ab5b8c"
+      "path": "package/budgets/dg18-v10-owner-approval.md",
+      "sha256": "9891f13214e09a2ba3153aa27bb8a8bd5bb7b561a7457271b0c28399c1ddc5a6"
     }
   },
   "budget_history": {
@@ -222,6 +222,42 @@
         "reserve_bytes": 2000,
         "owner": "DG18"
       }
+    },
+    "8": {
+      "canonical_plugin": {
+        "artifact_role": "canonical_plugin",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 786432,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      },
+      "standalone_compatibility": {
+        "artifact_role": "standalone_compatibility",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 786432,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      }
+    },
+    "9": {
+      "canonical_plugin": {
+        "artifact_role": "canonical_plugin",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 851968,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      },
+      "standalone_compatibility": {
+        "artifact_role": "standalone_compatibility",
+        "measurement": "final_deterministic_compressed_bytes",
+        "rounding_unit_bytes": 65536,
+        "cap_bytes": 786432,
+        "reserve_bytes": 2000,
+        "owner": "DG18"
+      }
     }
   },
   "budgets": {
@@ -229,7 +265,7 @@
       "artifact_role": "canonical_plugin",
       "measurement": "final_deterministic_compressed_bytes",
       "rounding_unit_bytes": 65536,
-      "cap_bytes": 786432,
+      "cap_bytes": 851968,
       "reserve_bytes": 2000,
       "owner": "DG18"
     },
@@ -237,7 +273,7 @@
       "artifact_role": "standalone_compatibility",
       "measurement": "final_deterministic_compressed_bytes",
       "rounding_unit_bytes": 65536,
-      "cap_bytes": 786432,
+      "cap_bytes": 851968,
       "reserve_bytes": 2000,
       "owner": "DG18"
     }

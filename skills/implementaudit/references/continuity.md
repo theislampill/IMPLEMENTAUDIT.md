@@ -24,8 +24,28 @@ Existing `--controller` callers must explicitly activate after authoring. An exp
 To make an activated native root typed, prepare and publish instead of a legacy
 resume: `--prepare-typed-pair` then `--publish-typed-pair` with explicit
 `implementaudit.typed-pair-facts.v1` facts (`references/repo-state-comparison.md`).
+Both commands need `scripts/native-entry-provision.py` of this skill's repository.
 INITIAL publishes G0001 once; the expected-zero v2 receipt is the only
 visibility point, and a pending typed intent refuses legacy resume.
+
+## A controller whose run folder is gone
+
+A controller ref names the folder of its run. While that folder is missing, the
+checks of every run in the repository refuse and name the ref and the folder.
+Put the folder back if you can. If it is lost for good, move the ref out of the
+way. This keeps the record and touches no other run:
+
+```bash
+ref=refs/implementaudit/controllers/<id>
+oid="$(git rev-parse --verify "$ref")"
+git cat-file blob "$oid"
+printf 'create %s %s\ndelete %s %s\n' "refs/implementaudit-retired/controllers/<id>" "$oid" "$ref" "$oid" | git update-ref --stdin
+```
+
+Look at the printed record first and make sure that it names the missing folder.
+Do the same for `refs/implementaudit/current-generations/<id>` and
+`refs/implementaudit/current-generation-migrations/<id>` if they exist. Use a new
+controller id for later work.
 
 ## Boundary contract
 

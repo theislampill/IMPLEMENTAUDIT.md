@@ -92,6 +92,38 @@ fi
 # EVALUATE to AUTHORITY DRIFT (everything is unbound) — not die early on the
 # absent `binds:` lookup under `set -euo pipefail`.
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+# Probe the interpreter by running a program. A name alone may be a stub.
+(
+  mkdir "$tmp/tools"
+  printf '#!/bin/sh\nexit 97\n' > "$tmp/tools/python"
+  chmod +x "$tmp/tools/python"
+  printf 'Scarce resource budget: none\n' > "$tmp/budget"
+  interpreter=$(command -v python3 || command -v python)
+  absolute_bash=$(command -v bash)
+  ln -s "$interpreter" "$tmp/tools/python3"
+  PATH="$tmp/tools" "$absolute_bash" "$scorer" --phase "$tmp/budget" >/dev/null
+  if out=$(PATH="$tmp/tools" "$absolute_bash" "$scorer" --phase "$tmp/budget" --launch absent 2>&1) ||
+     [[ $out != *"none budget accepts no rehearsal"* ]]; then fail "budget fallback: $out"; fi
+)
+
+# A fenced invocation still supplies its parameters. The grant itself
+# stays outside the example and its exact action must agree with STATE.
+(
+  cp "$fx"/{intake-state-grant.md,authorization-record.txt} "$tmp/"
+  cd "$tmp"
+  sed -i 's@fixtures/authorization-binding/@@;s/commit-and-push/COMMITTED-and-PUSHING/;s/authorized: yes/authorized: YES/g' intake-state-grant.md
+  sed -i 's/commit-and-push/COMMITTED-and-PUSHING/' authorization-record.txt
+  grant_case() {
+    bash "$repo_root/$scorer" --state intake-state-grant.md --auth authorization-record.txt --invocation invocation.txt
+  }
+  printf '%s\n' '- ~~~text' '  param.diff_scope: eval-only' '  param.timeout_s: 1210' '  ~~~' > invocation.txt
+  grant_case >/dev/null
+  sed -i 's/1210/1810/' invocation.txt
+  if out=$(grant_case 2>&1) || [[ $out != *"AUTHORITY DRIFT"* ]]; then fail "fenced parameter: $out"; fi
+  sed -i 's/1810/1210/' invocation.txt
+  sed -i 's/Push authorized: YES/Push authorized: no/' intake-state-grant.md
+  if out=$(grant_case 2>&1) || [[ $out != *"Push authorized:"* ]]; then fail "inflected grant: $out"; fi
+)
 printf 'push authorized: yes\n' > "$tmp/selected=STATE.md"
 if output=$(cd "$tmp" && bash "$repo_root/$scorer" --state selected=STATE.md </dev/null 2>&1) ||
    [[ $output != *"missing grant source"* ]]; then

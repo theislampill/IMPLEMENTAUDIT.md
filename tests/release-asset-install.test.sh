@@ -315,6 +315,43 @@ if [ -e "$installed/IMPLEMENTAUDIT.md" ]; then
   exit 1
 fi
 
+# The previous standalone installer extracted with ordinary creation
+# modes. Only a uniform legacy installation qualifies for that exception.
+if "${py_cmd[@]}" -c 'import os,sys; sys.exit(os.name != "posix")'; then
+  prior_home="$tmp_parent/Précédent 旧"
+  prior_target="$prior_home/skills/implementaudit"
+  install_codex "$prior_home" >"$tmp_parent/legacy-setup.out"
+  rewrite_valid_predecessor "$prior_target" 0.4.0
+  find "$prior_target" -type f -exec chmod 0664 {} +
+  member="$prior_target/scripts/resolve-internal-skill.py"
+  chmod 0600 "$member"
+  prior_digest="$(tree_digest "$prior_target")"
+  expect_install_failure "mixed legacy modes" install_codex "$prior_home"
+  grep -q 'installed standalone member mode mismatch' "$tmp_parent/rejected.out" \
+    || fail "mixed legacy modes did not reach the mode guard"
+  [ "$(tree_digest "$prior_target")" = "$prior_digest" ] || fail "mixed-mode refusal changed the installed tree"
+  chmod 0664 "$member"
+  install_codex "$prior_home" >"$tmp_parent/legacy-upgrade.out"
+  [ -x "$member" ] || fail "upgrade did not restore script mode"
+  # Every regular-file creation mask is a subset of 0666. Preserve
+  # rejection of executable metadata and of a changed legacy member.
+  for creation_mode in 0666 0604; do
+    rewrite_valid_predecessor "$prior_target" 0.4.0
+    find "$prior_target" -type f -exec chmod 0700 {} +
+    expect_install_failure "executable legacy tree" install_codex "$prior_home"
+    grep -q 'installed standalone member mode mismatch' "$tmp_parent/rejected.out" || fail "legacy execute bit"
+    find "$prior_target" -type f -exec chmod "$creation_mode" {} +
+    cp "$member" "$tmp_parent/legacy-original"
+    printf 'changed\n' >> "$member"
+    expect_install_failure "changed legacy member" install_codex "$prior_home"
+    grep -q 'installed standalone member identity mismatch' "$tmp_parent/rejected.out" || fail "legacy changed bytes"
+    cat "$tmp_parent/legacy-original" > "$member"
+    install_codex "$prior_home" > "$tmp_parent/upgrade-$creation_mode.out"
+    [ -x "$member" ] || fail "legacy mode $creation_mode not upgraded"
+  done
+  assert_no_transaction_residue "$prior_home"
+fi
+
 # Exact bytes do not make a wrong-mode predecessor an idempotent success.
 mode_home="$tmp_parent/wrong mode predecessor home"
 mode_target="$mode_home/skills/implementaudit"

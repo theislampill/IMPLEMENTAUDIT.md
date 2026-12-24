@@ -34,6 +34,25 @@ prepared_step=1
 helper_api=v2
 
 fail() { printf 'observation-bound-mutation-integrity: %s\n' "$*" >&2; exit 1; }
+# Reach the real argument parser with a nonworking first interpreter.
+# An unknown operand keeps both probes strictly before any mutation.
+(
+  tools="$tmp/interpreters"
+  mkdir "$tools"
+  printf '#!/bin/sh\nexit 71\n' > "$tools/python3"
+  chmod +x "$tools/python3"
+  ln -s "$(command -v "$python_bin")" "$tools/python"
+  probe=(bash "$canonical_helper" --repo-root "$tmp" --run-root "$tmp" --phase 1 --step 1 --unknown)
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 64 && $output == *"unknown arguments"* ]] || fail "interpreter fallback: $rc $output"
+  mv "$tools/python" "$tools/working"
+  cp "$tools/python3" "$tools/python"
+  cp "$tools/python3" "$tools/py"
+  rc=0
+  output=$(PATH="$tools:$PATH" "${probe[@]}" 2>&1) || rc=$?
+  [[ $rc == 77 && $output == *"Python 3 is required"* ]] || fail "interpreter refusal: $rc $output"
+)
 status_exit() { case "$1" in COMMITTED|NO_CHANGE) echo 0;; REJECTED_NO_MUTATION) echo 64;; CONFLICT_REBASE) echo 65;; MUTATION_FAILED_NO_STATE_CHANGE) echo 70;; MUTATION_FAILED_ROLLED_BACK) echo 71;; POST_STATE_MISMATCH_ROLLED_BACK) echo 72;; RECOVERY_REQUIRED) echo 73;; ROLLBACK_CONFLICT) echo 74;; ROLLBACK_FAILED_WITH_RESIDUE) echo 75;; POST_COMMIT_DRIFT) echo 76;; UNSUPPORTED_OWNER_DECISION) echo 77;; *) fail "unknown status $1";; esac; }
 wait_bounded() { local pid="$1" label="$2" ticks=0; while kill -0 "$pid" 2>/dev/null && [ "$ticks" -lt 500 ]; do sleep .02; ticks=$((ticks+1)); done; if kill -0 "$pid" 2>/dev/null; then kill "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; fail "$label timed out"; fi; wait "$pid" || true; }
 

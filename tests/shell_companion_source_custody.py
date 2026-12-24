@@ -149,13 +149,18 @@ class CompanionIdentityPredicate(unittest.TestCase):
                     guard(*rows)
 
     def test_unqualified_runtime_retains_strict_chain(self):
-        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 12, 9)),
-                    dict(version=(3, 13, 0)), dict(platform='cygwin'), dict(implementation='pypy')]
+        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 11, 9)),
+                    dict(platform='cygwin'), dict(implementation='pypy')]
         for context in contexts:
             guard = self.guard(**context)
             self.assertTrue(guard(*self.rows(False)))
             with self.subTest(context=context), self.assertRaisesRegex(ValueError, 'identity changed'):
                 guard(*self.rows())
+
+    def test_every_windows_runtime_from_312_compares_one_kind_only(self):
+        for version in ((3, 12, 0), (3, 12, 9), (3, 13, 0)):
+            with self.subTest(version=version):
+                self.assertTrue(self.guard(version=version)(*self.rows()))
 
     def test_required_windows_metadata_refuses_missing_and_wrong_types(self):
         guard = self.guard()
@@ -798,8 +803,7 @@ class CompanionLoadIdentityPredicate(unittest.TestCase):
                         terminal(*rows)
 
     def test_other_runtimes_keep_the_strict_chain(self):
-        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 12, 9)),
-                    dict(version=(3, 12, 11)), dict(version=(3, 13, 0)),
+        contexts = [dict(os_name='posix', platform='linux'), dict(version=(3, 11, 9)),
                     dict(platform='cygwin'), dict(implementation='pypy')]
         for binder in self.BINDERS:
             for context in contexts:
@@ -808,6 +812,14 @@ class CompanionLoadIdentityPredicate(unittest.TestCase):
                     self.assertTrue(terminal(*self.rows(False)))
                     with self.assertRaises(ImportError): before_read(*self.rows()[:2])
                     with self.assertRaises(ImportError): terminal(*self.rows())
+
+    def test_every_windows_runtime_from_312_accepts_the_split(self):
+        for binder in self.BINDERS:
+            for version in ((3, 12, 0), (3, 12, 11), (3, 13, 0)):
+                before_read, terminal = self.guard(binder, version=version)
+                with self.subTest(binder=binder, version=version):
+                    self.assertTrue(before_read(*self.rows()[:2]))
+                    self.assertTrue(terminal(*self.rows()))
 
     def test_missing_or_wrong_type_common_metadata_fails_closed(self):
         for binder in self.BINDERS:

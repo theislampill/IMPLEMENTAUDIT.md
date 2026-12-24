@@ -166,6 +166,9 @@ import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
 
+# A folder name that the console cannot show must not fail a finished install.
+sys.stdout.reconfigure(errors="backslashreplace")
+
 asset = Path(sys.argv[1]).expanduser()
 checksum = Path(sys.argv[2]).expanduser() if sys.argv[2] else None
 target_dir = Path(sys.argv[3]).expanduser()
@@ -304,8 +307,18 @@ def read_installed_standalone(root):
         raise SystemExit(
             f"installed standalone population mismatch: missing={missing} extra={extra}"
         )
+    # The installer of 0.4.0 left every file with the plain mode of the umask,
+    # so there all members share one such mode. Its bytes are checked above.
+    plain = None
+    if os.name == "posix" and package.get("runtime_version") == "0.4.0":
+        modes = {stat.S_IMODE((root / name).lstat().st_mode) for name in expected_paths}
+        # Ordinary file creation begins with 0666 and the umask removes bits.
+        if len(modes) == 1:
+            mode = modes.pop()
+            if mode & ~0o666 == 0:
+                plain = mode
     for name in expected_paths:
-        expected_mode = 0o755 if name.startswith("scripts/") else 0o644
+        expected_mode = plain if plain is not None else (0o755 if name.startswith("scripts/") else 0o644)
         if not installed_member_mode_matches(root / name, expected_mode):
             raise SystemExit(f"installed standalone member mode mismatch: {name}")
     return package, inventory

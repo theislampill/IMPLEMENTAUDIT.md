@@ -119,7 +119,10 @@ separate gate. Newly authored rows also declare `coverage: full|partial` and a
 capture file. Mandatory commands require `coverage: full`; partial evidence is
 diagnostic only and records both `range:` and `omission:`.
 Behavioral rows declare `acceptance: free-text|non-textual`; free-text rows
-also require the three control fields in the textual example below.
+also require the three control fields in the textual example below. A
+behavioral row without its acceptance field refuses.
+Each command has a log of its own. Begin its name with `phase-{{N}}-`, because
+a log that commands of two finished phases name refuses.
 
 New external-state rows use the canonical prefixes `external-kind`,
 `external-mutation-record`, `artifact-identity`, `collision-receipt`, and
@@ -132,15 +135,15 @@ Out-of-repo evidence records `bytes`, `mtime`, `liveness`, `still-producing`,
 `use`, `closure-bytes`, and `closure-mtime`. Same-name distinct-hash artifacts
 record the complete set in one `collision-receipt`.
 
-- {{COMMAND_1}} > {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_1_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_1}}
-- {{COMMAND_2}} > {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{COMMAND_2_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_2}}
-- {{TEXTUAL_BEHAVIORAL_COMMAND}} > {{RUN_ROOT}}/evidence/{{TEXTUAL_COMMAND_LOG}} 2>&1 — property: behavioral; acceptance: free-text; scope: {{WHAT_TEXT_THIS_PREDICATE_SCORES}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{TEXTUAL_COMMAND_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE}}; paraphrase_control: {{MUST_PASS}}; inversion_control: {{MUST_FAIL}}; forbidden_instruction_phrases: {{FORBIDDEN_PHRASES}}
+- {{COMMAND_1}} > {{RUN_ROOT}}/evidence/phase-{{N}}-{{COMMAND_1_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/phase-{{N}}-{{COMMAND_1_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_1}}
+- {{COMMAND_2}} > {{RUN_ROOT}}/evidence/phase-{{N}}-{{COMMAND_2_LOG}} 2>&1 — property: {{structural|behavioral|provenance}}; scope: {{WHAT_THIS_CHECK_ACTUALLY_TESTS}}; coverage: full; capture: {{RUN_ROOT}}/evidence/phase-{{N}}-{{COMMAND_2_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE_2}}
+- {{TEXTUAL_BEHAVIORAL_COMMAND}} > {{RUN_ROOT}}/evidence/phase-{{N}}-{{TEXTUAL_COMMAND_LOG}} 2>&1 — property: behavioral; acceptance: free-text; scope: {{WHAT_TEXT_THIS_PREDICATE_SCORES}}; coverage: full; capture: {{RUN_ROOT}}/evidence/phase-{{N}}-{{TEXTUAL_COMMAND_LOG}}; expected: {{EXPECTED_SUCCESS_SHAPE}}; paraphrase_control: {{MUST_PASS}}; inversion_control: {{MUST_FAIL}}; forbidden_instruction_phrases: {{FORBIDDEN_PHRASES}}
 
 ## Evidence required in transcript
 
 - {{EVIDENCE_1}}
 - {{EVIDENCE_2}}
-- claim: {{CENSUS_CLAIM_WHEN_WARRANTED}}; evidence: {{CLAIM_EVIDENCE}}; coverage: full; capture: {{RUN_ROOT}}/evidence/{{CLAIM_LOG}}; population_definition: {{WHAT_SET_THE_CLAIM_RANGES_OVER}}; population_size: {{N}}; examined_count: {{N}}; enumeration_source: {{MECHANICAL_COMMAND_OR_EXPLICIT_LIST}}
+- claim: {{CENSUS_CLAIM_WHEN_WARRANTED}}; evidence: {{CLAIM_EVIDENCE}}; coverage: full; capture: {{RUN_ROOT}}/evidence/phase-{{N}}-{{CLAIM_LOG}}; population_definition: {{WHAT_SET_THE_CLAIM_RANGES_OVER}}; population_size: {{N}}; examined_count: {{N}}; enumeration_source: {{MECHANICAL_COMMAND_OR_EXPLICIT_LIST}}
 
 The census group is required only on `claim:` evidence rows that say all,
 every, complete, no remaining, none remaining, N of N, or N/N. Such rows also
@@ -225,6 +228,9 @@ Evidence:
 Follow-up:
 
 # ---------------------------------------------------------------------------
+# A deferred phase also has the line "Owner decision: <the decision>" below its
+# Status line.
+#
 # Polish & Harden variant
 # For an optional terminal Polish & Harden phase (Rule P4-8 in phase-design.md),
 # use the template above with the following overrides:
@@ -233,7 +239,8 @@ Follow-up:
 #   Task: Terminal cleanliness + identity hygiene pass
 #
 # Work bullets:
-#   - Run all smoke checks and mandatory commands from prior phases
+#   - Run all smoke checks and mandatory commands from prior phases, each with
+#     a new log whose name begins with this phase's own "phase-{{N}}-"
 #   - Verify no extra command branding in tracked surfaces
 #   - Verify generated artifact freshness (portal, docs, checksums)
 #   - Verify stale docs / dead imports / debug debris removed

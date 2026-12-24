@@ -69,6 +69,103 @@ for suffix, valid in (("reason = honest;\nDiscussion: no lift is easy to redo by
                       ("unrelated; reason = unrelated;", False)):
     record.write_bytes(("Lesson-lift: decision: no-lift;\n" + suffix + "\n").encode())
     expect("check-lesson-lift", [record], None if valid else "no-lift decision with an empty reason")
+
+# Bind the exact capture on disk, also in a Git Bash drive spelling.
+def bash_path(path):
+    name = path.resolve().as_posix()
+    return "/" + name[0].lower() + name[2:] if name[1:2] == ":" else name
+captured = work / "résultat log.txt"
+record.write_bytes((claim.rstrip() + " | coverage: full | capture: " + bash_path(captured) + "\n").encode())
+for content, diagnostic in (("complete log\n", None), ("Warning: truncated output\n", "truncation marker in cited capture")):
+    captured.write_bytes(content.encode())
+    expect("check-closure-surface", [record], diagnostic)
+
+# Only a move involving the last two repairs changes the decision.
+decision = "Mechanism-replacement decision: continue (one shared reader remains)\n"
+history = ledger.split("AUDIT_COMPLETE")[0].replace("| resolved |", "| Resolved |")
+history = history.replace("| rerun fixture |", "| - |")
+for occurrence in ("o1", "o2", "o3"):
+    rerun = (f"| 4 | {occurrence} | direct | regression | still reproducible | "
+             "repair; owner/source=eval/candidate_matrix_acceptance.py | rerun ok | resolved |\n")
+    if occurrence == "o1":
+        rerun = rerun.replace("eval/candidate_matrix_acceptance.py", "eval/other.py")
+    for accepted in (True, False):
+        record.write_text(history + (decision if accepted else "") + rerun + "AUDIT_COMPLETE\n")
+        expect("validate-run-root", ["--ledger", record],
+               None if accepted else "regression reached 3 distinct linked occurrences")
+
+# Check the epoch under a descriptive heading, including its last hex digit.
+state = micro / "STATE.md"
+for epoch, cause in (("G000A", None), ("G000Z", "Current epoch must be a positive legacy")):
+    extra = "## Context epochs and instruction applicability (this run)\nCurrent epoch: " + epoch + "\n"
+    state.write_bytes(base.replace("AUDIT_COMPLETE", extra + "AUDIT_COMPLETE").encode())
+    expect("validate-run-root", ["--micro", micro], cause)
+for suffix, cause in ((r"read \| compare", None), ("read | compare", "malformed Andon record row")):
+    change = "| 1 | 1 | regression | report | inspect | " + suffix + " | resolved |\n"
+    original_state = Path("fixtures/run-root-example/STATE.md").read_text(encoding="utf-8")
+    (full / "STATE.md").write_bytes(original_state.replace("## Ledger", change + "\n## Ledger").encode())
+    road.write_text(original)
+    expect("validate-run-root", [full], cause)
+(full / "STATE.md").write_bytes(original_state.encode())
+
+# Separate the structural run check from the stricter terminal predicate.
+road.write_text(original)
+phase = full / "phases/phase-1.md"
+start = phase.read_text(encoding="utf-8").replace("Status recorded here.", "Status: done")
+criterion = "app.txt first line reads 'Hello'"
+verify = "IMPLEMENTAUDIT_PHASE_VERIFY\n"
+missing = "declared capture is missing"
+evidence = full / "evidence"
+evidence.mkdir(exist_ok=True)
+for mark in ("- [x]", "1.", "+", "*", ">"):
+    command = f"{mark} npm test > evidence/run.log 2>&1 — property: structural; scope: unit; coverage: full; capture: evidence/run.log; expected: exit 0"
+    phase.write_bytes(start.replace("## Mandatory commands\n", "## Mandatory commands\n" + command + "\n").encode())
+    expect("validate-run-root", [full], missing)
+    log = evidence / "run.log"
+    log.write_text("unit checks completed\n")
+    expect("validate-run-root", [full])
+    log.unlink()
+for later, reason in ((criterion, None), ("another criterion", "phase has unverified required criterion")):
+    results = f"- [fail] {criterion} -> wrong case\n- [pass] {later}: rerun\n"
+    phase.write_bytes(start.replace(verify, verify + results).encode())
+    expect("validate-run-root", [full], reason)
+
+# A literal line is still checked on the selected file after path recognition.
+# A backslash is a separator on Windows only.
+for separator in ("/", "\\"):
+    name = "evidence" + separator + "phase-1-check.log"
+    entry = (f'- grep -Fx Hello app.txt > "{name}" 2>&1 — property: structural; scope: greeting; '
+             f'coverage: full; capture: "{name}"; expected: output line Hello')
+    line = next(x for x in start.splitlines() if x.startswith("- grep "))
+    phase.write_bytes(start.replace(line, entry).encode())
+    log = evidence / "phase-1-check.log"
+    for text in ("Hello", "Goodbye"):
+        log.write_bytes((text + "\n").encode())
+        cause = None if text == "Hello" else "declared capture lacks its expected output line"
+        if separator == "\\" and sys.platform != "win32":
+            cause = "expected output requires canonical run-local evidence"
+        expect("validate-run-root", [full], cause)
+
+# The same log cannot prove two phases. Distinct logs pass.
+row = "- true > evidence/phase-1-check.log 2>&1 — property: structural; scope: unit; coverage: full; capture: evidence/phase-1-check.log; expected: exit 0"
+finished = start.replace("## Mandatory commands\n", "## Mandatory commands\n" + row + "\n")
+phase.write_bytes(finished.encode())
+second = full / "phases/phase-2.md"
+for number in (1, 2):
+    (evidence / f"phase-{number}-check.log").write_text("ok\n")
+    second.write_bytes(finished.replace("# Phase 1", "# Phase 2").replace("phase-1-check", f"phase-{number}-check").encode())
+    expect("validate-run-root", [full], "phase-1.md and of another one in phase-2.md" if number == 1 else None)
+
+# Unplanned roots may carry filled metadata, but still owe completed work.
+blank = work / "unplanned"
+blank.mkdir()
+for filename in ("STATE.md", "ROADMAP.md", "context.md", "PROTOCOL.md", "THINKING.md", "sidecars.md", "tools.md"):
+    shutil.copyfile(Path("fixtures/run-root-example") / filename, blank / filename)
+state = blank / "STATE.md"
+state.write_bytes(state.read_bytes().replace(b"READY_TO_DISPATCH", b"open").replace(b"| Phase | 1 |", b"| Phase | intake |"))
+expect("validate-run-root", [blank])
+(blank / "ROADMAP.md").write_text(original.replace("| pending |", "| done |"))
+expect("validate-run-root", [blank], "ROADMAP names phase 1 but phases/phase-1.md is missing")
 PY
 
 # 0. The tracked exemplars must pass their validators.
@@ -1399,6 +1496,30 @@ for reference in log chain-a background/chain-a background/chain-a/chain-status.
     bash "$helper" "$tmp/poll-budget-red"
   fi
 done
+
+# Evidence prose may describe its own chain, never a different one.
+for chain in chain-a chain-b; do
+  cp "$tmp/budget-state" "$tmp/poll-budget-red/STATE.md"
+  sed -i "/^## Occurrence resolution and residuals/i | 1 | o1 | 1 | hung-command | supervision-overrun (poll_budget 3 exceeded) | blocked_scope: chain-a | checked $chain (exit 0) | resolved |" "$tmp/poll-budget-red/STATE.md"
+  if [[ $chain == chain-a ]]; then
+    bash "$helper" "$tmp/poll-budget-red"
+  elif output=$(bash "$helper" "$tmp/poll-budget-red" 2>&1) || [[ $output != *"poll_budget exceeded without matching"* ]]; then
+    echo "overrun evidence referred to a different chain: $output" >&2
+    exit 1
+  fi
+done
+(
+  root="$tmp/poll-budget-green"
+  note="$root/background/chain-a/terminal.log"
+  printf '%s\n' 'Get-Process : Cannot find a process' '    + CategoryInfo : ObjectNotFound [Get-Process]' > "$note"
+  bash "$helper" "$root"
+  printf '%s\n' 'Get-Process | Select-Object Name' >> "$note"
+  if output=$(bash "$helper" "$root" 2>&1) || [[ $output != *"broad Get-Process"* ]]; then
+    echo "broad process enumeration: $output" >&2
+    exit 1
+  fi
+  rm "$note"
+)
 
 # An assignment-shaped relative root is a path, not an Awk operand.
 cp -R "$tmp/poll-budget-green" "$tmp/run=1"

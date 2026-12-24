@@ -54,7 +54,9 @@ Each packet scope file carries exactly one inspectable row:
 review-packet-scope: scope: <comma-separated lowercase tokens> | technique: <lowercase token> | evidence_mode: <inline|reference>
 ```
 
-Normalize those fields for the repo-side run-root check as one exact row:
+Normalize those fields for the repo-side run-root check as one exact row. This
+row and the `lane-status:` row below need a checkout of this skill's repository.
+The run check starts `scripts/check-cold-review-contract.sh` (source repo only):
 
 ```text
 successor-review: attempt: <N> | predecessor_failure_origin: <class> | failure_determinism: <content-deterministic|transient> | origin_detail: <detail> | predecessor_occurrence: <oN> | predecessor_packet_scope_file: <relative-file> | predecessor_packet_scope_sha256: <64-hex> | packet_scope_file: <relative-file> | packet_scope_sha256: <64-hex> | packet_alteration: <record|none> | andon_class: transport-infrastructure | provisional_findings_carried: <safe-file.md#heading refs|none>
@@ -114,6 +116,9 @@ verdict.
   releases, publication, provenance, or AGENTS.md changes.
 - The main `/implementaudit` agent must inspect live files and normalize
   actionable gaps into the ledger before patching.
+
+The report of a cold review ends with its gate token alone on the last line, as
+`references/child-agents.md` says.
 
 ## AGENTS_UPDATE_DECISION input
 

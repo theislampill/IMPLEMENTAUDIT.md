@@ -7,6 +7,8 @@
 # Exits 1 on invalid input and 2 on usage errors or missing Python.
 
 set -uo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 py=()
 if command -v python >/dev/null 2>&1; then py=(python)
@@ -20,19 +22,28 @@ phase_python() {
 import re,sys
 from pathlib import Path
 # BEGIN generated record syntax (scripts/record-syntax.py)
-def iter_declarations(lines, blocks=None, boundaries=False):
+def iter_declarations(lines, blocks=None, boundaries=False, records=None):
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing. A caller may name
+    # the complete records that still count in a block not labelled example.
     fence=""
     for index,line in enumerate(lines):
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$" if fence else
+                   r"^\s*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
                 if blocks is not None:
                     blocks.append((language,"\n".join(content)))
                 fence=""
-            elif blocks is not None:
-                content.append(line)
-        elif m:
-            fence,language,content=m[1],m[2].strip().lower(),[]
+            else:
+                if blocks is not None:
+                    content.append(line)
+                text=re.sub(r"^[ \t]{0,%d}" % indent,"",line)
+                if records and language!="example" and records(text):
+                    yield index,text
+                    continue
+        elif m and not (m[1][0]=="\x60" and "\x60" in m[2]):
+            fence,language,content,indent=m[1],m[2].strip().lower(),[],m.start(1)
         else:
             yield index,line
             continue
@@ -47,7 +58,8 @@ def live_lines(text, boundaries=False):
 
 
 def record_cells(line, padding=" \t\x60"):
-    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+    # An escaped pipe is text of its cell and keeps its spelling.
+    return [cell.strip(padding) for cell in re.split(r"(?<!\\)\|",line.strip(" \t"))[1:-1]]
 
 def phase_header(cells):
     names = [cell.casefold() for cell in cells]
@@ -74,23 +86,45 @@ def phase_number(cells):
     phase_selector(token)
     return token
 
+_PHASE_EDGE = r"[\s\x60*_\x22\x27\u2018\u2019\u201c\u201d]*"
+_PHASE_NAME = re.compile(_PHASE_EDGE + r"(?:(?:phases[/\\])?(phase)[\s_-]*" + _PHASE_EDGE + r")?(\d+)(\.\d)?", re.I)
+
+def phase_named(value, heading=False):
+    # The phase that a Phase cell, a "Phase:" line or a heading names: the
+    # number at its beginning, also behind "phase" and in bold type,
+    # backticks or quotation marks. The rest is free text. Every other cell
+    # is a prephase name.
+    match = _PHASE_NAME.match(value)
+    if match and (match[1] or not heading):
+        if re.fullmatch(r"[1-9][0-9]*", match[2]) and not match[3]:
+            return match[2]
+        if match[1] and not heading:
+            return None
+        raise ValueError("unsupported phase identity")
+    return None if heading else phase_selector(phase_value(value))
+
 def phase_identity(lines, number, required=True):
-    # Consume only live lines selected by this physical reader. Numeric
-    # headings and labels must agree even when one valid label is present.
+    # Consume only live lines selected by this physical reader. A title and
+    # a label must agree even when one valid label is present. A heading
+    # below level 1 can name the phase; about another one it is plain text.
     seen = False
     for line in lines:
-        match = re.match(r"^\s*(?:Phase\s*:\s*|#\s+Phase\s+)(.*)$", line, re.I)
-        if not match:
+        label = re.match(r"^\s*[*_]{0,3}Phase[*_]{0,3}\s*:(.*)$", line, re.I)
+        title = None if label else re.match(r"^\s*(#{1,6})\s+(.*)$", line)
+        if not label and not title:
             continue
-        label = phase_value(match[1])
-        if not label:
+        below = bool(title and len(title[1]) > 1)
+        try:
+            value = phase_named(label[1] if label else title[2], heading=not label)
+        except ValueError:
+            if not below:
+                raise
             continue
-        token = phase_value(label.split(None, 1)[0])
-        value = phase_selector(token)
         if value is not None:
-            if value != number:
+            if value == number:
+                seen = True
+            elif not below:
                 return False
-            seen = True
     return seen or not required
 
 def phase_member(relative):
@@ -742,6 +776,224 @@ _PLAIN_TEE = re.compile(r"(?:(?:/usr)?/bin/)?tee")
 # A script file inside the tree: a relative path of ordinary names.
 _SCRIPT_FILE = re.compile(r"(?:\./)?(?:(?!\.\.?/)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*/)*(?!\.\.?$)[A-Za-z0-9_.@][A-Za-z0-9_.@+-]*")
 
+# What cuts the output or the exit status in the program text of a shell: a
+# pipe, a list, a background job, a tail window.
+_TAIL_WINDOW = re.compile(r"(?i)(?<!\S)-tail\s*:?\s*[0-9]")
+_CUTS = re.compile(r"(?i)[|;]|(?<![&>])&(?![&>])|(?<![\w-])-tail\s*:?\s*[0-9]|\bselect-object\b[^|;]*\s-last\b")
+
+def shell_operands(words):
+    # Whether a POSIX shell takes program text, and its words behind the
+    # options. Each `o` among the letters takes a name from the next words.
+    text = False
+    while words and re.match(r"[-+].", words[0]):
+        option, words = words[0], words[1:]
+        if option == "--":
+            break
+        if re.fullmatch(r"[-+][A-Za-z]+", option):
+            text |= option[0] == "-" and "c" in option
+            words = words[option.lower().count("o"):]
+        elif option in ("--rcfile", "--init-file"):
+            words = words[1:]
+    return text, words
+
+_POWERSHELL_FLAGS = ("help", "interactive", "login", "mta", "noexit", "nologo", "noninteractive", "noprofile", "noprofileloadtime", "sta")
+def powershell_operands(name, words):
+    # The same for PowerShell, which takes any beginning of an option's name.
+    while words and (option := re.fullmatch(r"(?:--?|/)([A-Za-z]+)", words[0])):
+        key, words = option[1].lower(), words[1:]
+        if "command".startswith(key) or key in ("commandwithargs", "cwa"):
+            return True, words
+        if "file".startswith(key):
+            return False, words
+        if words and not words[0].startswith("-") and not any(flag.startswith(key) for flag in _POWERSHELL_FLAGS):
+            words = words[1:]
+    # Windows PowerShell also takes a quoted text without an option.
+    return name == "powershell" and " " in "".join(words[:1]), words
+
+_SSH_OPTION = re.compile(r"-[46AaCfGgKkMNnqsTtVvXxYy]*(?:([BbcDEeFIiJLlmOoPpQRSWw])(.*))?", re.S)
+def ssh_operands(words):
+    # The words that ssh runs on the other host (None: no call of ssh). Its
+    # options stand on both sides of the host.
+    host = False
+    while words:
+        option = _SSH_OPTION.fullmatch(words[0])
+        if option:
+            words = words[2 if option[1] and not option[2] else 1:]
+        elif words[0] == "--":
+            words = words[1:]
+        elif host:
+            break
+        elif re.search(r"^-|[\s|;&]", words[0]):
+            return None
+        else:
+            host, words = True, words[1:]
+    return words
+
+# Programs that start another one: the number of operands before it (None: a
+# further word decides) and the options that take the next word or, after
+# "*", those that do not. There an unlisted long option counts both ways,
+# except these.
+_WITH_VALUE = frozenset((
+    "--cache-dir --color --config-file --config-setting --container --default-index --directory --entrypoint --env --env-file "
+    "--exclude-newer --extra --extra-index-url --file --find-links --group --index --index-url --label --link-mode --mount --name "
+    "--namespace --network --no-binary-package --no-build-package --no-extra --no-group --only-group --package --platform --project "
+    "--publish --python --user --volume --with --with-editable --with-requirements --workdir").split())
+_PACKAGES = "-C -p -w --dir --filter --package --prefix --workspace"
+_KUBECTL = options["kubectl"][1] + (" -v --as-uid --cache-dir --certificate-authority --client-certificate --client-key --kuberc --password "
+    "--profile --profile-output --tls-server-name --token --username --v --vmodule")
+_STARTERS = dict.fromkeys(("cross-env", "dotenv run", "hatch run", "nohup", "rye run", "setsid"), (0, ""))
+_STARTERS.update(dict.fromkeys(("bun x", "bunx", "npm exec", "npm x", "npx"), (0, _PACKAGES)))
+_STARTERS.update(dict.fromkeys(("pnpm dlx", "pnpm exec"), (0, "-C -F -p --dir --filter --package --prefix --resume-from")))
+_STARTERS.update(dict.fromkeys(("yarn dlx", "yarn exec"), (0, "-p --cwd --package")))
+_STARTERS.update((name, (0, options[name][1])) for name in ("env", "time", "command"))
+_STARTERS.update({
+    "sudo": (0, options["sudo"][1] + " -R -T -U -r -t --chroot --close-from --command-timeout --other-user --role --type"),
+    "bundle": (None, "--gemfile"), "bundle exec": (0, "--gemfile"),
+    "poetry": (None, "-C -P --directory --project"), "poetry run": (0, "-C -P --directory --project"),
+    "doas": (0, "-C -u"), "exec": (0, "-a"), "ionice": (0, "-c -n --class --classdata"), "nice": (0, "-n --adjustment"),
+    "stdbuf": (0, "-e -i -o --error --input --output"), "timeout": (1, "-k -s --kill-after --signal"),
+    "wsl": (0, "-d -u --cd --distribution --shell-type --user"),
+    "xargs": (0, "-E -I -L -P -a -d -n -s --arg-file --delimiter --max-args --max-chars --max-procs"),
+    "dotenv": (0, "-e -f -v --file"), "hatch": (None, "-e -p --cache-dir --config --data-dir --env --project"),
+    "pdm": (None, "-c --config"), "pdm run": (0, "-p --project"), "pipenv": (None, "--pypi-mirror --python"), "pipenv run": (0, "--pypi-mirror --python"),
+    "uv": (None, "--allow-insecure-host --cache-dir --color --config-file --directory --project"),
+    "uv run": (0, "* -U -m -n -q -s -v --active --all-extras --all-groups --all-packages --compile-bytecode --dev --exact --frozen "
+                  "--gui-script --isolated --locked --managed-python --module --native-tls --no-build --no-cache --no-config "
+                  "--no-default-groups --no-dev --no-editable --no-env-file --no-index --no-managed-python --no-progress --no-project "
+                  "--no-python-downloads --no-sources --no-sync --offline --only-dev --quiet --refresh --reinstall --script --upgrade --verbose"),
+    "uvx": (0, "-c -p -w --constraints --from --index --python --with --with-editable --with-requirements"),
+    "docker": (None, options["docker"][1] + " --cdi-spec-dir --cgroup-manager --connection --conmon --events-backend --hooks-dir --identity "
+        "--imagestore --module --network-cmd-path --network-config-dir --out --root --runroot --runtime --runtime-flag --ssh "
+        "--storage-driver --storage-opt --tlscacert --tlscert --tlskey --tmpdir --url --volumepath"),
+    "docker exec": (1, "* -D -d -i -l -r -t --detach --interactive --latest --privileged --tty"),
+    "docker run": (1, "* -D -P -d -i -q -r -t --detach --disable-content-trust --init --interactive --no-healthcheck --oom-kill-disable "
+                      "--privileged --publish-all --quiet --read-only --rm --sig-proxy --tty"),
+    "docker compose": (None, "-f -p --ansi --env-file --file --parallel --profile --progress --project-directory --project-name"),
+    "docker compose exec": (1, "* -T -d -i -t --detach --interactive --no-TTY --no-tty --privileged --tty"),
+    "docker compose run": (1, "* -P -T -d -i -q -t --build --detach --interactive --no-TTY --no-deps --no-tty --quiet --quiet-build "
+                              "--quiet-pull --remove-orphans --rm --service-ports --tty --use-aliases"),
+    "kubectl": (None, _KUBECTL), "kubectl exec": (1, _KUBECTL + " -c -f --container --filename --pod-running-timeout"),
+})
+_PROGRAM_ALIASES = {"gmake": "make", "gradlew": "gradle", "luajit": "lua", "mvnw": "mvn", "nodejs": "node", "oc": "kubectl",
+           "podman": "docker", "py": "python", "pypy": "python", "tofu": "terraform"}
+
+_FIND_RUNS = ("-exec", "-execdir", "-ok", "-okdir")
+
+def program_name(word):
+    return re.sub(r"\.exe$", "", word.replace("\\", "/").rsplit("/", 1)[-1].lower())
+
+def behind_option(words, values):
+    # The words behind an option and its value.
+    option, names = words[0], values.split()
+    others = names[:1] == ["*"]
+    takes = "=" not in option and (option in names) != others
+    if option not in names and re.match(r"-[^-].", option):
+        # Of joined letters the first one with a value takes the rest,
+        # or the next word if it is the last one.
+        takes = next((at for at, letter in enumerate(option) if at and ("-" + letter in names) != others), 0) == len(option) - 1
+    return words[2 if takes else 1:]
+
+def operands_behind(words, values=""):
+    # The words from the first operand on.
+    while words and words[0].startswith("-") and words[0] != "--":
+        words = behind_option(words, values)
+    return words[1:] if words[:1] == ["--"] else words
+
+def operand_readings(words, values):
+    # The same, once for each way to read an unknown long option.
+    readings, left = [], {len(words): words}
+    while left:
+        words = left.pop(max(left))
+        if not words or not words[0].startswith("-") or words[0] == "--":
+            readings.append(operands_behind(words))
+            continue
+        ways = [behind_option(words, values)]
+        if values.startswith("*") and words[0].startswith("--") and words[0] not in _WITH_VALUE.union(values.split()):
+            ways.append(words[1:])
+        left.update((len(way), way) for way in ways)
+    return readings
+
+def program_started(tool, words):
+    # The name of a program with its verb, the words left, and for each
+    # reading the words of the program that it starts (None: it starts
+    # none).
+    while True:
+        count, values = _STARTERS.get(tool, (None, options.get(tool, ("", ""))[1]))
+        readings = operand_readings(words, values)
+        before, words = words[:len(words)-len(readings[0])], readings[0]
+        if words and any((name + " ").startswith(tool + " " + words[0] + " ") for name in _STARTERS):
+            tool, words = tool + " " + words[0], words[1:]
+        elif count is None:
+            return tool, words, None
+        else:
+            other = []
+            for rest in readings:
+                if tool != "kubectl exec":
+                    rest = rest[count:]
+                elif "--" in rest:
+                    rest = rest[rest.index("--"):]
+                elif "--" not in before:
+                    # Its options stand on both sides of the pod.
+                    rest = operands_behind(rest[count:], values)
+                other.append(rest[1:] if rest[:1] == ["--"] else rest)
+            named = {"docker exec": r"--latest$|-[^-]*l", "kubectl exec": r"--filename\b|-[^-]*f"}.get(tool)
+            if named and any(re.match(named, option) for option in before):
+                # podman takes the latest container and kubectl the pod of a
+                # file.
+                other += readings
+            return tool, words, other
+
+def programs_run(words):
+    # The places of a command's own program and of each one that it starts.
+    places, left = set(), [words]
+    while left:
+        rest = left.pop()
+        while rest and re.match(r"[A-Za-z_]\w*=", rest[0]):
+            rest = rest[1:]
+        place = len(words) - len(rest)
+        if not rest or place in places:
+            continue
+        places.add(place)
+        tool, rest = program_name(rest[0]), rest[1:]
+        if tool == "find":
+            left += [rest[at+1:] for at, word in enumerate(rest) if word in _FIND_RUNS]
+            continue
+        if tool in ("docker-compose", "podman-compose"):
+            tool, rest = "docker", ["compose", *rest]
+        left += program_started(_PROGRAM_ALIASES.get(tool, tool), rest)[2] or []
+    return places
+
+def shell_texts(words):
+    # Each program text that a command hands to a shell, with the position
+    # of the shell. A POSIX shell with -c counts behind every program, the
+    # others only where they are run, since an argument can have the same
+    # name. A relative path behind another program names a file.
+    runs = programs_run(words)
+    for i, word in enumerate(words):
+        path = word.replace("\\", "/")
+        name = program_name(word)
+        rest = words[i+1:]
+        if i and "/" in path and not re.match(r"/|[A-Za-z]:", path):
+            continue
+        if name in _SHELL:
+            text, rest = shell_operands(rest)
+            if text:
+                yield i, rest[:1]
+        elif i not in runs:
+            continue
+        elif name in ("pwsh", "powershell"):
+            text, rest = powershell_operands(name, rest)
+            if text:
+                yield i, rest
+        elif name == "cmd":
+            at = next((j for j, arg in enumerate(rest) if re.match(r"(?i)//?c", arg)), None)
+            if at is not None:
+                yield i, [re.sub(r"(?i)^//?c", "", rest[at]), *rest[at+1:]]
+        elif name == "ssh":
+            text = ssh_operands(rest)
+            if text or text is None and not i:
+                yield i, text or rest
+
 def capture_name(value):
     # The declared file name without its one pair of outer quotes.
     return value[1:-1] if len(value) >= 2 and value[0] in "'\"\x60" and value[-1] == value[0] else value
@@ -757,6 +1009,9 @@ def capture_repository(root):
 def capture_location(name, root):
     # Logical anchor only. Containment, existence, link handling and
     # snapshot identity still belong to the physical evidence owner.
+    if os.sep == "\\":
+        # Git Bash spells the drive as the first folder.
+        name = re.sub(r"^/([A-Za-z])(?=/)", r"\1:", name)
     local = name.removeprefix("<run-root>/")
     spelled = name.replace("\\", "/") if os.sep == "\\" else name
     repo = capture_repository(root)
@@ -928,6 +1183,15 @@ class Declaration:
                 m = re.fullmatch(r"-(?:n ?)?([1-9][0-9]{0,9})", " ".join(a.raw for a in stage.args))
                 return bool(m) and 1 <= int(m[1]) <= _DRAIN_TAIL_MAX
             return False
+        def handed(stage):
+            # Program text for a shell, and a window of Get-Content.
+            words = [str(word) for word in (stage.executable, *stage.args)]
+            for i, word in enumerate(words):
+                if re.fullmatch(r"(?i)get-content|gc", word) and _TAIL_WINDOW.search(" ".join(words[i+1:])):
+                    fail("mandatory command captures only a tail/head window instead of whole output")
+            if any(_CUTS.search(" ".join(text)) for _, text in shell_texts(words)):
+                fail("full capture cannot follow a pipe, a list or a tail window in the program text of a shell; put these commands into a script file")
+
         def producer(first, cut, pipe):
             if first is None or first.kind == "stop" or first.start not in self.at:
                 fail("full capture requires a verification producer")
@@ -944,6 +1208,7 @@ class Declaration:
                 fail("full capture requires a verification producer")
             if stage.tool in ("tail", "head", "select-object"):
                 fail("mandatory command captures only a tail/head window instead of whole output")
+            handed(stage)
             destination = "pipe" if pipe else "capture"
             if stage.stream_bindings(pipe, fail) != (destination, destination):
                 fail(streams)
@@ -954,7 +1219,7 @@ class Declaration:
         p = self.parts
         if any(t.raw == "*" and op(n, ">") and t.end == n.start for t, n in zip(p, p[1:])):
             fail("PowerShell `*>` requires explicit shell context; use the cross-shell `> capture 2>&1` form in phase rows")
-        setup = (len(p) >= 4 and p[0].raw == "set" and re.fullmatch("-[eu]*o", p[1].raw)
+        setup = (len(p) >= 4 and p[0].raw == "set" and re.fullmatch("-[A-Za-z]*o", p[1].raw)
                  and p[2].raw == "pipefail" and op(p[3], ";"))
         if setup:
             p = p[4:]
@@ -1020,28 +1285,121 @@ class Declaration:
                     return p[i+1]
             fail(missing)
 
+# After "-" every item is a command row. After "*", "+", ">" or a number
+# an item with an evidence field is the same row; without one it is a note.
+_ROW_MARK = re.compile(r"(?:(?P<dash>-)|>[ \t]*(?:(?:[-*+]|[0-9]+[.])[ \t]+)?|(?:[*+]|[0-9]+[.])(?=[ \t]|$))(?(dash)(?=[ \t]|$))[ \t]*")
+_ROW_CHECKBOX = re.compile(r"\[[ xX]?\](?:[ \t]+|$)")
+_ROW_FIELD = re.compile(r"(?<![\w:-])(?:property|scope|expected|claim|coverage|capture|range|omission|acceptance)\s*:(?=\s|$)", re.I)
+
+def _row_has_field(text):
+    return bool(_ROW_FIELD.search(text) or COMMAND_METADATA_BOUNDARY.search(text))
+
 def mandatory_commands(lines):
-    # A new section owns no continuation until it supplies a bullet.
+    # A new section owns no continuation until it supplies an item.
     active = False
-    current = None
+    current, dash = None, False
+    def complete():
+        return current is not None and (dash or _row_has_field(current))
     for line in lines:
         text = line.strip()
         heading = re.match(r"^##\s+", text)
         if heading or text == "---":
-            if current is not None:
+            if complete():
                 yield current
             current = None
             active = bool(heading and re.match(r"^##\s+Mandatory commands\b", text, re.I))
-        elif active and re.match(r"^-(?:[ \t]|$)", text):
-            if current is not None:
+            continue
+        if not active or not text:
+            continue
+        mark = _ROW_MARK.match(text)
+        if mark and not mark["dash"] and line[:1].isspace() and current is not None:
+            # An indented redirect, sum or enumeration continues its row. It
+            # begins another one only with its own first field behind a dash.
+            field = COMMAND_METADATA_BOUNDARY.search(text)
+            if not (field and field["delim"] and _row_has_field(current)):
+                mark = None
+        if mark:
+            if complete():
                 yield current
-            current = text[1:].strip()
-        elif active and current is not None and text and line[:1].isspace():
+            dash = bool(mark["dash"])
+            current = _ROW_CHECKBOX.sub("", text[mark.end():], count=1).strip() if _ROW_CHECKBOX.match(text, mark.end()) else text[mark.end():].strip()
+        elif current is not None and line[:1].isspace():
             current += (" " if current else "") + text
-    if current is not None:
+    if complete():
         yield current
 
 # END generated record syntax
+
+class PhaseSections:
+    """Own section boundaries, numbered steps and their immediately attached fields."""
+    names = ("Work", "Current state excerpts", "Acceptance criteria", "Mandatory commands",
+             "Evidence required", "Maintenance notes", "Rollback", "Implementation steps",
+             "Scope boundaries", "STOP conditions")
+    free = {"Implementation steps", "Scope boundaries", "STOP conditions"}
+
+    def __init__(self, lines):
+        self.banks = {}
+        self.steps = {}
+        self.scopes = []
+        self.errors = []
+        body = None
+        section = prior = None
+        for line in lines:
+            token = line.strip(" \t")
+            near = line.strip()
+            if near.startswith("##") and not near.startswith("###"):
+                if (not near[2:].strip() or not token.startswith("##") or
+                        re.match(r"^##\s*[^\S \t]", token)):
+                    self.errors.append("malformed section heading")
+            if near == "---" and token != near:
+                self.errors.append("malformed section boundary")
+                # Keep the current section. The separator cannot contribute a
+                # bullet or connect a step to authority on the following line.
+                prior = None
+                continue
+            title = re.fullmatch(r"##[ \t]+(.+)", token)
+            if token == "---" or (title and title[1].strip()):
+                body = section = prior = None
+                if title:
+                    for name in self.names:
+                        pattern = re.escape(name) + ("" if name in self.free else r"\b")
+                        if re.match(r"(?ai:"+re.escape(name)+")"+("" if name in self.free else r"\b"), title[1]):
+                            section = name
+                            group = self.banks.setdefault(name, [])
+                            if group:self.errors.append("duplicate section: "+name)
+                            body = []
+                            group.append(body)
+                            break
+                        if re.match(pattern, title[1], re.I):
+                            self.errors.append("non-ASCII section name: "+name)
+                continue
+            if body is not None:body.append(line)
+            if re.match(r"^\s*mutation-authority\s*:",line,re.I):
+                match = re.fullmatch(r"  mutation-authority:[ \t]*(\{.*\})[ \t]*",line)
+                if not match or prior is None:
+                    self.errors.append("expected one immediate mutation-authority line")
+                else:self.steps[prior] = match[1]
+            if re.match(r"^\s*Mutation scope\s*:",line,re.I):
+                if line.startswith("Mutation scope:") and section == "Scope boundaries":
+                    self.scopes.append(line)
+                    if len(self.scopes)>1 or not line.partition(":")[2].strip():
+                        self.errors.append("expected exactly one Mutation scope: field")
+                elif not re.match(r"^[ \t]+Mutation scope:",line):
+                    self.errors.append("expected exactly one Mutation scope: field")
+            prior = None
+            if section == "Implementation steps":
+                match = re.match(r"^-\s+Step\s+([1-9][0-9]*):",line)
+                if match and not re.fullmatch(r"step [0-9]+ title",line[match.end():].strip(),re.I|re.A):
+                    prior = match[1]
+                    if prior in self.steps:self.errors.append("Step numbers are not unique")
+                    self.steps[prior] = None
+
+    def require_unambiguous(self, refuse):
+        if self.errors:refuse(self.errors[0])
+
+    def sections(self,name):
+        return self.banks.get(name, ())
+
 
 PY
     cat
@@ -1066,10 +1424,16 @@ if [ "${1:-}" = "--mutation-authority" ]; then
   done
   [ -n "$phase_file" ] && [ -n "$repo_root" ] && [ -n "$run_root" ] || { printf 'validate-phase: mutation authority requires phase, repo root and run root\n' >&2; exit 2; }
   [ "${#py[@]}" -gt 0 ] || { printf 'validate-phase: Python is required for mutation authority\n' >&2; exit 2; }
-  observed="$(bash "$0" "$phase_file" --observe --digest 2>/dev/null)" &&
-    [[ $observed =~ ^[0-9a-f]{64}$ ]] || { printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2; exit 1; }
   phase_work="$(mktemp -d)" || exit 1
   trap 'rm -rf "$phase_work"' EXIT
+  observed="$(bash "$0" "$phase_file" --observe --digest 2>"$phase_work/observation")" &&
+    [[ $observed =~ ^[0-9a-f]{64}$ ]] || {
+      while IFS= read -r reason; do
+        if [[ $reason == 'validate-phase: projection: '* ]]; then printf '%s\n' "$reason" >&2; fi
+      done < "$phase_work/observation"
+      printf 'validate-phase: mutation authority requires an ordinary valid phase\n' >&2
+      exit 1
+    }
   phase_snapshot="$phase_work/pair"
   mkdir "$phase_snapshot" || exit 1
   reader="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/read-canonical-pair.py"
@@ -1099,14 +1463,17 @@ for p in (phase, phase.parent, run):
 if not stat.S_ISREG(os.lstat(phase).st_mode): die('phase is not regular')
 raw=phase.read_bytes()
 if hashlib.sha256(raw).hexdigest()!=observed: die('phase changed after observation')
-text="\n".join(live_lines(raw.decode('utf-8'), boundaries=True))
+text="\n".join(live_lines(raw.decode('utf-8-sig'), boundaries=True))
 def one(name,source=text):
  rows=[line for line in source.splitlines() if re.match(re.escape(name)+r'[ \t]*:',line,re.I)]
  if len(rows)!=1 or not rows[0].startswith(name+':') or not rows[0].partition(':')[2].strip():
   die(f'expected exactly one {name}: field')
  return rows[0].partition(':')[2].strip()
-pm=re.match(r'([1-9][0-9]*)(?=\s|$)',one('Phase'))
-if not pm or int(pm[1])!=phase_no:die('Phase header does not equal requested phase')
+# The label may be in bold type, as phase_identity reads it.
+text=re.sub(r'(?m)^([*_]{1,3})Phase(?::\1|\1[ \t]*:)','Phase:',text)
+try:named=phase_named(one('Phase',text))
+except ValueError:named=None
+if named!=str(phase_no):die('Phase header does not equal requested phase')
 try:
  if not phase_identity(text.splitlines(),str(phase_no)):die('phase identity differs')
 except ValueError as error:die(str(error))
@@ -1118,10 +1485,10 @@ ids=[x.split('=',1)[1] for x in claim if x.startswith('claim_id=')]
 if len(ids)!=1 or not re.fullmatch(r'[0-9a-f]{32}',ids[0]): die('claim metadata lacks one v2 claim_id')
 roadmap=Path(roadmap_input)
 count=0
-lines=list(live_lines(roadmap.read_text(encoding="utf-8"))) if roadmap.is_file() else []
+lines=list(live_lines(roadmap.read_text(encoding="utf-8-sig"))) if roadmap.is_file() else []
 # Retain the isolated headerless number/objective pair.
 lines=[line.strip(" \t") for line in lines]
-active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|[^|]+\|",lines[0]))
+active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|(?:[^|\\]|\\.)+\|",lines[0]))
 for line in lines:
  cells=record_cells(line)
  if not line.startswith("|"):active=False
@@ -1133,11 +1500,9 @@ for line in lines:
 if count!=1:die('ROADMAP does not contain exactly one matching phase row')
 def pathok(x):
  return isinstance(x,str) and '\\' not in x and not re.match(r'^[A-Za-z]:',x) and not any(ord(c)<32 for c in x) and all(y not in ('','.','..') for y in x.split('/'))
-def section(name):
- blocks=re.findall(r'(?ms)^[ \t]*##[ \t]+'+name+r'\b(.*?)(?=^[ \t]*##[ \t]+|^[ \t]*---[ \t]*$|\Z)',text)
- if len(blocks)!=1:die('expected one '+name+' section')
- return blocks[0]
-scope_line=one('Mutation scope',section('Scope boundaries'))
+layout=PhaseSections(text.splitlines())
+layout.require_unambiguous(die)
+scope_line=one('Mutation scope',"\n".join(layout.scopes))
 def unique_pairs(pairs):
  d={}
  for k,v in pairs:
@@ -1151,14 +1516,9 @@ scope=parse('Mutation scope',scope_line)
 if type(scope)!=dict or list(scope)!=['in','out'] or not all(isinstance(scope.get(k),list) for k in ('in','out')): die('Mutation scope keys must be exactly in, out')
 for k in ('in','out'):
  if not all(pathok(x) for x in scope[k]) or scope[k]!=sorted(set(scope[k]),key=str.encode): die(f'Mutation scope {k} paths must be unique sorted literals')
-text=section('Implementation steps')
-steps=re.findall(r'(?m)^- Step[ \t]+([1-9][0-9]*):',text)
-if len(steps)!=len(set(steps)): die('Step numbers are not unique')
-rows=re.findall(rf'(?m)^- Step[ \t]+{step}:.*\n  mutation-authority:[ \t]*(\{{[^\r\n]*\}})[ \t]*$',text)
-if len(rows)!=1: die('requested Step must carry exactly one immediate mutation-authority line')
-if len(re.findall(r'(?m)^[ \t]*mutation-authority:',text))!=len(re.findall(r'(?m)^- Step[ \t]+[1-9][0-9]*:.*\n  mutation-authority:',text)):
- die('detached mutation-authority line')
-auth=parse('mutation-authority',rows[0])
+selected=layout.steps.get(str(step))
+if selected is None:die('requested Step must carry exactly one immediate mutation-authority line')
+auth=parse('mutation-authority',selected)
 if type(auth)!=dict or list(auth)!=['operation','source','destination']: die('mutation-authority keys/order must be operation, source, destination')
 op,source,dest=auth['operation'],auth['source'],auth['destination']
 if op not in {'replace','patch','delete','move'} or not pathok(source): die('invalid operation or source')
@@ -1259,7 +1619,7 @@ if [[ ${3:-} == --retained-run ]]; then
   [[ $# == 4 && $2 == --observe && -n $4 ]] || fail "invalid retained observation"
   snapshot_identity="$4"
 fi
-content="$(phase_python "$phase_file" "$snapshot_identity" <<'PY'
+content="$(phase_python "$phase_file" "$snapshot_identity" "${3:-}" "$(cd "$script_dir" && printf '%s\n' *)" <<'PY'
 import hashlib,os
 
 def _is_reparse(p):
@@ -1347,9 +1707,14 @@ if phase_path.is_file() and phase_path.lstat().st_nlink != 1:
     raise SystemExit("validate-phase: unsupported external read dependency: aliased phase")
 phase_bytes = phase_path.read_bytes()
 try:
-    text = "\n".join(live_lines(phase_bytes.decode("utf-8"), boundaries=True))
+    text = "\n".join(live_lines(phase_bytes.decode("utf-8-sig"), boundaries=True))
 except UnicodeDecodeError:
     raise SystemExit("validate-phase: phase must be UTF-8")
+
+def quoted(value):
+    if isinstance(value,str) and ("\0" in value or "\\x" in value):
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
 
 def die(message):
     sys.stderr.write("validate-phase: " + message + "\n")
@@ -1364,7 +1729,7 @@ def field(name):
     return found[0].strip() if found else None
 
 SHARED_FIELD_NAMES = {
-    "claim", "coverage", "capture", "range", "omission", "acceptance",
+    "claim", "coverage", "capture", "range", "omission",
     "population_definition", "population_size", "examined_count",
     "enumeration_source",
 }
@@ -1372,29 +1737,18 @@ SHARED_FIELD_NAMES = {
 
 
 lines = text.splitlines()
-PLACEHOLDERS = r"^\{\{|^tbd$|^todo$|^n/a$|^placeholder$|"
+def placeholder(value, words):
+    # A value is a placeholder only as a whole. A real record can mention
+    # such a word. An item that begins with an unfilled field is not filled.
+    return value.startswith("{{") or bool(re.fullmatch(
+        r"(?:\[[ x]\]\s*)?(?:step\s+[0-9]+\s*:\s*)?(?:tbd|todo|n/a|placeholder|" + words + r")\s*[.:]?", value, re.I))
 
-def sections(name, continuation=True, free=False):
-    bank = None
-    boundary = r"\b" if name == "Work" or continuation and not free else ""
-    for line in lines:
-        value = line.strip()
-        if re.match(r"^##\s+", value):
-            if bank is not None:
-                yield bank
-            bank = [value] if re.match(r"^##\s+" + name + boundary, value, re.I) else None
-        elif bank is not None:
-            if (continuation or name == "Maintenance notes") and value == "---":
-                yield bank
-                bank = None
-            else:
-                bank.append(line)
-    if bank is not None:
-        yield bank
+layout = PhaseSections(lines)
+sections = layout.sections
 
 def section_items(name, continuation=True, free=False):
     items = []
-    for bank in sections(name, continuation, free):
+    for bank in sections(name):
         start = len(items)
         for line in bank:
             value = line.strip()
@@ -1404,7 +1758,7 @@ def section_items(name, continuation=True, free=False):
                 items[-1] += " " + value
     return [item for item in items if item] if free else items
 
-new_format = any(sections("Implementation steps", free=True))
+new_format = bool(sections("Implementation steps"))
 
 def check_units():
     independence = field("unit_independence")
@@ -1442,18 +1796,14 @@ def check_units():
         die("irreversible-external keeps full ceremony per unit")
 
 def check_commands():
-    PLACEHOLDER = re.compile(
-        PLACEHOLDERS + r"^command [0-9]+$",
-        re.IGNORECASE,
-    )
     def shared_fields(item, names=SHARED_FIELD_NAMES):
         """Parse the #74/#79 evidence-row fields once and reject near misses."""
         result = {}
-        for left, right, quoted in _segments(item):
+        for left, right, quoted_capture in _segments(item):
             # Field extent has one owner. An undecided quoted capture is
             # never read as a shorter value.
-            if quoted is None:
-                die("ambiguous command metadata boundary: " + item)
+            if quoted_capture is None:
+                die("ambiguous command metadata boundary: " + quoted(item))
             segment = item[left:right].strip()
             match = re.match(
                 r"^([A-Za-z][A-Za-z0-9_ -]*?)\s*([:=])\s*(.*)$", segment)
@@ -1469,7 +1819,7 @@ def check_commands():
                 die(f"malformed evidence field `{raw_name}{separator}`; "
                     f"use `{normalized}: <value>`")
             if normalized in result:
-                die(f"duplicate evidence field `{normalized}:` in row: {item}")
+                die(f"duplicate evidence field `{normalized}:` in row: {quoted(item)}")
             result[normalized] = raw_value.strip()
         if "capture" in result:
             result["capture"] = capture_name(result["capture"])
@@ -1485,16 +1835,16 @@ def check_commands():
     def require_coverage_shape(item, fields):
         coverage = fields.get("coverage", "").casefold()
         if "coverage" in fields and coverage not in {"full", "partial"}:
-            die("invalid coverage tag (allowed: full / partial): " + item)
+            die("invalid coverage tag (allowed: full / partial): " + quoted(item))
         if coverage == "partial":
             missing = [name for name in ("range", "omission")
                        if not usable(fields.get(name, ""))]
             if missing:
                 die("`coverage: partial` requires explicit `range:` and "
-                    "`omission:`: " + item)
+                    "`omission:`: " + quoted(item))
         if coverage == "full" and re.search(
                 r"warning:\s*truncated output", item, re.I):
-            die("truncation marker contradicts `coverage: full`: " + item)
+            die("truncation marker contradicts `coverage: full`: " + quoted(item))
 
     # #3: tag every new command with its tested property and scope. Authorization
     # is separate. A completely untagged legacy bank receives a warning.
@@ -1502,6 +1852,176 @@ def check_commands():
     CONTROL_FIELDS = ("paraphrase_control", "inversion_control", "forbidden_instruction_phrases")
     change_class = field("change_class")
     local = change_class in {"reversible-local", "reversible-local-multi", "irreversible-local"}
+    # A local class also refuses a command that names an outside action:
+    # deploy, publish or release as a word or between colons and hyphens,
+    # docker push, kubectl apply, terraform apply, or a file of such a name
+    # that the command runs, in any letter case. An option, a word with a
+    # capital letter, a file that is not run and an operand of a program in
+    # OPERANDS_ONLY name none.
+    OPERANDS_ONLY = frozenset(
+        "[ awk basename cat cd chmod cmp cp cut diff dirname dotnet du echo egrep fgrep file find git grep head jq "
+        "less ln ls md5sum mkdir mv printf pytest readlink realpath rg rm rmdir sed sha256sum sort stat tail tar "
+        "test touch tree uniq unzip wc zip".split())
+    # Interpreters: options that take the next word, and the letters of
+    # those that run a text or only check the syntax.
+    INTERPRETERS = {
+        "bun": ("-c -r --config --cwd --env-file --preload", "ep"),
+        "deno": ("-L -c --config --import-map --lock --log-level", ""),
+        "lua": ("-l", "e"),
+        "node": ("-C -r --conditions --env-file --experimental-loader --import --loader --require --title", "cep"),
+        "perl": ("-C -D -F -I -M -m -x", "Ece"),
+        "php": ("-c -d -z", "lr"),
+        "python": ("-W -X --check-hash-based-pycs", "c"),
+        "ruby": ("-C -E -I -r", "ce"),
+        "ts-node": ("-O -P -r --compilerOptions --cwd --project --require", "ep"),
+        "tsx": ("-r --import --require --tsconfig", "cep"),
+    }
+    READS_CLUSTER = frozenset("api-resources api-versions auth cluster-info config describe diff explain get logs top version wait".split())
+    PACKAGE_VERBS = frozenset("add audit ci i info install list ls outdated pack remove t test uninstall view why".split())
+    # Behind these options `release` is a kind of build or a folder.
+    BUILD_OPTION = re.compile(r"--?(?:[Cbco]|(?i:build-?type|config(?:uration)?|flavou?r|mode|out(?:put)?(?:-?dir)?|preset|profile|variant))")
+
+    def bare(word):
+        # Without the version of a package or the arguments of a task.
+        return re.sub(r"(?<=.)(?:@[\w.^~-]*|\[[^\]]*\])$", "", word)
+
+    def action_word(word):
+        # In //ops:deploy or @acme/web:deploy a folder or package stands in front.
+        word = re.sub(r"^[\w@./-]*/[\w.-]*(?=:)", "", bare(word))
+        return not re.search(r"[/\\=\s]|\.\w+$", word) and any(part in actions for part in re.split(r"[:-]", word))
+
+    def action_file(word):
+        # A program, script, playbook or workflow file, with or without an ending.
+        name = bare(word).replace("\\", "/").rsplit("/", 1)[-1].lower()
+        stem, ending, _ = name.partition(".")
+        return not re.search(r"\.(?:spec|tests?)\.\w+$", name) and (
+            stem in actions or stem.partition("-")[0] in ("deploy", "publish") or not ending and action_word(name))
+
+    def acts_remotely(word):
+        # A workflow or a playbook. Any word of its name counts, as in npm-publish.yml.
+        return not actions.isdisjoint(re.split(r"\W+", word.lower()))
+
+    def names_action(words):
+        # Main text such as "npm run deploy" can stand in one argument.
+        return any(action_word(part) for before, word in zip(["", *words], words) if not word.startswith("-")
+                   and not (word == "release" and BUILD_OPTION.fullmatch(before)) for part in word.split())
+
+    def simple_commands(text):
+        # The simple commands in the program text of a shell.
+        for part in re.split(r"[;|&()\n]+", text):
+            words = re.sub(r"['\"$\x60]", " ", part).split()
+            while words and words[0] in ("!", "{", "do", "else", "if", "then", "until", "while"):
+                words.pop(0)
+            if words:
+                yield words
+
+    def outward(words):
+        while words and re.match(r"[A-Za-z_]\w*=", words[0]):
+            words = words[1:]
+        if not words:
+            return False
+        if action_file(words[0]):
+            return True
+        tool, rest = program_name(words[0]), words[1:]
+        if tool in ("docker-compose", "podman-compose"):
+            tool, rest = "docker", ["compose", *rest]
+        interpreter = (_INTERPRETER.fullmatch(tool) or tool in ("ts-node", "tsx")) and rest[:1] != ["x"]
+        if interpreter:
+            tool = re.sub(r"[0-9.]+$", "", tool)
+        tool = _PROGRAM_ALIASES.get(tool, tool)
+        if tool == "find" and (runs := [at for at, word in enumerate(rest) if word in _FIND_RUNS]):
+            return any(outward(rest[at+1:]) for at in runs)
+        if tool == "git" and operands_behind(rest, options["git"][1])[:1] == ["flow"]:
+            return "publish" in rest
+        if tool in OPERANDS_ONLY:
+            return False
+        texts = list(shell_texts(words))
+        if any(outward(command) for _, text in texts for command in simple_commands(" ".join(text))):
+            return True
+        if any(at == 0 for at, _ in texts) or tool == "ssh":
+            return False
+        if tool in _SHELL or tool in ("pwsh", "powershell"):
+            _, rest = shell_operands(rest) if tool in _SHELL else powershell_operands(tool, rest)
+            cut = rest.index("--") if "--" in rest else len(rest)
+            return (any(map(action_file, rest[:cut][:1])) or tool in _SHELL and names_action(rest[1:cut])
+                    or outward(rest[cut+1:]))
+        if interpreter:
+            values, ends = INTERPRETERS.get(tool, ("", "e"))
+            while rest and (rest[0].startswith("-") or tool in ("bun", "deno") and rest[0] == "run"):
+                option = rest[0]
+                for at, letter in enumerate(option[1:] if option[1:2] != "-" else "", 2):
+                    if tool == "python" and letter == "m":
+                        return outward(option[at:].split() + rest[1:])
+                    if letter in ends:
+                        return False
+                    if "-" + letter in values.split():
+                        break
+                if option in ("--check", "--eval", "--print"):
+                    return False
+                rest = rest[1:] if option == "run" else behind_option(rest, values)
+            return any(map(action_file, rest[:1])) or names_action(rest)
+        if tool == "ansible-playbook":
+            return (not {"--syntax-check", "--check", "-C", "--list-hosts", "--list-tasks", "--list-tags"} & set(rest)
+                    and any(acts_remotely(word) for word in rest if not word.startswith("-")))
+        if tool in build:
+            values = build[tool][1]
+            while rest := operands_behind(rest, values):
+                if action_word(rest[0]):
+                    return True
+                rest = rest[1:]
+            return False
+        # Follow the words of the program to the one that it starts.
+        whole = rest
+        key, rest, other = program_started(tool, rest)
+        if other is not None:
+            # npm exec, npx, pnpm exec and yarn exec also take a whole command as text.
+            texts = [word[7:] for word in whole if word.startswith("--call=")]
+            if tool in ("npm", "npx", "pnpm", "yarn"):
+                texts += [command.pop(0) for command in other if command and " " in command[0]]
+            return any(map(outward, other)) or any(outward(command) for text in texts for command in simple_commands(text))
+        if tool == "gh":
+            if rest[:2] == ["workflow", "run"]:
+                named = operands_behind(rest[2:], "-F -R -f -r --field --raw-field --ref --repo")[:1]
+                return any(map(acts_remotely, named))
+            return rest[:1] == ["release"] and operands_behind(rest[1:], "-R --repo")[:1] not in (
+                [], ["view"], ["list"], ["download"], ["verify"], ["verify-asset"])
+        if tool == "docker":
+            words = key.split()[1:] + rest
+            return words[:1] == ["push"] or words[:1] in (["compose"], ["image"], ["stack"]) and words[1:2] in (["push"], ["deploy"])
+        if tool == "kubectl":
+            return rest[:1] == ["apply"] or not READS_CLUSTER & set(rest[:1]) and names_action(rest)
+        if tool == "terraform":
+            return rest[:1] == ["apply"]
+        if tool in ("npm", "pnpm", "yarn"):
+            return not PACKAGE_VERBS & set(rest[:1]) and names_action(rest[:rest.index("--")] if "--" in rest else rest)
+        parts = " ".join(whole).split()
+        return names_action(whole) or any(pair in (("docker", "push"), ("kubectl", "apply"), ("terraform", "apply"))
+                                          for pair in zip(map(program_name, parts), parts[1:]))
+
+    def readings(stage):
+        # The words of a stage, and once more with each backslash outside
+        # quotation marks as the separator of a Windows path.
+        words = (stage.executable, *stage.args)
+        yield [str(word) for word in words]
+        yield [word.raw.replace("\\", "/") if re.fullmatch(r"[\w.:~@+\\/-]+", word.raw) else str(word) for word in words]
+
+    # The scripts of this skill, in the spellings that its documents print.
+    SHIPPED = re.compile(
+        r"(?:\$\{IMPLEMENTAUDIT_SKILL_DIR(?::-(?:[^${}\s]*/)?skills/implementaudit)?\}|\$IMPLEMENTAUDIT_SKILL_DIR|"
+        r"(?:(?:~|\$HOME|\$\{HOME\}|[A-Za-z]:)?/|\./)?(?:(?!\.\.?/)[^/$\x60\"'*?\[\]{}~<>|&;\x00-\x1f]+/)*skills/implementaudit)"
+        r"/scripts/([^/]+)")
+    def shipped(word):
+        spelled = word.raw.replace('"', "") if variable in word else word.replace("\\", "/")
+        match = SHIPPED.fullmatch(spelled)
+        return bool(match) and match[1] in sys.argv[4].split()
+
+    # Another script of a local class is a file inside the tree. Its path can
+    # have spaces and letters outside ASCII. Windows PowerShell joins its
+    # words, so a space ends the name there, and it reads dashes and
+    # quotation marks outside ASCII as its own.
+    TREE_SCRIPT = re.compile(r"(?:\./)?(?:(?!\.\.?/)[^\s/:*?\"<>|~$+\x00-\x1f\x7f-][^/:*?\"<>|\x00-\x1f\x7f]*/)*"
+                             r"(?!\.\.?$)[^\s/:*?\"<>|~$+\x00-\x1f\x7f-][^/:*?\"<>|\x00-\x1f\x7f]*")
+
     # This is a declaration check. Never evaluate any part of the command.
     # Keep lexical adjacency (an IO number must touch its redirect) and
     # distinguish quoted data from control operators before removing quotes.
@@ -1532,13 +2052,20 @@ def check_commands():
             # A backslash can name a module command. Later words have a
             # bounded alphabet, not a guarantee of verbatim argv delivery.
             # cmd without /c reads stdin and /c is outside this grammar.
+            name = words[-1].replace("\\", "/") if words else ""
+            if tool == "powershell":
+                name = re.sub(r"[^\x00-\x7f\s\u2010-\u201f]", "x", name)
             inline = tool == "cmd" or (tool == "powershell" and (
-                not words or "/" not in words[-1].replace("\\", "/")
-                or not re.match(r"(?:[A-Za-z_]|[.](?![0-9]))", words[-1])
+                not words or "/" not in name
+                or not re.match(r"(?:[A-Za-z_]|[.](?![0-9]))", name)
                 or ("\\" in words[-1] and not words[-1].lower().endswith(".ps1"))
                 or not all(re.fullmatch(r"[A-Za-z0-9_./\\=:-]+", word) for word in words[:-1])))
+            if posix and words and shipped(words[-1]):
+                # A command that the script starts is judged by itself.
+                behind = stage.args[len(stage.args)-len(words)+1:]
+                return moved or "--" in behind and classify(Invocation(behind[behind.index("--")+1:]))
             return (not words or unresolved(words[-1]) or moved or inline or
-                    not _SCRIPT_FILE.fullmatch(words[-1].replace("\\", "/")))
+                    not (_SCRIPT_FILE if tool == "powershell" else TREE_SCRIPT).fullmatch(name))
         if tool in ("publish", "deploy", "release", "eval", "exec", "xargs", "nohup", "timeout", "builtin",
                     "source", ".", "if", "then", "else", "while", "until", "for", "case", "coproc",
                     "nice", "ionice", "stdbuf", "setsid", "chrt", "taskset", "flock", "doas", "busybox"):
@@ -1592,21 +2119,26 @@ def check_commands():
         # The same logical anchor that DONE uses. Physical checks stay there.
         outside = capture_foreign(capture, root) if usable(capture) else None
         if outside:
-            die("unsupported external read dependency: foreign " + outside + " capture: " + item)
-    for item in mandatory_commands(lines):
-        row = Declaration(item, die)
+            die("unsupported external read dependency: foreign " + outside + " capture: " + quoted(item))
+    def declaration_error(message):
+        die(quoted(message))
+    command_lines = (line for bank in sections("Mandatory commands")
+                     for line in ("## Mandatory commands", *bank))
+    for item in mandatory_commands(command_lines):
+        row = Declaration(item, declaration_error)
         command, fields = row.command, row.fields
-        if local and any(classify(stage) for stage in row.stages):
-            die(f"{change_class} cannot authorize external mutation commands")
-        if not command or PLACEHOLDER.search(command):
+        if local and any(classify(stage) or stage.tool and any(map(outward, readings(stage))) for stage in row.stages):
+            die(f"{change_class} cannot authorize external mutation commands\n"
+                f"validate-phase: refused command row: {quoted(item)} (a command that this check cannot read refuses too)")
+        if not command or placeholder(command, "command [0-9]+"):
             continue
         items.append(item)
         contained(row.capture, item)
         if "property" in fields or "coverage" in fields:
             if not usable(fields.get("expected")):
-                die("tagged mandatory command needs expected success shape: " + item)
+                die("tagged mandatory command needs expected success shape: " + quoted(item))
         elif not re.search(r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?|last ~?10 lines)\b", item, re.I):
-            die("mandatory command needs expected success shape: " + item)
+            die("mandatory command needs expected success shape: " + quoted(item))
         require_coverage_shape(item, fields)
         if "coverage" in fields:
             covered.append(row)
@@ -1615,19 +2147,19 @@ def check_commands():
         tagged.append(item)
         kind = fields["property"].casefold()
         if kind not in {"structural", "behavioral", "provenance"}:
-            die("invalid evidence property tag (authorization is a separate gate): " + item)
+            die("invalid evidence property tag (authorization is a separate gate): " + quoted(item))
         if not usable(fields.get("scope")):
-            die("property-tagged command lacks `scope:`: " + item)
+            die("property-tagged command lacks `scope:`: " + quoted(item))
         if kind == "behavioral":
             acceptance = fields.get("acceptance", "").casefold()
             if not acceptance:
-                die("missing `acceptance:`: " + item)
+                die("missing `acceptance:`: " + quoted(item))
             if acceptance not in {"free-text", "non-textual"}:
-                die("bad `acceptance:`: " + item)
+                die("bad `acceptance:`: " + quoted(item))
             if acceptance == "free-text":
                 for key in CONTROL_FIELDS:
                     if not usable(fields.get(key)):
-                        die(f"missing `{key}:`: " + item)
+                        die(f"missing `{key}:`: " + quoted(item))
 
     if not items:
         die("## Mandatory commands needs at least one non-placeholder list item")
@@ -1642,16 +2174,16 @@ def check_commands():
         item, fields, target = row.source, row.fields, row.capture
         value = fields["coverage"].casefold()
         if not usable(fields.get("capture", "")):
-            die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + item)
+            die('coverage-tagged mandatory command lacks a concrete `capture:` file: ' + quoted(item))
         if not usable(target):
             die("full capture requires a nonempty literal target")
         key = row.location(root)[3]
         if key in captures:
             die("mandatory commands must not share a capture file")
         captures.add(key)
-        row.whole(die)
+        row.whole(declaration_error)
         if value == "partial":
-            die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + item)
+            die('mandatory commands require `coverage: full`; partial capture is diagnostic only: ' + quoted(item))
 
     # #79: complete claims need lossless capture and a mechanical denominator.
     # Supplying those fields for a sample does not make it a census.
@@ -1782,17 +2314,13 @@ def check_steps():
         r"handle (it )?appropriately|the relevant modules?\b",
         re.IGNORECASE,
     )
-    PLACEHOLDER = re.compile(
-        PLACEHOLDERS + r"step [0-9]+ title|stop_condition",
-        re.IGNORECASE,
-    )
 
     work_items = section_items("Work", free=True)
     step_items_raw = section_items("Implementation steps", free=True)
     vague_hits = [i for i in work_items + step_items_raw if VAGUE.search(i)]
     if vague_hits:
         die("vague step language is not executable by a fresh executor; name exact files/symbols and the precise change: "
-            + "; ".join(vague_hits[:3]))
+            + "; ".join(map(quoted, vague_hits[:3])))
 
     if not new_format:
         sys.stderr.write(
@@ -1801,7 +2329,7 @@ def check_steps():
             "per-step verification (see templates/phase-goal.txt)\n")
         return
 
-    steps = [i for i in step_items_raw if not PLACEHOLDER.search(i)]
+    steps = [i for i in step_items_raw if not placeholder(i, "step [0-9]+ title")]
     if not steps:
         die("## Implementation steps needs at least one non-placeholder step item")
 
@@ -1811,7 +2339,7 @@ def check_steps():
                           and PATHISH.search(s))]
     if bad_target:
         die("each implementation step names its exact target (file path, plus symbol when symbol precision is material): "
-            + "; ".join(bad_target[:3]))
+            + "; ".join(map(quoted, bad_target[:3])))
 
     EXPECTED = re.compile(
         r"\b(expected|expects|exit 0|passes|pass|no errors|outputs?)\b",
@@ -1822,14 +2350,14 @@ def check_steps():
                          and EXPECTED.search(s))]
     if no_verify:
         die("each implementation step carries its own verify: command with expected success shape — commands only at the end of the phase do not reconstruct multi-step work: "
-            + "; ".join(no_verify[:3]))
+            + "; ".join(map(quoted, no_verify[:3])))
 
-    if (not re.search(r"(?mi)^##\s+Scope boundaries", text)
-            or not re.search(r"(?mi)^Out of scope:", text)):
+    if not any(re.match(r"^Out of scope:",line,re.I|re.A)
+               for bank in sections("Scope boundaries") for line in bank):
         die("new-format spec requires ## Scope boundaries with an `Out of scope:` line")
 
     stop_items = [i for i in section_items("STOP conditions", free=True)
-                  if not PLACEHOLDER.search(i)]
+                  if not placeholder(i, "stop_condition")]
     if not stop_items:
         die("new-format spec requires ## STOP conditions with at least one non-placeholder item")
     GENERIC_STOP = re.compile(
@@ -1846,17 +2374,17 @@ def check_steps():
 failed = False
 for required in ("Work", "Current state excerpts", "Acceptance criteria",
                  "Mandatory commands", "Evidence required", "Maintenance notes", "Rollback"):
-    if not any(sections(required)):
+    if not sections(required):
         label = "Rollback / defer path" if required == "Rollback" else required
         sys.stderr.write(f"validate-phase: missing section: ## {label}\n")
         failed = True
 for section, placeholders in (
-    ("Acceptance criteria", r"criterion [0-9]|work bullet|command [0-9]|evidence [0-9]|why one sentence|one.?line.?task"),
-    ("Current state excerpts", "current state"),
-    ("Evidence required", "evidence [0-9]"),
-    ("Maintenance notes", "maintenance note"),
+    ("Acceptance criteria", r"criterion [0-9]+|work bullet(?: [0-9]+)?|command [0-9]+|evidence [0-9]+|why one sentence|one.?line.?task"),
+    ("Current state excerpts", "current state(?: [0-9]+)?"),
+    ("Evidence required", "evidence [0-9]+"),
+    ("Maintenance notes", "maintenance note(?: [0-9]+)?"),
 ):
-    if not any(item and not re.search(PLACEHOLDERS + placeholders, item, re.I)
+    if not any(item and not placeholder(item, placeholders)
                for item in section_items(section, continuation=False)):
         sys.stderr.write(f"validate-phase: ## {section} needs at least one non-placeholder list item\n")
         failed = True
@@ -1874,61 +2402,67 @@ if not failed and sys.argv[2]:
     except ValueError as error:
         die(str(error))
 budget = budget_field(live_fields(lines), die)
-# Export the decision with this observation. Do not rediscover its trigger
-# through a second, narrower shell expression or read the file again here.
-sys.stdout.buffer.write(hashlib.sha256(phase_bytes).hexdigest().encode() + b"\n" +
-                        (b"inactive\n" if budget in (None, "none") else b"active\n") + text.encode())
+# Only export decisions and validated single-line values to the shell.
+# Keep the digest bound to the physical input, including any literal NUL.
+missing = []
+for marker in ("IMPLEMENTAUDIT_PHASE_START", "IMPLEMENTAUDIT_PHASE_VERIFY",
+               "AGENTS_UPDATE_DECISION", "CONTINUITY_DECISION", "IMPLEMENTAUDIT_PHASE_DONE"):
+    if marker not in text:
+        missing.append("missing marker: " + marker)
+for name in ("Run root", "Baseline ref", "Owner/source", "Task", "Type", "Depends on phases"):
+    if not re.search("^" + re.escape(name) + ":", text, re.M | re.I | re.ASCII):
+        missing.append("missing field: " + name + ":")
+if not re.search("Markdown fallback:", text, re.I | re.ASCII):
+    missing.append("missing literal field: Markdown fallback:")
+
+active = budget not in (None, "none")
+if sys.argv[3]=="--digest" or active:
+    layout.require_unambiguous(lambda reason: die("projection: "+reason))
+values = []
+problem = ""
+if active:
+    for suffix in ("receipt", "launch", "producer stub", "command hash", "terminal artifact", "environment keys"):
+        key = "Rehearsal " + suffix
+        pattern = re.compile(r"^[ \t]*" + re.escape(key) + r"[ \t]*:(.*)$", re.I | re.ASCII)
+        entries = [m[1].strip(" \t") for line in lines if (m := pattern.fullmatch(line))]
+        if len(entries) != 1 or not entries[0] or "\x00" in entries[0]:
+            problem = "non-none budget requires one " + key
+            break
+        if entries[0] == "none":
+            problem = "non-none scarce budget requires " + key
+            break
+        values.append(entries[0])
+
+output = [hashlib.sha256(phase_bytes).hexdigest(), "active" if active else "inactive",
+          str(len(missing)), *missing, problem or "ok"]
+if active and not problem:
+    output.extend(values[:3])
+sys.stdout.buffer.write(("\n".join(output) + "\n").encode())
 sys.exit(failed)
 PY
 )" || err "phase content validation failed"
-# A failed reader may have produced no observation. Do not validate
-# an invented empty phase or obscure the actual refusal with false errors.
 if (( errors > 0 )) && [[ -z $content ]]; then
   exit 1
 fi
-observed="${content%%$'\n'*}"
-content="${content#*$'\n'}"
-budget="${content%%$'\n'*}"
-content=$'\n'"${content#*$'\n'}"
-
-for marker in IMPLEMENTAUDIT_PHASE_START IMPLEMENTAUDIT_PHASE_VERIFY \
-              AGENTS_UPDATE_DECISION CONTINUITY_DECISION IMPLEMENTAUDIT_PHASE_DONE; do
-  [[ $content == *"$marker"* ]] || err "missing marker: $marker"
-done
-shopt -s nocasematch
-for field in "Run root" "Baseline ref" Owner/source Task Type "Depends on phases"; do
-  [[ $content == *$'\n'"$field:"* ]] || err "missing field: $field:"
-done
-[[ $content == *"Markdown fallback:"* ]] || err "missing literal field: Markdown fallback:"
-shopt -u nocasematch
-
-# ---------------------------------------------------------------------------
-# Final verdict
-# ---------------------------------------------------------------------------
+observation=()
+while IFS= read -r line; do observation+=("$line"); done <<<"$content"
+observed="${observation[0]-}"
+budget="${observation[1]-}"
+count="${observation[2]-}"
+[[ $observed =~ ^[0-9a-f]{64}$ && ( $budget == active || $budget == inactive ) &&
+   $count =~ ^([0-9]|1[0-2])$ && ${#observation[@]} -ge 4+count ]] || fail "missing budget observation"
+for ((i=0; i<count; i++)); do err "${observation[3+i]}"; done
 if (( errors > 0 )); then
   printf 'validate-phase: %d error(s); see templates/phase-goal.txt in the skill directory for the canonical filled shape\n' "$errors" >&2
   exit 1
 fi
 
-phase_values() {
-  sed -nE "s/^[[:blank:]]*$1[[:blank:]]*:[[:blank:]]*(.*[^[:blank:]])?[[:blank:]]*$/\\1/Ip" <<<"$content"
-}
-[[ $budget == active || $budget == inactive ]] || fail "missing budget observation"
 if [[ $budget == active ]]; then
   [[ ${2:-} != --observe ]] || fail "observation cannot rehearse a scarce resource"
-  phase_field() {
-    local value
-    value="$(phase_values "$1")" || exit 1
-    [[ -n $value && $value != *$'\n'* ]] || fail "non-none budget requires one $1"
-    [[ $value != none ]] || fail "non-none scarce budget requires $1"
-    printf '%s\n' "$value"
-  }
-  rehearsal="$(phase_field 'Rehearsal receipt')" || exit 1
-  launch="$(phase_field 'Rehearsal launch')" || exit 1
-  producer_stub="$(phase_field 'Rehearsal producer stub')" || exit 1
-  for field in 'command hash' 'terminal artifact' 'environment keys'; do phase_field "Rehearsal $field" >/dev/null; done
-  IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="$producer_stub" \
-    bash "$script_dir/check-authorization-binding.sh" --phase "$phase_file" --rehearsal "$rehearsal" --launch "$launch" ||
+  [[ ${observation[3]} == ok ]] || fail "${observation[3]}"
+  [[ ${#observation[@]} == 7 ]] || fail "missing budget observation"
+  IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="${observation[6]}" \
+    bash "$script_dir/check-authorization-binding.sh" --phase "$phase_file" --rehearsal "${observation[4]}" --launch "${observation[5]}" ||
     fail "rehearsal failed; repair manually and re-run"
 fi
 

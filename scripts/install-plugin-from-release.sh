@@ -95,6 +95,7 @@ args=(--install-plugin "$host" "$host_root" "$asset")
 if [ -n "$allow_downgrade" ]; then
   args+=("$allow_downgrade")
 fi
-"${py_cmd[@]}" scripts/package-contract.py "${args[@]}"
+# A folder name that the console cannot show must not fail a finished install.
+PYTHONIOENCODING=":backslashreplace" "${py_cmd[@]}" scripts/package-contract.py "${args[@]}"
 
 printf 'install-plugin-from-release: staged-copy proof complete; native host discovery not claimed\n'

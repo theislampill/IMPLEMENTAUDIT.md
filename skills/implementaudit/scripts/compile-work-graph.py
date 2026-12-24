@@ -1464,8 +1464,8 @@ def _native_document(data, path, schema):
     if obj.get('schema') != schema:
         raise WorkGraphError(f'{path}: unknown native metadata schema')
     return obj
-_NATIVE_STATIC_OWNER_SHA256 = 'e6dec3de21ab166c8c37064e58339501a53e38af2e5e81e78a8343e3c1a25c3f'
-_NATIVE_STATIC_OWNER_BYTES = 554907
+_NATIVE_STATIC_OWNER_SHA256 = 'b6c3bcde5c548616f20ad485de3bafa8deee8aa7860093593b936080074b8bee'
+_NATIVE_STATIC_OWNER_BYTES = 556184
 def _profile_sizes(rows):
     return {digest: int(size) for digest, size in (row.split() for row in rows.splitlines() if row)}
 
@@ -1536,6 +1536,7 @@ dbfe7f5e15f5b763d9ea2700cd19684452b7e151f84146eee62ee280e0d1c2ea 549799
 e61c1f30d0409fff3994f6b1eea6be9742685a9d0621770d6e3ad35e6f4c5a00 552353
 d1d162413e2290459e9803d86f55c6476512b71b64d4809d2bcedc2c5fd5bb94 553630
 e6dec3de21ab166c8c37064e58339501a53e38af2e5e81e78a8343e3c1a25c3f 554907
+b6c3bcde5c548616f20ad485de3bafa8deee8aa7860093593b936080074b8bee 556184
 e851734f2eefa852096891c1898952861fe67fddea1b89b297c3ab0433f9e9e4 446781
 d6bce82752917ee44569e28d0e9747f1d48547ef41af07869685d0edc87027a0 457239
 9b393a197644f0cab8a7165a06b00589c24eadce076b428a1bb6ffd493648934 454405
@@ -1568,8 +1569,11 @@ NATIVE_READ_MAX_ENTRIES = 4096
 NATIVE_READ_MAX_FILE_BYTES = 16 * 1024 * 1024
 NATIVE_READ_MAX_TOTAL_BYTES = 64 * 1024 * 1024
 NATIVE_STATIC_MAX_DEPTH = 16
-def _source_identity(info):
-    return (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+def _source_identity(info, *, across=False):
+    # Windows has a creation time as st_ctime for a path and, from CPython
+    # 3.12, a change time for an open file. Between the two leave it out.
+    fields = (info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns)
+    return fields if across else (*fields, info.st_ctime_ns)
 
 def _profiled_source(path, profiles, changed, aliased, *, single_link=False):
     import stat
@@ -1577,16 +1581,16 @@ def _profiled_source(path, profiles, changed, aliased, *, single_link=False):
     if (not stat.S_ISREG(before.st_mode) or getattr(before, 'st_file_attributes', 0) & 0x400
             or single_link and (before.st_nlink != 1 or path.resolve(strict=True) != path)):
         raise aliased
-    def identity(info):
-        return (_source_identity(info), info.st_nlink if single_link else None)
+    def identity(info, across=False):
+        return (_source_identity(info, across=across), info.st_nlink if single_link else None)
     flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
     with os.fdopen(os.open(path, flags), 'rb') as stream:
-        opened = identity(os.fstat(stream.fileno()))
-        if opened != identity(before):
+        opened = os.fstat(stream.fileno())
+        if identity(opened, True) != identity(before, True):
             raise changed
         raw = stream.read(max(profiles.values()) + 1)
-        after = identity(os.fstat(stream.fileno()))
-    if opened != after or after != identity(path.lstat()) or len(raw) != profiles.get(_sha256(raw)):
+        after = os.fstat(stream.fileno())
+    if identity(opened) != identity(after) or identity(before) != identity(path.lstat()) or len(raw) != profiles.get(_sha256(raw)):
         raise changed
     return raw
 
@@ -2117,8 +2121,8 @@ _NATIVE_COMBINED_CURRENT_PAIR_V1 = (
 _NATIVE_SIX_SOURCE_PAIR_V1 = (
     '50e2417a05007b34f38417fb891c8e6f806c7df25d008659939f2dc08b2a0383',
     'd8b046b5417dce13ed66a5ac5fffaf3d18fae40c97d42aef8b38470500d575a6')
-_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '75b369d927b2817fed144f86713d79c31f6a16801ad801603cc22885b9512ac6'
-_NATIVE_CONTINUITY_TRANSPORT_BYTES = 209310
+_NATIVE_CONTINUITY_TRANSPORT_SHA256 = '19cca86ad954820de3487b3e151c5dfc0cdf077788d12a66d793da64cb0eef57'
+_NATIVE_CONTINUITY_TRANSPORT_BYTES = 210401
 
 
 def _native_six_source_transport_v1(owner, claim_raw, validate_raw):
@@ -2463,6 +2467,7 @@ b7b61f737ed9bd5916f404697595f832f20700e27bc363025ce6e31f41f33ec5 428297
 31ae41689c9f2bea9d6419d6a68b6c1e2d1a0cb3d5a1819c42fcffab07d6b1e3 428779
 49cb3cf5c899bba73893b3e31453373bd3d7bfeeedbeadff99ec01547d296f56 429020
 4ec415048ada3f05a649fb0dff9c4fff50f4ca7ff01b56b9b61e7ca0dd1bef65 429261
+45b5439dfbb4b54d822d37daec1cc105e978cb0c1a2ad782c2c5ae0c6edd1554 429502
 8101a2a2fd68059ca4bf1e04e9c486e402c4fea2a129d673dd11773a56e347cf 411261
 1a3849c63bef757c0b89ccd42dbc5c146857647b49165756791fa3d481302445 410626
 ad0367c90db2a23580a2f37ecb6b87d2b774e04ce524a95bf159f038062fafa4 375105

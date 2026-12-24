@@ -82,19 +82,28 @@ if path.is_dir():
 else:
     sources = [path]
 # BEGIN generated record syntax (scripts/record-syntax.py)
-def iter_declarations(lines, blocks=None, boundaries=False):
+def iter_declarations(lines, blocks=None, boundaries=False, records=None):
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing. A caller may name
+    # the complete records that still count in a block not labelled example.
     fence=""
     for index,line in enumerate(lines):
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$" if fence else
+                   r"^\s*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
                 if blocks is not None:
                     blocks.append((language,"\n".join(content)))
                 fence=""
-            elif blocks is not None:
-                content.append(line)
-        elif m:
-            fence,language,content=m[1],m[2].strip().lower(),[]
+            else:
+                if blocks is not None:
+                    content.append(line)
+                text=re.sub(r"^[ \t]{0,%d}" % indent,"",line)
+                if records and language!="example" and records(text):
+                    yield index,text
+                    continue
+        elif m and not (m[1][0]=="\x60" and "\x60" in m[2]):
+            fence,language,content,indent=m[1],m[2].strip().lower(),[],m.start(1)
         else:
             yield index,line
             continue
@@ -111,10 +120,11 @@ def live_lines(text, boundaries=False):
 def andon_cells(line):
     # A decision row must have two complete borders. Keep every interior
     # column, including empty cells. Data never selects its own layout.
+    # An escaped pipe is text of its cell.
     row = line.strip()
-    if not row.startswith("|") or not row.endswith("|") or len(row)<2:
+    if not row.startswith("|") or not re.search(r"(?<!\\)\|$",row) or len(row)<2:
         return None
-    return [cell.strip() for cell in row[1:-1].split("|")]
+    return [cell.strip() for cell in re.split(r"(?<!\\)\|",row[1:-1])]
 
 def andon_header(cells):
     if not cells or cells[0]!="#":
@@ -128,7 +138,7 @@ def andon_header(cells):
 # END generated record syntax
 
 def contract_lines(source):
-    return list(live_lines(source.read_text(encoding="utf-8")))
+    return list(live_lines(source.read_text(encoding="utf-8-sig")))
 
 
 source_text = {source: contract_lines(source) for source in sources}
@@ -143,6 +153,11 @@ lines = [
     )
 ]
 
+
+def quoted(value):
+    if isinstance(value,str) and ("\0" in value or "\\x" in value):
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
 
 def die(message):
     print(f"{path}: {message}", file=sys.stderr)
@@ -165,10 +180,10 @@ def fields(line, prefix, expected):
     order = []
     for part in parts:
         if ":" not in part:
-            die(f"{prefix[:-1]} malformed field: {part}")
+            die(f"{prefix[:-1]} malformed field: {quoted(part)}")
         key, value = (item.strip() for item in part.split(":", 1))
         if key in values or key not in expected or not value:
-            die(f"{prefix[:-1]} duplicate, unknown, or empty field: {key}")
+            die(f"{prefix[:-1]} duplicate, unknown, or empty field: {quoted(key)}")
         values[key] = value
         order.append(key)
     if order != list(expected):
@@ -195,7 +210,18 @@ andon_occurrences = {}
 andon_source = (base / "STATE.md") if path.is_dir() else path
 if andon_source.is_file() and not andon_source.is_symlink():
     andon_lines = contract_lines(andon_source)
-    headings = [index for index, line in enumerate(andon_lines) if re.fullmatch(r"[ \t]*##[ \t]+Andon log[ \t]*",line,re.I)]
+    titles={name.lower():name for name in ['Andon log']}
+    for heading in andon_lines:
+        if "##" not in heading:
+            continue
+        if re.fullmatch(r"##[ \t]+(?:"+"|".join(titles)+r")[ \t]*",heading,re.ASCII|re.I):
+            continue
+        folded=re.sub(r"[ \t\x1f\xa0\u1680\u2000-\u200a\u202f\u205f\u3000]+"," ",heading).strip(" ")
+        if folded.startswith("## "):
+            title=folded[3:].translate({304:105,305:105,383:115,8490:107})
+            if title.isascii() and title.lower() in titles:
+                die("STATE.md unsupported section heading: "+titles[title.lower()])
+    headings = [index for index, line in enumerate(andon_lines) if re.fullmatch(r"[ \t]*##[ \t]+Andon log[ \t]*",line,re.I|re.ASCII)]
     if len(headings) > 1:
         die("canonical Andon surface requires exactly one ## Andon log section")
     section = []

@@ -147,6 +147,54 @@ def main():
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
         claim = 'claim: C1 | surface: source | status: verified | evidence-surface: source'
+        # Complete rows inside a real code block still reach their owners.
+        def block(line):
+            return "- ~~~text\n  " + line + "\n  ~~~"
+        for correct in (True, False):
+            suffix = 'accepted' if correct else 'refused'
+            content = claim if correct else claim.replace('verified', 'verified | status: failed')
+            case('report-block-' + suffix, 'TERMINAL_CLOSURE', correct,
+                 lambda r, p: replace(p, claim, block(content)),
+                 contains='' if correct else 'ambiguous closure claim field')
+            anchor = 'AUDIT_VERIFY_ANCHOR: ' + head
+            case('report-identity-' + suffix, 'TERMINAL_CLOSURE', correct,
+                 lambda r, p: replace(p, anchor, block(anchor) if correct else '- ' + anchor),
+                 contains='' if correct else 'required final audit identity missing: AUDIT_VERIFY_ANCHOR')
+            def terminal_state(root, record):
+                with (root/'STATE.md').open('a') as state:
+                    state.write('\nIMPLEMENTAUDIT_RUN_COMPLETE\n' if correct else '\nAUDIT_COMPLETE: later\n')
+            case('repeated-state-marker-' + suffix, 'TERMINAL_CLOSURE', correct, terminal_state,
+                 contains='' if correct else 'exclusive final terminal marker order is missing')
+            def packet_block(root, record):
+                rows = record.read_text().splitlines()
+                fields = [line for line in rows if not line.startswith('packet_content_hash:') and line != 'AUDIT_HANDOFF']
+                fields.append('| Phase | 1 |')
+                if not correct:
+                    fields.append('- Phase: 2')
+                body = '- ~~~text\n' + ''.join('  ' + line + '\n' for line in fields) + '  ~~~\nAUDIT_HANDOFF\n'
+                signature = hashlib.sha256(body.encode()).hexdigest()
+                record.write_bytes(body.replace('  ~~~\n', '  packet_content_hash: ' + signature + '\n  ~~~\n').encode())
+            case('list packet 手順-' + suffix, 'AUDITED_HANDOFF', correct, packet_block,
+                 contains='' if correct else 'duplicate key Phase')
+            def steer_path(root, record):
+                state = root / 'STATE.md'
+                path = root if correct else root.parent
+                replace(state, '| Steer directory | ' + str(root) + ' |', '| Steer directory | ' + path.as_posix() + '/ |')
+            case('rapport final 結果-' + suffix, 'TERMINAL_CLOSURE', correct, steer_path,
+                 contains='' if correct else 'closure steer inventory does not select this run root')
+            def phase_title(root, record):
+                phase = root/'phases/phase-1.md'
+                replace(phase, '# Phase 1', '# **Phase-1**' if correct else '# **Phase-2**')
+                replace(root/'STATE.md', '| Phase | 1 |', '| Phase | phases/phase-1.md |')
+            case('named-phase-' + suffix, 'TERMINAL_CLOSURE', correct, phase_title,
+                 contains='' if correct else "phase identity differs: phases/phase-1.md has '# **Phase-2**")
+            def repeated_response(root, record):
+                response = root / 'response.md'
+                response.write_text('AUDIT_HANDOFF\n' if correct else 'AUDIT_HANDOFF\nAUDIT_HANDOFF\n')
+                return ['--response-record', str(response)]
+            case('repeated-response-' + suffix, 'AUDITED_HANDOFF', correct, repeated_response,
+                 contains='' if correct else 'one exclusive handoff marker is required')
+
         for order in ('verified | status: failed', 'failed | status: verified'):
             case('r37-conflicting-claim-' + order.split()[0], 'TERMINAL_CLOSURE', False,
                  lambda r, p: replace(p, claim, claim.replace('verified', order)),
@@ -495,6 +543,53 @@ def main():
         case('missing-andon-phase', 'AUDITED_HANDOFF', False,
             lambda r,p: (andon(r,p),replace(p,'Phase: 1\n','')) and None, contains='phase mismatch')
         case('andon-handoff-positive', 'AUDITED_HANDOFF', True, andon)
+
+        # Compare the text carried by the table to the receiver's actual
+        # field, preserving all other characters and the physical digest.
+        for label, before in (('Next owner action', 'Owner supplies the terminal request-17 result'),
+                              ('Remaining blocker', 'provider request-17 is unavailable')):
+            for layout in ('plain', 'bullet', 'fenced', 'table'):
+                for agree in (True, False):
+                    def compare_action(root, packet):
+                        andon(root, packet)
+                        value = 'Run ' + chr(96) + 'npm test | tail -5' + chr(96) + ' again and read the log'
+                        replace(root/'STATE.md', before, value.replace('|', r'\|'))
+                        if not agree:
+                            value = value.replace('tail', 'head')
+                        line = label + ': ' + value
+                        if layout == 'bullet':
+                            line = '- ' + line
+                        elif layout == 'fenced':
+                            line = '~~~text\n' + line + '\n~~~'
+                        elif layout == 'table':
+                            line = '| ' + label + ' | ' + value.replace('|', r'\|') + ' |'
+                        replace(packet, label + ': ' + before, line)
+                    case('pipeline-' + label.split()[0] + '-' + layout + '-' + str(agree),
+                         'AUDITED_HANDOFF', agree, compare_action,
+                         contains='' if agree else 'Andon handoff record differs from current blocker/action')
+
+        # Use the same required field and reissue the packet digest in
+        # case(). Only table values need to escape the pipeline character.
+        def history(root, packet, form, block):
+            andon(root, packet)
+            label = 'Probe and escalation history'
+            detail = 'Ran cat provider.log | grep request-17 before escalation'
+            cell = detail.replace('|', r'\|') if form == 'escaped' else detail
+            line = {'plain': label + ': ' + detail, 'bullet': '- ' + label + ': ' + detail,
+                    'escaped': f'| {label} | {cell} |', 'third': f'| {label} | {cell} |'}[form]
+            if block:
+                line = '- ~~~' + block + '\n  ' + line + '\n  ~~~'
+            replace(packet, label + ': evidence/owner-request.md records provider checks and escalation', line)
+
+        for block in ('', 'text', 'example'):
+            for form in ('escaped', 'plain', 'bullet', 'third'):
+                reason = ''
+                if block == 'example':
+                    reason = 'missing concrete Probe and escalation history'
+                elif form == 'third':
+                    reason = 'ambiguous field presentation Probe and escalation history'
+                case('handoff-history-' + (block or 'live') + '-' + form, 'AUDITED_HANDOFF', not reason,
+                     lambda r, p: history(r, p, form, block), contains=reason)
         case('andon-unofficial-class','AUDITED_HANDOFF',False,
              lambda r,p: (andon(r,p),replace(r/'STATE.md','| transport-infrastructure | provider unavailable','| dependency | provider unavailable')) and None,
              contains='lacks exact blocked log')

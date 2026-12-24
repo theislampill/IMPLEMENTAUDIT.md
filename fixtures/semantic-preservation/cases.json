@@ -2,7 +2,7 @@
   "schema_version": 2,
   "package_evidence": {
     "builder_path": "scripts/package-contract.py",
-    "builder_sha256": "b21ca35ff020d2b458a49fa529744116d8aa7251705cad52417571bf7723e684",
+    "builder_sha256": "44f97585f4bef18d6efce47ecc88a4f72cfa3bc858202691f1011e8dd6959f14",
     "repo_only_instrumentation": [
       "fixtures/semantic-preservation/cases.json",
       "fixtures/semantic-preservation/evaluate.py",
@@ -21,7 +21,7 @@
       "consumer": {
         "path": "scripts/check-marker-order.sh",
         "revision": "WORKTREE",
-        "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
+        "sha256": "7f7eadc08b16720ee41d5e79269051e9b795e93c073e57a8f4e82c50f3572ad6",
         "anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
       }
     }
@@ -225,7 +225,7 @@
           "held_out": {
             "path": "scripts/install-codex-from-release.sh",
             "revision": "WORKTREE",
-            "sha256": "4790be9450aea1d19856e49f3e83db8668704e9c6b0feb27863f8a15ab6bb710",
+            "sha256": "b3586fbbc617cb5844a4b170c6e7e197113aedcfe7848c83ea1817d806e87322",
             "anchor": "references/lean-operating-discipline.md"
           }
         }
@@ -250,7 +250,7 @@
           "required": true,
           "path": "scripts/check-marker-order.sh",
           "revision": "WORKTREE",
-          "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
+          "sha256": "7f7eadc08b16720ee41d5e79269051e9b795e93c073e57a8f4e82c50f3572ad6",
           "route_anchor": "IMPLEMENTAUDIT_RUN_COMPLETE"
         }
       ]
@@ -274,7 +274,7 @@
           "required": true,
           "path": "scripts/check-marker-order.sh",
           "revision": "WORKTREE",
-          "sha256": "2aa040c209448f4e85a8543dfdad24045671c7cca9b7ca05a6d11f05a8f0f2b5",
+          "sha256": "7f7eadc08b16720ee41d5e79269051e9b795e93c073e57a8f4e82c50f3572ad6",
           "route_anchor": "DEFINITELY_NOT_A_MARKER"
         }
       ]

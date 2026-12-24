@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 if [ "${1:-}" = "--generated-owner" ]; then
   target="${2:-}"

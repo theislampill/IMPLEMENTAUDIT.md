@@ -240,6 +240,13 @@ mkdir "$tmp/rename-repo"
   git config user.name 'ImplementAudit Test'
   git config diff.renames true
   mkdir -p relevant unrelated stable
+  mkdir -p 'app/[slug]'
+  mkdir '#docs'
+  mkdir '#manual notes'
+  printf 'unrelated guide\n' > '#manual notes/index.md'
+  printf 'guide\n' > '#docs/start here.md'
+  printf 'draft\n' > '#docs/start.md'
+  printf 'route\n' > 'app/[slug]/page.ts'
   for line in {1..80}; do printf 'source warrant line %03d\n' "$line"; done > 'relevant/warrant source.txt'
   printf 'unrelated\n' > unrelated/other.txt
   printf 'stable\n' > stable/control.txt
@@ -265,11 +272,35 @@ mkdir "$tmp/rename-repo"
   printf 'disjoint edit\n' >> unrelated/other.txt
   git add unrelated/other.txt && git commit -qm disjoint-edit
   check_scoped_reuse retain disjoint-edit 'relevant/**'
+  check_scoped_reuse retain disjoint-directory $'\xef\xbb\xbfrelevant'
+  check_scoped_reuse retain disjoint-route 'app/[slug]'
+  check_scoped_reuse retain hash-disjoint '#docs'
+  check_scoped_reuse retain hash-with-space '#manual notes'
+  check_scoped_reuse retain hash-nested-file '#docs/start here.md'
+  # A commented reminder alone cannot authorize reuse of an old verdict.
+  for comment in '# TODO: list the paths of this verdict' '#TODO: list the paths of this verdict' '#TODO list the paths of this verdict' '#TODO/FIXME: list the paths of this verdict'; do
+    printf '%s\n' "$comment" > surfaces.txt
+    surfaces_sha=$(sha256sum surfaces.txt | awk '{print $1}')
+    printf 'Anchor: %s\nBound-Surfaces-SHA256: %s\n' "$anchor" "$surfaces_sha" > verdict.md
+    if out=$(bash "$cea" --artifact verdict.md --tree "$(git rev-parse HEAD)" --bound-surfaces surfaces.txt 2>&1) ||
+       [[ $out != *"contains no path or glob"* ]]; then fail "empty surface declaration: $out"; fi
+  done
+  printf 'final\n' > '#docs/start.md'
+  git add -- '#docs/start.md' && git commit -qm manual-edit
+  for surface in '#docs' './#docs' '#docs/'; do
+    check_scoped_reuse refuse hash-folder "$surface"
+    check_scoped_reuse refuse hash-with-another-entry "$surface"$'\nREADME.md'
+  done
+  printf 'updated route\n' >> 'app/[slug]/page.ts'
+  git add -- 'app/' && git commit -qm route-edit
+  check_scoped_reuse refuse changed-route 'app/[slug]'
+  check_scoped_reuse refuse changed-route-file $'\xef\xbb\xbfapp/[slug]/page.ts'
   git mv unrelated/other.txt unrelated/elsewhere.txt
   git commit -qm disjoint-rename
   check_scoped_reuse retain disjoint-rename 'relevant/**'
   git mv 'relevant/warrant source.txt' 'unrelated/renamed warrant.txt'
   git commit -qm bound-rename
+  check_scoped_reuse refuse changed-directory $'\xef\xbb\xbfrelevant'
   git diff --find-renames --name-status "$anchor" HEAD > rename-status.txt
   awk -F '\t' '$1 == "R100" && $2 == "relevant/warrant source.txt" && $3 == "unrelated/renamed warrant.txt" { found=1 } END { exit !found }' rename-status.txt \
     || fail "rename control did not actually coalesce the bound source"

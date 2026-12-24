@@ -130,6 +130,7 @@ def call(cwd, argv):
         direct = (root / "ucrt64/bin/git.exe", root / "mingw64/bin/git.exe")
         executable = (next((path for path in direct if path.is_file() and not path.is_symlink()), root / "cmd/git.exe")
                       if argv[0] == "git" else root / "bin/bash.exe")
+        require(executable.is_file(), r"this check starts Git and Bash of Git for Windows from C:\Program Files\Git; install Git for Windows in that default folder")
         argv = [str(executable), *options, *argv[1:]]
     return subprocess.run(argv, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
 
@@ -232,7 +233,12 @@ def controller_population_binds(run, claim_id=None, *, allow_non_git=False, lega
                 "malformed discovered run identity")
         if kind != "controllers":
             bound_run = str(repo / run_identity)
-        _, bound_fd = directory(bound_run)
+        try:
+            _, bound_fd = directory(bound_run)
+        except FileNotFoundError:
+            raise ReaderError("controller ref " + raw_ref.decode("ascii") + " names the run folder " + bound_run
+                              + ", which is gone; restore that folder, or retire the ref as references/continuity.md says"
+                              " under 'A controller whose run folder is gone'") from None
         close_directory(bound_fd)
         require(re.fullmatch(r"[0-9a-f]{32}", bound_claim) is not None, "malformed discovered claim identity")
         if bound_claim == claim_id or Path(bound_run) == run:
@@ -324,14 +330,18 @@ def pre_pointer_snapshot(run, repo, controller, claim_id, pair, output_arg, veri
 
 def typed_root_candidate(pair):
     # Either half selects strict validation. Literal mentions in ordinary prose do not.
+    # A file with the sections of the templates is an ordinary one: no typed file has
+    # them. There only the generation line selects strict validation.
     for raw in pair.values():
         lines = raw.splitlines()
+        ordinary = any(line.strip().lower() in (b"## current phase", b"## phases") for line in lines)
         if (any(line.strip().startswith(b"Canonical projection generation:") for line in lines[:6])
-                or any(line.lstrip().startswith(b"{") and any(b'"schema_version":"' + schema.encode() + b'"' in line
+                or not ordinary and (
+                    any(line.lstrip().startswith(b"{") and any(b'"schema_version":"' + schema.encode() + b'"' in line
                                                                for schema in PAIR_SCHEMAS)
-                       for line in lines)
-                or (len(lines) >= 3 and lines[0] in (b"# IMPLEMENTAUDIT State", b"# IMPLEMENTAUDIT Roadmap")
-                    and lines[2].startswith(b"Current epoch:"))):
+                        for line in lines)
+                    or (len(lines) >= 3 and lines[0] in (b"# IMPLEMENTAUDIT State", b"# IMPLEMENTAUDIT Roadmap")
+                        and lines[2].startswith(b"Current epoch:")))):
             return True
     return False
 

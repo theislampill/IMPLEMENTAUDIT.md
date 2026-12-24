@@ -140,13 +140,13 @@ R003A_BUDGETS = {
     for role, budget in R0039_BUDGETS.items()
 }
 EXPECTED_BUDGET_REVISION = {
-    "revision": 8,
+    "revision": 10,
     "applicability": "prospective",
     "owner": "DG18",
-    "supersedes_revision": 7,
+    "supersedes_revision": 9,
     "owner_approval": {
-        "path": "package/budgets/dg18-v8-owner-approval.md",
-        "sha256": "d3be0c8865dd4616dc8d8e7b8c2576f528233504d1c0ec614780093f79ab5b8c"
+        "path": "package/budgets/dg18-v10-owner-approval.md",
+        "sha256": "9891f13214e09a2ba3153aa27bb8a8bd5bb7b561a7457271b0c28399c1ddc5a6"
     }
 }
 PR255_V4_BUDGETS = {
@@ -166,9 +166,17 @@ DG18_V7_BUDGETS = {
     role: {**budget, "cap_bytes": 720896, "owner": "DG18"}
     for role, budget in PR255_V6_BUDGETS.items()
 }
-EXPECTED_BUDGETS = {
+DG18_V8_BUDGETS = {
     role: {**budget, "cap_bytes": 786432}
     for role, budget in DG18_V7_BUDGETS.items()
+}
+DG18_V9_BUDGETS = {
+    "canonical_plugin": {**DG18_V8_BUDGETS["canonical_plugin"], "cap_bytes": 851968},
+    "standalone_compatibility": {**DG18_V8_BUDGETS["standalone_compatibility"], "cap_bytes": 786432},
+}
+EXPECTED_BUDGETS = {
+    "canonical_plugin": {**DG18_V9_BUDGETS["canonical_plugin"], "cap_bytes": 851968},
+    "standalone_compatibility": {**DG18_V9_BUDGETS["standalone_compatibility"], "cap_bytes": 851968},
 }
 TEXT_SUFFIXES = {".md", ".txt", ".sh", ".json", ".yaml", ".yml"}
 INVENTORY_NAME = "IMPLEMENTAUDIT_INVENTORY.json"
@@ -275,7 +283,7 @@ def validate_contract(root: Path) -> dict[str, Any]:
     require_equal("budget_history", contract.get("budget_history"),
                   {"1": HISTORICAL_BUDGETS, "2": R0039_BUDGETS, "3": R003A_BUDGETS,
                    "4": PR255_V4_BUDGETS, "5": PR255_V5_BUDGETS, "6": PR255_V6_BUDGETS,
-                   "7": DG18_V7_BUDGETS})
+                   "7": DG18_V7_BUDGETS, "8": DG18_V8_BUDGETS, "9": DG18_V9_BUDGETS})
     require_equal("budgets", contract.get("budgets"), EXPECTED_BUDGETS)
     require_equal(
         "generic_activegraph_dependency",

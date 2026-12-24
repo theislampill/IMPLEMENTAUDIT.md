@@ -333,8 +333,8 @@ from pathlib import Path
 path = Path(sys.argv[1])
 text = path.read_text(encoding="utf-8")
 needle = '  IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="$producer_stub" \\\n+'
-needle = '  IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="$producer_stub" ' + chr(92) + '\n'
-replacement = '  cp "$rehearsal" "$(phase_field \'Rehearsal terminal artifact\')"\n  exit 0\n' + needle
+needle = '  IMPLEMENTAUDIT_REHEARSAL_PRODUCER_STUB="${observation[6]}" ' + chr(92) + '\n'
+replacement = '  cp "${observation[4]}" "$(sed -n "s/^Rehearsal terminal artifact: //p" "$phase_file")"\n  exit 0\n' + needle
 if text.count(needle) != 1:
     raise SystemExit("expected one native rehearsal invocation")
 path.write_text(text.replace(needle, replacement), encoding="utf-8")

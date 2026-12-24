@@ -17,7 +17,8 @@ Replacement path: <absolute path or path relative to this impact file's director
 ## Invariants carried forward
 
 Required only when `Replacement: yes`. Derive the list from validators and
-harnesses that the prior file satisfied.
+harnesses that the prior file satisfied. With `Replacement: no` keep this
+heading and the empty table.
 
 | # | Invariant | Enforced by | Present in replacement? | Evidence |
 |---|---|---|---|---|

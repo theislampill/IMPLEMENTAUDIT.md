@@ -1226,10 +1226,14 @@ describes the current canonical plugin population nor proves native host
 discovery or activation.
 
 ```bash
-npx --yes skills add theislampill/IMPLEMENTAUDIT.md                              # interactive
+npx --yes skills add theislampill/IMPLEMENTAUDIT.md --copy                       # interactive
 npx --yes skills add theislampill/IMPLEMENTAUDIT.md --skill '*' --agent claude-code --copy -y
 npx --yes skills add theislampill/IMPLEMENTAUDIT.md --skill '*' --agent codex --copy -y
 ```
+
+Keep `--copy`, because the scripts refuse a linked skill folder. Another skill in
+the same skills folder blocks the four child skills. On Windows the checks start
+Git and Bash of Git for Windows from its default folder, `C:\Program Files\Git`.
 
 Installs are project-level by default (`./.claude/skills/` for claude-code,
 `./.agents/skills/` for codex); add `-g` for a user-level install. Note the

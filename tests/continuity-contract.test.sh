@@ -285,6 +285,121 @@ initialize_controller_fixture() {
     --purpose 'Qualify explicit controller continuity, transfer and refusal semantics on this disposable subject' \
     --next-action "$action" "$@" >/dev/null
 }
+# Missing Git for Windows is modeled at the physical file check. Never
+# modify a host install or execute a substitute from PATH.
+"${py_cmd[@]}" -I -B - "$repo_root" <<'PY'
+import os, runpy, sys
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+base = Path(sys.argv[1])
+reader = runpy.run_path(str(base / "skills/implementaudit/scripts/read-canonical-pair.py"))
+call = reader["call"]
+with patch.dict(call.__globals__, os=SimpleNamespace(name="nt", environ=os.environ)), \
+     patch("subprocess.run") as run, patch.object(Path, "is_symlink", return_value=False):
+    for name in ("git", "bash"):
+        with patch.object(Path, "is_file", return_value=False):
+            try:
+                call(base, [name, "--version"])
+            except reader["ReaderError"] as exc:
+                assert r"C:\Program Files\Git" in str(exc) and "default folder" in str(exc)
+            else:
+                raise AssertionError("absent Git installation accepted")
+        run.assert_not_called()
+        with patch.object(Path, "is_file", return_value=True):
+            call(base, [name, "--version"])
+        assert run.call_count == 1 and run.call_args.args[0][0].endswith(name + ".exe")
+        run.reset_mock()
+PY
+
+# A receipt issued from an ordinary table must survive its own verification.
+# Keep this repository separate from the successor/migration fixtures.
+(
+  project="$tmp/Projet 新"
+  git init -q "$project"
+  git -C "$project" -c user.name=fixture -c user.email=test@example.invalid commit -qm seed --allow-empty
+  cd "$project"
+  ctl() { bash "$claim_helper" "$@"; }
+  rel="$(ctl --controller letters 'Review the new table')"
+  initialize_controller_fixture "$project" "$rel" 'Review the committed table changes' --activate
+  bash "$repo_root/$helper" "$rel/"
+  ctl --invalidate-continuity letters --boundary manual-resume --event table-recheck >/dev/null
+  head="$(git rev-parse HEAD)"
+  tree="$(git rev-parse 'HEAD^{tree}')"
+  state="$rel/STATE.md"
+  cp "$state" "$tmp/initial-table"
+  for variant in incomplete placeholder crlf accepted; do
+    "${py_cmd[@]}" - "$tmp/initial-table" "$state" "$tree" "$head" "$variant" <<'PY'
+from pathlib import Path
+import sys
+src, dst, tree, head, variant = sys.argv[1:]
+rows = Path(src).read_text(encoding="utf-8").splitlines()
+for n, row in enumerate(rows):
+    if row.startswith("| Next action |"):
+        action = "Check [target]" if variant == "placeholder" else r"检查文件内容 [file](context.md) \| 核对结果"
+        rows[n] = "| Next action | " + action
+    elif row.startswith("| G0001 |"):
+        answer = "no" if variant == "incomplete" else "yes"
+        rows[n] = f"| G0001 | manual-resume | 2026-12-01T00:00:00Z | tree {tree} HEAD {head} | {answer} |"
+newline = "\r\n" if variant == "crlf" else "\n"
+Path(dst).write_bytes((newline.join(rows) + newline).encode())
+PY
+    reason=
+    case "$variant" in
+      incomplete) reason="legacy resume epoch/next-action evidence is incomplete" ;;
+      placeholder) reason="legacy receipt requires a concrete live Next action" ;;
+      crlf) case "$OSTYPE" in msys*|cygwin*) ;; *) reason="legacy resume epoch/next-action evidence is incomplete" ;; esac ;;
+    esac
+    before=$(git show-ref)
+    rc=0
+    answer=$(ctl --resume-controller letters --boundary manual-resume --epoch G0001 2>"$tmp/letters.err") || rc=$?
+    if [[ -n $reason ]]; then
+      [[ $rc == 1 && $(git show-ref) == "$before" ]] && grep -Fq "$reason" "$tmp/letters.err" ||
+        { cat "$tmp/letters.err" >&2; fail "unexpected $variant resume outcome ($rc)"; }
+    else
+      [[ $rc == 0 ]] || { cat "$tmp/letters.err" >&2; fail "valid table refused"; }
+      ctl --verify-resume-receipt "$answer" >/dev/null
+      ctl --require-current-continuity letters >/dev/null
+      break
+    fi
+  done
+  # Materialize a fresh checkout with conversion enabled. The selected
+  # companion bytes still have to match the loader, including every LF.
+  (
+    delivery="$tmp/delivery"
+    git init -q "$delivery"
+    cp "$repo_root/.gitattributes" "$delivery/"
+    mkdir "$delivery/skills"
+    cp -R "$repo_root/skills/implementaudit" "$delivery/skills/"
+    git -C "$delivery" -c core.autocrlf=false add .gitattributes skills
+    git -C "$delivery" -c core.autocrlf=true checkout-index --prefix=converted/ --all
+    shipped="$delivery/converted/skills/implementaudit/scripts"
+    cmp "$shipped/claim-run-rotation.py" "$(dirname "$claim_helper")/claim-run-rotation.py"
+    bash "$shipped/claim-run.sh" --verify-resume-receipt "$answer" >/dev/null
+    sed -i 's/$/\r/' "$shipped/claim-run-rotation.py"
+    if output=$(bash "$shipped/claim-run.sh" --verify-resume-receipt "$answer" 2>&1) ||
+       [[ $output != *"companion source is not the selected bounded single-link regular file"* ]]; then fail "altered companion: $output"; fi
+  )
+  cp -R "$repo_root/fixtures/run-root-example" control
+  bash "$repo_root/$helper" control/
+  mv "$rel" "$tmp/missing-controller"
+  if output=$(bash "$repo_root/$helper" control/ 2>&1) ||
+     [[ $output != *"refs/implementaudit/controllers/letters"* || $output != *"which is gone"* || $output != *"$rel"* ]]; then
+    fail "missing controller folder was not identified: $output"
+  fi
+  mv "$tmp/missing-controller" "$rel"
+  bash "$repo_root/$helper" control/
+  # Independently exercise the documented recovery when restoration
+  # is impossible. Preserve the object under its retirement name.
+  ref=refs/implementaudit/controllers/letters
+  oid=$(git rev-parse --verify "$ref")
+  git cat-file blob "$oid" | grep -Fq "$rel"
+  printf 'create %s %s\ndelete %s %s\n' refs/implementaudit-retired/controllers/letters "$oid" "$ref" "$oid" | git update-ref --stdin
+  [[ $(git rev-parse --verify refs/implementaudit-retired/controllers/letters) == "$oid" ]]
+  bash "$repo_root/$helper" control/
+)
+
 # Exercise actual activation on fresh disposable claims. A held claim is
 # never repaired and retried. Record the full reference set on each side.
 for variant in table notes tab-notes indent-notes conflicting example blank-action quoted-action \

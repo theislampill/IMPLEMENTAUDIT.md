@@ -79,6 +79,72 @@ make_valid() {
 # ------------------------------------------------------------------
 check_pass "valid-full-spec fixture" fixtures/phase-validation/valid-full-spec.md
 
+# Exercise both declaration readers. No command from the record is executed.
+"${py_cmd[@]}" -I -B - "$tmp" <<'PY'
+from pathlib import Path
+import shutil, subprocess, sys
+
+spec = Path(sys.argv[1]) / "command forms.md"
+source = Path("fixtures/run-root-example/phases/phase-1.md").read_text(encoding="utf-8")
+row = next(line for line in source.splitlines() if line.startswith("- grep "))
+steps = next(line for line in source.splitlines() if line.startswith("- Step 1:"))
+
+def check(body, diagnostic=None, *options):
+    spec.write_bytes(body.encode())
+    p = subprocess.run([shutil.which("bash"), "skills/implementaudit/scripts/validate-phase.sh", spec.as_posix(), *options],
+                       capture_output=True, encoding="utf-8")
+    if p.returncode != int(bool(diagnostic)) or diagnostic and diagnostic not in p.stderr:
+        raise SystemExit(f"phase record expected {diagnostic!r}: {p.returncode} {p.stderr}\n{body}")
+    if diagnostic and "cannot authorize external" in diagnostic:
+        refused = next(line[2:] for line in body.splitlines() if line.startswith("- ") and "coverage: full;" in line)
+        if "refused command row: " + refused not in p.stderr or "cannot read refuses too" not in p.stderr:
+            raise SystemExit(f"refusal must identify the full row and the limit: {p.stderr}")
+
+# An identifier in a real step cannot discharge its verification duty.
+for gap in (" ", "\u00a0"):
+    for word in ("stop_condition", "stop_rule"):
+        extra = f"-{gap}Step 2: Rename {word} — target: app.txt; change: update the key"
+        missing = source.replace(steps, steps + "\n" + extra)
+        complete = missing.replace(extra, extra + "; verify: grep stop app.txt; expected: exit 0")
+        for mode in ((), ("--observe",), ("--observe", "--digest")):
+            check(complete, None, *mode)
+            check(missing, "each implementation step carries its own verify:", *mode)
+
+def command(cmd, mark="-", local=False, log="evidence/unit.log"):
+    entry = (f"{mark} {cmd} > {log} 2>&1 — property: structural; scope: unit tests; "
+             f"coverage: full; capture: {log}; expected: exit 0")
+    body = source.replace(row, entry)
+    if local:
+        body = body.replace("## Work", "unit_independence: independent\nchange_class: reversible-local\n\n## Work")
+    return body
+
+for mark in ("- [ ]", "*", "+", ">", "1."):
+    check(command("npm test", mark))
+    check(command('bash -lc "npm test | tail -5"', mark), "full capture cannot follow a pipe")
+check(command('npx playwright test --project ssh tests/login --grep "a|b"'))
+check(command('docker exec app sh -c "npm test | tail -5"'), "full capture cannot follow a pipe")
+pipe = command("npm test").replace(" > evidence/unit.log 2>&1", " 2>&1 | tee evidence/unit.log")
+check(pipe.replace("npm test", "set -Eeuo pipefail; npm test"))
+check(pipe, "preserve producer exit authority")
+anchor = 'bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/check-evidence-anchor.sh --mutation-window app.txt --expect anchor:Hello -- '
+for good, bad in (("npm test", "npm run deploy:prod"), ("docker exec app npm test", "docker exec app kubectl apply -f app.yaml"),
+                  ('bash "scripts/run checks.sh"', 'bash "scripts/deploy.sh"'),
+                  (anchor + "git status", anchor + "git push origin main"),
+                  (anchor + "npm test", anchor + "npm run deploy")):
+    check(command(good, local=True))
+    check(command(bad, local=True), "reversible-local cannot authorize external mutation commands")
+
+# Exercise absolute POSIX and Git Bash drive spellings in the record itself.
+spec = spec.parent / "capture" / "phases" / "phase-1.md"
+spec.parent.mkdir(parents=True)
+def shell_path(path):
+    value = path.resolve().as_posix()
+    return "/" + value[0].lower() + value[2:] if value[1:2] == ":" else value
+for directory, reason in ((spec.parents[1], None), (spec.parents[2], "foreign repository capture")):
+    name = shell_path(directory / "evidence" / "unit.log")
+    check(command("npm test", log='"' + name + '"'), reason)
+PY
+
 # The shell surface alone cannot establish that ordered steps have verification.
 mkdir "$tmp/no-python"
 for tool in dirname sed cat bash; do
@@ -654,6 +720,44 @@ fi
 
 authority_saved="$tmp/authority-saved.md"
 cp "$authority_phase" "$authority_saved"
+# The mutation projection and the ordinary phase reader must agree.
+(
+  read_grant() {
+    bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" \
+      --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run"
+  }
+  sed 's/^Phase: 2 of 3/**Phase:** phases\/phase-2.md/' "$authority_saved" > "$authority_phase"
+  read_grant > "$tmp/named-phase"
+  # A real numbered step with a nonbreaking space still needs its
+  # verification when projecting the requested step's mutation scope.
+  "${py_cmd[@]}" - "$authority_saved" "$authority_phase" <<'PY'
+import sys
+from pathlib import Path
+source, target = map(Path, sys.argv[1:])
+lines = source.read_text(encoding="utf-8").splitlines()
+i, = [n for n, line in enumerate(lines) if line.startswith("- Step 1:")]
+lines[i] = "-\u00a0Step 1: Rename stop_condition - target: src/routes/settings.ts (registerSettingsRoutes)"
+target.write_bytes(("\n".join(lines) + "\n").encode())
+PY
+  if output=$(bash skills/implementaudit/scripts/validate-phase.sh "$authority_phase" --observe --retained-run "$authority_run" 2>&1) ||
+     [[ $output != *"each implementation step carries its own verify:"* ]]; then
+    printf 'unexpected retained step outcome: %s\n' "$output" >&2
+    exit 1
+  fi
+  if output=$(read_grant 2>&1) || [[ $output != *"mutation authority requires an ordinary valid phase"* ]]; then
+    printf 'unexpected incomplete step projection: %s\n' "$output" >&2
+    exit 1
+  fi
+  sed -i '/Step 1: Rename stop_condition/s/$/; verify: npm run build; expected: exit 0/' "$authority_phase"
+  bash skills/implementaudit/scripts/validate-phase.sh "$authority_phase" --observe --retained-run "$authority_run" >/dev/null
+  read_grant > "$tmp/verified-step"
+  sed 's/^Phase: 2 of 3/**Phase:** phases\/phase-3.md/' "$authority_saved" > "$authority_phase"
+  if output=$(read_grant 2>&1) || [[ $output != *"Phase header does not equal requested phase"* ]]; then
+    printf 'wrong mutation phase disposition: %s\n' "$output" >&2
+    exit 1
+  fi
+  cp "$authority_saved" "$authority_phase"
+)
 for declaration in '  Scarce resource budget: 2 model-calls' 'Scarce resource budget : 2 calls' \
   'Scarce resource budget: ' $'Scarce resource budget: none\n\tScarce resource budget: 1 call' \
   $'Scarce resource budget: 1 call\n Scarce resource budget: none'; do

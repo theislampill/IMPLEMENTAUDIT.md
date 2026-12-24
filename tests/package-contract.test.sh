@@ -220,7 +220,9 @@ for mutation in missing-reserve reduced-reserve unapproved-revision \
     missing-revision substituted-approval substituted-approval-path changed-history \
     changed-first-approval-history changed-second-history changed-third-history \
     changed-sixth-history changed-sixth-reserve-history missing-sixth-history \
-    changed-seventh-history unexpected-current-as-history historical-v7 historical-v5 historical-v6 missing-history; do
+    changed-seventh-history changed-eighth-history missing-eighth-history changed-eighth-reserve-history \
+    changed-ninth-history missing-ninth-history changed-ninth-reserve-history \
+    unexpected-current-as-history historical-v9 historical-v8 historical-v7 historical-v5 historical-v6 missing-history; do
   fixture="$tmp/$mutation"
   make_fixture "$fixture"
   python - "$fixture/package/implementaudit-package.json" "$mutation" <<'PY'
@@ -237,7 +239,7 @@ if mutation == "missing-reserve":
 elif mutation == "reduced-reserve":
     data["budgets"]["canonical_plugin"]["reserve_bytes"] = 1999
 elif mutation == "unapproved-revision":
-    data.setdefault("budget_revision", {})["revision"] = 9
+    data.setdefault("budget_revision", {})["revision"] = 11
 elif mutation == "missing-revision":
     data.pop("budget_revision", None)
 elif mutation == "substituted-approval":
@@ -261,9 +263,45 @@ elif mutation == "changed-sixth-reserve-history":
 elif mutation == "missing-sixth-history":
     data["budget_history"].pop("6")
 elif mutation == "unexpected-current-as-history":
-    data["budget_history"]["8"] = data["budgets"]
+    data["budget_history"]["10"] = data["budgets"]
 elif mutation == "changed-seventh-history":
     data["budget_history"]["7"]["canonical_plugin"]["cap_bytes"] = 786432
+elif mutation == "changed-eighth-history":
+    data["budget_history"]["8"]["canonical_plugin"]["cap_bytes"] = 851968
+elif mutation == "missing-eighth-history":
+    data["budget_history"].pop("8")
+elif mutation == "changed-eighth-reserve-history":
+    data["budget_history"]["8"]["standalone_compatibility"]["reserve_bytes"] = 1999
+elif mutation == "changed-ninth-history":
+    data["budget_history"]["9"]["standalone_compatibility"]["cap_bytes"] = 851968
+elif mutation == "missing-ninth-history":
+    data["budget_history"].pop("9")
+elif mutation == "changed-ninth-reserve-history":
+    data["budget_history"]["9"]["standalone_compatibility"]["reserve_bytes"] = 1999
+elif mutation == "historical-v9":
+    data["budget_revision"] = {
+        "revision": 9,
+        "applicability": "prospective",
+        "owner": "DG18",
+        "supersedes_revision": 8,
+        "owner_approval": {
+            "path": "package/budgets/dg18-v9-owner-approval.md",
+            "sha256": "a07cc0ac853e011d4c99f49ef6101e1f4ec035e3d0b2fb718e9e573e7cb0dfe2"
+        }
+    }
+    data["budgets"] = copy.deepcopy(data["budget_history"]["9"])
+elif mutation == "historical-v8":
+    data["budget_revision"] = {
+        "revision": 8,
+        "applicability": "prospective",
+        "owner": "DG18",
+        "supersedes_revision": 7,
+        "owner_approval": {
+            "path": "package/budgets/dg18-v8-owner-approval.md",
+            "sha256": "d3be0c8865dd4616dc8d8e7b8c2576f528233504d1c0ec614780093f79ab5b8c"
+        }
+    }
+    data["budgets"] = copy.deepcopy(data["budget_history"]["8"])
 elif mutation == "historical-v7":
     data["budget_revision"] = {
         "revision": 7, "applicability": "prospective", "owner": "DG18",
@@ -325,12 +363,16 @@ expect_budget_reject canonical_plugin not-an-integer "artifact byte size is not 
 expect_budget_reject standalone_compatibility -1 "artifact byte size must be non-negative"
 
 for role in canonical_plugin standalone_compatibility; do
-  # Revision 8 retains the mandatory 2,000-byte reserve for both roles.
-  limit=784432
+  # Revision 10 keeps independent caps and the full reserve.
+  case "$role" in
+    canonical_plugin) cap=851968 ;;
+    standalone_compatibility) cap=851968 ;;
+  esac
+  limit=$((cap - 2000))
   bash "$checker" --check-budget-size "$role" "$limit"
   expect_budget_reject "$role" "$((limit + 1))" "required reserve"
-  expect_budget_reject "$role" 786432 "required reserve"
-  expect_budget_reject "$role" 786433 "exceeds reviewed cap"
+  expect_budget_reject "$role" "$cap" "required reserve"
+  expect_budget_reject "$role" "$((cap + 1))" "exceeds reviewed cap"
 done
 
 python - <<'PY'
@@ -402,6 +444,34 @@ for role, limit in (("canonical_plugin", 588584), ("standalone_compatibility", 5
         raise SystemExit("historical revision 5 failure became a pass")
 if hashlib.sha256(Path("package/budgets/dg18-v7-owner-approval.md").read_bytes()).hexdigest() != "d055e1ab3d0c97fcbe1e4ada5dbdd61f56e00c71980819475953ca86d5923e30":
     raise SystemExit("historical revision 7 approval changed")
+if hashlib.sha256(Path("package/budgets/dg18-v8-owner-approval.md").read_bytes()).hexdigest() != "d3be0c8865dd4616dc8d8e7b8c2576f528233504d1c0ec614780093f79ab5b8c":
+    raise SystemExit("historical revision 8 approval changed")
+if hashlib.sha256(Path("package/budgets/dg18-v9-owner-approval.md").read_bytes()).hexdigest() != "a07cc0ac853e011d4c99f49ef6101e1f4ec035e3d0b2fb718e9e573e7cb0dfe2":
+    raise SystemExit("historical revision 9 approval changed")
+historical_v9 = {"budgets": contract["budget_history"]["9"]}
+for role, cap in (("canonical_plugin", 851968), ("standalone_compatibility", 786432)):
+    owner.enforce_budget_size(historical_v9, role, cap - 2000)
+    for size, reason in ((cap - 1999, "required reserve"), (cap, "required reserve"),
+                         (cap + 1, "exceeds reviewed cap")):
+        try:
+            owner.enforce_budget_size(historical_v9, role, size)
+        except owner.ContractError as error:
+            if reason not in str(error):
+                raise SystemExit("historical revision 9 refusal changed")
+        else:
+            raise SystemExit("historical revision 9 failure became a pass")
+historical_v8 = {"budgets": contract["budget_history"]["8"]}
+for role in ("canonical_plugin", "standalone_compatibility"):
+    owner.enforce_budget_size(historical_v8, role, 784432)
+    for size, reason in ((784433, "required reserve"), (785225, "required reserve"),
+                         (786432, "required reserve"), (786433, "exceeds reviewed cap")):
+        try:
+            owner.enforce_budget_size(historical_v8, role, size)
+        except owner.ContractError as error:
+            if reason not in str(error):
+                raise SystemExit("historical revision 8 refusal changed")
+        else:
+            raise SystemExit("historical revision 8 failure became a pass")
 historical_v7 = {"budgets": contract["budget_history"]["7"]}
 for role in ("canonical_plugin", "standalone_compatibility"):
     owner.enforce_budget_size(historical_v7, role, 718896)

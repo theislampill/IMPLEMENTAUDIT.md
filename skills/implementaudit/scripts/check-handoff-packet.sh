@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 # Receiving-side handoff packet inspection (#15). Read-only. Verifies a
 # packet's mechanically recomputable Class-1 claims against live state and
@@ -82,103 +84,129 @@ capture_packet() {
 }
 capture_packet
 
-# Keep the original LF/CRLF hash body. An additional logical boundary
-# cannot hide a structural field or change the scope of an illustration.
-packet_boundary_check() {
-  local IFS=" "
-  LC_ALL=C awk -v fields="${!recognized[*]}" '
-    BEGIN {n=split(fields,names," ");for(i=1;i<=n;i++) known[names[i]]=1}
-    function unpad(v) {
-      sub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
-      sub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
-      return v
+# Classify physical records once. Only offsets, never transformed values,
+# cross the parser boundary. Keep the original bytes for hashing and prose.
+declare -A packet=()
+packet_fields() {
+  local LC_ALL=C IFS=" " plan key begin end start size
+  size=${#packet_bytes}
+  # Count original CRLF widths before removing a line terminator for parsing.
+  if ! plan="$(LC_ALL=C awk -v BINMODE=1 -v fields="${!recognized[*]}" -v size="$size" '
+    BEGIN {
+      offset=0
+      n=split(fields,names," ");for(i=1;i<=n;i++) known[names[i]]=1
+      n=split("Phase|Failing criterion|Probe and escalation history|Handoff trigger|Remaining blocker|Next owner action",names,/[|]/)
+      for(i=1;i<=n;i++) receiver[tolower(names[i])]=names[i]
+      pad="([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)"
+      edge="(" pad "|[\140*_]|\357\273\277)"
+      prefix="^(" edge "|[>|]|([-+]|[0-9]+[.)])" pad ")*"
+    }
+    function bad(reason) {
+      print "ERROR malformed packet: " reason
+      failed=1;exit 1
+    }
+    function trim(s) {sub("^" pad "+","",s);sub(pad "+$","",s);return s}
+    function marker(s) {
+      return s~/^[ \t]*((AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_(START|VERIFY|GAPS|WARNING|COMPLETE)|ANDON_(PROBE|ESCALATE)|IMPLEMENTAUDIT_(PHASE_(START|VERIFY|DONE)|PAUSE|RUN_COMPLETE|CONTINUITY_SAVED)|AGENTS_UPDATE_DECISION|CONTINUITY_DECISION)([ \t:]|$)/
+    }
+    function candidate(s, key) {
+      sub(prefix,"",s)
+      if(!match(s,/[:|]/))return ""
+      key=substr(s,1,RSTART-1);sub(edge "+$","",key)
+      return tolower(key)
+    }
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing.
+    function opener(s) {
+      sub(/^([-*+]|[0-9]+[.])[ \t]*/,"",s)
+      if(!match(s,/^(\140\140\140+|~~~+)/)) return ""
+      info=trim(substr(s,RLENGTH+1))
+      return s~/^\140/ && info~/\140/ ? "" : substr(s,1,RLENGTH)
+    }
+    function shown(s, v) {
+      # Count separators on a copy. The packet and hash offsets stay physical.
+      gsub(/\\[|]/,"x",s)
+      return index(s,v ":")==1 || index(s,"- " v ":")==1 || s~("^[ \t]*[|][ \t]*" v "[ \t]*[|][^|]*[|][ \t]*$")
+    }
+    function physical(s, k,v,a,count,part,t,cells,raw,token,base,width) {
+      count=split(s,a,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
+      if(count>1)for(part=1;part<=count;part++) {
+        t=a[part]
+        if (offset==0 && part==1) sub(/^\357\273\277/,"",t)
+        k=candidate(t)
+        if(trim(t)~/^(\140\140\140|~~~)/ || marker(t) || k in receiver ||
+           (k in known && (part>1 || k!="owner_acceptance")))
+          bad("ambiguous logical line boundary")
+      }
+      t=s
+      if (offset==0) sub(/^\357\273\277/,"",t)
+      t=trim(t);width=length(s)
+      if(fence=="") {
+        if((fence=opener(t))!="") {example=tolower(info)=="example";indent=index(s,fence)-1;return}
+      } else if(index(t,fence)==1 && t~/^(\140\140\140+|~~~+)$/) {fence="";pending=0;return}
+      if(fence!="") {
+        # A field counts here only in a form that is right outside a block,
+        # a receiver field also in a list or a table. Every other line of
+        # the block is text, and a block labelled example holds no field.
+        k=candidate(s)
+        if(k in known || k in receiver || marker(s))pending=1
+        if(!example)for(v=indent;v>0 && s~/^[ \t]/;v--)s=substr(s,2)
+        # A quoted phase table, as in ROADMAP.md, stays text.
+        if(k=="phase" && tolower(s)~/^[ \t]*[|][ \t]*phase[ \t]*[|][ \t]*objective[ \t]*[|][ \t]*[^ \t|]/)return
+        if(!example && k in receiver && s~("^[ \t]*[|][ \t]*" receiver[k] "[ \t]*[|]") && !shown(s,receiver[k]))
+          bad("ambiguous field presentation " receiver[k])
+        if(example || !((k in known && index(tolower(s),k ":")==1) || (k in receiver && shown(s,receiver[k])))) {
+          if(k=="packet_content_hash")bad("hidden content hash")
+          return
+        }
+      }
+      k=candidate(s)
+      if(k in receiver) {
+        v=receiver[k]
+        if(!shown(s,v))bad("ambiguous field presentation " v)
+        if(seen[k]++)bad("duplicate key " v)
+        return
+      }
+      if(!(k in known))return
+      if(index(tolower(s),k ":")!=1) {
+        if(tolower(s)~("^" pad "*" k pad "*:"))bad("padded key " k " (malformed packet: ambiguous field presentation " k ")")
+        bad("ambiguous field presentation " k)
+      }
+      if(seen[k]++)bad("duplicate key " k)
+      raw=substr(s,length(k)+2)
+      v=raw;sub(/^ +/,"",v)
+      if(k=="packet_content_hash") {
+        token=raw;sub("^" edge "+","",token);sub(edge "+$","",token)
+        if(length(token)==64 && token~/^[0-9a-fA-F]+$/ &&
+           (token!~/^[0-9a-f]+$/ || (raw!=token && raw!=" " token)))
+          bad("non-bare SHA-256 packet_content_hash")
+      }
+      if(k!="owner_acceptance" && length(v) && !length(trim(v)))v=""
+      print k,offset+width-length(v),length(v),offset,finish
     }
     {
-      sub(/\r$/,"")
-      count=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
-      if(count<2)next
-      for(i=1;i<=count;i++) {
-        text=unpad(parts[i])
-        if (text~/^(```|~~~)/) exit 1
-        if(i>1 && text~/^((AUDIT|ANDON|FAILURE)_HANDOFF|AUDIT_(START|VERIFY|GAPS|WARNING|COMPLETE)|ANDON_(PROBE|ESCALATE)|IMPLEMENTAUDIT_(PHASE_(START|VERIFY|DONE)|PAUSE|RUN_COMPLETE|CONTINUITY_SAVED)|AGENTS_UPDATE_DECISION|CONTINUITY_DECISION)([ \t:]|$)/) exit 1
-        # A receiver field may be a plain key, bullet or two-cell row.
-        sub(/^- /,"",text)
-        if (substr(text,1,1)=="|") {
-          text=substr(text,2)
-          pos=index(text,"|")
-        } else pos=index(text,":")
-        if (!pos)continue
-        key=unpad(substr(text,1,pos-1))
-        gsub(/^[ \t`]+|[ \t`]+$/,"",key)
-        key=tolower(key)
-        if(key~/^(phase|failing criterion|probe and escalation history|handoff trigger|remaining blocker|next owner action)$/) exit 1
-        if (key in known && (i>1 || key!="owner_acceptance")) exit 1
-      }
+      finish=offset+length($0)+1
+      if(finish<=size)sub(/\r$/,"")
+      physical($0)
+      offset=finish
     }
-  ' <<<"$packet_bytes"
-}
-packet_boundary_check || fail "malformed packet: ambiguous logical line boundary"
-
-# The original grep constraint now applies to optional map lookups.
-# Optional fields may be absent; keep grep's no-match from aborting under
-# `set -euo pipefail` and skipping the checks below.
-# Exclude the hash field's complete physical line without adding/removing any
-# other LF/CRLF bytes or manufacturing a newline for an unterminated last line.
-# Record the hash line boundaries in the same pass as field selection.
-# Hash all other bytes verbatim, including examples and original line endings.
-# Repeated keys are a malformed packet, never a silent first-wins: a
-# second conflicting `claimed_branch:` (or any recognized key) could
-# smuggle a contradiction past the comparison (Fable review of PR #30).
-declare -A packet=()
-fence=""
-offset=0
-# Use the live-record horizontal alphabet for structural tokens only.
-# Preserve raw packet bytes, value spelling and physical hash offsets.
-packet_fields() {
-  local LC_ALL=C structural
-  local pad=$'([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
-  local boundary="^${pad}*(\`{3,}|~{3,})(.*)$"
-  local ending="^${pad}*$"
-  local field="^${pad}*([a-zA-Z_]+)${pad}*:[ ]*(.*)$"
-while IFS= read -r line; do
-  start=$offset
-  offset=$((offset + ${#line} + 1))
-  structural=${line%$'\r'}
-  if [[ $structural =~ $boundary ]]; then
-    mark=${BASH_REMATCH[2]}
-    if [[ -z $fence ]]; then
-      fence=$mark
-    elif [[ $mark == "$fence"* && ${BASH_REMATCH[3]} =~ $ending ]]; then
-      fence=""
-    fi
-    continue
+    END {if(!failed) {if(pending)bad("unterminated fence");print "COMPLETE"}}
+  ' <<<"$packet_bytes")"; then
+    if [[ ${plan##*$'\n'} == 'ERROR '* ]]; then fail "${plan##*ERROR }"; fi
+    fail "packet field evaluation failed"
   fi
-  # Only a plain mechanical declaration has a defined physical owner.
-  if [[ -z $fence && $structural =~ ^${pad}*(-[ ]|[|])${pad}*[\`]*([A-Za-z_]+)[\`]*${pad}*[:\|] ]]; then
-    key=${BASH_REMATCH[4],,}
-    [[ ! ${recognized[$key]-} ]] || fail "malformed packet: ambiguous field presentation $key"
-  fi
-  [[ $structural =~ $field ]] || continue
-  key=${BASH_REMATCH[2],,}
-  [[ ${recognized[$key]-} ]] || continue
-  if [[ -n $fence ]]; then
-    [[ $key != packet_content_hash ]] || fail "malformed packet: hidden content hash"
-    continue
-  fi
-  [[ ${line,,} == "$key:"* ]] || fail "malformed packet: padded key $key"
-  [[ ! ${packet[$key]+x} ]] || fail "malformed packet: duplicate key $key"
-  packet[$key]="${BASH_REMATCH[4]}"
-  if [[ $key == packet_content_hash ]]; then
-    hash_start=$start
-    hash_end=$offset
-  fi
-done <<<"$packet_bytes"
+  [[ $plan == COMPLETE || $plan == *$'\nCOMPLETE' ]] || fail "incomplete packet field evaluation"
+  while read -r key begin size start end; do
+    [[ $key != COMPLETE ]] || break
+    [[ $key =~ ^[a-z_]+$ && ${recognized[$key]-} && $begin =~ ^[0-9]+$ && $size =~ ^[0-9]+$ && $start =~ ^[0-9]+$ && $end =~ ^[0-9]+$ ]] || fail "invalid packet projection"
+    packet[$key]="${packet_bytes:begin:size}"
+    if [[ $key == packet_content_hash ]]; then hash_start=$start;hash_end=$end;fi
+  done <<<"$plan"
 }
 packet_fields
-
 # Packet identity is required.
 for k in "${identity[@]}"; do
-  [[ ${packet[$k]-} == *[![:space:]]* ]] || fail "packet missing required identity field: $k"
+  [[ -n ${packet[$k]-} ]] || fail "packet missing required identity field: $k"
 done
 
 # Content-hash binding: when packet_content_hash is a sha256 (64 hex), it
@@ -189,13 +217,13 @@ done
 # (Fable review of PR #30).
 phash="${packet[packet_content_hash]-}"
 packet_hash_verified=no
-if printf '%s' "$phash" | grep -qiE '^[0-9a-f]{64}$'; then
+if [[ $phash =~ ^[0123456789abcdef]{64}$ ]]; then
   if command -v sha256sum >/dev/null 2>&1; then hasher="sha256sum";
   elif command -v shasum >/dev/null 2>&1; then hasher="shasum -a 256";
   else hasher=""; fi
   if [ -n "$hasher" ]; then
     live_hash="$(LC_ALL=C; printf '%s%s' "${packet_bytes:0:hash_start}" "${packet_bytes:hash_end}" | $hasher | cut -d' ' -f1)"
-    if [ "${phash,,}" != "$live_hash" ]; then
+    if [ "$phash" != "$live_hash" ]; then
       fail "packet content hash mismatch (claimed $phash, recomputed $live_hash) — packet identity or Class-3 content was altered after issue"
     fi
     packet_hash_verified=yes
@@ -226,7 +254,8 @@ if [ "$receiver_requires_reproduction" = yes ]; then
     [ "${value,,}" = yes ] || missing="$missing $k"
   done
   for k in "${references[@]}"; do
-    value="$(printf '%s' "${packet[$k]-}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+    value="$(printf '%s' "${packet[$k]-}" | LC_ALL=C awk '{gsub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+|([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/,"");print}')"
+    if [[ $k == provenance_ref ]]; then provenance_view=$value; fi
     case "${value,,}" in
       ''|yes|no|true|false|present|absent|unknown) missing="$missing $k" ;;
     esac
@@ -260,9 +289,17 @@ verify_receiver_reference() {
         fail "RECEIVER_INCOMPLETE: current_state_ref must name the exact claimed commit"
       ;;
     file:*)
-      command -v python3 >/dev/null 2>&1 || \
-        fail "RECEIVER_INCOMPLETE: safe file reference verification requires python3"
-      python3 -I - "$repo_root" "$current_ref" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/canonical_custody.py" <<'PY'
+      # A name counts only if it runs Python 3: the Windows installer has no
+      # python3, and the Microsoft Store leaves stand-ins that run nothing.
+      local name python_cmd=()
+      for name in python3 python 'py -3'; do
+        command -v "${name%% *}" >/dev/null 2>&1 &&
+          printf 'import sys\nraise SystemExit(sys.version_info[0] != 3)\n' | $name -I - >/dev/null 2>&1 &&
+          { python_cmd=($name); break; }
+      done
+      [ "${#python_cmd[@]}" -gt 0 ] || \
+        fail "RECEIVER_INCOMPLETE: safe file reference verification requires Python 3 as python3, python or py"
+      "${python_cmd[@]}" -I - "$repo_root" "$current_ref" "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/canonical_custody.py" <<'PY'
 import sys
 import os
 import hashlib
@@ -275,8 +312,13 @@ directories = []
 def identity(info):
     return info.st_dev, info.st_ino, info.st_mode
 
+def common_identity(info):
+    # Windows has a creation time as st_ctime for a path and, from CPython
+    # 3.12, a change time for an open file. Between the two leave it out.
+    return identity(info) + (info.st_size, info.st_mtime_ns)
+
 def file_identity(info):
-    return identity(info) + (info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+    return common_identity(info) + (info.st_ctime_ns,)
 
 def verify_windows_reference(parts, wanted):
     # Reuse the source-bound NTFS handle owner; it grants no state authority.
@@ -306,13 +348,13 @@ def verify_windows_reference(parts, wanted):
         raise
     with os.fdopen(fd, "rb") as stream:
         opened = os.fstat(stream.fileno())
-        if (file_identity(before) != file_identity(opened)
+        if (common_identity(before) != common_identity(opened)
                 or not stat.S_ISREG(opened.st_mode)
                 or getattr(opened, "st_file_attributes", 0) & 0x400):
             raise ValueError("canonical custody source changed before capture")
         raw = stream.read(48071)
         after = os.fstat(stream.fileno())
-    if (file_identity(before) != file_identity(opened)
+    if (file_identity(before) != file_identity(os.lstat(source))
             or file_identity(opened) != file_identity(after)
             or len(raw) != 48070
             or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):
@@ -399,10 +441,10 @@ PY
     fail "RECEIVER_INCOMPLETE: current repository commit is unavailable"
   [ "${claimed_tree,,}" = "$live_commit" ] || \
     fail "RECEIVER_INCOMPLETE: current_state_ref commit is stale"
-  provenance="${packet[provenance_ref]-}"
+  provenance=$provenance_view
   case "$provenance" in
-    packet:*)
-      [ "$provenance" = "packet:${packet[packet_id]-}" ] || \
+    [pP][aA][cC][kK][eE][tT]:*)
+      [ "${provenance#*:}" = "${packet[packet_id]-}" ] || \
         fail "RECEIVER_INCOMPLETE: provenance_ref names a different packet"
       ;;
   esac
@@ -423,6 +465,11 @@ if [ -z "$claimed_repo$claimed_branch$claimed_tree$claimed_clean" ]; then
 fi
 
 # Class 1: recompute continuation-critical state and compare.
+render_text() {
+  local LC_ALL=C text="$1"
+  if [[ $text == *'\x'* ]]; then text="${text//\\/\\\\}"; fi
+  printf '%s' "$text"
+}
 note=""
 
 if [ -n "$claimed_repo" ]; then
@@ -430,13 +477,13 @@ if [ -n "$claimed_repo" ]; then
   live_repo="$(basename "$live_repo")"
   case "$claimed_repo" in
     */"$live_repo"|"$live_repo") : ;;
-    *) note+=" subject_repo(claimed=$claimed_repo live=$live_repo)";;
+    *) note+=" subject_repo(claimed=$(render_text "$claimed_repo") live=$live_repo)";;
   esac
 fi
 
 if [ -n "$claimed_branch" ]; then
   live_branch="$(git -C "$repo_root" rev-parse --abbrev-ref HEAD 2>/dev/null)" || unverifiable claimed_branch
-  [ "$claimed_branch" = "$live_branch" ] || note+=" branch(claimed=$claimed_branch live=$live_branch)"
+  [ "$claimed_branch" = "$live_branch" ] || note+=" branch(claimed=$(render_text "$claimed_branch") live=$live_branch)"
 fi
 
 if [ -n "$claimed_tree" ]; then
@@ -444,7 +491,7 @@ if [ -n "$claimed_tree" ]; then
   # tree identity — short tokens are display, not authority (#4; Fable
   # review of PR #30 found a 4-char prefix was accepted).
   if ! printf '%s' "$claimed_tree" | grep -qiE '^[0-9a-f]{40}$'; then
-    note+=" tree(claimed=$claimed_tree — not a full 40-hex SHA; short identity is never confirmed)"
+    note+=" tree(claimed=$(render_text "$claimed_tree") — not a full 40-hex SHA; short identity is never confirmed)"
   else
     live_tree="$(git -C "$repo_root" rev-parse HEAD 2>/dev/null)" || unverifiable claimed_tree
     if [ "${claimed_tree,,}" != "$live_tree" ]; then
@@ -456,7 +503,7 @@ fi
 if [ -n "$claimed_clean" ]; then
   live_status="$(git -C "$repo_root" status --porcelain 2>/dev/null)" || unverifiable claimed_clean
   if [ -z "$live_status" ]; then live_clean=yes; else live_clean=no; fi
-  [ "${claimed_clean,,}" = "$live_clean" ] || note+=" clean(claimed=$claimed_clean live=$live_clean)"
+  [ "${claimed_clean,,}" = "$live_clean" ] || note+=" clean(claimed=$(render_text "$claimed_clean") live=$live_clean)"
 fi
 
 if [ -n "$note" ]; then

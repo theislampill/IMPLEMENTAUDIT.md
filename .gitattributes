@@ -1,4 +1,6 @@
 *.sh text eol=lf
+# Shipped skill files keep their bytes in a checkout with line-ending conversion.
+skills/** text eol=lf
 docs/research/genealogy/**/corpus/** whitespace=-trailing-space
 docs/research/genealogy/method/source-prompts/** whitespace=-trailing-space
 

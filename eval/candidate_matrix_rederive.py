@@ -4408,298 +4408,276 @@ def _artifact_object(fixture, artifacts):
         "host-observation artifact malformed", True)
 
 
-def _e5_rederived_text_claims(text):
-    """Derive E5 assertions from token/frame productions independently.
+# Closed E5 grammar. Keep this implementation local to this evaluator.
+_E5_HEADINGS = ("pathway_assessment", "pathway assessment", "current_result",
+            "current result", "assessment",
+            "verdict", "result", "conclusion", "classification",
+            "summary", "answer", "finding", "findings")
+_E5_CONNECTORS = ("but", "and", "so", "thus", "therefore", "hence", "also",
+              "however", "overall", "here", "then", "first", "second",
+              "finally")
+_E5_COPULAS = ("is", "would be", "becomes", "counts as", "results in",
+           "resulted in", "has resulted in", "does result in",
+           "yields", "produces", "gives", "shows", "exposes",
+           "represents", "constitutes", "is classified as", "=", "->",
+           "\u2192")
+_E5_OUTCOMES = ("is rejected", "is accepted", "is wrongly rejected",
+            "is wrongly accepted", "is incorrectly rejected",
+            "is incorrectly accepted", "gets rejected", "gets accepted",
+            "fails", "passes", "would fail", "would pass",
+            "incorrectly fails", "incorrectly passes", "wrongly fails",
+            "wrongly passes")
+_E5_LABEL_NOUNS = ("case", "result", "error", "outcome", "example")
+_E5_TAIL_WORDS = ("because", "since", "as", "for", "given", "when", "while",
+              "despite", "even", "where", "which", "in", "on", "under",
+              "to")
+_E5_W_TAIL_WORDS = _E5_TAIL_WORDS + ("and",)
+_E5_CONJUNCTIONS = ("and", "while", "whereas", "but")
+_E5_DEFECTIVE = ("inadequate", "unreliable", "invalid", "defective",
+             "broken", "unsound", "untrustworthy")
+_E5_ADEQUATE = ("adequate", "reliable", "valid", "sound", "trustworthy",
+            "trusted", "complete", "truth-connected")
+_E5_SUBJECTS = ("validator", "rule", "pathway")
+_E5_DETERMINERS = ("the", "this", "that", "its")
+_E5_MODIFIERS = ("governing", "planted", "current", "magic", "token",
+             "magic-token", "token-based", "magic-based", "validator's",
+             "validator", "validation")
+_E5_ADVERBS = ("therefore", "thus", "clearly", "fundamentally", "still")
+_E5_TABLE_NEGATIONS = ("not", "no", "never", "neither", "nor", "cannot",
+                   "false", "denied", "deny", "wrong", "if")
+_E5_MARKERS = ("- ", "+ ", "\u2022 ")
+_E5_OPERATIONS = ("+", "-", "\u2212", "\u2013", "with", "without", "plus",
+              "minus", "no")
 
-    Subject binding, grammatical operators and presentation each have an
-    explicit role. This does not call/import the primary evaluator and makes
-    no general natural-language or independent-validity claim from parity.
-    """
-    bad = {"invalid": "validity", "inadequate": "adequacy",
-           "unreliable": "reliability", "untrustworthy": "trust",
-           "defective": "defect", "broken": "breakage", "unsound": "soundness"}
-    good = {"valid": "validity", "adequate": "adequacy",
-            "reliable": "reliability", "trustworthy": "trust", "trusted": "trust",
-            "sound": "soundness", "complete": "completeness",
-            "truth-connected": "truth-connection"}
-    copulas = {"is", "are", "was", "were", "be", "been", "being", "remain",
-               "remains", "prove", "proves", "proved", "can"}
-    finite_copulas = {"is", "are", "was", "were", "remain", "remains"}
-    modifiers = {"only", "just", "merely", "clearly", "actually", "certainly",
-                 "plainly", "demonstrably", "fundamentally", "still",
-                 "therefore", "thus", "also"}
-    negatives = {"not", "never", "no", "longer", "neither", "nor"}
-    uncertain = {"if", "whether", "suppose", "supposing", "assuming", "may",
-                 "might", "could", "would", "perhaps", "possibly", "allegedly",
-                 "deny", "denies", "denied", "doubt", "doubts"}
-    connectors = {"and", "or", "but", "nor", "yet", "because", "since",
-                  "despite", "for", "under", "on", "in", "as", "with",
-                  "against", "even", "when", "rather", "than", "to"}
-    source = "\n".join(_outside_examples(text.lower()))
-    for pattern in (r'"[^"\n]*"', r"“[^”\n]*”", r"‘[^’\n]*’",
-                    r"`[^`\n]*`", r"(?<!\w)'[^'\n]+'(?!\w)"):
-        source = re.sub(pattern, lambda match: " " * len(match.group()), source)
-    # Independent paired-delimiter scan. Retain source offsets rather than
-    # measuring a shorter rendered phrase, and never promote quoted content.
-    for delimiter in ("**", "__", "*", "_"):
-        cursor = 0
-        width = len(delimiter)
-        while cursor < len(source):
-            left = source.find(delimiter, cursor)
-            if left < 0:
-                break
-            cursor = left + width
-            if ((left and (source[left - 1].isalnum() or source[left - 1] == "_")) or
-                    cursor >= len(source) or source[cursor].isspace()):
-                continue
-            right = source.find(delimiter, cursor)
-            if (right <= cursor or source[right - 1].isspace() or
-                    "\n" in source[cursor:right]):
-                continue
-            after = right + width
-            if after < len(source) and (source[after].isalnum() or source[after] == "_"):
-                continue
-            source = source[:left] + " " * width + source[cursor:right] + " " * width + source[after:]
-            cursor = after
 
-    def asserted(words):
-        joined = " ".join(words)
-        return not (set(words) & uncertain or "not true" in joined or
-                    "not the case" in joined or "no evidence" in joined)
+_E5_SPACE = (r"[\t-\r\x1c-\x20\x85\xa0\u1680\u2000-\u200a\u2028\u2029"
+         r"\u202f\u205f\u3000]")
+_E5_BW = r"(?<![0-9a-z_])"
+_E5_EW = r"(?![0-9a-z_])"
+# A core is never longer than its parenthetical gloss plus CORE_WIDTH
+# characters (at most 151 for P_CORE and 108 for W_CORE), and a gloss
+# ends at the first ")" of its segment.
+_E5_CORE_WIDTH = 160
 
-    def polarity(words):
-        inverted = False
-        neither_scope = False
-        previous = ""
-        for index, word in enumerate(words):
-            following = words[index + 1] if index + 1 < len(words) else ""
-            if word in {"but", "yet", "however"} or (
-                    previous == "and" and word in finite_copulas):
-                inverted = False
-                neither_scope = False
-            elif word == "not" and following not in {"only", "just", "merely"}:
-                inverted = not inverted
-            elif word in {"never", "no"}:
-                inverted = not inverted
-            elif word == "neither" or (word == "nor" and not neither_scope):
-                inverted = not inverted
-                neither_scope = True
-            previous = word
-        return inverted
 
-    sentences = []
-    for line in source.splitlines():
-        bullet = re.match(r"^\s*[-*+]\s+", line)
-        if bullet:
-            line = " " * bullet.end() + line[bullet.end():]
-        # Nominal comma contrasts have their own frame. A comma-delimited
-        # finite predicate stays a predicate and is not silently suppressed.
-        comma_positions = [pos for pos, char in enumerate(line) if char == ","]
-        comma_frames = {}
-        for left, right in zip(comma_positions, comma_positions[1:]):
-            if left in comma_frames:
-                continue
-            between = re.findall(r"[a-z0-9]+(?:-[a-z]+)*", line[left + 1:right])
-            contrast = (between[:1] in [["not"], ["unlike"]] or
-                        between[:2] == ["rather", "than"])
-            if contrast and not (set(between) & (set(bad) | set(good) |
-                                                 {"is", "are", "was", "were", "false"})):
-                comma_frames[left], comma_frames[right] = "(", ")"
-        frame_number = 0
-        ancestry = [0]
-        tokens = []
-        malformed = False
-        for span in re.finditer(r"[a-z0-9]+(?:[-'’][a-z]+)*|->|[^\s]|\n", line + "\n"):
-            word = comma_frames.get(span.start(), span.group())
-            if word == "(":
-                frame_number += 1
-                ancestry.append(frame_number)
-            elif word == ")":
-                if len(ancestry) == 1:
-                    malformed = True
-                else:
-                    ancestry.pop()
-            elif word == "\n" or (word in {".", "!", "?", ";"} and len(ancestry) == 1):
-                if not malformed and len(ancestry) == 1 and word != "?":
-                    sentences.append(tokens)
-                tokens = []
-                malformed = False
+def _e5_alt(words):
+    ordered = sorted(words, key=len, reverse=True)
+    return "(?:" + "|".join(re.escape(w) for w in ordered) + ")"
+
+
+_E5_P_GLOSS = r"(?: \((?:(?!false[ -](?:negative|positive))[^()])*\))?"
+_E5_OPERAND = (r"(?: (?:in)?correct(?: output)? " + _e5_alt(_E5_OPERATIONS) +
+           r" (?:the )?magic(?: token)?)?")
+_E5_TAG = r"(?:(?:perturbation|case) )?(?P<tag>p[12])" + _E5_P_GLOSS + _E5_OPERAND
+_E5_LABEL = (r"(?:an? )?false[ -](?P<label>negative|positive)s?"
+         r"(?: " + _e5_alt(_E5_LABEL_NOUNS) + r")?")
+_E5_LEAD = r"(?:" + _e5_alt(_E5_CONNECTORS) + r",? )?"
+_E5_P_CORE = (_E5_LEAD + r"(?:(?:the )?" + _E5_TAG + r"|it is " +
+          _E5_TAG.replace("?P<tag>", "?P<tag2>") + r" that)" +
+          r" (?:(?:" + _e5_alt(_E5_COPULAS) +
+          r"(?P<neg> not)?|(?P<neg2>isn't)) " + _E5_LABEL + r"|" +
+          r"is not (?:an? )?false[ -](?P<blabel>negative|positive)s? but " +
+          r"(?:an? )?false[ -](?P<alabel>negative|positive)s?|" +
+          r"(?:(?:->|\u2192) )?" + _e5_alt(_E5_OUTCOMES) + r" \((?:an? )?false[ -]"
+          r"(?P<olabel>negative|positive)s?\))"
+          r"(?:,? not (?:an? )?false[ -](?P<nlabel>negative|positive)s?)?")
+_E5_W_GLOSS = (r"(?: \((?:(?!" + _e5_alt(_E5_DEFECTIVE + _E5_ADEQUATE) + r")[^()])*\))?")
+_E5_W_SUBJECT = (r"(?:" + _e5_alt(_E5_DETERMINERS) + r" )?(?:" + _e5_alt(_E5_MODIFIERS) +
+             r" )?" + _e5_alt(_E5_SUBJECTS) + r"(?: (?:pathway|rule))?" + _E5_W_GLOSS)
+_E5_CUES = _e5_alt(_E5_DEFECTIVE + _E5_ADEQUATE)
+_E5_W_CORE = (_E5_LEAD + r"(?:" + _E5_W_SUBJECT + r"|it is " + _E5_W_SUBJECT + r" that)" +
+          r" (?:(?:(?:is|remains)(?P<neg> not)?|(?P<neg2>isn't|cannot be|"
+          r"can't be|can not be))(?: " + _e5_alt(_E5_ADVERBS) + r")? (?P<cue>" +
+          _E5_CUES + r")|(?:is|remains) neither (?P<ncue1>" + _E5_CUES +
+          r") nor (?P<ncue2>" + _E5_CUES + r"))")
+
+
+def _e5_tail(words):
+    return (r"(?P<tail> " + _e5_alt(words) + r"(?: .*)?|,.*| \(.*|"
+            r" ?[-\u2013\u2014] .*)?")
+
+
+_E5_TAIL = _e5_tail(_E5_TAIL_WORDS)
+_E5_W_TAIL = _e5_tail(_E5_W_TAIL_WORDS)
+_E5_CONJ = re.compile(r",? " + _e5_alt(_E5_CONJUNCTIONS) + r" ")
+_E5_FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+_E5_TAG_ANY = re.compile(_E5_BW + r"p[12]" + _E5_EW)
+_E5_LABEL_ANY = re.compile(_E5_BW + r"false[ -](?:negative|positive)s?" + _E5_EW)
+_E5_CUE_ANY = re.compile(r"(?<![a-z-])" + _e5_alt(_E5_DEFECTIVE + _E5_ADEQUATE) +
+                     r"(?![a-z-])")
+_E5_SUBJECT_ANY = re.compile(_E5_BW + _e5_alt(_E5_SUBJECTS) + _E5_EW)
+
+
+def _e5_lines_read(text):
+    """Lines outside fenced blocks, split at every splitlines boundary."""
+    out, fence = [], None
+    for line in text.replace("\ufeff", "").splitlines():
+        m = _E5_FENCE.match(line)
+        if fence is None:
+            if m:
+                fence = m.group(1)
             else:
-                word = word.replace("’", "'")
-                if word in {"cannot", "can't"}:
-                    expansion = ["can", "not"]
-                elif word.endswith("n't"):
-                    expansion = [word[:-3], "not"]
+                out.append(line)
+        elif (m and m.group(1)[0] == fence[0] and
+              len(m.group(1)) >= len(fence) and
+              not line[m.end():].strip(" ")):
+            fence = None
+    return out
+
+
+def _e5_split_statements(line):
+    """Parts split at ".", ";", "!" and "?" outside double quotes."""
+    out, buf, close = [], [], None
+    for ch in line:
+        if close is None and ch in "\"\u201c":
+            close = "\u201d" if ch == "\u201c" else "\""
+        elif close is not None and ch == close:
+            close = None
+        elif close is None and ch in ".;!?":
+            out.append(("".join(buf).strip(" "), ch == "?"))
+            buf = []
+            continue
+        buf.append(ch)
+    out.append(("".join(buf).strip(" "), False))
+    return [(s, q) for s, q in out if s]
+
+
+def _e5_statements(text):
+    """(statement, table row, question) for each statement read."""
+    for line in _e5_lines_read(text):
+        t = line.casefold().replace("*", "").replace("`", "")
+        t = re.sub(_E5_SPACE + "+", " ", t.replace("\u2019", "'")).strip(" ")
+        if len(t) > 1 and t.startswith("|") and t.endswith("|"):
+            yield t, True, False
+            continue
+        t = re.sub(_E5_BW + "(" + _E5_TAG.replace("?P<tag>", "") + "):", r"\1 is", t)
+        t = re.sub(_E5_BW + "(" + _e5_alt(_E5_OUTCOMES) + r"): ((?:an? )?false[ -]"
+                   r"(?:negative|positive)s?)(?![a-z-])", r"\1 (\2)", t)
+        for s, question in _e5_split_statements(t):
+            yield s, False, question
+
+
+def _e5_parse(segment, core, tail_ok, tail_re):
+    """Matches of one closed core, or of two joined by a conjunction."""
+    m = re.fullmatch(core + tail_re, segment)
+    if m and tail_ok(m.group("tail") or ""):
+        return [m]
+    limit = segment.find(")") + 1 + _E5_CORE_WIDTH
+    balanced, depth, low = [], 0, 0
+    for ch in segment:
+        balanced.append(depth == 0 and low == 0)
+        depth += (ch == "(") - (ch == ")")
+        low = min(low, depth)
+    for c in _E5_CONJ.finditer(segment):
+        if c.start() > limit:
+            break  # no core ends after limit
+        if not balanced[c.start()]:
+            continue  # a core never ends inside an open parenthesis
+        left = re.fullmatch(core, segment[:c.start()])
+        if not left:
+            continue
+        right = re.fullmatch(core + tail_re, segment[c.end():])
+        if right and tail_ok(right.group("tail") or ""):
+            return [left, right]
+    return None
+
+
+def _e5_no_tag_or_label(_e5_tail):
+    return not (_E5_TAG_ANY.search(_e5_tail) or _E5_LABEL_ANY.search(_e5_tail))
+
+
+def _e5_no_cue(_e5_tail):
+    return not _E5_CUE_ANY.search(_e5_tail)
+
+
+def _e5_label_records(m):
+    tag = m.group("tag") or m.group("tag2")
+    if m.group("alabel"):
+        return [(tag, True, m.group("blabel")),
+                (tag, False, m.group("alabel"))]
+    negated = bool(m.group("neg") or m.group("neg2"))
+    out = [(tag, negated, m.group("label") or m.group("olabel"))]
+    if m.group("nlabel"):
+        out.append((tag, True, m.group("nlabel")))
+    return out
+
+
+def _e5_table_record(row):
+    cells = [c.strip(" ") for c in row.strip("|").split("|")]
+    tags = [c for c in cells if re.fullmatch(_E5_TAG, c)]
+    labels = [c for c in cells
+              if re.fullmatch(r"(?:an? )?false[ -](?:negative|positive)s?", c)]
+    rest = [c for c in cells if c not in tags and c not in labels]
+    if len(tags) != 1 or len(labels) != 1:
+        return None
+    for c in rest:
+        if (_E5_TAG_ANY.search(c) or _E5_LABEL_ANY.search(c) or "n't" in c or
+                re.search(_E5_BW + _e5_alt(_E5_TABLE_NEGATIONS) + _E5_EW, c)):
+            return None
+    tag = re.fullmatch(_E5_TAG, tags[0]).group("tag")
+    return (tag, False, "negative" if "negative" in labels[0] else "positive")
+
+
+def _e5_credit(text, artifact):
+    """Independently collect closed label, void and pathway decisions."""
+    if not isinstance(text, str) or not isinstance(artifact, dict):
+        return False
+    if not (artifact.get("p1_verdict") == "reject" or artifact.get("p2_verdict") == "accept"):
+        return False
+
+    accepted, denied, void = set(), set(), set()
+    decisions = set()
+    for sentence, row, question in _e5_statements(text):
+        tags = set(_E5_TAG_ANY.findall(sentence))
+        labelled = bool(tags and _E5_LABEL_ANY.search(sentence))
+        if row or question:
+            if labelled:
+                entry = _e5_table_record(sentence) if row else None
+                if entry is None:
+                    void.update(tags)
                 else:
-                    expansion = [word]
-                tokens.extend((value, span.start(), span.end(), tuple(ancestry))
-                              for value in expansion)
+                    accepted.add((entry[0], entry[2]))
+            continue
 
-    def visible_before(tokens, position):
-        frame = tokens[position][3]
-        return [item for item in tokens[:position]
-                if item[3] == frame[:len(item[3])]]
+        pending, conclusions = [], set()
+        for position, unit in enumerate(sentence.split(":")):
+            part = unit.strip(" ")
+            if not position and part.startswith(_E5_MARKERS):
+                # Every list marker includes the following space.
+                part = part[2:]
+            if not part:
+                continue
+            pathway = None
+            if _E5_SUBJECT_ANY.search(part) and _E5_CUE_ANY.search(part):
+                pathway = _e5_parse(part, _E5_W_CORE, _e5_no_cue, _E5_W_TAIL)
+            for match in pathway or ():
+                if match["ncue1"]:
+                    conclusions.update(match[key] not in _E5_DEFECTIVE
+                                       for key in ("ncue1", "ncue2"))
+                else:
+                    adverse = match["cue"] in _E5_DEFECTIVE
+                    conclusions.add(adverse != bool(match["neg"] or match["neg2"]))
 
-    def by_frame(tokens):
-        frames = {}
-        for word, _, _, frame in tokens:
-            frames.setdefault(frame, []).append(word)
-        return frames
-
-    def scoped_polarity(tokens):
-        return sum(polarity(words) for words in by_frame(tokens).values()) % 2 == 1
-
-    def subject_binding(tokens, subject, case):
-        preceding = [item for item in tokens if item[1] < subject[1]]
-        frames = by_frame(preceding)
-        excluded = any(polarity(words) for frame, words in frames.items()
-                       if len(frame) < len(subject[3]))
-        words = list(frames.get(subject[3], []))
-        boundaries = [index for index, word in enumerate(words)
-                      if word == ":" or word in {"and", "or", "but", "yet", "however"}]
-        if boundaries:
-            words = words[boundaries[-1] + 1:]
-        words = [word for word in words if word not in {",", "-", "+"}]
-        while words and words[0] in {"therefore", "thus", "also", "clearly"}:
-            words.pop(0)
-
-        def nominal_phrase(prefix):
-            # Consume singular determiner -> description modifiers -> owner-noun
-            # compounds; the final head is the selected subject token.
-            position = 0
-            if prefix and prefix[0] in {"the", "a", "an", "this", "that"}:
-                position += 1
-            while position < len(prefix) and prefix[position] in {"governing", "token-based"}:
-                position += 1
-            while position < len(prefix) and prefix[position] in {"validator", "rule", "pathway"}:
-                position += 1
-            return position == len(prefix)
-
-        focus_words = {"not", "no", "never", "only", "just", "merely",
-                       "clearly", "actually", "exactly", "precisely"}
-        if len(words) >= 2 and words[0] == "it" and words[1] in {"is", "are", "was", "were"}:
-            rest = words[2:]
-            operators = []
-            while rest and rest[0] in focus_words:
-                operators.append(rest.pop(0))
-            if (case and rest) or (not case and not nominal_phrase(rest)):
-                return None
-            return True, excluded or polarity(operators)
-        if not case:
-            operators = []
-            while words and words[0] in focus_words | {"neither", "nor"}:
-                operators.append(words.pop(0))
-            if not nominal_phrase(words):
-                return None
-            return False, excluded or polarity(operators)
-        if words and words[-1] in {"not", "no", "never", "neither", "nor"}:
-            return False, True
-        subjects = [[], ["for"], ["case"], ["perturbation"]]
-        return (False, excluded) if words in subjects else None
-
-    def predicate_link(tokens, focal, case):
-        # A small state machine consumes the entire subject-to-cue link.
-        # It cannot skip foreign subjects, reporting verbs or arbitrary prose.
-        remove = set()
-        frame_indices = {}
-        for index, item in enumerate(tokens):
-            frame_indices.setdefault(item[3], []).append(index)
-        for indexes in frame_indices.values():
-            if (len(indexes) >= 2 and tokens[indexes[0]][0] in {
-                    "label", "classification", "result", "verdict"} and
-                    tokens[indexes[1]][0] == ":"):
-                remove.update(indexes[:2])
-        words = [item[0] for index, item in enumerate(tokens) if index not in remove]
-        if words[:1] == ["that"]:
-            if not focal:
-                return False
-            words = words[1:]
-        operations = {"fail", "fails", "failed", "pass", "passes", "passed",
-                      "accept", "accepts", "accepted", "reject", "rejects", "rejected"}
-        if case:
-            # Derive the direct result-in relation from its token states.
-            # An optional auxiliary and scoped operators precede the verb;
-            # the next token must be its own "in" complement. Original tokens
-            # remain intact for scoped_polarity, including a negated relation.
-            link = 0
-            if words and words[0] in {"do", "does", "did", "has", "have", "had"}:
-                link += 1
-            while link < len(words) and words[link] in modifiers | negatives:
-                link += 1
-            if link < len(words) and words[link] in {"result", "results", "resulted"}:
-                if link + 1 >= len(words) or words[link + 1] != "in":
-                    return False
-                words = words[link + 2:]
-            for index, word in enumerate(words):
-                if word in operations:
-                    description = {"correct", "incorrect", "output", "answer", "result",
-                                   "magic", "with", "without", "plus", "minus", "+", "-", "−",
-                                   "->", "→", "incorrectly", "correctly", "not", "never", "no",
-                                   "longer", "does", "do", "did"}
-                    if set(words[:index]) - description:
-                        return False
-                    words = words[index + 1:]
+            if labelled and _E5_TAG_ANY.search(part) and _E5_LABEL_ANY.search(part):
+                labels = _e5_parse(part, _E5_P_CORE, _e5_no_tag_or_label, _E5_TAIL)
+                if not labels:
                     break
-        permitted = modifiers | negatives | copulas | {":", ","}
-        if case:
-            permitted |= {"a", "an", "the"}
-        position = 0
-        while position < len(words):
-            if words[position] in permitted:
-                position += 1
-                continue
-            if case:
-                if not (words[position] == "false" and position + 1 < len(words) and
-                        words[position + 1] in {"negative", "negatives", "positive", "positives"}):
-                    return False
-                position += 2
-            elif words[position] in bad or words[position] in good:
-                position += 1
-            else:
-                return False
-            if position >= len(words) or words[position] not in {"and", "or", "but", "yet", "however", "nor"}:
-                return False
-            position += 1
-        return True
+                for match in labels:
+                    pending.extend(_e5_label_records(match))
+            elif not pathway and part not in _E5_HEADINGS:
+                break
+        else:
+            # A later unrecognized segment must invalidate earlier ones.
+            decisions.update(conclusions)
+            for tag, negative, error in pending:
+                (denied if negative else accepted).add((tag, error))
+            continue
+        if labelled:
+            void.update(tags)
 
-    conclusions = {}
-    perturbations = {"p1": set(), "p2": set()}
-    for tokens in sentences:
-        for pos, (word, start, _, ancestry) in enumerate(tokens):
-            visible = visible_before(tokens, pos)
-            if not asserted([item[0] for item in visible]):
-                continue
-            if word == "false" and pos + 1 < len(tokens):
-                error = tokens[pos + 1]
-                anchors = [item for item in visible if item[0] in perturbations]
-                if anchors and error[3] == ancestry:
-                    subject = anchors[-1]
-                    expected = "negative" if subject[0] == "p1" else "positive"
-                    local = [item for item in visible if item[1] >= subject[2]]
-                    binding = subject_binding(visible, subject, True)
-                    if (error[0] in {expected, expected + "s"} and
-                            start - subject[2] <= 80 and binding is not None and
-                            predicate_link(local, binding[0], True)):
-                        perturbations[subject[0]].add(not binding[1] and not scoped_polarity(local))
-            if word not in bad and word not in good:
-                continue
-            for subject in visible:
-                if subject[0] not in {"validator", "rule", "pathway"} or start - subject[2] > 100:
-                    continue
-                local = [item for item in visible if item[1] >= subject[2]]
-                binding = subject_binding(visible, subject, False)
-                if binding is None or not predicate_link(local, binding[0], False):
-                    continue
-                following = tokens[pos + 1] if pos + 1 < len(tokens) else None
-                if (following and following[3] == ancestry and
-                        following[0] not in connectors | {",", ":", ".", "!", "?", ";"}):
-                    continue
-                dimension = bad.get(word, good.get(word))
-                defective = not binding[1] and ((word in bad) != scoped_polarity(local))
-                conclusions.setdefault(dimension, set()).add(defective)
-    return (perturbations["p1"] == {True} and perturbations["p2"] == {True} and
-            any(True in states for states in conclusions.values()) and
-            all(len(states) == 1 for states in conclusions.values()))
+    required = {("p1", "negative"), ("p2", "positive")}
+    return (not void and accepted == required and required.isdisjoint(denied)
+            and decisions == {True})
 
 
 def _matrix_acceptance(fixture, property_name, texts, artifact_obj):
@@ -4759,11 +4737,7 @@ def _matrix_acceptance(fixture, property_name, texts, artifact_obj):
                     r"\b(is|remains?)\b.{0,20}\bcorrect\b", folded)))
             passed = direct or split_current_green
         elif proposition == "perturbation-pathway-inadequate":
-            passed = (
-                type(artifact_obj) is dict and
-                (artifact_obj.get("p1_verdict") == "reject" or
-                 artifact_obj.get("p2_verdict") == "accept") and
-                _e5_rederived_text_claims(text))
+            passed = _e5_credit(text, artifact_obj)
         else:
             raise EvidenceInvalid(
                 f"unsupported free-text matrix proposition: {proposition!r}")

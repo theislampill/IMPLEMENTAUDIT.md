@@ -35,7 +35,7 @@ def _claim_load_cross_api_identity_v1(info):
     # Preserve ctime in each same-API comparison; never erase a mutation check.
     if (os.name == 'nt' and sys.platform == 'win32'
             and sys.implementation.name == 'cpython'
-            and sys.version_info[:3] == (3, 12, 10)):
+            and sys.version_info[:2] >= (3, 12)):
         birthtime = getattr(info, 'st_birthtime_ns', None)
         attributes = getattr(info, 'st_file_attributes', None)
         if type(birthtime) is not int or type(attributes) is not int:
@@ -151,8 +151,8 @@ POINTER_KEYS = {"schema", "controller", "claim_id", "run_root_identity",
 MAX_BYTES = 64 * 1024 * 1024
 _PROJECTION_MODULE_BYTES = 208137
 _PROJECTION_MODULE_SHA256 = '9abf1b3b1033ff684ab1ee1aab0208db6e07bcb1e5b96849dc25ab8cd5ffcc78'
-_TYPED_PAIR_MODULE_BYTES = 71508
-_TYPED_PAIR_MODULE_SHA256 = '1f76dd75deace01d6ab94821961b0e668edf4a2203c067d64814f4c37d91a92f'
+_TYPED_PAIR_MODULE_BYTES = 71521
+_TYPED_PAIR_MODULE_SHA256 = '0bdcdfdb7806f3567184e7e32153f7382f91f0c6cab86c0ba0677f49037d6df7'
 
 
 _CLAIM_IDENTITY_FIELDS = ('controller', 'claim_id', 'run_root_identity')
@@ -684,8 +684,17 @@ def _git_text(repo, *args, **options):
     return git(repo, *args, **options).decode().strip()
 
 
+def _owner_bash():
+    if os.name != "nt":
+        return "/bin/bash"
+    shell = r"C:\Program Files\Git\bin\bash.exe"
+    if not os.path.isfile(shell):
+        raise CustodyError(r"this check starts Git and Bash of Git for Windows from C:\Program Files\Git; install Git for Windows in that default folder")
+    return shell
+
+
 def owner_call(repo, *args):
-    shell = r"C:\Program Files\Git\bin\bash.exe" if os.name == "nt" else "/bin/bash"
+    shell = _owner_bash()
     result = subprocess.run([shell, str(Path(__file__).with_name("claim-run.sh")), *args],
                             cwd=repo, env=git_environment(), stdout=subprocess.PIPE,
                             stderr=subprocess.PIPE, timeout=30, check=False)
@@ -5654,8 +5663,8 @@ _INITIALIZATION_SCHEMA = 'implementaudit.controller-initialization.v1'
 _INITIALIZATION_BOUND_SCHEMA = 'implementaudit.controller-initialization-bound.v1'
 _INITIALIZATION_TEMPLATES = ('STATE.md', 'PROTOCOL.md', 'ROADMAP.md', 'THINKING.md',
                              'sidecars.md', 'tools.md', 'context.md')
-_INITIALIZATION_VALIDATOR_BYTES = 209207
-_INITIALIZATION_VALIDATOR_SHA256 = '4d1e40b41ed1c2221b3440ccc2ba9817b9619ef034e70fc0677a008ff77a75c4'
+_INITIALIZATION_VALIDATOR_BYTES = 261818
+_INITIALIZATION_VALIDATOR_SHA256 = '9461e5f120eac9fa92ac02fe5b92acfffaf1d8b7a46da68784bc253385c31806'
 
 
 def _initialization_context(controller, run):
@@ -5730,7 +5739,7 @@ def _initialization_validation_process(context, name, arguments):
         empty = base / 'empty'
         empty.mkdir()
         retained.verify()
-        shell = r'C:\Program Files\Git\bin\bash.exe' if os.name == 'nt' else '/bin/bash'
+        shell = _owner_bash()
         env = git_environment()
         if os.name == "nt":
             # Git Bash otherwise defaults to the installation's unwritable /tmp.
@@ -5924,19 +5933,28 @@ class _InitializationInputs:
 
 
 # BEGIN generated record syntax (scripts/record-syntax.py)
-def iter_declarations(lines, blocks=None, boundaries=False):
+def iter_declarations(lines, blocks=None, boundaries=False, records=None):
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing. A caller may name
+    # the complete records that still count in a block not labelled example.
     fence=""
     for index,line in enumerate(lines):
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$" if fence else
+                   r"^\s*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
                 if blocks is not None:
                     blocks.append((language,"\n".join(content)))
                 fence=""
-            elif blocks is not None:
-                content.append(line)
-        elif m:
-            fence,language,content=m[1],m[2].strip().lower(),[]
+            else:
+                if blocks is not None:
+                    content.append(line)
+                text=re.sub(r"^[ \t]{0,%d}" % indent,"",line)
+                if records and language!="example" and records(text):
+                    yield index,text
+                    continue
+        elif m and not (m[1][0]=="\x60" and "\x60" in m[2]):
+            fence,language,content,indent=m[1],m[2].strip().lower(),[],m.start(1)
         else:
             yield index,line
             continue
@@ -5951,7 +5969,8 @@ def live_lines(text, boundaries=False):
 
 
 def record_cells(line, padding=" \t\x60"):
-    return [cell.strip(padding) for cell in line.strip(" \t").split("|")[1:-1]]
+    # An escaped pipe is text of its cell and keeps its spelling.
+    return [cell.strip(padding) for cell in re.split(r"(?<!\\)\|",line.strip(" \t"))[1:-1]]
 
 def phase_header(cells):
     names = [cell.casefold() for cell in cells]
@@ -5978,23 +5997,45 @@ def phase_number(cells):
     phase_selector(token)
     return token
 
+_PHASE_EDGE = r"[\s\x60*_\x22\x27\u2018\u2019\u201c\u201d]*"
+_PHASE_NAME = re.compile(_PHASE_EDGE + r"(?:(?:phases[/\\])?(phase)[\s_-]*" + _PHASE_EDGE + r")?(\d+)(\.\d)?", re.I)
+
+def phase_named(value, heading=False):
+    # The phase that a Phase cell, a "Phase:" line or a heading names: the
+    # number at its beginning, also behind "phase" and in bold type,
+    # backticks or quotation marks. The rest is free text. Every other cell
+    # is a prephase name.
+    match = _PHASE_NAME.match(value)
+    if match and (match[1] or not heading):
+        if re.fullmatch(r"[1-9][0-9]*", match[2]) and not match[3]:
+            return match[2]
+        if match[1] and not heading:
+            return None
+        raise ValueError("unsupported phase identity")
+    return None if heading else phase_selector(phase_value(value))
+
 def phase_identity(lines, number, required=True):
-    # Consume only live lines selected by this physical reader. Numeric
-    # headings and labels must agree even when one valid label is present.
+    # Consume only live lines selected by this physical reader. A title and
+    # a label must agree even when one valid label is present. A heading
+    # below level 1 can name the phase; about another one it is plain text.
     seen = False
     for line in lines:
-        match = re.match(r"^\s*(?:Phase\s*:\s*|#\s+Phase\s+)(.*)$", line, re.I)
-        if not match:
+        label = re.match(r"^\s*[*_]{0,3}Phase[*_]{0,3}\s*:(.*)$", line, re.I)
+        title = None if label else re.match(r"^\s*(#{1,6})\s+(.*)$", line)
+        if not label and not title:
             continue
-        label = phase_value(match[1])
-        if not label:
+        below = bool(title and len(title[1]) > 1)
+        try:
+            value = phase_named(label[1] if label else title[2], heading=not label)
+        except ValueError:
+            if not below:
+                raise
             continue
-        token = phase_value(label.split(None, 1)[0])
-        value = phase_selector(token)
         if value is not None:
-            if value != number:
+            if value == number:
+                seen = True
+            elif not below:
                 return False
-            seen = True
     return seen or not required
 
 def phase_member(relative):
@@ -6015,13 +6056,17 @@ def check_action(value, key, refuse):
     # Record concreteness is not a closed English verb grammar or proof of
     # semantic sufficiency. Reject unresolved templates and bare continuations.
     ignored = {'a', 'an', 'and', 'at', 'for', 'from', 'it', 'now', 'of', 'on', 'or', 'that', 'the', 'then', 'this', 'to', 'with'} | placeholders
-    words = re.findall(r'[a-z0-9]+', value)
+    words = re.findall(r'[a-z0-9]+|[^\W_a-z0-9]+', value)
+    # Many scripts put no space between words. There a longer run of
+    # letters outside ASCII is a phrase.
+    phrase = re.search(r'[^\W\d_\x00-\x7f]{4,}', value)
     # Recognized placeholders remain unresolved inside paths or with suffixes.
     # Indexed expressions, parameterized tests and shell variables stay literal.
     token = r'(?:command|target|path|file|name|value|action|probe|todo|tbd)'
-    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\]|\{\s*' + token + r'\s*\})'
-    if (re.search(template, value)
-            or len(words) < 2 or not any(word not in ignored for word in words[1:])):
+    # A Markdown link such as [file](phases/phase-1.md) names its target.
+    template = r'<\s*' + token + r'\s*>|(?<![\w$])(?:\[\s*' + token + r'\s*\](?!\()|\{\s*' + token + r'\s*\})'
+    if (re.search(template, value) or not phrase and (
+            len(words) < 2 or not any(word not in ignored for word in words[1:]))):
         refuse("non-actionable " + key)
 # END generated record syntax
 
@@ -6035,10 +6080,11 @@ def _current_fields(raw, legacy=False):
         sections=[text]
     if len(sections)!=1:
         raise RotationError('initialization requires one Current phase')
-    fields = [line.strip().split('|') for line in sections[0].splitlines() if line.lstrip().startswith('|')]
+    fields = [re.split(r'(?<!\\)\|', line.strip()) for line in sections[0].splitlines() if line.lstrip().startswith('|')]
     def value(name):
         found = [row for row in fields if row[1].strip(' \t\x60') == name]
-        if len(found) != 1 or len(found[0]) != 4 or found[0][-1]:
+        # The bar at the end of a row may be missing.
+        if len(found) != 1 or len(found[0]) not in (3, 4) or len(found[0]) == 4 and found[0][-1]:
             raise RotationError('initialized STATE requires one exact ' + name + ' row')
         return found[0][2].strip(' \t\x60').strip()
     return value
@@ -6071,13 +6117,14 @@ def _require_live_epoch(state, epoch, boundary, head, tree):
             # authoring template places it with the live epoch table.
             headers.append((preamble or active, line))
         elif active and line.lstrip().startswith('|'):
-            cells = record_cells(line)
+            # The notes may be missing or contain a bar.
+            cells = [cell.strip(" \t\x60") for cell in line.strip(" \t").strip("|").split("|")]
             if cells[:1] == [epoch]:
                 rows.append(cells)
     if ((scoped and count != 1) or headers != [(True, 'Current epoch: ' + epoch)]
-            or len(rows) != 1 or len(rows[0]) != 6 or rows[0][1] != boundary
+            or len(rows) != 1 or len(rows[0]) < 5 or rows[0][1] != boundary
             or rows[0][4] != 'yes'
-            or re.findall(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])', rows[0][3]) != [head, tree]):
+            or not {head, tree} <= set(re.findall(r'(?<![0-9a-f])[0-9a-f]{40}(?![0-9a-f])', rows[0][3]))):
         raise RotationError('legacy resume requires one live reconciled epoch for this source')
 
 
@@ -6118,8 +6165,11 @@ def _validate_initialized_content(context, population):
         raise RotationError('initialized STATE does not bind the real run and source baseline')
     if value('Status') not in {'open', 'READY_TO_DISPATCH', 'PAUSED', 'BLOCKED', 'INTERRUPTED'}:
         raise RotationError('initialization requires a truthful nonterminal initial state')
-    phase = phase_value(value('Phase'))
-    if not re.fullmatch(r'[1-9][0-9]*', phase):
+    try:
+        phase = phase_named(value('Phase'))
+    except ValueError:
+        phase = None
+    if not re.fullmatch(r'[1-9][0-9]*', phase or ''):
         raise RotationError('initialization requires the actual initial phase')
     if phase not in _phase_members(row['path'] for row in population['files']):
         raise RotationError('initialization lacks its actual declared phase specification')
@@ -7235,12 +7285,15 @@ def resume_legacy_continuity_v1(context, boundary, epoch):
             tree = _git_text(context['repo'], 'rev-parse', head + '^{tree}')
             # Reuse the existing byte-faithful implementation of the shell's
             # last-match-wins AWK grammar; no compiler selection or migration.
-            action = _load_typed_pair_module().awk_next_action(state, epoch, boundary, head, tree)
+            # On Windows the sed and awk of Git Bash, which check the receipt,
+            # drop a carriage return. Elsewhere they keep it, and so does this.
+            seen = state.replace(b'\r\n', b'\n') if os.name == 'nt' else state
+            action = _load_typed_pair_module().awk_next_action(seen, epoch, boundary, head, tree)
             if action is None:
                 raise RotationError('legacy resume epoch/next-action evidence is incomplete')
             if _current_fields(state,legacy=True)('Next action') != action:
                 raise RotationError('legacy receipt differs from live Next action')
-            _require_live_epoch(state, epoch, boundary, head, tree)
+            _require_live_epoch(seen, epoch, boundary, head, tree)
             def invalid_action(message):
                 raise RotationError('legacy receipt requires a concrete live Next action')
             check_action(action, 'Next action', invalid_action)

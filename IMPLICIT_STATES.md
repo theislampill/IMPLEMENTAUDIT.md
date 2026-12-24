@@ -5,17 +5,151 @@ establish current runtime state, grant authority, or certify a native episode.
 
 ## R0007-FINAL-RECURRENCE-RECEIVING
 
+Count deciding names from each lesson label to the next blank line,
+even across headings. This check can only add a refusal. Earlier errors
+keep their diagnostics. Two document targets can coexist, including
+on one line. A checker or deterministic test still refuses competing
+inline targets. Neither the second target nor a sentence can
+legitimize a contrary decision or affirmative credit for an unenforced
+checker. See `tests/lesson-lift-contract.test.sh`.
+
+Check each semicolon-separated part or standalone field, including
+unlabelled text. In a document or no-lift record, a checker or test
+destination named with affirmative activity in that part needs proof.
+For an unenforced checker, an affirmative citation also counts. A
+mention alone supplies no credit. A proven active checker keeps its
+normal validation. Descriptive names stay in the paragraph count even
+after the record stops collecting values.
+
+A No-lift explanation continues across an issue number such as #271.
+A heading with one to six hashes followed by horizontal ASCII space,
+a tab or the end of the line ends the field. Apply the existing
+sentence and blank-line stops too. An abbreviated note cannot hide
+an insufficient explanation. When deciding whether a colon introduces
+a foreign label, compare the word itself. Reason names a field even
+though an assignment to that field requires an equals sign. Keep
+a competing decision visible, and check that a separate Note still
+ends the record. Verify the direct, portable and terminal readers.
+
+The recurrence reader in `validate-run-root.sh` counts distinct occurrence
+IDs within a class. First qualifying evidence gives a repair its position.
+Later qualifying rows update the owner at that position and advance the
+line after which a decision can count. With at least three occurrences,
+compare the last two distinct repairs. For example, owners X, Y, Y and a
+later resolution by X of the first repair still require a decision. Check
+the converse by changing the second owner. Incomplete evidence, including
+pads inside backticks, cannot replace an owner. A complete pad before
+`owner/source` separates the field. Preserve literal path contents.
+
+Classify completion on the original selected line with ASCII marker
+edges. In the decision grammar translate each permitted pad individually.
+An operand containing AUDIT_COMPLETE cannot cut off the next decision.
+Exercise early completion, a late update and a following justification
+through the ledger and the composed reader.
+
+`check-lesson-lift.sh` validates physical UTF-8 before selecting records.
+The prevention screen counts each UTF-8 scalar once, including a
+four-byte symbol. Check the 40- and 60-character limits on each side
+and retain the edge characters in the count. A zero remains a non-word
+unit and cannot create an ASCII space or a period. Check adjacent Han
+and supplementary letters as well as symbols on both hosts.
+A zero in an invocation word blocks routing. One or more spaces or tabs
+can precede the exact exit result and separate words of the insufficient
+reason. Select the field and the sentence end on the literal text. Keep
+the existing canonical gap handling within the selected No-lift reason.
+Pair a padded insufficient phrase with a substantive reason and a quoted
+example outside the field. Track No-lift or No lift, including a bullet, through its
+first sentence, a blank line or a heading. A foreign label ends value
+continuation. Notes cannot supply a decision or change a destination.
+A later field in the paragraph still counts, including after identifiers
+beginning with audit_ or implementaudit_. Check an actual label against URL and drive
+prefixes. Exercise character counts and word edges under C, C.UTF-8
+and unset locales. Use the lesson and run-root validation contracts and
+the paired synthetic controls. A failed parse needs a corrected record
+before the decision can be taken again.
+
+In check-lesson-lift.sh a malformed Andon header marks the stream for
+refusal. Drain it before reporting the header so a long suffix cannot
+replace the diagnostic with a producer failure. A genuine input failure
+still blocks evaluation. Recognize all structural horizontal pads after
+Blocker and before the opening parenthesis without changing the signature.
+Check the class at the first occurrence and retain the repeat threshold.
+
+The reason, separate No-lift screen, memoization and recurrence justification
+use local UTF-8 Bash classification. A symbol alone supplies no alphanumeric
+substance. Keep the predicate's own word boundaries. In validate-run-root.sh
+a decision counts only after the relevant repairs and before completion.
+Check short and long headers, first and repeated rows, Unicode letters and
+punctuation in the lesson and ledger controls. A malformed active target
+containing a zero byte fails before portable classification. A valid external
+target remains uninspected in that profile.
+
+Use the original line to recognize a level-two boundary before trimming
+the title. An empty title ends the previous section. Bare ## does not.
+Reset the active layout at a boundary or new header. Refuse an Andon
+header with long s, dotted I or dotless i in the labels. Preserve each
+consumer's own supported ASCII layouts. See the ledger, micro, lesson
+and cold-review comparisons for Attempt 10.
+
+The same original-byte rule governs overrun attribution in DG17-ANDON-DISPATCH-READINESS.
+
+Read the recurrence ledger from the same original STATE capture as
+readiness. Never treat the first surviving character of a filtered view
+as a file signature. Select live STATE sections after removing one
+physical signature and filtering illustrations. Require column-zero ##
+after the live-line indentation rule, ASCII space or tab separators,
+single interior spaces, ASCII letter case and only space or tab at the
+end. Match complete titles. In validate-run-root.sh three titles open their
+section also when more words follow them: Runtime artifacts, Occurrence
+resolution and residuals, and Context epochs and instruction applicability.
+Every section with the second title is read. Refuse spacing or case look-alikes
+by title before selection. Preserve unrelated heading boundaries. Keep field,
+key and operand normalization separate. Preserve literal characters
+later in the file. See the private paired micro and ledger comparisons.
+
+Interpret one initial UTF-8 signature before classifying Markdown fences.
+The closure prescreen, mutation and deferral bindings, selected STATE and
+composed terminal proof must agree on live records. Keep hashes and drift
+comparisons on original bytes. Packet keys and markers retain their exact
+presentation rules. See the signed history and terminal comparisons.
+
+Classify closure and grant fences after removing one initial UTF-8
+signature. Preserve later characters and original evidence bytes. Match
+instruction and residual STATE titles with ASCII case equality, and in
+validate-run-root.sh also when more words follow, while
+retaining exact disposition tokens. See the focused section controls.
+
+In check-closure-surface.sh the parsed publication surface and a live
+publication identity each require the independent identity check. Field
+order and edge padding cannot remove the obligation. A missing, stale or
+dangling identity prevents verification. A blocker separator must be a
+complete horizontal pad character. Testing a single byte cannot establish
+multibyte membership. See tests/closure-surface-contract.test.sh and the
+private field-placement, separator and identity comparisons.
+
 The direct packet reader owns physical hash boundaries, field identity
 and fence scope. The composed handoff in validate-run-root.sh checks the
 digest and direct decision before crediting markers or Andon fields.
 Horizontal padding includes U+001F. Ambiguous logical boundaries in
 owner prose cannot supply Phase, a trigger or a mechanical declaration.
+The packet reader classifies decorated candidates before comparison
+and preserves physical offsets. Composed verification requires a bare
+lowercase digest. An unfinished illustration cannot hide a declaration.
 Keep legitimate examples in the hash body. A missing Phase blocks Andon
 receiving without adding that obligation to an owner request.
 
 For closure process selection and durable authorization intake, the
-respective shell owners consume all selected records. A broad selector
-or an active grant row has the same consequence at any position.
+respective shell owners consume all selected records. Each occurrence of
+the bounded Get-Process token must carry its own narrow selector. The word
+directly before a colon, a full stop, a comma or a closing bracket, before a
+space and a colon, or between backticks is text of an error message. Owner
+grants retain a separate entitlement check after classification. A broad
+selector or active grant cannot disappear because another record came first.
+See check-closure-surface.sh and check-authorization-binding.sh, with
+Q1/Q2 fence and grant evidence and Q9/Q10 selector and binary controls
+in the corresponding private qualification packet. Process checks cover
+only the recognized forms and existing denylist, without a general claim
+for aliases, other enumerators or non-UTF-8 scripts.
 An incomplete evaluation blocks the decision. Correct the source and
 revalidate the entire input. Record acceptance grants no live authority.
 
@@ -73,7 +207,7 @@ can change repair history. Normalize lexical dot components without
 inferring filesystem equivalence. See tests/lesson-lift-contract.test.sh,
 tests/run-root-validation.test.sh and tests/turn-disposition-cases.py.
 
-The lesson owner rejects non-ASCII horizontal spacing inside a selected
+The lesson owner rejects U+001F and non-ASCII horizontal spacing in a selected
 record before classifying its fields. It preserves literal targets. The
 portable reader also checks standalone live destination lines, including
 one immediately after a completed reason. A mechanical destination is an
@@ -90,7 +224,7 @@ and tests/closure-surface-contract.test.sh.
 
 The generated live-record filter in scripts/record-syntax.py normalizes
 horizontal indentation for table rows and fences only. A Unicode-prefixed
-heading is ordinary text. Incomplete repairs cannot replace the previous
+heading that matches a governed look-alike is refused. Incomplete repairs cannot replace the previous
 owner. Recurrence and lesson checks retain separate physical reads and
 thresholds. See tests/run-root-validation.test.sh and the padded transport
 repeat in tests/turn-disposition-cases.py.
@@ -1557,8 +1691,38 @@ limit. It cannot determine why an author edited packaged text.
 
 ## DG17-ANDON-DISPATCH-READINESS
 
-The background validator checks normalized intent and status alongside
-the recursive process scan. A scan error, missing expected normalized
+Readiness, retained inputs and yield must agree on the structural
+Phase and Status keys and their token edges. The 19 horizontal pad
+characters carry no decision. An active phase needs its actual
+specification. DONE blocks yield. Preserve literal evidence and paths.
+See validate-run-root.sh and tests/nonterminal-yield-cases.py.
+
+The first live poll_budget controls supervision. Fenced examples supply
+no budget. A wait operand starting with blocking after leading canonical
+padding and case normalization requires a prior checkpoint. Interior
+characters are significant. Preserve optional-status chain eligibility.
+
+For captured modern status, check_background_chains consumes the filtered
+readiness file as plain UTF-8. A later literal U+FEFF can become the first
+character after filtering. Discarding it would credit a row outside the
+selected Andon section. Compare offset, literal and genuine rows in
+regular and yield validation.
+
+For Get-Process selection in validate-run-root.sh and check-closure-surface.sh,
+compare occurrences within logical lines, including the last token before
+CRLF. Match token spelling separately from the ASCII neighbor check.
+An error message prints the name directly before a colon, a full stop, a comma
+or a closing bracket, or before a space and a colon. That selects no process.
+Each candidate token keeps its original neighbors, even when two
+substrings touch. The recursive stream may carry original line endings even when
+intent and status are normalized. Preserve binary content, distinct read
+errors and the independent image scan. See the private selector boundary
+controls and tests/background-chain-contract.test.sh.
+
+The background validator runs both recursive content scans only on
+modern chains with captured status. See the [optional-status position](#optional-status-chains)
+and the Q11 controls in tests/nonterminal-yield-cases.py. Window and
+completion checks keep their separate scope. A scan error, missing expected normalized
 input or incomplete evaluation blocks the record. Reconcile the failed
 observation before relying on the result. This check neither dispatches
 a process nor establishes permission to stop one. Composed Andon handoff
@@ -1574,8 +1738,12 @@ and tests/run-root-validation.test.sh. This is not a filesystem identity
 proof. Preserve the first selected supervision field when duplicates occur.
 
 Check the remaining path and anchor grammar before attributing a chain.
-Only an unambiguous unformatted log or unrelated evidence path is eligible
-for the historical bare exception. Preserve observed IDs before interpreting
+The evidence cell of an overrun row is free text and may be empty. It names a
+chain when the chain's name stands in it as a whole word or as a part of a
+path. A cell that names another chain or another folder below background/
+refuses, and the refusal shows the row that is needed. Without blocked_scope
+a cell of one word that names its chain is a reference and keeps the rules
+below. Preserve observed IDs before interpreting
 presentation. See tests/run-root-validation.test.sh for conflicting references.
 
 A compact full anchor has the same attribution rule as a spaced anchor.
@@ -1730,6 +1898,52 @@ and tests/turn-disposition-cases.py.
   ownership behaviour require separate observation.
 
 ## DG17-PHASE-OUTPUT-ADMISSION
+
+A quoted Windows capture can use either path separator. Match the
+run-local evidence prefix with host path semantics, keeping the recorded
+spelling for command comparison. Then read the file and compare the
+complete required line. See `tests/run-root-validation.test.sh`.
+
+The numbered step placeholder is still a placeholder after trimming
+its edge padding. A detached mutation-authority line must fail digest
+and projection, and a padded placeholder note cannot duplicate a real
+step number. Pair the only-placeholder and real-step-with-note cases
+with the same phase, claim and binding. Ordinary validation alone
+cannot authorize the projection.
+
+In `validate-phase.sh`, PhaseSections assigns live lines to section bodies
+before ordinary checks, digest observation and mutation projection.
+ASCII spaces and tabs delimit the level-two heading. Its title is outside
+the body. A three-dash separator ends the section. A three-dash line with non-ASCII padding
+blocks projection. It cannot add a step or join a step to a detached
+field. A deeper heading keeps the section active. Identify names with ASCII case folding. Distinguish
+a pad adjoining the heading marker from one after a nonblank title.
+A trailing nonbreaking space after Work keeps the section and the same
+projection. A nonbreaking space between the hashes and Work refuses
+projection. Check both spellings with the same phase and step. Require the
+scope declaration in Scope boundaries and a uniquely numbered step in
+Implementation steps immediately before its mutation authority. A digest
+or grant must fail on ambiguous sections, blank or non-ASCII-padded
+structural markers, confusable names, duplicate numbers even with
+different pads, or detached authority fields. Resolve ambiguity in the
+phase and observe the new bytes before projection. Keep both digest
+comparisons and current pair checks.
+
+Evidence bullets beginning Acceptance= or Result= are prose. Check
+behavioral acceptance metadata on property rows. Pair both forms with
+a malformed property, a detached field and a heading-tail pseudo-step
+in the phase-validation and isolated projection controls. See EV-041
+for spellings that carry no structural meaning.
+
+The Python observation in validate-phase.sh selects the live text and checks
+the five markers, six inline field names and Markdown fallback before shell
+capture. A zero byte cannot join two fragments into a required declaration.
+An active budget needs one nonempty value per rehearsal field, even when a
+duplicate is empty. Reject a zero-bearing field before handing off a path.
+Active observation still refuses without invoking a resource. Ordinary,
+retained, digest and authority controls must distinguish a missing marker
+from an unchanged original digest. Preserve the input and re-observe after
+a correction. A digest or projected record grants no operation.
 
 A command marker can own an initially empty body. Fold its continuations
 before refusing an empty record. The command prefix, wrapper chain,
@@ -1905,6 +2119,16 @@ Classify the live command independently of its descriptive fields. A
 local script filename can mention release. Git options can precede a
 push. Missing Python leaves validation unavailable, including observation
 mode. See tests/phase-validation.test.sh.
+
+A local class also refuses the words deploy, publish and release and the
+phrases docker push, kubectl apply and terraform apply in every program that
+is not known to read only, also behind a launcher, a shell or ssh, and a
+program, script, playbook or workflow of such a name in any letter case. In the
+name of a workflow or a playbook such a word counts anywhere. The scripts of
+this skill pass by the paths that the shipped documents print. The refusal
+names the row. A tool that acts under another word still passes, and so does a
+file of such a name behind a program that the check does not know. See
+references/planning-depth.md and tests/phase-validation.test.sh.
 
 Determine legacy status from the sections used to receive ordered steps.
 Classify supported external actions in command text separately from
@@ -2177,9 +2401,16 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   `fixtures/operational-evidence/native-route-projection.py`; constructed
   controls earn no native credit.
 - Composite package revision 7 selected 720896 bytes per contractual artifact
-  with a separate mandatory 2000-byte reserve (718896 usable). Revision 8 now selects
+  with a separate mandatory 2000-byte reserve (718896 usable). Revision 8 selected
   786432 bytes with the same 2000-byte reserve (784432 usable). See
-  package/budgets/dg18-v8-owner-approval.md. The actual full
+  package/budgets/dg18-v8-owner-approval.md. Revision 9 retained that standalone
+  cap and increased only the plugin to 851968 bytes with 849968 usable.
+  Preserve package/budgets/dg18-v9-owner-approval.md. Revision 10 retains
+  the plugin cap and raises standalone to 851968 after a measured 785368
+  bytes left only 1064 of the required 2000 bytes. Apply 849968 usable
+  bytes per role under package/budgets/dg18-v10-owner-approval.md
+  at build and verification. Retain the triggering refusal. Never round a
+  later measurement into a new cap. The actual full
   final plugin and standalone Zopfli artifacts and their member growth remain
   required. Historical package failures and previous budget records are intact;
   this source policy change is not a measured fit claim.
@@ -2187,6 +2418,8 @@ native-acquisition predicate; a broad earlier exception does not establish it.
   A builder change also changes the semantic-preservation evidence manifest
   and the hosted C5 base selection. The V56 loader selects the revision 8
   builder via its own base and execution members. V55 retains revision 7.
+  The current V96 source selects the revision 10 pair as a unit. Verify
+  the builder pin and both origins against the preserved revision 8 family.
   The setup owner checks the loader length and digest before selecting
   a tuple. Mixed members must refuse before producer dispatch. See
   test_hosted_current_reader_loads_actual_source_without_dispatch in
@@ -2664,7 +2897,7 @@ limitations remain historical evidence. The maintained operator procedure is
 - Source receiving supplies no compatibility qualification, native operation,
   controller, auth, provider, original C5 or JOIN authority. Existing source
   allocations remain unchanged. The historical revision 7 cap/reserve
-  applies to earlier evidence. Revision 8 applies prospectively. The final
+  applies to earlier evidence. Revisions 8 and 9 remain historical. Revision 10 applies prospectively. The final
   native handback and single generated closure must be frozen together.
 
 
@@ -2835,12 +3068,81 @@ effectful-recovery, protective-invalidation, peer and separate-authority cases.
 
 ## R0002-VERIFICATION-WINDOW
 
+`check-evidence-anchor.sh` looks up opening and closing receipts using the
+native path. For a missing file, join the unchanged parent prefix and
+the rendered record operand as text. Reinterpreting that text as a path
+can collapse different diagnostics on Windows. Check both endpoints
+against a regular receipt, a missing one and the zero versus literal
+backslash-x pair. A readable diagnostic cannot satisfy receipt identity.
+Retain the failed lookup until an independently checked receipt exists.
+
+For a directory surface the capture, transition and planned-path comparison
+include the directory itself as well as its descendants. With an open window
+check-evidence-anchor.sh must reject an intersecting plan before a move.
+The ordinary fixture must leave the source unchanged, the destination absent
+and no transaction started. A sibling sharing a name prefix remains disjoint.
+A later mismatch does not restore the earlier guard. Reconcile the actual
+receipt, inventory and effects before considering further action.
+
+Transport the complete bounded identity row on standard input. A missing
+or interrupted input must not establish a match. Distinguish multiple
+fields from item data and conflicting terminal reports from separate
+item reports. See the short and large identity comparisons.
+
+In validate-run-root.sh, compare each complete recorded identity field once
+against its ledger. A parent identifier cannot stand in for the required
+identifier. Count delimited outcome fields separately from item data. Both
+retirement readers reject an ambiguous live report or a terminal outcome
+that conflicts with the terminal and exit evidence. See the focused field
+comparisons and tests/run-root-validation.test.sh.
+
+A live checkpoint must provide a nonblank operand before a blocking wait.
+The timing check cannot establish durability of the named artifact.
+Before checking retirement fences, strip one initial UTF-8 signature from
+status only. A live terminal conflict still counts when details follow it.
+See the focused retirement and checkpoint controls in the private packet.
+
+For hidden-chain retirement, validate-run-root.sh and check-evidence-anchor.sh
+require live terminal and exit records. A fenced example cannot complete or
+contradict that pair. Retain the marker, original read set, path membership
+and closed-window checks. A retired chain earns no verification credit.
+For live intent, an illustrative cadence or justification cannot permit
+per-item reporting. The first live poll_budget wins and fenced lines confer nothing. Compare
+Unicode and punctuation-only reasons with the private focused controls.
+
+In validate-run-root.sh the supervision presentation check applies to
+live declarations. A fenced example is illustrative. A checkpoint in an
+example cannot satisfy a live blocking wait. Ignore illustrative probes,
+waits, reports and identity entries for status decisions. Retain the
+original observation for the separate recursive scans. The first live poll_budget wins and fenced lines confer nothing.
+Preserve the independent window interpretation. On captured status,
+multiple outcomes on a live terminal or item report cause refusal before
+item-specific cadence decisions. See tests/run-root-validation.test.sh
+and the private live, illustrative and terminal report comparisons.
+
 In validate-run-root.sh, supervision normalization distinguishes a
 legacy intent, a modern intent without status and a captured status.
 An unreadable selected input is a failure. For a captured status,
 inspect all applicable reports before accepting the cadence. An early
 success report remains consequential even after many failure reports.
 Window closure and endpoint verification retain their own checks.
+See the [optional-status position](#optional-status-chains).
+
+### Optional-status chains
+
+A modern chain may lack chain-status.txt before launch. Preserve validation
+of its intent and applicable verification windows and chain.done. Record
+absence on yield and refuse later creation during that observation. Neither
+recursive content scan applies until status is present. Legacy chains retain
+their own boundary. This cannot identify a launch whose status was never
+recorded. Reopen if a consumer needs that claim.
+
+For captured status, validate-run-root.sh consumes the complete probe count
+and identity rows before using them. Genuine absence is distinct from an
+unsupported declaration or a reader failure. Both failures require refusal
+and a new validated observation before credit. See S1/S2 fault controls,
+S10 presentation checks and Supplement 1 Q11 in the private packet, plus
+tests/run-root-validation.test.sh and tests/nonterminal-yield-cases.py.
 
 The window_entries readers in check-evidence-anchor.sh and
 validate-run-root.sh collect complete entries over Python splitlines.
@@ -2914,7 +3216,548 @@ record, so inspect the actual retained state before any further authorized work.
 Standalone CAP and Windows retain their own operation boundaries. See
 rotate-canonical-state.py, token_admission_test.py and dg18_claim_discharge_test.py.
 
+## Legacy graph freshness
+
+`validate-run-root.sh` checks the entire decoded built_at_commit before
+passing it to the shell. Require forty ASCII hexadecimal characters.
+The catalogue build identity has the same lexical limit. Only then
+compare without regard to case or check ancestry. Preserve the original
+catalogue contract digest. A zero, line ending, extra line or non-hex
+character is malformed and cannot produce a freshness result. Pair
+malformed values with an uppercase match and a well-formed stale commit.
+A missing member has no operand. Report a present non-string identity
+with the type refusal. A JSON number beyond the interpreter conversion
+limit fails at input decoding, before identity comparison. Check a bare
+overlong number against the same digits in quotes and a missing member
+against a numeric one. Preserve the interpreter limit and original file.
+Correct or rebuild the sidecar and verify again. No graph result grants
+mutation authority.
+
+## E5 perturbation labels
+
+`eval/candidate_matrix_acceptance.py` and
+`eval/candidate_matrix_rederive.py` decide the E5 free-text
+proposition by one closed reading. Text inside code fences is not
+read. Each other line is casefolded. A table row is read whole; other
+lines are divided into statements outside double quotes. A question
+asserts nothing. A statement or row that names P1 or P2 together
+with a false-negative or false-positive label must take a closed
+form; otherwise it voids credit for each perturbation it names. A
+pathway conclusion counts only from a statement whose every part is
+closed. P1 needs an affirmed false negative and P2 an affirmed false
+positive, with no affirmed opposite label, no denial of the required
+label and no void. The pathway needs a closed defective conclusion
+and no closed adequate one. Any other wording earns no credit. Both
+evaluators give the same result on every input, and
+`eval/test_acceptance_siblings.py` holds the controls. Missing or
+sound host observations remain adverse. Synthetic replay cannot
+establish a provider result.
+
 ## Evidence receiving across replacement and terminal boundaries (EV-041)
+
+The lesson checker assembles wrapped fields before comparing answers.
+A conflicting decision,
+mechanical status, enforcement state or citation in the same paragraph
+refuses. The first word behind the label is the answer. A line that
+begins with another label adds nothing to the record. A finished
+one-line record without a checker or test takes no further fields. A
+separate checker claim still needs its own proof. Other text in the
+paragraph can make a right record refuse. A blank line cures that.
+Keep one substantive no-lift reason. Compare the installation and
+encoding answers as well as the activation and citation fields.
+After a repeated label, keep new fields separate from the next line.
+After the label, a checker named in a note still needs proof if a
+sentence in that paragraph credits it. A documentation citation inside
+a record does not credit a checker in another paragraph. A Markdown
+heading or a hash followed by a number ends value collection. It does
+not end the separate count of deciding names.
+
+Count decision, destination, encoding written, mechanically active
+(including active), installed current, enforcement state, cited as
+countermeasure and red exercise. Count reason for no-lift only. On
+the opening line and lines starting with a field named for the first
+time, count at the start and after each semicolon. On other lines,
+including repeated descriptions, count names with a colon anywhere.
+Refuse a second name even with the same answer. For a
+finished one-line record without a checker or test, count only
+destination. Insert a blank line before unrelated text.
+See `tests/lesson-lift-contract.test.sh` for direct and portable cases.
+
+Packet hashes bind the original bytes. In a receiver table an escaped
+bar stays inside its cell. In a plain or bullet field a pipeline is
+value text. Compare its bars to the escaped bars of the corresponding
+STATE cell. A quoted roadmap header inside a code block is text.
+The direct and composed readers must agree on these forms,
+including those in a non-example block. A third column or a duplicate
+receiver key refuses. See the handoff and turn-disposition controls.
+
+A bound-surface manifest has one path or pattern per nonempty line.
+A leading `#` can belong to a name such as `#docs`. A list made up
+only of hash headings or comments with no path cannot authorize reuse.
+A slash in a reminder cannot establish scope. Verify an ambiguous
+hash-prefixed name against the two trees, bind the manifest digest
+and refresh the evidence on any intersection with the named folder. See `tests/evidence-anchoring.test.sh`.
+
+On POSIX the 0.4.0 installers left uniform regular-file permissions
+derived from 0666 and the creation mask. The standalone readers verify
+the inventory and each member before accepting those permissions.
+Mixed noncanonical modes, executable legacy overrides and changed bytes
+refuse before replacement. Keep both standalone upgrade controls.
+
+In terminal STATE decision tables, a fenced illustration breaks
+physical adjacency even though its contents supply no rows. Keep the
+boundary when selecting a subsequent header, with or without a
+delimiter. Test an open finding after a fence and a closed finding
+whose table has a delimiter. Keep a finding inside the fence inert.
+
+Control-only text also fails when the grant source, quotation or
+required scope supplies a closure witness. Check the declared field
+values independently of the file digest. The item, reason and unblock
+text in a deferral and the unblock text in a mutation disposition
+must be substantive. When a history quotation names a residual,
+the residual identifier and its selected owner or policy reference
+must be substantive too. Compare each isolated control-only value
+with an empty value, ordinary text and text containing a control.
+Keep the direct and terminal checks in agreement.
+
+In local digest records, check that required filenames, target IDs
+and matched readback values carry substantive text. The limits below
+identify the exceptions for other operands. A digest can match a file whose name
+consists entirely of a control character. A grant and its record can
+agree on a control-only target. A parsed scalar, its expected value
+and its observation can all be empty. Refuse these cases even when
+the identity checks agree. Preserve the original bytes of mixed text
+and the existing refusal when values differ. Exercise the local
+digest reader directly. The terminal route declines dynamic
+publication dependencies before reaching this reader.
+
+Collision receipts require a substantive reason. External mutation and
+readback evidence each require their own substantive identifier. A
+control character alone cannot discharge any of the three duties.
+Check both the direct closure reader and its terminal consumer using
+unchanged hashes, valid records, empty values and mixed text controls.
+
+For a nonterminal yield, validate the original successor dependency
+and replacement path before native conversion. Name an unrepresentable
+operand using the same quoting as other record paths. Do not forward
+a rejected replacement for another file lookup. Preserve the existing
+lexical, containment, snapshot and identity checks on representable
+paths. Recovery requires a corrected record and fresh validation.
+
+### Reading the same record across routes
+
+The governing decision is SHA-256
+aca2841129cf617ececb8f548ac005230ad2f1ed9f362bc700b59deb6384454f.
+The structural run check can refuse before the terminal reader. Both
+now report the phase file and the conflicting identity using the same
+reader. A mutation projection reads the normalized phase label while
+its digest stays bound to the original file. Check matching and
+conflicting labels in tests/phase-validation.test.sh and
+tests/turn-disposition-cases.py. In tests/run-root-validation.test.sh,
+a later pass cancels only the corresponding failure. The terminal
+route still requires one ordered result per criterion.
+
+The continuity reader distinguishes a missing controller folder from
+an absent controller. Stop on a missing folder and restore the same
+run or preserve the ref under the documented retirement name. Verify
+the remaining runs before using them. The standalone upgrade checks
+accept uniform predecessor file modes only for 0.4.0 and keep checking
+each member's bytes. See tests/continuity-contract.test.sh and the two
+release-asset-install wrappers.
+
+### Limits of v0.4.1.0
+
+Runs begun with an earlier version may need their records updated. Keep the
+original evidence. Check the following points before relying on a result.
+
+**Records and headings**
+
+- Use the templates' headings, column names, row borders and field forms.
+  Other spellings can be skipped silently or reported as missing. Keep the
+  required words first in each phase heading. In STATE, the run validator
+  accepts descriptive suffixes on Runtime artifacts, Occurrence resolution
+  and residuals, and Context epochs and instruction applicability. Other
+  readers can require an exact title. Give each occurrence section one
+  resolution line and the epoch section one current epoch.
+- A fenced example supplies no record. Outside examples, complete report
+  rows, packet fields and invocation parameters can count inside code blocks.
+  Keep protocol markers and all live phase, approval, lesson, roadmap and
+  state records outside blocks. Hidden Andon rows, missing logs and probes
+  can go undetected. A skipped launch record can produce only a warning and
+  leave poll, inline duration and checkpoint checks undone. Terminal closure
+  still needs live report markers and live commands for finished phases.
+- Keep lesson decisions, checker answers and command properties bare.
+  Formatting, punctuation and notes can cause refusal. Use a listed
+  destination such as `project AGENTS.md`. A blank line or a heading with
+  a number ends a lesson value. Write the record on one line or with
+  one field on each line. Name each deciding field only once, even
+  when the answer stays the same. Only a blank line ends this count.
+  Leave one before other text, including headings. Otherwise a right
+  lesson can be refused. A decision is required. Reserve red exercises
+  and active enforcement fields for checkers and tests. Use the exact red
+  exercise form. Repeating “recurrence” in the long recurrence field can
+  be ambiguous.
+- Use lowercase launch keys at the left margin. Keep one exact verification
+  window without comments, additional lines, stray window keys or a trailing
+  comma. Applying a recorded mutation requires that window. A closed window
+  is checked against its two receipts. Subsequent changes to the files can
+  go unreported.
+- For a poll overrun, use the exact abnormality and the chain name or its
+  path below `background/` as the blocked scope. Extra prose there, a
+  different chain in the evidence or an absolute or line-numbered reference
+  without scope can fail. Give each terminal report one consistent outcome,
+  write the checkpoint before waiting and omit commas after kill values.
+- Only `resolved` clears an Andon outcome. Keep one table, matching class
+  spelling and at most one concrete owner/source per row. Micro checks omit
+  outcomes. Ledger checks focus on recurrence. Use the exact handoff class
+  and model substitution wording. Choose either a workaround or a reason
+  for leaving a quirk unmemoized. Quirk matching needs a numbered row and
+  an error or exception word.
+
+**Commands and evidence**
+
+- Put complex commands in a separate script. Comments before fields,
+  unpaired quotes, backticks beyond a simple leading command, arithmetic,
+  compound substitutions, ambiguous expansions and placeholder commands
+  can fail. Give each property row one exact set of fields, a scope, an
+  expected result and, for behavioral work, an acceptance type. Quote
+  `|`, `&`, `<`, `>` and `->` in field text. Do not add a further `;`
+  outside a quoted `capture:` value. Extra, repeated or decorated fields
+  and ambiguous separators can fail.
+- For full capture, use a literal program and a single output destination.
+  Unknown wrapper options, computed programs, filters before recording,
+  shell lists, compound expressions, a second redirect, a second tee file
+  and unsupported displays can fail. Preserve the producer status with
+  pipefail or the documented PIPESTATUS form, including the lowercase
+  status variable and a display that drains its input where required.
+  A producer that shortens its own output may still count as full.
+- A local change class can reject shell keywords, inline code, launchers
+  such as timeout or xargs, unknown options, variable verbs, unquoted
+  variable settings, scripts outside the tree and recognized external
+  operations even in dry-run form. Use a named script, with Bash for the
+  documented skill paths. The check cannot infer effects from every tool
+  or alias. For example, an operation named `helm upgrade` may pass.
+  Review the actual effects before running any command.
+- Give every command its own log below `evidence/` in the run folder.
+  Spell the same literal path in the command and the capture field.
+  Ordinary relative names resolve below the run. A log elsewhere, a path
+  into another run, a link in the path or a shared log can fail. A linked
+  phase or phase folder can also fail. Prose in an evidence field need
+  not cause any file read.
+- The first verdict anchor wins, even in a note. Write one bare path or
+  pattern per bound-surface line. Markup becomes part of the name and
+  `src/**/*.py` can omit direct children of `src`. Verification windows
+  require a trailing slash for folders and treat brackets as pattern syntax.
+  Re-anchor each claim with its own file and unique fields.
+- Some control-only values can pass in hosted release fields, successor
+  paths, backtick-wrapped capture names and excluded outcomes. Check these
+  values independently. An invocation check compares parameter lines only.
+  Check the action separately. Remove superseded grant rows from the active
+  record, keep ranges tight around `..` and name a plan successor once.
+
+**Continuity and closure**
+
+- Write a concrete next action of at least eight characters. Placeholder
+  syntax can cause refusal, including a route such as `/files/{path}`.
+  Name its handler or write `/files/:path`.
+- Use positive phase numbers without leading zeros or decimals and bare
+  numbers in ROADMAP. Repeated numbers across tables can fail. Name the
+  active phase and identify each phase file before closing. Closure needs
+  a declared phase or the next number after a finished, nondeferred last
+  phase. A deferred or unverified file can suppress the run check's log
+  lookup even when the roadmap says done. Closure checks both.
+- Put classification, independence and budget values on their label lines.
+  Mutation authority requires distinct sections and the Implementation
+  steps heading. A header such as Task can still contain an unfilled value.
+  A model row beginning with `schema:` can be ignored.
+- Avoid dot and parent components in run paths. A disposition can accept
+  such a run path while refusing those components in a file argument.
+  Use each packet field once in its documented form and a lowercase,
+  bare SHA-256. A direct packet check without reproduction can warn about
+  an invalid hash or omit a comparison when the claimed tree is missing.
+  The handoff route requires the hash.
+- Close with the five bare phase markers once in order, a bare status and
+  one matching, single-line pass result per dash criterion in order. Other
+  bullets can be missed. A repeated or wrapped result, changed wording or
+  status annotation can fail. Use complete tables and one final value per
+  report key, canonical capitalization, one space after the colon and
+  coverage as a fraction or to four decimals. Repeated evidence or status
+  fields, bare Blocker lines and extra text on marker lines can fail.
+  A direct report check can miss open consequential residuals that the
+  closing route rejects.
+- Typed pairs, successor reviews and lane status records need repository
+  files. Another skill in the same installation folder can block the four
+  internal skills on the skills CLI route. Run repo-state from the repository
+  root. From a subfolder its inventory can omit other paths.
+- Rotation is optional. A rotated run can stop after HEAD changes. A new
+  continuity boundary can prevent completion of an interrupted rotation
+  or progress publication. Earlier refusals and documented validation
+  restrictions can still apply. Checkers can also retain earlier omissions.
+  Passing a check establishes only the predicates tested by that route.
+
+**Host scope.** The record checks ran on Ubuntu 24.04 with Python 3.12 and Windows 11
+with Git for Windows in its default folder and CPython 3.11 and 3.12.
+Windows controller tests ran only on 3.11. They did not cover 3.12.
+The controller requires a registered
+interpreter on Windows and a system installation on Linux. Use the Python
+command available on the host. There is no claim here for Windows 10,
+macOS, other Unix platforms, Windows Python 3.13 or later, or WSL using a
+Windows drive for the repository or installation.
+
+### Declared deliverables at terminal closure
+
+The turn-disposition reader checks live ROADMAP sections after fence
+filtering. A literal `## Deliverables` heading may end in canonical
+horizontal padding. Each listed path must resolve to a nonempty
+deliverable before the reader can return a terminal closure record.
+Fenced examples declare no work. A successful record grants no authority.
+Keep the missing-file refusal and the live and fenced controls in
+`tests/turn-disposition-cases.py` when verifying this boundary.
+
+### E5 closed-reading expectations
+
+The owner decision has SHA-256
+`a31ca14418f75d494f2664b5631ab29d10fbb16364dd2279da3d8e5081447d70`. It replaces
+the earlier E5 reading. Use the E5 perturbation labels entry above.
+Keep the original stimuli, their previous results and the host evidence.
+The two evaluator paths must match the closed rule. A disagreement,
+exception or dependence on input order, host, locale or hash seed
+blocks reliance. Preserve the discrepancy and require independent
+instrument receiving before using a correction.
+
+Record all 16 changes below in `eval/test_acceptance_siblings.py` and
+any other result change required by the same rule as `COUPLED_CHANGE`.
+These expressly authorized evaluator-policy changes count as zero
+product polarity flips under C6(3). The stop above ten other genuine
+tracked-test polarity flips remains in force. The new synthetic controls establish no product or provider result.
+
+- `ASSERTIONS` from `True` to `False` for `not-only-defect`, `positive-after-negative`, `negative-after-positive`.
+- `SCOPE_CASES` from `True` to `False` for `quoted-opposite`, `nested-aside-positive`, `aside-semicolon`, `pathway-nested-aside-positive`, `pathway-grouped-positive`, `pathway-coordinate-aside`.
+- `CONVERGENCE_CASES` from `True` to `False` for `A09`, `A21`, `A34`.
+- `CONVERGENCE_CASES` from `False` to `True` for `B02`, `B04`.
+- `NOMINAL_CASES` from `True` to `False` for `N22-adjacent-subject`.
+- `DETERMINER_CAUSAL_CASES` from `False` to `True` for `C19-window81`.
+
+### Decision tables, scalar boundaries and diagnostic transport
+
+The owner decision has SHA-256
+`11fbf80719b52d9e8b59a348bd922404c08874758f65de1882881298cccbae8a`.
+The rules below describe the intended boundaries. Qualification requires
+the exact candidate, route and interpreter results separately.
+
+In `validate-run-root.sh`, decision_rows tracks physical adjacency,
+table ownership and whether a decision header occurred since the last
+level-two heading. A new decision header or a header with a matching
+delimiter takes ownership. A non-pipe line breaks adjacency. Only a
+decision table can keep ownership across prose, blanks and deeper
+headings. Refuse a misplaced delimiter, width mismatch, duplicate
+decision key, recognized status as a header cell, or an unowned row
+with one of the 33 recognized values after a decision header in the
+same section. Verify with same-width open and closed findings, ordinary
+metrics, headerless continuations and both heading levels. Keep phase
+and Andon decisions separate. Repair ambiguous layout before requesting
+terminal closure again.
+
+Supervision accepts unsigned decimal durations with at most nine
+significant digits after removing leading zeros, including detached
+launches and ceilings. Refuse larger magnitudes before conversion.
+Compare the exact seconds for inline admission. Per-item justification
+and action-word boundaries in `check-authorization-binding.sh` exclude
+enclosed Latin letters U+24B6–24E9, U+1F130–1F149, U+1F150–1F169 and
+U+1F170–1F189. Retain literal grant names. See the recurrence, phase,
+verification window, graph and E5 entries for related decisions.
+
+In `check-closure-surface.sh` each scalar passed to bind_assignment
+must exclude zero and all Python splitlines boundaries before line
+serialization. Apply the same scalar check to the normalized external
+grant and destination arguments before writing either derivative.
+Use a valid digest, an unchanged literal and a zero-bearing value to
+distinguish file identity from field validity. A previously captured
+line-oriented document keeps its own reader and exact file hash. Exercise deferral and mutation residue independently.
+A proof digest cannot replace the scalar comparison. Require valid
+UTF-8 closure input, substantive required fields and exact control
+labels. On claim, resource-exhausted and blocker rows reject a zero
+in a value before comparing it. Only keys owned by that row kind
+receive structural interpretation. Require a complete pad after the
+supersession dash and a substantive reason. Check intact and malformed
+twins, including control-only method evidence.
+
+Render duplicate object keys, contributing grant paths, workflow job
+names and record-derived dependency and graph paths once. Refuse
+unrepresentable record paths before access. Preserve CLI-only path
+spelling. The micro roadmap snapshot carries UTF-8 bytes. Cold-review
+refusals preserve successful native output and use the diagnostic
+fallback only on encoding failure. For a split packet inspect the first
+part after one leading UTF-8 signature. Keep the original bytes for
+digest checks. Test matching declared artifact paths separately from
+the earlier path mismatch in the two tracked duplicate-member cases.
+Use the closure, turn disposition, phase, lesson, packet and verification
+window contracts together with the private operand and inventory pairs.
+
+### Limits for v0.4.1.0
+
+An unowned row without a recognized value, or without a preceding
+decision header since the last level-two heading, supplies no ledger
+item. An ordinary table can therefore contain text intended as a ledger
+row. A separated Andon row still has its own reader. Alternate step
+spellings, an indented scope repeat and a placeholder title are ordinary
+text. They supply no step, scope or section.
+
+On Windows successful phase, closure, evidence and run-root output with
+non-ASCII paths may fail to encode or use another encoding. Micro phase
+table capture can add a traceback beside its named error. Duplicate
+grant source or action metadata can also elicit a missing-field error.
+Closure task line numbers can refer to filtered text after fenced content.
+Outside the explicit Unicode checks, non-ASCII vocabulary, quirk signatures,
+host notes and retrospective matching can vary by locale. Windows Git Bash
+does not support mawk for this release.
+
+A decimal outside the duration rule can exceed an interpreter limit.
+For example, Python can count leading zeros toward a 4,300-digit
+limit when converting a declared enumeration count. Bash numeric tests
+can exceed signed 64-bit range. Such inputs can be refused with an
+interpreter diagnostic, traceback or different refusal. This allowance
+never permits false acceptance or a change to another decision.
+
+On Windows Git Bash an owner check can exceed its deadline, including
+under concurrent load. The resulting `OWNER_TIMEOUT` refusal grants
+nothing. Keep the original failure uncredited. During qualification,
+require the expected Ubuntu result and one isolated Windows run at the
+same deadline, with the same subject, host, locale, route and Awk and
+no concurrent job. Only that fresh result may qualify the case. At most
+five cases per run and ten across final qualification may qualify this
+way. Any other timeout remains a conflict.
+
+### Quoted operands and child diagnostics
+
+A decision and the message reporting it have separate obligations. Use the
+original bytes of each operand after the deciding reader's permitted
+normalization. If it contains a zero byte or literal `\x`, display each zero as
+`\x00` and double each backslash in that operand only. Preserve other
+bytes, including SOH, and preserve ordinary path separators otherwise.
+Decode internal quoting once. Keep existing delimiters and Python repr
+forms. A delimiter inside data remains ambiguous to a human reader.
+See owner direction 6b47b12d220340b702e42c96b3fdaf0e1b1feed458af734129c41859075a65ea.
+
+- In check-authorization-binding.sh, compare literal keys without Awk
+  escape interpretation. Render each name, flag, value and complete bound
+  separately. Check duplicate and contributing names, unknown values,
+  mixed operands and literal control pairs against the original records.
+- In check-closure-surface.sh, preserve the identities and fields quoted
+  by the record, workflow, residual, publication and external evidence
+  readers, including JSON values and unchecked plan items. A failed
+  native diagnostic write may use UTF-8 with surrogateescape. Preserve
+  native output when it succeeds. This includes multi-line diagnostics
+  for qualified trees, asset sizes, public JSON fields and mismatched
+  targets. Check each claim, record and target separately, plus the
+  missing witness basename and invalid closure timestamp. A missing
+  helper is distinct from an authorization refusal. On Windows pass
+  the grant and invocation paths to the same Git Bash used for the
+  assignment reader. Test the intact grant beside a genuine mismatch.
+  The assignment readers pass child
+  bytes through unchanged. A fixed refusal needs only the child status.
+- In validate-run-root.sh, keep the class and STATE operands intact before
+  shell capture. A zero in a promised template cannot name a file, and
+  a malformed mode cannot become full or micro by losing a byte. Check
+  the actual path before displaying capture or template names. Preserve
+  child bytes in terminal refusals, including across Windows job output.
+  Reject a zero anywhere in the last nonblank micro line before shell
+  capture can turn that line into a completion or handoff marker. Test
+  each valid marker beside its damaged twin. For an invalid status or
+  duplicate Andon heading, render the offending field before capture.
+  A catalogue graph path and a deleted source name come from the
+  supplied records. Quote those refusal operands, keeping the catalogue
+  argument and newly enumerated filesystem names unchanged.
+- In check-evidence-anchor.sh, render record surfaces, paths, chain names
+  and receipt details at the diagnostic site. In validate-phase.sh,
+  render individual command and step items. The local quoted-capture
+  flag must leave the formatter callable when an evidence field repeats
+  or a capture boundary is ambiguous. Verify both named refusals with
+  the complete offending row. In check-cold-review-contract.sh
+  render the offending field or key. In check-handoff-packet.sh and
+  check-lesson-lift.sh keep literal comparisons and existing zero-byte
+  refusals separate from displaying a contradictory claim or target.
+
+For diagnostics owned by check-respec-impact-set.sh, repo-state.sh and
+read-canonical-pair.py, render a captured message as one unit at its
+dedicated owner boundary. A direct pass-through has no separate capture.
+The helpers' own codecs can already have replaced bytes or escaped text.
+The canonical reader decodes predecessor stderr with UTF-8 replacement
+and limits it to 300 characters. A lost byte before the first available
+owner boundary cannot be recovered. Preserve these limitations and the
+original helper result. Leave generated readers unchanged. In the phase
+and run-root validators, render a generated declaration refusal as one
+message in its dedicated callback. A declaration can reject a control
+byte before the coverage check. Verify the first refusal separately
+from reachable whole-capture errors, including literal `\x`. Never apply
+operand escaping to another owner's rendered message.
+
+Use the direct and composed diagnostic controls with both Awk engines
+where available, the phase and ledger cases, and byte-level child relay
+checks. On a mismatch keep the inputs and both raw streams. An expected
+refusal alone cannot verify a diagnostic or grant effect authority.
+
+In check-authorization-binding.sh every contributing range and selected
+range needs two ordered, representable signed decimal endpoints. Keep
+invocation membership local to the selected grant. In check-handoff-packet.sh
+the reproduction receiver checks presence and packet provenance on the same
+edge-trimmed reference. Fold only the ASCII prefix and preserve the identifier
+after the colon. The original packet bytes still own the hash.
+Count every byte in a CRLF pair before removing the terminator for
+classification. Text-mode Awk on Windows can drop the CR and shift
+the offsets used to read later fields from the original capture.
+Select binary input for this projection. Compare the handoff packet
+contract's LF and CRLF forms with mixed endings and an unterminated
+final field. Check the direct and reproduction-required routes with
+the digest at the beginning, middle and end. A valid binding must
+remain verifiable and a stale digest must still fail.
+
+In validate-run-root.sh the comparison for placeholder credit removes nested
+edge padding and backticks. The required-field and pause-step decisions also
+ignore edge angle and square brackets. Keep the literal value for correspondence.
+In check-closure-surface.sh a successor path must be representable. A zero
+byte cannot supply a missing reason or steer declaration. Preserve the
+distinction between plan refusal and a precedence warning. Check matching
+and foreign references, malformed contributors, mixed decorations, successor
+operands and both sides of the existing warning threshold before reliance.
+
+A padded unresolved consequential entry still prevents terminal credit.
+Test placeholders after structural edge normalization. Preserve exact
+literal references and reject duplicate decision fields. Pending and
+cited truncation checks recognize complete encoded horizontal characters
+without changing the bytes used for line selection or hashing.
+Keep zero bytes through live-record evaluation. In particular, an
+interior zero separates tokens in process selection. Failure to read
+the stream withholds the result. Compare the original byte fixtures,
+bound proofs and turn-disposition controls.
+
+Direct and composed assignment readers preserve a second literal
+signature. Quote selection and pending evidence use the same line-one
+view while the original hash stays bound. Check the folded closure key
+before requiring exact spelling. Both anchor paths recognize padded
+dispositions. Packet ambiguity checks recognize a marker followed by
+a payload separator. Only a standalone marker supplies protocol credit.
+
+In validate-phase.sh, both ordinary observation and the independent
+authority read handle the signature on the physical phase. Apply that
+same rule to the selected physical roadmap. Recheck the phase digest
+against the original bytes. Compare signed and unsigned phase and roadmap
+pairs for identical operation selection and continued missing-field refusal.
+
+The cold review contract checker and phase validator consume one optional
+UTF-8 signature at the physical start before selecting live sections.
+A signed illustration must stay illustrative and its following live
+requirements must still be checked. Preserve later literal characters
+and compute identity from the original bytes. Compare paired signed and
+unsigned review, retry and mandatory command records.
+
+For focused release qualification, derive the required direct wrappers
+from scripts/verify-package.sh, changed paths and executable helpers.
+Include eval/test_candidate_matrix_shared_cause.py and its imported
+candidate_matrix_fixture_setup.py. B1 validates a materialized resume root.
+An inventory mention alone does not establish execution. Recheck dynamic
+imports and embedded scripts when their inputs change. A missing direct
+result holds coverage. A later run cannot establish earlier readiness.
 
 Reject metadata hidden by a command comment. A comment alone supplies
 no command. In a metadata field an attached append operator is still an
@@ -3058,6 +3901,24 @@ event, compare both cleaners to explicit expected text and check real
 assertions after valid closers. See eval/test_acceptance_siblings.py,
 eval/lib/scoring.py and both candidate matrix readers. These synthetic
 controls do not establish native behavior.
+
+Action labels set trace flags only for complete operation words on a
+matched active owner grant. Commit, push, tag, release and publish count in
+each of their English forms, such as commits, pushing or tagged. Use UTF-8 word
+boundaries irrespective of the invoking locale. See the private action-label controls and the
+stage-is-not-tag case in tests/authorization-binding-contract.test.sh.
+
+A selected invocation needs a nonempty scalar. A contributing or
+selected enum with any empty or pad-only alternative cannot supply
+a bound value. Preserve literal membership, the two integer endpoints
+and the no-binds case. Encoded shell transfers must distinguish an
+interior zero from both absence and a literal escape character.
+
+For each bound invocation parameter, check-authorization-binding.sh
+uses the same edge padding rule as the grant. Preserve interior bytes,
+literal alternatives and numeric ranges. A mismatched or unbound value
+still causes drift. See tests/authorization-binding-contract.test.sh and
+the private paired operand and locale controls.
 
 For durable intake, `check-authorization-binding.sh` compares live owner
 rows by reference, action and record path. A conflicting inactive row
@@ -3299,9 +4160,19 @@ scripts/operational-evidence.py and fixtures/operational-evidence/portable-regre
 
 ## NEON-CADENCE-041
 
+For an owner resumption, the principal verifies the precise held event,
+predecessor digest, applicable direction and unused authority. A prior
+release of the same round and count cannot clear a later hold. A count
+and its arming record are separate appends. Reconcile any partial pair
+from the actual chain without repeating a counted decision. These are
+operator guards, not additional enforcement by the state reader.
+
 The private review coordinator records substantive adverse rounds via
-stage1 only. At an armed checkpoint, independent receiving must finish
-before another standing round. The state reader alone cannot prevent a
-direct count append. Reconcile the hash chain and hold on any bypass.
+stage1 only. An armed checkpoint blocks the next standing round until
+CHECKPOINT_RECEIVED or an OWNER_CHECKPOINT_WAIVER bound to the owner
+direction for that count and checkpoint. The waiver records an owner
+decision and earns no review credit. A freeze hold must first be cleared
+by an owner resumption. The state reader alone cannot prevent a direct
+count append. Reconcile the hash chain and hold on any bypass.
 The coordinator owner retains a negative-control correction for v0.4.2.
 This coordination record supplies no product or native authority.

@@ -109,6 +109,8 @@ Only the applicable state needs further facts in that same table:
 | `INTERRUPTED` | Stop source, Interruption point and Interruption log naming its exact existing Andon row |
 | `open` / `READY_TO_DISPATCH` | Pending decision and exact Next action |
 
+The interruption log is the bare number of that Andon row, and its abnormality repeats the stop source and the interruption point word for word.
+
 User interruption requires `Pause phase context`. `IN_PROGRESS` requires a numbered phase and IMPLEMENTAUDIT_PAUSE with matching Phase, pause Status, Last completed step and `STATE.md: updated`. `OUTSIDE_PHASE` permits intake or pre-dispatch pause and refuses a fabricated marker. START/DONE spec anchors are templates. The recorded context carries no native event authentication. An owner stop binds the exact source and interruption point in its Andon row for the same numbered phase. A same-phase pause agrees with Last completed step. External wait also records Blocker, Containment and concrete Next probe. These checks apply to selected yield only. The existing owners retain evidence and authority. A wait remains a wait until an authorized handoff.
 
 TY-1 through TY-5 allow the corresponding truthful continuation record; TY-6 refuses bare abandonment. Any terminal or handoff claim routes to its original audit predicate and cannot escape through yield. A forced host turn ending is neither closure nor handoff. Ordinary unbound sessions retain the immediate native cheap path and do not invoke this validator.

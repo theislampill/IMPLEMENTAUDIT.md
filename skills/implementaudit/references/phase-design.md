@@ -70,7 +70,7 @@ IMPLEMENTAUDIT_RUN_COMPLETE
 
 `AUDIT_COMPLETE` means the audit object reached terminal verified closure, not merely that an auditing operation was attempted. `IMPLEMENTAUDIT_RUN_COMPLETE` may appear only after `AUDIT_COMPLETE`. `AUDIT_HANDOFF` is a handoff path only when gaps, blockers, or handoff-required caveats remain; do not print it with `IMPLEMENTAUDIT_RUN_COMPLETE`.
 
-Use `"${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh` for deliverable and added-line checks when a baseline is available. If the baseline is missing or invalid, mark the evidence as weaker rather than claiming full release proof.
+Use `bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh` for deliverable and added-line checks when a baseline is available. If the baseline is missing or invalid, mark the evidence as weaker rather than claiming full release proof.
 
 ## Phase shape requirements
 

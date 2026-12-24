@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 # Parameter-bound authorization drift (#12): auth `binds:` values/ranges must
 # cover every consequential invocation parameter or the action default-denies.
@@ -22,7 +24,16 @@ if [ "${1:-}" = "--phase" ]; then
     esac
   done
   [ -f "$phase" ] || fail "phase file not found: $phase"
-  python - "$phase" "$rehearsal" "$launch" <<'PY'
+  # A name counts only if it runs Python 3. The Microsoft Store leaves
+  # stand-ins that run nothing, and Ubuntu has only the name python3.
+  python_cmd=()
+  for name in python python3 'py -3'; do
+    command -v "${name%% *}" >/dev/null 2>&1 &&
+      printf 'import sys\nraise SystemExit(sys.version_info[0] != 3)\n' | $name - >/dev/null 2>&1 &&
+      { python_cmd=($name); break; }
+  done
+  [ "${#python_cmd[@]}" -gt 0 ] || fail "the rehearsal check needs Python 3 as python, python3 or py"
+  "${python_cmd[@]}" - "$phase" "$rehearsal" "$launch" <<'PY'
 import datetime as dt,hashlib,json,os
 from pathlib import Path as P
 import re,signal,socket,stat,subprocess,sys,tempfile,threading
@@ -35,19 +46,28 @@ def require(value, label):
 
 phase_path, rehearsal_path, launch_path = sys.argv[1:]
 # BEGIN generated record syntax (scripts/record-syntax.py)
-def iter_declarations(lines, blocks=None, boundaries=False):
+def iter_declarations(lines, blocks=None, boundaries=False, records=None):
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing. A caller may name
+    # the complete records that still count in a block not labelled example.
     fence=""
     for index,line in enumerate(lines):
-        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$",line)
+        m=re.match(r"^\s*(\x60{3,}|~{3,})(.*)$" if fence else
+                   r"^\s*(?:(?:[-*+]|[0-9]+[.])[ \t]*)?(\x60{3,}|~{3,})(.*)$",line)
         if fence:
             if m and m[1].startswith(fence) and not m[2].strip():
                 if blocks is not None:
                     blocks.append((language,"\n".join(content)))
                 fence=""
-            elif blocks is not None:
-                content.append(line)
-        elif m:
-            fence,language,content=m[1],m[2].strip().lower(),[]
+            else:
+                if blocks is not None:
+                    content.append(line)
+                text=re.sub(r"^[ \t]{0,%d}" % indent,"",line)
+                if records and language!="example" and records(text):
+                    yield index,text
+                    continue
+        elif m and not (m[1][0]=="\x60" and "\x60" in m[2]):
+            fence,language,content,indent=m[1],m[2].strip().lower(),[],m.start(1)
         else:
             yield index,line
             continue
@@ -76,7 +96,7 @@ def budget_field(fields, refuse):
     return values[0] if values else None
 # END generated record syntax
 
-fields=live_fields(live_lines(P(phase_path).read_text(encoding="utf-8")))
+fields=live_fields(live_lines(P(phase_path).read_text(encoding="utf-8-sig")))
 
 def phase_value(name):
     values=fields.get(name.casefold(),[])
@@ -98,11 +118,16 @@ R,L,S,H,T,E = (
 require(P(rehearsal_path).resolve() == P(R).resolve(), "rehearsal path differs from phase")
 require(P(launch_path).resolve() == P(L).resolve(), "launch path differs from phase")
 
+def quoted(value):
+    if "\0" in value or "\\x" in value:
+        return value.replace("\\","\\\\").replace("\0","\\x00")
+    return value
+
 def load_object(path, label):
     def reject_duplicate_members(pairs):
         value = {}
         for key, item in pairs:
-            require(key not in value, f"duplicate {key}")
+            require(key not in value, f"duplicate {quoted(key)}")
             value[key] = item
         return value
     try: value = json.loads(P(path).read_text(encoding="utf-8"), object_pairs_hook=reject_duplicate_members)
@@ -299,37 +324,49 @@ done
 [ -z "$state" ] || [ -f "$state" ] || fail "STATE file not found: $state"
 
 live_record() {
-  LC_ALL=C awk '
+  LC_ALL=C awk -v blocks="${2:-}" '
     function unpad(v) {
-      sub(/^([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
-      sub(/([ \t]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
+      sub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+/, "", v)
+      sub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", v)
       return v
     }
-    function emit(raw, s) {
-      s=unpad(raw)
-      if (f!="") {
-        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) {
-          if (kill && !example) print raw
-          f="";pending=""
-        } else if (kill && example) pending=pending raw "\n"
-        else if (kill) print raw
-        return
-      }
-      if (match(s,/^(````*|~~~~*)/)) {
-        f=substr(s,1,RLENGTH)
-        example=tolower(unpad(substr(s,RLENGTH+1)))=="example"
-        if (!kill) return
-        if (example) {pending=raw "\n";return}
-      }
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing.
+    function opener(s) {
+      sub(/^([-*+]|[0-9]+[.])[ \t]*/,"",s)
+      if (!match(s,/^(````*|~~~~*)/)) return ""
+      info=unpad(substr(s,RLENGTH+1))
+      return s~/^`/ && info~/`/ ? "" : substr(s,1,RLENGTH)
+    }
+    function show(raw) {
+      # Quote SOH and NUL as distinct non-word pairs before shell transfer.
+      gsub(/\001/,"\001\003",raw);gsub(/\000/,"\001\002",raw)
       print raw
     }
+    function emit(raw, s, n) {
+      s=unpad(raw)
+      if (f!="") {
+        if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
+        else if (blocks && !example) {
+          # Text may be indented as far as the fence that opened its block.
+          for (n=indent; n>0 && raw~/^[ \t]/; n--) raw=substr(raw,2)
+          show(raw)
+        }
+        return
+      }
+      if ((f=opener(s))!="") {
+        example=tolower(info)=="example";indent=index(raw,f)-1
+        return
+      }
+      show(raw)
+    }
     {
+      if (NR==1) sub(/^\357\273\277/,"")
       sub(/\r$/,"")
       n=split($0,parts,/\r|\013|\014|[\034-\036]|\302\205|\342\200[\250\251]/)
       if(!n)emit("")
       for(i=1;i<=n;i++)emit(parts[i])
     }
-    END {printf "%s",pending}
   ' < "$1"
 }
 if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE read failed"; fi
@@ -338,9 +375,10 @@ if [ -n "$state" ]; then state_rows="$(live_record "$state")" || fail "STATE rea
 # A claimed authorization supplies the full record -> STATE -> invocation
 # chain; partial carriers fail closed.
 if [ -n "$state" ] && [ -z "$auth$inv" ]; then
-  grant="$(awk '
-    tolower($0) ~ /^.+ authorized:[[:space:]]*yes[[:space:]]*$/ {required=1}
-    /[|][[:space:]]*standing-authorization[[:space:]]*[|]/ && /[|][[:space:]]*active[[:space:]]*[|]/ {required=1}
+  grant="$(LC_ALL=C awk '
+    function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
+    {s=fold($0);gsub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)/," ",s)}
+    s~/^.+ authorized: *yes *$/ || (s~/[|] *standing-authorization *[|]/ && s~/[|] *active *[|]/) {required=1}
     END {print required ? "required" : "absent"}
   ' <<<"$state_rows")" || fail "cannot evaluate durable STATE"
   case "$grant" in
@@ -360,9 +398,33 @@ fi
 # Compare each contributing grant to its own active row. Only the selected
 # grant supplies invocation bounds. No other source can lend its parameters.
 set -f
+# Bash test parses decimal integers and rejects operands outside intmax_t.
+valid_range() {
+  local LC_ALL=C
+  [[ $1 =~ ^-?[0-9]+\.\.-?[0-9]+$ ]] &&
+    [ "${1%%..*}" -le "${1#*..}" ] 2>/dev/null
+}
+valid_bound() {
+  local LC_ALL=C pad=$'([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)'
+  [[ -n $1 && ! "|$1|" =~ \|$pad*\| ]]
+}
+# live_record quotes SOH as SOH ETX and zero as SOH STX. Render each
+# operand separately while the two spellings are still distinguishable.
+render_operand() {
+  local LC_ALL=C text="$1"
+  if [[ $text == *$'\001\002'* || $text == *'\x'* ]]; then
+    text="${text//\\/\\\\}"
+    text="${text//$'\001\002'/\\x00}"
+  fi
+  printf '%s' "${text//$'\001\003'/$'\001'}"
+}
 read_grant() {
   local record="$1" name spec key
-  [ -f "$record" ] || fail "auth file not found: $record"
+  if [ ! -f "$record" ]; then
+    # STATE paths have already been decoded. CLI paths keep their spelling.
+    if [[ ${2-} == state && $record == *'\x'* ]]; then record="${record//\\/\\\\}"; fi
+    fail "auth file not found: $record"
+  fi
   grant="$(live_record "$record")" || fail "authorization read failed"
   if [ -n "$state" ]; then
     for key in source issued_at grant_quote scope lifecycle action; do
@@ -374,15 +436,18 @@ read_grant() {
   names="$(value binds)"
   for name in ${names//,/ }; do
     spec="$(value "$name")"
-    [[ $record == "$auth" || -n $spec ]] || fail "malformed authorization: contributing bound parameter '$name' lacks a value or range"
+    [[ $record == "$auth" ]] || {
+      valid_bound "$spec" && { [[ $spec != *..* ]] || valid_range "$spec"; }
+    } || fail "malformed authorization: contributing bound parameter '$(render_operand "$name")' lacks a value or range"
   done
 }
 value() {
-  awk -v key="$1" '
-    index(tolower($0),tolower(key) ":")==1 {
-      sub(/^[^:]*:[[:space:]]*/, "");sub(/[[:space:]]*$/, "");v=$0;n++
+  LC_ALL=C awk -v key="${1//\\/\\\\}" '
+  function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
+    index(fold($0),fold(key) ":")==1 {
+      sub(/^[^:]*:([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)*/, "");sub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)*$/, "");v=$0;n++
     }
-    END {if(n>1)exit 1; if(n) print v}' <<<"$grant" || fail "malformed authorization: duplicate or unreadable key $1"
+    END {if(n>1)exit 1; if(n) print v}' <<<"${2-$grant}" || fail "malformed authorization: duplicate or unreadable key $(render_operand "$1")"
 }
 read_grant "$auth"
 binds="$names"
@@ -390,77 +455,102 @@ selected="$grant"
 
 if [ -n "$state" ]; then
   inconsistent() { fail "AUTHORIZATION INCONSISTENT ($*)"; }
-  owner_grants="$(awk -F "|" '
-    NF>=11 {
-      for(i=3;i<=9;i++)gsub(/^[[:space:]]+|[[:space:]]+$/, "", $i)
-      if($4=="standing-authorization" && $5=="owner") print $3 "|" $6 "|" $8 "|" $9
+  owner_grants="$(LC_ALL=C awk -F "|" '
+    function fold(s) {gsub(/\304[\260\261]/,"i",s);gsub(/\305\277/,"s",s);return tolower(s)}
+    {
+      s=fold($0);gsub(/([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)/," ",s)
+      selected=(s~/[|] *standing-authorization *[|]/ && s~/[|] *active *[|]/)
+      for(i=3;i<=9;i++)gsub(/^([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+|([ \t\037]|\302\240|\341\232\200|\342\200[\200-\212\257]|\342\201\237|\343\200\200)+$/, "", $i)
+      if(selected && (NF<11 || fold($4)!="standing-authorization" || fold($8)!="active" || $5==""))exit 1
+      if(NF>=11 && fold($4)=="standing-authorization")
+        print $5 "|" $3 "|" $6 "|" fold($8) "|" $9
     }' <<<"$state_rows")" || inconsistent "unreadable grant rows"
+  # Keep Unicode letters inside words even if the caller uses the C locale.
+  # Only the already matched owner action can set these flags.
+  # Every English form of an action word counts, in any letter case. A word
+  # that only contains one, such as stage or prerelease, does not.
+  trace_action() {
+    local LC_ALL=C.UTF-8 action forms='tag(s|ged|ging)?|releas(e|es|ed|ing)|publish(es|ed|ing)?|publications?|provenance'
+    action="$(printf '%s' "$1" | LC_ALL=C tr 'A-Z' 'a-z')"
+    action="${action//[Ⓐ-ⓩ🄰-🅉🅐-🅩🅰-🆉]/.}"
+    [[ $action =~ (^|[^[:alnum:]])commit(s|ted|ting)?([^[:alnum:]]|$) ]] && commit=yes
+    [[ $action =~ (^|[^[:alnum:]])push(es|ed|ing)?([^[:alnum:]]|$) ]] && push=yes
+    [[ $action =~ (^|[^[:alnum:]])($forms)([^[:alnum:]]|$) ]] && release=yes
+    return 0
+  }
   found=no; commit=no; push=no; release=no
-  while IFS="|" read -r ref action status record; do
+  while IFS="|" read -r issuer ref action status record; do
+    [[ $issuer == owner ]] || continue
     [[ $status == active ]] || continue
     [ -n "$record" ] || inconsistent "missing active grant"
+    [[ $record != *$'\001\002'* ]] || inconsistent "invalid grant path"
+    record="${record//$'\001\003'/$'\001'}"
     matches=0
-    while IFS="|" read -r source subject lifecycle path; do
+    while IFS="|" read -r authority source subject lifecycle path; do
+      [[ $authority == owner ]] || continue
+      [[ $path != *$'\001\002'* ]] || inconsistent "invalid grant path"
+      path="${path//$'\001\003'/$'\001'}"
       [[ $source == "$ref" && $subject == "$action" && ( $path == "$record" || $path -ef $record ) ]] || continue
       [[ $lifecycle == active && $matches == 0 ]] || inconsistent "duplicate or withdrawn active grant"
       matches=1
     done <<<"$owner_grants"
     [[ $matches == 1 ]] || inconsistent "unreadable active grant"
-    read_grant "$record"
+    read_grant "$record" state
     [[ $(value source) == "$ref" && $(value action) == "$action" ]] || inconsistent "grant metadata differs from STATE"
     if [ "$record" = "$auth" ]; then
       [[ $found == no && $grant == "$selected" ]] || inconsistent "ambiguous or changed selected grant"
       found=yes
     fi
-    [[ $action =~ (^|[^[:alnum:]])commit([^[:alnum:]]|$) ]] && commit=yes
-    [[ $action =~ (^|[^[:alnum:]])push([^[:alnum:]]|$) ]] && push=yes
-    [[ $action =~ (^|[^[:alnum:]])(tag|release|publish|publication|provenance)([^[:alnum:]]|$) ]] && release=yes
+    trace_action "$action"
   done <<<"$owner_grants"
   [ "$found" = yes ] || inconsistent "STATE lacks one active source-bound authorization row"
   grant="$state_rows"
   for label in Commit Push 'Tag/release/publication/provenance'; do
     case "$label" in Commit) expected=$commit;; Push) expected=$push;; *) expected=$release;; esac
     flag="$(value "$label authorized")" || inconsistent "duplicate authorization flag"
-    [[ ${flag,,} == "$expected" ]] || inconsistent "$label authorized: $flag, active source grants: $expected"
+    # Bash 3.2 cannot change the case of a value itself.
+    [ "$(printf '%s' "$flag" | LC_ALL=C tr 'A-Z' 'a-z')" = "$expected" ] || inconsistent "$label authorized: $(render_operand "$flag"), active source grants: $expected"
   done
 fi
 grant="$selected"
 
 in_range() {  # value, spec
   local v="$1" spec="$2"
+  [[ -n $v ]] || return 1
   case "$spec" in
     *..*) local lo="${spec%%..*}" hi="${spec##*..}"
-          [ "$spec" = "$lo..$hi" ] || return 1
+          valid_range "$spec" || return 1
           [ "$v" -ge "$lo" ] 2>/dev/null && [ "$v" -le "$hi" ] 2>/dev/null ;;
     *) [[ $v != *"|"* && "|$spec|" == *"|$v|"* ]] ;;
   esac
 }
 
-invocation="$(live_record "$inv")" || fail "invocation read failed"
+# A parameter counts in every code block that is not labelled example.
+invocation="$(live_record "$inv" blocks)" || fail "invocation read failed"
 drifted=""
 supplied=","
 while IFS= read -r line; do
-  [[ ${line,,} == param.* ]] || continue
+  [[ $line == [pP][aA][rR][aA][mM].* ]] || continue
   [[ $line =~ ^param\.([a-zA-Z0-9_-]+):[\ ]*(.*)$ ]] || fail "malformed invocation: expected param.name: value"
   short="${BASH_REMATCH[1]}"
   supplied+="$short,"
-  v="${BASH_REMATCH[2]}"
-  v="${v%"${v##*[![:space:]]}"}"
+  # Read both operands with the same edge rules. Preserve interior bytes.
+  v="$(value "param.$short" "$line")" || fail "cannot read invocation value"
   case ",$binds," in
     *",$short,"*) : ;;
     *) drifted="$drifted $short(unbound)"; continue;;
   esac
   spec="$(value "$short")"
-  if [ -z "$spec" ]; then
+  if ! valid_bound "$spec"; then
     drifted="$drifted $short(bound-without-value-or-range)"
   elif ! in_range "$v" "$spec"; then
-    drifted="$drifted $short(=$v vs bound $spec)"
+    drifted="$drifted $short(=$(render_operand "$v") vs bound $(render_operand "$spec"))"
   fi
 done <<<"$invocation"
 
 for k in ${binds//,/ }; do
   [[ $supplied == *",$k,"* ]] \
-    || drifted="$drifted $k(bound-but-unsupplied — runtime value unknown; defaults are never implicitly adopted)"
+    || drifted="$drifted $(render_operand "$k")(bound-but-unsupplied — runtime value unknown; defaults are never implicitly adopted)"
 done
 
 [ -z "$drifted" ] || drift "$drifted"

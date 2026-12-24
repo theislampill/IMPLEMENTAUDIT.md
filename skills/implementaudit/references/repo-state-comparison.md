@@ -20,7 +20,7 @@ Ignored files are intentionally not treated as untracked deliverables by `--excl
 
 ## Helper
 
-Smoke/final: use the read-only helper:
+Smoke/final: use the read-only helper in the top folder of the repository:
 
 ```bash
 bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/repo-state.sh deliverable <baseline> <path>
@@ -435,6 +435,8 @@ helper-mode: claim-run.sh|--append-c02-correction|<controller> --expected-invali
 helper-mode: claim-run.sh|--apply-c02-correction|<controller> --correction-record <correction-oid>|correction-fresh-transition
 
 ### Typed pair preparation and publication
+
+These commands need `scripts/native-entry-provision.py` of this skill's repository. An installed skill does not carry it, and there they refuse.
 
 `claim-run.sh --prepare-typed-pair <controller> --facts <facts-file> --output <empty-directory>` is a typed-candidate-preview: it re-derives the pre-pointer typed pair, owner map, WORK_GRAPH and predicted v2 receipt from explicit `implementaudit.typed-pair-facts.v1` facts plus live claim state, writes only into an empty directory outside `.IMPLEMENTAUDIT/runs/`, and prints the candidate manifest digest. `--prepare-typed-pair <controller> --check-native <run-root>` checks authored native mirrors before activation. `claim-run.sh --publish-typed-pair <controller> --facts <facts-file> --expected-candidate <manifest-sha256>` is the typed-pair-publication. Before migration it re-derives the candidate under the rotation lease, refuses `STALE_CANDIDATE` unless the digest is exact, retains an intent, replaces only owned run files from their allowed set, and makes the pair current only through the expected-zero v2 receipt CAS (INITIAL at G0001 after activation; UPDATE at the next epoch after a fresh native boundary or with the distinct `ordinary-progress` provenance described in `continuity.md`). The latter binds the prior invalidation and derives a private replacement from the exact authored facts at intent publication. It supplies no native occurrence, recovery entitlement or semantic completeness proof. After migration, ordinary-progress uses the current v3 receipt, immutable generation, pointer and permanent marker under the same owner. See the migrated input restrictions and interruption rules in `continuity.md`.
 

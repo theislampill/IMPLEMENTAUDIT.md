@@ -118,7 +118,9 @@ def windows_custody():
         raise OSError("Windows custody source is not an ordinary file")
     with path.open("rb") as stream:
         raw = stream.read(48071)
-        if file_snapshot(os.fstat(stream.fileno())) != file_snapshot(before):
+        # The path has a creation time as st_ctime and, from CPython 3.12,
+        # the open file a change time. Compare the other fields.
+        if file_snapshot(os.fstat(stream.fileno()))[:-1] != file_snapshot(before)[:-1]:
             raise OSError("Windows custody source changed")
     if (len(raw) != 48070 or file_snapshot(path.lstat()) != file_snapshot(before)
             or hashlib.sha256(raw).hexdigest() != '1b614ccfec681f8eb4d0b7b3b8815e6edf52ae63516de26b47778fd0514b6b2e'):

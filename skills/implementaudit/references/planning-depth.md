@@ -207,7 +207,20 @@ of env, sudo, command, time and supported tools. It checks Git and Docker push,
 Docker image push and stack deploy, kubectl and Terraform apply, gh release
 changes, Cargo and Poetry publication, Twine uploads, Make, Maven and
 Gradle publication goals, and package publication including npm, pnpm and yarn run scripts
-named publish, deploy or release. A filename or branch has no such meaning.
+named publish, deploy or release.
+In every other program too, the words `deploy`, `publish` and `release`, alone
+or joined to other words by colons or hyphens as in `deploy:prod`, and the
+phrases `docker push`, `kubectl apply` and `terraform apply` are an external
+action. So is a program, script, playbook or workflow of such a name, in any
+letter case, that the command runs, such as `./deploy.sh` or `Deploy.ps1`. In
+the name of a workflow or a playbook such a word counts anywhere, as in
+`gh workflow run npm-publish.yml`. It makes no difference if a shell, ssh or a
+launcher such as `sudo`, `npx`, `docker exec` or `poetry run` starts it. An
+option, a branch, another word with a capital letter and the name of a file
+that is only read have no such meaning, and programs that only read or arrange
+files, such as `cat` and `ls`, are exempt. The refusal names the command row.
+The check knows the usual launchers and options, not every one. Classify a
+phase by what its commands do, not by what this check lets pass.
 Unsupported selector options, dynamic verbs or build goals and opaque forms such as env -S
 and sh -c fail local admission. Before consuming an option value or a build
 assignment, require one stable argument. Quoted scalar operands can retain
@@ -217,8 +230,13 @@ vanishes. Indirect name and array splices are unresolved. Expansion that
 could introduce or remove selectors requires
 reclassification. Supply a directly checkable declaration or
 reclassify. Ordinary named scripts still require separate inspection.
-A shell runs a named script only as one relative path of ordinary names
-inside the tree. A device, an absolute, home or parent path, and a wrapper
+A shell runs a named script only as one relative path
+inside the tree. The path may have spaces and letters of any language, then in
+quotation marks. The scripts of this skill are the one exception: they pass by
+the paths that these documents print, such as
+`bash "${IMPLEMENTAUDIT_SKILL_DIR:-skills/implementaudit}"/scripts/<name>`, and
+by a relative, absolute or home path that ends in
+`skills/implementaudit/scripts/<name>`. A device, an absolute, home or parent path, and a wrapper
 option that moves the directory (`env -C`, `sudo -D`, `--chdir`) leave the
 script unknown and fail local admission like `sh -c`. Each shell family
 has its own command line. The options `-e`, `-u`, `-x`, `-eu`,
@@ -226,8 +244,8 @@ has its own command line. The options `-e`, `-u`, `-x`, `-eu`,
 shell (`sh`, `bash`, `dash`, `zsh`, `ksh`), and `--noprofile` for `pwsh`;
 under PowerShell `-e` takes encoded code. A named script still requires independent review of its arguments and
 effects. Windows PowerShell (`powershell`) joins its operands into command
-text. For local classification use a relative path with a directory,
-beginning with an ASCII letter, underscore or a dot not followed by a
+text. For local classification use a relative path with a directory and
+no space, beginning with a letter, underscore or a dot not followed by a
 digit. Write `./` before a numeric or `@`-leading directory to mark a path
 rather than an expression. A backslash path must end in `.ps1` ignoring
 case because an unqualified spelling may select a module command.
@@ -246,6 +264,13 @@ Git Bash can also translate path arguments. `cmd` reads standard input
 unless `/c` is given. The local rule admits neither form, nor the
 PowerShell `-File` form. Check the actual host, selected file, arguments,
 effects and runtime authorization separately.
+These words also fail local admission, because what follows them runs unseen:
+`if`, `for`, `while`, `source`, `.`, `eval`, `exec`, and the launchers
+`timeout`, `nohup`, `nice` and `xargs`. So do `$(...)`, `<(...)`, a here-string,
+a shell with another option such as `bash -n`, and a known tool with an option
+before its verb that this check does not know, such as `git --version`. Put such
+a command into a script of its own in the repository and name the script in the
+row.
 After an end-of-options delimiter, remaining build arguments are goals
 or assignments through the end of that invocation. A dollar without an
 expansion introducer remains literal, as does quoted or escaped data.
@@ -316,7 +341,8 @@ on the page. They neither execute shell syntax nor attest to runtime results.
   simple input redirects or timing, with its arguments. Use `> FILE 2>&1`,
   `1> FILE 2>&1` or `&> FILE`. Other words may follow the complete redirect.
   Alternatively use `2>&1 | tee FILE` followed by zero or more simple display
-  stages. Use leading `set -o pipefail;` (optionally include e or u before o)
+  stages. Use leading `set -o pipefail;` (other option letters may stand before
+  the o, as in `set -Eeuo pipefail;`)
   or immediate `; exit ${PIPESTATUS[0]}`. An immediate assignment of that
   expansion followed by exit of the same variable also carries status.
   Double quotes can protect either expansion. A saved status reports the
@@ -344,6 +370,16 @@ on the page. They neither execute shell syntax nor attest to runtime results.
   pipes, ampersands and command substitutions cannot establish inert text.
   Use a whole quoted capture field to include a semicolon in a filename.
   A literal quote within the outer pair remains part of the path.
+  Elsewhere write no further semicolon in a field, and put quotation marks
+  around a pipe, an ampersand, an angle bracket or an arrow.
+* The log of a command stands below `evidence/` in the run folder, and the
+  capture field spells it as the command does. A relative path without
+  `.IMPLEMENTAUDIT` in it is read as a path below the run folder. A log outside
+  the run folder, in another run, behind a link, or named by commands of two
+  finished phases refuses. Program text that is handed to a shell, as in
+  `bash -c "npm test | tail -20"`, cannot show a full capture when it has a
+  pipe, a semicolon or a lone ampersand in it. Write no redirect to a file into
+  it either: the check does not see that the log stays empty.
 
 Use a hyphen followed by space or tab for a new bullet. Indented `-q`
 and `--quiet` lines continue the current row, including a literal expected

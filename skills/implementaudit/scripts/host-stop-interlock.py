@@ -273,7 +273,7 @@ def consume_proximal_selection(
     return value
 
 
-BINDING_CORE_SHA256 = 'e92d131156364fe35f46a7bf0e4a252383feb6e3440d7a13820a0eb5ee40f66d'
+BINDING_CORE_SHA256 = 'd184cf726818127e2da6ed1123bb8485de9a4c4a9ef7f5c9c3c1bad778c44505'
 MAX_CORE_BYTES = 131072
 
 
@@ -304,19 +304,24 @@ def load_pinned_owner(path, expected_path, expected_sha256, maximum):
     if not stat.S_ISREG(selected.st_mode) or selected.st_nlink != 1 or selected.st_size > maximum:
         raise InterlockUnavailable("unsafe binding source")
 
-    def identity(info):
+    def common(info):
+        # Windows has a creation time as st_ctime for a path and, from CPython
+        # 3.12, a change time for an open file. Compare it only within one kind.
         return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
-                info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+                info.st_size, info.st_mtime_ns)
+
+    def identity(info):
+        return (*common(info), info.st_ctime_ns)
 
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
                  | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as handle:
         before = os.fstat(handle.fileno())
-        if identity(before) != identity(selected):
+        if common(before) != common(selected):
             raise InterlockUnavailable("binding source changed before capture")
         raw = handle.read(maximum + 1)
         after = os.fstat(handle.fileno())
-        if identity(before) != identity(after) or identity(path.lstat()) != identity(before):
+        if identity(before) != identity(after) or identity(path.lstat()) != identity(selected):
             raise InterlockUnavailable("binding source changed during capture")
         for node, observed in nodes[1:]:
             current = node.lstat()

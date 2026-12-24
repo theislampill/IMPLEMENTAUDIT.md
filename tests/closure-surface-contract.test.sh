@@ -1431,6 +1431,22 @@ for row in 'claim : padded | surface: source | status: failed' 'blocker : incomp
   done
 done
 mkdir "$tmp/steers"
+# The report lives outside this run. Only the run ledger changes.
+printf '%s\n' '{"ts":"2026-08-06T20:00:00Z","phase":"3","what":"trace","why":"later","owner":"owner","unblock":"policy: review","disposition":"pending"}' > "$tmp/steers/deferrals.jsonl"
+if output=$(bash "$scorer" "$tmp/two.md" --steer-dir "$tmp/steers" 2>&1) ||
+   [[ $output != *"nonterminal disposition 'pending' blocks closure"* ]]; then
+  fail "steer ledger not enforced: $output"
+fi
+sed -i 's/"pending"/"risk-accepted"/' "$tmp/steers/deferrals.jsonl"
+bash "$scorer" "$tmp/two.md" --steer-dir "$tmp/steers" >/dev/null || fail "terminal steer ledger"
+rm "$tmp/steers/deferrals.jsonl"
+printf '%s\n' 'claim: log | surface: source | status: verified | evidence-surface: source' \
+  'Get-Process : Cannot find a process' '[Get-Process]' > "$tmp/process.md"
+bash "$scorer" "$tmp/process.md" >/dev/null || fail "PowerShell diagnostic treated as a command"
+printf '%s\n' 'Get-Process | Select-Object Name' >> "$tmp/process.md"
+if output=$(bash "$scorer" "$tmp/process.md" 2>&1) || [[ $output != *"broad Get-Process"* ]]; then
+  fail "broad enumeration missing: $output"
+fi
 for n in 1 2 3; do printf '# round %s\n' "$n" > "$tmp/steers/ROUND-$n-STEER.md"; done
 if ! bash "$scorer" "$tmp/two.md" --steer-dir "$tmp/steers" >"$tmp/steer.out" 2>"$tmp/steer.err"; then
   fail "undeclared steer precedence must warn, not fail"

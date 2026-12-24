@@ -2,6 +2,8 @@
 # Atomically claim native run roots and controller continuity.
 
 set -u
+# Exchange names and text with Git and Python as UTF-8, also on Windows.
+export PYTHONUTF8=1
 
 base="${IMPLEMENTAUDIT_BASE:-.IMPLEMENTAUDIT/runs}"
 controller_ref_readback_uncertain=0
@@ -321,7 +323,7 @@ controller_io() {
             [ "$io2" != none ] && [[ "$e2" =~ ^G[0-9A-F]{4}$ ]] &&
               rotation_io progress-check "$c" "$token" || return 1
           fi
-          state_next="$(awk -F'|' -v e="$e2" -v b="$b2" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
+          state_next="$(awk -F'|' -v e="$e2" -v b="$b2" -v h="$h" -v t="$t" 'function q(x){gsub(/^[ \t`]+|[ \t`]+$/, "", x);return x} {gsub(/\\[|]/,"\034")} /^Current epoch:/{ce=$0} q($2)=="Next action"{n=q($3);gsub(/\034/,"\\|",n)} q($2)==e&&q($3)==b&&q($6)=="yes"&&index($5,h)&&index($5,t){ok=1} END{if(ce=="Current epoch: "e&&ok&&n!=""&&n!="-"&&tolower(n)!="none"&&tolower(n)!="pending")print n;else exit 1}' "$state")" || return
           [ "$state_next" = "$next2" ] || return ;;
         *) return 1;;
       esac
@@ -355,20 +357,20 @@ import types
 
 argument_path = sys.argv[1]
 path = Path(os.path.abspath(argument_path))
-expected_bytes = 424757
-expected_sha256 = "7c76c8f82c6a4811f8eac85e217e2e9f26513602fa7d4a4b963b0161b139bc16"
+expected_bytes = 427544
+expected_sha256 = "013003e729490b77ec9d939ce0cbe1e80a352b6d32cd233d4cfa60af3bd0dcfd"
 nodes = []
 descriptor = None
 def identity(info):
     return (info.st_dev, info.st_ino, info.st_mode, info.st_nlink,
             info.st_size, info.st_ctime_ns, info.st_mtime_ns)
 def cross_api_identity(info):
-    # CPython 3.12.10 on Windows reports birth time through path ctime,
+    # CPython 3.12 on Windows reports birth time through path ctime,
     # but ChangeTime through descriptor ctime. Keep ctime in both same-API
     # comparisons and compare common physical metadata across the APIs.
     if (os.name == "nt" and sys.platform == "win32"
             and sys.implementation.name == "cpython"
-            and sys.version_info[:3] == (3, 12, 10)):
+            and sys.version_info[:2] >= (3, 12)):
         birthtime = getattr(info, "st_birthtime_ns", None)
         attributes = getattr(info, "st_file_attributes", None)
         if type(birthtime) is not int or type(attributes) is not int:
@@ -606,13 +608,20 @@ for sibling in "$base"/*; do
   [ "$sibling" = "$run_root" ] && continue
   sibling_state="$sibling/STATE.md"
   if [ ! -f "$sibling_state" ] || ! awk '
+    # A fence may follow one list marker. Backticks that close again on
+    # their own line are inline code and open nothing.
+    function opener(v) {
+      sub(/^([-*+]|[0-9]+[.])[ \t]*/, "", v)
+      if (!match(v,/^(````*|~~~~*)/)) return ""
+      return v~/^`/ && substr(v,RLENGTH+1)~/`/ ? "" : substr(v,1,RLENGTH)
+    }
     {
       sub(/\r$/, "")
       s=$0
       gsub(/^[ \t]+|[ \t]+$/, "", s)
       if (f!="") {
         if (index(s,f)==1 && s~/^(````*|~~~~*)$/) f=""
-      } else if (match(s,/^(````*|~~~~*)/)) f=substr(s,1,RLENGTH)
+      } else if ((o=opener(s))!="") f=o
       else if (/^((AUDIT_|IMPLEMENTAUDIT_RUN_)?COMPLETE|(AUDIT_|ANDON_)?HANDOFF|(SUPERSEDED_BY|PARALLEL):[[:space:]]+[^[:space:]].*)$/) found=1
     }
     END {if(!found)exit 1}

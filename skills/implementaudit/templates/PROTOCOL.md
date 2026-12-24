@@ -315,7 +315,8 @@ A command expected to outlive the host tool timeout is launched DETACHED with a 
    plan, `poll_budget`, `terminal_signal`, `expected_duration`,
    `transport_timeout`, `launch_mode`, optional `report_cadence`, and each
    live check's `verification_window` with `surfaces`, full-SHA `opened_at`,
-   `chain`, `state: open | closed`, and full-SHA `closed_at` when closed). Append
+   `chain`, `state: open | closed`, and full-SHA `closed_at` when closed; while
+   its opening receipt is prepared the state is `prepared`). Append
    state changes and supervision records to `<chain-id>/chain-status.txt`;
    the command's last act is creating
    `<chain-id>/chain.done` (the completion marker).
@@ -371,7 +372,9 @@ implicitly adopted for a governed parameter. Ordinary small authorizations
 stay one line — a parameter table is required only when consequential
 parameters exist to bind (a docs-only commit authorization needs none).
 At this auth boundary run `check-authorization-binding.sh --auth <a>
---invocation <i> --state <s>`. Running authorisations remain valid; new ones
+--invocation <i> --state <s>`. The invocation file has one line
+`param.<name>: <value>` for each governed parameter. The check does not compare
+its action with the grant. Running authorisations remain valid; new ones
 carry the enumeration when applicable.
 
 **Automatic-effect closure.** Before an authorized push or merge, inspect the
@@ -582,7 +585,7 @@ Steps:
    Deterministic firing condition: when the `## Andon log` contains at least
    three distinct linked `Occ` ids sharing one `Class`, and the last two repair
    rows for that class name the same normalized owner/source file in their
-   Countermeasure cells as `owner/source=<path>`, record a following
+   Countermeasure cells as `owner/source=<path>` (one file at most in a row), record a following
    `Mechanism-replacement decision:` before `AUDIT_COMPLETE`. Values are
    `replace-mechanism (<what is being replaced>)`,
    `continue (<justification>)`, or
@@ -618,6 +621,8 @@ The phase remains `blocked` until the owner resolves the underlying cause and re
 ## Final audit
 
 Execute after the last phase completes. The final audit loops in audit-fix rounds until terminal closure or an audited handoff; there is no arbitrary round cap. Each round prints one of: `AUDIT_COMPLETE` (success) or `AUDIT_GAPS` (gaps found, triggering an audit-fix round).
+
+A report has each `name: value` line once. After several audit rounds it keeps only the lines of the last round.
 
 ### AUDIT_START
 
@@ -664,6 +669,8 @@ Compute and print:
 ```
 re_verified / (re_verified + trust_prior) = <fraction>
 ```
+
+In the report write the two counts, as in `9 / (9 + 3) = 3/4`. Give the result as a fraction or with four decimals (`0.7500`).
 
 If `trust_prior / (re_verified + trust_prior) > 0.30`, print:
 
@@ -789,6 +796,8 @@ Print `AUDIT_COMPLETE` only when:
   hash-bound evidence row per claim: either `reanchor-finding: ... |
   disposition: reanchored` or a consequential `residual: ... | disposition:
   SUPERSEDED_BY_CONCURRENT_MUTATION`; it never closes as `unchanged`.
+  The evidence file has the three lines `Anchor: <verify-sha>`,
+  `Finding: <claim-id>` and `Disposition: <the same disposition>`.
 - Terminal qualification records `equivalent_config_attempts: N_total/N_passing`. More than one equivalent-configuration draw without an adequate predeclared `stochasticity_budget: N` is `PROVISIONAL`. A numeric budget names its start SHA and a tracked declaration file; the exact budget line must already exist in that file at `AUDIT_START_ANCHOR`. An ordinary `1/1` is `QUALIFIED`.
 
 Then print `IMPLEMENTAUDIT_RUN_COMPLETE`.
@@ -797,6 +806,14 @@ Then print `IMPLEMENTAUDIT_RUN_COMPLETE`.
 closure claim beyond source, record one row per claim:
 
 | Claim ID | Target occurrence/version (#4) | Required success surface | Evidence property (#3) | Evidence IDs | Verification status | Residual disposition ref (#6) | Explicit non-claims |
+
+The check does not read that table. In the report write each claim also as one
+line outside a table, with hyphens in a surface of several words, such as
+`installed-payload`:
+
+```text
+claim: <Claim ID> | surface: <surface> | status: verified | evidence-surface: <surface>
+```
 
 - **Required success surface** is one of: source / generated artifact / package / installed payload / running local service / deployed service / API / browser or user-visible behavior / publication.
 - **Verification status** = `verified` / `failed` / `unverified` / `not-applicable` — the state of THIS claim's evidence only. Residual disposition (#6) is referenced, never merged into verification status.

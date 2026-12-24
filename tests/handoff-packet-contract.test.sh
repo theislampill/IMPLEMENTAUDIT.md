@@ -59,6 +59,53 @@ bash "$scorer" "$fx/no-claims.pkt" --repo-root "$repo_root" >/dev/null 2>&1 \
 
 # B. matching claims -> proceed. Generate a packet from LIVE state.
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+# A quoted roadmap header is explanatory text, unlike a malformed
+# receiver row. Compute the body digest again for each presentation.
+(
+  header=$(grep -F '| Phase | Objective | Owner/source |' skills/implementaudit/templates/ROADMAP.md)
+  packet="$tmp/roadmap.pkt"
+  for title in '| Phase | Objective | Owner/source | Depends on' '| Phase | Objective | Review | Status |' '| Phase | objective | owner/source | Review | Status |'; do
+    cp "$fx/no-claims.pkt" "$packet"
+    printf '%s\n' '~~~text' "$title" '~~~' >> "$packet"
+    seal_packet "$packet"
+    bash "$scorer" "$packet" --repo-root "$repo_root" >/dev/null || fail "quoted phase table: $title"
+  done
+  for field in roadmap Phase 'Failing criterion' 'Probe and escalation history' 'Handoff trigger' 'Remaining blocker' 'Next owner action'; do
+    row="| $field | before | after |"
+    if [[ $field == roadmap ]]; then row="$header"; fi
+    cp "$fx/no-claims.pkt" "$packet"
+    printf '%s\n' '~~~text' "$row" '~~~' >> "$packet"
+    seal_packet "$packet"
+    if [[ $field == roadmap ]]; then
+      bash "$scorer" "$packet" --repo-root "$repo_root" >/dev/null || fail "quoted roadmap header"
+    elif output=$(bash "$scorer" "$packet" --repo-root "$repo_root" 2>&1) ||
+         [[ $output != *"ambiguous field presentation $field"* ]]; then fail "extra $field cell: $output"; fi
+  done
+)
+# Cell recognition must leave raw hash bytes intact. An escaped pipe
+# belongs to the value. A third cell and duplicate fields still refuse.
+(
+  p="$tmp/receiver-table.pkt"
+  for form in live indented; do
+    for sep in 'and' '\|' '|'; do
+      cp "$fx/no-claims.pkt" "$p"
+      if [[ $form == indented ]]; then printf '%s\n' '- ~~~text' >> "$p"; fi
+      printf '  | Next owner action | Compare alpha %s beta logs |\n' "$sep" >> "$p"
+      if [[ $form == indented ]]; then printf '%s\n' '  ~~~' >> "$p"; fi
+      seal_packet "$p"
+      if [[ $sep == '|' ]]; then
+        if output=$(bash "$scorer" "$p" --repo-root "$repo_root" 2>&1) ||
+           [[ $output != *'ambiguous field presentation Next owner action'* ]]; then fail "extra cell: $output"; fi
+      else
+        bash "$scorer" "$p" --repo-root "$repo_root" >/dev/null || fail "receiver cell: $form $sep"
+        printf 'Next owner action: repeated\n' >> "$p"
+        seal_packet "$p"
+        if output=$(bash "$scorer" "$p" --repo-root "$repo_root" 2>&1) ||
+           [[ $output != *'duplicate key Next owner action'* ]]; then fail "duplicate: $output"; fi
+      fi
+    done
+  done
+)
 live_repo="$(basename "$(git -C "$repo_root" rev-parse --show-toplevel)")"
 live_branch="$(git -C "$repo_root" rev-parse --abbrev-ref HEAD)"
 live_tree="$(git -C "$repo_root" rev-parse HEAD)"
@@ -367,6 +414,20 @@ bash "$scorer" "$tmp/receiver-case.pkt" --repo-root "$repo_root" \
   --receiver-requires-reproduction >/dev/null 2>&1 \
   || fail "reissued current-state file identity was rejected"
 cp "$tmp/receiver-case.pkt" "$tmp/receiver-rebound.pkt"
+# The first interpreter may be only a launcher. The receiver must reach
+# the real digest check with the next functioning Python.
+(
+  mkdir "$tmp/fallback"
+  printf '#!/bin/sh\nexit 72\n' > "$tmp/fallback/python3"
+  chmod +x "$tmp/fallback/python3"
+  ln -s "$(command -v python3)" "$tmp/fallback/python"
+  export PATH="$tmp/fallback:$PATH"
+  bash "$scorer" "$tmp/receiver-rebound.pkt" --repo-root "$repo_root" --receiver-requires-reproduction >/dev/null
+  if out=$(bash "$scorer" "$tmp/receiver-file.pkt" --repo-root "$repo_root" --receiver-requires-reproduction 2>&1) ||
+     [[ $out != *"missing, unsafe, changed, or digest-mismatched"* ]]; then
+    fail "wrong file check after interpreter fallback: $out"
+  fi
+)
 
 # An unavailable secure-open primitive is a normal refusal, not a traceback
 # or a fallback to following paths. Simulate the platform boundary in the real

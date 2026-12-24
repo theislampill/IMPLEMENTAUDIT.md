@@ -87,6 +87,10 @@ stochasticity_budget_path: <tracked-file>
 terminal_qualification: QUALIFIED|PROVISIONAL
 ```
 
+Write each line once, after several audit rounds only that of the last round.
+With `stochasticity_budget: none` leave out `stochasticity_budget_anchor` and
+`stochasticity_budget_path`. With `REANCHOR_DISPOSITION: unchanged` leave out
+the `reanchor-finding` and `residual` lines.
 Use `templates/PROTOCOL.md` for reanchor/residual row grammar. Numeric budgets
 must exist in the tracked start-anchor file; otherwise repeated equivalent draws
 are `PROVISIONAL`; ordinary `1/1` is `QUALIFIED`.

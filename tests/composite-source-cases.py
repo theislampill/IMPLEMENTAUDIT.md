@@ -33,6 +33,7 @@ _compatibility_fixture = run_path(str(Path(__file__).with_name("native_compatibi
 MANAGED_NAMED_PROFILE = 'dg18-managed-named-final-integration-v1'
 _managed_named_fixture = run_path(str(Path(__file__).with_name("managed_named_source_fixture.py")))
 
+RECORD_STRUCTURE_PROFILE = 'dg18-record-structure-v10'
 RECORD_RECEIVING_PROFILE = 'dg18-record-receiving-v1'
 RECORD_GRAMMAR_PROFILE = 'dg18-record-grammar-v1'
 RECORD_NARROW_PROFILE = 'dg18-record-narrow-v1'
@@ -1996,12 +1997,12 @@ class CompositeSourceCases(unittest.TestCase):
             selected = owner.hosted_current_owner(ROOT)
             self.assertTrue(callable(selected.GenuineC5Session))
             self.assertEqual(set(selected.SOURCES),
-                             {live_loader.LOADER, *live_loader.R5_DG18_RECEIVING95_PINS})
+                             {live_loader.LOADER, *live_loader.R5_DG18_STRUCTURE96_PINS})
             self.assertEqual(selected.SPEC["selection_origins"],
-                             dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
+                             dict(live_loader.R5_DG18_BUDGET10_ORIGINS))
             for name in (loader.COMPILER, loader.COMPLETION, loader.PREFIX, loader.QUALIFIER, loader.R5_SCAN_REGISTRY, loader.R5_SCAN_FINITE_LEAF,
-                         live_loader.R5_DG18_BUDGET8_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
-                         live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION):
+                         live_loader.R5_DG18_BUDGET10_BASE_SELECTION, loader.R5_IMAGE23_RUNTIME_PROVIDER_SELECTION,
+                         live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION):
                 self.assertEqual(selected.SOURCES[name][0], (ROOT / name).read_bytes())
             retained_host02 = loader._Engine(loader.R5_HOSTED_PROFILE,
                 source_revision=loader.R5_HOST02_RUNTIME_SOURCE_REVISION).load()
@@ -2019,223 +2020,234 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(selected.B.SPEC["programs"][builder], hashlib.sha256((ROOT / builder).read_bytes()).hexdigest())
             historical_v56 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_BUDGET8_SOURCE_REVISION).load()
-            self.assertEqual(historical_v56.B.SPEC["programs"], selected.B.SPEC["programs"])
+            budget8_programs = {**selected.B.SPEC["programs"],
+                                builder: "b21ca35ff020d2b458a49fa529744116d8aa7251705cad52417571bf7723e684"}
+            self.assertNotEqual(budget8_programs[builder], selected.B.SPEC["programs"][builder])
+            self.assertEqual(historical_v56.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
+            self.assertEqual(historical_v56.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v56.Q.LOADED_COMPILER).hexdigest(),
                              "20b11b468aa0de7a1b1034c70063993ea4eb02f5f5ccc4538a3571c4d2173c0c")
             self.assertNotEqual(historical_v56.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v57 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_DISCOVERY_SOURCE_REVISION).load()
-            self.assertEqual(historical_v57.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v57.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v57.Q.LOADED_COMPILER).hexdigest(),
                              "26154ad4f6d795fe7d39308706b99c211bcd0b4f100b97c272022c7be456f857")
             self.assertNotEqual(historical_v57.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v58 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_PROJECTION_SOURCE_REVISION).load()
-            self.assertEqual(historical_v58.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v58.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v58.Q.LOADED_COMPILER).hexdigest(),
                              "e2913d6500b37fde7875097b9443eefb2cb840d80f49aef334a366e04f5c6dfc")
             self.assertNotEqual(historical_v58.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v59 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_EXCLUSIVE_SOURCE_REVISION).load()
-            self.assertEqual(historical_v59.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v59.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v59.Q.LOADED_COMPILER).hexdigest(),
                              "a29e0c789da24c0d44a766c239c9e524f965773c45b09abb830d0bc317f2ff25")
             self.assertNotEqual(historical_v59.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v60 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_FENCE_BOUNDARY_SOURCE_REVISION).load()
-            self.assertEqual(historical_v60.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v60.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v60.Q.LOADED_COMPILER).hexdigest(),
                              "79fae033ce8ba96be13bb7f88c06c44c63292897641d9ccde36d88dac0b41231")
             self.assertNotEqual(historical_v60.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v61 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_CAPTURE_SOURCE_REVISION).load()
-            self.assertEqual(historical_v61.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v61.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v61.Q.LOADED_COMPILER).hexdigest(),
                              "951dca58d900f8139056df16813868ca2e00147d85d8c72f8d306228ff985d25")
             self.assertNotEqual(historical_v61.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v62 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_STREAM_SOURCE_REVISION).load()
-            self.assertEqual(historical_v62.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v62.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v62.Q.LOADED_COMPILER).hexdigest(),
                              "d86b0d38500aab80b05d794500122d17ed6e15ad22a0cb3062497be19aee5a72")
             self.assertNotEqual(historical_v62.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v63 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_DECLARATION_SOURCE_REVISION).load()
-            self.assertEqual(historical_v63.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v63.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v63.Q.LOADED_COMPILER).hexdigest(),
                              "5c3933ec796875e60661981a7c813b16f43f9c247925d062734a1d2daa04c039")
             self.assertNotEqual(historical_v63.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v64 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_COMMENT_SOURCE_REVISION).load()
-            self.assertEqual(historical_v64.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v64.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v64.Q.LOADED_COMPILER).hexdigest(),
                              "cc0970452e0b0151e593526ff96e53b254bbd0406eefd770e6184929f62c16b1")
             self.assertNotEqual(historical_v64.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v65 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_EXTENT_SOURCE_REVISION).load()
-            self.assertEqual(historical_v65.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v65.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v65.Q.LOADED_COMPILER).hexdigest(),
                              "4cf18098fe8a06152114d9d7fb4b5db8f71eaa75833660777bc7884b61acfd44")
             self.assertNotEqual(historical_v65.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v66 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_INVOCATION_SOURCE_REVISION).load()
-            self.assertEqual(historical_v66.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v66.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v66.Q.LOADED_COMPILER).hexdigest(),
                              "e704f8e405ce9ee468cb3e2367ead2fc0f462676b0b55ce8f4617587860a89ef")
             self.assertNotEqual(historical_v66.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v67 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_WRITERS_SOURCE_REVISION).load()
-            self.assertEqual(historical_v67.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v67.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v67.Q.LOADED_COMPILER).hexdigest(),
                              "9ffc3ab649174397aec05fa069d6108175af257eb1303f8f65c557ca9b169518")
             self.assertNotEqual(historical_v67.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v74 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_SCALAR_SOURCE_REVISION).load()
-            self.assertEqual(historical_v74.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v74.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v74.Q.LOADED_COMPILER).hexdigest(),
                              "96c2ff41861a50173def3942eaeb9d0201f9e19ac521bc56a47e57007773ec26")
             self.assertNotEqual(historical_v74.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v75 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_BATTERY_SOURCE_REVISION).load()
-            self.assertEqual(historical_v75.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v75.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v75.Q.LOADED_COMPILER).hexdigest(),
                              "01f8b6bb1fdf2b46674208d2c41a51df419aa4b2499ebf01211deb6bf97de815")
             self.assertNotEqual(historical_v75.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v78 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_CUSTODY_SOURCE_REVISION).load()
-            self.assertEqual(historical_v78.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v78.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v78.Q.LOADED_COMPILER).hexdigest(),
                              "480dbd7347d69f0557e79d2d338b09c4a4cb71ab5898075ec33424925ebdcf2e")
             self.assertNotEqual(historical_v78.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v79 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_DISCOVERY79_SOURCE_REVISION).load()
-            self.assertEqual(historical_v79.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v79.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v79.Q.LOADED_COMPILER).hexdigest(),
                              "bc44768baa84a70f26290453cfc804eac4c5ad219060eb328ead457b9124d5bf")
             self.assertNotEqual(historical_v79.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v80 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_SNAPSHOT80_SOURCE_REVISION).load()
-            self.assertEqual(historical_v80.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v80.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v80.Q.LOADED_COMPILER).hexdigest(),
                              "1b063297e298094fcea26971462aa903234e0b3661eada535563d11e57380e49")
             self.assertNotEqual(historical_v80.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v81 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_MEMBER81_SOURCE_REVISION).load()
-            self.assertEqual(historical_v81.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v81.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v81.Q.LOADED_COMPILER).hexdigest(),
                              "3d78f9f2310c87ab53a28661849324e640e7aac0b416bfbaee8194af92563c14")
             self.assertNotEqual(historical_v81.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v82 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_LIVE82_SOURCE_REVISION).load()
-            self.assertEqual(historical_v82.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v82.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v82.Q.LOADED_COMPILER).hexdigest(),
                              "d10aa6b3c9b0adcba61a37e933f9dbb0f282b15ada2defdcd2b4eaae947a706e")
             self.assertNotEqual(historical_v82.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v83 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_SCOPE83_SOURCE_REVISION).load()
-            self.assertEqual(historical_v83.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v83.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v83.Q.LOADED_COMPILER).hexdigest(),
                              "6df6238326b26e8d3ce8481fcb8465bba9024fdbe45708babeba01a00357b082")
             self.assertNotEqual(historical_v83.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v84 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_RECORD84_SOURCE_REVISION).load()
-            self.assertEqual(historical_v84.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v84.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v84.Q.LOADED_COMPILER).hexdigest(),
                              "77360b31a89c0065434761ea514df8c66ce84c87f701c828bf17bbfc3c096979")
             self.assertNotEqual(historical_v84.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v85 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_LAYOUT85_SOURCE_REVISION).load()
-            self.assertEqual(historical_v85.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v85.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v85.Q.LOADED_COMPILER).hexdigest(),
                              "66e1c04f00392075f3ebcf88fe36ed7be3d627226460cee4b62efb0c2ea572bb")
             self.assertNotEqual(historical_v85.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v86 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_LINE86_SOURCE_REVISION).load()
-            self.assertEqual(historical_v86.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v86.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v86.Q.LOADED_COMPILER).hexdigest(),
                              "ae5c00edc1baba90cfc423ccfa30649395d472eab89d92df1a2937e29759d022")
             self.assertNotEqual(historical_v86.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v87 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_BIND87_SOURCE_REVISION).load()
-            self.assertEqual(historical_v87.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v87.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v87.Q.LOADED_COMPILER).hexdigest(),
                              "47c2065cd1145911a837a4d7841a9ffd64bfd8b9dd722111d4bf9bce9bb8b83c")
             self.assertNotEqual(historical_v87.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v88 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_OWNER88_SOURCE_REVISION).load()
-            self.assertEqual(historical_v88.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v88.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v88.Q.LOADED_COMPILER).hexdigest(),
                              "40e7e779f4bbdf2085d6c53fb2542fe65170e45374f12acb680d9e77f3a00d1c")
             self.assertNotEqual(historical_v88.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v89 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_PROOF89_SOURCE_REVISION).load()
-            self.assertEqual(historical_v89.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v89.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v89.Q.LOADED_COMPILER).hexdigest(),
                              "1578f91f7871fcc6d7e02ea0002d1e5c5dcc2edaee29f856da6cf5b36d463960")
             self.assertNotEqual(historical_v89.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v90 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_CHAIN90_SOURCE_REVISION).load()
-            self.assertEqual(historical_v90.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v90.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v90.Q.LOADED_COMPILER).hexdigest(),
                              "5d1616b1c7cc92a0d4ec7d5e8f3c879ba18137c0b132c6e2740991b1c598312d")
             self.assertNotEqual(historical_v90.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v91 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_DOMAIN91_SOURCE_REVISION).load()
-            self.assertEqual(historical_v91.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v91.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v91.Q.LOADED_COMPILER).hexdigest(),
                              "caf8c86721a00b93247ce14e7f064eb1876ee3575e3a71264e04a7e3b0e64a67")
             self.assertNotEqual(historical_v91.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v92 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_INPUT92_SOURCE_REVISION).load()
-            self.assertEqual(historical_v92.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v92.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v92.Q.LOADED_COMPILER).hexdigest(),
                              "7397a41be28ab9929290a0aa76cbea0bd5ef9c448233d228fd1f4c48dc248aa8")
             self.assertNotEqual(historical_v92.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v93 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_NARROW93_SOURCE_REVISION).load()
-            self.assertEqual(historical_v93.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v93.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v93.Q.LOADED_COMPILER).hexdigest(),
                              "01504daf58da78d84731787798903c0676beb3750ce71d6b854fa4cf8e40982d")
             self.assertNotEqual(historical_v93.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v94 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_GRAMMAR94_SOURCE_REVISION).load()
-            self.assertEqual(historical_v94.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v94.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v94.Q.LOADED_COMPILER).hexdigest(),
                              "1fb9c2e0b1c203912c69a1c5f4f4104b264c3bd7707d946f9313feb3da31c456")
             self.assertNotEqual(historical_v94.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
+            historical_v95 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                source_revision=live_loader.R5_DG18_RECEIVING95_SOURCE_REVISION).load()
+            self.assertEqual(historical_v95.B.SPEC["programs"], budget8_programs)
+            self.assertEqual(hashlib.sha256(historical_v95.Q.LOADED_COMPILER).hexdigest(),
+                             "2488d12c294f44065b976e8b367ce9ad0255ea9a1bd3a501d2b6772d0b67a901")
+            self.assertNotEqual(historical_v95.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v73 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_APOSTROPHE_SOURCE_REVISION).load()
-            self.assertEqual(historical_v73.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v73.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v73.Q.LOADED_COMPILER).hexdigest(),
                              "534a00c54708d2a6d130eb4ac181f19a5b844c800dd9eb0da3f8b82785cd41cd")
             self.assertNotEqual(historical_v73.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v72 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_ALIAS_SOURCE_REVISION).load()
-            self.assertEqual(historical_v72.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v72.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v72.Q.LOADED_COMPILER).hexdigest(),
                              "f4a10bde994bdb997521d75b2acbc09ac64f8b3c4233f13899e0a78e177a9809")
             self.assertNotEqual(historical_v72.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v71 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_WRAPPER_SOURCE_REVISION).load()
-            self.assertEqual(historical_v71.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v71.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v71.Q.LOADED_COMPILER).hexdigest(),
                              "f604fd4ece54d3a170113d7273cf08abf28c3269c9a3b7c60f8422ce8f21a61d")
             self.assertNotEqual(historical_v71.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v70 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_READING_SOURCE_REVISION).load()
-            self.assertEqual(historical_v70.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v70.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v70.Q.LOADED_COMPILER).hexdigest(),
                              "175df22a7c1a321990c6d14c2304f95dc313de6881dab0252bc2fc760b2cb0a8")
             self.assertNotEqual(historical_v70.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v69 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_DOMAIN_SOURCE_REVISION).load()
-            self.assertEqual(historical_v69.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v69.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v69.Q.LOADED_COMPILER).hexdigest(),
                              "9947a15c59b906f16e6b764b99f82450cce0e6b500fc73c051911201b6f79e02")
             self.assertNotEqual(historical_v69.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
             historical_v68 = live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
                 source_revision=live_loader.R5_DG18_OWNERSHIP_SOURCE_REVISION).load()
-            self.assertEqual(historical_v68.B.SPEC["programs"], selected.B.SPEC["programs"])
+            self.assertEqual(historical_v68.B.SPEC["programs"], budget8_programs)
             self.assertEqual(hashlib.sha256(historical_v68.Q.LOADED_COMPILER).hexdigest(),
                              "9e7f59a77b1449534c3ed98bc032017bd8464357d253e321310b52872a4ed294")
             self.assertNotEqual(historical_v68.Q.LOADED_COMPILER, selected.Q.LOADED_COMPILER)
@@ -2244,6 +2256,13 @@ class CompositeSourceCases(unittest.TestCase):
             self.assertEqual(historical_v55.B.SPEC["programs"][builder],
                              "687b6ae588708b90b074abca94c9cd7717e80aff86214261787fe792f1c8f5d4")
             self.assertNotEqual(historical_v55.B.SPEC["programs"][builder], selected.B.SPEC["programs"][builder])
+            self.assertNotEqual(historical_v55.B.SPEC["programs"][builder], budget8_programs[builder])
+            self.assertEqual(historical_v95.SPEC["selection_origins"],
+                             dict(live_loader.R5_DG18_BUDGET8_ORIGINS))
+            self.assertEqual(selected.B.SPEC["programs"],
+                             {**historical_v95.B.SPEC["programs"], builder: hashlib.sha256((ROOT / builder).read_bytes()).hexdigest()})
+            self.assertNotIn(live_loader.R5_DG18_BUDGET8_BASE_SELECTION, selected.SOURCES)
+            self.assertNotIn(live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION, selected.SOURCES)
             self.assertEqual({k:v for k,v in historical_v55.B.SPEC["programs"].items() if k != builder},
                              {k:v for k,v in selected.B.SPEC["programs"].items() if k != builder})
             # Exchange just one observed member, leaving the selected pins
@@ -2260,7 +2279,20 @@ class CompositeSourceCases(unittest.TestCase):
                 with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
                     with self.assertRaises(ValueError) as refusal:
                         live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
-                            source_revision=live_loader.R5_DG18_RECEIVING95_SOURCE_REVISION)
+                            source_revision=live_loader.R5_DG18_BUDGET8_SOURCE_REVISION)
+                    self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
+            for member, predecessor_member in (
+                    (live_loader.R5_DG18_BUDGET10_BASE_SELECTION, live_loader.R5_DG18_BUDGET8_BASE_SELECTION),
+                    (live_loader.R5_DG18_BUDGET10_EXECUTION_SELECTION, live_loader.R5_DG18_BUDGET8_EXECUTION_SELECTION)):
+                def mixed(name, profile, source_revision):
+                    data, identity, ancestors = capture(name, profile, source_revision)
+                    if name == member:
+                        data = historical_v95.SOURCES[predecessor_member][0]
+                    return data, identity, ancestors
+                with self.subTest(member=member), mock.patch.object(live_loader, "_read", mixed):
+                    with self.assertRaises(ValueError) as refusal:
+                        live_loader._Engine(live_loader.R5_HOSTED_PROFILE,
+                            source_revision=live_loader.R5_DG18_STRUCTURE96_SOURCE_REVISION)
                     self.assertEqual(str(refusal.exception), "Unsupported fixed C5 execution member: " + member)
             wrapper = "scripts/build-release-asset.sh"
             self.assertEqual(selected.B.SPEC["programs"][wrapper], hashlib.sha256((ROOT / wrapper).read_bytes()).hexdigest())
@@ -3119,7 +3151,7 @@ class CompositeSourceCases(unittest.TestCase):
 
     def selected_core_continuity_profile(self, transport):
         names = (
-            RECORD_RECEIVING_PROFILE, RECORD_GRAMMAR_PROFILE, RECORD_NARROW_PROFILE, RECORD_INPUT_PROFILE, RECORD_DOMAIN_PROFILE, CHAIN_SCOPE_PROFILE, LESSON_PROOF_PROFILE, RECORD_OWNER_PROFILE, RECORD_BINDING_PROFILE, LIVE_LINE_PROFILE, ANDON_LAYOUT_PROFILE, PHASE_RECORD_PROFILE, SELECTOR_SCOPE_PROFILE, LIVE_PHASE_PROFILE, PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
+            RECORD_STRUCTURE_PROFILE, RECORD_RECEIVING_PROFILE, RECORD_GRAMMAR_PROFILE, RECORD_NARROW_PROFILE, RECORD_INPUT_PROFILE, RECORD_DOMAIN_PROFILE, CHAIN_SCOPE_PROFILE, LESSON_PROOF_PROFILE, RECORD_OWNER_PROFILE, RECORD_BINDING_PROFILE, LIVE_LINE_PROFILE, ANDON_LAYOUT_PROFILE, PHASE_RECORD_PROFILE, SELECTOR_SCOPE_PROFILE, LIVE_PHASE_PROFILE, PHYSICAL_MEMBER_PROFILE, RETAINED_IDENTITY_PROFILE, BANK_DISCOVERY_PROFILE, PHASE_CUSTODY_PROFILE, BATTERY_CORRECTIVE_PROFILE, SCALAR_PRODUCER_PROFILE, APOSTROPHE_ALIAS_PROFILE, ALIAS_BOUNDARY_PROFILE, QUOTE_WRAPPER_PROFILE, STAGE_READING_PROFILE, POSITIVE_DOMAIN_PROFILE, FIELD_OWNERSHIP_PROFILE, WRITER_EFFECTS_PROFILE, INVOCATION_ROLES_PROFILE, EXPANSION_EXTENT_PROFILE, COMMENT_BOUNDARY_PROFILE, DECLARATION_SYNTAX_PROFILE, STREAM_IDENTITY_PROFILE, CAPTURE_BANK_PROFILE, FENCE_BOUNDARY_PROFILE, HANDOFF_EXCLUSIVE_PROFILE, PHASE_OBSERVATION_PROFILE, DISCOVERY_PROFILE, EPOCH_SCOPE_PROFILE, RECORD_SELECTION_PROFILE, PHASE_MEMBERSHIP_PROFILE, PHASE_SELECTION_PROFILE, PHASE_SCOPE_PROFILE, PHASE_RECEIVING_PROFILE, PHASE_BOUNDARY_PROFILE, PHASE_DECLARATION_PROFILE, PHASE_PHYSICAL_PROFILE, PHASE_LIVE_PROFILE, PHASE_INTERVAL_PROFILE, PHASE_OUTCOME_PROFILE, PHASE_ADMISSION_PROFILE, PHASE_STATUS_PROFILE, PHASE_FIELDS_PROFILE, PHASE_EVIDENCE_PROFILE, JOIN_REUSE_PROFILE, RECOVERY_FENCE_PROFILE, HEAP_PROFILE, CLOSING_PROFILE, REVIEW_PROFILE, COUNTER_PROFILE, BRACKET_PROFILE, DISCHARGE_PROFILE, WINDOW_V2_PROFILE, LIFECYCLE_PROFILE, RECEIVING_PROFILE, SERIAL_ARCHIVE_PROFILE, SELECTED_ACTION_PROFILE, TYPED_CONTINUITY_PROFILE, ORDINARY_PROGRESS_PROFILE, FINAL_ADMISSION_PROFILE, REALHOST_0175_PROFILE,
             MANAGED_NAMED_PROFILE,
             NATIVE_COMPATIBILITY_PROFILE,
             COMPLEMENTARY_PROFILE,
@@ -3231,6 +3263,9 @@ class CompositeSourceCases(unittest.TestCase):
             imported = retained_profiles.pop(name)
             self.assertIn(imported, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
             self.assertTrue(transport._windows_core_profile_v1(imported))
+        record_structure = retained_profiles.pop(RECORD_STRUCTURE_PROFILE)
+        self.assertIn(record_structure, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
+        self.assertTrue(transport._windows_core_profile_v1(record_structure))
         record_receiving = retained_profiles.pop(RECORD_RECEIVING_PROFILE)
         self.assertIn(record_receiving, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(record_receiving))
@@ -3517,7 +3552,7 @@ class CompositeSourceCases(unittest.TestCase):
         self.assertEqual(current[1], main_current[1])
         self.assertIn(current, owner._NATIVE_CONTINUITY_SOURCE_PROFILES_V1)
         self.assertTrue(transport._windows_core_profile_v1(current))
-        current_profile = transport.SOURCE_PROFILES_V1[RECORD_RECEIVING_PROFILE]
+        current_profile = transport.SOURCE_PROFILES_V1[RECORD_STRUCTURE_PROFILE]
         observed = tuple((name, len((CORE / name).read_bytes()),
                           hashlib.sha256((CORE / name).read_bytes()).hexdigest(), mode)
                          for name, _, _, mode in current_profile)
@@ -4420,7 +4455,7 @@ else:
         stop = load("selected_record_pin_guard", CORE / "host-stop-interlock.py")
         helper = CORE / "validate-run-root.sh"
         raw = helper.read_bytes()
-        expected = "4d1e40b41ed1c2221b3440ccc2ba9817b9619ef034e70fc0677a008ff77a75c4"
+        expected = "9461e5f120eac9fa92ac02fe5b92acfffaf1d8b7a46da68784bc253385c31806"
         self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
         policy = {"bash": "INERT_NO_EXECUTION", "validator_sha256": expected,
                   "binding": {"repository_identity": str(ROOT)},
