@@ -273,18 +273,17 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
       i=index(head,mark)
       if(i>1) {
         tail=substr(head,i+length(mark));head=substr(head,1,i-1)
-        if(head~/:/ || tail~/^[ \t]*:/) s=head tail
+        if(head~/:/ || tail~/^[ \t]*:/ || label(head tail)) s=head tail
       }
     }
     return s
   }
-  # What ends an open No-lift field: a list item, a table row, a quote
-  # below an unquoted label, or a label of one to four words. An address,
-  # a drive or a time is no label.
+  # What ends an open No-lift field: a list item, a table row, or a label
+  # of one to four words. An address, a drive or a time is no label.
   function ends_reason(s, view) {
     view=plain(s)
     if(below_label && tolower(view)~/^reason[ \t]*[:=]/) return 0
-    return s~/^([-*+]|[0-9]+[.)])([ \t]|$)/ || s~/^\|/ || (s~/^>/ && !quoted) || labelled(view)
+    return s~/^([-*+]|[0-9]+[.)])([ \t]|$)/ || s~/^\|/ || labelled(view)
   }
   function labelled(s) {
     return s~/^[^ \t:|]+([ \t]+[^ \t:|]+)?([ \t]+[^ \t:|]+)?([ \t]+[^ \t:|]+)?:([ \t]|$)/
@@ -339,8 +338,13 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
     if(starts || raw=="" || (raw~/^#+([ \t]|$)/ && raw!~/^#######/))finish_reason()
     else if(in_reason && ends_reason(raw))finish_reason()
     below_label=starts
-    if(starts) {in_reason=1;quoted=raw~/^>/;literal=tolower(plain(raw))}
+    # Only a plain label, also behind a list mark, frees its field from the
+    # search for a trigger. Behind another label or from a quoted line on,
+    # the text is also read for its own trigger.
+    if(starts) {in_reason=1;traced=literal!~/^([-*+] )?no[- ]lift:/;literal=tolower(plain(raw))}
     if(in_reason) {
+      if(raw~/^>/) traced=1
+      if(traced) scan=scan " " trim(view)
       last=match(literal,/\.([ \t]|$)/)
       # Match gaps on the selected reason, after deciding literal field edges.
       piece=(last ? substr(literal,1,last) : literal)
@@ -368,7 +372,8 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
     if(line=="" || line~/^#+[ \t]*[0-9]/ || (line~/^#+([ \t]|$)/ && line!~/^#######/)) paragraph=0
     field=(paragraph && !broken) ? label(plain(raw)) : ""
     if(paragraph && (!field || !active || field in have)) crowded[records]=1
-    if(line=="") counting=0
+    if(line=="") {counting=0;block++}
+    else around[block]=around[block] " " line
     if(counting) {
       if(broken) count_names(joined substr(raw,index(raw ";",";")),1)
       else count_line(plain(raw))
@@ -398,6 +403,8 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
             remember(key,parts[i])
             previous=trim(parts[i]);finished=complete(last_key,last_value)
           } else if(key=="reason") repeated_reason[records]=1
+          else if(key=="target" && place(parts[i])!=place(record[records]))
+            other_target[records]=1
         }
       }
       outside=outside " " line
@@ -434,7 +441,9 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
       if(named>1) row=1
       if(NR==opening) {
         whole[records]=settled=enough() && have["destination"]=="plain"
-        counting=1;count_names(raw,1)
+        # No line below a finished record adds a citation to it.
+        cites[records]=!settled || ("cited as countermeasure" in have)
+        counting=1;home[records]=block;count_names(raw,1)
       }
       finished=previous!~/;$/ && complete(last_key,last_value)
     } else {
@@ -460,6 +469,15 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
     for(i=1;i<=count;i++)
       if(label(fields[i])==key) return answer(fields[i])!=answer(text)
     return 0
+  }
+  # The first target that a text names, without marks around it.
+  function place(text, fields, count, i) {
+    count=split(text,fields,/;/)
+    for(i=1;i<=count;i++) if(label(fields[i])=="target") {
+      text=fields[i];sub(/^[^:]*:/,"",text)
+      gsub(/^[*\140"\047 \t]+|[*\140"\047 \t.]+$/,"",text);return text
+    }
+    return ""
   }
   # The first word of an answer without its marks. The same word again is
   # no second answer.
@@ -536,12 +554,20 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
       reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
     if(decision!~/^(lift|no-lift)$/)
       reject("missing or ambiguous lift/no-lift decision with an empty reason or competing reasons")
+    # Behind "no-lift", up to a full stop, the 0.4.0 release refused the
+    # excuse whatever stands around it. That still holds between the blank
+    # lines above and below the record.
+    if(decision=="no-lift" && around[home[number]]~/no[- ]lift[^.]*[^a-z0-9_](easy|cheap|trivial) to redo by hand/)
+      reject("no-lift reason is insufficient — record a substantive reason")
     gsub(/\001/,"\001\003",reason);gsub(/\000/,"\001\002",reason)
     print "REASON " decision " " reason
     destination=route(value["destination"])
     if(!seen["destination"] && decision=="no-lift") destination="no lift"
     mechanical=external(destination)
-    if(mechanical && again) reject("competing Lesson-lift field: target")
+    # Only the first target is looked up. So another one competes, on the
+    # same line or on a line of its own.
+    if(mechanical && (again || other_target[number]))
+      reject("competing Lesson-lift field: target")
     if((decision=="no-lift")!=(destination=="no lift"))
       reject("inconsistent lesson decision and destination")
     if(mechanical && seen["target"] && (value["target"]~/^([\/\\]|[a-zA-Z]:)/ ||
@@ -562,6 +588,7 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
       # A target is free text here, such as the document that changed.
       if(seen["red exercise"] || tolower(value["mechanically active"])=="yes" || tolower(value["enforcement state"])=="active")
         reject("inconsistent lesson decision and destination")
+      if(cites[number] && tolower(value["cited as countermeasure"])~/^[*_\140"\047> \t]*yes/) print "CITED"
       profile(0)
       return
     }
@@ -603,13 +630,14 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
     }
   }
 ' < "$views/content")" || fail "record scan failed"
-rows="$policy"; policy=""; targets=""; duplicate=no
+rows="$policy"; policy=""; targets=""; duplicate=no; own_credit=0
 while IFS= read -r row; do
   case "$row" in
     "REASON "*) reason=${row#REASON }
       lesson_text "${reason#* }" "${reason%% *}" ||
         fail "missing or ambiguous lift/no-lift decision with an empty reason or competing reasons" ;;
     DUPLICATE) duplicate=yes ;;
+    CITED) own_credit=$((own_credit + 1)) ;;
     "TARGET "*) targets+="${row#TARGET }"$'\n' ;;
     ?*) policy="$row" ;;
   esac
@@ -657,6 +685,38 @@ fi
 if [[ -f "$views/reasons" ]]; then
   while IFS= read -r line; do lesson_text "$line" line; done < "$views/reasons"
 fi
+
+# Last, the words of the whole text outside code blocks. What the claim
+# test of the 0.4.0 release refused there is refused here too, except
+# beside an active record that is proven above. Marks and line ends
+# between the words make no difference. This test only adds refusals.
+says() {
+  LC_ALL=C grep -qiE "$1" <<<"$whole" || { [ "$?" -eq 1 ] || fail "record scan failed"; return 1; }
+}
+unproven() {
+  [[ $portable == no ]] || { echo EXTERNAL; exit 3; }
+  fail "$1"
+}
+last_test() {
+  local whole cited colon credits=0 mark='[*_`"'\''>[:blank:]]'
+  colon="$mark*:$mark*"
+  cited="cited$mark+as$mark+countermeasure${colon}yes"
+  # A long s and a dotless i count as s and i here too, in every locale.
+  whole="$(tr -d '\000' < "$views/flat" | LC_ALL=C sed $'s/\305\277/s/g;s/\304\261/i/g')" || fail "record scan failed"
+  says "destination$colon(checker|deterministic(-|$mark)+test)" || return 0
+  if says "$cited"; then
+    if says "enforcement$mark+state${colon}ADOPTED_UNENFORCED|mechanically$mark+active${colon}no"; then
+      unproven "ADOPTED_UNENFORCED remediation cited as a countermeasure"
+    fi
+    credits="$(LC_ALL=C grep -oiE "$cited" <<<"$whole" | wc -l)" || fail "record scan failed"
+  fi
+  # An active record that is proven above may be credited. A record with
+  # another destination may cite itself, but no checker in the text.
+  [[ -z ${targets//$'\n'/} ]] || return 0
+  if (( credits > own_credit )) || says "active${colon}yes"; then
+    unproven "a checker or test is claimed without a readable record. Write one line: - Lesson-lift: lesson observed = <lesson>; decision: lift; reason = <reason>; destination: checker; target: <file>; authority: <owner>; encoding written: yes; mechanically active: yes; installed current: n/a; enforcement state: ACTIVE; red exercise: <command> exit=1"
+  fi
+}
 
 # All existing refusal reasons take precedence. Portable callers may
 # decline an external dependency without reading it.
@@ -830,4 +890,5 @@ if [ "$quirk_threshold" -eq 2 ]; then
 fi
 
 require_unique_fields
+last_test
 printf 'check-lesson-lift: ok\n'

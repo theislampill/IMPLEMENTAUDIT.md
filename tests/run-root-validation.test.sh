@@ -65,10 +65,11 @@ for language, closed in (("example", True), ("bash", True), ("example", False)):
     record.write_bytes((claim + "~~~~" + language + "\nkill-command: pkill -f example\n"
                         + ("~~~~\n" if closed else "")).encode())
     expect("check-closure-surface", [record], None if closed and language == "example" else "kill authority uses executable name")
-for suffix, valid in (("reason = honest;\nDiscussion: no lift is easy to redo by hand", True),
-                      ("unrelated; reason = unrelated;", False)):
+for suffix, cause in (("reason = honest;\n\nDiscussion: no lift is easy to redo by hand", None),
+                      ("reason = honest;\nDiscussion: no lift is easy to redo by hand", "no-lift reason is insufficient"),
+                      ("unrelated; reason = unrelated;", "no-lift decision with an empty reason")):
     record.write_bytes(("Lesson-lift: decision: no-lift;\n" + suffix + "\n").encode())
-    expect("check-lesson-lift", [record], None if valid else "no-lift decision with an empty reason")
+    expect("check-lesson-lift", [record], cause)
 
 # Bind the exact capture on disk, also in a Git Bash drive spelling.
 def bash_path(path):

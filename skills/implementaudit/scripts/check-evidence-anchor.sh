@@ -779,10 +779,9 @@ for raw in manifest_text.splitlines():
     # A list of nothing but "# text" lines still names no surface.
     if not pattern:
         continue
-    # A bare #docs is a path. A hash followed by prose is ambiguous
-    # even when a slash occurs before the first space. Check the
-    # complete spelling at both endpoints before relying on it alone.
-    named = named or not re.match(r"#+(?:$|\S*\s)", pattern)
+    # "#docs" can be a path and "#TODO" a comment. A list of such lines
+    # alone names a surface only if one of the two commits has it.
+    named = named or not pattern.startswith("#")
     pure = pathlib.PurePosixPath(pattern.replace("\\", "/"))
     if (pure.is_absolute() or ".." in pure.parts or pattern.startswith("/")
             or re.match(r"^[A-Za-z]:", pattern)):

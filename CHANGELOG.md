@@ -25,6 +25,15 @@ schema evidence proved four-component plugin manifest versions are accepted.
 - On Windows, read required output lines with either path separator.
   Accept the uniform permissions created by the previous standalone
   installer while retaining the inventory, content and mode checks.
+- Refuse a text that names a checker or a test as the destination and
+  credits it without a proven record, wherever the words stand.
+- Refuse another target on a line below the record of a checker or a
+  test. Only the first one was looked up.
+- Refuse `cheap to redo by hand` behind `no-lift`, up to the next full
+  stop, in the whole paragraph of a no-lift record, as in 0.4.0. Read
+  `reason =` in bold type, italics or backticks as that field.
+- Require an existing path in a surface list whose lines all begin with
+  `#`. A line such as `#TODO` alone cannot keep an old verdict.
 
 - Read complete report rows, packet fields and invocation parameters in
   code blocks outside labelled examples. Check the final anchor against

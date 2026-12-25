@@ -277,8 +277,9 @@ mkdir "$tmp/rename-repo"
   check_scoped_reuse retain hash-disjoint '#docs'
   check_scoped_reuse retain hash-with-space '#manual notes'
   check_scoped_reuse retain hash-nested-file '#docs/start here.md'
+  check_scoped_reuse retain hash-beside-comment $'#TODO\n#docs'
   # A commented reminder alone cannot authorize reuse of an old verdict.
-  for comment in '# TODO: list the paths of this verdict' '#TODO: list the paths of this verdict' '#TODO list the paths of this verdict' '#TODO/FIXME: list the paths of this verdict'; do
+  for comment in '# TODO: list the paths of this verdict' '#TODO: list the paths of this verdict' '#TODO list the paths of this verdict' '#TODO/FIXME: list the paths of this verdict' '#TODO' '#TODO/FIXME' $'#none\n#TODO'; do
     printf '%s\n' "$comment" > surfaces.txt
     surfaces_sha=$(sha256sum surfaces.txt | awk '{print $1}')
     printf 'Anchor: %s\nBound-Surfaces-SHA256: %s\n' "$anchor" "$surfaces_sha" > verdict.md

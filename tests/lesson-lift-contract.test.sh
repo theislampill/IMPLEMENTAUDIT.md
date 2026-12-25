@@ -553,6 +553,16 @@ for route in checker 'deterministic test'; do
   single="${ready/destination: checker/destination: $route}"
   adv_pass "one target for a $route" "$single"
   lesson_refusal 'competing Lesson-lift field: target' "${single/; authority:/; target: tests\/lesson-lift-contract.test.sh; authority:}"
+  # Another target on a line of its own competes too, since only the
+  # first one is looked up. The same one again is text.
+  for rows in "$single" "${single//; /$'\n'}"; do
+    for mark in '' '- ' '> '; do
+      lesson_refusal 'competing Lesson-lift field: target' "$rows
+${mark}target: tests/not-present.sh"
+    done
+    adv_pass "same target again for a $route" "$rows
+target: tests/andon-class-contract.test.sh"
+  done
 done
 
 for text in '- Reason: the new check has destination: checker and is not wired yet' \
@@ -618,7 +628,7 @@ check_part 'Lesson-lift: lesson observed = the setup differs per machine; decisi
 check_part 'Lesson-lift: lesson observed = the setup differs per machine; decision: lift; reason = the guide did not name the new check (destination: checker, mechanically active: yes); destination: project docs; target: docs/setup.md' 'a checker or test is claimed without a readable record'
 check_part 'Lesson-lift: lesson observed = the setup differs per machine; decision: lift; reason = the guide did not name the version; destination: project docs; target: docs/setup.md; see the new check (destination: checker, mechanically active: yes)' 'a checker or test is claimed without a readable record'
 check_part 'Lesson-lift: lesson observed = the setup differs per machine; decision: lift; reason = the guide did not name the old check (destination: checker, cited as countermeasure: yes); destination: checker; authority: repo; encoding written: yes; mechanically active: no; enforcement state: ADOPTED_UNENFORCED; cited as countermeasure: no' 'ADOPTED_UNENFORCED requires explicit uncited disposition'
-adv_pass 'citation alone in a documentation field' "$documents (destination: checker, cited as countermeasure: yes)"
+lesson_refusal 'a checker or test is claimed without a readable record' "$documents (destination: checker, cited as countermeasure: yes)"
 adv_pass 'active checker already has proof' "${ready/avoid recurrence/avoid recurrence (destination: checker, mechanically active: yes)}"
 lesson_refusal 'a checker or test is claimed without a readable record' "$local_lesson; see (destination: deterministic test, active: yes)"
 adv_pass 'test mentioned without credit' "$local_lesson; see (destination: deterministic test)"
@@ -653,10 +663,113 @@ local_claim="$short; target: tests/dates.sh (destination: checker, enforcement s
 lesson_refusal 'a checker or test is claimed without a readable record' "$local_claim"
 adv_pass 'inline checker explicitly uncited' "${local_claim%yes)}no)"
 
+# The last step reads the words of the whole text outside code blocks,
+# as the 0.4.0 release did. It does not ask where the words stand. Only
+# an active checker with its proof can be credited. A record with
+# another destination can cite only itself.
+unproven='a checker or test is claimed without a readable record'
+unenforced='ADOPTED_UNENFORCED remediation cited as a countermeasure'
+whole_text() {  # label, message, text that refuses, twin without the claim
+  local rc=0
+  lesson_refusal "$2" "$3"
+  bash "$scorer" "$tmp/lesson-case.md" --repo-root "$repo_root" --portable >/dev/null 2>&1 || rc=$?
+  [[ $rc == 3 ]] || fail "$1, portable: $rc"
+  adv_pass "$1, control" "$4"
+}
+twice="$wrapped_docs
+target: docs/upgrade.md; authority: repo
+authority: repo for tests/dates.sh"
+whole_text 'claim behind a repeated label' "$unenforced" "$twice (destination: checker)" "$twice"
+for name in '`checker`' '**checker**' deterministic-test; do
+  example="$short; target: docs/setup.md; target: tests/dates.sh (destination: $name); encoding written: yes; mechanically active: no; enforcement state: ADOPTED_UNENFORCED; cited as countermeasure:"
+  whole_text "destination: $name" "$unenforced" "$example yes" "$example no"
+done
+example='Lesson-lift: lesson observed = new contributors left the field empty; decision: lift; reason = the guide did not say when to write destination: checker; destination: project docs; target: docs/setup.md; mechanically active: no; cited as countermeasure:'
+whole_text 'name in a reason' "$unproven" "$example yes" "$example no"
+example='Lesson-lift: lesson observed = the new check has destination: checker; decision: lift; reason = it has been running since Monday; destination: project docs; target: docs/setup.md'
+whole_text 'name and credit in two fields' "$unproven" "${example/running/mechanically active: yes}" "$example"
+whole_text 'credit in bold type' "$unproven" "$short; target: docs/setup.md (**destination:** checker, **active:** yes)" "$short; target: docs/setup.md (**destination:** checker)"
+whole_text 'credit in the next paragraph' "$unproven" "$prefix no
+
+mechanically active: yes" "$prefix no
+
+The wiring is planned."
+example='> The new check has destination:
+> checker and is mechanically active: yes.'
+whole_text 'claim across a quoted line end' "$unproven" "$example
+
+$two_docs" "${example/mechanically active: yes/not wired yet}
+
+$two_docs"
+# A dotless i and a long s count as i and s, whatever the locale is.
+example="$two_docs
+
+The new check has destination: checker and is act"$'\304\261ve'
+for locale in C C.UTF-8; do
+  LC_ALL=$locale whole_text "two letters outside ASCII, $locale" "$unproven" "$example"$': ye\305\277.' "$example."
+done
+example="$two_docs
+
+The old page was interactive: yes, and a later lift may use destination: checker."
+whole_text 'word that ends in active' "$unproven" "$example" "${example/interactive: yes/interactive}"
+example="$two_docs; cited as countermeasure: yes
+
+A later lift may use destination: checker."
+whole_text 'second citation beside a cited document' "$unproven" "$example
+
+The link check is cited as countermeasure: yes." "$example"
+# A line below a finished record gives it no citation of its own.
+example="${two_docs%; target*}; authority: repo
+and the guide is now read by a check"
+whole_text 'citation on a line below a finished record' "$unproven" "$example; cited as countermeasure: yes
+
+A later lift may use destination: checker." "$example
+
+A later lift may use destination: checker."
+example="${ready%.}; cited as countermeasure: yes"
+lesson_refusal "$unenforced" "${example/avoid recurrence/the check moved from enforcement state: ADOPTED_UNENFORCED to ACTIVE}"
+adv_pass 'history of a proven checker in other words' "${example/avoid recurrence/the check was not enforced until this week}"
+
 # A label ends the preceding reason. A reason line immediately under its
 # own label is still part of it, including when the label is decorated.
 adv_pass "separate discussion" $'- **No-lift:** one-off typo\nDiscussion: easy to redo by hand'
 lesson_refusal 'no-lift reason is insufficient' $'- **No-lift:** one-off typo\nreason: easy to redo by hand'
+lesson_refusal 'no-lift reason is insufficient' $'No-lift:\n> easy to redo by hand'
+adv_pass 'quoted no-lift reason' $'No-lift:\n> one-off typo'
+# Only a plain label, also behind a list mark, keeps its text out of the
+# search for a trigger. Behind other forms 0.4.0 reads it too.
+untraced='qualifying lesson closed without a Lesson-lift routing record'
+for label in '> No-lift:' '**No-lift:**' '`No-lift:`' '1. No-lift:' '- [x] No-lift:'; do
+  for text in '; no recurrence expected' $'\nThe same recurrence was seen before' $'\n> It broke a governing rule'; do
+    lesson_refusal "$untraced" "$label typo$text"
+  done
+  adv_pass "no trigger behind $label" "$label typo"$'\n> It was a slip in one word'
+done
+adv_pass 'trigger word behind a plain label' $'- No-lift: typo;\nno recurrence expected'
+# In the paragraph of a no-lift record the excuse refuses wherever it
+# stands behind "no-lift", in any form of the line, as in 0.4.0.
+typo='Lesson-lift: lesson observed = the guide had a typo; decision: no-lift; reason = a one-off typo; destination: no lift'
+for excuse in '; cheap to redo by hand' '; authority: cheap to redo by hand' \
+  $'\n**reason** = cheap to redo by hand' $'\n| reason | easy to redo by hand |' $'\nIt is trivial\nto redo by hand.'; do
+  lesson_refusal 'no-lift reason is insufficient' "$typo$excuse"
+  adv_pass 'the same place without the excuse' "$typo${excuse/to redo by hand/to find}"
+done
+# Marks around the label of a field count with "=" as with a colon.
+rows="${typo//; /$'\n'}"
+for name in '**reason** =' '*reason* =' '`reason` =' '- **reason =**'; do
+  lesson_refusal 'missing or ambiguous lift/no-lift decision' "$rows
+$name another one"
+  adv_pass "the only reason as $name" "${rows/reason =/$name}"
+done
+# The lines directly above the record belong to its paragraph too.
+for above in 'We chose no-lift, as the slip is cheap to redo by hand' '# Lesson: no lift, trivial to redo by hand'; do
+  for record in "$typo" "$rows"; do
+    lesson_refusal 'no-lift reason is insufficient' "$above
+$record"
+    adv_pass 'the same line above without the excuse' "${above/to redo by hand/to find}
+$record"
+  done
+done
 decorated="$(printf '%s\n' "$live" | sed 's/^Lesson-lift: /- **Lesson-lift:** /;s/lesson observed = /lesson observed: /;s/reason = /reason: /')"
 adv_pass 'decorated checker with a target' "$decorated"
 lesson_refusal 'names no target' "$(printf '%s\n' "$decorated" | sed 's/target: tests\/andon-class-contract.test.sh; //')"

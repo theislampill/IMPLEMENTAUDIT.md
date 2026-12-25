@@ -8,8 +8,9 @@ establish current runtime state, grant authority, or certify a native episode.
 Count deciding names from each lesson label to the next blank line,
 even across headings. This check can only add a refusal. Earlier errors
 keep their diagnostics. Two document targets can coexist, including
-on one line. A checker or deterministic test still refuses competing
-inline targets. Neither the second target nor a sentence can
+on one line. A checker or deterministic test refuses a second target on
+the same line and another target on a line of its own. The same target
+on a line of its own is text. Neither a second target nor a sentence can
 legitimize a contrary decision or affirmative credit for an unenforced
 checker. See `tests/lesson-lift-contract.test.sh`.
 
@@ -3283,6 +3284,16 @@ finished one-line record without a checker or test, count only
 destination. Insert a blank line before unrelated text.
 See `tests/lesson-lift-contract.test.sh` for direct and portable cases.
 
+As its last step the lesson checker searches the words of the whole text
+outside code blocks. A text with `destination: checker` or `destination:
+deterministic test` refuses if it also has `cited as countermeasure: yes`
+together with `enforcement state: ADOPTED_UNENFORCED` or `mechanically
+active: no`. Unless one of its records is an active checker or test with
+its proof, it also refuses with `active: yes` or with `cited as
+countermeasure: yes`. Only a record with another destination may cite
+itself. Letter case, line ends and marks such as bold type make no
+difference. The search does not judge what the words are about.
+
 Packet hashes bind the original bytes. In a receiver table an escaped
 bar stays inside its cell. In a plain or bullet field a pipeline is
 value text. Compare its bars to the escaped bars of the corresponding
@@ -3292,11 +3303,11 @@ including those in a non-example block. A third column or a duplicate
 receiver key refuses. See the handoff and turn-disposition controls.
 
 A bound-surface manifest has one path or pattern per nonempty line.
-A leading `#` can belong to a name such as `#docs`. A list made up
-only of hash headings or comments with no path cannot authorize reuse.
-A slash in a reminder cannot establish scope. Verify an ambiguous
-hash-prefixed name against the two trees, bind the manifest digest
-and refresh the evidence on any intersection with the named folder. See `tests/evidence-anchoring.test.sh`.
+A leading `#` can belong to a name such as `#docs`. A list whose lines
+all begin with `#` must name a file or folder of the anchor or of the
+current commit. Otherwise it cannot authorize reuse. Bind the manifest
+digest and refresh the evidence on any intersection with the named
+folder. See `tests/evidence-anchoring.test.sh`.
 
 On POSIX the 0.4.0 installers left uniform regular-file permissions
 derived from 0666 and the creation mask. The standalone readers verify
@@ -3397,6 +3408,26 @@ original evidence. Check the following points before relying on a result.
   and active enforcement fields for checkers and tests. Use the exact red
   exercise form. Repeating “recurrence” in the long recurrence field can
   be ambiguous.
+  On one line, start each field with its plain name. A number such as `(1)`
+  or bold type before a name there can refuse a right record.
+  A text with `destination: checker` or `destination: deterministic test`
+  refuses if it also says `active: yes` or credits a countermeasure
+  without a proven record. Beside a proven record too it refuses if it
+  says both `cited as countermeasure: yes` and `enforcement state:
+  ADOPTED_UNENFORCED` or `mechanically active: no`. These words count
+  wherever they stand, also in a reason or in a sentence about another
+  thing. Use other words there, such as "the link check is not wired yet".
+  Name one target for a checker or a test, since only the first one is
+  looked up. Another one on a line below the record refuses.
+  In the paragraph of a no-lift record, `easy`, `cheap` or `trivial to
+  redo by hand` refuses wherever it stands behind `no-lift` or `no lift`
+  with no full stop between them. The lines directly above the record
+  belong to that paragraph too.
+  A list item, a table row or a line with another label ends the reason
+  behind `No-lift:`. Only this plain label, also behind a list mark,
+  keeps its text out of the search for a trigger such as `recurrence`. A
+  label in bold type, in backticks, behind a number, a box or `>` does
+  not.
 - Use lowercase launch keys at the left margin. Keep one exact verification
   window without comments, additional lines, stray window keys or a trailing
   comma. Applying a recorded mutation requires that window. A closed window
@@ -3449,6 +3480,8 @@ original evidence. Check the following points before relying on a result.
   `src/**/*.py` can omit direct children of `src`. Verification windows
   require a trailing slash for folders and treat brackets as pattern syntax.
   Re-anchor each claim with its own file and unique fields.
+  If every line of a list of surfaces begins with `#`, one of them must
+  name a file or folder of the anchor or of the current commit.
 - Some control-only values can pass in hosted release fields, successor
   paths, backtick-wrapped capture names and excluded outcomes. Check these
   values independently. An invocation check compares parameter lines only.
