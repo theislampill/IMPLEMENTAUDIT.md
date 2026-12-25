@@ -9,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/implementaudit/scripts"
 TARGETS = {
-    SKILL / "validate-run-root.sh": ("declarations", "report_records", "andon", "tables", "actions", "phase_fields", "command_rows", "claims"),
+    SKILL / "validate-run-root.sh": ("declarations", "report_records", "andon", "tables", "roadmap", "actions", "phase_fields", "command_rows", "claims"),
     SKILL / "claim-run-rotation.py": ("declarations", "tables", "actions"),
-    SKILL / "validate-phase.sh": ("declarations", "tables", "phase_fields", "command_rows"),
+    SKILL / "validate-phase.sh": ("declarations", "tables", "roadmap", "phase_fields", "command_rows"),
     SKILL / "check-closure-surface.sh": ("declarations", "report_records"),
     SKILL / "check-authorization-binding.sh": ("declarations", "phase_fields"),
     ROOT / "scripts/check-cold-review-contract.sh": ("declarations", "andon"),
@@ -169,6 +169,19 @@ def phase_member(relative):
         if match:
             return phase_selector(match[1])
     return None
+"""
+
+roadmap = r"""
+def roadmap_lines(lines):
+    # A blank can precede another numbered row or a new table.
+    gap=False
+    for line in lines:
+        if not line.strip():
+            gap=True
+            continue
+        if gap and not re.match(r"^[ \t]*\|[ \t\x60]*[0-9]",line):yield ""
+        gap=False
+        yield line
 """
 
 actions = r"""

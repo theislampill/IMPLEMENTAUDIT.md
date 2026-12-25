@@ -137,6 +137,18 @@ def phase_member(relative):
     return None
 
 
+def roadmap_lines(lines):
+    # A blank can precede another numbered row or a new table.
+    gap=False
+    for line in lines:
+        if not line.strip():
+            gap=True
+            continue
+        if gap and not re.match(r"^[ \t]*\|[ \t\x60]*[0-9]",line):yield ""
+        gap=False
+        yield line
+
+
 def live_fields(lines):
     result = {}
     for line in lines:
@@ -1489,7 +1501,7 @@ lines=list(live_lines(roadmap.read_text(encoding="utf-8-sig"))) if roadmap.is_fi
 # Retain the isolated headerless number/objective pair.
 lines=[line.strip(" \t") for line in lines]
 active=len(lines)==1 and bool(re.fullmatch(r"\|[ \t]*\d+[ \t]*\|(?:[^|\\]|\\.)+\|",lines[0]))
-for line in lines:
+for line in roadmap_lines(lines):
  cells=record_cells(line)
  if not line.startswith("|"):active=False
  elif not active:active=phase_header(cells)

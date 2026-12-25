@@ -146,6 +146,30 @@ def main():
                             'pass': bool(passed), 'output': output})
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
+        def split_roadmap(root, record, shape):
+            road = root/'ROADMAP.md'
+            status = 'done' if record.name == 'closure.md' else 'pending'
+            first = '| 1 | Fix greeting casing | none | ' + status + ' |'
+            row = '| 2 | Check greeting | none | ' + ('pending' if shape == 'unfinished' else 'done') + ' |'
+            if shape == 'duplicate':
+                row = first
+            elif shape == 'unrelated':
+                row = '| Issue | Reason |\n|---|---|\n| 7 | Review later |'
+            elif shape != 'missing':
+                source = (root/'phases/phase-1.md').read_text().replace('# Phase 1', '# Phase 2')
+                if shape == 'unfinished':
+                    source = source.replace('Status: done', 'Status: pending')
+                (root/'phases/phase-2.md').write_text(source)
+            assert first in road.read_text()
+            replace(road, first, first + '\n \t\n\n' + row)
+        for route in ('NONTERMINAL_YIELD', 'TERMINAL_CLOSURE'):
+            for shape, diagnostic in (
+                    ('missing', 'ROADMAP names phase 2 but phases/phase-2.md is missing'),
+                    ('duplicate', 'duplicate declared phase 1'),
+                    ('unfinished', 'nonterminal declared phase' if route == 'TERMINAL_CLOSURE' else ''),
+                    ('complete', ''), ('unrelated', '')):
+                case('road-gap-' + route + '-' + shape, route, not diagnostic,
+                     lambda r,p: split_roadmap(r,p,shape), contains=diagnostic, expected_exit=int(bool(diagnostic)))
         claim = 'claim: C1 | surface: source | status: verified | evidence-surface: source'
         # Complete rows inside a real code block still reach their owners.
         def block(line):

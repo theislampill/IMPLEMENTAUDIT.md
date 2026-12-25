@@ -353,7 +353,7 @@ def contained(path: Path, root: Path) -> bool:
 
 
 @contextlib.contextmanager
-def _directory_handle(path: Path, root: Path, *, create: bool = False):
+def _directory_handle(path: Path, root: Path, *, create: bool = False, on_missing_leaf=None):
     """Hold every ancestor; all child accesses remain relative to these handles.
 
     A pathname lstat is not custody across an open. Unsupported native hosts
@@ -394,8 +394,15 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
 
     def verify():
         for parent, name, descriptor, expected in links:
-            if (identity(os.fstat(descriptor)) != expected
-                    or identity(os.stat(name, dir_fd=parent, follow_symlinks=False)) != expected):
+            held = os.fstat(descriptor)
+            try:
+                current = os.stat(name, dir_fd=parent, follow_symlinks=False)
+            except FileNotFoundError:
+                # Only the unlinked final directory, never a renamed ancestor.
+                if on_missing_leaf and descriptor == descriptors[-1] and not os.fstat(descriptor).st_nlink:
+                    on_missing_leaf()
+                raise
+            if identity(held) != expected or identity(current) != expected:
                 raise RotationError('directory ancestry changed during protected access')
 
     try:
@@ -408,6 +415,8 @@ def _directory_handle(path: Path, root: Path, *, create: bool = False):
             try:
                 child = os.open(part, flags, dir_fd=descriptor)
             except FileNotFoundError:
+                if on_missing_leaf and cursor == path:
+                    on_missing_leaf()
                 if not create or not contained(cursor, root) or cursor == root:
                     raise
                 verify()
@@ -1379,10 +1388,21 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
             raise OSError('Git refused the authority-ref readback')
         return output
 
+    class RefDirectoryChanged(RotationError):
+        pass
+
+    # Git creates and prunes empty directories when verifying absent refs.
+    # A discarded observation can only veto a later one, never supply values.
+    seen = {}
+    def bind(key, identity):
+        if seen.setdefault(key, identity) != identity:
+            raise OSError('ref or routing input changed across observations')
+
     def observe(names):
         routing_args = ('rev-parse', '--path-format=absolute', '--git-common-dir',
                         '--git-dir', '--show-object-format', '--show-toplevel')
         routing = required(*routing_args)
+        bind('routing', routing)
         rows = routing.decode('utf-8', 'strict').splitlines()
         if (len(rows) != 4 or rows[2] != 'sha1' or Path(rows[3]) != repo
                 or not Path(rows[0]).is_absolute() or not Path(rows[1]).is_absolute()):
@@ -1407,27 +1427,43 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
                         if parent == parent.parent:
                             raise OSError('ref ancestor is unavailable')
                         parent = parent.parent
+                namespace = common / 'refs/implementaudit'
+                def changed():
+                    bind(path, None)
+                    raise RefDirectoryChanged('absent ref directory changed during observation')
+
                 if parent not in parents:
-                    parents[parent] = held.enter_context(_directory_handle(parent, parent))
+                    if parent == path.parent and parent.parent == namespace:
+                        pin = _directory_handle(parent, parent, on_missing_leaf=changed)
+                    else:
+                        pin = _directory_handle(parent, parent)
+                    parents[parent] = held.enter_context(pin)
                 parent_fd, verify = parents[parent]
                 parts = path.relative_to(parent).parts
                 name = parts[0]
 
+                def appeared(info):
+                    if parent == namespace and len(parts) == 2 and stat.S_ISDIR(info.st_mode) and not is_reparse(info):
+                        changed()
+
                 def absent():
                     verify()
                     try:
-                        os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+                        now = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
                     except FileNotFoundError:
                         return
+                    appeared(now)
                     raise OSError('absent ref or routing input appeared during readback')
 
                 try:
                     before = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
                 except FileNotFoundError:
+                    bind(path, None)
                     absent()
                     checks.append(absent)
                     return None
                 if len(parts) != 1:
+                    appeared(before)
                     raise OSError('ref ancestor changed while acquiring custody')
                 if directory and stat.S_ISDIR(before.st_mode):
                     if path not in parents:
@@ -1445,6 +1481,7 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
                             info.st_ctime_ns, info.st_mode, info.st_nlink)
 
                 expected = identity(before)
+                bind(path, expected)
                 descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW
                                      | getattr(os, 'O_NONBLOCK', 0)
                                      | getattr(os, 'O_CLOEXEC', 0), dir_fd=parent_fd)
@@ -1523,7 +1560,7 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
                 check()
             return result
 
-    try:
+    def population():
         result, group, characters = {}, [], 0
         for ref in refs:
             if group and (len(group) == 64 or characters + len(ref) + 1 > 12000):
@@ -1534,6 +1571,14 @@ def read_posix_ref_population(repo: Path, refs) -> dict:
         if group:
             result.update(observe(group))
         return result
+
+    try:
+        for attempt in range(3):
+            try:
+                return population()
+            except RefDirectoryChanged:
+                if attempt == 2:
+                    raise
     except (RotationError, UnicodeError) as exc:
         raise OSError(str(exc)) from exc
 

@@ -10,7 +10,9 @@ even across headings. This check can only add a refusal. Earlier errors
 keep their diagnostics. Two document targets can coexist, including
 on one line. A checker or deterministic test refuses a second target on
 the same line and another target on a line of its own. The same target
-on a line of its own is text. Neither a second target nor a sentence can
+on a line of its own is text. Compare that repeat to the lookup path
+literally or inside paired formatting. A trailing period or unmatched
+quote stays part of the path. Neither a second target nor a sentence can
 legitimize a contrary decision or affirmative credit for an unenforced
 checker. See `tests/lesson-lift-contract.test.sh`.
 
@@ -1021,6 +1023,12 @@ limit. It cannot determine why an author edited packaged text.
   reference fence. Archive anchors bracket the fresh member bytes consumed by
   reconstruction. A POSIX loose-ref census can share directory pins within one
   side of a Git observation, never loose file values or handles across sides.
+  Git can create or prune a loose ref directory while verifying an absent
+  name. Only that immediate directory transition can restart a POSIX
+  population read, at most twice. A retry discards every group and handle.
+  Prior file identities veto drift but never supply an answer. A changed
+  ref, alias, failed Git witness or continuing instability refuses. No
+  transaction is repeated. See PosixRefGroup in ref_group_test.py.
   The JOIN checks the retained anchor population and opens each distinct object.
   For a first migration, the marker must name the exact joined receipt and
   epoch. Its pointer and invalidation are already checked in this JOIN.
@@ -4062,6 +4070,10 @@ Both supported ROADMAP layouts identify the phase by their first cell.
 authority to redirect phase selection. The mutation reader also retains
 the isolated headerless number/objective form. See the generated
 `phase_number` helper and phase, root, continuity and disposition tests.
+A blank line before the next numbered row keeps the phase header for
+root, closure and mutation checks. A new table starts its own scope.
+See the road-gap cases in tests/turn-disposition-cases.py and the
+duplicate grant control in tests/phase-validation.test.sh.
 The full root reader requires every numeric ROADMAP phase to resolve and
 to be observed in the phase walk. A missing bank cannot dispense with a
 declared phase. Only a selected open, unnumbered current phase with the
