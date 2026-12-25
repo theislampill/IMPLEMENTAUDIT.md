@@ -403,7 +403,7 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
             remember(key,parts[i])
             previous=trim(parts[i]);finished=complete(last_key,last_value)
           } else if(key=="reason") repeated_reason[records]=1
-          else if(key=="target" && place(parts[i])!=place(record[records]))
+          else if(key=="target" && !same_target(place(parts[i]),place(record[records])))
             other_target[records]=1
         }
       }
@@ -470,14 +470,23 @@ policy="$(NO_LIFT="$views/reasons" LC_ALL=C awk -v horizontal="$horizontal" -v p
       if(label(fields[i])==key) return answer(fields[i])!=answer(text)
     return 0
   }
-  # The first target that a text names, without marks around it.
+  # Preserve the first target exactly as judge passes it to file lookup.
   function place(text, fields, count, i) {
     count=split(text,fields,/;/)
     for(i=1;i<=count;i++) if(label(fields[i])=="target") {
       text=fields[i];sub(/^[^:]*:/,"",text)
-      gsub(/^[*\140"\047 \t]+|[*\140"\047 \t.]+$/,"",text);return text
+      return trim(text)
     }
     return ""
+  }
+  # A repeated label may quote the selected path. No unmatched punctuation
+  # or trailing period is formatting, and the selected filename stays literal.
+  function same_target(copy, path, mark, n) {
+    if(copy==path) return 1
+    n=(length(copy)-length(path))/2
+    if(n<1 || n!=int(n)) return 0
+    mark=substr(copy,1,n)
+    return mark~/^([*\140"\047]|\*\*)$/ && copy==(mark path mark)
   }
   # The first word of an answer without its marks. The same word again is
   # no second answer.

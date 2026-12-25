@@ -562,6 +562,14 @@ ${mark}target: tests/not-present.sh"
     done
     adv_pass "same target again for a $route" "$rows
 target: tests/andon-class-contract.test.sh"
+    for suffix in "'" "."; do
+      lesson_refusal 'competing Lesson-lift field: target' "$rows
+target: tests/andon-class-contract.test.sh$suffix"
+    done
+    for quote in "'" '"' '*' '**' '`'; do
+      adv_pass "paired target for a $route" "$rows
+target: ${quote}tests/andon-class-contract.test.sh$quote"
+    done
   done
 done
 

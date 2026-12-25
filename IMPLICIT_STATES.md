@@ -10,7 +10,9 @@ even across headings. This check can only add a refusal. Earlier errors
 keep their diagnostics. Two document targets can coexist, including
 on one line. A checker or deterministic test refuses a second target on
 the same line and another target on a line of its own. The same target
-on a line of its own is text. Neither a second target nor a sentence can
+on a line of its own is text. Compare that repeat to the lookup path
+literally or inside paired formatting. A trailing period or unmatched
+quote stays part of the path. Neither a second target nor a sentence can
 legitimize a contrary decision or affirmative credit for an unenforced
 checker. See `tests/lesson-lift-contract.test.sh`.
 
