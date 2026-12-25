@@ -1718,8 +1718,8 @@ if __name__ == "__main__":
                        for case in group)
         if not names:
             raise SystemExit("claim_transaction_test: no tests enumerated")
-        failed = [name for name in names if subprocess.run(
-            [sys.executable, "-B", str(Path(__file__).resolve()), name]).returncode != 0]
+        import fresh_process_tests
+        failed = fresh_process_tests.failures(Path(__file__).resolve(), names)
         print(f"claim_transaction_test: fresh-process invocations with exit 0: {len(names) - len(failed)}/{len(names)} (includes skips; see individual results)")
         if failed:
             raise SystemExit("claim_transaction_test: failed: " + ", ".join(failed))

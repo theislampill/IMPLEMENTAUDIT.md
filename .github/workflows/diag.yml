@@ -1,7 +1,7 @@
 name: diag-join
 on:
   push:
-    branches: [diag/join-20261225]
+    branches: [diag/fresh-20261225]
 jobs:
   time:
     name: swap-${{ matrix.n }}
@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [0]
+        n: [typed_publication_test, claim_transaction_test, c02_publication_test]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -81,5 +81,14 @@ jobs:
           chmod 0444 "$encoding"
           /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
 
-      - name: Controls
-        run: bash tests/validation-registry.test.sh
+      - name: Repeat
+        env:
+          R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
+          PYTHONDONTWRITEBYTECODE: 1
+        run: |
+          set +e; nproc
+          for i in 1 2 3 4 5; do t=$SECONDS
+            python -B fixtures/canonical-state-rotation/${{ matrix.n }}.py --each-test-in-fresh-process > "$RUNNER_TEMP/o.txt" 2>&1; c=$?
+            echo "DIAG exit $c $((SECONDS-t))s $(grep -aE 'fresh-process invocations|: failed:' "$RUNNER_TEMP/o.txt" | tr '\n' ' ')"
+            [ $c = 0 ] || grep -aE '^(ERROR|FAIL|[A-Za-z_0-9.]*(Error|Refusal)): ' "$RUNNER_TEMP/o.txt" | cut -c1-300
+          done; git status --short | head
