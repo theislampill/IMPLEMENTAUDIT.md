@@ -1,16 +1,16 @@
-name: diag-race
+name: diag-swap
 on:
   push:
-    branches: [diag/race-20261225]
+    branches: [diag/swap-20261225]
 jobs:
   time:
-    name: race-${{ matrix.n }}
+    name: swap-${{ matrix.n }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        n: [0,1,2,3,4,5,6,7]
+        n: [0,1,2,3,rotation]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -81,15 +81,18 @@ jobs:
           chmod 0444 "$encoding"
           /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
 
-      - name: Repeat the race
+      - name: Repeat or time
         env:
           R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
+          PYTHONDONTWRITEBYTECODE: 1
         run: |
-          python - <<'PY'
-          p='tests/continuity-contract.test.sh'; s=open(p).read()
-          a='[ $(( (race_a_rc == 0) + (race_b_rc == 0) )) -eq 1 ] ||\n'
-          assert s.count(a)==1
-          i=s.index(a); s=s[:i]+'printf "DIAG race %s/%s\\n" "$race_a_rc" "$race_b_rc"; sed "s/^/DIAG A: /" "$tmp/race-a.err"; sed "s/^/DIAG B: /" "$tmp/race-b.err"; sed "s/^/DIAG Aout: /" "$tmp/race-a.out"; sed "s/^/DIAG Bout: /" "$tmp/race-b.out"; printf "DIAG predecessor-claim %s\\n" "$race_claim"; for s in a b; do printf "DIAG contender-%s-claim " "$s"; r=race_$s; sed -n "s/^claim_id=//p" "${!r}/$(cat "$tmp/race-$s.rel")/.claimed"; done; git -C "$race_repo" for-each-ref --format="DIAG ref %(refname) %(objectname)" refs/implementaudit; git -C "$race_repo" for-each-ref --format="%(refname)" refs/implementaudit/controllers | while read -r q; do printf "DIAG decoded %s " "$q"; git -C "$race_repo" cat-file blob "$q" | tr "\\t\\n" "  "; echo; done; printf "DIAG current: "; (cd "$race_repo" && bash "$claim_helper" --current-controller split-brain 2>&1 | tr "\\n" " "); echo; exit 0\n'+s[i:]
-          open('tests/zz-race.sh','w').write(s)
-          PY
-          for i in 1 2 3 4 5 6 7 8; do bash tests/zz-race.sh 2>/dev/null | grep DIAG || echo "DIAG no result"; done
+          set +e
+          if [ "${{ matrix.n }}" = rotation ]; then
+            PS4='+DIAGT $EPOCHREALTIME ' bash -x tests/canonical-state-rotation.test.sh > "$RUNNER_TEMP/o.txt" 2>&1; code=$?
+            grep -E '^\+DIAGT' "$RUNNER_TEMP/o.txt" | cut -c1-200
+            echo "DIAG exit $code"; grep -nE '^(FAIL|ERROR):|failed:|Error:' "$RUNNER_TEMP/o.txt" | head -40; exit 0
+          fi
+          T=ReviewControls.test_native_view_helper_swapped_after_retry_selection_refuses_before_effects
+          for i in $(seq 1 25); do
+            if python -B fixtures/canonical-state-rotation/typed_publication_test.py "$T" > "$RUNNER_TEMP/o.txt" 2>&1; then echo "DIAG pass"; else echo "DIAG fail"; tail -c 5000 "$RUNNER_TEMP/o.txt"; fi
+          done
