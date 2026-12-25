@@ -146,6 +146,5 @@ jobs:
         with:
           pattern: receipt-${{ github.run_attempt }}-*
           path: ${{ runner.temp }}/receipts
-          merge-multiple: true
       - name: Accept only the complete registry
         run: python scripts/partition-verify-package.py join --parts "${{ needs.plan.outputs.parts }}" --receipts "$RUNNER_TEMP/receipts" --needed "${{ needs.part.result }}"

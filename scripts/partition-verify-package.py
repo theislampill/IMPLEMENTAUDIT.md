@@ -11,6 +11,11 @@ executed every node exactly once for the same source, registry and attempt.
   run   --part I --parts N --out D  run one part, leaving D/receipt-I.json
   join  --parts N --receipts D      accept or refuse the complete population
 
+A joined result means that every registered command ran exactly once, in one
+of the parts, and returned zero on that commit's exact files. It does not show
+that nothing inside a command was skipped, and it does not replace the serial
+run: the registry graph makes no claim that commands are independent.
+
 Measured durations in .github/verify-package-durations.json only balance the
 parts. A missing, stale or foreign duration cannot add, drop or repeat a node.
 """
@@ -117,6 +122,22 @@ def identity(root):
                 run={name: os.environ.get(name, "") for name in RUN_VARIABLES})
 
 
+def require_source(root, when):
+    """The files on disk are exactly the commit's files.
+
+    A fresh index hashes every tracked file, so neither a cached timestamp nor
+    an index flag can hide a changed one. Ignored build output is not source.
+    """
+    with tempfile.TemporaryDirectory(prefix="verify-package-index-") as held:
+        environment = dict(os.environ, GIT_INDEX_FILE=str(Path(held) / "index"))
+
+        def git(*arguments):
+            return subprocess.check_output(["git", "-C", str(root), *arguments], text=True, env=environment)
+        git("read-tree", "HEAD")
+        changed = git("status", "--porcelain", "--untracked-files=all").splitlines()
+    require(not changed, "source differs from the commit %s: %s" % (when, "; ".join(changed[:5])))
+
+
 def part_stream(graph, allocated, part, parts):
     """PRELUDE, the allocated nodes, the diff check, and a marker for a part.
 
@@ -140,6 +161,7 @@ def run_part(root, part, parts, output):
     require(0 <= part < parts, "unknown part")
     allocated = allocate(graph, parts, durations(root))[0][part]
     before = identity(root)
+    require_source(root, "before the part ran")
     frames, stream = part_stream(graph, allocated, part, parts)
     output.mkdir(parents=True, exist_ok=True)
     receipt = output / ("receipt-%d.json" % part)
@@ -155,6 +177,7 @@ def run_part(root, part, parts, output):
     if status == 0:
         require(identity(root) == before and (root / REGISTRY).read_bytes() == raw,
                 "source identity changed while the part ran")
+        require_source(root, "after the part ran")
     receipt.write_text(json.dumps(dict(
         before, schema=SCHEMA, registry_sha256=digest(raw), graph_digest=graph["digest"], parts=parts,
         part=part, allocated=allocated, trace=trace, exit=status, elapsed_seconds=round(elapsed, 1)),
@@ -172,12 +195,18 @@ def join(root, parts, receipts, needed):
     raw, graph = mapped(root)
     allocation = allocate(graph, parts, durations(root))[0]
     here = identity(root)
-    expected_files = {"receipt-%d.json" % part for part in range(parts)}
-    require({p.name for p in receipts.iterdir()} == expected_files, "missing or foreign part receipt")
+    # Every delivery stays in the folder of its own artifact. Merging them first
+    # would let one file silently replace another of the same name.
+    sources = {part: receipts / ("receipt-%s-%d" % (here["run"]["GITHUB_RUN_ATTEMPT"], part)) for part in range(parts)}
+    require(sorted(p.name for p in receipts.iterdir()) == sorted(p.name for p in sources.values()),
+            "missing or foreign part delivery")
+    for part, source in sources.items():
+        require(source.is_dir() and [p.name for p in source.iterdir()] == ["receipt-%d.json" % part],
+                "delivery %d does not hold exactly its own receipt" % part)
     executed, total = [], 0.0
     for part in range(parts):
         try:
-            value = json.loads((receipts / ("receipt-%d.json" % part)).read_bytes())
+            value = json.loads((sources[part] / ("receipt-%d.json" % part)).read_bytes())
         except ValueError as error:
             raise Refusal("unreadable receipt for part %d" % part) from error
         require(isinstance(value, dict) and set(value) == RECEIPT_FIELDS, "malformed receipt for part %d" % part)

@@ -1150,14 +1150,26 @@ def run(count, where, only=None):
     return codes
 
 
-good = WORK / "good"
-outcome = run(2, good)
+def deliver(where, count=2):
+    """What download-artifact leaves: one folder for each uploaded artifact."""
+    target = Path(str(where) + "-delivered")
+    for part in range(count):
+        source = where / ("receipt-%d.json" % part)
+        if source.exists():
+            (target / ("receipt-fixture-1-%d" % part)).mkdir(parents=True)
+            shutil.copy(source, target / ("receipt-fixture-1-%d" % part) / source.name)
+    return target
+
+
+produced = WORK / "good"
+outcome = run(2, produced)
+good = deliver(produced)
 checked([code for code, _ in outcome] == [0, 0], "valid parts did not pass")
 printed = "".join(text for _, text in outcome)
 checked(all(printed.count("ran-" + n) == 1 for n in names + ("diagrams",)), "a command ran other than once")
 checked(printed.count("prelude\n") == 2, "every part must execute the composed prelude")
 checked(parts.join(repo, 2, good, "success")[0] == 4, "complete receipts were refused")
-refuses(lambda: parts.run_part(repo, 0, 2, good), "receipt overwritten", "already exists")
+refuses(lambda: parts.run_part(repo, 0, 2, produced), "receipt overwritten", "already exists")
 
 for result in ("failure", "cancelled", "skipped", ""):
     refuses(lambda: parts.join(repo, 2, good, result), "joined after " + repr(result), "did not finish successfully")
@@ -1170,21 +1182,33 @@ def altered(label, diagnostic, change):
     refuses(lambda: parts.join(repo, 2, where, "success"), label, diagnostic)
 
 
+def at(where, part):
+    return where / ("receipt-fixture-1-%d" % part) / ("receipt-%d.json" % part)
+
+
 def field(name, change, part=1):
     def edit(where):
-        path = where / ("receipt-%d.json" % part)
+        path = at(where, part)
         value = json.loads(path.read_text())
         value[name] = change(value[name])
         path.write_text(json.dumps(value))
     return edit
 
 
-altered("missing receipt", "missing or foreign", lambda w: (w / "receipt-1.json").unlink())
-altered("extra receipt", "missing or foreign", lambda w: shutil.copy(w / "receipt-1.json", w / "receipt-2.json"))
-altered("duplicated part", "different", lambda w: shutil.copy(w / "receipt-0.json", w / "receipt-1.json"))
-altered("unreadable receipt", "unreadable", lambda w: (w / "receipt-1.json").write_text("{"))
-altered("extra field", "malformed", lambda w: (w / "receipt-1.json").write_text(
-    json.dumps(dict(json.loads((w / "receipt-1.json").read_text()), note="x"))))
+altered("missing delivery", "missing or foreign", lambda w: shutil.rmtree(at(w, 1).parent))
+altered("empty delivery", "exactly its own receipt", lambda w: at(w, 1).unlink())
+altered("second delivery of one receipt", "missing or foreign",
+        lambda w: shutil.copytree(at(w, 1).parent, w / "receipt-fixture-1-extra"))
+altered("delivery from another attempt", "missing or foreign",
+        lambda w: at(w, 1).parent.rename(w / "receipt-fixture-2-1"))
+altered("merged deliveries", "missing or foreign", lambda w: [
+    (shutil.copy(at(w, n), w), shutil.rmtree(at(w, n).parent)) for n in (0, 1)])
+altered("misplaced receipt", "exactly its own receipt",
+        lambda w: shutil.copy(at(w, 0), at(w, 1).parent))
+altered("duplicated part", "different", lambda w: shutil.copy(at(w, 0), at(w, 1)))
+altered("unreadable receipt", "unreadable", lambda w: at(w, 1).write_text("{"))
+altered("extra field", "malformed", lambda w: at(w, 1).write_text(
+    json.dumps(dict(json.loads(at(w, 1).read_text()), note="x"))))
 altered("failed part", "did not pass", field("exit", lambda v: 1))
 altered("boolean exit", "did not pass", field("exit", lambda v: False))
 altered("other commit", "different commit", field("commit", lambda v: "0" * 40))
@@ -1199,12 +1223,31 @@ altered("repeated command", "trace", field("trace", lambda v: v[:4] + v[2:]))
 altered("reordered commands", "trace", field("trace", lambda v: v[4:6] + v[2:4] + v[:2] + v[6:]))
 altered("unfinished part", "trace", field("trace", lambda v: v[:-1]))
 
+# A command that changes a tracked file, or leaves a new one, fails its part even
+# though every command returned zero and the commit is unchanged.
+for label, line in (("a later test replaced", "echo true > tests/c.test.sh\n"),
+                    ("a hidden change", "git update-index --assume-unchanged tests/c.test.sh\necho true > tests/c.test.sh\n"),
+                    ("a new file", "echo x > left-behind\n")):
+    (repo / "tests/a.test.sh").write_text("echo ran-a\n" + line)
+    git("commit", "-qam", label)
+    codes = [code for code, _ in run(1, WORK / label.replace(" ", "-"))]
+    checked(codes and codes[0] != 0 and not (WORK / label.replace(" ", "-") / "receipt-0.json").exists(),
+            "accepted a part with " + label)
+    git("update-index", "--no-assume-unchanged", "tests/c.test.sh")
+    git("checkout", "-q", "--", ".")
+    (repo / "left-behind").unlink(missing_ok=True)
+(repo / "tests/b.test.sh").write_text("echo changed-before\n")
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "dirty"), "ran on changed source", "before the part ran")
+git("checkout", "-q", "--", ".")
+(repo / "tests/a.test.sh").write_text("echo ran-a\n")
+git("commit", "-qam", "clean again")
+
 # A failing or killed test fails its own part, and its receipt cannot join.
 (repo / "tests/b.test.sh").write_text("exit 7\n")
 git("commit", "-qam", "failing test")
 failing = WORK / "failing"
 checked(sorted(code for code, _ in run(2, failing)) == [0, 7], "a failing test did not fail exactly its part")
-refuses(lambda: parts.join(repo, 2, failing, "success"), "joined a failing test", "did not pass")
+refuses(lambda: parts.join(repo, 2, deliver(failing), "success"), "joined a failing test", "did not pass")
 refuses(lambda: parts.join(repo, 2, good, "success"), "joined receipts from an earlier commit", "different commit")
 
 # A test on disk that the registry does not name refuses before anything runs.
@@ -1238,6 +1281,8 @@ def workflow_problems(text):
     source = re.search(r"^          ref: .*$", setup, re.M).group()
     if text.count("actions/checkout@") != 3 or text.count(source) != 3:
         problems.append("the jobs may check out different commits")
+    if "merge-multiple" in after or after.count("path: ${{ runner.temp }}/receipts\n") != 1:
+        problems.append("deliveries are merged before the join sees them")
     if "continue-on-error" in after or "|| true" in after:
         problems.append("a part or the join may fail quietly")
     return problems
@@ -1253,6 +1298,8 @@ for label, before, after in (
         ("fixed matrix", "${{ fromJSON(needs.plan.outputs.matrix) }}", "[0, 1, 2, 3]"),
         ("join on another commit", split[split.index("  joined:"):], re.sub(
             r"        with:\n          ref: .*\n", "", split[split.index("  joined:"):], count=1)),
+        ("merged deliveries", "          path: ${{ runner.temp }}/receipts\n",
+         "          path: ${{ runner.temp }}/receipts\n          merge-multiple: true\n"),
         ("quiet part", "      - name: Run this part of the registry\n",
          "      - name: Run this part of the registry\n        continue-on-error: true\n")):
     changed = split.replace(before, after)
