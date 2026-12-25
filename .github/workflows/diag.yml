@@ -1,18 +1,16 @@
-name: diag-qarch-timing
+name: diag-race
 on:
   push:
-    branches: [diag/parts-controls-20261225]
+    branches: [diag/race-20261225]
 jobs:
   time:
-    name: ${{ matrix.name }}
+    name: race-${{ matrix.n }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {name: docs-portal, what: 'docs-portal'}
-          - {name: verifier-main, what: 'PROFILE'}
+        n: [0,1,2,3,4,5,6,7]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -83,66 +81,15 @@ jobs:
           chmod 0444 "$encoding"
           /usr/bin/python3.12 -I -B -c 'import importlib.metadata as m; assert m.version("tiktoken") == "0.13.0" and m.version("regex") == "2026.12.2"; import tiktoken, regex, requests'
 
-      - name: Time the selected work
+      - name: Repeat the race
         env:
-          WHAT: ${{ matrix.what }}
-          PYTHONDONTWRITEBYTECODE: "1"
           R0039_TOKENIZER_ENCODING: ${{ runner.temp }}/tokenizer/cl100k_base.tiktoken
         run: |
-          cat > "$RUNNER_TEMP/diag.py" <<'PY'
-          import os,re,subprocess,sys,time
-          what=os.environ['WHAT']; reg=open('scripts/verify-package.sh').read()
-          if what=='OTHERS':
-              cmds=['python '+p for p in re.findall(r'\}" (tests/\S+\.py[^\n]*)',open('tests/work-graph-verifier.test.sh').read())[1:]]
-          elif what=='CHECKS':
-              cmds=[c for c in re.findall(r'^(bash scripts/.*?[^\\])$',reg,re.M|re.S) ]
-          else: cmds=[f'bash tests/{n}.test.sh' for n in what.split()]
-          bad=0
-          for c in cmds:
-              t=time.time(); r=subprocess.run(c,shell=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-              print(f'DIAG {time.time()-t:8.1f}s exit={r.returncode} {c[:110]!r}',flush=True)
-              if r.returncode: bad+=1; print(r.stdout[-3000:].decode('utf-8','replace'),flush=True)
-          left=subprocess.run(['git','status','--porcelain'],capture_output=True,text=True).stdout
-          print('DIAG leftover:',left[:500] or 'none'); print('DIAG failures',bad); sys.exit(bool(bad))
+          python - <<'PY'
+          p='tests/continuity-contract.test.sh'; s=open(p).read()
+          a='[ $(( (race_a_rc == 0) + (race_b_rc == 0) )) -eq 1 ] ||\n'
+          assert s.count(a)==1
+          i=s.index(a); s=s[:i]+'printf "DIAG race %s/%s\\n" "$race_a_rc" "$race_b_rc"; sed "s/^/DIAG A: /" "$tmp/race-a.err"; sed "s/^/DIAG B: /" "$tmp/race-b.err"; exit 0\n'+s[i:]
+          open('tests/zz-race.sh','w').write(s)
           PY
-          cat > "$RUNNER_TEMP/prof.py" <<'PY'
-          import runpy,subprocess,sys,time,functools,types,inspect
-          sys.argv=['tests/work-graph-verifier-cases.py']; sys.path.insert(0,'tests')
-          src=open('tests/work-graph-verifier-cases.py').read().replace('if __name__ == "__main__":','if False:')
-          import os; path=os.path.abspath('tests/work-graph-verifier-cases.py')
-          mod=types.ModuleType('__main__'); mod.__file__=path; sys.modules['__main__']=mod
-          exec(compile(src,path,'exec'),mod.__dict__); depth=[0]
-          def wrap(n,f):
-              @functools.wraps(f)
-              def g(*a,**k):
-                  depth[0]+=1; t=time.time()
-                  try: return f(*a,**k)
-                  finally:
-                      depth[0]-=1; d=time.time()-t
-                      if d>3: print('DIAG','  '*depth[0],f'{d:8.1f}s',n,(repr(a[0])[-150:] if n=='run_command' else ''),flush=True)
-              return g
-          for n,f in list(vars(mod).items()):
-              if isinstance(f,types.FunctionType) and f.__module__=='__main__' and not inspect.isgeneratorfunction(getattr(f,'__wrapped__',f)): setattr(mod,n,wrap(n,f))
-          mod.main()
-          PY
-          if [ "$WHAT" = PROFILE ]; then
-            unset REPRO_SOURCE_REF R0035_REPRO_EVENT_CAPTURE_DIR IMPLEMENTAUDIT_PORTAL_CAPTURE
-            python -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install py-spy
-            PYTHONDONTWRITEBYTECODE=1 python "$RUNNER_TEMP/prof.py" & pid=$!
-            sudo "$RUNNER_TEMP/v/bin/py-spy" record --pid $pid --subprocesses --rate 10 --nonblocking --format raw --output "$RUNNER_TEMP/stacks.txt" --duration 5400 >/dev/null 2>&1 & 
-            set +e; wait $pid; code=$?; sleep 5; sudo chmod a+r "$RUNNER_TEMP/stacks.txt"
-            python - "$RUNNER_TEMP/stacks.txt" <<'PY'
-          import sys,collections
-          incl=collections.Counter(); leaf=collections.Counter(); tot=0
-          for l in open(sys.argv[1],errors='replace'):
-              s,_,n=l.rstrip().rpartition(' ')
-              if not n.isdigit(): continue
-              n=int(n); fr=s.split(';'); tot+=n; leaf[fr[-1]]+=n
-              for x in set(fr): incl[x]+=n
-          print('DIAG samples',tot)
-          for x,n in incl.most_common(70): print(f'DIAG incl {n/10:8.0f}s {x[:170]}')
-          for x,n in leaf.most_common(35): print(f'DIAG leaf {n/10:8.0f}s {x[:170]}')
-          PY
-            exit $code
-          fi
-          python "$RUNNER_TEMP/diag.py"
+          for i in 1 2 3 4 5 6 7 8; do bash tests/zz-race.sh 2>/dev/null | grep DIAG || echo "DIAG no result"; done
