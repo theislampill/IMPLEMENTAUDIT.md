@@ -233,6 +233,11 @@ def main(argv=None):
         for index, names in enumerate(chosen):
             print("part %d: %.1f expected minutes, %d commands" % (index, load[index] / 60, len(names)),
                   file=sys.stderr)
+        guessed = [name for name in commands(graph) if name not in seconds]
+        if guessed:
+            print("::warning::%d of %d commands have no measured time in %s and count as %d seconds: %s"
+                  % (len(guessed), len(commands(graph)), DURATIONS, DEFAULT_SECONDS, ", ".join(guessed[:5])),
+                  file=sys.stderr)
         print("parts=%d" % parts)
         print("matrix=" + json.dumps(list(range(parts))))
         return 0

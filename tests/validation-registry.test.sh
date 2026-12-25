@@ -1235,6 +1235,9 @@ def workflow_problems(text):
                  '--needed "${{ needs.part.result }}"'):
         if after.count(line) != 1:
             problems.append("missing or repeated: " + line.strip())
+    source = re.search(r"^          ref: .*$", setup, re.M).group()
+    if text.count("actions/checkout@") != 3 or text.count(source) != 3:
+        problems.append("the jobs may check out different commits")
     if "continue-on-error" in after or "|| true" in after:
         problems.append("a part or the join may fail quietly")
     return problems
@@ -1248,6 +1251,8 @@ for label, before, after in (
         ("skippable join", "    if: always()\n    needs: [plan, part]\n", "    needs: [plan, part]\n"),
         ("unchecked part result", "needs.part.result", "'success' || needs.part.result"),
         ("fixed matrix", "${{ fromJSON(needs.plan.outputs.matrix) }}", "[0, 1, 2, 3]"),
+        ("join on another commit", split[split.index("  joined:"):], re.sub(
+            r"        with:\n          ref: .*\n", "", split[split.index("  joined:"):], count=1)),
         ("quiet part", "      - name: Run this part of the registry\n",
          "      - name: Run this part of the registry\n        continue-on-error: true\n")):
     changed = split.replace(before, after)
