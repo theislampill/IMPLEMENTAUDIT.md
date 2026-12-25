@@ -2359,7 +2359,11 @@ class ReviewControls(RealGitCase, UpdateHelpers):
 
     # --- review 2 m-2 and m-3: helper sources re-read by pathname ----------------
     def swap_after_derivation(self, name):
-        module = self.subject.scripts / name
+        return self.helper_swap(self.subject.scripts / name)
+
+    @staticmethod
+    def helper_swap(module):
+        name = module.name
         swapped = []
 
         def wrap(original):
@@ -2395,10 +2399,18 @@ class ReviewControls(RealGitCase, UpdateHelpers):
         s = self.subject
         _, path, _, prepared, g2 = self.crash_update_before_receipt()
         before = s.snapshot()
-        wrap, swapped = self.swap_after_derivation("read-canonical-pair.py")
-        refused = self.refuse_in_process("NATIVE_VIEW_INVALID", path, prepared["manifest_sha256"], _typed_prepare=wrap)
+        # A retry is a new claim process on the same interrupted checkout.
+        # Keep the existing receipt and byte-for-byte snapshot checks here.
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+        # Linux spawn can carry the parent's RSS high-water mark across exec.
+        # Fork from a clean interpreter there. Require the actual observation.
+        method = "forkserver" if sys.platform.startswith("linux") else "spawn"
+        with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context(method)) as worker:
+            code, swapped, refused = worker.submit(retry_helper_swap, s.repo, path, prepared["manifest_sha256"]).result()
+        self.assertTrue(code.startswith("NATIVE_VIEW_INVALID"), code)
         self.assertEqual(swapped, ["read-canonical-pair.py"])
-        self.assertIn("source differs", str(refused))
+        self.assertIn("source differs", refused)
         self.assertIsNone(s.ref(g2))
         self.assertEqual(s.snapshot(), before)
 
@@ -2529,6 +2541,17 @@ class MirrorControl(unittest.TestCase):
         self.addCleanup(subject.close)
         _, _, result = subject.prepare(subject.initial_facts())
         subject.refusal(result, "MIRROR_ROW_NOT_UNIQUE")
+
+
+def retry_helper_swap(repo, path, expected):
+    """Inject the swap in a fresh interpreter without creating another subject."""
+    scripts = repo / "skills/implementaudit/scripts"
+    owner = load("typed_retry_claim", scripts / "claim-run-rotation.py")
+    wrap, swapped = ReviewControls.helper_swap(scripts / "read-canonical-pair.py")
+    owner._typed_prepare = wrap(owner._typed_prepare)
+    with contextlib.chdir(repo), unittest.TestCase().assertRaises(owner.TypedPublicationRefusal) as caught:
+        owner.publish_typed_pair_v1(owner.discover(CONTROLLER), path, expected)
+    return caught.exception.code, swapped, str(caught.exception)
 
 
 def start_profiles_child(repo, scripts):
