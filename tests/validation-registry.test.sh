@@ -1133,6 +1133,8 @@ def git(*arguments):
                    check=True, stdout=subprocess.DEVNULL)
 
 
+# As in this repository, Git forgives line endings in shell files.
+(repo / ".gitattributes").write_text("*.sh text eol=lf\n")
 git("init", "-q")
 git("add", ".")
 git("commit", "-qm", "fixture")
@@ -1209,6 +1211,39 @@ altered("misplaced receipt", "exactly its own receipt",
         lambda w: shutil.copy(at(w, 0), at(w, 1).parent))
 altered("duplicated part", "different", lambda w: shutil.copy(at(w, 0), at(w, 1)))
 altered("unreadable receipt", "unreadable", lambda w: at(w, 1).write_text("{"))
+
+
+def written(change, part=0):
+    def edit(where):
+        path = at(where, part)
+        text = path.read_text()
+        path.write_text(change(text))
+        checked(path.read_text() != text, "the control changed nothing")
+    return edit
+
+
+for label, first in (("repeated exit", '"exit": 1,'), ("repeated trace", '"trace": [],'),
+                     ("repeated commit", '"commit": "%s",' % ("0" * 40))):
+    altered(label, "unreadable", written(lambda text, first=first: text.replace("{", "{" + first, 1)))
+altered("repeated attempt", "unreadable", written(
+    lambda text: text.replace('"GITHUB_RUN_ATTEMPT":', '"GITHUB_RUN_ATTEMPT": "9", "GITHUB_RUN_ATTEMPT":', 1)))
+for number in ("Infinity", "NaN", "1e999"):
+    altered("elapsed " + number, "unreadable", written(
+        lambda text, number=number: re.sub(r'("elapsed_seconds": )[0-9.]+', lambda m: m[1] + number, text)))
+
+
+def linked(make):
+    def edit(where):
+        outside = where.parent / (where.name + "-outside")
+        at(where, 1).rename(outside)
+        make(outside, at(where, 1))
+    return edit
+
+
+altered("receipt behind a link", "a link or not a file", linked(lambda real, name: name.symlink_to(real)))
+altered("receipt with a second name", "a link or not a file", linked(lambda real, name: os.link(real, name)))
+altered("delivery behind a link", "exactly its own receipt", lambda w: (
+    at(w, 1).parent.rename(w.parent / "linked-delivery"), at(w, 1).parent.symlink_to(w.parent / "linked-delivery")))
 altered("extra field", "malformed", lambda w: at(w, 1).write_text(
     json.dumps(dict(json.loads(at(w, 1).read_text()), note="x"))))
 altered("failed part", "did not pass", field("exit", lambda v: 1))
@@ -1229,14 +1264,19 @@ altered("unfinished part", "trace", field("trace", lambda v: v[:-1]))
 # though every command returned zero and the commit is unchanged.
 for label, line in (("a later test replaced", "echo true > tests/c.test.sh\n"),
                     ("a hidden change", "git update-index --assume-unchanged tests/c.test.sh\necho true > tests/c.test.sh\n"),
+                    ("changed line endings", "printf 'echo ran-c\\r\\n' > tests/c.test.sh\n"),
+                    ("a changed mode", "chmod +x tests/c.test.sh\n"),
+                    ("a change only in the index", "cp tests/c.test.sh kept; echo true > tests/c.test.sh; "
+                     "git add tests/c.test.sh; cat kept > tests/c.test.sh; rm kept\n"),
+                    ("a deleted file", "rm tests/a.test.sh\n"),
                     ("a new file", "echo x > left-behind\n")):
     (repo / "tests/a.test.sh").write_text("echo ran-a\n" + line)
     git("commit", "-qam", label)
-    codes = [code for code, _ in run(1, WORK / label.replace(" ", "-"))]
-    checked(codes and codes[0] != 0 and not (WORK / label.replace(" ", "-") / "receipt-0.json").exists(),
-            "accepted a part with " + label)
+    where = WORK / label.replace(" ", "-")
+    refuses(lambda: parts.run_part(repo, 0, 1, where), "accepted a part with " + label, "after the part ran")
+    checked(not (where / "receipt-0.json").exists(), "left a receipt after " + label)
     git("update-index", "--no-assume-unchanged", "tests/c.test.sh")
-    git("checkout", "-q", "--", ".")
+    git("reset", "-q", "--hard")
     (repo / "left-behind").unlink(missing_ok=True)
 (repo / "tests/b.test.sh").write_text("echo changed-before\n")
 refuses(lambda: parts.run_part(repo, 0, 2, WORK / "dirty"), "ran on changed source", "before the part ran")
@@ -1254,9 +1294,12 @@ refuses(lambda: parts.join(repo, 2, good, "success"), "joined receipts from an e
 
 # A test on disk that the registry does not name refuses before anything runs.
 (repo / "tests/orphan.test.sh").write_text("true\n")
+git("add", ".")
+git("commit", "-qm", "unregistered test")
 refuses(lambda: parts.run_part(repo, 0, 2, WORK / "orphan"), "ran with an unregistered test", "population mismatch")
-(repo / "tests/orphan.test.sh").unlink()
+git("rm", "-q", "tests/orphan.test.sh")
 registry.write_text(registry.read_text().replace("bash tests/c.test.sh\n", "bash tests/c.test.sh\n" * 2))
+git("commit", "-qam", "twice registered test")
 refuses(lambda: parts.run_part(repo, 0, 2, WORK / "twice"), "ran with a twice registered test", "")
 
 # The workflow may only prepare the machine as validate.yml does, run parts and join.

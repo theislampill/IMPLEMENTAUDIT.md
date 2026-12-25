@@ -11,10 +11,12 @@ executed every node exactly once for the same source, registry and attempt.
   run   --part I --parts N --out D  run one part, leaving D/receipt-I.json
   join  --parts N --receipts D      accept or refuse the complete population
 
-A joined result means that every registered command ran exactly once, in one
-of the parts, and returned zero on that commit's exact files. It does not show
-that nothing inside a command was skipped, and it does not replace the serial
-run: the registry graph makes no claim that commands are independent.
+A joined result means that every registered command has one zero-exit record,
+in one of the parts, and that the files matched the commit exactly when each
+part began and ended. The prelude and the final diff check run in every part.
+It does not show a change that was undone in between, or that nothing inside a
+command was skipped. It does not replace the serial run: the registry graph
+makes no claim that commands are independent.
 
 Measured durations in .github/verify-package-durations.json only balance the
 parts. A missing, stale or foreign duration cannot add, drop or repeat a node.
@@ -23,8 +25,10 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import tempfile
@@ -125,20 +129,59 @@ def identity(root):
                 run={name: os.environ.get(name, "") for name in RUN_VARIABLES})
 
 
-def require_source(root, when):
-    """The files on disk are exactly the commit's files.
+def require_source(root, commit, when):
+    """The files on disk and the index are exactly this commit's files.
 
-    A fresh index hashes every tracked file, so neither a cached timestamp nor
-    an index flag can hide a changed one. Ignored build output is not source.
+    Bytes are hashed as they stand, because Git's own comparison forgives line
+    endings. A fresh index lists new files, so no index flag can hide one.
+    Ignored build output is not source.
     """
+    def git(*arguments, **options):
+        return subprocess.check_output(["git", "-C", str(root), *arguments], **options).decode("utf-8", "surrogateescape")
+
+    def rows(text):
+        return dict(reversed(row.split("\t", 1)) for row in text.split("\0") if row)
+    tracked = {name: tuple(entry.split()[::2]) for name, entry in rows(git("ls-tree", "-r", "-z", commit)).items()}
+    staged = [row.split("\t", 1) for row in git("ls-files", "--stage", "-z").split("\0") if row]
+    changed = []
+    if sorted((name, *entry.split()) for entry, name in staged) != sorted((n, m, o, "0") for n, (m, o) in tracked.items()):
+        changed.append("the index")
+    for name, (mode, expected) in tracked.items():
+        path = root / os.fsdecode(name.encode("utf-8", "surrogateescape"))
+        try:
+            status = path.lstat()
+            if stat.S_ISLNK(status.st_mode):
+                actual, data = "120000", os.fsencode(os.readlink(path))
+            else:
+                actual = "100755" if status.st_mode & stat.S_IXUSR else "100644"
+                data = path.read_bytes() if stat.S_ISREG(status.st_mode) else b""
+        except OSError:
+            changed.append(name)
+            continue
+        algorithm = hashlib.sha1 if len(expected) == 40 else hashlib.sha256
+        if actual != mode or algorithm(b"blob %d\0" % len(data) + data).hexdigest() != expected:
+            changed.append(name)
     with tempfile.TemporaryDirectory(prefix="verify-package-index-") as held:
         environment = dict(os.environ, GIT_INDEX_FILE=str(Path(held) / "index"))
-
-        def git(*arguments):
-            return subprocess.check_output(["git", "-C", str(root), *arguments], text=True, env=environment)
-        git("read-tree", "HEAD")
-        changed = git("status", "--porcelain", "--untracked-files=all").splitlines()
+        git("read-tree", commit, env=environment)
+        changed += git("ls-files", "--others", "--exclude-standard", "-z", env=environment).split("\0")[:-1]
     require(not changed, "source differs from the commit %s: %s" % (when, "; ".join(changed[:5])))
+
+
+def strict_json(data):
+    """JSON in which a repeated key or a number that is not finite refuses."""
+    def single(pairs):
+        value = dict(pairs)
+        if len(value) != len(pairs):
+            raise ValueError("repeated key")
+        return value
+
+    def finite(text):
+        value = float(text)
+        if not math.isfinite(value):
+            raise ValueError("number is not finite")
+        return value
+    return json.loads(data, object_pairs_hook=single, parse_float=finite, parse_constant=finite)
 
 
 def part_stream(graph, allocated, part, parts):
@@ -160,11 +203,11 @@ def part_stream(graph, allocated, part, parts):
 
 
 def run_part(root, part, parts, output):
+    before = identity(root)
+    require_source(root, before["commit"], "before the part ran")
     raw, graph = mapped(root)
     require(0 <= part < parts, "unknown part")
     allocated = allocate(graph, parts, durations(root))[0][part]
-    before = identity(root)
-    require_source(root, "before the part ran")
     frames, stream = part_stream(graph, allocated, part, parts)
     output.mkdir(parents=True, exist_ok=True)
     receipt = output / ("receipt-%d.json" % part)
@@ -180,7 +223,7 @@ def run_part(root, part, parts, output):
     if status == 0:
         require(identity(root) == before and (root / REGISTRY).read_bytes() == raw,
                 "source identity changed while the part ran")
-        require_source(root, "after the part ran")
+        require_source(root, before["commit"], "after the part ran")
     receipt.write_text(json.dumps(dict(
         before, schema=SCHEMA, registry_sha256=digest(raw), graph_digest=graph["digest"], parts=parts,
         part=part, allocated=allocated, trace=trace, exit=status, elapsed_seconds=round(elapsed, 1)),
@@ -204,12 +247,14 @@ def join(root, parts, receipts, needed):
     require(sorted(p.name for p in receipts.iterdir()) == sorted(p.name for p in sources.values()),
             "missing or foreign part delivery")
     for part, source in sources.items():
-        require(source.is_dir() and [p.name for p in source.iterdir()] == ["receipt-%d.json" % part],
+        require(stat.S_ISDIR(source.lstat().st_mode) and [p.name for p in source.iterdir()] == ["receipt-%d.json" % part],
                 "delivery %d does not hold exactly its own receipt" % part)
+        status = (source / ("receipt-%d.json" % part)).lstat()
+        require(stat.S_ISREG(status.st_mode) and status.st_nlink == 1, "receipt %d is a link or not a file" % part)
     executed, total = [], 0.0
     for part in range(parts):
         try:
-            value = json.loads((sources[part] / ("receipt-%d.json" % part)).read_bytes())
+            value = strict_json((sources[part] / ("receipt-%d.json" % part)).read_bytes())
         except ValueError as error:
             raise Refusal("unreadable receipt for part %d" % part) from error
         require(isinstance(value, dict) and set(value) == RECEIPT_FIELDS, "malformed receipt for part %d" % part)
