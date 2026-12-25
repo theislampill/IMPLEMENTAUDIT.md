@@ -15,6 +15,7 @@ import json
 import posixpath
 import re
 import sys
+from functools import lru_cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -433,7 +434,13 @@ def rel_href(current: dict, target: dict | str) -> str:
     return rel
 
 
-class AttrCollector(HTMLParser):
+class PageParser(HTMLParser):
+    def updatepos(self, i: int, j: int) -> int:
+        """Skip line and column counting: no collector reads a position."""
+        return j
+
+
+class AttrCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -451,7 +458,7 @@ class AttrCollector(HTMLParser):
         self.handle_starttag(tag, attrs)
 
 
-class H2Collector(HTMLParser):
+class H2Collector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
@@ -464,7 +471,7 @@ class H2Collector(HTMLParser):
             self.ids.append(data["id"])
 
 
-class LinkCollector(HTMLParser):
+class LinkCollector(PageParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[dict] = []
@@ -491,6 +498,9 @@ class LinkCollector(HTMLParser):
         self._current = None
 
 
+# One parse per distinct page text. The exact text is the key, so a page that
+# changes between two checks is still parsed again.
+@lru_cache(maxsize=128)
 def collect_attrs(html: str) -> AttrCollector:
     collector = AttrCollector()
     collector.feed(html)
@@ -498,11 +508,11 @@ def collect_attrs(html: str) -> AttrCollector:
 
 
 def ids_in(html: str) -> list[str]:
-    return collect_attrs(html).ids
+    return list(collect_attrs(html).ids)
 
 
 def refs_in(html: str) -> list[str]:
-    return collect_attrs(html).refs
+    return list(collect_attrs(html).refs)
 
 
 def h2_ids_in(html: str) -> list[str]:
@@ -1232,7 +1242,7 @@ def validate_content(out_dir: Path, html_files: list[Path]) -> None:
     combined_lower = combined.lower()
     for path in html_files:
         text = path.read_text(encoding="utf-8")
-        bad = next((ch for ch in text if ord(ch) > 127), None)
+        bad = None if text.isascii() else next(ch for ch in text if ord(ch) > 127)
         if bad:
             fail(f"{path.relative_to(out_dir).as_posix()}: generated HTML contains non-ASCII character U+{ord(bad):04X}")
         for table_match in re.finditer(r"<table\b[\s\S]*?</table>", text, flags=re.IGNORECASE):

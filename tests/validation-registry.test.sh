@@ -1055,4 +1055,313 @@ result = subprocess.run([sys.executable, "-I", "-S", "-B", "-c", program, sys.ar
 raise SystemExit(result.returncode)
 LAW_PY
 
+# 10. The parts route is another way to run the same registry, never a second
+# list. Constructed registries exercise the real mapper, runner and join.
+"${law_python[@]}" -B - "$repo_root" "$tmp" <<'PARTS_PY'
+import contextlib
+import importlib.util
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess
+import sys
+
+ROOT, WORK = Path(sys.argv[1]), Path(sys.argv[2]) / "parts"
+spec = importlib.util.spec_from_file_location("parts", ROOT / "scripts/partition-verify-package.py")
+parts = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(parts)
+for name in parts.RUN_VARIABLES:
+    os.environ[name] = "fixture-1"
+checks = 0
+
+
+def checked(condition, message):
+    global checks
+    if not condition:
+        raise AssertionError(message)
+    checks += 1
+
+
+def refuses(call, message, diagnostic):
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            call()
+    except parts.Refusal as error:
+        checked(diagnostic in str(error), message + ": wrong reason: " + str(error))
+        return
+    raise AssertionError(message)
+
+
+# Real registry: every part count allocates every command exactly once, and no
+# recorded duration (absent, foreign, wrong type) can change that population.
+raw, graph = parts.mapped(ROOT)
+# Commands before the first mapped one belong to the prelude, which every part runs.
+tail = raw.decode()[raw.decode().index("bash scripts/generate-readme-diagrams.sh --check\n"):]
+everything = re.findall(r"(?m)^bash ((?:tests|scripts)/\S+)", tail)
+checked([name.split(":")[1] for name in parts.commands(graph)] == everything, "mapped commands differ from the registry")
+for seconds in (parts.durations(ROOT), {}, {"COMMAND:tests/foreign.test.sh:0": 9000.0}):
+    for count in (1, 2, 7, parts.MAXIMUM_PARTS):
+        chosen, _ = parts.allocate(graph, count, seconds)
+        checked(sorted(sum(chosen, [])) == sorted(parts.commands(graph)), "allocation changed the population")
+    checked(1 <= parts.useful_parts(graph, seconds) <= parts.MAXIMUM_PARTS, "unusable part count")
+for count in (0, -1, parts.MAXIMUM_PARTS + 1, True):
+    refuses(lambda: parts.allocate(graph, count, {}), "accepted part count %r" % (count,), "unsupported part count")
+
+# Constructed repository with four commands.
+repo = WORK / "repo"
+for name in (parts.COMPILER, parts.RUNNER):
+    (repo / name).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / name, repo / name)
+(repo / "tests").mkdir()
+names = ("a", "b", "c")
+for name in names:
+    (repo / ("tests/%s.test.sh" % name)).write_text("echo ran-%s\n" % name)
+(repo / "scripts/generate-readme-diagrams.sh").write_text("echo ran-diagrams\n")
+registry = repo / parts.REGISTRY
+registry.write_text("#!/usr/bin/env bash\nset -euo pipefail\necho prelude\n\n"
+                    "bash scripts/generate-readme-diagrams.sh --check\n"
+                    + "".join("bash tests/%s.test.sh\n" % n for n in names)
+                    + "\ngit diff --check\n\nprintf 'verify-package: ok\\n'\n")
+
+
+def git(*arguments):
+    subprocess.run(["git", "-C", str(repo), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
+                    "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *arguments],
+                   check=True, stdout=subprocess.DEVNULL)
+
+
+# As in this repository, Git forgives line endings in shell files.
+(repo / ".gitattributes").write_text("*.sh text eol=lf\n")
+(repo / "empty").write_bytes(b"")
+git("init", "-q")
+git("add", ".")
+git("commit", "-qm", "fixture")
+
+
+def run(count, where, only=None):
+    codes = []
+    for part in range(count):
+        if only is None or part in only:
+            process = subprocess.run([sys.executable, str(ROOT / "scripts/partition-verify-package.py"),
+                                      "--repo-root", str(repo), "run", "--part", str(part), "--parts", str(count),
+                                      "--out", str(where)], capture_output=True, text=True,
+                                     env={k: v for k, v in os.environ.items() if k != "PYTHONDONTWRITEBYTECODE"})
+            checked(not list(repo.rglob("__pycache__")), "the split left cached files in the package")
+            checked("verify-package: ok" not in process.stdout, "a part printed the complete-registry marker")
+            codes.append((process.returncode, process.stdout))
+    return codes
+
+
+def deliver(where, count=2):
+    """What download-artifact leaves: one folder for each uploaded artifact."""
+    target = Path(str(where) + "-delivered")
+    for part in range(count):
+        source = where / ("receipt-%d.json" % part)
+        if source.exists():
+            (target / ("receipt-fixture-1-%d" % part)).mkdir(parents=True)
+            shutil.copy(source, target / ("receipt-fixture-1-%d" % part) / source.name)
+    return target
+
+
+produced = WORK / "good"
+outcome = run(2, produced)
+good = deliver(produced)
+checked([code for code, _ in outcome] == [0, 0], "valid parts did not pass")
+printed = "".join(text for _, text in outcome)
+checked(all(printed.count("ran-" + n) == 1 for n in names + ("diagrams",)), "a command ran other than once")
+checked(printed.count("prelude\n") == 2, "every part must execute the composed prelude")
+checked(parts.join(repo, 2, good, "success")[0] == 4, "complete receipts were refused")
+refuses(lambda: parts.run_part(repo, 0, 2, produced), "receipt overwritten", "already exists")
+
+for result in ("failure", "cancelled", "skipped", ""):
+    refuses(lambda: parts.join(repo, 2, good, result), "joined after " + repr(result), "did not finish successfully")
+
+
+def altered(label, diagnostic, change):
+    where = WORK / ("bad-" + label.replace(" ", "-"))
+    shutil.copytree(good, where)
+    change(where)
+    refuses(lambda: parts.join(repo, 2, where, "success"), label, diagnostic)
+
+
+def at(where, part):
+    return where / ("receipt-fixture-1-%d" % part) / ("receipt-%d.json" % part)
+
+
+def field(name, change, part=1):
+    def edit(where):
+        path = at(where, part)
+        value = json.loads(path.read_text())
+        value[name] = change(value[name])
+        path.write_text(json.dumps(value))
+    return edit
+
+
+altered("missing delivery", "missing or foreign", lambda w: shutil.rmtree(at(w, 1).parent))
+altered("empty delivery", "exactly its own receipt", lambda w: at(w, 1).unlink())
+altered("second delivery of one receipt", "missing or foreign",
+        lambda w: shutil.copytree(at(w, 1).parent, w / "receipt-fixture-1-extra"))
+altered("delivery from another attempt", "missing or foreign",
+        lambda w: at(w, 1).parent.rename(w / "receipt-fixture-2-1"))
+altered("merged deliveries", "missing or foreign", lambda w: [
+    (shutil.copy(at(w, n), w), shutil.rmtree(at(w, n).parent)) for n in (0, 1)])
+altered("misplaced receipt", "exactly its own receipt",
+        lambda w: shutil.copy(at(w, 0), at(w, 1).parent))
+altered("duplicated part", "different", lambda w: shutil.copy(at(w, 0), at(w, 1)))
+altered("unreadable receipt", "unreadable", lambda w: at(w, 1).write_text("{"))
+
+
+def written(change, part=0):
+    def edit(where):
+        path = at(where, part)
+        text = path.read_text()
+        path.write_text(change(text))
+        checked(path.read_text() != text, "the control changed nothing")
+    return edit
+
+
+for label, first in (("repeated exit", '"exit": 1,'), ("repeated trace", '"trace": [],'),
+                     ("repeated commit", '"commit": "%s",' % ("0" * 40))):
+    altered(label, "unreadable", written(lambda text, first=first: text.replace("{", "{" + first, 1)))
+altered("repeated attempt", "unreadable", written(
+    lambda text: text.replace('"GITHUB_RUN_ATTEMPT":', '"GITHUB_RUN_ATTEMPT": "9", "GITHUB_RUN_ATTEMPT":', 1)))
+for number in ("Infinity", "NaN", "1e999"):
+    altered("elapsed " + number, "unreadable", written(
+        lambda text, number=number: re.sub(r'("elapsed_seconds": )[0-9.]+', lambda m: m[1] + number, text)))
+
+
+def linked(make):
+    def edit(where):
+        outside = where.parent / (where.name + "-outside")
+        at(where, 1).rename(outside)
+        make(outside, at(where, 1))
+    return edit
+
+
+altered("receipt behind a link", "a link or not a file", linked(lambda real, name: name.symlink_to(real)))
+altered("receipt with a second name", "a link or not a file", linked(lambda real, name: os.link(real, name)))
+altered("delivery behind a link", "exactly its own receipt", lambda w: (
+    at(w, 1).parent.rename(w.parent / "linked-delivery"), at(w, 1).parent.symlink_to(w.parent / "linked-delivery")))
+altered("extra field", "malformed", lambda w: at(w, 1).write_text(
+    json.dumps(dict(json.loads(at(w, 1).read_text()), note="x"))))
+altered("failed part", "did not pass", field("exit", lambda v: 1))
+altered("boolean exit", "did not pass", field("exit", lambda v: False))
+altered("other commit", "different commit", field("commit", lambda v: "0" * 40))
+altered("other tree", "different tree", field("tree", lambda v: "0" * 40))
+altered("other registry", "different registry_sha256", field("registry_sha256", lambda v: "0" * 64))
+altered("other attempt", "different run", field("run", lambda v: dict(v, GITHUB_RUN_ATTEMPT="2")))
+altered("other part count", "different parts", field("parts", lambda v: 3))
+altered("other allocation", "different allocated", field("allocated", lambda v: v[:-1]))
+altered("skipped command", "trace", field("trace", lambda v: v[:2] + v[4:]))
+altered("unfinished command", "trace", field("trace", lambda v: v[:3] + v[4:]))
+altered("repeated command", "trace", field("trace", lambda v: v[:4] + v[2:]))
+altered("reordered commands", "trace", field("trace", lambda v: v[4:6] + v[2:4] + v[:2] + v[6:]))
+altered("unfinished part", "trace", field("trace", lambda v: v[:-1]))
+
+# A command that changes a tracked file, or leaves a new one, fails its part even
+# though every command returned zero and the commit is unchanged.
+for label, line in (("a later test replaced", "echo true > tests/c.test.sh\n"),
+                    ("a hidden change", "git update-index --assume-unchanged tests/c.test.sh\necho true > tests/c.test.sh\n"),
+                    ("changed line endings", "printf 'echo ran-c\\r\\n' > tests/c.test.sh\n"),
+                    ("a changed mode", "chmod +x tests/c.test.sh\n"),
+                    ("a change only in the index", "cp tests/c.test.sh kept; echo true > tests/c.test.sh; "
+                     "git add tests/c.test.sh; cat kept > tests/c.test.sh; rm kept\n"),
+                    ("a deleted file", "rm tests/a.test.sh\n"),
+                    ("a new file", "echo x > left-behind\n")):
+    (repo / "tests/a.test.sh").write_text("echo ran-a\n" + line)
+    git("commit", "-qam", label)
+    where = WORK / label.replace(" ", "-")
+    refuses(lambda: parts.run_part(repo, 0, 1, where), "accepted a part with " + label, "after the part ran")
+    checked(not (where / "receipt-0.json").exists(), "left a receipt after " + label)
+    git("update-index", "--no-assume-unchanged", "tests/c.test.sh")
+    git("reset", "-q", "--hard")
+    (repo / "left-behind").unlink(missing_ok=True)
+# A pipe has the mode and the apparent size of an empty file. It must refuse
+# unopened: opening it would wait for a writer until the alarm ends the test.
+(repo / "empty").unlink()
+os.mkfifo(repo / "empty", 0o644)
+signal.alarm(60)
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "pipe"), "ran on a pipe", "before the part ran: empty")
+signal.alarm(0)
+checked(not (WORK / "pipe").exists(), "left output for a pipe")
+(repo / "empty").unlink()
+git("checkout", "-q", "--", ".")
+(repo / "tests/b.test.sh").write_text("echo changed-before\n")
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "dirty"), "ran on changed source", "before the part ran")
+git("checkout", "-q", "--", ".")
+(repo / "tests/a.test.sh").write_text("echo ran-a\n")
+git("commit", "-qam", "clean again")
+
+# A failing or killed test fails its own part, and its receipt cannot join.
+(repo / "tests/b.test.sh").write_text("exit 7\n")
+git("commit", "-qam", "failing test")
+failing = WORK / "failing"
+checked(sorted(code for code, _ in run(2, failing)) == [0, 7], "a failing test did not fail exactly its part")
+refuses(lambda: parts.join(repo, 2, deliver(failing), "success"), "joined a failing test", "did not pass")
+refuses(lambda: parts.join(repo, 2, good, "success"), "joined receipts from an earlier commit", "different commit")
+
+# A test on disk that the registry does not name refuses before anything runs.
+(repo / "tests/orphan.test.sh").write_text("true\n")
+git("add", ".")
+git("commit", "-qm", "unregistered test")
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "orphan"), "ran with an unregistered test", "population mismatch")
+git("rm", "-q", "tests/orphan.test.sh")
+registry.write_text(registry.read_text().replace("bash tests/c.test.sh\n", "bash tests/c.test.sh\n" * 2))
+git("commit", "-qam", "twice registered test")
+refuses(lambda: parts.run_part(repo, 0, 2, WORK / "twice"), "ran with a twice registered test", "")
+
+# The workflow may only prepare the machine as validate.yml does, run parts and join.
+serial = (ROOT / ".github/workflows/validate.yml").read_text()
+split = (ROOT / ".github/workflows/validate-parts.yml").read_text()
+
+
+def workflow_problems(text):
+    problems = []
+    first, last = "      - name: Check out repository\n", "      - name: Validate package-owner JSON\n"
+    setup = serial[serial.index(first):serial.index("      - name: Verify package contract\n")]
+    if last not in setup or text.count(setup) != 1:
+        problems.append("setup differs from validate.yml")
+    if re.search(r"tests/[A-Za-z0-9_.-]+\.test\.sh|scripts/verify-package\.sh$", text.split("jobs:")[1], re.M):
+        problems.append("names a test or the registry directly")
+    after = text.replace(setup, "")
+    for line in ("run: python scripts/partition-verify-package.py run --part ${{ matrix.part }} "
+                 "--parts ${{ needs.plan.outputs.parts }} ",
+                 "part: ${{ fromJSON(needs.plan.outputs.matrix) }}",
+                 "    if: always()\n    needs: [plan, part]\n",
+                 '--needed "${{ needs.part.result }}"'):
+        if after.count(line) != 1:
+            problems.append("missing or repeated: " + line.strip())
+    source = re.search(r"^          ref: .*$", setup, re.M).group()
+    if text.count("actions/checkout@") != 3 or text.count(source) != 3:
+        problems.append("the jobs may check out different commits")
+    if "merge-multiple" in after or after.count("path: ${{ runner.temp }}/receipts\n") != 1:
+        problems.append("deliveries are merged before the join sees them")
+    if "continue-on-error" in after or "|| true" in after:
+        problems.append("a part or the join may fail quietly")
+    return problems
+
+
+checked(workflow_problems(split) == [], workflow_problems(split))
+for label, before, after in (
+        ("setup drift", "tiktoken==0.13.0", "tiktoken==0.13.1"),
+        ("direct test", "      - name: Run this part of the registry\n",
+         "      - run: bash tests/routing.test.sh\n      - name: Run this part of the registry\n"),
+        ("skippable join", "    if: always()\n    needs: [plan, part]\n", "    needs: [plan, part]\n"),
+        ("unchecked part result", "needs.part.result", "'success' || needs.part.result"),
+        ("fixed matrix", "${{ fromJSON(needs.plan.outputs.matrix) }}", "[0, 1, 2, 3]"),
+        ("join on another commit", split[split.index("  joined:"):], re.sub(
+            r"        with:\n          ref: .*\n", "", split[split.index("  joined:"):], count=1)),
+        ("merged deliveries", "          path: ${{ runner.temp }}/receipts\n",
+         "          path: ${{ runner.temp }}/receipts\n          merge-multiple: true\n"),
+        ("quiet part", "      - name: Run this part of the registry\n",
+         "      - name: Run this part of the registry\n        continue-on-error: true\n")):
+    changed = split.replace(before, after)
+    checked(changed != split and workflow_problems(changed), "workflow control accepted: " + label)
+print("validation-registry.test: parts route ok (%d checks)" % checks)
+PARTS_PY
+
 printf 'validation-registry.test: ok\n'
