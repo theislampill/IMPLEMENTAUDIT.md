@@ -1023,6 +1023,12 @@ limit. It cannot determine why an author edited packaged text.
   reference fence. Archive anchors bracket the fresh member bytes consumed by
   reconstruction. A POSIX loose-ref census can share directory pins within one
   side of a Git observation, never loose file values or handles across sides.
+  Git can create or prune a loose ref directory while verifying an absent
+  name. Only that immediate directory transition can restart a POSIX
+  population read, at most twice. A retry discards every group and handle.
+  Prior file identities veto drift but never supply an answer. A changed
+  ref, alias, failed Git witness or continuing instability refuses. No
+  transaction is repeated. See PosixRefGroup in ref_group_test.py.
   The JOIN checks the retained anchor population and opens each distinct object.
   For a first migration, the marker must name the exact joined receipt and
   epoch. Its pointer and invalidation are already checked in this JOIN.
