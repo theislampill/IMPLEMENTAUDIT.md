@@ -289,7 +289,7 @@ time.sleep(30)
             try:
                 state = next(line for line in Path(f"/proc/{pid}/status").read_text().splitlines()
                              if line.startswith("State:"))
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
                 return False
             return state.split()[1] not in ("Z", "X")
         try:
@@ -306,6 +306,44 @@ time.sleep(30)
                 os.killpg(observed["group"], signal.SIGKILL)
             except ProcessLookupError:
                 pass
+
+    def _observe_termination(self, process, read_text=None):
+        """Run the timeout test's own observation on this process, not on its constructor's."""
+        expired = subprocess.TimeoutExpired("constructed", 5, stderr=b"constructor-ready\n",
+                    output=json.dumps(dict(group=process.pid, pids=[process.pid])).encode())
+        with mock.patch.dict(globals(), run_fixture_constructor=mock.Mock(side_effect=expired),
+                             save_result=mock.Mock()):
+            with mock.patch.object(Path, "read_text", read_text or Path.read_text):
+                self.test_timeout_stops_constructor_and_pipe_holding_descendant()
+
+    def test_termination_observation_separates_exit_survival_and_unknown(self):
+        def start():
+            process = subprocess.Popen([sys.executable, "-I", "-S", "-c", "import time; time.sleep(30)"],
+                                       start_new_session=True)
+            self.addCleanup(process.wait); self.addCleanup(process.kill)
+            return process
+
+        gone = start(); gone.kill(); gone.wait()
+        self._observe_termination(gone)
+
+        leaving, errors = start(), []
+        def exits_between_open_and_read(path):
+            with open(path) as status:
+                leaving.kill(); leaving.wait()
+                try:
+                    return status.read()
+                except OSError as exc:
+                    errors.append(exc.errno); raise
+        self._observe_termination(leaving, exits_between_open_and_read)
+        self.assertEqual(errors[0], errno.ESRCH)
+
+        with self.assertRaisesRegex(AssertionError, "left a running descendant"):
+            self._observe_termination(start())
+
+        def unreadable(path):
+            raise PermissionError(errno.EACCES, "constructed unreadable status")
+        with self.assertRaises(PermissionError):
+            self._observe_termination(start(), unreadable)
 
 
 class HostIndependentControls(unittest.TestCase):
