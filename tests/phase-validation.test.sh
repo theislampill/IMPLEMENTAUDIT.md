@@ -703,12 +703,14 @@ fi
   printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 2 | repair | open | 1 |\n' > "$spec"
   bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/issue-grant"
   cmp "$authority_out" "$tmp/issue-grant"
-  printf '\n| 2 | another | open | 7 |\n' >> "$spec"
-  if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/gap-grant" 2>"$tmp/gap-err"; then
-    echo "duplicate phase behind blank line granted authority" >&2; exit 1
-  fi
-  grep -Fq 'exactly one matching phase row' "$tmp/gap-err"
-  test ! -s "$tmp/gap-grant"
+  for gap in '' 'One more:' '## Additional phases' $'## Execution\n\nOne more came later.'; do
+    printf '| Phase | Objective | Status | # |\n|---|---|---|---|\n| 2 | repair | open | 1 |\n\n%s\n\n| 2 | another | open | 7 |\n' "$gap" > "$spec"
+    if bash skills/implementaudit/scripts/validate-phase.sh --mutation-authority "$authority_phase" --phase 2 --step 1 --repo-root "$repo_root" --run-root "$authority_run" > "$tmp/gap-grant" 2>"$tmp/gap-err"; then
+      echo "duplicate phase after '$gap' granted authority" >&2; exit 1
+    fi
+    grep -Fq 'exactly one matching phase row' "$tmp/gap-err"
+    test ! -s "$tmp/gap-grant"
+  done
   printf '| Phase | Objective | Status |\n|---|---|---|\n| 2 | repair | open |\n\n' > "$spec"
   printf '| # | Issue | Status |\n|---|---|---|\n| 2 | distinct | done |\n' >> "$spec"
   sed -i '3s/^/  /' "$spec"

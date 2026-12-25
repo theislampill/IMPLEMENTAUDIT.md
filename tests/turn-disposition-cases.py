@@ -146,6 +146,20 @@ def main():
                             'pass': bool(passed), 'output': output})
         def replace(path, old, new):
             path.write_text(path.read_text().replace(old, new))
+        def extra_phase(root, record, extra):
+            phase = root/'phases/phase-1.md'
+            (root/'phases/phase-2.md').write_text(phase.read_text().replace('# Phase 1', '# Phase 2'))
+            first = '| 1 | Fix greeting casing | none | done |'
+            assert first in (root/'ROADMAP.md').read_text()
+            replace(root/'ROADMAP.md', first, first + '\n| 2 | Update the readme | 1 | done |' + extra)
+        for name, extra in (
+                ('B-own-table-good', ''),
+                ('B-road-row-in-own-section', '\n\n## Additional phases\n\n| 3 | Third phase | none | open |'),
+                ('B-road-table-elsewhere', '\n\n## Execution\n\nOne more came later.\n\n| 3 | Third phase | 2 | open |')):
+            case(name, 'TERMINAL_CLOSURE', not extra, lambda r,p: extra_phase(r,p,extra),
+                 contains='ROADMAP names phase 3 but phases/phase-3.md is missing' if extra else '',
+                 expected_exit=int(bool(extra)))
+
         def split_roadmap(root, record, shape):
             road = root/'ROADMAP.md'
             status = 'done' if record.name == 'closure.md' else 'pending'
@@ -153,8 +167,8 @@ def main():
             row = '| 2 | Check greeting | none | ' + ('pending' if shape == 'unfinished' else 'done') + ' |'
             if shape == 'duplicate':
                 row = first
-            elif shape == 'unrelated':
-                row = '| Issue | Reason |\n|---|---|\n| 7 | Review later |'
+            elif shape in ('unrelated', 'numbered'):
+                row = '| Issue | Reason |\n|---|---|\n| ' + ('7' if shape == 'numbered' else '#7') + ' | Review later |'
             elif shape != 'missing':
                 source = (root/'phases/phase-1.md').read_text().replace('# Phase 1', '# Phase 2')
                 if shape == 'unfinished':
@@ -167,6 +181,7 @@ def main():
                     ('missing', 'ROADMAP names phase 2 but phases/phase-2.md is missing'),
                     ('duplicate', 'duplicate declared phase 1'),
                     ('unfinished', 'nonterminal declared phase' if route == 'TERMINAL_CLOSURE' else ''),
+                    ('numbered', 'ROADMAP names phase 7 but phases/phase-7.md is missing'),
                     ('complete', ''), ('unrelated', '')):
                 case('road-gap-' + route + '-' + shape, route, not diagnostic,
                      lambda r,p: split_roadmap(r,p,shape), contains=diagnostic, expected_exit=int(bool(diagnostic)))
@@ -754,7 +769,8 @@ def main():
                     'duplicateVerify':'- [fail] mismatch\nIMPLEMENTAUDIT_PHASE_VERIFY',
                     'blank':result.split(':')[0]+': '}[mode])
         for mode,reason in (
-            ('issue1',''),('issue9',''),('issueOnly','no declared phase population'),
+            ('issue1',''),('issue9','ROADMAP names phase 9 but phases/phase-9.md is missing'),
+            ('issueOnly','no declared phase population'),
             ('cursorNext',''),('cursor9','undeclared current phase'),('cursorBlocked','undeclared current phase'),
             ('deferFenced','deferred phase lacks owner decision'),('deferOther','deferred phase lacks owner decision'),
             ('missingId','phase identity differs'),('duplicateVerify','phase verification order'),

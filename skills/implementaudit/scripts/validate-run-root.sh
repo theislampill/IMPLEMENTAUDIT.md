@@ -3548,25 +3548,29 @@ def is_rep(p):
     try:return bool(getattr(p.lstat(),"st_file_attributes",0)&0x400)
     except OSError:return False
 if is_rep(phases_dir):raise ValueError("unsupported external read dependency: aliased phase")
-# A declared phase needs its file, except before dispatch: Status open, no
-# number in the Phase cell, no phases folder and no phase that ROADMAP marks
-# finished.
 bank_present=os.path.lexists(phases_dir)
 if bank_present and not phases_dir.is_dir():
     raise ValueError("phase bank is not a directory")
 required=set()
 if roadmap.is_file():
-    for row in phase_rows(roadmap.read_text(encoding="utf-8-sig")):
+    text=roadmap.read_text(encoding="utf-8-sig")
+    def require_phase(n):
+        pfile=phases_dir/("phase-"+n+".md")
+        if is_rep(pfile):raise ValueError("unsupported external read dependency: aliased phase")
+        if not pfile.is_file():sys.exit("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
+        required.add(pfile)
+    for row in phase_rows(text):
         n=phase_number(row.values())
+        status=family(row.get("Status","").lower())
         if n.isdigit():
-            if not bank_present and sys.argv[4]=="undispatched" and family(row.get("Status","").lower())!="done":
-                continue
-            pfile=phases_dir/("phase-"+n+".md")
-            required.add(pfile)
-            if is_rep(pfile):raise ValueError("unsupported external read dependency: aliased phase")
-            if not pfile.is_file():raise ValueError("ROADMAP names phase "+n+" but phases/phase-"+n+".md is missing")
-        if n.isdigit() and n in fallback:raise SystemExit("duplicate declared phase "+n)
-        fallback[n]=family(row.get("Status","").lower())
+            if not bank_present and sys.argv[4]=="undispatched" and status!="done":continue
+            require_phase(n)
+            if n in fallback:sys.exit("duplicate declared phase "+n)
+        fallback[n]=status
+    # Other numbered rows require files but supply no status.
+    if bank_present:
+        for n in dict.fromkeys(re.findall(r"(?m)^[ \t]*\|[ \t]*([0-9]+)[ \t]*\|",text)):
+            if n not in fallback:require_phase(n)
 if active_number:
     active_path = phases_dir / ("phase-"+active_number+".md")
     if is_rep(active_path):
